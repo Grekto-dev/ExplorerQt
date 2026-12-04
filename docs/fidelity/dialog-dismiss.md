@@ -1,104 +1,104 @@
-# Clicar fora de um diálogo: quais fecham e por quê (w31-fd, seletor de aplicativo)
+# Clicking outside a dialog: which ones close and why (w31-fd, application chooser)
 
-Autor: Grekto. Pedido do usuário: «quando abrir o diálogo pra selecionar aplicação padrão (ou qualquer outro diálogo que não abra janela autônoma),
-clicar fora dele deve fechá-lo».
-Código: `pcmanfm/explorerframeddialog.{h,cpp}` (`setCloseOnDeactivate`, `OutsideClickFilter`), `pcmanfm/explorerchooser.cpp` (`ExplorerChooser::choose`).
-Testes: `tests/test_chooser_dismiss_xephyr.py` + `tests/dialogs/chooser_dismiss_probe.cpp` (CTest `chooser-dismiss-xephyr`, XTEST em Xephyr privado,
-pula sem `DISPLAY`) e os slots `chooser*` / `choose*` de `tests/dialogs/tst_dialogs.cpp` (mouse real pela `QWindow`, DPR 1).
+Author: Grekto. User request: "when the dialog for choosing the default application opens (or any other dialog that does not open a standalone window),
+clicking outside it must close it".
+Code: `pcmanfm/explorerframeddialog.{h,cpp}` (`setCloseOnDeactivate`, `OutsideClickFilter`), `pcmanfm/explorerchooser.cpp` (`ExplorerChooser::choose`).
+Tests: `tests/test_chooser_dismiss_xephyr.py` + `tests/dialogs/chooser_dismiss_probe.cpp` (CTest `chooser-dismiss-xephyr`, XTEST in a private Xephyr,
+skipped without `DISPLAY`) and the `chooser*` / `choose*` slots of `tests/dialogs/tst_dialogs.cpp` (real mouse through the `QWindow`, DPR 1).
 
-## 1. Causa raiz (medida)
+## 1. Root cause (measured)
 
-O seletor era aberto com `QDialog::exec()`, isto é, **modal para a aplicação**. O Qt descarta o evento de mouse de uma janela bloqueada por um modal
-**antes** de qualquer filtro de eventos, da ativação ou da própria janela (`QGuiApplicationPrivate::processMouseEvent`); como ela também não recebe o
-foco, **nunca há `WindowDeactivate` nem `MouseButtonPress`**. A regra «fecha ao perder o foco» (`setCloseOnDeactivate`) só disparava quando outro
-**aplicativo** tomava o foco. A hipótese do coordenador está certa para tudo o que é janela do próprio app e também vale para a barra de título do pai.
+The chooser used to be opened with `QDialog::exec()`, that is, **application-modal**. Qt discards the mouse event of a window blocked by a modal
+**before** any event filter, activation or the window itself sees it (`QGuiApplicationPrivate::processMouseEvent`); since the window does not receive
+focus either, **there is never a `WindowDeactivate` or a `MouseButtonPress`**. The "close on focus loss" rule (`setCloseOnDeactivate`) only fired when another
+**application** took the focus. The coordinator's hypothesis holds for every window of the app itself and also applies to the parent's title bar.
 
-Evidência 1 (filtro-espião no `qApp` do probe, `CHD_SPY=1`, clique XTEST na janela dona com o seletor modal aberto): nenhum `MouseButtonPress`
-(tipo 2) em nenhum widget; a única atividade é `WindowDeactivate`/`FocusIn` da abertura do seletor.
+Evidence 1 (spy filter on the probe's `qApp`, `CHD_SPY=1`, XTEST click on the owner window with the modal chooser open): no `MouseButtonPress`
+(type 2) on any widget; the only activity is the `WindowDeactivate`/`FocusIn` from opening the chooser.
 
-Evidência 2 (`tests/test_chooser_dismiss_xephyr.py`, Xephyr privado + metacity, ponteiro por XTEST; «antes» = commit 3ba98843, «depois» = este):
+Evidence 2 (`tests/test_chooser_dismiss_xephyr.py`, private Xephyr + metacity, pointer via XTEST; "before" = commit 3ba98843, "after" = this one):
 
-| clique | antes | depois |
+| click | before | after |
 |---|---|---|
-| janela dona, botão esquerdo / direito / do meio | NÃO fecha | fecha |
-| barra de título da janela dona | NÃO fecha | fecha |
-| outra janela do próprio app | NÃO fecha | fecha |
-| de Propriedades > Alterar...: na janela de Propriedades (esq. e dir.) | NÃO fecha | fecha |
-| ... na barra de título de Propriedades | NÃO fecha | fecha |
-| ... na janela avó (a que abriu Propriedades) | NÃO fecha | fecha |
-| janela de OUTRO aplicativo | fecha (já) | fecha |
-| janela do tipo DESKTOP (o que é a área de trabalho de um shell) | fecha (já: outro cliente X toma o foco) | fecha |
-| raiz sem nenhuma janela de desktop (metacity puro) | não fecha | não fecha (limite, ver §5) |
-| dentro do seletor (título, linha, botões direito/meio) | não fecha | não fecha |
-| link «Escolha um aplicativo no seu PC» (abre o seletor de arquivos) | não fecha | não fecha; Esc fecha só o seletor de arquivos, depois só o seletor |
-| Esc | fecha, nada escolhido | fecha, nada escolhido |
+| owner window, left / right / middle button | does NOT close | closes |
+| owner window title bar | does NOT close | closes |
+| another window of the app itself | does NOT close | closes |
+| from Properties > Change...: on the Properties window (left and right) | does NOT close | closes |
+| ... on the Properties title bar | does NOT close | closes |
+| ... on the grandparent window (the one that opened Properties) | does NOT close | closes |
+| window of ANOTHER application | closes (already) | closes |
+| DESKTOP-type window (what a shell's desktop is) | closes (already: another X client takes the focus) | closes |
+| root with no desktop window at all (bare metacity) | does not close | does not close (limit, see §5) |
+| inside the chooser (title, row, right/middle buttons) | does not close | does not close |
+| link "Escolha um aplicativo no seu PC" (Choose an app on your PC; opens the file chooser) | does not close | does not close; Esc closes only the file chooser, then only the chooser |
+| Esc | closes, nothing chosen | closes, nothing chosen |
 
-Antes: 12 falhas em 14 cenários; depois: 0 (os 2 que sobram na tabela de §5 viraram teste que documenta o limite).
+Before: 12 failures in 14 scenarios; after: 0 (the 2 that remain in the §5 table became a test that documents the limit).
 
-## 2. Correção (a mais simples que se prova com XTEST)
+## 2. Fix (the simplest one that can be proven with XTEST)
 
-1. `ExplorerChooser::choose()` deixou de usar `exec()`: mostra o seletor **sem modalidade** (`show()` + `QEventLoop` local que sai em `finished` e em
-   `destroyed`), com os mesmos resultados e códigos (`Result{app, remembered, error}`; fechar sem escolher = `Choice::None` = `app` nulo). O seletor
-   fica na pilha de heap atrás de um `QPointer`: o pai (Propriedades, uma janela principal) é dono dele e pode ser destruído enquanto está aberto
-   (antes: o `ExplorerAppChooser dlg` da pilha seria destruído duas vezes).
-2. Sem o bloqueio, o clique na janela de trás é entregue e **ativa** a janela de trás: `WindowDeactivate` do seletor fecha-o (regra que já existia).
-   Para não depender do gerenciador de janelas e para que o clique que fecha **não aja** na janela de trás (um OK de Propriedades poderia destruir o
-   chamador de `choose()` embaixo dele), `ExplorerFramedDialog` instala, enquanto visível e com `setCloseOnDeactivate(true)`, um filtro no `qApp`:
-   um **botão pressionado** (ou duplo clique) em uma janela do app que o diálogo **não possui** (a cadeia de `parent` não passa por ele; sem popup
-   ativo) fecha-o uma volta do laço depois (uma vez só) e **consome o clique**. A regra de perda de foco continua (outro aplicativo, Alt+Tab) e a
-   exceção «uma janela própria tomou o foco: ainda em uso» foi preservada.
-3. Alternativa descartada: manter o modal e ouvir o clique da janela bloqueada. Um filtro no `qApp` / `QWindow` nunca o vê (evidência 1);
-   `QEvent::WindowBlocked` só avisa que a janela foi bloqueada; sobra um `QAbstractNativeEventFilter` com eventos XInput2 do xcb, específico da
-   plataforma, sem teste offscreen e frágil. O não-modal vale em xcb, offscreen e Wayland.
-4. Efeito colateral aceito: com o seletor aberto a janela de trás não está bloqueada (o teclado fica no seletor; qualquer clique nela o fecha e é consumido).
-   Fechar a janela de trás por outros meios (barra de tarefas) destrói o seletor junto: `choose()` devolve «nada escolhido» (teste
-   `chooseSurvivesItsParentBeingDestroyedWhileOpen`; o primeiro rascunho travava porque o laço só saía em `finished`).
+1. `ExplorerChooser::choose()` no longer uses `exec()`: it shows the chooser **non-modally** (`show()` + a local `QEventLoop` that exits on `finished` and on
+   `destroyed`), with the same results and codes (`Result{app, remembered, error}`; closing without choosing = `Choice::None` = null `app`). The chooser
+   now lives on the heap behind a `QPointer`: the parent (Properties, a main window) owns it and may be destroyed while it is open
+   (before: the stack-allocated `ExplorerAppChooser dlg` would have been destroyed twice).
+2. Without the block, the click on the window behind is delivered and **activates** the window behind: the chooser's `WindowDeactivate` closes it (a rule that already existed).
+   So as not to depend on the window manager, and so that the click that closes **does not act** on the window behind (an OK in Properties could destroy the
+   caller of `choose()` underneath it), `ExplorerFramedDialog` installs, while visible and with `setCloseOnDeactivate(true)`, a filter on `qApp`:
+   a **button press** (or double click) on a window of the app that the dialog **does not own** (the `parent` chain does not go through it; no active popup)
+   closes it one event-loop turn later (only once) and **consumes the click**. The focus-loss rule remains (another application, Alt+Tab) and the
+   exception "an owned window took the focus: still in use" was preserved.
+3. Discarded alternative: keep the modal and listen for the click on the blocked window. A filter on `qApp` / `QWindow` never sees it (evidence 1);
+   `QEvent::WindowBlocked` only reports that the window was blocked; what remains is a `QAbstractNativeEventFilter` with xcb XInput2 events, which is
+   platform-specific, has no offscreen test and is fragile. The non-modal approach works on xcb, offscreen and Wayland.
+4. Accepted side effect: with the chooser open, the window behind is not blocked (the keyboard stays on the chooser; any click on that window closes the chooser and is consumed).
+   Closing the window behind by other means (taskbar) destroys the chooser along with it: `choose()` returns "nothing chosen" (test
+   `chooseSurvivesItsParentBeingDestroyedWhileOpen`; the first draft hung because the loop only exited on `finished`).
 
-## 3. Inventário e classificação
+## 3. Inventory and classification
 
-Critério. (A) flyout/seletor: painel sem barra de título ou sem dado a perder, cujo fechar é inofensivo e cujo resultado de fechar é «nada escolhido»:
-**clique fora fecha**. (B) o resto: confirmações, erros, progresso, formulários com dados, Propriedades, editor de menu, Sobre, Preferências,
-Abrir/Salvar: janela autônoma com barra de título e X (ou fechar por engano custa algo); **clique fora NÃO fecha** (o Windows também não fecha;
-fechar uma confirmação de exclusão/sobrescrever, ou jogar fora um formulário, por um clique acidental é perigoso).
+Criterion. (A) flyout/chooser: a panel without a title bar or without data to lose, whose closing is harmless and whose result of closing is "nothing chosen":
+**click outside closes**. (B) the rest: confirmations, errors, progress, forms with data, Properties, menu editor, About, Preferences,
+Open/Save: a standalone window with a title bar and X (or closing by mistake costs something); **click outside does NOT close** (Windows does not close them either;
+closing a delete/overwrite confirmation, or throwing away a form, by an accidental click is dangerous).
 
-| Diálogo (arquivo) | Classe | Observação |
+| Dialog (file) | Class | Note |
 |---|---|---|
-| `ExplorerAppChooser` (`explorerchooser.*`): Abrir com / Definir padrão | **A** | sem barra de título nem X; única exceção; **aplicado** |
-| `CrumbFlyout` (lista de subpastas sob o chevron, `explorerbreadcrumb.*`) | A (já) | `Qt::Popup`: o Qt já fecha com clique fora; não é diálogo |
-| `ExplorerHomeFilterPopup` (`explorerhomefilter.*`) | A (já) | `Qt::Popup`, idem |
-| `ExplorerMessageBox` (confirmações, erros, avisos; `explorermessagebox.*`) e todos os `QMessageBox` de `launcher`, `explorermenuengine`, `explorerneterrors`, `application`, `mainwindow`, `explorerportalpage`, `explorericontheme` (consentimento do download) | B | decisão do usuário (excluir, sobrescrever, renomear com extensão, rede); alguns são modais por segurança |
-| `ExplorerConflictDialog`, `ExplorerConflictListDialog` (conflito de cópia) | B | decisão com perda de dados |
-| `ExplorerTransferDialog` (progresso copiar/mover/excluir), `AttrBox` («Aplicando atributos»), `QProgressDialog` do renomear em lote | B | progresso com cancelar; fechar não é a ação do clique |
-| Propriedades (`explorerproperties.*`), «Permissões para...» e «Confirmar Alterações de Atributo» (`ExplorerFramedDialog` com faixa de título) | B | formulários; janela autônoma (Propriedades é não modal) |
-| `ExplorerMenuEditor`, `ExplorerMenuImportDialog` e «Importação recusada» | B | editor com dados não salvos |
-| `ExplorerAboutDialog` («Sobre») | B | janela com barra de título e X; sem dado, mas é janela de verdade |
-| `PreferencesDialog`, `ExplorerFolderOptions` («Opções de Pasta») | B | formulários |
-| `ConnectServerDialog`, `BulkRenameDialog`, `DesktopEntryDialog`, `HiddenShortcutsDialog`, `DownloadDialog` (ícones do Windows) | B | formulários / progresso |
-| `ExplorerFileDialog` (Abrir / Salvar / Pasta, também `--file-dialog`) | B | janela autônoma com barra de título e X |
-| `NameBalloon` (balão do renomear), `DragOverlay`, `FilterBar` | — | não são diálogos (widgets embutidos / balões que o próprio editor controla) |
+| `ExplorerAppChooser` (`explorerchooser.*`): Open with / Set default | **A** | no title bar or X; the only exception; **applied** |
+| `CrumbFlyout` (subfolder list under the chevron, `explorerbreadcrumb.*`) | A (already) | `Qt::Popup`: Qt already closes it on outside click; not a dialog |
+| `ExplorerHomeFilterPopup` (`explorerhomefilter.*`) | A (already) | `Qt::Popup`, same |
+| `ExplorerMessageBox` (confirmations, errors, warnings; `explorermessagebox.*`) and all the `QMessageBox`es in `launcher`, `explorermenuengine`, `explorerneterrors`, `application`, `mainwindow`, `explorerportalpage`, `explorericontheme` (download consent) | B | user decision (delete, overwrite, rename with extension, network); some are modal for safety |
+| `ExplorerConflictDialog`, `ExplorerConflictListDialog` (copy conflict) | B | decision involving data loss |
+| `ExplorerTransferDialog` (copy/move/delete progress), `AttrBox` ("Aplicando atributos", i.e. Applying attributes), the `QProgressDialog` of bulk rename | B | progress with cancel; closing is not the action of the click |
+| Properties (`explorerproperties.*`), "Permissões para..." (Permissions for...) and "Confirmar Alterações de Atributo" (Confirm Attribute Changes) (`ExplorerFramedDialog` with a title strip) | B | forms; standalone window (Properties is non-modal) |
+| `ExplorerMenuEditor`, `ExplorerMenuImportDialog` and "Importação recusada" (Import refused) | B | editor with unsaved data |
+| `ExplorerAboutDialog` ("Sobre", i.e. About) | B | window with a title bar and X; no data, but it is a real window |
+| `PreferencesDialog`, `ExplorerFolderOptions` ("Opções de Pasta", i.e. Folder Options) | B | forms |
+| `ConnectServerDialog`, `BulkRenameDialog`, `DesktopEntryDialog`, `HiddenShortcutsDialog`, `DownloadDialog` (Windows icons) | B | forms / progress |
+| `ExplorerFileDialog` (Open / Save / Folder, also `--file-dialog`) | B | standalone window with a title bar and X |
+| `NameBalloon` (rename balloon), `DragOverlay`, `FilterBar` | — | not dialogs (embedded widgets / balloons that the editor itself controls) |
 
-**Só o seletor** é classe (A) entre os diálogos; os dois `Qt::Popup` já fecham pelo Qt. `setCloseOnDeactivate` só é usado pelo seletor (e por um teste de
-`tst_filedialog`), logo nenhum outro diálogo passou a fechar por clique fora.
+**Only the chooser** is class (A) among the dialogs; the two `Qt::Popup`s are already closed by Qt. `setCloseOnDeactivate` is only used by the chooser (and by a test in
+`tst_filedialog`), so no other dialog started closing on an outside click.
 
-## 4. Testes e mutações
+## 4. Tests and mutations
 
-- Xephyr (`chooser-dismiss-xephyr`, 15 cenários): ver a tabela de §1.
-- QTest com mouse real (`QTest::mouseClick(QWindow*, ...)`: passa pela entrega do evento; os overloads de widget não servem): dono com os 3 botões, Propriedades e
-  seu dono, margem/sombra, corpo (3 botões), menu popup, janela filha, fechado uma vez só com dois cliques, pai destruído, resultado de uma escolha real,
-  perda de foco e janela filha ainda existentes.
-- Ajuste justificado de testes existentes (nenhum relaxado): `driveModal` (tst_dialogs) e o poller de `tst_fdcallers` procuravam o seletor por
-  `activeModalWidget()`; ele deixou de ser modal, então procuram também um `ExplorerAppChooser` visível (`dialogToDrive()` / `chooserOnScreen()`).
-  `tst_explorer` já o procurava por `topLevelWidgets()`.
-- Mutações (cada uma derruba testes, restauradas depois):
-  - voltar ao modal (`ApplicationModal`): 2 slots do QTest e 9 cenários do Xephyr caem (os mesmos do «antes» da §1);
-  - desligar o fechamento por clique fora (filtro não instalado): 3 slots do QTest caem;
-  - fechar por clique dentro/margem (`owns()` falso): o slot da margem cai;
-  - fechar quando a janela filha toma o foco (tirar a exceção da cadeia de janelas): 2 slots do QTest e o cenário do seletor de arquivos no Xephyr caem;
-  - não consumir o clique (filtro devolve `false`): o slot que conta os cliques recebidos pela janela de trás cai.
+- Xephyr (`chooser-dismiss-xephyr`, 15 scenarios): see the §1 table.
+- QTest with a real mouse (`QTest::mouseClick(QWindow*, ...)`: it goes through event delivery; the widget overloads do not work): owner with the 3 buttons, Properties and
+  its owner, margin/shadow, body (3 buttons), popup menu, child window, closed only once with two clicks, destroyed parent, result of a real choice,
+  focus loss and child window still existing.
+- Justified adjustment of existing tests (none relaxed): `driveModal` (tst_dialogs) and the `tst_fdcallers` poller looked for the chooser through
+  `activeModalWidget()`; it is no longer modal, so they now also look for a visible `ExplorerAppChooser` (`dialogToDrive()` / `chooserOnScreen()`).
+  `tst_explorer` already looked for it through `topLevelWidgets()`.
+- Mutations (each one makes tests fail, restored afterwards):
+  - going back to modal (`ApplicationModal`): 2 QTest slots and 9 Xephyr scenarios fail (the same ones as "before" in §1);
+  - turning off closing on outside click (filter not installed): 3 QTest slots fail;
+  - closing on a click inside/margin (`owns()` false): the margin slot fails;
+  - closing when the child window takes the focus (removing the window-chain exception): 2 QTest slots and the file-chooser scenario in Xephyr fail;
+  - not consuming the click (filter returns `false`): the slot that counts the clicks received by the window behind fails.
 
-## 5. Limites conhecidos
+## 5. Known limits
 
-- **Raiz nua**: sob um gerenciador sem janela de desktop (metacity puro no Xephyr) o clique na área de trabalho não muda o foco nem chega ao app: o
-  seletor não fecha. Com uma janela de tipo `DESKTOP` (a área de trabalho de um shell que tenha janela de fundo que aceite foco) o foco muda e ele fecha
-  (testado com uma janela `_NET_WM_WINDOW_TYPE_DESKTOP`). Pegar o clique na raiz exigiria XInput2 bruto no xcb; não feito.
-- O clique que fecha é consumido (decisão de segurança); um segundo clique age normalmente.
+- **Bare root**: under a manager with no desktop window (bare metacity in Xephyr) a click on the desktop area neither changes the focus nor reaches the app: the
+  chooser does not close. With a `DESKTOP`-type window (the desktop of a shell that has a background window that accepts focus) the focus changes and it closes
+  (tested with a `_NET_WM_WINDOW_TYPE_DESKTOP` window). Catching the click on the root would require raw XInput2 on xcb; not done.
+- The click that closes is consumed (a safety decision); a second click acts normally.

@@ -1,142 +1,142 @@
-# Diálogo comum de arquivo — partes (FD-2b): endereço, painel, lista, barra de comandos
+# Common file dialog — parts (FD-2b): address, pane, list, command bar
 
-Autor: Grekto. Arquivos: `pcmanfm/explorerfdparts.{h,cpp}`, `tests/filedialog/tst_fdparts.cpp` (CTest `fd-parts`, `fd-parts-dpr15`, `fd-parts-dpr2`).
-Convenção: **MEDIDO** (número/texto da VM, citado) · **ESCOLHA** (decisão minha onde o Linux não tem equivalente) · **INFERIDO** (dedução, sem medida) · **NÃO FEITO**.
-Medidas: `.state/p8/w31-ref/open-light/RESUMO.md` (rodada 1, claro) e `round2/{A,D,E,G}/RESUMO.md` (escuro).
+Author: Grekto. Files: `pcmanfm/explorerfdparts.{h,cpp}`, `tests/filedialog/tst_fdparts.cpp` (CTest `fd-parts`, `fd-parts-dpr15`, `fd-parts-dpr2`).
+Convention: **MEDIDO** (measured: number/text from the VM, quoted) · **ESCOLHA** (choice: my decision where Linux has no equivalent) · **INFERIDO** (inferred: deduction, no measurement) · **NÃO FEITO** (not done).
+Measurements: `.state/p8/w31-ref/open-light/RESUMO.md` (round 1, light) and `round2/{A,D,E,G}/RESUMO.md` (dark).
 
-## 1. A pergunta incerta do projeto: o breadcrumb e o painel funcionam fora da MainWindow?
+## 1. The uncertain question of the project: do the breadcrumb and the pane work outside the MainWindow?
 
-**Sim, sem nenhum hunk em arquivo fora do lote** (nada de commit `shared:`; `bars` e `nav-ui` não foram tocados e não precisam ser reexecutados por causa deste lote).
+**Yes, without a single hunk in a file outside the batch** (no `shared:` commit; `bars` and `nav-ui` were not touched and do not need to be re-run because of this batch).
 
-- **Barra de endereço.** `Fm::PathBar` + `explorerPolishAddress(QWidget*)` (explorerchrome.h, função livre, já pública) instalam sozinhas o `BreadcrumbBehavior`/`CrumbFlyout`
-  (hover, pressionado, flyout de subpastas, chevron que gira, `CrumbIO` em thread de trabalho). A função só pede um `Fm::PathBar` com `objectName == "explorerAddress"`;
-  as regras de QSS dos crumbs vêm de `explorerStyleSheet(dark)` (aplicada só à faixa de endereço, não à janela). Provado por `stripAndBarsHaveTheMeasuredSizes`,
-  `backForwardUp…`, `addressBarEditedByHandIsReported` (um `PathBar` solto numa `QWidget` comum, `QApplication` e não `PCManFM::Application`).
-- **Painel de navegação.** `setupExplorerNav(Fm::SidePane*, nullptr)` + `explorerNavTree()` funcionam com um `Fm::SidePane` criado à mão: os dois `qobject_cast<Application*>`
-  de `explorerstyle_nav.cpp` devolvem nulo e o código já trata (`terminalConfigured()`, `connectToServer`). O que o painel traz **e o diálogo desliga**: menu de contexto
-  (montar/ejetar/ocultar/Excluir/Propriedades/Esvaziar Lixeira), arrastar para fora, soltar dentro e abrir em nova aba/janela (`chdirRequested(type != 0)` é ignorado).
-  Provado por `navigationPaneListsThePlacesWithoutMenuOrDrops` e `navigationPaneItemNavigatesTheList`.
-- **Lista.** `PCManFM::View`/`TabPage` não servem (menus, DnD, lançador, casts de `Application`): `ExplorerFdView : Fm::FolderView` reaproveita só peças livres do app:
-  `ExplorerContentStyle` (cabeçalho, setas de ordenação claras/escuras, barras de rolagem), `explorerApplyContentTheme`, `explorerKeepDetailsOrder`, `ExplorerFolderProxy`
-  (textos de Tipo/Tamanho/Data, ícones do conjunto do app) e `ExplorerRename::EditorFilter` (renomear em linha com balão de caractere inválido). Os `ExplorerContentStyle` embutem
-  `qobject_cast<Application*>` que devolve nulo fora do app (só o `singleClick`).
+- **Address bar.** `Fm::PathBar` + `explorerPolishAddress(QWidget*)` (explorerchrome.h, a free function, already public) install the `BreadcrumbBehavior`/`CrumbFlyout` on their own
+  (hover, pressed, subfolder flyout, rotating chevron, `CrumbIO` on a worker thread). The function only asks for a `Fm::PathBar` with `objectName == "explorerAddress"`;
+  the crumbs' QSS rules come from `explorerStyleSheet(dark)` (applied only to the address strip, not to the window). Proven by `stripAndBarsHaveTheMeasuredSizes`,
+  `backForwardUp…`, `addressBarEditedByHandIsReported` (a `PathBar` loose in a plain `QWidget`, `QApplication` and not `PCManFM::Application`).
+- **Navigation pane.** `setupExplorerNav(Fm::SidePane*, nullptr)` + `explorerNavTree()` work with a hand-made `Fm::SidePane`: the two `qobject_cast<Application*>`
+  in `explorerstyle_nav.cpp` return null and the code already handles it (`terminalConfigured()`, `connectToServer`). What the pane brings **and the dialog turns off**: context menu
+  (mount/eject/hide/Delete/Properties/Empty Trash), drag out, drop in and open in a new tab/window (`chdirRequested(type != 0)` is ignored).
+  Proven by `navigationPaneListsThePlacesWithoutMenuOrDrops` and `navigationPaneItemNavigatesTheList`.
+- **List.** `PCManFM::View`/`TabPage` do not fit (menus, DnD, launcher, `Application` casts): `ExplorerFdView : Fm::FolderView` reuses only free pieces of the app:
+  `ExplorerContentStyle` (header, light/dark sort arrows, scroll bars), `explorerApplyContentTheme`, `explorerKeepDetailsOrder`, `ExplorerFolderProxy`
+  (Type/Size/Date texts, icons from the app's set) and `ExplorerRename::EditorFilter` (inline rename with an invalid-character balloon). The `ExplorerContentStyle`s embed
+  `qobject_cast<Application*>`, which returns null outside the app (only `singleClick`).
 
-Armadilhas encontradas (úteis a quem reaproveitar):
-- `Fm::Folder::makeDirectory` do libfm-qt é **stub** (devolve falso): "Nova pasta" usa `mkdir(2)` (pasta local que acabou de listar, `EEXIST` → próximo número).
-- `explorerKeepDetailsOrder` precisa ser chamado **com o modelo já posto** (senão marca a árvore como "mantida" sem ligar o gancho de reset): a ordem Windows das colunas só vale assim.
-- `PathBar::setPath` emite `chdir` ao marcar o crumb; o editor (`PathEdit`) é criado só em `openEditor()` e ainda não está "visível" no mesmo turno (só um `hide()` explícito conta como fechado).
-- `QTest::mouseMove` para o mesmo ponto global do teste anterior é descartado: mover para outro ponto antes.
+Pitfalls found (useful to whoever reuses this):
+- libfm-qt's `Fm::Folder::makeDirectory` is a **stub** (returns false): "Nova pasta" (New folder) uses `mkdir(2)` (a local folder that has just been listed, `EEXIST` → next number).
+- `explorerKeepDetailsOrder` must be called **with the model already set** (otherwise it marks the tree as "kept" without hooking up the reset): the Windows column order only holds this way.
+- `PathBar::setPath` emits `chdir` when marking the crumb; the editor (`PathEdit`) is created only in `openEditor()` and is still not "visible" in the same turn (only an explicit `hide()` counts as closed).
+- `QTest::mouseMove` to the same global point as the previous test is discarded: move to another point first.
 
-## 2. Geometria (MEDIDO, 96 dpi, área cliente do quadro 706x473 → 704 px) e como o código a reproduz
+## 2. Geometry (MEDIDO, 96 dpi, client area of the 706x473 frame → 704 px) and how the code reproduces it
 
-| Elemento | Medido | Código |
+| Element | Measured | Code |
 |---|---|---|
-| Faixa de navegação | 704x55 | `kAddressRowHeight = 55` |
-| Voltar/Avançar/Recentes | 96x32 em (4,11) | 3 botões 32x32 |
-| Subir | 36x36 em (100,11) | botão 36x36 |
-| Caixa de endereço | 341x34 em (137,10), borda #D9D9D9 | `PathBar` 34 de altura; largura = `w - 363` (341 a 704 px) |
-| Caixa de pesquisa | 204x36, dica `Pesquisar em <pasta>` | `kSearchWidth/Height`; fica 11 px da borda direita |
-| Barra de comandos | 31 px, #F5F6F7, fio #E8E9EA (escuro #202020) | `kCommandBarHeight = 31` |
-| Organizar ▾ / Nova pasta | 95x26 em x=3 / 89x26 em x=98 | idem |
-| Modo de exibição | 55x26 em x=576 (704-128) | idem; **os botões Painel de visualização e Ajuda (28x26, x=631/667) não foram feitos** (NÃO FEITO: o painel só diria "Nenhuma visualização disponível."; Ajuda abriria o navegador do usuário) |
-| Painel de navegação | 154x274, itens de 32 px | `kNavPaneWidth = 154` (o painel do app usa 158 na janela principal) |
-| Lista | começa em x=160 e y=86, sem os 15 px de recuo da janela principal | margem do `FolderView` zerada depois de `explorerApplyContentTheme` |
-| Cabeçalho | 25 px pintados + 4 px antes da 1ª linha (item a y=148 = topo+31) | `header()->height() == 29`, como na janela principal |
-| Colunas | Nome 272 / Data de modificação 144 / Tipo 120 / Tamanho 80 | `setCustomColumnWidths({272,144,120,80,0,0,0,0})`; colunas Criação/Remoção/Dono/Grupo escondidas; com 544 px de lista a 4ª fica além da borda (como no Windows: rolagem horizontal) |
-| Linhas | passo 28, item 24 (plaquinha com 2 px de folga) | o estilo do conteúdo responde 28; `uniformRowHeights` ligado (cuidado 45(b): cura se a 1ª linha ficar sem altura) |
+| Navigation strip | 704x55 | `kAddressRowHeight = 55` |
+| Back/Forward/Recent | 96x32 at (4,11) | 3 buttons 32x32 |
+| Up | 36x36 at (100,11) | 36x36 button |
+| Address box | 341x34 at (137,10), border #D9D9D9 | `PathBar` 34 high; width = `w - 363` (341 at 704 px) |
+| Search box | 204x36, hint `Pesquisar em <pasta>` (Search in <folder>) | `kSearchWidth/Height`; sits 11 px from the right edge |
+| Command bar | 31 px, #F5F6F7, hairline #E8E9EA (dark #202020) | `kCommandBarHeight = 31` |
+| Organizar ▾ (Organize) / Nova pasta (New folder) | 95x26 at x=3 / 89x26 at x=98 | same |
+| View mode | 55x26 at x=576 (704-128) | same; **the Preview pane and Help buttons (28x26, x=631/667) were not done** (NÃO FEITO: the pane would only say "Nenhuma visualização disponível." (No preview available.); Help would open the user's browser) |
+| Navigation pane | 154x274, 32 px items | `kNavPaneWidth = 154` (the app's pane uses 158 in the main window) |
+| List | starts at x=160 and y=86, without the main window's 15 px inset | `FolderView` margin zeroed after `explorerApplyContentTheme` |
+| Header | 25 px painted + 4 px before the 1st row (item at y=148 = top+31) | `header()->height() == 29`, as in the main window |
+| Columns | Nome (Name) 272 / Data de modificação (Date modified) 144 / Tipo (Type) 120 / Tamanho (Size) 80 | `setCustomColumnWidths({272,144,120,80,0,0,0,0})`; Creation/Deletion/Owner/Group columns hidden; with a 544 px list the 4th is beyond the edge (as in Windows: horizontal scrolling) |
+| Rows | pitch 28, item 24 (small plate with 2 px of slack) | the content style answers 28; `uniformRowHeights` on (caution 45(b): it heals if the 1st row ends up without height) |
 
-Modos: padrão **Detalhes**; menu com Ícones extra grandes, grandes, médios, pequenos, Lista, Detalhes (ordem MEDIDA, round 1). **Blocos** e **Conteúdo** não existem no libfm-qt
-(`explorerViewModeSpecs`: "NOT AVAILABLE"): NÃO FEITO. Sem miniaturas em nenhum modo (`setShowThumbnails(false)`): extra grandes/grandes são `IconMode` com ícones de 128/96 px, ESCOLHA.
+Modes: default **Details**; the menu has Extra large icons, Large icons, Medium icons, Small icons, List, Details (order MEASURED, round 1). **Tiles** and **Content** do not exist in libfm-qt
+(`explorerViewModeSpecs`: "NOT AVAILABLE"): NÃO FEITO. No thumbnails in any mode (`setShowThumbnails(false)`): extra large/large are `IconMode` with 128/96 px icons, ESCOLHA.
 
-## 3. Cores da lista (MEDIDO)
+## 3. List colours (MEDIDO)
 
-| Estado | Claro | Escuro |
+| State | Light | Dark |
 |---|---|---|
-| Fundo | #FFFFFF | #191919 |
-| Selecionada **com** foco | #CCE8FF + contorno 1 px #0078D4 | #505050 + contorno #C3C3C3 (round2/G) |
-| Selecionada **sem** foco | #CCE8FF + #0078D4 (a rodada 1 mediu uma vez só; INFERIDO igual) | #333333, **sem** contorno (round2/G) |
-| Hover | #E5F3FF | #4D4D4D (INFERIDO: o hover escuro da lista não foi medido; é o da janela principal) |
-| Barra de comandos / faixa | #F5F6F7 / #FFFFFF | #202020 / #191919 (INFERIDO o fio escuro #2B2B2B e a borda dos campos #3A3A3A) |
+| Background | #FFFFFF | #191919 |
+| Selected **with** focus | #CCE8FF + 1 px outline #0078D4 | #505050 + outline #C3C3C3 (round2/G) |
+| Selected **without** focus | #CCE8FF + #0078D4 (round 1 measured it only once; INFERIDO the same) | #333333, **no** outline (round2/G) |
+| Hover | #E5F3FF | #4D4D4D (INFERIDO: the list's dark hover was not measured; it is the main window's) |
+| Command bar / strip | #F5F6F7 / #FFFFFF | #202020 / #191919 (INFERIDO the dark hairline #2B2B2B and the field border #3A3A3A) |
 
-Implementação: `FdStyle` (QProxyStyle em volta de `ExplorerContentStyle`) pinta a plaquinha do diálogo antes e tira `State_Selected/MouseOver/HasFocus` do que o estilo do app
-vê (o do app usa os tokens da janela principal, que diferem: borda preta no item corrente). Efeito colateral: as colunas Data/Tipo/Tamanho de uma linha selecionada ficam com a tinta
-secundária (cinza), não preta/branca (INFERIDO aceitável: contraste ≥ 4,5:1 nos dois temas). Tema vivo: `PaletteChange` → uma volta do laço de eventos depois, folha primeiro e paleta depois
-(`liveThemeSwitchEqualsAWindowOpenedAfterIt`). `ExplorerFd::Environment::darkTheme` **não** é lido (o estilo do app decide pela paleta; um só critério).
+Implementation: `FdStyle` (a QProxyStyle around `ExplorerContentStyle`) paints the dialog's small plate first and strips `State_Selected/MouseOver/HasFocus` from what the app's style
+sees (the app's uses the main window's tokens, which differ: black border on the current item). Side effect: the Date/Type/Size columns of a selected row get the
+secondary (grey) ink, not black/white (INFERIDO acceptable: contrast ≥ 4.5:1 in both themes). Live theme: `PaletteChange` → one event-loop turn later, stylesheet first and palette afterwards
+(`liveThemeSwitchEqualsAWindowOpenedAfterIt`). `ExplorerFd::Environment::darkTheme` is **not** read (the app's style decides from the palette; a single criterion).
 
-## 4. Painel de navegação: MEDIDO x escolha
+## 4. Navigation pane: MEDIDO × choice
 
-Medido (round2/D, ordem do Windows): `Início, Galeria, OneDrive, Área de Trabalho, Downloads, Documentos, Imagens, Músicas, Vídeos` (fixado), pastas recentes,
-separador, `Este Computador ▾ (unidades)`, `Rede`; **a árvore abre rolada até `Vídeos`** (os 8 itens de cima ficam acima da área visível).
+Measured (round2/D, Windows order): `Início` (Home), `Galeria` (Gallery), `OneDrive`, `Área de Trabalho` (Desktop), `Downloads`, `Documentos` (Documents), `Imagens` (Pictures), `Músicas` (Music), `Vídeos` (Videos) (pinned), recent folders,
+separator, `Este Computador ▾ (unidades)` (This PC ▾ (drives)), `Rede` (Network); **the tree opens scrolled down to `Vídeos`** (the 8 items above are above the visible area).
 
-Escolha (o que existe em Linux, vindo do `PlacesModel` do app, sem alteração):
-- `Início` → vira a **pasta pessoal** (o Início do app é uma página `home:///`; no diálogo só há pastas). ESCOLHA.
-- `Galeria`, `OneDrive`: **não existem** em Linux, não são inventados.
-- `Área de Trabalho, Downloads, Documentos, Imagens, Músicas, Vídeos`: as pastas XDG que existirem (mesma lista do app). Favoritos do usuário (`gtk-3.0/bookmarks`) aparecem como no app.
-- `Lixeira`: aparece (lugar do app), mas a Lixeira é `trash:///` (virtual): **clicar não navega** na fase 1. `Rede` (`network:///`): idem (sem remotos na fase 1).
-- `Este Computador` → navega para **`/`** (não há página de unidades no diálogo; INFERIDO). Unidades montadas navegam normalmente; as não montadas montam (fluxo do libfm).
-- Rolagem inicial até `Vídeos`: feita só quando a faixa de rolagem deixa a linha **exatamente** no topo (um valor limitado cortaria uma linha ao meio); com poucos itens a árvore fica no topo.
-  Divisor arrastável e largura mínima: NÃO MEDIDOS, não feitos.
+Choice (what exists on Linux, coming from the app's `PlacesModel`, unchanged):
+- `Início` → becomes the **home folder** (the app's Home is a `home:///` page; in the dialog there are only folders). ESCOLHA.
+- `Galeria`, `OneDrive`: **do not exist** on Linux, are not invented.
+- `Área de Trabalho, Downloads, Documentos, Imagens, Músicas, Vídeos`: the XDG folders that exist (same list as the app). User bookmarks (`gtk-3.0/bookmarks`) appear as in the app.
+- `Lixeira` (Trash): appears (an app place), but the Trash is `trash:///` (virtual): **clicking does not navigate** in phase 1. `Rede` (`network:///`): same (no remotes in phase 1).
+- `Este Computador` → navigates to **`/`** (there is no drives page in the dialog; INFERIDO). Mounted drives navigate normally; unmounted ones mount (libfm flow).
+- Initial scroll to `Vídeos`: done only when the scroll range leaves the row **exactly** at the top (a clamped value would cut a row in half); with few items the tree stays at the top.
+  Draggable divider and minimum width: NOT MEASURED, not done.
 
-## 5. Barra de endereço e botões (MEDIDO round2/E)
+## 5. Address bar and buttons (MEDIDO round2/E)
 
-Tooltips exatos: `Voltar para <pasta anterior> (Alt + Seta para a Esquerda)` (sem histórico: `Voltar (Alt + Seta para a Esquerda)`, INFERIDO),
-`Avançar (Alt + Seta para a Direita)`, `Locais recentes`, `Até "<pasta pai>" (Alt + Seta para Cima)` (na raiz: `Subir (Alt + Seta para Cima)`, INFERIDO).
-Voltar começa **desabilitado** (MEDIDO). Nomes de pasta passam por `explorerSafeText` e o tooltip é mostrado como **texto escapado** (`Qt::convertFromPlainText`): `<b>x&amp;` nunca vira HTML.
-`Locais recentes` abre uma lista (histórico para trás e para frente, a mais recente primeiro; `&` duplicado para não virar mnemônico).
-Clique na área vazia / **F4** → edição com o caminho todo selecionado (MEDIDO). **Ctrl+L e Alt+D não fazem nada** no Windows (MEDIDO) e aqui também não. Esc fecha a edição (do `PathBar`).
-Alt+←/→/↑ valem em todo o conjunto (atalhos do widget); Backspace na lista = pasta pai (round 1); F2 renomeia; Delete → Lixeira (`ExplorerFilePrompts::trashFiles`, com confirmação); F5 recarrega;
-Ctrl+E vai à pesquisa. O texto digitado + Enter é reportado em `currentPathEdited(text)` e a vista navega se for pasta local; o rodapé (FD-2c) decide o resto (erros, arquivo, curinga).
+Exact tooltips: `Voltar para <pasta anterior> (Alt + Seta para a Esquerda)` (Back to <previous folder> (Alt + Left arrow); with no history: `Voltar (Alt + Seta para a Esquerda)`, INFERIDO),
+`Avançar (Alt + Seta para a Direita)` (Forward (Alt + Right arrow)), `Locais recentes` (Recent locations), `Até "<pasta pai>" (Alt + Seta para Cima)` (Up to "<parent folder>" (Alt + Up arrow); at the root: `Subir (Alt + Seta para Cima)`, INFERIDO).
+Back starts **disabled** (MEDIDO). Folder names go through `explorerSafeText` and the tooltip is shown as **escaped text** (`Qt::convertFromPlainText`): `<b>x&amp;` never becomes HTML.
+`Locais recentes` opens a list (history backwards and forwards, most recent first; `&` doubled so it does not become a mnemonic).
+Click on the empty area / **F4** → editing with the whole path selected (MEDIDO). **Ctrl+L and Alt+D do nothing** in Windows (MEDIDO) and here too. Esc closes the editing (from `PathBar`).
+Alt+←/→/↑ apply across the whole set (widget shortcuts); Backspace in the list = parent folder (round 1); F2 renames; Delete → Trash (`ExplorerFilePrompts::trashFiles`, with confirmation); F5 reloads;
+Ctrl+E goes to the search. The typed text + Enter is reported in `currentPathEdited(text)` and the view navigates if it is a local folder; the footer (FD-2c) decides the rest (errors, file, wildcard).
 
-## 6. Pesquisa (MEDIDO parcial)
+## 6. Search (partially MEDIDO)
 
-Caixa 204x36, dica `Pesquisar em <pasta>`, lupa à direita, ✕ ao digitar. **Fase 1: filtra a pasta atual por substring, sem diferenciar maiúsculas, SEM recursão** (o Windows usa o Windows Search; a busca
-recursiva custa tempo e vaza para subpastas que o usuário não abriu: §6 do projeto). Digitação com *debounce* de 150 ms (um passo O(n) por pausa, nunca um por tecla). A pesquisa é
-**da pasta**: navegar a limpa. Sem resultado: **"Nenhum item corresponde à pesquisa."** (MEDIDO). Pasta vazia: **"Esta pasta está vazia."** (INFERIDO: a medida se perdeu na VM, round2/E).
-Sem permissão: **"Você não tem permissão para acessar esta pasta."** (INFERIDO). Caminho inexistente: **"O caminho não existe."** (MEDIDO, a mesma frase das caixas de erro).
+204x36 box, hint `Pesquisar em <pasta>`, magnifier on the right, ✕ when typing. **Phase 1: filters the current folder by substring, case-insensitive, NO recursion** (Windows uses Windows Search; recursive
+search costs time and leaks into subfolders the user did not open: §6 of the project). Typing with a 150 ms *debounce* (one O(n) pass per pause, never one per key). The search is
+**per folder**: navigating clears it. No result: **"Nenhum item corresponde à pesquisa."** (No item matches the search.) (MEDIDO). Empty folder: **"Esta pasta está vazia."** (This folder is empty.) (INFERIDO: the measurement was lost in the VM, round2/E).
+No permission: **"Você não tem permissão para acessar esta pasta."** (You do not have permission to access this folder.) (INFERIDO). Nonexistent path: **"O caminho não existe."** (The path does not exist.) (MEDIDO, the same sentence as the error boxes).
 
-## 7. Organizar ▾ (MEDIDO round2/A): 13 itens, ordem e estados
+## 7. Organizar ▾ (Organize) (MEDIDO round2/A): 13 items, order and states
 
-Ordem: Recortar, Copiar, Colar, Desfazer, Refazer, —, Selecionar tudo, —, Layout ▸, Opções, —, Excluir, Renomear, Remover propriedades, Propriedades, —, Fechar.
+Order: Recortar (Cut), Copiar (Copy), Colar (Paste), Desfazer (Undo), Refazer (Redo), —, Selecionar tudo (Select all), —, Layout ▸, Opções (Options), —, Excluir (Delete), Renomear (Rename), Remover propriedades (Remove properties), Propriedades (Properties), —, Fechar (Close).
 
-| Item | nada | arquivo | pasta | Observação |
+| Item | none | file | folder | Note |
 |---|---|---|---|---|
-| Recortar / Copiar | 0 / 0 | 1 / 1 | 1 / 1 | área de transferência do libfm (`cutFilesToClipboard`); Recortar 0 em diálogo somente leitura |
-| Colar | 0 | 0 | 0 | MEDIDO sempre 0 (área de transferência vazia); aqui 1 só se houver URLs na área de transferência e o diálogo não for somente leitura |
-| Desfazer / Refazer | 0 | 0 | 0 | MEDIDO, sem pilha de desfazer |
-| Selecionar tudo | 0 | 0 | 0 | MEDIDO 0 (incerto); **divergência**: 1 quando o diálogo é de múltipla seleção e há itens |
-| Layout ▸ | 1 | 1 | 1 | submenu só com "Painel de navegação" (liga/desliga); Painel de detalhes/visualização: NÃO FEITO |
-| Opções | 0 | 0 | 0 | MEDIDO |
-| Excluir / Renomear | 0 | 1 | 1 | 0 em somente leitura |
-| Remover propriedades | 0 | 1 (MEDIDO) | 0 | **divergência: sempre 0** (não há gravador de propriedades) |
-| Propriedades | 1 | 1 | 1 | `showExplorerProperties` (diálogo do app); sem seleção, a pasta atual |
-| Fechar | 0 | 0 | 0 | MEDIDO |
+| Recortar / Copiar | 0 / 0 | 1 / 1 | 1 / 1 | libfm clipboard (`cutFilesToClipboard`); Recortar 0 in a read-only dialog |
+| Colar | 0 | 0 | 0 | MEASURED always 0 (empty clipboard); here 1 only if there are URLs on the clipboard and the dialog is not read-only |
+| Desfazer / Refazer | 0 | 0 | 0 | MEASURED, no undo stack |
+| Selecionar tudo | 0 | 0 | 0 | MEASURED 0 (uncertain); **divergence**: 1 when the dialog is multi-selection and there are items |
+| Layout ▸ | 1 | 1 | 1 | submenu with only "Painel de navegação" (Navigation pane) (toggle); Details/Preview pane: NÃO FEITO |
+| Opções | 0 | 0 | 0 | MEASURED |
+| Excluir / Renomear | 0 | 1 | 1 | 0 when read-only |
+| Remover propriedades | 0 | 1 (MEASURED) | 0 | **divergence: always 0** (there is no property writer) |
+| Propriedades | 1 | 1 | 1 | `showExplorerProperties` (the app's dialog); with no selection, the current folder |
+| Fechar | 0 | 0 | 0 | MEASURED |
 
-Os estados são recalculados em `aboutToShow`. Teste: `organizeMenuHasTheMeasuredItemsInOrderAndStates` (linha de estados `0000010010` / `1100011110`).
+The states are recalculated in `aboutToShow`. Test: `organizeMenuHasTheMeasuredItemsInOrderAndStates` (states row `0000010010` / `1100011110`).
 
-## 8. Nova pasta (MEDIDO round2/G)
+## 8. New folder (MEDIDO round2/G)
 
-Cria `Nova pasta` (se existir: `Nova pasta (2)`, `(3)`… — a forma numerada é a do Windows, INFERIDA para o texto), seleciona e abre a edição em linha com **o nome todo selecionado**; Enter confirma o texto
-digitado (renomeia no disco). Desabilitado e sem efeito em diálogo somente leitura, em lugar remoto e fora de pasta local. Ctrl+Shift+N **não** faz nada (MEDIDO, round2/F).
+Creates `Nova pasta` (if it exists: `Nova pasta (2)`, `(3)`… — the numbered form is Windows', INFERIDA for the text), selects it and opens inline editing with **the whole name selected**; Enter confirms the typed text
+(renames on disk). Disabled and without effect in a read-only dialog, in a remote location and outside a local folder. Ctrl+Shift+N does **not** do anything (MEDIDO, round2/F).
 
-## 9. Segurança e desempenho (§6 do projeto)
+## 9. Safety and performance (§6 of the project)
 
-| Regra | Como | Teste (RED por mutação visto) |
+| Rule | How | Test (RED by mutation seen) |
 |---|---|---|
-| Sem DnD (saída e entrada) | `dragEnabled/acceptDrops` falsos na lista e no painel, `NoDragDrop`; `childDrag*Event` ignoram | `noContextMenuNoDragNoLauncher` (muta `dnd`/`dnd2`: falha em `!dragEnabled()`) |
-| Sem menu de contexto | `contextMenuEvent` aceita e não faz nada; `onFileClicked` só trata `ActivatedClick`; painel `PreventContextMenu` | `noContextMenu…` e `navigationPane…` (muta `ctxview`, `navctx`: falham) |
-| Nomes hostis | `explorerSafeText` + tooltip escapado + `&` duplicado nos menus; o valor devolvido é sempre o caminho real | `tooltipsWithHostileNamesAreShownAsPlainText` (muta `tips`) |
-| Remotos | `isRemote()` (`Environment::isRemoteMount`, senão `CrumbIO::isRemoteMountCached`, que nunca lê /proc nem bloqueia) recusa navegar, criar pasta e colar | `remotePlacesAreRefusedWithoutTouchingThem`, `newFolderRefuses…` (muta `remote`) |
-| Pasta que trava | nenhuma E/S na thread da GUI: a listagem é do libfm em thread de trabalho; o teste define `g_file_query_info` (3,5 s de vigia) e exige 0 chamadas na GUI e 30+ batidas de 10 ms em 1 s | `aFolderThatDoesNotAnswerNeverBlocksTheGuiThread` (muta `gui`: 1 chamada na GUI) |
-| 50 000 itens | sem miniaturas; `uniformRowHeights`; filtro O(n) com *debounce*; medido por **tempo de CPU da thread** (`CLOCK_THREAD_CPUTIME_ID`) | `fiftyThousandFilesDoNotFreezeTheGuiThread` (Debug -O0, máquina carregada: carga 790-1350 ms de CPU **no total**, fatia mais longa da GUI 13-43 ms, 5 teclas de filtro 42-75 ms; limites do teste: fatia < 2500 ms, filtro < 6000 ms; muta `uniform`: fatia 2933 ms, falha) |
+| No DnD (out and in) | `dragEnabled/acceptDrops` false on the list and the pane, `NoDragDrop`; `childDrag*Event` ignore | `noContextMenuNoDragNoLauncher` (mutates `dnd`/`dnd2`: fails at `!dragEnabled()`) |
+| No context menu | `contextMenuEvent` accepts and does nothing; `onFileClicked` only handles `ActivatedClick`; pane `PreventContextMenu` | `noContextMenu…` and `navigationPane…` (mutates `ctxview`, `navctx`: they fail) |
+| Hostile names | `explorerSafeText` + escaped tooltip + doubled `&` in menus; the returned value is always the real path | `tooltipsWithHostileNamesAreShownAsPlainText` (mutates `tips`) |
+| Remotes | `isRemote()` (`Environment::isRemoteMount`, otherwise `CrumbIO::isRemoteMountCached`, which never reads /proc nor blocks) refuses to navigate, create a folder and paste | `remotePlacesAreRefusedWithoutTouchingThem`, `newFolderRefuses…` (mutates `remote`) |
+| Folder that hangs | no I/O on the GUI thread: the listing is libfm's on a worker thread; the test defines `g_file_query_info` (3.5 s watchdog) and requires 0 calls on the GUI and 30+ 10 ms beats in 1 s | `aFolderThatDoesNotAnswerNeverBlocksTheGuiThread` (mutates `gui`: 1 call on the GUI) |
+| 50,000 items | no thumbnails; `uniformRowHeights`; O(n) filter with *debounce*; measured by **thread CPU time** (`CLOCK_THREAD_CPUTIME_ID`) | `fiftyThousandFilesDoNotFreezeTheGuiThread` (Debug -O0, loaded machine: load 790-1350 ms of CPU **in total**, longest GUI slice 13-43 ms, 5 filter keystrokes 42-75 ms; test limits: slice < 2500 ms, filter < 6000 ms; mutates `uniform`: slice 2933 ms, fails) |
 
-**`mkdir(2)` na thread da GUI** (Nova pasta) é a única E/S síncrona nova: é uma pasta local que acabou de responder à listagem (a lista só mostra pastas locais e o `isRemote` já recusou as de FUSE/gvfs).
-Se a pasta travar justamente nesse instante a GUI espera; deixei assim por ser ação explícita do usuário (INCERTO se vale um *pthread* com prazo).
+**`mkdir(2)` on the GUI thread** (New folder) is the only new synchronous I/O: it is a local folder that has just answered the listing (the list only shows local folders and `isRemote` has already refused FUSE/gvfs ones).
+If the folder hangs at exactly that moment the GUI waits; I left it that way because it is an explicit user action (UNCERTAIN whether a *pthread* with a deadline is worth it).
 
-## 10. Divergências em relação à API congelada (§3.3)
+## 10. Divergences from the frozen API (§3.3)
 
-Só **adições** em `explorerfdparts.h` (nada mudou de assinatura): `ExplorerFdView::{setMode, useModel, setMultiSelection, dark, hoverRow, Key, keyCommand, itemActivated}`;
-em `ExplorerFdParts`: constantes de medida, `canGoBack/Forward/Up`, `goBack/goForward/goUp`, `backHistory`, `createNewFolder`, `setNavigationPaneVisible`, `emptyText`, `visibleNames`, `itemCount`, `isLoading`
-e os acessadores dos filhos (`pathBar`, `backButton`…, `organizeMenu`, `viewMenu`, `navTree`). `ExplorerFdParts` segue emitindo `activated/currentPathEdited/directoryChanged/selectionChanged`.
-`activated(path, true)` **também** faz a lista entrar na pasta (o dono pode reagir ao sinal).
-`tests/filedialog/CMakeLists.txt`: `ENABLE_EXPORTS ON` em `tst_fdparts` (o teste exporta `g_file_query_info`) e duas entradas CTest `fd-parts-dpr15` / `fd-parts-dpr2` logo abaixo de `fd-parts`.
-Strings novas: `QCoreApplication::translate("ExplorerFileDialog", "...")`, fonte em pt-BR (convenção dos diálogos do app); os `.ts` serão regenerados pelo FD-6.
+Only **additions** in `explorerfdparts.h` (no signature changed): `ExplorerFdView::{setMode, useModel, setMultiSelection, dark, hoverRow, Key, keyCommand, itemActivated}`;
+in `ExplorerFdParts`: measurement constants, `canGoBack/Forward/Up`, `goBack/goForward/goUp`, `backHistory`, `createNewFolder`, `setNavigationPaneVisible`, `emptyText`, `visibleNames`, `itemCount`, `isLoading`
+and the children's accessors (`pathBar`, `backButton`…, `organizeMenu`, `viewMenu`, `navTree`). `ExplorerFdParts` keeps emitting `activated/currentPathEdited/directoryChanged/selectionChanged`.
+`activated(path, true)` **also** makes the list enter the folder (the owner may react to the signal).
+`tests/filedialog/CMakeLists.txt`: `ENABLE_EXPORTS ON` on `tst_fdparts` (the test exports `g_file_query_info`) and two CTest entries `fd-parts-dpr15` / `fd-parts-dpr2` right below `fd-parts`.
+New strings: `QCoreApplication::translate("ExplorerFileDialog", "...")`, source in pt-BR (the app's dialog convention); the `.ts` files will be regenerated by FD-6.

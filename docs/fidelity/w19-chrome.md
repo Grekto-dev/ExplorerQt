@@ -1,70 +1,70 @@
-# Onda 19 — chrome da janela: menu avançado no canto, botão «···», ícones −15 %
+# Wave 19 — window chrome: advanced menu in the corner, "···" button, icons −15%
 
-Pedido do usuário (2026-11-28, verbatim, trechos): «temos que recriar o botão de configurações, porque o atual não parece nada com o do windows (…) vamos mover o menu avançado
-para o canto superior esquerdo, ao lado da primeira aba. vamos deixar como no chrome — deixei duas imagens de referência (…) (com hover e sem hover). também diminui em 15 % os
-ícones em anexo.» Anexos: `.state/p8/w19-in/ref-menu-{sem-hover,hover-azul}.png`, `ref-icones-barra-comandos.png` (recortar, copiar, colar, renomear, compartilhar, excluir).
+User request (2026-11-28, verbatim, excerpts; originally in Portuguese): "we have to recreate the settings button, because the current one looks nothing like the Windows one (…) let's move the advanced menu
+to the top-left corner, next to the first tab. let's make it like in Chrome — I left two reference images (…) (with hover and without hover). also reduce the attached icons
+by 15%." Attachments: `.state/p8/w19-in/ref-menu-{sem-hover,hover-azul}.png`, `ref-icones-barra-comandos.png` (cut, copy, paste, rename, share, delete).
 
-## A. «Menu avançado» ao lado da primeira aba (Chrome «pesquisar abas»)
+## A. "Menu avançado" (Advanced menu) next to the first tab (Chrome "search tabs")
 
-**Medido nas referências** (PIL, 347×84 px, 100 %): placa **28 × 28 px**, raio **8**, a 6 px da borda e a **6 px da primeira aba**; sem hover `#3c3c3c`, com hover **`#004b74`**
-(azul escuro); chevron para baixo `#d2e3fb` (pico), braços a 45°, 7 px de largura, ~1,7 px de traço, tinta de 8 × 5 px centrada na placa. As referências só existem no escuro.
+**Measured on the references** (PIL, 347×84 px, 100%): plate **28 × 28 px**, radius **8**, 6 px from the edge and **6 px from the first tab**; without hover `#3c3c3c`, with hover **`#004b74`**
+(dark blue); downward chevron `#d2e3fb` (peak), arms at 45°, 7 px wide, ~1.7 px stroke, ink of 8 × 5 px centred on the plate. The references only exist in dark.
 
-| | antes (onda 11) | agora |
+| | before (wave 11) | now |
 |---|---|---|
-| onde | linha do endereço, à direita da pesquisa, botão 40 × 40, glifo 34 px | faixa de título, **antes da 1ª aba**, placa 28 × 28 em (8, 8) da faixa (centrada no corpo de 31 px da aba), 6 px até a aba |
-| pesquisa | 205 px | **253 px** de volta (a linha do endereço terminou como antes da onda 11: 8 + 3 de margem à borda = 11 px) |
-| menu | os mesmos 7 itens, ancorado pelo canto direito | **os mesmos itens**, abre **abaixo** do botão, borda esquerda = borda esquerda do botão |
-| ordem de Tab | pesquisa → chevron | o chevron é a **primeira** parada (depois da barra de comandos o ciclo volta a ele) |
+| where | address row, to the right of the search, 40 × 40 button, 34 px glyph | title strip, **before the 1st tab**, 28 × 28 plate at (8, 8) of the strip (centred on the tab's 31 px body), 6 px to the tab |
+| search | 205 px | **253 px** again (the address row ended up as before wave 11: 8 + 3 margin to the edge = 11 px) |
+| menu | the same 7 items, anchored by the right corner | **the same items**, opens **below** the button, left edge = the button's left edge |
+| Tab order | search → chevron | the chevron is the **first** stop (after the command bar the cycle returns to it) |
 
-Implementação: `TabMenuButton` (`pcmanfm/explorerchrome.cpp`, desenhado à mão: placa + chevron vetorial em px lógicos, então escala com o DPR), `TitleBar::setLeadingButton`;
-cores/medidas em `ExplorerTokens::tabMenu()` / `kTabMenu*` (`explorertokens.h`). A barra de abas reserva 28 + 6 px à esquerda (o resto da faixa — arrastar, duplo clique, «+»,
-rolagem, fechar — não mudou; as abas começam em x = 42 em vez de 8).
+Implementation: `TabMenuButton` (`pcmanfm/explorerchrome.cpp`, hand-drawn: plate + vector chevron in logical px, so it scales with the DPR), `TitleBar::setLeadingButton`;
+colours/measurements in `ExplorerTokens::tabMenu()` / `kTabMenu*` (`explorertokens.h`). The tab bar reserves 28 + 6 px on the left (the rest of the strip — drag, double click, "+",
+scrolling, close — did not change; the tabs start at x = 42 instead of 8).
 
-**Tema claro (derivado, sem referência):** placa `#b9cddc` (um passo mais escura que a faixa `#ccdeeb`), hover `#a8c7fa` (azul claro, equivalente do azul escuro), pressionado/menu
-aberto `#8fb4f0`, chevron `#1b1b1b` (placa normal) e `#041e49` (hover). Contraste do glifo (WCAG, no teste): normal ≥ 3:1 (≈ 8:1), hover ≥ 3:1 (≈ 9:1), pressionado ≥ 3:1.
-**Escuro:** normal `#3c3c3c`, hover `#004b74`, pressionado `#003a5c` (derivado), chevron `#d2e3fb`.
-**Foco por teclado:** anel de 2 px (`#60cdff` escuro / `#0067c0` claro, ≥ 3:1 contra a placa e a faixa), só para foco de Tab/atalho (não para clique). Tooltip e nome acessível
-«Menu avançado» (iguais). Não havia acelerador Alt+… para o menu (o texto não tinha `&`), nada foi acrescentado. O item «Preferências» e o menu em si não foram tocados.
+**Light theme (derived, no reference):** plate `#b9cddc` (one step darker than the strip `#ccdeeb`), hover `#a8c7fa` (light blue, the equivalent of the dark blue), pressed/menu
+open `#8fb4f0`, chevron `#1b1b1b` (normal plate) and `#041e49` (hover). Glyph contrast (WCAG, in the test): normal ≥ 3:1 (≈ 8:1), hover ≥ 3:1 (≈ 9:1), pressed ≥ 3:1.
+**Dark:** normal `#3c3c3c`, hover `#004b74`, pressed `#003a5c` (derived), chevron `#d2e3fb`.
+**Keyboard focus:** 2 px ring (`#60cdff` dark / `#0067c0` light, ≥ 3:1 against the plate and the strip), only for Tab/shortcut focus (not for click). Tooltip and accessible name
+"Menu avançado" (Advanced menu) (identical). There was no Alt+… accelerator for the menu (the text had no `&`); none was added. The "Preferências" (Preferences) item and the menu itself were not touched.
 
-Janela estreita (760 px, 7 abas): o botão não some nem sobrepõe abas, «+» nem botões de legenda (teste). **Testes de propósito trocados** (fixavam a posição antiga):
-`advancedChevronSitsRightOfTheSearchOnTheAddressRow`, `advancedMenuIsAnchoredByItsRightCorner`, `tabGoesFromTheSearchFieldToTheChevron` (tests/bars) e, em tests/chrome, a
-pesquisa 205 → 253 px / fim em 1044 → 1092, a sonda de cor da aba ativa (x 30 → 64, agora há o botão antes) e `advancedChevronPointsDownAsTheMirrorOfTheOldUpChevron` (o botão não tem mais
-ícone: o vértice do chevron continua abaixo dos braços, medido por pixels). §L de `bars-alignment.md` fica como história.
+Narrow window (760 px, 7 tabs): the button neither disappears nor overlaps tabs, "+" or caption buttons (test). **Tests deliberately replaced** (they pinned the old position):
+`advancedChevronSitsRightOfTheSearchOnTheAddressRow`, `advancedMenuIsAnchoredByItsRightCorner`, `tabGoesFromTheSearchFieldToTheChevron` (tests/bars) and, in tests/chrome, the
+search 205 → 253 px / end 1044 → 1092, the active-tab colour probe (x 30 → 64, there is now the button before it) and `advancedChevronPointsDownAsTheMirrorOfTheOldUpChevron` (the button no longer has an
+icon: the chevron's vertex is still below the arms, measured by pixels). §L of `bars-alignment.md` stays as history.
 
-## B. «···» (Ver mais) — o que foi assumido como «botão de configurações»
+## B. "···" (See more) — what was assumed to be the "settings button"
 
-O app não tem um botão com engrenagem. O único controle de «configurações» da barra é o **«···»** do fim da barra de comandos, cujo menu termina em **Opções** (engrenagem). Foi o que
-se recriou. Medido na VM do Windows 11 (build 26300, 96 dpi, escuro, página Início; `.state/p8/w19-ref/settings-btn/`, `RESUMO.md`/`MANIFEST.md`):
+The app has no button with a gear. The only "settings" control on the bar is the **"···"** at the end of the command bar, whose menu ends in **Opções** (Options) (gear). That is what was
+recreated. Measured in the Windows 11 VM (build 26300, 96 dpi, dark, Home page; `.state/p8/w19-ref/settings-btn/`, `RESUMO.md`/`MANIFEST.md`):
 
-| | Windows | app antes | app agora |
+| | Windows | app before | app now |
 |---|---|---|---|
-| placa | 40 × 36, raio 4 | 42 × 36 | **40 × 36** |
-| hover / pressionado (escuro) | `#272727` / `#222222` (barra `#191919`) | `#323232` / `#3a3a3a` | `#272727` / `#222222` |
-| hover / pressionado (claro) | `#f6f6f6` / `#f9f9f9` (frames anteriores) | idem | idem |
-| pontos | 3, diâmetro **3,1 px**, passo **6,23 px**, centro 0,74 px abaixo do centro da placa, `#ffffff` (escuro) / `#1b1b1b` (claro) | 2 px, passo 5,8 | medidas do Windows (`MoreDotsIcon`) |
-| tooltip | «Ver mais» | «Mais» | «Ver mais» (`tr()`, en «See more») |
+| plate | 40 × 36, radius 4 | 42 × 36 | **40 × 36** |
+| hover / pressed (dark) | `#272727` / `#222222` (bar `#191919`) | `#323232` / `#3a3a3a` | `#272727` / `#222222` |
+| hover / pressed (light) | `#f6f6f6` / `#f9f9f9` (previous frames) | same | same |
+| dots | 3, diameter **3.1 px**, pitch **6.23 px**, centre 0.74 px below the plate's centre, `#ffffff` (dark) / `#1b1b1b` (light) | 2 px, pitch 5.8 | Windows measurements (`MoreDotsIcon`) |
+| tooltip | "Ver mais" (See more) | "Mais" (More) | "Ver mais" (`tr()`, en "See more") |
 
-Os pontos têm o tamanho final (não passam pelos −15 %, ver C). O menu continua o mesmo (Selecionar tudo / Limpar seleção / Inverter seleção, Propriedades, Opções; com seleção também
-Compactar, Fixar…, Copiar caminho): comparado lado a lado com o do Windows (escuro), linhas de 32 px, separador de 9 px, raio e fundo coincidem; os glifos de menu do app são mais finos
-(arte do tema, não alterada). **Não medido na VM:** foco por teclado do «···» (o anel genérico do app, 1 px acento), pressionado claro, menu claro. Obs. para a coordenação: os
-`cmdHover`/`cmdPressed` **escuros** dos demais botões da barra (`#323232`/`#3a3a3a`) divergem do Windows (`#272727`/`#222222` também em «Detalhes», frame `det-dark-hover`); só o «···» foi
-corrigido (escopo do pedido).
+The dots have their final size (they do not go through the −15%, see C). The menu stays the same (Selecionar tudo / Limpar seleção / Inverter seleção (Select all / Clear selection / Invert selection), Propriedades (Properties), Opções (Options); with a selection also
+Compactar (Compress), Fixar… (Pin…), Copiar caminho (Copy path)): compared side by side with the Windows one (dark), 32 px rows, 9 px separator, radius and background match; the app's menu glyphs are thinner
+(theme art, not changed). **Not measured in the VM:** keyboard focus of the "···" (the app's generic ring, 1 px accent), light pressed, light menu. Note for the coordination: the
+**dark** `cmdHover`/`cmdPressed` of the other buttons on the bar (`#323232`/`#3a3a3a`) diverge from Windows (`#272727`/`#222222` also on "Detalhes" (Details), frame `det-dark-hover`); only the "···" was
+fixed (scope of the request).
 
-## C. Ícones da barra de comandos −15 %
+## C. Command bar icons −15%
 
-`ExplorerTokens::kCommandGlyphScale = 0.85` (UMA constante: 16 → 13,6 no desenho de 16 unidades; caixa de 20 px → glifo de 17 px a 100 %, 26 a 150 %, 34 a 200 %). `ScaledGlyphIcon`
-envolve o ícone dos **botões** da barra (Novo, Recortar, Copiar, Colar, Renomear, Compartilhar, Excluir, Classificar, Visualizar, Detalhes), **acima** da decisão de camada
-(Hayden/redesenho/Fluent): o glifo é desenhado numa imagem da caixa em px de DISPOSITIVO, com tamanho inteiro em px de dispositivo e o mesmo centro (diferenças ímpares: piso, ≤ 0,5 px
-a 100 %), e copiado 1:1. Botão, espaçamento e rótulo não mudam (iconSize continua 20). As QActions mantêm o ícone cheio: **menus dropdown e de contexto não mudam** (teste). Setas de
-dropdown (indicador de menu) não são ícones e não mudaram. O «···» é exceção (B). Teste/override: propriedade `explorerCommandGlyphScale` (1,0 = tamanho antigo).
-`annotatedCommandInk` (tests/chrome, pixels da arte contra a medida do Windows a 100 %) passou a medir com a escala em 1,0 de propósito; a escala é afirmada em `tests/bars`.
+`ExplorerTokens::kCommandGlyphScale = 0.85` (ONE constant: 16 → 13.6 in the 16-unit drawing; 20 px box → 17 px glyph at 100%, 26 at 150%, 34 at 200%). `ScaledGlyphIcon`
+wraps the icon of the bar's **buttons** (New, Cut, Copy, Paste, Rename, Share, Delete, Sort, View, Details), **above** the layer decision
+(Hayden/redraw/Fluent): the glyph is drawn into an image of the box in DEVICE px, with an integer size in device px and the same centre (odd differences: floor, ≤ 0.5 px
+at 100%), and copied 1:1. Button, spacing and label do not change (iconSize stays 20). The QActions keep the full icon: **dropdown and context menus do not change** (test). Dropdown
+arrows (menu indicator) are not icons and did not change. The "···" is an exception (B). Test/override: property `explorerCommandGlyphScale` (1.0 = old size).
+`annotatedCommandInk` (tests/chrome, art pixels against the Windows measurement at 100%) now deliberately measures with the scale at 1.0; the scale is asserted in `tests/bars`.
 
-## Testes (RED → GREEN)
-`tests/bars`: `advancedButtonSitsBeforeTheFirstTabAtTheTopLeft` (claro/escuro × 760/900/1280/1920), `advancedButtonColoursGlyphAndFocusRing`, `advancedMenuOpensBelowTheButton`,
-`tabStartsAtTheAdvancedButton`, `titleStripKeepsDragNewTabAndMaximise`, `commandBarGlyphsAre85PercentOfTheOldSize`, `moreButtonMatchesTheWindowsMeasure`; DPR 1 / 1,5 / 2.
-Capturas de revisão: slot `captureWave19Evidence` (`W19_SHOTS_DIR`).
+## Tests (RED → GREEN)
+`tests/bars`: `advancedButtonSitsBeforeTheFirstTabAtTheTopLeft` (light/dark × 760/900/1280/1920), `advancedButtonColoursGlyphAndFocusRing`, `advancedMenuOpensBelowTheButton`,
+`tabStartsAtTheAdvancedButton`, `titleStripKeepsDragNewTabAndMaximise`, `commandBarGlyphsAre85PercentOfTheOldSize`, `moreButtonMatchesTheWindowsMeasure`; DPR 1 / 1.5 / 2.
+Review captures: slot `captureWave19Evidence` (`W19_SHOTS_DIR`).
 
-## Atualização da integração (w19-int)
-Os fills **escuros** de hover/pressionado dos demais botões da barra de comandos foram conferidos nos recortes da VM (`.state/p8/ref/crops/cmdbar-hover-{classificar,visualizar,mais}-dark.png`, `det-btn-dark-{hover,pressed}.png`):
-cor dominante do hover **(39,39,39) = `#272727`** e do pressionado **(34,34,34) = `#222222`** em TODOS (Classificar, Visualizar, Mais, Detalhes), iguais ao «···». `ExplorerTokens::kDark.cmdHover/cmdPressed`
-passaram de `#323232`/`#3a3a3a` para `#272727`/`#222222` (teste `darkCommandHoverAndPressedAreTheWindowsOnes`). O claro (`#f6f6f6`/`#f9f9f9`) já era o medido.
+## Integration update (w19-int)
+The **dark** hover/pressed fills of the other command bar buttons were checked against the VM crops (`.state/p8/ref/crops/cmdbar-hover-{classificar,visualizar,mais}-dark.png`, `det-btn-dark-{hover,pressed}.png`):
+dominant hover colour **(39,39,39) = `#272727`** and pressed colour **(34,34,34) = `#222222`** on ALL of them (Classificar (Sort), Visualizar (View), Mais (More), Detalhes (Details)), equal to the "···". `ExplorerTokens::kDark.cmdHover/cmdPressed`
+went from `#323232`/`#3a3a3a` to `#272727`/`#222222` (test `darkCommandHoverAndPressedAreTheWindowsOnes`). The light one (`#f6f6f6`/`#f9f9f9`) was already the measured one.
