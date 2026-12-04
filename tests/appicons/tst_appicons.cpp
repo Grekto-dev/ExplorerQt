@@ -396,6 +396,54 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(px(decoration(proxy, u"a.txt"_s), 48) == makeIcon(48, fillOf(48), 3), 5000);
     }
 
+    // GIO answers a monitor on a directory that does not exist with a retry of inotify_add_watch every ~4 s for as long as the process lives (a wake-up
+    // of its main-context thread with nothing to do: measured as 0.3 wake-ups/s of an idle window). The private tree has two such places
+    // (XDG_DATA_HOME/applications and XDG_CONFIG_DIRS): they are waited for from their deepest existing ancestor, never monitored themselves.
+    void aMissingDirectoryIsWaitedForFromItsParentNotPolled() {
+        const QStringList dirs = ExplorerAppIcons::watchedDirsForTests();
+        QVERIFY(dirs.size() >= 2);
+        for(const QString& d : dirs) QVERIFY2(QFileInfo(d).isDir(), qPrintable(u"a monitor on a missing path: "_s + d));
+        const QStringList waiting = ExplorerAppIcons::waitingForTests();
+        QVERIFY2(waiting.contains(QDir::cleanPath(g_root + u"/data/applications"_s)), qPrintable(waiting.join(u' ')));
+        QVERIFY2(waiting.contains(QDir::cleanPath(g_root + u"/xdgconfig"_s)), qPrintable(waiting.join(u' ')));
+        QVERIFY(!QFileInfo::exists(g_root + u"/data/applications"_s));
+    }
+
+    // ...and when the waited-for directory appears, it is picked up by itself (the first application the user installs for himself): the choice of
+    // audio/mpeg names an application that exists nowhere yet, then the user's applications directory is created with it.
+    void aDirectoryThatAppearsLaterIsPickedUp() {
+        ExplorerAppIcons::resetForTests();
+        Fm::FolderModel model;
+        const auto folder = load(dir_, model);
+        ExplorerFolderProxy proxy;
+        proxy.setSourceModel(&model);
+        QTRY_COMPARE_WITH_TIMEOUT(proxy.rowCount(), 7, 10000);
+        const QStringList rest = {u"text/plain=fake-notepad.desktop"_s, u"video/mp4=fake-player.desktop"_s, u"image/png=fake-viewer.desktop"_s};
+        setMimeapps(rest + QStringList{u"audio/mpeg=fake-late.desktop"_s});
+        QTRY_VERIFY_WITH_TIMEOUT(px(decoration(proxy, u"a.txt"_s), 48) == makeIcon(48, fillOf(48), 3), 5000);
+        (void)decoration(proxy, u"e.mp3"_s);   // the type is asked for now: its answer (no application: the named one is not there) lands before the directory exists
+        QTest::qWait(300);
+        QTRY_COMPARE_WITH_TIMEOUT(ExplorerAppIcons::pendingForTests(), 0, 5000);
+        QTest::qWait(700);   // (and the batch of the change of choice, 400 ms after the write of mimeapps.list)
+        QTRY_COMPARE_WITH_TIMEOUT(ExplorerAppIcons::pendingForTests(), 0, 5000);
+        const QImage notepad = makeIcon(48, fillOf(48), 3);
+        QVERIFY(px(decoration(proxy, u"e.mp3"_s), 48) != notepad);   // the named application is not there: not its icon
+        QElapsedTimer clock;
+        clock.start();
+        QVERIFY(writeFile(g_root + u"/data/applications/fake-late.desktop"_s, desktopFile(u"Fake Late"_s, u"fake-notepad"_s, {u"audio/mpeg"_s}).toUtf8()));
+        QTRY_VERIFY_WITH_TIMEOUT(px(decoration(proxy, u"e.mp3"_s), 48) == notepad, 5000);
+        const qint64 latency = clock.elapsed();
+        qInfo() << "applications directory created -> the icon of e.mp3 changed after" << latency << "ms";
+        QVERIFY2(latency < 2500, qPrintable(u"%1 ms"_s.arg(latency)));
+        QVERIFY2(latency >= 300, qPrintable(u"%1 ms: the change must come from the watcher (coalesced 400 ms), not from an old batch"_s.arg(latency)));
+        QVERIFY(!ExplorerAppIcons::waitingForTests().contains(QDir::cleanPath(g_root + u"/data/applications"_s)));   // now watched itself
+        // leave the tree as the other slots expect it
+        QFile::remove(g_root + u"/data/applications/fake-late.desktop"_s);
+        QDir().rmdir(g_root + u"/data/applications"_s);
+        setMimeapps(rest + QStringList{u"audio/mpeg=fake-player.desktop"_s});
+        QTRY_VERIFY_WITH_TIMEOUT(px(decoration(proxy, u"e.mp3"_s), 48) == makeIcon(48, qRgb(250, 120, 0), 7), 5000);
+    }
+
     // One watcher set per process, shared GIO inotify: the number of inotify instances does not grow with windows or tabs.
     void noNewInotifyInstanceAndAFewWatches() {
         const int watches = ExplorerAppIcons::watchCountForTests();
