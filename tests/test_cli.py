@@ -322,14 +322,26 @@ class FileDialogCli(unittest.TestCase):
         self.assertEqual(self.lang(saved='en')['title'], 'Open')
         self.assertEqual(self.lang(saved='de', arguments=['save'])['title'], 'Speichern unter')
 
-    def test_without_a_saved_language_the_desktop_locale_decides(self):
-        got = self.lang(env={'LC_ALL': 'pt_BR.UTF-8', 'LANG': 'pt_BR.UTF-8'})
-        self.assertEqual((got['choice'], got['locale'], got['title']), ('system', 'pt_BR', 'Abrir'), got)
-        self.assertEqual(self.lang(env={'LC_ALL': 'de_DE.UTF-8'})['title'], 'Öffnen')
-        for locale in ('C.UTF-8', 'POSIX', 'xx_XX.UTF-8'):   # no language, or one without a catalogue: English, never a half-translated mix
+    def test_without_a_saved_language_the_dialog_is_english_whatever_the_desktop_locale(self):
+        # Owner's decision: English until the user chooses another language. A desktop in pt_BR / de_DE (LC_ALL, LANG, LANGUAGE) changes nothing here: the
+        # title, the locale Qt formats with and the GIO / libc messages of the process (g_dgettext "glib20") are all English.
+        for locale in ('pt_BR.UTF-8', 'de_DE.UTF-8', 'fr_FR.UTF-8', 'C.UTF-8', 'POSIX', 'xx_XX.UTF-8'):
             with self.subTest(locale=locale):
-                got = self.lang(env={'LC_ALL': locale, 'LANG': locale})
-                self.assertEqual((got['locale'], got['title']), ('en', 'Open'), got)
+                got = self.lang(env={'LC_ALL': locale, 'LANG': locale, 'LANGUAGE': locale.split('.')[0]})
+                self.assertEqual((got['choice'], got['locale'], got['title']), ('en', 'en', 'Open'), got)
+                self.assertTrue(got['qlocale'].startswith('en'), got)
+                self.assertEqual((got['messages'], got['glibMessage'], got['libcMessage']), ('C', "Error opening directory '%s': %s", 'Permission denied'), got)
+        self.assertEqual(self.lang(env={'LC_ALL': 'pt_BR.UTF-8'}, arguments=['save'])['title'], 'Save As')
+
+    def test_an_explicit_portuguese_choice_still_translates_the_dialog_and_the_gio_messages(self):
+        got = self.lang(saved='pt_BR', env={'LC_ALL': 'C.UTF-8', 'LANG': 'C.UTF-8'})
+        self.assertEqual((got['choice'], got['locale'], got['title']), ('pt_BR', 'pt_BR', 'Abrir'), got)
+        if subprocess.run(['locale', '-a'], text=True, capture_output=True).stdout.lower().count('pt_br.utf'):   # a machine that has the locale
+            self.assertTrue(got['messages'].startswith('pt_BR'), got)
+            self.assertNotEqual(got['libcMessage'], 'Permission denied', got)   # strerror() follows the chosen language too
+        # "system" is a choice too: it follows the desktop
+        got = self.lang(saved='system', env={'LC_ALL': 'pt_BR.UTF-8', 'LANG': 'pt_BR.UTF-8'})
+        self.assertEqual((got['choice'], got['locale'], got['title']), ('system', 'pt_BR', 'Abrir'), got)
 
     def test_the_environment_beats_the_saved_language_and_system_follows_the_desktop(self):
         self.assertEqual(self.lang(saved='pt_BR', env={'EXPLORERQT_LANG': 'de'})['title'], 'Öffnen')
@@ -345,7 +357,7 @@ class FileDialogCli(unittest.TestCase):
         self.assertEqual(self.lang(before=['--profile=work'])['title'], 'Öffnen')
         self.assertEqual(self.lang()['title'], 'Abrir')
         self.assertEqual(self.lang(before=['--profile', '../work'])['title'], 'Abrir')   # an unsafe name is the default profile, as in the app
-        self.assertEqual(self.lang(before=['--profile', 'missing'])['locale'], 'en')   # no file in that profile: nothing saved -> the desktop (C here)
+        self.assertEqual(self.lang(before=['--profile', 'missing'])['locale'], 'en')   # no file in that profile: nothing saved -> English
 
     def test_reading_the_language_writes_nothing_and_creates_nothing(self):
         before = self.tree(self.cfg['cfg'])

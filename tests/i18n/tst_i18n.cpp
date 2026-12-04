@@ -5,6 +5,7 @@
 #include "explorerattrdialog.h"
 #include "explorerattrjob.h"
 #include "explorerfiledialog.h"
+#include "explorerlanguage.h"
 #include "explorerportalpage.h"
 #include "preferencesdialog.h"
 #include "launcher.h"
@@ -25,6 +26,7 @@
 #include <QListWidget>
 #include <QTreeView>
 #include <gio/gio.h>
+#include <gio/gdesktopappinfo.h>
 #include <QAbstractItemModel>
 #include <QAbstractItemView>
 #include <QAction>
@@ -44,6 +46,9 @@
 #include <libfm-qt6/core/folderconfig.h>
 #include <functional>
 #include <memory>
+#include <cerrno>
+#include <clocale>
+#include <cstring>
 #include <unistd.h>
 
 namespace {
@@ -597,6 +602,73 @@ private Q_SLOTS:
         }
     }
 
+    // Phase 8 / w51: ENGLISH UNTIL THE USER CHOOSES. A desktop in pt_BR (LC_ALL, LANG, LANGUAGE) with no EXPLORERQT_LANG and no saved language gets an English
+    // app all the way down: Qt's locale, the GIO/libc messages (g_dgettext "glib20" follows LC_MESSAGES of the process), the name of a program in the Type
+    // column (the .desktop's Name, not its Name[pt_BR]) and the MIME descriptions (Qt's English comment, not shared-mime-info's translation). The real
+    // Application::init() runs in a child, as for the other languages. An EXPLICIT pt_BR (what the owner's profile has) still translates all of it.
+    void desktopLocaleDoesNotLeakIntoTheEnglishDefault() {
+        QTemporaryDir prefix; QVERIFY(prefix.isValid());
+        const QString share = prefix.filePath(QStringLiteral("share/explorerqt/translations"));
+        QVERIFY(QDir().mkpath(share));
+        QVERIFY(QDir().mkpath(prefix.filePath(QStringLiteral("bin"))));
+        const QString qtDir = QLibraryInfo::path(QLibraryInfo::TranslationsPath);
+        for(const QString& qm : QStringList{appQm() + QStringLiteral("/pcmanfm-qt_pt_BR.qm"), libfmQm() + QStringLiteral("/libfm-qt_pt_BR.qm"), qtDir + QStringLiteral("/qtbase_pt_BR.qm")})
+            if(QFileInfo::exists(qm)) QVERIFY(QFile::copy(qm, share + QLatin1Char('/') + QFileInfo(qm).fileName()));
+        const QString exe = prefix.filePath(QStringLiteral("bin/tst_i18n"));
+        QVERIFY(QFile::copy(QCoreApplication::applicationFilePath(), exe));
+        QFile::setPermissions(exe, QFile::permissions(QCoreApplication::applicationFilePath()));
+        QTemporaryDir home; QVERIFY(home.isValid());
+        QVERIFY(QDir().mkpath(home.filePath(QStringLiteral("apps"))));
+        const QString desktop = home.filePath(QStringLiteral("apps/w51probe.desktop"));
+        {
+            QFile f(desktop); QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write("[Desktop Entry]\nType=Application\nName=Probe Editor\nName[pt_BR]=Editor da Sonda\nName[pt]=Editor da Sonda\nExec=true\n");
+        }
+        const auto run = [&](const QString& explicitLang) {
+            QProcess child;
+            QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+            env.insert(QStringLiteral("LC_ALL"), QStringLiteral("pt_BR.UTF-8"));
+            env.insert(QStringLiteral("LANG"), QStringLiteral("pt_BR.UTF-8"));
+            env.insert(QStringLiteral("LANGUAGE"), QStringLiteral("pt_BR:pt"));
+            env.insert(QStringLiteral("QT_QPA_PLATFORM"), QStringLiteral("offscreen"));
+            env.insert(QStringLiteral("W51_DESKTOP"), desktop);
+            env.remove(QStringLiteral("EXPLORERQT_LANG"));   // the harness pins it to "system"; here nothing was chosen
+            if(!explicitLang.isEmpty()) env.insert(QStringLiteral("EXPLORERQT_LANG"), explicitLang);
+            child.setProcessEnvironment(env);
+            child.start(exe, {QStringLiteral("--i18n-english-probe")});
+            if(!child.waitForFinished(60000)) return QMap<QString, QString>();
+            QMap<QString, QString> out;
+            for(const QString& l : QString::fromUtf8(child.readAllStandardOutput()).split(QLatin1Char('\n'), Qt::SkipEmptyParts))
+                out.insert(l.section(QLatin1Char('='), 0, 0), l.section(QLatin1Char('='), 1));
+            return out;
+        };
+        // nothing chosen, desktop in Portuguese
+        const QMap<QString, QString> en = run(QString());
+        QVERIFY2(!en.isEmpty(), "the probe did not finish");
+        QVERIFY2(en.value(QStringLiteral("qlocale")).startsWith(QStringLiteral("en")), qPrintable(en.value(QStringLiteral("qlocale"))));
+        QCOMPARE(en.value(QStringLiteral("messages")), QStringLiteral("C"));                              // gettext of this process: English
+        QCOMPARE(en.value(QStringLiteral("glib.msg")), QStringLiteral("Error opening directory '%s': %s"));   // GIO's catalogue: the msgid itself
+        QCOMPARE(en.value(QStringLiteral("libc.eacces")), QStringLiteral("Permission denied"));        // not "Permissão negada"
+        QCOMPARE(en.value(QStringLiteral("app.name")), QStringLiteral("Probe Editor"));                 // the Type column's program name: the .desktop's own Name
+        QCOMPARE(en.value(QStringLiteral("mime")), QStringLiteral("Plain text document"));              // Qt's English comment of text/plain
+        QVERIFY2(!portugueseText().match(en.value(QStringLiteral("mime"))).hasMatch(), qPrintable(en.value(QStringLiteral("mime"))));
+        // the control: GLib itself, in this very environment, does answer in Portuguese (otherwise the lines above would prove nothing)
+        QCOMPARE(en.value(QStringLiteral("app.gname")), QStringLiteral("Editor da Sonda"));
+        // explicit Portuguese: everything follows it, as before
+        const QMap<QString, QString> pt = run(QStringLiteral("pt_BR"));
+        QVERIFY2(!pt.isEmpty(), "the probe (pt_BR) did not finish");
+        QCOMPARE(pt.value(QStringLiteral("qlocale")), QStringLiteral("pt_BR"));
+        QCOMPARE(pt.value(QStringLiteral("app.name")), QStringLiteral("Editor da Sonda"));
+        QCOMPARE(pt.value(QStringLiteral("mime")), pt.value(QStringLiteral("mime.gio")));                // GLib's text, whatever it is on this machine
+        if(std::setlocale(LC_ALL, "pt_BR.UTF-8")) {   // a machine with the pt_BR locale: the GIO messages are Portuguese too
+            QVERIFY2(pt.value(QStringLiteral("messages")).startsWith(QStringLiteral("pt_BR")), qPrintable(pt.value(QStringLiteral("messages"))));
+            QVERIFY2(pt.value(QStringLiteral("libc.eacces")) != QStringLiteral("Permission denied"), qPrintable(pt.value(QStringLiteral("libc.eacces"))));
+        }
+        // "system" is also a choice: the desktop's language
+        const QMap<QString, QString> sys = run(QStringLiteral("system"));
+        QCOMPARE(sys.value(QStringLiteral("qlocale")), QStringLiteral("pt_BR"));
+        QCOMPARE(sys.value(QStringLiteral("app.name")), QStringLiteral("Editor da Sonda"));
+    }
     // (d) the real Application::init() in a relocated prefix (bin/ + share/explorerqt/translations, as `cmake --install` lays it
     // out), run as a child process with the locale of each language: what the user sees, from libfm-qt's context menu to Qt's buttons.
     void realInitShowsEachLanguageEverywhere() {
@@ -957,6 +1029,25 @@ int main(int argc, char** argv) {
         line("app.sortbyname", plain(window.findChild<QAction*>(QStringLiteral("actionByFileName"))->text()));
         line("app.show", T("MainWindow", "Mostrar"));                         // a Portuguese source that no upstream catalogue (de, fr...) has
         line("app.recycling", T("ExplorerTransferDialog", "Reciclando"));      // and one of the dialogs
+        out.flush();
+        return 0;
+    }
+    if(app.arguments().contains(QStringLiteral("--i18n-english-probe"))) {  // child of desktopLocaleDoesNotLeakIntoTheEnglishDefault
+        QTextStream out(stdout);
+        out.setEncoding(QStringConverter::Utf8);
+        const auto line = [&](const char* key, const QString& value) { out << key << '=' << value << '\n'; };
+        line("qlocale", QLocale().name());
+        line("messages", PCManFM::ExplorerLanguage::messagesLocale());
+        line("glib.msg", QString::fromUtf8(g_dgettext("glib20", "Error opening directory '%s': %s")));
+        line("libc.eacces", QString::fromLocal8Bit(std::strerror(EACCES)));
+        GDesktopAppInfo* info = g_desktop_app_info_new_from_filename(qgetenv("W51_DESKTOP").constData());
+        line("app.name", info ? PCManFM::ExplorerLanguage::appName(G_APP_INFO(info)) : QStringLiteral("NO-APPINFO"));
+        line("app.gname", info ? QString::fromUtf8(g_app_info_get_name(G_APP_INFO(info))) : QStringLiteral("NO-APPINFO"));
+        char* desc = g_content_type_get_description("text/plain");
+        const QString gio = desc ? QString::fromUtf8(desc) : QString();
+        g_free(desc);
+        line("mime.gio", gio);
+        line("mime", PCManFM::ExplorerLanguage::mimeDescription(QStringLiteral("text/plain"), gio));
         out.flush();
         return 0;
     }

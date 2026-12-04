@@ -8,6 +8,8 @@
 #include <QString>
 #include <QStringList>
 
+typedef struct _GAppInfo GAppInfo;
+
 namespace PCManFM {
 namespace ExplorerLanguage {
 
@@ -28,6 +30,15 @@ QString effective(const QString& fileValue);
 // BEFORE --file-dialog), else "system" (the desktop locale; the caller falls back to English for C/POSIX or a locale without a catalogue).
 // READ ONLY: no Settings object, no profile directory, no file is created or written (a missing file is just "nothing saved").
 QString effectiveForDialog(const QStringList& arguments);
+// Points this process's gettext (GIO's own messages, strerror) at the language the app uses: C for English or a language without a locale on this machine,
+// the language's locale otherwise; "system" leaves the desktop's. Only the process, never the environment (the programs it starts keep the desktop's).
+void applyMessagesLocale(const QString& choice, const QString& locale);
+QString messagesLocale();   // setlocale(LC_MESSAGES, NULL)
+// GLib picks the language of the names it hands out (a program's Name[pt_BR], a type's "Documento de texto") from the ENVIRONMENT (LANGUAGE, LC_*, LANG),
+// which the app must not rewrite for the programs it starts. While the app speaks English these two give the English text instead: the .desktop's
+// unlocalised Name, and Qt's own English comment of the MIME type. Any other language keeps what GLib says.
+QString appName(GAppInfo* app);
+QString mimeDescription(const QString& mimeName, const QString& glibDescription);
 // The locale name the catalogues are looked up with: QLocale::system().name() for "system", the code itself otherwise.
 QString localeName(const QString& choice);
 // The "-p NAME" / "--profile NAME" / "--profile=NAME" of the command line, "default" when there is none.

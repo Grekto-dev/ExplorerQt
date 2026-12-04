@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerfileicon.h"
+#include "explorerlanguage.h"
 #include "explorerproperties.h"
 #include "explorerdatetime.h"
 #include "explorericons.h"
@@ -947,7 +948,7 @@ QFont propsFont() {
 
 QString kindText(const Fm::FileInfo& fi) {
     if(fi.isDir()) return QCoreApplication::translate("PCManFM::ExplorerProperties", "Pasta de arquivos");
-    QString desc = QString::fromUtf8(fi.mimeType() ? fi.mimeType()->desc() : "");
+    QString desc = fi.mimeType() ? ExplorerLanguage::mimeDescription(QString::fromUtf8(fi.mimeType()->name()), QString::fromUtf8(fi.mimeType()->desc())) : QString();
     if(desc.isEmpty()) desc = QCoreApplication::translate("PCManFM::ExplorerProperties", "Arquivo");
     const QString suffix = QFileInfo(fi.displayName()).suffix();
     return explorerSafeText(suffix.isEmpty() ? desc : QStringLiteral("%1 (.%2)").arg(desc, suffix.toLower()));   // the suffix comes from the file name

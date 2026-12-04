@@ -5,11 +5,16 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QLocale>
+#include <QMimeDatabase>
+#include <QMimeType>
 #include <QSettings>
 #include <QTranslator>
 #include <QtGlobal>
 #include <algorithm>
 #include <atomic>
+#include <clocale>
+
+#include <gio/gdesktopappinfo.h>
 
 #include "application.h"
 #include "settings.h"
@@ -106,7 +111,47 @@ QString effectiveForDialog(const QStringList& arguments) {
     const QString env = fromEnvironment();
     if(!env.isEmpty()) return env;
     const QString saved = readFromFile(Settings::profileDir(profileFromArguments(arguments), true) + QStringLiteral("/settings.conf"));
-    return saved.isEmpty() ? systemCode() : saved;
+    // English until the user chooses another language (also here: the dialog the portal opens must not follow LANG on its own); "system" is a choice.
+    return saved.isEmpty() ? englishCode() : saved;
+}
+
+void applyMessagesLocale(const QString& choice, const QString& locale) {
+    if(choice == systemCode()) return;   // the user asked for the desktop's language: gettext keeps following it
+    // GIO error texts (g_dgettext "glib20"), strerror() and friends are translated by the LC_MESSAGES of THIS process. Qt calls setlocale(LC_ALL, "") at
+    // start, so without this a desktop in pt_BR gets Portuguese GIO messages inside an English window. Only this process changes (setlocale, not the
+    // environment): the programs it starts keep the desktop's language.
+    const bool english = locale.isEmpty() || locale == QLatin1String("C") || locale == QLatin1String("POSIX") || locale.startsWith(QLatin1String("en"));
+    if(!english) {
+        for(const QString& name : QStringList{locale + QStringLiteral(".UTF-8"), locale + QStringLiteral(".utf8"), locale}) {
+            if(std::setlocale(LC_MESSAGES, name.toLocal8Bit().constData())) return;
+        }
+    }
+    std::setlocale(LC_MESSAGES, "C");   // English, or a language this machine has no locale for: never a mix with the desktop's
+}
+
+QString appName(GAppInfo* app) {
+    if(!app) return QString();
+    if(QLocale().language() == QLocale::English && G_IS_DESKTOP_APP_INFO(app)) {
+        // g_desktop_app_info_get_string() reads the key as written (no Name[xx] lookup)
+        if(char* plain = g_desktop_app_info_get_string(G_DESKTOP_APP_INFO(app), "Name")) {
+            const QString name = QString::fromUtf8(plain).trimmed();
+            g_free(plain);
+            if(!name.isEmpty()) return name;
+        }
+    }
+    const char* name = g_app_info_get_display_name(app);
+    return name ? QString::fromUtf8(name).trimmed() : QString();
+}
+
+QString mimeDescription(const QString& mimeName, const QString& glibDescription) {
+    if(QLocale().language() != QLocale::English || mimeName.isEmpty()) return glibDescription;
+    const QString english = QMimeDatabase().mimeTypeForName(mimeName).comment().trimmed();   // QLocale() is English: Qt's own comment, not the desktop's
+    return english.isEmpty() ? glibDescription : english;
+}
+
+QString messagesLocale() {
+    const char* name = std::setlocale(LC_MESSAGES, nullptr);
+    return name ? QString::fromLocal8Bit(name) : QString();
 }
 
 QString localeName(const QString& choice) {

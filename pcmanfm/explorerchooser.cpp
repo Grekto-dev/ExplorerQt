@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerchooser.h"
+#include "explorerlanguage.h"
 #include "explorertextfit.h"
 #include "explorersafetext.h"
 
@@ -382,7 +383,7 @@ QString idOf(GAppInfo* app) {
 }
 ExplorerAppChooser::Entry entryOf(GAppInfo* app) {
     ExplorerAppChooser::Entry e;
-    e.name = QString::fromUtf8(g_app_info_get_display_name(app));
+    e.name = PCManFM::ExplorerLanguage::appName(app);
     if(GIcon* gicon = g_app_info_get_icon(app)) e.icon = Fm::IconInfo::fromGIcon(gicon)->qicon();
     if(e.icon.isNull()) e.icon = QIcon::fromTheme(QStringLiteral("application-x-executable"));
     e.toolTip = e.name;   // text-fit contract: an elided name is declared by a tooltip that is exactly the full name
@@ -397,7 +398,7 @@ bool isGenericMime(const QString& mimeName) {
 QString mimeDescription(const QString& mimeName) {
     if(mimeName.isEmpty()) return QString();
     char* desc = g_content_type_get_description(mimeName.toUtf8().constData());
-    const QString text = desc ? QString::fromUtf8(desc) : QString();
+    const QString text = PCManFM::ExplorerLanguage::mimeDescription(mimeName, desc ? QString::fromUtf8(desc) : QString());
     g_free(desc);
     return text.isEmpty() ? mimeName : text;
 }
