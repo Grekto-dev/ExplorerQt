@@ -18,7 +18,7 @@ RED (before the fix, `tst_folderremoved`, 4 slots): `(window gone)` with one tab
 
 NOT MEASURED in this round: the VM was under a person's control at the console (`ControlStatus` = `user`, `CONTROL_PREEMPTED`); the VM was not contested. Known behavior
 of Windows 11 Explorer: the window whose folder is deleted by another process **does not close**; it goes up to the parent folder (and, if that does not exist either, to the next one above).
-When the folder disappears because the DRIVE was ejected/disconnected, Windows closes the window (see `eject-commandbar.md`). To be measured on the VM when it is free: create `C:\\...\\parent\\child`,
+When the folder disappears because the DRIVE was ejected/disconnected, Windows closes the window (see `eject-commandbar.md`). To be measured on the VM when it is free: create `C:\...\parent\child`,
 open `child` in Explorer, `cmd /c rmdir /s /q`, read `Shell.Application.Windows()` (`LocationURL`) and the screenshot.
 
 ## What the app does now
