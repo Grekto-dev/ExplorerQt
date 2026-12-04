@@ -36,6 +36,8 @@ namespace PCManFM {
 namespace ExplorerAppIcons {
 namespace {
 
+quint64 g_nameGeneration = 1;   // bumped (GUI thread only) when any type's application name changed or the table was dropped: texts cached from it are stale
+
 // ---------------------------------------------------------------- the icon files of an application in the system theme
 
 // One icon file of the theme (freedesktop icon theme specification, "Directory Layout"): where it is and how its directory sizes it.
@@ -54,10 +56,11 @@ struct Candidate {
 // What the worker learned about the default application of a type.
 struct Spec {
     QString desktopId;       // empty: the type has no application
+    QString appName;         // Name= of the .desktop file (empty: none; then the Type column shows no application)
     QString themedName;      // the Icon= name when the theme has no file for it (hicolor and the pixmaps still may: QIcon::fromTheme)
     QString absolutePath;    // Icon=/some/file.png
     QVector<Candidate> candidates;
-    bool operator==(const Spec& o) const { return desktopId == o.desktopId && themedName == o.themedName && absolutePath == o.absolutePath && candidates == o.candidates; }
+    bool operator==(const Spec& o) const { return desktopId == o.desktopId && appName == o.appName && themedName == o.themedName && absolutePath == o.absolutePath && candidates == o.candidates; }
     bool hasApp() const { return !desktopId.isEmpty(); }
 };
 
@@ -360,6 +363,7 @@ Spec resolveOne(const char* mimeName, const QVector<Theme>& chain, QHash<QString
     if(!app) return spec;
     const char* id = g_app_info_get_id(app);
     spec.desktopId = id ? QString::fromUtf8(id) : QStringLiteral("?");
+    if(const char* name = g_app_info_get_name(app)) spec.appName = QString::fromUtf8(name).trimmed();
     if(GIcon* icon = g_app_info_get_icon(app)) {   // owned by `app`
         if(G_IS_THEMED_ICON(icon)) {
             const gchar* const* names = g_themed_icon_get_names(G_THEMED_ICON(icon));
@@ -397,6 +401,14 @@ Hub* g_hub = nullptr;
 
 class Hub final : public QObject {
 public:
+    struct Entry {
+        std::shared_ptr<const Fm::MimeType> mime;
+        QIcon icon;
+        Spec spec;
+        bool eligible = true;
+        bool ready = false;   // `icon` is the application's icon
+        QString appName;      // the application's name for the Type column (the type may have an application whose icon is not found: no icon, still a name)
+    };
     Hub() {
         notifier_ = new Notifier(this);
         batchTimer_.setSingleShot(true);
@@ -425,19 +437,31 @@ public:
 
     Notifier* notifier() const { return notifier_; }
 
-    QIcon forFile(const Fm::FileInfo& info) {
-        if(!enabled_ || info.isDir() || info.isShortcut() || info.isDesktopEntry()) return {};   // three pointer compares: never a folder, a link or a launcher
+    // The cache entry of `info`'s type (created, and queued for the worker, the first time the type is seen); null for a file that never gets an application.
+    const Entry* entryFor(const Fm::FileInfo& info) {
+        if(!enabled_ || info.isDir() || info.isShortcut() || info.isDesktopEntry()) return nullptr;   // three pointer compares: never a folder, a link or a launcher
         const std::shared_ptr<const Fm::MimeType>& mime = info.mimeType();   // by reference: no atomic count per painted row
-        if(!mime) return {};
+        if(!mime) return nullptr;
         auto it = entries_.constFind(mime.get());
-        if(it != entries_.constEnd()) return it->ready ? it->icon : QIcon();
+        if(it != entries_.constEnd()) return &it.value();
         Entry e;
         e.mime = mime;
         // Folders (inode/directory), shortcuts, desktop entries and programs are all decided by their TYPE, once.
         e.eligible = eligible(mime->name());
-        entries_.insert(mime.get(), e);
-        if(e.eligible) queue(mime);
-        return {};
+        const bool wanted = e.eligible;
+        auto ins = entries_.insert(mime.get(), e);
+        if(wanted) queue(mime);
+        return &ins.value();
+    }
+
+    QIcon forFile(const Fm::FileInfo& info) {
+        const Entry* e = entryFor(info);
+        return e && e->ready ? e->icon : QIcon();
+    }
+
+    QString appNameFor(const Fm::FileInfo& info) {
+        const Entry* e = entryFor(info);
+        return e ? e->appName : QString();
     }
 
     static bool eligible(const char* name) {
@@ -474,13 +498,6 @@ public:
 #endif
     int invalidateDelayMs_ = 400;
     int batches_ = 0;
-    struct Entry {
-        std::shared_ptr<const Fm::MimeType> mime;
-        QIcon icon;
-        Spec spec;
-        bool eligible = true;
-        bool ready = false;   // `icon` is the application's icon
-    };
     QHash<const Fm::MimeType*, Entry> entries_;
     QVector<GFileMonitor*> monitors_;
     QString systemTheme_;
@@ -491,6 +508,7 @@ public:
         entries_.clear();
         pending_.clear();
         ++epoch_;
+        ++g_nameGeneration;
     }
 
 private:
@@ -554,7 +572,7 @@ private:
     void finish(std::unique_ptr<Job> job) {
         running_ = false;
         inFlight_ = 0;
-        bool changed = false;
+        bool changed = false, namesChanged = false;
         if(job->epoch == epoch_) {
             for(size_t i = 0; i < job->mimes.size(); ++i) {
                 auto it = entries_.find(job->mimes[i].get());
@@ -567,15 +585,18 @@ private:
                     if(!spec.candidates.isEmpty()) icon = QIcon(new AppIconEngine(spec));
                     else if(!spec.themedName.isEmpty()) icon = QIcon::fromTheme(spec.themedName);   // hicolor / pixmaps through Qt
                 }
+                if(it->appName != spec.appName) { it->appName = spec.appName; namesChanged = true; }
                 it->spec = spec;
                 it->icon = icon;
                 it->ready = !icon.isNull();
                 if(it->ready || hadIcon) changed = true;
             }
         }
+        if(namesChanged) ++g_nameGeneration;
         // else: the answers are older than the last invalidation; requeueAll already queued everything again
         if(!pending_.empty()) batchTimer_.start();
         if(changed) Q_EMIT notifier_->changed();
+        if(namesChanged) Q_EMIT notifier_->namesChanged();
     }
 
     static void onMonitor(GFileMonitor*, GFile* file, GFile* other, GFileMonitorEvent, gpointer data) {
@@ -624,6 +645,13 @@ public:
 
 Notifier* notifier() { return Hub::instance()->notifier(); }
 
+QString appNameFor(const Fm::FileInfo& info) {
+    if(QThread::currentThread() != QCoreApplication::instance()->thread()) return {};
+    return Hub::instance()->appNameFor(info);
+}
+
+quint64 nameGeneration() { return g_nameGeneration; }
+
 QIcon stampThumbnail(const Fm::FileInfo& info, const QImage& thumbnail) {
     if(thumbnail.isNull() || QThread::currentThread() != QCoreApplication::instance()->thread()) return {};
     const std::shared_ptr<const Fm::MimeType>& mime = info.mimeType();
@@ -647,7 +675,13 @@ void rememberSystemTheme(const QString& themeName) {
 }
 
 #ifdef EXPLORER_TEST_HOOKS
-void setEnabledForTests(bool on) { Hub::instance()->enabled_ = on; if(auto* h = Hub::instance()) Q_EMIT h->notifier()->changed(); }
+void setEnabledForTests(bool on) {
+    Hub* h = Hub::instance();
+    h->enabled_ = on;
+    ++g_nameGeneration;
+    Q_EMIT h->notifier()->changed();
+    Q_EMIT h->notifier()->namesChanged();
+}
 void resetForTests() { Hub::instance()->reset(); }
 void setSystemThemeForTests(const QString& name) { Hub::instance()->setSystemTheme(name); }
 void setInvalidateDelayMsForTests(int ms) { Hub::instance()->invalidateDelayMs_ = ms; }

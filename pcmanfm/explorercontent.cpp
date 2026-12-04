@@ -174,6 +174,16 @@ QString explorerTypeTextOfSuffix(const std::string& utf8Suffix) {
     return typeTextOfSuffix(QString::fromUtf8(utf8Suffix.data(), qsizetype(utf8Suffix.size())));
 }
 
+QString explorerTypeTextWithApp(const QString& typeText, const QString& appName) {
+    if(appName.isEmpty()) return typeText;
+    return QObject::tr("%1 (%2)").arg(typeText, appName);   // the pattern the interface already translates (the paragraph of a name with its count)
+}
+
+QString explorerTypeTextOfInfo(const Fm::FileInfo& info) {
+    const QString label = explorerTypeTextOfName(info.name(), info.isDir());
+    return info.isDir() ? label : explorerTypeTextWithApp(label, ExplorerAppIcons::appNameFor(info));
+}
+
 ExplorerContentTokens explorerContentTokens(bool dark) {
     ExplorerContentTokens t;
     if(!dark) {
@@ -287,6 +297,17 @@ ExplorerFolderProxy::ExplorerFolderProxy(QObject* parent) : Fm::ProxyFolderModel
         const int rows = rowCount();
         if(rows > 0) Q_EMIT dataChanged(index(0, 0), index(rows - 1, 0), {Qt::DecorationRole});
     });
+    // ... and so does the Type column when the application of a type got a name (or another one): the text, and the order by it, follow without F5
+    connect(ExplorerAppIcons::notifier(), &ExplorerAppIcons::Notifier::namesChanged, this, [this] { onAppNamesChanged(); });
+}
+
+void ExplorerFolderProxy::onAppNamesChanged() {
+    typeTexts_.clear();
+    const int rows = rowCount();
+    if(rows <= 0) return;
+    const int column = Fm::FolderModel::ColumnFileType;
+    Q_EMIT dataChanged(index(0, column), index(rows - 1, column), {Qt::DisplayRole});
+    if(sortColumn() == column) invalidate();   // the order is by the text shown: it moved with the names
 }
 
 QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
@@ -296,7 +317,7 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
         if(auto info = fileInfoFromIndex(index)) {
             const auto local = info->path().localPath();
             return explorerInfoTipText(QString::fromStdString(info->name()), info->isDir(), quint64(info->size()), qint64(info->mtime()),
-                                       qint64(info->crtime()), local ? QString::fromUtf8(local.get()) : QString());
+                                       qint64(info->crtime()), local ? QString::fromUtf8(local.get()) : QString(), info->isDir() ? QString() : ExplorerAppIcons::appNameFor(*info));
         }
     }
     if(index.isValid() && (role == Qt::DisplayRole || role == Qt::TextAlignmentRole)) {
@@ -318,7 +339,7 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
             if(auto info = fileInfoFromIndex(index)) {
                 switch(col) {
                 case Fm::FolderModel::ColumnFileType:
-                    return explorerTypeTextOfName(info->name(), info->isDir());
+                    return explorerTypeTextOfInfo(*info);
                 case Fm::FolderModel::ColumnFileSize:
                     return info->isDir() ? QString() : explorerSizeText(info->size());
                 default:
@@ -356,12 +377,17 @@ const QString& ExplorerFolderProxy::typeTextOfInfo(const Fm::FileInfo& info) con
         if(folderTypeText_.isEmpty()) folderTypeText_ = explorerTypeTextOfName(std::string(), true);
         return folderTypeText_;
     }
+    const quint64 generation = ExplorerAppIcons::nameGeneration();
+    if(generation != typeTextsGeneration_) { typeTexts_.clear(); typeTextsGeneration_ = generation; }   // an application got (another) name
     const std::string& name = info.name();
     const auto slash = name.rfind('/');
     const auto dot = name.rfind('.');
-    const std::string suffix = (dot == std::string::npos || (slash != std::string::npos && dot < slash)) ? std::string() : name.substr(dot + 1);
-    auto it = typeTexts_.find(suffix);
-    if(it == typeTexts_.end()) it = typeTexts_.emplace(suffix, explorerTypeTextOfSuffix(suffix)).first;
+    TypeKey key{info.mimeType().get(), (dot == std::string::npos || (slash != std::string::npos && dot < slash)) ? std::string() : name.substr(dot + 1)};
+    auto it = typeTexts_.find(key);
+    if(it == typeTexts_.end()) {
+        QString text = explorerTypeTextWithApp(explorerTypeTextOfSuffix(key.suffix), ExplorerAppIcons::appNameFor(info));   // the type is asked once per (type, suffix)
+        it = typeTexts_.emplace(std::move(key), std::move(text)).first;
+    }
     return it->second;
 }
 
@@ -397,8 +423,12 @@ bool ExplorerFolderProxy::lessThan(const QModelIndex& left, const QModelIndex& r
         collatorReady_ = true;
     }
     if(byType) {
-        const int comp = collator_.compare(typeTextOfInfo(*leftInfo), typeTextOfInfo(*rightInfo));
-        if(comp != 0) return comp < 0;
+        const QString& leftText = typeTextOfInfo(*leftInfo);
+        const QString& rightText = typeTextOfInfo(*rightInfo);
+        if(&leftText != &rightText) {   // the same cache entry is the same text (most pairs of a big folder): no collation of two equal strings
+            const int comp = collator_.compare(leftText, rightText);
+            if(comp != 0) return comp < 0;
+        }
     }
     return collator_.compare(leftInfo->displayName(), rightInfo->displayName()) < 0;   // same type text: by name, like every other column
 }
@@ -1043,7 +1073,7 @@ std::shared_ptr<ProbeJob> probe(const QString& localPath, bool folder) {
 
 bool explorerTipNameLess(const QString& a, const QString& b) { return tipNameLess(a, b); }
 
-QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath) {
+QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath, const QString& appName) {
     // Measured on the VM (dark-tip-type-*.png, pt-BR). Folder: creation date (+ "Pasta vazia" for an empty one; the listing of a
     // non-empty folder was NOT captured). Documents: Tipo / Tamanho / Data de modificação. Images and media: "Tipo de item",
     // (images: Dimensões), Tamanho, no date.
@@ -1069,7 +1099,7 @@ QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeByt
                                      QStringLiteral("mov"), QStringLiteral("wmv"), QStringLiteral("webm")};
     const bool isImage = images.contains(ext), isMedia = isImage || media.contains(ext);
     QStringList lines;
-    lines << (isMedia ? QCoreApplication::translate("ExplorerContent", "Tipo de item: %1") : QCoreApplication::translate("ExplorerContent", "Tipo: %1")).arg(explorerTypeText(fileName, false));
+    lines << (isMedia ? QCoreApplication::translate("ExplorerContent", "Tipo de item: %1") : QCoreApplication::translate("ExplorerContent", "Tipo: %1")).arg(explorerTypeTextWithApp(explorerTypeText(fileName, false), appName));
     if(isImage) {
         if(const auto job = probe(localPath, false)) {
             const QSize dim = job->size;

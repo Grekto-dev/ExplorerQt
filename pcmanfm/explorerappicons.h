@@ -6,6 +6,8 @@
 // application (or with an application that is gone) keeps the generic icon of the current theme; folders, drives, shortcuts, programs and desktop
 // entries are never touched, and a picture or video thumbnail stays what libfm made.
 //
+// The same answer feeds the application name that follows the label of the type in the Type column (appNameFor).
+//
 // The cost is paid once per MIME TYPE, never per file:
 //   * the default application of a type (g_app_info_get_default_for_type: ~65 us a call) is resolved in ONE batch on a worker thread, for every type
 //     the views have asked about since the last batch (a folder of 50 000 files has a few dozen types);
@@ -30,11 +32,21 @@ class Notifier : public QObject {
 public:
     using QObject::QObject;
 Q_SIGNALS:
-    void changed();   // some type got another icon (or its first one): the views repaint the icon column
+    void changed();        // some type got another icon (or its first one): the views repaint the icon column
+    void namesChanged();   // some type got another application NAME (or its first one): the Type column and the order by it follow
 };
 
 // The application icon of `info`'s type, or a null icon when the file keeps the icon of its type (not eligible, no application, not resolved yet).
 QIcon forFile(const Fm::FileInfo& info);
+
+// The name of the default application of `info`'s type as its .desktop file says it (Name=, translated by the system), or an empty string when the
+// file keeps the plain label of its type (not eligible, no application, not resolved yet). The Type column adds it to the label of the type, as the
+// Windows file manager does for an application that registers a description for its types (\"AVI Video File (VLC)\", measured in the reference VM:
+// docs/fidelity/app-file-icons.md, part 3). Same eligibility, same once-per-type cache and same watchers as forFile: nothing is asked per file.
+QString appNameFor(const Fm::FileInfo& info);
+
+// A number that changes whenever any type got another application name: a text cached from appNameFor is stale when it differs.
+quint64 nameGeneration();
 
 // The thumbnail of a VIDEO whose type has an application icon, as the reference draws it for a classic program: the picture at its own size,
 // centred, with the application's icon as a stamp on its lower right corner (a 16 px icon up to a 64 px picture, 24 up to 128, 48 beyond: the

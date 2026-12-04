@@ -4,6 +4,7 @@
 #include "explorerfileicon.h"
 #include "explorerappicons.h"
 #include "explorerdetailspane.h"
+#include "explorercontent.h"
 #include "explorerdatetime.h"
 
 #include "application.h"
@@ -198,7 +199,7 @@ Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, 
     c.kind = Content::Kind::File;
     c.titleIcon = true;
     c.share = true;
-    c.rows = {{QObject::tr("Tipo"), typeName(*fi)}, {QObject::tr("Tamanho"), formatSize(fi->size(), locale)}, where, when};
+    c.rows = {{QObject::tr("Tipo"), explorerTypeTextWithApp(typeName(*fi), ExplorerAppIcons::appNameFor(*fi))}, {QObject::tr("Tamanho"), formatSize(fi->size(), locale)}, where, when};
     if(fi->path().isNative() && fi->isImage()) {
         const QString local = QString::fromUtf8(fi->path().localPath().get());
         c.imagePath = local;   // its "Dimensões" row is added by the pane once a worker thread has read the header
