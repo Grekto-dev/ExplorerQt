@@ -163,8 +163,10 @@ private Q_SLOTS:
         const QColor colour = explorerNavTokens(dark).divider;
         const QModelIndex home = findRow(tree, QStringLiteral("Início")), dl = findRow(tree, QStringLiteral("Downloads")), doc = findRow(tree, QStringLiteral("Documentos"));
         QVERIFY(home.isValid() && dl.isValid() && doc.isValid());
-        // geometry: the same 65 px pitch (32 + 33) as the one above Este Computador, and ordinary rows keep 32
-        QCOMPARE(tree->visualRect(dl).bottom() - tree->visualRect(home).bottom(), kExplorerNavItemHeight + kExplorerNavDividerExtra);
+        // geometry: Início -> Downloads is a 32 + 26 = 58 px pitch since wave 47 (the owner asked for Início 7 px lower while the divider and the
+        // folders stayed: .state/p8/w47/inicio-{hoje,quero}.png; it was the 65 px = 32 + 33 pitch of the divider above Este Computador, which keeps 65),
+        // and ordinary rows keep 32
+        QCOMPARE(tree->visualRect(dl).bottom() - tree->visualRect(home).bottom(), kExplorerNavItemHeight + 26);
         QCOMPARE(tree->visualRect(doc).bottom() - tree->visualRect(dl).bottom(), kExplorerNavItemHeight);
         for(const int paneW : {158, 258}) {
             split->setSizes({paneW, split->width() - split->handleWidth() - paneW});
@@ -173,7 +175,7 @@ private Q_SLOTS:
             const Run run = dividerRun(tree, colour, QStringLiteral("Downloads"));
             const QByteArray tag = QByteArray("pane ") + QByteArray::number(paneW) + (dark ? " dark" : " light");
             QVERIFY2(run.row >= 0, tag.constData());
-            QCOMPARE(run.row, dev(tree->visualRect(dl).top() + kExplorerNavDividerExtra / 2));
+            QCOMPARE(run.row, dev(tree->visualRect(dl).top() + 9));     // 17 px above Downloads' 32 px, the same distance as above Este Computador (top + 16 of 33): y 54 of the pane
             QVERIFY2(near(run.first, dev(10)), qPrintable(QStringLiteral("%1: first %2 want %3").arg(QString::fromLatin1(tag)).arg(run.first).arg(dev(10))));
             QVERIFY2(near(run.last, dev(paneW - 10) - 1), qPrintable(QStringLiteral("%1: last %2 want %3 (width - 11: 10 free columns, as at the left)").arg(QString::fromLatin1(tag)).arg(run.last).arg(dev(paneW - 10) - 1)));
             QVERIFY2(near(run.imageWidth - 1 - run.last, run.first), qPrintable(QStringLiteral("%1: %2 free columns at the right, %3 at the left").arg(QString::fromLatin1(tag)).arg(run.imageWidth - 1 - run.last).arg(run.first)));

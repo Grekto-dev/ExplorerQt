@@ -15,10 +15,10 @@ foreach(_dpr 1.5 2)
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endforeach()
 
-# Item 11 (6 px above Início) and item 7 (hand cursor) of the pane, at the fractional and 2x device pixel ratios.
+# Item 11 (13 px above Início since wave 47, was 6) and item 7 (hand cursor) of the pane, at the fractional and 2x device pixel ratios.
 foreach(_dpr 1.5 2)
     string(REPLACE "." "" _tag "${_dpr}")
-    add_test(NAME nav-sidebar-dpr${_tag} COMMAND tst_nav firstRowStartsSixPixelsBelowThePaneTop hoveringAPlaceShowsThePointingHandWithoutUnderline)
+    add_test(NAME nav-sidebar-dpr${_tag} COMMAND tst_nav firstRowStartsThirteenPixelsBelowThePaneTop inicioIsSevenPixelsLowerAndTheRestOfThePaneStaysPut hoveringAPlaceShowsThePointingHandWithoutUnderline)
     set_tests_properties(nav-sidebar-dpr${_tag} PROPERTIES TIMEOUT 90
         ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endforeach()

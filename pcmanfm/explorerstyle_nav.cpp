@@ -148,10 +148,13 @@ public:
         return i.siblingAtRow(i.row() - 1).data(kRoleKey).toString() == QLatin1String("home");
     }
     static bool startsGroup(const QModelIndex& i) { return i.data(kRoleKey).toString() == QLatin1String("computer") || startsPinnedGroup(i); }
-    // Item 11: the first top-level row owns the 6 px above its 32 px (the space between the pane edge and Início); like the divider
+    // Item 11: the first top-level row owns the 13 px above its 32 px (the space between the pane edge and Início; 6 measured on Windows + the 7 the owner asked for in wave 47); like the divider
     // gap of Este Computador it is part of the row's rectangle and painted/hit-tested apart from the 32 px content.
     static bool isFirstRow(const QModelIndex& i) { return !i.parent().isValid() && i.row() == 0; }
-    static int extraTop(const QModelIndex& i, bool tree) { return (startsGroup(i) ? kExplorerNavDividerExtra : 0) + (tree && isFirstRow(i) ? kExplorerNavTopInset : 0); }
+    // The gap above a group's first row: 33 px above Este Computador, 26 above the first pinned folder (wave 47: the other 7 px are Início's, see
+    // kExplorerNavTopInset); the divider line is always kExplorerNavDividerAbove px above the row's 32 px.
+    static int groupGap(const QModelIndex& i) { return startsPinnedGroup(i) ? kExplorerNavPinnedGroupExtra : (startsGroup(i) ? kExplorerNavDividerExtra : 0); }
+    static int extraTop(const QModelIndex& i, bool tree) { return groupGap(i) + (tree && isFirstRow(i) ? kExplorerNavTopInset : 0); }
 
     QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex& index) const override {
         if(isRoot(index)) return QSize(0, 0);                       // "Locais/Dispositivos/Favoritos" headers take no pixels
@@ -170,13 +173,13 @@ public:
             const auto* area = qobject_cast<const QAbstractScrollArea*>(option.widget);
             const int paneWidth = area ? area->viewport()->width() : (option.widget ? option.widget->width() : row.width());
             const int w = paneWidth - kExplorerNavDividerLeft - kExplorerNavDividerRight;
-            if(w > 0) p->fillRect(row.left() + kExplorerNavDividerLeft, row.top() + kExplorerNavDividerExtra / 2, w, 1, t.divider);
+            if(w > 0) p->fillRect(row.left() + kExplorerNavDividerLeft, row.top() + groupGap(index) - kExplorerNavDividerAbove, w, 1, t.divider);
         }
         if(extraTop(index, tree_) > 0) row.setTop(row.bottom() + 1 - kExplorerNavItemHeight);
         const bool selected = option.state & QStyle::State_Selected;
         const QWidget* w = option.widget;
         bool hover = option.state & QStyle::State_MouseOver;
-        // A row with padding above its 32 px (6 px over Início, the divider gap of Este Computador) is "hovered" by the model while the
+        // A row with padding above its 32 px (13 px over Início, the divider gap of Este Computador) is "hovered" by the model while the
         // pointer is in that padding too; it only lights up while the tree says the pointer is over the content (same hitIndex as the hand/click).
         if(hover && tree_ && extraTop(index, tree_) > 0 && w) hover = w->property("explorerNavHit").value<QPersistentModelIndex>() == QPersistentModelIndex(index);
         const bool focused = w && w->hasFocus() && w->window()->isActiveWindow();
@@ -420,7 +423,7 @@ protected:
 
     bool viewportEvent(QEvent* e) override {
         if(e->type() == QEvent::Enter || e->type() == QEvent::Leave || e->type() == QEvent::HoverEnter || e->type() == QEvent::HoverLeave) viewport()->update();
-        // Item 7: the hand of a link over a place (its 32 px row), the arrow over the background (6 px above Início, the divider gap of
+        // Item 7: the hand of a link over a place (its 32 px row), the arrow over the background (13 px above Início, the divider gap of
         // Este Computador, the empty area) and outside the pane. The label is never underlined: nothing here changes the font on hover.
         switch(e->type()) {
         case QEvent::MouseMove: updateCursor(static_cast<QMouseEvent*>(e)->position().toPoint()); break;
@@ -433,7 +436,7 @@ protected:
     }
     void focusInEvent(QFocusEvent* e) override { QTreeView::focusInEvent(e); viewport()->update(); }
 
-    // The padding of a row (6 px above Início, the divider gap above Este Computador) is background: no press, click, double click or
+    // The padding of a row (13 px above Início, the divider gap above Este Computador) is background: no press, click, double click or
     // drag starts there, exactly like the hand cursor, the hover and the context menu (all decided by hitIndex()).
     bool inRowPadding(const QPoint& pos) const { return indexAt(pos).isValid() && !hitIndex(pos).isValid(); }
     void mouseDoubleClickEvent(QMouseEvent* e) override { if(inRowPadding(e->pos())) { e->accept(); return; } QTreeView::mouseDoubleClickEvent(e); }
@@ -505,7 +508,7 @@ protected:
         menu->popup(global);
         e->accept();
     }
-    // The 32 px of a row without the padding above it (6 px above Início, the divider gap above Este Computador).
+    // The 32 px of a row without the padding above it (13 px above Início, the divider gap above Este Computador).
     QRect contentRect(const QModelIndex& i) const {
         QRect r = visualRect(i);
         if(NavDelegate::extraTop(i, true) > 0) r.setTop(r.bottom() + 1 - kExplorerNavItemHeight);

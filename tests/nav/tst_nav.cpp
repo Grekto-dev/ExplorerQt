@@ -432,8 +432,9 @@ private Q_SLOTS:
         QVERIFY(showAndFocusPane(w, view));
         const QModelIndex dl = findRow(view, QStringLiteral("Downloads")), doc = findRow(view, QStringLiteral("Documentos"));
         QVERIFY(dl.isValid() && doc.isValid());
-        // wave 6: Downloads is the first row of the pinned group and owns the divider gap above its 32 px (like Este Computador)
-        QCOMPARE(view->visualRect(dl).height(), kExplorerNavItemHeight + kExplorerNavDividerExtra);
+        // wave 6: Downloads is the first row of the pinned group and owns the divider gap above its 32 px (like Este Computador); wave 47 (owner's
+        // request, Início 7 px lower, the rest in place): 26 px for the pinned group, the 33 px stay above Este Computador
+        QCOMPARE(view->visualRect(dl).height(), kExplorerNavItemHeight + 26);
         QCOMPARE(view->visualRect(doc).height(), kExplorerNavItemHeight);
         QCOMPARE(view->visualRect(doc).bottom() - view->visualRect(dl).bottom(), kExplorerNavItemHeight);
         const QModelIndex pc = findRow(view, QStringLiteral("Este Computador")), prev = findRow(view, QStringLiteral("Área de Trabalho"));
@@ -2613,8 +2614,11 @@ public:
     }
 private Q_SLOTS:
 
-    // ---- item 11: Início starts 6 px under the top of the pane (REPORT §5), at every device pixel ratio ----
-    void firstRowStartsSixPixelsBelowThePaneTop() {
+    // ---- item 11 (changed by the user, wave 47): Início starts 13 px under the top of the pane, at every device pixel ratio ----
+    // REPORT §5 measured 6 px on Windows; the owner asked for Início 7 px lower ("só uma pequena alteração estética", pair of crops
+    // .state/p8/w47/inicio-hoje.png = before, inicio-quero.png = wanted: only the Início row moved, icon y 28-39 -> 35-46, text 34-39 -> 41-46;
+    // the divider under it, y=67, and everything below stayed). The owner's wish wins over the measurement.
+    void firstRowStartsThirteenPixelsBelowThePaneTop() {
         const QPalette original = QApplication::palette();
         const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
         for(const bool dark : {false, true}) {
@@ -2627,11 +2631,11 @@ private Q_SLOTS:
             const QModelIndex start = findRow(tree, QStringLiteral("Início")), dl = findRow(tree, QStringLiteral("Downloads"));
             QVERIFY(start.isValid() && dl.isValid());
             QCOMPARE(tree->verticalScrollBar()->value(), 0);
-            // geometry: the first row owns the 6 px above its 32 px, every other row is exactly 32
+            // geometry: the first row owns the 13 px above its 32 px (was 6: the owner's request), every other row is exactly 32
             QCOMPARE(tree->visualRect(start).top(), 0);
-            QCOMPARE(tree->visualRect(start).height(), kExplorerNavItemHeight + 6);
-            QCOMPARE(tree->visualRect(dl).top() - tree->visualRect(start).top(), kExplorerNavItemHeight + 6);
-            QCOMPARE(tree->visualRect(dl).height(), kExplorerNavItemHeight + kExplorerNavDividerExtra);   // wave 6: the divider gap of the pinned group
+            QCOMPARE(tree->visualRect(start).height(), kExplorerNavItemHeight + 13);
+            QCOMPARE(tree->visualRect(dl).top() - tree->visualRect(start).top(), kExplorerNavItemHeight + 13);
+            QCOMPARE(tree->visualRect(dl).height(), kExplorerNavItemHeight + 26);   // wave 6 gave the pinned group a 33 px gap; the 7 px went to Início, so 26
             // pixels: select Início (dark/light fills differ from the pane) and find where the row's fill starts
             tree->setCurrentIndex(start); QTest::qWait(60);
             const QImage img = tree->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
@@ -2647,8 +2651,98 @@ private Q_SLOTS:
                 if(bottom >= 0) break;
             }
             QVERIFY(top >= 0 && bottom > top);
-            QCOMPARE(top, int(std::lround(6 * dpr)));                                         // 6 logical px from the top of the viewport
-            QCOMPARE(bottom - top + 1, int(std::lround(kExplorerNavItemHeight * dpr)));        // a 32 px row, nothing glued to the edge
+            // 13 logical px from the top of the viewport: at 150 % that is device row 19.5, so the fill's first (antialiased) pixel is row 19 and it
+            // reaches one row further down (6 px was 9.0, an integer, which is why this used to be exact)
+            const double topDev = 13 * dpr, frac = topDev - std::floor(topDev);
+            QCOMPARE(top, int(std::floor(topDev)));
+            QCOMPARE(bottom - top + 1, int(std::lround(kExplorerNavItemHeight * dpr)) + (frac > 0 ? 1 : 0));   // a 32 px row, nothing glued to the edge
+        }
+    }
+
+    // The owner's pair of crops (.state/p8/w47/inicio-{hoje,quero}.png, 219x83, dark; pane top = crop y 13): ONLY Início moved, 7 px down. Pane
+    // coordinates of the wanted picture (crop y - 13): Início's 32 px at 13..44 (icon box 21..36, glyph ink centred on y 29, text ink inside it),
+    // the divider under it at 54 and Downloads' 32 px at 71..102, exactly where they were before the change (6 + 32 + 33 = 71); Documentos at
+    // 103. The numbers are literals on purpose: they are the picture, not the production constants.
+    void inicioIsSevenPixelsLowerAndTheRestOfThePaneStaysPut() {
+        const QPalette original = QApplication::palette();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); });
+        for(const bool dark : {false, true}) {
+            QApplication::setPalette(dark ? darkPalette() : original);
+            QTemporaryDir fx; makeFixture(fx);
+            MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
+            QVERIFY(showAndFocusPane(w, tree));
+            const qreal dpr = tree->devicePixelRatioF();
+            const QByteArray tag = dark ? "dark" : "light";
+            const QModelIndex start = findRow(tree, QStringLiteral("Início")), dl = findRow(tree, QStringLiteral("Downloads")), doc = findRow(tree, QStringLiteral("Documentos"));
+            QVERIFY(start.isValid() && dl.isValid() && doc.isValid());
+            QCOMPARE(tree->verticalScrollBar()->value(), 0);
+            const auto contentTop = [&](const QModelIndex& i) { return tree->visualRect(i).bottom() + 1 - kExplorerNavItemHeight; };
+            QCOMPARE(contentTop(start), 13);
+            QCOMPARE(contentTop(dl), 71);          // unchanged by the request
+            QCOMPARE(contentTop(doc), 103);
+            // the rows below the pinned group did not move either: Este Computador's content starts where 6 + 32 + 33 + 32 * (rows) + 33 put it
+            const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
+            QVERIFY(pc.isValid());
+            const int pinned = (contentTop(pc) - kExplorerNavDividerExtra - 71) / kExplorerNavItemHeight;   // rows from Downloads up to (and including) the one above the divider
+            QCOMPARE(contentTop(pc), 71 + pinned * kExplorerNavItemHeight + kExplorerNavDividerExtra);
+            QVERIFY(pinned >= 3);
+            // pixels, with the pointer parked and another row selected (Início idle: no fill, only its glyph and its label)
+            tree->setCurrentIndex(dl); QTest::qWait(60);
+            QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(30);
+            const QImage img = tree->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
+            QCOMPARE(img.devicePixelRatio(), dpr);
+            const QColor pane = explorerNavTokens(dark).paneBackground, divider = explorerNavTokens(dark).divider;
+            const auto dev = [&](double logical) { return int(std::lround(logical * dpr)); };
+            // the divider: a run of the divider colour on the row 54 (+-1 device px), none above it (nothing inside Início's 45 px)
+            int dividerRow = -1;
+            for(int y = 0; y < img.height() && dividerRow < 0; ++y) if(QColor(img.pixel(dev(40), y)) == divider) dividerRow = y;
+            QVERIFY2(dividerRow >= 0, tag.constData());
+            QVERIFY2(qAbs(dividerRow - dev(54)) <= 1, qPrintable(QStringLiteral("%1: divider row %2, want %3").arg(QString::fromLatin1(tag)).arg(dividerRow).arg(dev(54))));
+            // ink of the icon box (x 24..53) and of the label (x 56..130) between the pane top and the divider: bounding rows
+            const auto ink = [&](int x0, int x1) {
+                int top = -1, bottom = -1;
+                for(int y = 0; y < dividerRow - dev(2); ++y) {
+                    bool any = false;
+                    for(int x = dev(x0); x < dev(x1) && x < img.width(); ++x) { const QColor c(img.pixel(x, y)); if(qAbs(c.red() - pane.red()) + qAbs(c.green() - pane.green()) + qAbs(c.blue() - pane.blue()) > 60) { any = true; break; } }
+                    if(any) { if(top < 0) top = y; bottom = y; }
+                }
+                return qMakePair(top, bottom);
+            };
+            const auto icon = ink(24, 53), label = ink(56, 130);
+            QVERIFY2(icon.first >= 0 && label.first >= 0, tag.constData());
+            const double iconCentre = (icon.first + icon.second + 1) / 2.0 / dpr, labelCentre = (label.first + label.second + 1) / 2.0 / dpr;
+            // the glyph is centred on the 32 px row (13 + 16 = 29): was 22 with the 6 px inset
+            QVERIFY2(qAbs(iconCentre - 29.0) <= 1.6, qPrintable(QStringLiteral("%1: icon ink centre %2, want 29").arg(QString::fromLatin1(tag)).arg(iconCentre)));
+            QVERIFY2(qAbs(labelCentre - 29.0) <= 3.0, qPrintable(QStringLiteral("%1: label ink centre %2, want 29").arg(QString::fromLatin1(tag)).arg(labelCentre)));
+            QVERIFY2(icon.first >= dev(13) && label.first >= dev(13), qPrintable(QStringLiteral("%1: ink above the row (%2, %3)").arg(QString::fromLatin1(tag)).arg(icon.first).arg(label.first)));
+            QVERIFY2(icon.second < dev(45) && label.second < dev(45), qPrintable(QStringLiteral("%1: ink below the row (%2, %3)").arg(QString::fromLatin1(tag)).arg(icon.second).arg(label.second)));
+            if(dpr != 1.0) continue;     // the pointer checks need the 800x600 offscreen screen of DPR 1 (the other entries are geometry/pixels only)
+            // pointer: the 13 px above Início and the 26 px gap above Downloads are background, only the 32 px of Início (13..44) are a link
+            QWidget* vp = tree->viewport();
+            const auto onScreen = [&](const QPoint& p) { return vp->screen()->geometry().contains(vp->mapToGlobal(p)); };
+            QVERIFY(onScreen(QPoint(150, 50)));
+            int chdirs = 0;
+            QObject::connect(paneOf(w), &Fm::SidePane::chdirRequested, paneOf(w), [&](int, const Fm::FilePath&) { ++chdirs; });
+            for(const int y : {2, 10, 12, 45, 50, 70}) {         // 6..12 used to be Início's own content
+                movePointer(vp, QPoint(150, y));
+                QVERIFY2(vp->cursor().shape() == Qt::ArrowCursor, qPrintable(QStringLiteral("%1: hand at y=%2 (background)").arg(QString::fromLatin1(tag)).arg(y)));
+                QTest::mouseClick(vp, Qt::LeftButton, {}, QPoint(80, y)); QTest::qWait(40);
+                QCOMPARE(tree->currentIndex(), dl);
+            }
+            QCOMPARE(chdirs, 0);
+            for(const int y : {13, 29, 44}) {
+                movePointer(vp, QPoint(150, y));
+                QVERIFY2(vp->cursor().shape() == Qt::PointingHandCursor, qPrintable(QStringLiteral("%1: no hand at y=%2 (Início)").arg(QString::fromLatin1(tag)).arg(y)));
+            }
+            movePointer(vp, QPoint(150, 71)); QVERIFY(vp->cursor().shape() == Qt::PointingHandCursor);     // Downloads' first pixel
+            movePointer(vp, QPoint(150, 29)); QTest::qWait(60);
+            const QImage hov = tree->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
+            const auto fillRows = [&](const QImage& im, int y0, int y1) { int n = 0; for(int y = y0; y < y1; ++y) if(QColor(im.pixel(150, y)) != pane) ++n; return n; };
+            QCOMPARE(fillRows(hov, 0, 13), 0);                                 // no hover fill in the 13 px above
+            QCOMPARE(fillRows(hov, 13, 45), 32);                               // the whole 32 px of Início
+            QCOMPARE(fillRows(hov, 45, 54), 0);                                // and nothing below it up to the divider
+            QTest::mouseClick(vp, Qt::LeftButton, {}, QPoint(80, 29));
+            QTRY_COMPARE_WITH_TIMEOUT(tree->currentIndex(), start, 4000);
         }
     }
 
