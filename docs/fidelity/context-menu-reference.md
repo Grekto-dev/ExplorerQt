@@ -1,179 +1,181 @@
-# Menus de contexto clássicos (estilo Windows 10) — fase 6
+# Classic context menus (Windows 10 style) — phase 6
 
-Opção: **Opções de Pasta ▸ Geral ▸ "Usar menus de contexto clássicos (estilo Windows 10)"** (chave `Behavior/ClassicContextMenu`, `Settings::classicContextMenu()`, padrão `false`). Desligada, nada muda: o clique direito mostra o menu atual (lista do libfm com a linha de ícones Recortar/Copiar/Renomear/Excluir do Windows 11, `explorerStyleFileMenu`). Ligada, o clique direito abre **direto** o menu clássico. O menu é montado a cada clique, então a opção vale para todas as janelas abertas assim que é aplicada (Aplicar/OK; Cancelar descarta; Restaurar Padrões desmarca e só vale ao aplicar).
+Option: **Folder Options ▸ General ▸ "Usar menus de contexto clássicos (estilo Windows 10)"** (Use classic context menus (Windows 10 style)) (key `Behavior/ClassicContextMenu`, `Settings::classicContextMenu()`, default `false`). Off, nothing changes: right-click shows the current menu (libfm's list with the Windows 11 icon row Cut/Copy/Rename/Delete, `explorerStyleFileMenu`). On, right-click opens the classic menu **directly**. The menu is built on every click, so the option takes effect for all open windows as soon as it is applied (Apply/OK; Cancel discards; Restore Defaults unchecks it and only takes effect when applied).
 
-Código: `pcmanfm/explorercontextmenu.{h,cpp}` (layout e estilo), ganchos mínimos em `View::prepareFileMenu/prepareFolderMenu`, linha da opção em `ExplorerFolderOptions::buildContextMenuStyleRow()`. Testes: `tests/ctxmenu/tst_ctxmenu.cpp` (`explorer-ctxmenu`).
+Code: `pcmanfm/explorercontextmenu.{h,cpp}` (layout and style), minimal hooks in `View::prepareFileMenu/prepareFolderMenu`, the option's row in `ExplorerFolderOptions::buildContextMenuStyleRow()`. Tests: `tests/ctxmenu/tst_ctxmenu.cpp` (`explorer-ctxmenu`).
 
-## Referência medida (rodada 2: capturas da VM, 2026-11-21)
+Menu entries are cited by their pt-BR labels, as measured on the pt-BR Windows and as they appear in the app's source strings. Glosses: Abrir (Open), nova guia (new tab), nova janela (new window), Fixar no Acesso rápido (Pin to Quick access), Fixar (Pin), Desafixar (Unpin), Abrir no Terminal (Open in Terminal), Conceder acesso a (Give access to), Restaurar versões anteriores (Restore previous versions), Incluir na biblioteca (Include in library), Fixar em Iniciar (Pin to Start), Copiar como caminho (Copy as path), Enviar para (Send to), Recortar (Cut), Copiar (Copy), Colar (Paste), Criar atalho (Create shortcut), Excluir (Delete), Renomear (Rename), Propriedades (Properties), Abrir com (Open with), Outro aplicativo… (Other application…), Editar no Bloco de Notas (Edit in Notepad), Favoritos (Favorites), Compartilhar (Share), Exibir (View), Classificar por (Sort by), Agrupar por (Group by), Atualizar (Refresh), Personalizar esta pasta… (Customize this folder…), Novo (New), Extrair Tudo… (Extract All…), Extrair aqui (Extract Here), Girar à direita/à esquerda (Rotate right/left), Definir como fundo (Set as background), Imprimir (Print), Transmitir para Dispositivo (Cast to Device), Selecionar tudo (Select all), Mostrar arquivos ocultos (Show hidden files), Pasta compactada (Compressed folder), Área de Trabalho (Desktop), Documentos (Documents), Personalizar… (Customize…), Restaurar Padrões (Restore Defaults), Mostrar mais opções (Show more options).
 
-Fonte: `.state/p5/classic-ctx-20261121/` (raiz do repo; 1440×900, 1×, 96 dpi, Windows 11 build 26300.9711, pt-BR; locais, não distribuídas; sha256 em `guest-manifest.json`). Medido com Python/PIL (runs de cor, perfis de linha/coluna, diff contra `window-dark.png`). Use a versão **estável** do menu (`dark-folder-stable.png`, com "Abrir no Terminal"): o menu real varia com o carregamento de extensões.
+## Measured reference (round 2: VM captures, 2026-11-21)
 
-| Medida | Referência (Windows) | Nossa (QSS/QStyle local à instância) |
+Source: `.state/p5/classic-ctx-20261121/` (repo root; 1440×900, 1×, 96 dpi, Windows 11 build 26300.9711, pt-BR; local, not distributed; sha256 in `guest-manifest.json`). Measured with Python/PIL (color runs, row/column profiles, diff against `window-dark.png`). Use the **stable** version of the menu (`dark-folder-stable.png`, with "Abrir no Terminal"): the real menu varies with extension loading.
+
+| Measurement | Reference (Windows) | Ours (QSS/QStyle local to the instance) |
 |---|---|---|
-| Caixa externa, pasta (escuro) | x417–722, y252–728 → **306 × 477** | largura pela fórmula abaixo (sem mínimo; 306 só com o texto mais largo do Windows); altura = soma das linhas (teste `geometryRowsSeparatorsWidthBothThemes`) |
-| Caixa, fundo da pasta | **240** × ~285 (largura ditada pelo item mais largo: "Personalizar esta pasta…") | pela fórmula abaixo (243 com o nosso item mais largo, "Mostrar arquivos ocultos") |
-| Submenu "Enviar para" / "Exibir" | 270 × 154 / 220 × 202 (conteúdo) | idem, pelo conteúdo |
-| Superfície / borda 1 px / divisor — **escuro** | `#2c2c2c` / `#3e3e3e` / `#3e3e3e` | idem (`CM::palette(true)`) |
-| Superfície / borda / divisor — **claro** | `#f9f9f9` / `#e5e5e5` / `#e5e5e5` | idem (`CM::palette(false)`) |
-| Texto escuro / claro | `#ffffff` / `#000000` | idem |
-| Hover (pílula) escuro / claro | `#353535` / `#f0f0f0`; linhas 281–304 (24 px), x422–717 (4 px dentro da borda), raio ≈ 4 | idem: `margin:0 4px; border-radius:4px; height:24px` (teste `hoverPillDisabledInkAndCornersBothThemes`) |
-| Texto desabilitado ("Colar") | escuro tinta máx. `#797979`; claro `#9f9f9f` (medido na tinta do glifo, pode ser levemente mais forte que a cor nominal) | idem |
-| Padding borda→primeira/última linha | 4 px | 4 px |
-| Passo de linha | 24 px | 24 px |
-| Divisor | 7 px = 3 + linha 1 px + 3; linha 4 px dentro da borda (x422–717) | idem |
-| Cantos externos | raio ≈ 4 px (borda reta começa a 4 px do canto; arco antialiased) | `border-radius:4px` + popup translúcido (`WA_TranslucentBackground`) |
-| Texto: origem | ink do 1º glifo em x454 = caixa+37 (origem ≈ +36), **igual em todas as linhas e menus**, com ou sem ícone/marca | `kTextOffset = 36`, mantido por `textColumnShift` (ver "Largura") |
-| Ícone | 16 px, ink x428–443 = caixa+11 (10 dentro da borda), centrado na linha | `QMenu::icon { padding-left }` + `kIconInkCorrection` (o QSS desenhava o ícone em x8, 3 px à esquerda; agora x11 ±1, teste `textOriginAndIconColumnStayAtTheWindowsPositions`); ícones Fluent/tema do app, nunca os do Windows |
-| Seta de submenu | chevron 1 px, 5 × 7 px (ink x704–708 de 417–722 → 14 px da borda; y543–549 na linha 535–558, 1 px acima do centro) | chevron 5 × 7 PNG gerado; teste compara x (±1) e centro vertical (±2) |
-| Marca de opção (Exibir ▸ Detalhes) | ● 7 × 6 px, x16–22 dentro da caixa do submenu, centro na linha; texto do submenu em +38 | `QMenu::indicator` com ● 7 × 6 (`kBulletOffset`) |
-| Negrito | só "Abrir" | idem |
-| Altura de caixa do texto | cap-height 9 px (A: y264–272) ⇒ Segoe UI 9 pt = 12 px | fonte do app (Selawik, aproximada; não é Segoe UI) |
-| Deslocamento do submenu | caixa do filho começa **5 px dentro** da borda direita do pai (717 vs 722; 934 vs 939); linha-pai fica realçada | `kSubmenuOverlap = 5`, aplicado em `QEvent::Show` do submenu (o QSS-style ignora `PM_SubMenuOverlap`); teste `submenuOverlapsParentByFivePixels` |
-| Alinhamento vertical do submenu | topo da caixa = topo da linha-pai **−3 px** (Enviar para 535→532, Conceder acesso 408→405, Incluir na biblioteca 456→453, Novo 605→602) e **−5 px** em Exibir (385→380: 1ª linha alinhada à linha-pai) | `kSubmenuTopOffset = 3`, `kSubmenuTopOptions = 5` (submenu com itens marcáveis), aplicados no `Show` do submenu só se o Qt não moveu a janela para caber na tela; teste `submenuTopMatchesTheReferenceOffsets`. Classificar por (também marcável) usa −5 por analogia: **UNMEASURED** (sem captura) |
-| Menus abrem para cima por falta de espaço | sim (arquivos: `dark-file-*.png`) | lógica padrão do `QMenu::popup` (vira para cima/esquerda quando não cabe) |
-| Teclas, Esc, mnemônicos | — | setas, Esc, mnemônicos (sublinhado só após a 1ª tecla) |
+| Outer box, folder (dark) | x417–722, y252–728 → **306 × 477** | width by the formula below (no minimum; 306 only with Windows's widest text); height = sum of the rows (test `geometryRowsSeparatorsWidthBothThemes`) |
+| Box, folder background | **240** × ~285 (width dictated by the widest item: "Personalizar esta pasta…") | by the formula below (243 with our widest item, "Mostrar arquivos ocultos") |
+| Submenu "Enviar para" / "Exibir" | 270 × 154 / 220 × 202 (content) | same, by content |
+| Surface / 1 px border / divider — **dark** | `#2c2c2c` / `#3e3e3e` / `#3e3e3e` | same (`CM::palette(true)`) |
+| Surface / border / divider — **light** | `#f9f9f9` / `#e5e5e5` / `#e5e5e5` | same (`CM::palette(false)`) |
+| Text dark / light | `#ffffff` / `#000000` | same |
+| Hover (pill) dark / light | `#353535` / `#f0f0f0`; rows 281–304 (24 px), x422–717 (4 px inside the border), radius ≈ 4 | same: `margin:0 4px; border-radius:4px; height:24px` (test `hoverPillDisabledInkAndCornersBothThemes`) |
+| Disabled text ("Colar") | dark max ink `#797979`; light `#9f9f9f` (measured on the glyph ink, may be slightly stronger than the nominal color) | same |
+| Padding border→first/last row | 4 px | 4 px |
+| Row pitch | 24 px | 24 px |
+| Divider | 7 px = 3 + 1 px line + 3; line 4 px inside the border (x422–717) | same |
+| Outer corners | radius ≈ 4 px (straight border starts 4 px from the corner; antialiased arc) | `border-radius:4px` + translucent popup (`WA_TranslucentBackground`) |
+| Text: origin | ink of the 1st glyph at x454 = box+37 (origin ≈ +36), **the same in all rows and menus**, with or without icon/mark | `kTextOffset = 36`, kept by `textColumnShift` (see "Menu width") |
+| Icon | 16 px, ink x428–443 = box+11 (10 inside the border), centered on the row | `QMenu::icon { padding-left }` + `kIconInkCorrection` (the QSS drew the icon at x8, 3 px to the left; now x11 ±1, test `textOriginAndIconColumnStayAtTheWindowsPositions`); Fluent/app theme icons, never Windows ones |
+| Submenu arrow | 1 px chevron, 5 × 7 px (ink x704–708 of 417–722 → 14 px from the border; y543–549 on row 535–558, 1 px above center) | generated 5 × 7 PNG chevron; test compares x (±1) and vertical center (±2) |
+| Option mark (Exibir ▸ Detalhes) | ● 7 × 6 px, x16–22 inside the submenu box, centered on the row; submenu text at +38 | `QMenu::indicator` with ● 7 × 6 (`kBulletOffset`) |
+| Bold | only "Abrir" | same |
+| Text box height | cap-height 9 px (A: y264–272) ⇒ Segoe UI 9 pt = 12 px | app font (Selawik, approximate; not Segoe UI) |
+| Submenu offset | the child's box starts **5 px inside** the parent's right border (717 vs 722; 934 vs 939); the parent row stays highlighted | `kSubmenuOverlap = 5`, applied on the submenu's `QEvent::Show` (the QSS style ignores `PM_SubMenuOverlap`); test `submenuOverlapsParentByFivePixels` |
+| Submenu vertical alignment | box top = parent row top **−3 px** (Enviar para 535→532, Conceder acesso 408→405, Incluir na biblioteca 456→453, Novo 605→602) and **−5 px** in Exibir (385→380: 1st row aligned with the parent row) | `kSubmenuTopOffset = 3`, `kSubmenuTopOptions = 5` (submenu with checkable items), applied on the submenu's `Show` only if Qt did not move the window to fit it on screen; test `submenuTopMatchesTheReferenceOffsets`. Classificar por (also checkable) uses −5 by analogy: **UNMEASURED** (no capture) |
+| Menus open upward for lack of space | yes (files: `dark-file-*.png`) | default `QMenu::popup` logic (flips up/left when it does not fit) |
+| Keys, Esc, mnemonics | — | arrows, Esc, mnemonics (underline only after the 1st key) |
 
-## Largura do menu (fase 8, item 3 do usuário)
+## Menu width (phase 8, user's item 3)
 
-Queixa (`.state/p8/user/3-context-width.png`): o menu do app era ~37 % mais largo que o do Windows (359 × 262 px na imagem reduzida; mesma fonte → razão ≈ 1,29 após corrigir a escala da imagem pela razão das larguras de texto), com recuo de texto e folga à direita maiores.
+Complaint (`.state/p8/user/3-context-width.png`): the app's menu was ~37 % wider than Windows's (359 × 262 px in the reduced image; same font → ratio ≈ 1.29 after correcting the image scale by the ratio of the text widths), with a larger text indent and more slack on the right.
 
-### Medição no Windows (px físicos a 100 %, `.state/p5/classic-ctx-20261121/`, escuro e claro)
-Medida em todas as caixas completas (bordas por colunas de runs ≥ 100 px; tinta do texto por linha, excluindo seta/ícone): **largura = x da tinta mais à direita da linha mais larga + 77**, sem largura mínima observada (menor caixa medida: 181):
+### Measurement on Windows (physical px at 100 %, `.state/p5/classic-ctx-20261121/`, dark and light)
+Measured on all full boxes (borders by column runs ≥ 100 px; text ink per row, excluding arrow/icon): **width = x of the rightmost ink of the widest row + 77**, no minimum width observed (smallest measured box: 181):
 
-> Convenção de "tinta à direita": x do **último pixel entintado** (INCLUSIVO) da linha mais larga, contado a partir da coluna da borda esquerda (= 0); o avanço do texto termina 1 px depois (tinta + 1) e o avanço real é ≥ isso (bearing direito ≥ 0). Ler a tinta no lugar do avanço só pode subestimar a entrada da fórmula em 0–1 px (o viés −1 px que a tolerância ±1 absorve). O teste `widthFormulaReproducesTheWindowsCaptures` LÊ caixa e tinta dos PNGs (p5 e `.state/p8/ref/menus`, claro e escuro) com essa convenção; nenhum literal de medição. Em DPR 1,5/2 a tela offscreen virtual é alta (2400×3600) para que nenhum menu seja cortado e só tenha piso `>=`; o teste falha e nomeia o menu/DPR se algum ainda for.
+> Convention for "right ink": x of the **last inked pixel** (INCLUSIVE) of the widest row, counted from the left border column (= 0); the text advance ends 1 px later (ink + 1) and the real advance is ≥ that (right bearing ≥ 0). Reading the ink instead of the advance can only underestimate the formula's input by 0–1 px (the −1 px bias that the ±1 tolerance absorbs). The test `widthFormulaReproducesTheWindowsCaptures` READS box and ink from the PNGs (p5 and `.state/p8/ref/menus`, light and dark) with this convention; no measurement literal. At DPR 1.5/2 the virtual offscreen screen is tall (2400×3600) so that no menu is cut off and only has a `>=` floor; the test fails and names the menu/DPR if any still is.
 
-| Caixa | Linha mais larga (tinta, x desde a borda esq.) | Largura |
+| Box | Widest row (ink, x from the left border) | Width |
 |---|---|---|
-| fundo da pasta (claro e escuro) | "Personalizar esta pasta…" 37–163 | **240** |
-| pasta / txt / zip | "Restaurar versões anteriores" 37–229 | **306** |
+| folder background (light and dark) | "Personalizar esta pasta…" 37–163 | **240** |
+| folder / txt / zip | "Restaurar versões anteriores" 37–229 | **306** |
 | jpg | 37–244 | **321** |
 | submenu Enviar para | 37–193 | **270** |
-| submenu Exibir (com ●) | 37–143 | **220** |
+| submenu Exibir (with ●) | 37–143 | **220** |
 | submenu Novo | 37–146 | **223** |
 | submenu Incluir na biblioteca | 37–104 | **181** |
 
-Decomposição (todas as linhas, qualquer tipo — simples, com seta, com ícone, com marca ●): margem esquerda até a origem do texto **36**; avanço do texto; **76** da ponta do texto até a borda direita (coluna da seta/atalho + margem + borda 1 px). A seta fica a 14 px da borda (tinta x−14…−9) e não aumenta a largura nas capturas (a linha mais larga nunca tem seta). Coluna do ícone: tinta 11–26; marca ●: 16–22. Atalhos (acelerador): o menu clássico do Windows não os mostra — **UNMEASURED** a distância texto→atalho; aqui o popup apenas cresce o necessário (nunca elide).
+Decomposition (all rows, any kind — plain, with arrow, with icon, with ● mark): left margin up to the text origin **36**; text advance; **76** from the tip of the text to the right border (arrow/shortcut column + margin + 1 px border). The arrow sits 14 px from the border (ink x−14…−9) and does not increase the width in the captures (the widest row never has an arrow). Icon column: ink 11–26; ● mark: 16–22. Shortcuts (accelerator): the classic Windows menu does not show them — the text→shortcut distance is **UNMEASURED**; here the popup just grows as needed (never elides).
 
-Fórmula: `largura = 36 + avanço(texto mais largo) + 76` (±1 px), `ExplorerContextMenu::classicMenuWidthFor/classicMenuWidth`. Teste `widthFormulaReproducesTheWindowsCaptures` lê as 5 caixas completas dos PNGs e confere a fórmula nas 7 larguras acima.
+Formula: `width = 36 + advance(widest text) + 76` (±1 px), `ExplorerContextMenu::classicMenuWidthFor/classicMenuWidth`. Test `widthFormulaReproducesTheWindowsCaptures` reads the 5 full boxes from the PNGs and checks the formula on the 7 widths above.
 
-### Causa raiz (nossa)
-1. `kMinimumWidth = 306` era imposto a **todo** menu clássico: 306 é a largura do menu de *pasta* do Windows, ditada por "Restaurar versões anteriores" (entrada que omitimos). Fundo (Windows 240), arquivos e submenus herdavam 306/natural maior.
-2. O estilo QSS do Qt reserva uma coluna antes do texto de **todas** as linhas assim que uma linha tem ícone (+20 px = icon-size 16 + 4) ou marca (+8 px = largura do indicador): o texto ficava em x57–58 (ícone) / x46 (marca) em vez de 37, e o ícone em x8 em vez de 11. O Windows mantém a margem de 36 px constante. Não é `SH_Menu…`/`QProxyStyle`: a coluna é calculada dentro do `QStyleSheetStyle` (um `QProxyStyle` que zera `maxIconWidth` em `drawControl/sizeFromContents` foi tentado e **não** tem efeito); por isso `textColumnShift` tira a coluna do `padding-left` do item (por menu, em `aboutToShow`).
-3. A cauda direita natural do Qt (padding 32 + 4 + borda + coluna da seta) era ~75 px nas linhas simples e variava com ícone/seta/marca, e não coincidia com 76.
+### Root cause (ours)
+1. `kMinimumWidth = 306` was imposed on **every** classic menu: 306 is the width of the Windows *folder* menu, dictated by "Restaurar versões anteriores" (an entry we omit). Background (Windows 240), files and submenus inherited 306/the larger natural width.
+2. Qt's QSS style reserves a column before the text of **all** rows as soon as one row has an icon (+20 px = icon-size 16 + 4) or a mark (+8 px = indicator width): the text sat at x57–58 (icon) / x46 (mark) instead of 37, and the icon at x8 instead of 11. Windows keeps the 36 px margin constant. It is not `SH_Menu…`/`QProxyStyle`: the column is computed inside `QStyleSheetStyle` (a `QProxyStyle` that zeroes `maxIconWidth` in `drawControl/sizeFromContents` was tried and has **no** effect); hence `textColumnShift` takes the column out of the item's `padding-left` (per menu, in `aboutToShow`).
+3. Qt's natural right tail (padding 32 + 4 + border + arrow column) was ~75 px on plain rows and varied with icon/arrow/mark, and did not coincide with 76.
 
-### Correção
-`applyClassicStyle`: em cada `aboutToShow` (depois do preenchimento lazy do libfm, ex.: Novo) recalcula `textColumnShift` (reaplica o QSS com `padding-left = 32 − shift`) e `setMinimumWidth(classicMenuWidth)`. Sem mínimo fixo. O texto não é cortado nem elidido (o piso é o tamanho natural do Qt; teste com texto de 100 caracteres, ± ícone/seta/marca/negrito/desabilitado, claro e escuro).
+### Fix
+`applyClassicStyle`: on every `aboutToShow` (after libfm's lazy filling, e.g. New) it recomputes `textColumnShift` (reapplies the QSS with `padding-left = 32 − shift`) and `setMinimumWidth(classicMenuWidth)`. No fixed minimum. The text is neither cut nor elided (the floor is Qt's natural size; test with 100-character text, ± icon/arrow/mark/bold/disabled, light and dark).
 
-### Resultado (px lógicos; físicos = × DPR, 1/1,5/2 testados offscreen: `explorer-ctxmenu-dpr15/dpr2`)
-Fonte Selawik 9 pt (≠ Segoe UI, avanços ±3 px). Antes → depois, nosso menu real:
+### Result (logical px; physical = × DPR, 1/1.5/2 tested offscreen: `explorer-ctxmenu-dpr15/dpr2`)
+Font Selawik 9 pt (≠ Segoe UI, advances ±3 px). Before → after, our real menu:
 
-| Menu | Antes | Depois | Windows (mesma estrutura) |
+| Menu | Before | After | Windows (same structure) |
 |---|---|---|---|
-| fundo da pasta | 306 | **243** | 240 (item mais largo dele: "Personalizar…" 127 px de tinta; o nosso: "Mostrar arquivos ocultos" 131) |
-| pasta | 306 | **231** | 306 (só com "Restaurar versões anteriores"; sem ele o Windows daria ≈ 36 + 119 + 76 = 231) |
-| arquivo txt | 306 | **241** | 306 (idem) |
+| folder background | 306 | **243** | 240 (its widest item: "Personalizar…" 127 px of ink; ours: "Mostrar arquivos ocultos" 131) |
+| folder | 306 | **231** | 306 (only with "Restaurar versões anteriores"; without it Windows would give ≈ 36 + 119 + 76 = 231) |
+| txt file | 306 | **241** | 306 (same) |
 | Exibir ▸ | 196 | **221** | 220 |
-| Classificar por ▸ | 210 | **224** | não capturado |
-| Novo ▸ | 144 | **162** | 223 (itens do Windows mais largos) |
+| Classificar por ▸ | 210 | **224** | not captured |
+| Novo ▸ | 144 | **162** | 223 (Windows's wider items) |
 | Enviar para ▸ | 235 | **272** | 270 |
 | Abrir com ▸ | 205 | **219** | — |
-| texto: 1ª tinta (com ícone/marca) | 57–58 / 46 | **37–38** | 37 |
-| ícone Terminal: tinta esq. | 8 | **11** | 11 |
+| text: 1st ink (with icon/mark) | 57–58 / 46 | **37–38** | 37 |
+| Terminal icon: left ink | 8 | **11** | 11 |
 
-Menu ⋯ (Mais), não alterado: 190 (nada selecionado) / 224 (seleção) × Windows 190 / 223 (`more-folder*.png`, superfície #2c2c2c); teste `moreMenuWidthMatchesTheWindowsCaptures` fixa ±1. Atenção: a fonte das linhas do ⋯ é menor que a da captura (tinta "Fixar no Acesso rápido" 118 × 138 px) e o ícone fica 4 px à esquerda do Windows (x8 × x12); a largura só coincide por causa do mínimo 190. Menu moderno padrão (lista do libfm + linha de ícones): 170 (fundo) / 339 (pasta e arquivo, fixada pela linha de ícones de 309 px) × Windows moderno 323 / 355–372; conteúdo diferente (atalhos, ícones), não igualado aqui.
+⋯ (More) menu, unchanged: 190 (nothing selected) / 224 (selection) × Windows 190 / 223 (`more-folder*.png`, surface #2c2c2c); test `moreMenuWidthMatchesTheWindowsCaptures` pins ±1. Note: the font of the ⋯ rows is smaller than the capture's (ink "Fixar no Acesso rápido" 118 × 138 px) and the icon sits 4 px to the left of Windows's (x8 × x12); the width only coincides because of the 190 minimum. Default modern menu (libfm list + icon row): 170 (background) / 339 (folder and file, fixed by the 309 px icon row) × modern Windows 323 / 355–372; different content (shortcuts, icons), not matched here.
 
-### Diferenças de itens do menu do fundo (vistas na imagem; **não implementadas**)
-Referência da VM (`dark-background-hover-view.png`): Exibir ▸, Classificar por ▸, **Agrupar por ▸**, Atualizar ‖ **Personalizar esta pasta…** ‖ Colar (desabilitado sem área de transferência) · Abrir no Terminal ‖ **Conceder acesso a ▸** ‖ Novo ▸ ‖ Propriedades. Todas constam na referência e em `kWindowsOnlyOmitted`/"Menu de fundo" acima: Agrupar por (modelo não agrupa), Personalizar esta pasta… (propriedades de pasta do Windows), Conceder acesso a (compartilhamento do Windows) ficam omitidos; **Colar** existe e segue o estado do libfm (habilitado só com algo copiado); o nosso tem a mais **Selecionar tudo** e **Mostrar arquivos ocultos** (funções do Linux sem posição na referência), que fazem o menu do fundo nosso ter 9 linhas × 10 do Windows.
+### Differences in background-menu items (seen in the image; **not implemented**)
+VM reference (`dark-background-hover-view.png`): Exibir ▸, Classificar por ▸, **Agrupar por ▸**, Atualizar ‖ **Personalizar esta pasta…** ‖ Colar (disabled without clipboard) · Abrir no Terminal ‖ **Conceder acesso a ▸** ‖ Novo ▸ ‖ Propriedades. All are in the reference and in `kWindowsOnlyOmitted`/"Folder background menu" below: Agrupar por (the model does not group), Personalizar esta pasta… (Windows folder properties), Conceder acesso a (Windows sharing) are omitted; **Colar** exists and follows libfm's state (enabled only with something copied); ours has in addition **Selecionar tudo** and **Mostrar arquivos ocultos** (Linux functions with no position in the reference), which make our background menu 9 rows × Windows's 10.
 
-### Sombra (medida e implementada, com ressalvas)
-Medida por diff `window-dark.png` × `dark-folder-stable.png` (razão de escurecimento do fundo, média de 45 colunas): **abaixo** da caixa 10,1 % → 9,7 % (2 px) → 8,6 % (4) → 7,0 % (6) → 5,4 % (8) → 3,5 % (10) → 2,4 % (12) → 1,2 % (14) → 0,4 % (16) → 0 (18+); **laterais** 3,2 % junto à borda → 2,5 % (2) → 1,1 % (4) → 0,9 % (6) → 0,3 % (8) → 0 (10); **acima**: não mensurável nas capturas (conteúdo da janela difere), assumido 0.
+### Shadow (measured and implemented, with caveats)
+Measured by diff `window-dark.png` × `dark-folder-stable.png` (background darkening ratio, mean of 45 columns): **below** the box 10.1 % → 9.7 % (2 px) → 8.6 % (4) → 7.0 % (6) → 5.4 % (8) → 3.5 % (10) → 2.4 % (12) → 1.2 % (14) → 0.4 % (16) → 0 (18+); **sides** 3.2 % next to the border → 2.5 % (2) → 1.1 % (4) → 0.9 % (6) → 0.3 % (8) → 0 (10); **above**: not measurable in the captures (window content differs), assumed 0.
 
-Implementação: `MenuShadow`, uma janela translúcida irmã (Qt::ToolTip, sem foco, transparente a entrada) com margens 10 px (lados) e 19 px (embaixo) em volta do popup, mapeada em `aboutToShow` — **antes** do popup, para o servidor empilhá-la abaixo dele — e que segue `Show/Move/Resize/Hide` do menu. O popup **não** muda de tamanho nem de posição, então a âncora do `QMenu::popup` (inclusive abrir para cima/esquerda por falta de espaço) fica intacta. Vale para o menu e seus submenus. Teste `shadowWindowMatchesTheMeasuredFalloffAndKeepsThePopupAnchor`: geometria da janela de sombra, alpha por pixel (tolerância 3/255) abaixo (d = 1, 7, 11, 13, 19) e nos lados, nada acima, mesmo `geometry()` do popup em duas aberturas, e o perfil comparado com as capturas reais (tolerância 0,03).
+Implementation: `MenuShadow`, a sibling translucent window (Qt::ToolTip, no focus, input-transparent) with 10 px (sides) and 19 px (bottom) margins around the popup, mapped in `aboutToShow` — **before** the popup, so the server stacks it below it — and that follows the menu's `Show/Move/Resize/Hide`. The popup does **not** change size or position, so the `QMenu::popup` anchor (including opening upward/left for lack of space) stays intact. It applies to the menu and its submenus. Test `shadowWindowMatchesTheMeasuredFalloffAndKeepsThePopupAnchor`: shadow window geometry, per-pixel alpha (tolerance 3/255) below (d = 1, 7, 11, 13, 19) and on the sides, nothing above, same popup `geometry()` in two openings, and the profile compared with the real captures (tolerance 0.03).
 
-Limitações (registradas, não escondidas):
-- **X11 sem compositor**: janelas ARGB sem compositor ficam pretas onde deveriam ser transparentes. Por isso `compositingAvailable()` consulta a seleção `_NET_WM_CM_S0` (via xcb); sem compositor o menu fica **opaco, de cantos retos e sem sombra** (nenhuma sombra/canto preto). Em Wayland/offscreen presume-se composição. `EXPLORER_CTXMENU_FORCE_COMPOSITING=0|1` força o resultado (diagnóstico).
-- **Empilhamento real** (sombra por baixo do popup) só pode ser verificado num servidor X11 com compositor; o teste offscreen prova geometria e alpha, não a ordem de empilhamento. Não houve verificação em `:0/:1` (proibido nesta tarefa).
-- O perfil de cima (0) e o das quinas é aproximado (distância euclidiana); a sombra do Windows tem leve deslocamento para baixo que aqui é modelado pelos dois perfis.
+Limitations (recorded, not hidden):
+- **X11 without a compositor**: ARGB windows without a compositor turn black where they should be transparent. Hence `compositingAvailable()` queries the `_NET_WM_CM_S0` selection (via xcb); without a compositor the menu is **opaque, square-cornered and without a shadow** (no shadow/black corner). On Wayland/offscreen compositing is assumed. `EXPLORER_CTXMENU_FORCE_COMPOSITING=0|1` forces the result (diagnostics).
+- **Real stacking** (shadow below the popup) can only be verified on an X11 server with a compositor; the offscreen test proves geometry and alpha, not the stacking order. There was no verification on `:0/:1` (forbidden in this task).
+- The top profile (0) and the corner one are approximate (Euclidean distance); the Windows shadow has a slight downward offset that is modeled here by the two profiles.
 
-### Fonte
-Segoe UI Variable 9 pt (12 px) no Windows; aqui Selawik (aproximada) — registrado; por isso os testes de pixel comparam geometria/cores/divisores/seta e a estrutura das linhas de texto, não o texto.
+### Font
+Segoe UI Variable 9 pt (12 px) on Windows; here Selawik (approximate) — recorded; hence the pixel tests compare geometry/colors/dividers/arrow and the structure of the text rows, not the text.
 
-### UNMEASURED (as capturas não permitem)
-- **Tempo de abertura/fechamento do submenu** (atraso de hover): capturas estáticas; usamos o atraso padrão do Qt (`SH_Menu_SubMenuPopupDelay`) e abertura imediata por → / Enter.
-- Cor de **pressionado** (item sob clique): não capturado; igual ao hover.
-- Largura do fundo e dos submenus dependentes de texto (fonte diferente).
-- Animação de abertura (fade/slide) do Windows.
-- Sombra de submenus (não há captura de submenu com fundo uniforme; usamos o mesmo perfil), alinhamento vertical de Classificar por e ícones coloridos de apps (Copilot, Fotos, Clipchamp).
+### UNMEASURED (the captures do not allow it)
+- **Submenu open/close time** (hover delay): static captures; we use Qt's default delay (`SH_Menu_SubMenuPopupDelay`) and immediate opening by → / Enter.
+- **Pressed** color (item under click): not captured; same as hover.
+- Width of the background and of text-dependent submenus (different font).
+- Windows's opening animation (fade/slide).
+- Submenu shadow (there is no submenu capture over a uniform background; we use the same profile), vertical alignment of Classificar por and colored app icons (Copilot, Fotos, Clipchamp).
 
-## Menu de arquivo/pasta: referência × nossa, por tipo
+## File/folder menu: reference × ours, by type
 
-Regra: a sequência da referência (capturas `dark-file-*.png`, `dark-multi-all.png`, `dark-folder-stable.png`) é mantida na ordem; entradas de `kWindowsOnlyOmitted` somem e os divisores que ficam vazios colapsam. Itens reais do Linux sem item no Windows (extras do libfm) entram onde descrito. Os testes `fileMenuOrderPerTypeMatchesReferenceMinusOmitted` (txt, jpg, mp3, zip, multi; escuro e claro) e `classicFolderOrderLabelsBoldArrowsIcons` derivam o esperado **da transcrição da referência** no próprio teste.
+Rule: the reference sequence (captures `dark-file-*.png`, `dark-multi-all.png`, `dark-folder-stable.png`) is kept in order; entries of `kWindowsOnlyOmitted` disappear and the dividers that are left empty collapse. Real Linux items with no Windows counterpart (libfm extras) enter where described. The tests `fileMenuOrderPerTypeMatchesReferenceMinusOmitted` (txt, jpg, mp3, zip, multi; dark and light) and `classicFolderOrderLabelsBoldArrowsIcons` derive the expectation **from the reference transcription** inside the test itself.
 
-| Tipo | Referência (Windows 11, transcrição) | Nossa (Linux) |
+| Type | Reference (Windows 11, transcription) | Ours (Linux) |
 |---|---|---|
-| **pasta** | **Abrir**, nova guia, nova janela, Fixar no Acesso rápido, Terminal, Defender ‖ Conceder acesso, Restaurar versões, Incluir na biblioteca, Fixar em Iniciar, Copiar como caminho ‖ Enviar para ‖ Recortar, Copiar ‖ Criar atalho, Excluir, Renomear ‖ Propriedades | **Abrir**, nova guia, nova janela, Fixar, Terminal, Abrir com ▸ ‖ Copiar como caminho ‖ [extras libfm] ‖ Enviar para ▸, Novo ▸ ‖ Recortar, Copiar, Colar ‖ Criar atalho, Excluir, Renomear ‖ Propriedades |
+| **folder** | **Abrir**, nova guia, nova janela, Fixar no Acesso rápido, Terminal, Defender ‖ Conceder acesso, Restaurar versões, Incluir na biblioteca, Fixar em Iniciar, Copiar como caminho ‖ Enviar para ‖ Recortar, Copiar ‖ Criar atalho, Excluir, Renomear ‖ Propriedades | **Abrir**, nova guia, nova janela, Fixar, Terminal, Abrir com ▸ ‖ Copiar como caminho ‖ [libfm extras] ‖ Enviar para ▸, Novo ▸ ‖ Recortar, Copiar, Colar ‖ Criar atalho, Excluir, Renomear ‖ Propriedades |
 | **txt** | **Abrir**, Copilot, Editar, Imprimir, Editar no Bloco de Notas, Favoritos, Defender, Abrir com… ‖ Conceder acesso ▸, Copiar como caminho, Compartilhar, Restaurar versões ‖ Enviar para ▸ ‖ Recortar, Copiar ‖ Criar atalho, Excluir, Renomear ‖ Propriedades | **Abrir**, Editar no editor de texto*, Abrir com ▸ ‖ Copiar como caminho ‖ Enviar para ▸ ‖ Recortar, Copiar ‖ Criar atalho, Excluir, Renomear ‖ Propriedades |
-| **jpg** | **Abrir**, Editar com Fotos, Copilot, Editar com o Paint, Clipchamp, Definir como fundo, Imprimir, Editar no Bloco de Notas, Favoritos ‖ Girar à direita, Girar à esquerda ‖ Transmitir para Dispositivo ▸, Defender, Abrir com ▸ ‖ Conceder acesso ▸, Copiar como caminho, Compartilhar, Restaurar versões ‖ Enviar para ▸ ‖ … | **Abrir**, Editar no editor de texto* ‖ Abrir com ▸ (grupo próprio, como na referência) ‖ Copiar como caminho ‖ Enviar para ▸ ‖ … |
+| **jpg** | **Abrir**, Editar com Fotos, Copilot, Editar com o Paint, Clipchamp, Definir como fundo, Imprimir, Editar no Bloco de Notas, Favoritos ‖ Girar à direita, Girar à esquerda ‖ Transmitir para Dispositivo ▸, Defender, Abrir com ▸ ‖ Conceder acesso ▸, Copiar como caminho, Compartilhar, Restaurar versões ‖ Enviar para ▸ ‖ … | **Abrir**, Editar no editor de texto* ‖ Abrir com ▸ (its own group, as in the reference) ‖ Copiar como caminho ‖ Enviar para ▸ ‖ … |
 | **mp3** | **Abrir**, Clipchamp, Adicionar à fila (Reprodutor), Tocar (Reprodutor), Editar no Bloco de Notas, Favoritos, Transmitir ▸, Defender, Abrir com ▸ ‖ Conceder acesso ▸, Copiar como caminho, Compartilhar, Restaurar versões ‖ Enviar para ▸ ‖ … | **Abrir**, Editar no editor de texto*, Abrir com ▸ ‖ Copiar como caminho ‖ Enviar para ▸ ‖ … |
-| **zip** | **Abrir**, nova guia, nova janela, Favoritos ‖ **Extrair Tudo…**, Fixar em Iniciar, Defender, Abrir com… ‖ Conceder acesso ▸, Copiar como caminho, Compartilhar, Restaurar versões ‖ Enviar para ▸ ‖ … | **Abrir** ‖ **Extrair Tudo…** (arquivador do libfm), Extrair aqui, Abrir com ▸ ‖ Copiar como caminho ‖ Enviar para ▸ ‖ … (sem editor de texto: igual à referência) |
-| **seleção múltipla** (pastas + arquivos) | **Abrir**, nova janela, Fixar no Acesso rápido, Editar no Bloco de Notas, Terminal, Defender ‖ Conceder acesso ▸, Copiar como caminho ‖ Enviar para ▸ ‖ Recortar, Copiar ‖ Criar atalho, Excluir, Renomear ‖ Propriedades | **Abrir**, nova janela (só as pastas), Fixar (só as pastas), Editar no editor de texto* (só os arquivos), Terminal (só as pastas) ‖ Copiar como caminho ‖ Enviar para ▸ ‖ … (sem Abrir com: tipos mistos) |
+| **zip** | **Abrir**, nova guia, nova janela, Favoritos ‖ **Extrair Tudo…**, Fixar em Iniciar, Defender, Abrir com… ‖ Conceder acesso ▸, Copiar como caminho, Compartilhar, Restaurar versões ‖ Enviar para ▸ ‖ … | **Abrir** ‖ **Extrair Tudo…** (libfm archiver), Extrair aqui, Abrir com ▸ ‖ Copiar como caminho ‖ Enviar para ▸ ‖ … (no text editor: same as the reference) |
+| **multiple selection** (folders + files) | **Abrir**, nova janela, Fixar no Acesso rápido, Editar no Bloco de Notas, Terminal, Defender ‖ Conceder acesso ▸, Copiar como caminho ‖ Enviar para ▸ ‖ Recortar, Copiar ‖ Criar atalho, Excluir, Renomear ‖ Propriedades | **Abrir**, nova janela (folders only), Fixar (folders only), Editar no editor de texto* (files only), Terminal (folders only) ‖ Copiar como caminho ‖ Enviar para ▸ ‖ … (no Abrir com: mixed types) |
 
-\* "Editar no editor de texto" substitui "Editar no Bloco de Notas": só aparece se há um aplicativo padrão **real** para `text/plain` (GIO `g_app_info_get_default_for_type`), em seleções com pelo menos um arquivo comum que não seja arquivo compactado (txt, jpg, mp3 e multi, como na referência; zip não). Abre os arquivos no aplicativo padrão (teste `editorEntryRunsTheDefaultTextEditorOnRegularFiles` usa um editor de fixture que grava os argumentos). Sem aplicativo configurado, o item some.
+\* "Editar no editor de texto" (Edit in the text editor) replaces "Editar no Bloco de Notas": it only appears if there is a **real** default application for `text/plain` (GIO `g_app_info_get_default_for_type`), in selections with at least one regular file that is not an archive (txt, jpg, mp3 and multi, as in the reference; zip no). It opens the files in the default application (test `editorEntryRunsTheDefaultTextEditorOnRegularFiles` uses a fixture editor that records the arguments). With no application configured, the item disappears.
 
-Detalhes:
-- **Abrir com**: submenu do libfm (apps reais por MIME + "Outro aplicativo…"); na referência é diálogo "Abrir com…" em txt/zip e submenu em jpg/mp3 — mantido submenu nos dois casos. Posição: fim do grupo 1; no zip fica ao lado de "Extrair Tudo…"; em imagens fica em grupo próprio; some em seleção de tipos mistos.
-- **Extrair Tudo…** = "Extract to…" do arquivador do libfm (`Fm::Archiver`, ex.: file-roller), rótulo reconhecido pelo texto de origem ou traduzido (`libfmTexts`); **Extrair aqui** = "Extract Here" (sem par no Windows, mantido logo depois). Sem arquivador configurado, o libfm não os cria (o teste de zip então pula o par).
-- **Comprimir** (libfm) virou **Enviar para ▸ Pasta compactada** (como no Windows), usando o mesmo arquivador; se o arquivador não cria arquivos, a entrada do libfm continua nos extras.
-- Seleções mistas: o menu clássico cria "Abrir em nova janela", "Fixar" e "Abrir no Terminal" agindo só nas **pastas** da seleção (`Application::openFolders`, `Fm::Bookmarks`, `openFolderInTerminal`); "nova guia" só para seleção só de pastas.
-- Terminal só aparece com comando de terminal configurado (Preferências). Recortar, Copiar, Colar, Excluir, Restaurar, Renomear, Propriedades, Abrir e Abrir com são as próprias `QAction` do libfm (renomeadas e sem ícone, nunca copiadas): comportamento, estados habilitado/desabilitado e confirmações de excluir/lixeira são os do menu atual.
-- Para uma seleção de **arquivo** os grupos finais coincidem com o fim da referência; o teste `pixelsMatchTheWindowsReferenceTail` compara essas 201 linhas (y528–728 de `dark-folder-stable.png`) contra o PNG (divisores nas mesmas linhas, bordas, superfície, posição do texto e da seta).
-- Extras do libfm (ações personalizadas, Montar/Ejetar, "Confiar"): entre "Copiar como caminho" e "Enviar para" (sem posição na referência).
+Details:
+- **Abrir com**: libfm submenu (real apps by MIME + "Outro aplicativo…"); in the reference it is an "Abrir com…" dialog for txt/zip and a submenu for jpg/mp3 — a submenu is kept in both cases. Position: end of group 1; in zip it sits next to "Extrair Tudo…"; in images it is in its own group; it disappears in a mixed-type selection.
+- **Extrair Tudo…** = "Extract to…" of libfm's archiver (`Fm::Archiver`, e.g. file-roller), a label recognized by the source text or translated (`libfmTexts`); **Extrair aqui** = "Extract Here" (no Windows counterpart, kept right after). Without a configured archiver, libfm does not create them (the zip test then skips the pair).
+- **Comprimir** (Compress) (libfm) became **Enviar para ▸ Pasta compactada** (as on Windows), using the same archiver; if the archiver does not create files, libfm's entry stays among the extras.
+- Mixed selections: the classic menu creates "Abrir em nova janela", "Fixar" and "Abrir no Terminal" acting only on the selection's **folders** (`Application::openFolders`, `Fm::Bookmarks`, `openFolderInTerminal`); "nova guia" only for a folders-only selection.
+- Terminal only appears with a configured terminal command (Preferences). Recortar, Copiar, Colar, Excluir, Restaurar, Renomear, Propriedades, Abrir and Abrir com are libfm's own `QAction`s (renamed and without an icon, never copied): behavior, enabled/disabled states and delete/trash confirmations are those of the current menu.
+- For a **file** selection the final groups coincide with the end of the reference; the test `pixelsMatchTheWindowsReferenceTail` compares those 201 rows (y528–728 of `dark-folder-stable.png`) against the PNG (dividers on the same rows, borders, surface, position of the text and of the arrow).
+- libfm extras (custom actions, Mount/Eject, "Trust" (Confiar)): between "Copiar como caminho" and "Enviar para" (no position in the reference).
 
-### Ações reais
-- **Fixar/Desafixar no Acesso rápido**: marcadores de pasta do libfm (`Fm::Bookmarks`), os mesmos do painel lateral e do ⋯.
-- **Copiar como caminho**: caminho absoluto entre aspas duplas, um por linha (como o Windows; o "Copiar caminho" do ⋯ não usa aspas).
-- **Criar atalho**: link simbólico na mesma pasta do item, `<nome> - Atalho`, `… (2)`… sem sobrescrever; desabilitado se a pasta não é gravável; erro em caixa de mensagem.
-- **Enviar para ▸** (ordem da referência `dark-folder-hover-sendto.png`, sem email/Bluetooth): **Área de Trabalho (criar atalho)** (cria o link simbólico `<nome> - Atalho` na Área de Trabalho XDG, não copia), **Documentos** (copia, `Fm::FileOperation::copyFiles`, como colar), **Pasta compactada** (arquivador, se cria arquivos), unidades montadas e graváveis em `/media`, `/run/media`, `/mnt`, e por fim os marcadores de pasta locais (extra nossa). Sem destino real, o item é omitido.
+### Real actions
+- **Pin/Unpin to Quick access** (Fixar/Desafixar no Acesso rápido): libfm folder bookmarks (`Fm::Bookmarks`), the same as the side pane and the ⋯.
+- **Copiar como caminho**: absolute path in double quotes, one per line (like Windows; the ⋯'s "Copiar caminho" does not use quotes).
+- **Criar atalho**: symbolic link in the same folder as the item, `<nome> - Atalho`, `… (2)`… without overwriting; disabled if the folder is not writable; error in a message box.
+- **Enviar para ▸** (order of the `dark-folder-hover-sendto.png` reference, without email/Bluetooth): **Área de Trabalho (criar atalho)** (Desktop (create shortcut)) (creates the symbolic link `<nome> - Atalho` on the XDG Desktop, does not copy), **Documentos** (copies, `Fm::FileOperation::copyFiles`, like paste), **Pasta compactada** (archiver, if it creates files), mounted writable drives in `/media`, `/run/media`, `/mnt`, and finally the local folder bookmarks (our extra). Without a real destination, the item is omitted.
 
-### Omitidos (`ExplorerContextMenu::kWindowsOnlyOmitted`; nada é simulado)
-Entradas exclusivas do Windows sem função real no Linux, omitidas por decisão do coordenador (o usuário pode reverter depois, item a item):
+### Omitted (`ExplorerContextMenu::kWindowsOnlyOmitted`; nothing is simulated)
+Windows-only entries with no real function on Linux, omitted by the coordinator's decision (the user can reverse it later, item by item):
 
-| Entrada | Onde aparece | Motivo |
+| Entry | Where it appears | Reason |
 |---|---|---|
-| Verificar com o Microsoft Defender… | pasta, arquivo, multi | antivírus do Windows |
-| Conceder acesso a ▸ (+ "Configurações de compartilhamento avançadas…") | pasta, arquivo, fundo | compartilhamento do Windows |
-| Restaurar versões anteriores | pasta, arquivo | VSS |
-| Incluir na biblioteca ▸ (Documentos, Imagens, Músicas, Vídeos) | pasta | bibliotecas do Windows |
-| Fixar em Iniciar | pasta, arquivo | menu Iniciar |
-| Perguntar ao Copilot, Compartilhar | arquivo | serviços do Windows |
-| Dispositivo Bluetooth, Destinatário de email (em Enviar para ▸) | submenu | sem equivalente |
-| Personalizar esta pasta…, Agrupar por ▸ | fundo | sem equivalente / o modelo não agrupa |
-| Editar (verbo), Imprimir | txt, jpg | duplicata de "Editar no editor de texto" / sem comando de impressão seguro e portável (lpr depende de fila de impressão) |
-| Editar com Fotos, Editar com o Paint, Edite com o Clipchamp, Perguntar ao Copilot | jpg, mp3, txt | apps do Windows; os apps reais ficam em Abrir com ▸ |
-| **Definir como fundo da área de trabalho** | jpg | **sem comando real e seguro**: depende do ambiente (gsettings do Cinnamon/GNOME, xfconf…) e mudaria o papel de parede do usuário; registrado aqui por decisão |
-| Girar para a direita / esquerda | jpg | reescreveria o arquivo (ImageMagick/exiftran): operação destrutiva, não ligada |
-| Adicionar à fila / Tocar (Reprodutor Multimídia) | mp3 | players do Windows; o player real fica em Abrir com ▸ |
-| Transmitir para Dispositivo ▸ | jpg, mp3 | DLNA/Miracast do Windows |
-| Abrir em nova guia/janela, Fixar no Acesso rápido (para .zip) | zip | o Windows trata .zip como pasta; aqui é arquivo |
-| Adicionar aos Favoritos | arquivo | só com persistência real; não existe |
-| "Editar no Bloco de Notas" | txt, jpg, mp3, multi | **ligado** como "Editar no editor de texto" (só com aplicativo real); não é omissão |
+| Verificar com o Microsoft Defender… (Scan with Microsoft Defender…) | folder, file, multi | Windows antivirus |
+| Conceder acesso a ▸ (+ "Configurações de compartilhamento avançadas…" (Advanced sharing settings…)) | folder, file, background | Windows sharing |
+| Restaurar versões anteriores | folder, file | VSS |
+| Incluir na biblioteca ▸ (Documentos, Imagens, Músicas, Vídeos) | folder | Windows libraries |
+| Fixar em Iniciar | folder, file | Start menu |
+| Perguntar ao Copilot (Ask Copilot), Compartilhar | file | Windows services |
+| Dispositivo Bluetooth (Bluetooth device), Destinatário de email (Mail recipient) (in Enviar para ▸) | submenu | no equivalent |
+| Personalizar esta pasta…, Agrupar por ▸ | background | no equivalent / the model does not group |
+| Editar (verb), Imprimir | txt, jpg | duplicate of "Editar no editor de texto" / no safe, portable print command (lpr depends on a print queue) |
+| Editar com Fotos, Editar com o Paint, Edite com o Clipchamp, Perguntar ao Copilot | jpg, mp3, txt | Windows apps; the real apps are in Abrir com ▸ |
+| **Definir como fundo da área de trabalho** (Set as desktop background) | jpg | **no real, safe command**: depends on the environment (Cinnamon/GNOME gsettings, xfconf…) and would change the user's wallpaper; recorded here by decision |
+| Girar para a direita / esquerda | jpg | would rewrite the file (ImageMagick/exiftran): destructive operation, not wired |
+| Adicionar à fila / Tocar (Reprodutor Multimídia) (Add to queue / Play (Media Player)) | mp3 | Windows players; the real player is in Abrir com ▸ |
+| Transmitir para Dispositivo ▸ | jpg, mp3 | Windows DLNA/Miracast |
+| Abrir em nova guia/janela, Fixar no Acesso rápido (for .zip) | zip | Windows treats .zip as a folder; here it is a file |
+| Adicionar aos Favoritos (Add to Favorites) | file | only with real persistence; it does not exist |
+| "Editar no Bloco de Notas" | txt, jpg, mp3, multi | **wired** as "Editar no editor de texto" (only with a real application); not an omission |
 
-Sem eles o menu fica menor que o da referência; a geometria por linha é idêntica.
+Without them the menu is smaller than the reference's; the per-row geometry is identical.
 
-### Funções do Linux sem posição na referência (nada se perde)
-Extras do libfm (ações personalizadas, montar/ejetar, "Confiar") ficam entre "Copiar como caminho" e "Enviar para"; "Extrair aqui" logo após "Extrair Tudo…"; "Abrir com ▸" conforme a tabela por tipo. Fundo: "Selecionar tudo" e "Mostrar arquivos ocultos" ficam no grupo onde "Conceder acesso a" aparece na referência.
+### Linux functions with no position in the reference (nothing is lost)
+libfm extras (custom actions, mount/eject, "Trust") sit between "Copiar como caminho" and "Enviar para"; "Extrair aqui" right after "Extrair Tudo…"; "Abrir com ▸" per the by-type table. Background: "Selecionar tudo" and "Mostrar arquivos ocultos" sit in the group where "Conceder acesso a" appears in the reference.
 
-## Menu de fundo da pasta (referência: `dark-background*.png`, `light-background.png`)
-Referência: Exibir ▸ (Ícones extra grandes…, Grandes, Médios, Pequenos, Lista, **Detalhes ●**, Blocos, Conteúdo), Classificar por ▸, Agrupar por ▸, Atualizar | Personalizar esta pasta… | Colar (desabilitado) · Abrir no Terminal | Conceder acesso a ▸ | Novo ▸ (Pasta, Atalho, Imagem de bitmap, Documento…, Pasta compactada…) | Propriedades.
-Nossa (real): **Exibir ▸** (os modos reais de Visualizar da janela, exclusivos, ● no atual — `MainWindow::fillContextViewMenu`, as mesmas ações do botão Visualizar; modos indisponíveis não aparecem), **Classificar por ▸** (campos/ordem do libfm), **Atualizar** (`TabPage::reload`) | Colar · Abrir no Terminal | Selecionar tudo · Mostrar arquivos ocultos | extras do libfm | **Novo ▸** (Pasta/arquivo/modelos do libfm) | Propriedades.
+## Folder background menu (reference: `dark-background*.png`, `light-background.png`)
+Reference: Exibir ▸ (Ícones extra grandes…, Grandes, Médios, Pequenos, Lista, **Detalhes ●**, Blocos, Conteúdo) (Extra large icons…, Large, Medium, Small, List, Details, Tiles, Content), Classificar por ▸, Agrupar por ▸, Atualizar | Personalizar esta pasta… | Colar (disabled) · Abrir no Terminal | Conceder acesso a ▸ | Novo ▸ (Pasta, Atalho, Imagem de bitmap, Documento…, Pasta compactada…) (Folder, Shortcut, Bitmap image, Document…, Compressed folder…) | Propriedades.
+Ours (real): **Exibir ▸** (the window's real View modes, exclusive, ● on the current one — `MainWindow::fillContextViewMenu`, the same actions as the View button; unavailable modes do not appear), **Classificar por ▸** (libfm fields/order), **Atualizar** (`TabPage::reload`) | Colar · Abrir no Terminal | Selecionar tudo · Mostrar arquivos ocultos | libfm extras | **Novo ▸** (libfm Folder/file/templates) | Propriedades.
 
-## Lacunas conhecidas
-- O menu **moderno** continua sendo o atual (lista completa do libfm + linha de ícones); não foi criado o menu curto do Windows 11 com "Mostrar mais opções" (a referência `ctx-modern-folder-kbd.png` não foi implementada: fora do escopo pedido, o padrão não muda).
-- Sombra: implementada como janela irmã (ver "Sombra"); só verificada offscreen (geometria/alpha). Em X11 **sem compositor** o menu fica opaco, de cantos retos e sem sombra; empilhamento real não foi verificado em servidor X11 (proibido nesta tarefa).
-- Menu de arquivo: ordem por tipo copiada da referência (tabela acima). Itens exclusivos do Windows omitidos (`kWindowsOnlyOmitted`), incluindo **Definir como fundo da área de trabalho** (sem comando real e seguro) e Girar/Imprimir. "Abrir com" continua submenu (no Windows txt/zip é diálogo).
-- Alinhamento vertical do submenu medido e aplicado (−3/−5); Classificar por assume −5 (UNMEASURED); tempo de abertura: ver UNMEASURED.
-- Testes de ações cobrem: criar atalho (symlink), copiar caminho, nova guia, Enviar para Área de Trabalho/Documentos, Exibir muda o modo, Atualizar, Novo ▸ presente, fixar/desafixar, teclado, claro/escuro, persistência da opção. Hover/seta/divisores/cantos: pixels contra os recortes das referências (tolerância 1/canal; 3 para hover e pixels filtrados).
-- Testes não exercitam Excluir (iria à Lixeira) nem o editor inline de Renomear: sob QPA offscreen nenhum editor abre nem com o menu moderno (sonda feita durante o desenvolvimento); o teste verifica que "Renomear" é a `QAction` do libfm e está habilitada.
-- Fonte do texto no teste de pixels: Selawik/fallback do ambiente, não Segoe UI; por isso o texto é comparado por estrutura (linhas, primeira coluna com tinta, centro vertical), não por pixel.
-- A linha da opção divide a linha do botão "Restaurar Padrões" (checkbox em duas linhas) porque a página Geral tem altura fixa de 487 px; ela espreme levemente o grupo Privacidade.
-- Não há item marcável no menu ⌄ (`explorerAdvanced`): opcional, e o chevron é de outro agente.
+## Known gaps
+- The **modern** menu remains the current one (libfm's full list + icon row); the short Windows 11 menu with "Mostrar mais opções" was not created (the `ctx-modern-folder-kbd.png` reference was not implemented: outside the requested scope, the default does not change).
+- Shadow: implemented as a sibling window (see "Shadow"); only verified offscreen (geometry/alpha). On X11 **without a compositor** the menu is opaque, square-cornered and without a shadow; real stacking was not verified on an X11 server (forbidden in this task).
+- File menu: order by type copied from the reference (table above). Windows-only items omitted (`kWindowsOnlyOmitted`), including **Definir como fundo da área de trabalho** (no real, safe command) and Girar/Imprimir. "Abrir com" remains a submenu (on Windows txt/zip is a dialog).
+- Submenu vertical alignment measured and applied (−3/−5); Classificar por assumes −5 (UNMEASURED); open time: see UNMEASURED.
+- Action tests cover: create shortcut (symlink), copy path, new tab, Send to Desktop/Documents, Exibir changes the mode, Atualizar, Novo ▸ present, pin/unpin, keyboard, light/dark, persistence of the option. Hover/arrow/dividers/corners: pixels against the reference crops (tolerance 1/channel; 3 for hover and filtered pixels).
+- Tests do not exercise Excluir (it would go to the Trash) nor Renomear's inline editor: under offscreen QPA no editor opens even with the modern menu (probe made during development); the test checks that "Renomear" is libfm's `QAction` and is enabled.
+- Text font in the pixel test: Selawik/environment fallback, not Segoe UI; hence the text is compared by structure (rows, first ink column, vertical center), not by pixel.
+- The option's row shares the line of the "Restaurar Padrões" button (checkbox on two lines) because the General page has a fixed height of 487 px; it slightly squeezes the Privacy group.
+- There is no checkable item in the ⌄ menu (`explorerAdvanced`): optional, and the chevron belongs to another agent.

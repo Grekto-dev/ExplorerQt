@@ -1,30 +1,30 @@
-# Evidência de referência — Explorer real, fase 2
+# Reference evidence — real Explorer, phase 2
 
-Run: `20261031T0003-0300` (31/10/2026, horário local UTC−03). As capturas são PNGs integrais de 1440×900 via `virsh screenshot windows11`; a captura `fixture-root.png` contém o banner transitório do MCP e deve ser excluída de comparações visuais. `fixture-clean-check.png` e os frames de interação/transferência foram inspecionados sem esse banner; algumas janelas do Explorer ficam sobrepostas ao fundo. Os registros usam timestamps UTC/monotônicos reais.
+Run: `20261031T0003-0300` (2026-10-31, local time UTC−03). The captures are full 1440×900 PNGs taken via `virsh screenshot windows11`; the `fixture-root.png` capture contains the transient MCP banner and must be excluded from visual comparisons. `fixture-clean-check.png` and the interaction/transfer frames were inspected without that banner; some Explorer windows are overlaid on the background. The records use real UTC/monotonic timestamps.
 
-## Ambiente reconfirmado
+## Reconfirmed environment
 
-- Build reportado pelo guest: produto `Windows 10 Pro`, `OsBuildNumber=26300`; documentação prévia atribui 26H2, mas essa edição não foi reconfirmada nesta rodada.
-- Idioma/cultura `pt-BR`; tema claro (`AppsUseLightTheme=1`, `SystemUsesLightTheme=1`).
-- Tela 1440×900. A API reportou 1 Hz, valor incompatível com inferir atualização real e tratado como suspeito. DPI e retângulo exato do cliente DWM não foram recuperados; a janela de fixture aparece aproximadamente em x=194..1318, y=163..754.
-- Fixture exclusiva: `C:\Users\Public\ExplorerFidelityPhase2`.
+- Build reported by the guest: product `Windows 10 Pro`, `OsBuildNumber=26300`; earlier documentation attributes 26H2, but that edition was not reconfirmed in this round.
+- Language/culture `pt-BR`; light theme (`AppsUseLightTheme=1`, `SystemUsesLightTheme=1`).
+- Screen 1440×900. The API reported 1 Hz, a value incompatible with inferring the real refresh rate and treated as suspect. The DPI and the exact DWM client rectangle were not recovered; the fixture window appears at roughly x=194..1318, y=163..754.
+- Dedicated fixture: `C:\Users\Public\ExplorerFidelityPhase2`.
 
-## Medido
+## Measured
 
-- Aparência: pastas sintéticas Destination/Grid/Source em Detalhes; pastas e arquivos em ícones grandes; hover de Nested e estado selecionado. O marquee reverso começou no vazio e selecionou Nested, Notes.txt e Readme.txt em Detalhes e na grade. Frames mantidos/soltos e eventos de entrada têm timestamps.
-- Cópia: arquivo de 2 GiB (`2147483648` bytes) criado com `fsutil file createnew`, alocado integralmente e confirmado como não esparso. Ctrl+C/Ctrl+V foi executado pela interface do Explorer (QEMU); não foi usado Copy-Item. O diálogo foi capturado a ~2,984 s, mostrando “Copiando 1 item de Source para Destination”, título “99% concluído” e corpo “100% concluído”; não apareceu até 6,259 s. O arquivo estava presente em Destination até a captura em 13,526 ms. Os SHA-256 calculados no guest coincidiram: `A7C744C13CC101ED66C29F672F92455547889CC586CE6D44FE76AE824958EA51`.
-- O painel “Mais detalhes” ficou recolhido; velocidade, bytes, ETA, pausa, retomada e cancelamento não foram medidos. O intervalo temporal de conclusão é limitado pela amostragem, não é um tempo exato.
-- Captura discreta via `virsh`, não recorder guest a 30 FPS. FPS alcançado encontra-se nos manifests (não alegar 60 FPS); animações curtas não foram temporizadas.
+- Appearance: synthetic Destination/Grid/Source folders in Details view; folders and files in large icons; hover on Nested and selected state. The reverse marquee started in empty space and selected Nested, Notes.txt and Readme.txt in Details and in the grid. Held/released frames and input events have timestamps.
+- Copy: a 2 GiB file (`2147483648` bytes) created with `fsutil file createnew`, fully allocated and confirmed as non-sparse. Ctrl+C/Ctrl+V was run through the Explorer interface (QEMU); Copy-Item was not used. The dialog was captured at ~2.984 s, showing “Copiando 1 item de Source para Destination” (Copying 1 item from Source to Destination), title “99% concluído” (99% complete) and body “100% concluído” (100% complete); it did not appear until 6.259 s. The file was present in Destination until the capture at 13,526 ms. The SHA-256 values computed in the guest matched: `A7C744C13CC101ED66C29F672F92455547889CC586CE6D44FE76AE824958EA51`.
+- The “Mais detalhes” (More details) panel stayed collapsed; speed, bytes, ETA, pause, resume and cancel were not measured. The completion time interval is bounded by the sampling and is not an exact time.
+- Discrete capture via `virsh`, not a 30 FPS guest recorder. The achieved FPS is in the manifests (do not claim 60 FPS); short animations were not timed.
 
-## Não observado / bloqueios desta rodada
+## Not observed / blockers in this round
 
-Ctrl/Shift-click, clique duplo, cancelar com Escape, bordas da seleção, retângulo normal (sentido contrário), DND real entre pastas/destino inválido, menus com timeline, comandos desabilitados/pressionados, abertura/fechamento animados, pausa/retomada/cancelamento da cópia e medidas pixel-a-pixel de cor/opacidade. Não foram inferidos ou preenchidos por memória.
+Ctrl/Shift-click, double click, cancelling with Escape, selection edges, the normal (opposite-direction) rectangle, real DND between folders/invalid target, menus with a timeline, disabled/pressed commands, animated open/close, pause/resume/cancel of the copy, and pixel-by-pixel color/opacity measurements. They were not inferred or filled in from memory.
 
-## Artefatos
+## Artifacts
 
-- `STATIC_READY.json`, `INTERACTIONS_READY.json`, `TRANSFER_READY.json`, `manifest.json` no diretório do run.
+- `STATIC_READY.json`, `INTERACTIONS_READY.json`, `TRANSFER_READY.json`, `manifest.json` in the run directory.
 - `interactions/input-log.json`, `gesture-log.json`, `gesture-grid-log.json`; `transfer-ui-timeline.json`.
-- A fonte `scripts/fidelity/reference/capture.py` oferece entrada QEMU e captura timestampada; `test_capture.py` cobre escala de coordenadas e ordem de eventos.
-- Os arquivos e caminhos exatos estão enumerados em `.state/fidelity/reference/phase2/20261031T0003-0300/manifest.json`.
+- The source `scripts/fidelity/reference/capture.py` provides QEMU input and timestamped capture; `test_capture.py` covers coordinate scaling and event order.
+- The exact files and paths are enumerated in `.state/fidelity/reference/phase2/20261031T0003-0300/manifest.json`.
 
-A fixture guest foi deixada intacta para permitir inspeção/reprodução; nenhum asset proprietário foi extraído.
+The guest fixture was left intact to allow inspection/reproduction; no proprietary asset was extracted.

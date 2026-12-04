@@ -1,83 +1,63 @@
-# Barra de comandos por natureza de pasta e seleção (onda 34)
+# Command bar by folder kind and selection (wave 34)
 
-Pedido do usuário: «navegue, na VM, pelas pastas do painel lateral esquerdo e note como a barra superior muda suas opções conforme a natureza da pasta
-acessada; implemente a mesma coisa no nosso app».
+User request: "navigate, in the VM, through the folders of the left side pane and note how the top bar changes its options according to the kind of folder accessed; implement the same thing in our app".
 
-Fonte medida: `.state/p8/w32-ref/commandbar-by-folder.{md,json}` (Windows 11 26H2 b26300, pt-BR, 1440x900, 96 dpi; UIA + capturas). O JSON está copiado
-byte a byte para `tests/commandbar/commandbar-by-folder.json` (sha256 `72f77dde…8de5b`, fixado no teste): **o JSON é a fonte da verdade**.
+Measured source: `.state/p8/w32-ref/commandbar-by-folder.{md,json}` (Windows 11 26H2 b26300, pt-BR, 1440x900, 96 dpi; UIA + captures). The JSON is copied byte for byte to `tests/commandbar/commandbar-by-folder.json` (sha256 `72f77dde…8de5b`, pinned in the test): **the JSON is the source of truth**.
 
-## O que a medição diz
+Button labels below are given in English; the labels in the pt-BR measurement are «Novo» (New), «Recortar» (Cut), «Copiar» (Copy), «Colar» (Paste), «Renomear» (Rename), «Compartilhar» (Share), «Excluir» (Delete), «Classificar» (Sort), «Visualizar» (View), «Filtro» (Filter), «Detalhes» (Details), «Esvaziar Lixeira» (Empty Recycle Bin), «Restaurar todos os itens» (Restore all items), «Restaurar os itens selecionados» (Restore the selected items), «Extrair tudo» (Extract all), «Definir como fundo de tela» (Set as desktop background), «Girar para a esquerda» / «Girar para a direita» (Rotate left / Rotate right), «Coleção» (Collection), «Adicionar fotos do telefone» (Add photos from phone). The «···» is the overflow button.
 
-* Não há faixa nem abas contextuais: é UMA barra. Novo, Recortar, Copiar, Colar, Renomear, Compartilhar, Excluir, Classificar e Visualizar estão sempre ali
-  (esmaecidos quando não se aplicam); só o conjunto à direita de «Visualizar» muda.
-* A regra mora em `pcmanfm/explorercommandbarmodel.{h,cpp}` (só QtCore): entrada = natureza (`Place`: Folder, DriveRoot, Home, Gallery, Computer, Network,
-  Trash), seleção (quantidade, pasta, só imagens, um .zip, pode renomear), Lixeira vazia/cheia, área de colagem e largura; saída = botões na ordem
-  (texto, seta, habilitado, divisor, largura) e o que a largura manda para o «···».
+## What the measurement says
 
-## Matriz implementada (o que o app mostra)
+* There is no ribbon or contextual tabs: it is ONE bar. New, Cut, Copy, Paste, Rename, Share, Delete, Sort and View are always there (dimmed when they do not apply); only the set to the right of «Visualizar» changes.
+* The rule lives in `pcmanfm/explorercommandbarmodel.{h,cpp}` (QtCore only): input = kind (`Place`: Folder, DriveRoot, Home, Gallery, Computer, Network, Trash), selection (count, folder, images only, one .zip, can rename), Trash empty/full, clipboard and width; output = buttons in order (text, arrow, enabled, divider, width) and what the width sends to the «···».
 
-| Natureza | Botões à direita de Visualizar | Esmaecidos |
+## Implemented matrix (what the app shows)
+
+| Kind | Buttons to the right of View | Dimmed |
 |---|---|---|
-| Pasta comum / Imagens / Músicas / Vídeos / Downloads / Documentos / Área de Trabalho / OneDrive-like | nada | sem seleção: Recortar..Excluir; pasta ou pasta+arquivo: Compartilhar |
-| Pasta com **imagens** selecionadas (todas) | Definir como fundo de tela, Girar para a esquerda (Girar para a direita só no «···») | ligados quando a ação existe (onda 37, `image-actions.md`): Definir só com UMA imagem local e um ambiente que saiba aplicá-la; Girar se ao menos uma imagem é de tipo que o app grava |
-| Pasta com **um .zip** selecionado | Extrair tudo | — |
-| Raiz de unidade | nada | pasta selecionada: Renomear e Compartilhar |
-| **Início** | Filtro ▾ | Novo, Recortar..Excluir, Classificar |
-| **Este Computador** | nada (as ações de máquina ficam no «···» no Windows) | Novo, Recortar, Colar, Compartilhar, Excluir |
-| **Rede** (vazia) | nada | tudo menos Classificar/Visualizar |
-| **Lixeira cheia** | Esvaziar Lixeira, Restaurar todos os itens (sempre habilitados); Restaurar os itens selecionados (só com seleção) | Novo, Copiar, Colar, Renomear; Recortar/Compartilhar/Excluir só com seleção |
-| **Lixeira vazia** | os botões da Lixeira NÃO existem | tudo como numa pasta sem seleção + Novo |
-| Galeria | Coleção ▾, Adicionar fotos do telefone (sem seleção); com imagens: Coleção ▾ + Definir/Girar | Novo, Colar, Renomear, Classificar |
+| Ordinary folder / Pictures / Music / Videos / Downloads / Documents / Desktop / OneDrive-like | nothing | no selection: Cut..Delete; folder or folder+file: Share |
+| Folder with **images** selected (all of them) | Set as desktop background, Rotate left (Rotate right only in the «···») | enabled when the action exists (wave 37, `image-actions.md`): Set only with ONE local image and an environment that knows how to apply it; Rotate if at least one image is of a type the app writes |
+| Folder with **one .zip** selected | Extract all | — |
+| Drive root | nothing | folder selected: Rename and Share |
+| **Home** | Filter ▾ | New, Cut..Delete, Sort |
+| **This PC** | nothing (the machine actions go in the «···» on Windows) | New, Cut, Paste, Share, Delete |
+| **Network** (empty) | nothing | everything except Sort/View |
+| **Recycle Bin, full** | Empty Recycle Bin, Restore all items (always enabled); Restore the selected items (only with a selection) | New, Copy, Paste, Rename; Cut/Share/Delete only with a selection |
+| **Recycle Bin, empty** | the Recycle Bin buttons do NOT exist | everything as in a folder with no selection + New |
+| Gallery | Collection ▾, Add photos from phone (no selection); with images: Collection ▾ + Set/Rotate | New, Paste, Rename, Sort |
 
-A barra se reconfigura sem se reconstruir: `MainWindow::syncExplorerCommandBar()` mostra/esconde/habilita os mesmos botões (mesmos objetos, foco e ordem de Tab
-mantidos; a ordem de Tab dos botões visíveis é a ordem na barra). Gatilhos: navegar (troca de natureza), mudar a seleção, estado da Lixeira, largura da barra.
-Estado da Lixeira: **a fonte é o painel lateral** (um único monitor de `trash:///` por janela): `applyTrashState()` do painel grava a propriedade
-`explorerTrashFull` na janela e a barra lê; sem o painel, a pasta da própria página.
-Os estados «habilitado» do modelo se COMBINAM (E lógico) com o que o app já sabia (`updateSelectedActions`, gravável, etc.): o modelo só tira, nunca inventa
-uma ação que o app não tem.
+The bar reconfigures itself without being rebuilt: `MainWindow::syncExplorerCommandBar()` shows/hides/enables the same buttons (same objects, focus and Tab order kept; the Tab order of the visible buttons is the order in the bar). Triggers: navigating (change of kind), changing the selection, Trash state, bar width. Trash state: **the source is the side pane** (a single `trash:///` monitor per window): the pane's `applyTrashState()` writes the `explorerTrashFull` property on the window and the bar reads it; without the pane, the page's own folder. The model's "enabled" states are COMBINED (logical AND) with what the app already knew (`updateSelectedActions`, writable, etc.): the model only takes away, it never invents an action the app does not have.
 
-## Janela estreita (medido a 1440/900/640/480 px)
+## Narrow window (measured at 1440/900/640/480 px)
 
-Ordem de recuo: (1) Definir/Girar (e, por analogia, Esvaziar/Restaurar/Extrair; **Ejetar**, medido na onda 35 em 925→900 px) → topo do «···»; (2) Visualizar (≤800 px) e depois Classificar (≤640 px)
-viram submenus do «···» (onda 35: um de cada vez); (3) Excluir (≤560 px) e depois Compartilhar (≤480 px). Ver `docs/fidelity/eject-commandbar.md`. Detalhes e «···» nunca saem. «Girar para a direita» vive sempre no «···» (a medição o põe na barra 1 vez em ~9).
-**Limiares não medidos** (só 4 larguras): derivados das larguras medidas dos botões + as margens medidas (14 px à esquerda, 18 px à direita, vãos 4/8/11 px)
-com a largura REAL dos botões do app (`explorerCommandContext`). Resultado prático: com uma imagem selecionada, Definir/Girar cabem na barra a partir de ≈1200 px;
-abaixo vão para o «···». A 760 px (mínimo da janela) a barra padrão cabe inteira como antes.
+Order of retreat: (1) Set/Rotate (and, by analogy, Empty/Restore/Extract; **Eject**, measured in wave 35 at 925→900 px) → top of the «···»; (2) View (≤800 px) and then Sort (≤640 px) become submenus of the «···» (wave 35: one at a time); (3) Delete (≤560 px) and then Share (≤480 px). See `docs/fidelity/eject-commandbar.md`. Details and «···» never leave. «Girar para a direita» (Rotate right) always lives in the «···» (the measurement puts it on the bar 1 time in ~9).
+**Unmeasured thresholds** (only 4 widths): derived from the measured widths of the buttons + the measured margins (14 px on the left, 18 px on the right, gaps of 4/8/11 px) with the REAL width of the app's buttons (`explorerCommandContext`). Practical result: with an image selected, Set/Rotate fit on the bar from ≈1200 px; below that they go to the «···». At 760 px (the window minimum) the default bar fits entirely as before.
 
-## Ações dos botões novos
+## Actions of the new buttons
 
-| Botão | Ação | Estado |
+| Button | Action | State |
 |---|---|---|
-| Esvaziar Lixeira | `ExplorerFilePrompts::emptyTrash` (a mesma confirmação, padrão «Não») | funcional |
-| Restaurar todos os itens / os selecionados | `Fm::FileOperation::unTrashFiles` (o que o menu de contexto chama; o libfm pergunta dos conflitos) | funcional |
-| Extrair tudo | o arquivador do sistema (`Fm::Archiver::extractArchivesTo`) para uma pasta NOVA ao lado do arquivo (nome do arquivo; «(n)» se já existe: nada é sobrescrito) | funcional; esmaecido com dica se não houver arquivador |
-| Filtro (Início) | o popup da onda 22 | já existia |
-| Definir como fundo de tela | `ExplorerWallpaper::Job` (gsettings / plasma / xfconf…, assíncrono, sem shell) | funcional (onda 37) |
-| Girar para a esquerda / direita | `ExplorerImageRotate::rotateFile` (JPEG sem perda pela etiqueta EXIF; PNG/BMP por pixel; escrita atômica) em thread | funcional (onda 37) |
+| Empty Recycle Bin | `ExplorerFilePrompts::emptyTrash` (the same confirmation, default «Não» (No)) | functional |
+| Restore all items / the selected ones | `Fm::FileOperation::unTrashFiles` (what the context menu calls; libfm asks about conflicts) | functional |
+| Extract all | the system archiver (`Fm::Archiver::extractArchivesTo`) into a NEW folder next to the file (file name; «(n)» if it already exists: nothing is overwritten) | functional; dimmed with a tip if there is no archiver |
+| Filter (Home) | the wave 22 popup | already existed |
+| Set as desktop background | `ExplorerWallpaper::Job` (gsettings / plasma / xfconf…, asynchronous, no shell) | functional (wave 37) |
+| Rotate left / right | `ExplorerImageRotate::rotateFile` (lossless JPEG via the EXIF tag; PNG/BMP per pixel; atomic write) in a thread | functional (wave 37) |
 
-## Pendências / NÃO MEDIDO / decisões para o usuário
+## Pending / NOT MEASURED / decisions for the user
 
-* **Definir como fundo de tela** e **Girar**: implementados na onda 37 (`docs/fidelity/image-actions.md`). Diferença medida: a matriz habilita «Definir» também para várias imagens (apresentação de slides); o app define UMA e esmaece com várias.
-* **Galeria** (Coleção, Adicionar fotos do telefone): o app NÃO tem a página Galeria (`gallery://` só tem o glifo); a regra está no modelo e testada, mas
-  nenhum botão correspondente existe na barra real. **Adicionar fotos do telefone** não tem funcionalidade (sem MTP/telefone no app).
-* **Menu «···»**: as ações de máquina de Este Computador (Limpeza, Otimizar, Formatar, Conectar a um servidor de mídia, Adicionar um local de rede, Mapear/Desconectar
-  unidade de rede) e o item «Desfazer» NÃO foram implementados (sem equivalente seguro no Linux; o app não tem desfazer). Menus Classificar/Visualizar/Novo por pasta
-  (primeira opção de Classificar por modelo da pasta; Início só com Blocos/Conteúdo; Galeria sem Lista/Detalhes) **não** foram alterados: seguem os do app.
-* **Colar** fica habilitado numa pasta gravável mesmo com a área de colagem vazia (comportamento anterior do app; o Windows o esmaece até haver arquivos copiados):
-  `Context::pasteable` existe no modelo, o app passa «sim» sempre.
-* **Rede com item selecionado**: NÃO medido (Rede vazia na VM): o modelo devolve `measured=false` e o app mantém o comportamento anterior.
-* **Este Computador com unidade selecionada**: Copiar/Renomear habilitam na VM; no app ficam esmaecidos (a página não tem «copiar unidade» nem «renomear rótulo»).
-  Compartilhar fica sempre esmaecido (sem alvo de compartilhamento no Linux), mesmo onde o Windows o habilita.
-* Raiz de unidade: Renomear/Compartilhar esmaecidos com pasta selecionada foi medido com as pastas protegidas do `C:\` (INFERIDO que valha para «/»).
-* Divisores: depois de Novo, depois de Excluir, ANTES DO GRUPO DA SELEÇÃO (só quando há um) e antes do «···» (sempre: a captura da VM o mostra em toda pasta; a
-  flag `separador_depois` do JSON só marca os vãos ≥ 10 px e por isso não o registra; o último «separador_depois» do «···» é o vão até Detalhes, não um divisor).
-* Mutações do modelo (todas derrubam testes): ignorar a natureza (80 linhas em RED sem o modelo; 17 com o conjunto por seleção ligado), «Restaurar os itens
-  selecionados» sem seleção (2), «Esvaziar Lixeira» com a Lixeira vazia (3).
+* **Set as desktop background** and **Rotate**: implemented in wave 37 (`docs/fidelity/image-actions.md`). Measured difference: the matrix enables "Set" also for several images (slideshow); the app sets ONE and dims it with several.
+* **Gallery** (Collection, Add photos from phone): the app does NOT have the Gallery page (`gallery://` only has the glyph); the rule is in the model and tested, but no corresponding button exists in the real bar. **Add photos from phone** has no functionality (no MTP/phone in the app).
+* **«···» menu**: the machine actions of This PC (Cleanup, Optimize, Format, Connect to a media server, Add a network location, Map/Disconnect network drive) and the «Desfazer» (Undo) item were NOT implemented (no safe equivalent on Linux; the app has no undo). The Sort/View/New menus per folder (first Sort option per folder template; Home with only Tiles/Content; Gallery without List/Details) were **not** changed: they follow the app's own.
+* **Paste** stays enabled in a writable folder even with an empty clipboard (previous app behavior; Windows dims it until files have been copied): `Context::pasteable` exists in the model, the app always passes "yes".
+* **Network with an item selected**: NOT measured (empty Network on the VM): the model returns `measured=false` and the app keeps the previous behavior.
+* **This PC with a drive selected**: Copy/Rename are enabled on the VM; in the app they are dimmed (the page has no "copy drive" nor "rename label"). Share is always dimmed (no sharing target on Linux), even where Windows enables it.
+* Drive root: Rename/Share dimmed with a folder selected was measured with the protected folders of `C:\` (INFERRED to hold for "/").
+* Dividers: after New, after Delete, BEFORE THE SELECTION GROUP (only when there is one) and before the «···» (always: the VM capture shows it in every folder; the JSON's `separador_depois` flag only marks gaps ≥ 10 px and so does not record it; the last «separador_depois» of the «···» is the gap up to Details, not a divider).
+* Model mutations (all of them fail tests): ignoring the kind (80 lines in RED without the model; 17 with the per-selection set turned on), «Restore the selected items» without a selection (2), «Empty Recycle Bin» with the Trash empty (3).
 
-## Testes
+## Tests
 
-* `commandbar-model` (`tests/commandbar/tst_commandbarmodel.cpp`): hash do fixture, uma linha por célula (79), as três regras nomeadas, Rede não medida, Colar, a ordem de
-  recuo a 1440/900/640/480, Detalhes/«···» nunca saem.
-* `commandbar-window`, `-dpr15`, `-dpr2` (`tst_commandbar.cpp`): barra padrão, imagem (claro e escuro), zip, pasta, Início, Este Computador, sem reconstrução + foco,
-  ordem de Tab, sem sobreposição em 760/900/1104/1440 claro/escuro, o «···» estreito.
-* `nav-trash-live` (`commandBarOfTheLixeiraFollowsTheBin`): Lixeira privada ao vivo (Esvaziar/Restaurar vêm e vão; Restaurar os selecionados só com seleção).
+* `commandbar-model` (`tests/commandbar/tst_commandbarmodel.cpp`): fixture hash, one row per cell (79), the three named rules, unmeasured Network, Paste, the order of retreat at 1440/900/640/480, Details/«···» never leave.
+* `commandbar-window`, `-dpr15`, `-dpr2` (`tst_commandbar.cpp`): default bar, image (light and dark), zip, folder, Home, This PC, no rebuild + focus, Tab order, no overlap at 760/900/1104/1440 light/dark, the narrow «···».
+* `nav-trash-live` (`commandBarOfTheLixeiraFollowsTheBin`): live private Trash (Empty/Restore come and go; Restore the selected ones only with a selection).
