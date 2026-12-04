@@ -48,7 +48,11 @@ constexpr int kExplorerNavDividerLeft = 10;     // group divider: first column, 
 constexpr int kExplorerNavDividerRight = kExplorerNavDividerLeft;   // group divider: columns left free at the right of the pane (the single constant, both dividers): EQUAL to the left inset,
                                                 // so the line ends at width - 11 and 10 columns are free on each side. User request (wave 11, the third word after "0" and the
                                                 // measured Windows 28): "vamos deixar 2 igual ao 1" (docs/fidelity/bars-alignment.md §1e).
-constexpr int kExplorerNavTopInset = 6;         // REPORT §5 (item 11): Início starts 6 px under the top of the pane, light and dark (measured at 100 %, logical px)
+constexpr int kExplorerNavInicioShift = 7;      // wave 47, the owner's request (crops .state/p8/w47/inicio-{hoje,quero}.png): Início 7 px lower, the divider under it and the folders below stay
+constexpr int kExplorerNavTopInset = 6 + kExplorerNavInicioShift;   // item 11: Início starts 13 px under the top of the pane, light and dark (logical px). REPORT §5 measured 6 on Windows; the owner
+                                                // asked for 7 more (docs/fidelity/bars-alignment.md §1f)
+constexpr int kExplorerNavPinnedGroupExtra = kExplorerNavDividerExtra - kExplorerNavInicioShift;   // the gap above the first pinned folder (Downloads): the 7 px went to Início, so everything under it stays put
+constexpr int kExplorerNavDividerAbove = 17;    // a group divider is the 1 px line 17 px above the 32 px of the row it announces (33 px gap: line at +16 of it; pinned group: at +9)
 constexpr int kExplorerNavChildIndent = 8;      // A10 expanded: chevron 17->25, icon 36->44, label 56->64 for the children of "Este Computador"
 constexpr int kExplorerNavChevronX = 17;        // centre of the 16px chevron box (A10 crop: x~17.5)
 constexpr int kExplorerStatusBarHeight = 24;

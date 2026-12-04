@@ -135,6 +135,36 @@ Downloads, 32 entre as demais fixadas, linha na linha `top + 16`, primeira colun
 Computador continua. RED na base (`Actual 32 Expected 65`), GREEN depois. Os testes de `tst_nav` que usavam o retângulo inteiro da linha Downloads
 (altura 32, centro) passaram a medir os 32 px de conteúdo (`bottom() + 1 − 32`).
 
+### 1f. Onda 47 — Início 7 px mais baixo (DESVIO DELIBERADO do usuário, a palavra dele vale sobre a medida)
+
+Pedido: «só uma pequena alteração estética» com um par de recortes do painel lateral (escuro, 100 %, 219×83 px): `.state/p8/w47/inicio-hoje.png` (como está) e
+`inicio-quero.png` (como quero). Superfície = a linha **Início do painel lateral** (recorte: linha 1 px do fim da barra de comandos em y = 12, divisória
+vertical do painel em x = 205, a do botão «Novo» em x = 102 nas linhas 0–5; o painel começa em y = 13). Medido por PIL: as imagens são idênticas **exceto** a
+linha Início, 7 px mais baixa (ícone y 28–39 → 35–46, texto 34–39 → 41–46, x iguais); a divisória sob ela (y = 67, #383838) **não** se moveu. Um render do app
+da base 9e57d333 (Xephyr privado, escuro, DPR 1, pt_BR) é **pixel a pixel igual** ao «hoje» na região do texto (diferença máxima 0) e na linha do fim da barra de
+comandos/divisória (y = 55 abaixo dela, como no recorte): o «hoje» é este mesmo app, não outra versão/escala.
+
+| (coordenadas do painel, px lógicos) | antes | depois |
+|---|---|---|
+| espaço acima de Início (`kExplorerNavTopInset`) | 6 (REPORT §5, medido na VM) | **13** (= 6 + `kExplorerNavInicioShift` 7) |
+| 32 px de Início | 6–37 | **13–44** |
+| espaço acima de Downloads (`kExplorerNavPinnedGroupExtra`) | 33 | **26** (33 − 7) |
+| divisória sob Início (`kExplorerNavDividerAbove` = 17 acima dos 32 px da linha) | 54 (topo + 16 de 33) | **54** (topo + 9 de 26) |
+| 32 px de Downloads, Documentos…, Este Computador e o resto | 71–102, 103–… | **iguais** (71–102, 103–…) |
+
+Mudou só a linha Início: a folga do primeiro grupo encolheu 7 px na mesma medida em que a de cima cresceu, então a divisória e tudo abaixo ficam onde estavam
+(o recorte mostra só até y = 82; as linhas abaixo da divisória estão fora dele, e «tudo o mais igual» foi a leitura mais conservadora do par). A folga de
+33 px acima de «Este Computador» e a linha dela (topo + 16) não mudam. Hover, preenchimento, mão e clique seguem `hitIndex` (só os 32 px de conteúdo): os 13 px
+acima de Início e os 26 acima de Downloads são fundo. Vale no claro e no escuro, DPR 1/1,5/2, RTL (só muda a vertical), Fluent/Windows/clean (a geometria é da
+linha, não do ícone).
+
+**Contradiz medidas da VM** (§1c e REPORT §5): Início a 6 px do topo e a divisória a +33 px do centro do ícone de cima (aqui: 22 → 29 e 33 → 25 px do centro
+de Início, pois o app não tem Galeria/OneDrive entre os dois). O usuário quer assim.
+
+Testes: `tst_nav` `firstRowStartsThirteenPixelsBelowThePaneTop` (era `…SixPixels…`) e `inicioIsSevenPixelsLowerAndTheRestOfThePaneStaysPut` (centro da
+tinta do ícone/do texto = 29, divisória em 54, Downloads 71, Documentos 103, Este Computador no mesmo lugar, mão/hover/clique só em 13–44; CTest
+`nav-ui`, `nav-sidebar-dpr{15,2}`); `tst_bars` `firstGroupDividerSitsBetweenInicioAndThePinnedFolders` (passo 58 entre Início e Downloads, linha em topo + 9).
+
 ## 2. Ícones fora do centro vertical das barras
 
 ### Método
