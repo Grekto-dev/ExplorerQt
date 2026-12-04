@@ -1,61 +1,61 @@
-# Lixeira: ícone vivo no painel + endereço (onda 33)
+# Trash: live icon in the pane + address (wave 33)
 
-Pedido do usuário: «o ícone da lixeira na barra lateral esquerda precisa ser dinâmico (cheio ou vazio)» e «há um problema na visualização de endereço da lixeira»
-(nosso: `monitor trash:///`; Windows: `monitor › Lixeira`).
+User request: "the Trash icon in the left sidebar needs to be dynamic (full or empty)" and "there is a problem with the Trash address view"
+(ours: `monitor trash:///`; Windows: `monitor › Lixeira` (Recycle Bin)).
 
-## 1. Ícone cheio/vazio no painel de navegação
+## 1. Full/empty icon in the navigation pane
 
-**Causa.** O nó da Lixeira do painel (`NavTree`) guardava só o PAPEL `trash` e o delegate desenhava `ExplorerIcons::icon("trash")` em todo repaint: um ícone fixo.
-O libfm já fazia o trabalho de saber: `PlacesModel` observa `trash:///` (GFileMonitor, debounce de 250 ms), pergunta `trash::item-count` e troca o ícone do item entre
-`user-trash` e `user-trash-full`; só que a árvore ignorava essa troca (o único leitor era `trashIsEmpty()`, que alimenta o item «Esvaziar Lixeira» do menu).
+**Cause.** The pane's Trash node (`NavTree`) stored only the ROLE `trash` and the delegate drew `ExplorerIcons::icon("trash")` on every repaint: a fixed icon.
+libfm already did the work of knowing: `PlacesModel` watches `trash:///` (GFileMonitor, 250 ms debounce), asks for `trash::item-count` and switches the item's icon between
+`user-trash` and `user-trash-full`; but the tree ignored that switch (the only reader was `trashIsEmpty()`, which feeds the "Esvaziar Lixeira" (Empty Trash) item of the menu).
 
-**Correção** (`pcmanfm/explorerstyle_nav.cpp`, `explorericons.*`):
-* o nó da Lixeira ganha `kTrashFullKey`; `rebuild()` (disparado pelo `dataChanged` do modelo quando o libfm troca o ícone) lê `!trashIsEmpty(item)` e chama
-  `applyTrashState()`, que só repinta quando o estado vira (sem reconstruir a árvore: rolagem, cursor e expansões ficam);
-* o delegate pede `ExplorerIcons::trashIcon(cheio)` = papéis `recycle-bin-full` / `recycle-bin-empty`, decidido a cada pintura (acompanha tema e esquema).
-  A lista do libfm (modo «árvore de diretórios») pergunta direto ao item.
-* Vale para mudanças feitas por outro programa (o teste grava as pastas `Trash/files` e `Trash/info` direto): enviar, restaurar, esvaziar.
+**Fix** (`pcmanfm/explorerstyle_nav.cpp`, `explorericons.*`):
+* the Trash node gets `kTrashFullKey`; `rebuild()` (triggered by the model's `dataChanged` when libfm switches the icon) reads `!trashIsEmpty(item)` and calls
+  `applyTrashState()`, which only repaints when the state flips (without rebuilding the tree: scrolling, cursor and expansions stay);
+* the delegate asks for `ExplorerIcons::trashIcon(full)` = roles `recycle-bin-full` / `recycle-bin-empty`, decided at every paint (it follows theme and scheme).
+  The libfm list (the "directory tree" mode) asks the item directly.
+* It applies to changes made by another program (the test writes the `Trash/files` and `Trash/info` folders directly): send, restore, empty.
 
-**Fonte por camada** (papéis `recycle-bin-empty` / `recycle-bin-full`):
+**Source per layer** (roles `recycle-bin-empty` / `recycle-bin-full`):
 
-| Tema | Vazia | Cheia |
+| Theme | Empty | Full |
 |---|---|---|
-| Windows, camada 1 (Hayden, cache do usuário) | `Icons/objects/recyclebinempty.ico` | `Icons/objects/recyclebinfull.ico` |
-| Windows, camada 2 (nosso redesenho, `icons/clean`) | `recycle-bin-empty.svg` | `recycle-bin-full.svg` (já existiam, claro e escuro) |
-| Fluent | `Delete` contorno (`ic_fluent_delete_24_regular`) | `Delete` preenchido (`ic_fluent_delete_24_filled`) |
+| Windows, layer 1 (Hayden, the user's cache) | `Icons/objects/recyclebinempty.ico` | `Icons/objects/recyclebinfull.ico` |
+| Windows, layer 2 (our redraw, `icons/clean`) | `recycle-bin-empty.svg` | `recycle-bin-full.svg` (already existed, light and dark) |
+| Fluent | `Delete` outline (`ic_fluent_delete_24_regular`) | `Delete` filled (`ic_fluent_delete_24_filled`) |
 
-**Fluent: o glifo mais próximo.** O conjunto Fluent vendorizado (`icons/fluent`, tag 1.1.346, só os arquivos de `mapping.json`) tem apenas `Delete` (contorno e
-preenchido); não há lixeira «cheia» vendorizada e nada é baixado. Usamos a convenção do próprio Fluent (contorno = sem conteúdo, preenchido = com conteúdo). Antes,
-o Fluent mostrava o glifo preenchido também para a lixeira vazia (`trash` = `Delete` preenchido, alias `user-trash-full` igual): a lixeira vazia agora é o contorno.
-Nenhum SVG novo foi desenhado (os dois do redesenho já existiam).
+**Fluent: the closest glyph.** The vendored Fluent set (`icons/fluent`, tag 1.1.346, only the files in `mapping.json`) has only `Delete` (outline and
+filled); there is no vendored "full" trash can and nothing is downloaded. We use Fluent's own convention (outline = no content, filled = with content). Before,
+Fluent showed the filled glyph for the empty trash too (`trash` = filled `Delete`, alias `user-trash-full` the same): the empty trash is now the outline.
+No new SVG was drawn (the two from the redraw already existed).
 
-**Onde a Lixeira aparece com ícone próprio** (levantado no código, nada inventado): (a) painel de navegação (dinâmico, esta onda); (b) painel de detalhes
-sem seleção dentro da Lixeira (`explorerdetailspane.cpp`: cheio se há itens); (c) item «Esvaziar Lixeira» do menu do painel (`explorernavmenu.cpp`, ação: glifo
-`trash`, fica como estava; o item só fica habilitado com a lixeira cheia). NÃO existem: ícone próprio na aba (a aba da Lixeira usa o glifo de pasta, como as demais
-pastas), nem Lixeira nas páginas Início / Este Computador. O ícone da barra de endereço da Lixeira NÃO é o da lixeira: ver abaixo.
+**Where the Trash appears with its own icon** (surveyed in the code, nothing invented): (a) navigation pane (dynamic, this wave); (b) details pane
+with no selection inside the Trash (`explorerdetailspane.cpp`: full if there are items); (c) the "Esvaziar Lixeira" item of the pane's menu (`explorernavmenu.cpp`, action: glyph
+`trash`, stays as it was; the item is only enabled with the trash full). They do NOT exist: an icon of its own on the tab (the Trash tab uses the folder glyph, like the other
+folders), nor a Trash on the Home / This PC pages. The Trash address bar's icon is NOT the trash can's: see below.
 
-## 2. Barra de endereço da Lixeira
+## 2. Trash address bar
 
-**Medido no Windows** (`.state/p8/ref/REPORT.md` §7, tabela do endereço; confirmado pela captura do usuário): o glifo do começo da barra é o **monitor** para a Lixeira (e
-para toda pasta, unidade, biblioteca), nunca a lixeira. Esta onda NÃO troca o monitor pelo ícone da lixeira (o pedido dizia «ícone da lixeira», mas a imagem do Windows
-anexada e a medição mostram o monitor). A diferença real era o TEXTO e a estrutura: `trash:///` (o `displayName` cru do libfm) e o `›` depois do nome, em vez de
+**Measured on Windows** (`.state/p8/ref/REPORT.md` §7, address table; confirmed by the user's capture): the glyph at the start of the bar is the **monitor** for the Trash (and
+for every folder, drive, library), never the trash can. This wave does NOT replace the monitor with the trash can icon (the request said "Trash icon", but the attached Windows image
+and the measurement show the monitor). The real difference was the TEXT and the structure: `trash:///` (libfm's raw `displayName`) and the `›` after the name, instead of
 `monitor › Lixeira`.
 
-**Correção** (`exploreraddressicon.{h,cpp}`, `explorerbreadcrumb.cpp`): o libfm nomeia a raiz de um lugar virtual pelo URI (`displayName` de `trash:///`). O primeiro crumb
-agora lê `glifo › nome` na mesma forma de `Este Computador` (`explorerLead`: ícone 16 px em +13, chevron próprio em +38, nome em +64), para os quatro lugares que o app abre sem pasta
-do sistema de arquivos: `home:///` Início, `computer:///` Este Computador, `trash:///` **Lixeira**, `network:///` **Rede** (mesmos textos do painel de navegação, contexto
-`PCManFM::ExplorerNav`: nenhuma cadeia nova). Dentro da Lixeira (`trash:///pasta`) a barra lê `glifo › Lixeira › pasta`.
-**Correção da onda 32 (chevron final):** o `›` DEPOIS do nome (`glifo › Lixeira ›`) não existe no Windows: a tabela medida (`address-bar-by-folder.md`) o dá como AUSENTE em Lixeira, Início, Galeria e
-Rede e presente em Este Computador e nas pastas. O app o mantinha após `Lixeira` e `Rede` (copiado de Este Computador); agora a Lixeira e a Rede terminam em `glifo › Lixeira` / `glifo › Rede` (como o Início),
-e dentro da Lixeira o nome segue com chevron (há uma pasta depois). **Subir** na raiz da Lixeira (e de Início, Este Computador, Rede) leva à Área de Trabalho (UIA: `Até "Área de Trabalho"`), antes ficava
-desabilitado; detalhes, medidas das placas de hover e testes em `address-hover.md`. Glifo: o monitor (silhueta no tema Windows, `computer`
-colorido no Fluent) para a Lixeira; globo+monitor para a Rede (inalterado, medido). Hosts remotos (`sftp://`, `smb://`...) e `search://`/`menu://` não mudam (sem nome medido).
+**Fix** (`exploreraddressicon.{h,cpp}`, `explorerbreadcrumb.cpp`): libfm names the root of a virtual place by its URI (`displayName` of `trash:///`). The first crumb
+now reads `glyph › name` in the same form as `Este Computador` (This PC) (`explorerLead`: 16 px icon at +13, own chevron at +38, name at +64), for the four places the app opens without a file-system
+folder: `home:///` Início (Home), `computer:///` Este Computador, `trash:///` **Lixeira**, `network:///` **Rede** (Network) (same texts as the navigation pane, context
+`PCManFM::ExplorerNav`: no new string). Inside the Trash (`trash:///folder`) the bar reads `glyph › Lixeira › folder`.
+**Wave 32 correction (trailing chevron):** the `›` AFTER the name (`glyph › Lixeira ›`) does not exist on Windows: the measured table (`address-bar-by-folder.md`) gives it as ABSENT for Lixeira, Início, Galeria (Gallery) and
+Rede and present for Este Computador and for folders. The app kept it after `Lixeira` and `Rede` (copied from Este Computador); now Lixeira and Rede end in `glyph › Lixeira` / `glyph › Rede` (like Início),
+and inside the Trash the name keeps a chevron (there is a folder after it). **Up** at the root of the Trash (and of Início, Este Computador, Rede) takes you to the Desktop (UIA: `Até "Área de Trabalho"` (Up to "Desktop")), before it was
+disabled; details, hover plate measurements and tests in `address-hover.md`. Glyph: the monitor (silhouette in the Windows theme, colored `computer`
+in Fluent) for the Trash; globe+monitor for Network (unchanged, measured). Remote hosts (`sftp://`, `smb://`...) and `search://`/`menu://` do not change (no measured name).
 
-**Modo de edição (INFERIDO, não medido):** o campo da raiz de um lugar (Lixeira, Rede) mostra o NOME, selecionado, como Início e Este Computador (estes foram medidos na VM,
-`address-bar-start.md`); uma pasta dentro da Lixeira mostra o URI (`trash:///pasta`). Enter no nome intacto volta ao lugar. **Digitar** o nome (qualquer caixa, espaços ao redor)
-ou o URI (`trash:///`) e Enter leva ao lugar (`uriForTypedName`): nunca a uma pasta de mesmo nome no diretório de trabalho. Trocar para o URI cru no editor = uma linha em `polishEditor`.
+**Edit mode (INFERRED, not measured):** the field at the root of a place (Trash, Network) shows the NAME, selected, like Home and This PC (those were measured in the VM,
+`address-bar-start.md`); a folder inside the Trash shows the URI (`trash:///folder`). Enter on the untouched name goes back to the place. **Typing** the name (any case, surrounding spaces)
+or the URI (`trash:///`) and pressing Enter takes you to the place (`uriForTypedName`): never to a folder with the same name in the working directory. Switching to the raw URI in the editor = one line in `polishEditor`.
 
-**Testes:** `tst_addressstart` (`explorer-addressstart`, `-dpr-1.5`, `-dpr-2`): nome/estrutura/pixels (ícone, chevron 5 px em +51, nome em +74) para Lixeira, Rede, Este Computador, claro e
-escuro; nenhum crumb com `:///`; `Lixeira › pasta`; campo de edição; digitar `Lixeira`, `  lixeira `, `trash:///`, `Rede`, `este computador`, `Início`; mapeamento puro. RED (mapeamento da Lixeira e
-da Rede desligado = comportamento antigo): 10 falhas; GREEN depois. `tst_trashlive` (`nav-trash-live`): painel, três camadas, claro/escuro (RED: papel fixo = 6 falhas; sem atualização ao
-vivo = 6 falhas). Latência medida: ~0,3 s (debounce de 250 ms do libfm), até ~1,5 s com a máquina carregada; o orçamento por transição no teste é 6 s e avisa acima de 2 s.
+**Tests:** `tst_addressstart` (`explorer-addressstart`, `-dpr-1.5`, `-dpr-2`): name/structure/pixels (icon, 5 px chevron at +51, name at +74) for Trash, Network, This PC, light and
+dark; no crumb with `:///`; `Lixeira › folder`; edit field; typing `Lixeira`, `  lixeira `, `trash:///`, `Rede`, `este computador`, `Início`; pure mapping. RED (Trash and
+Network mapping turned off = old behavior): 10 failures; GREEN afterwards. `tst_trashlive` (`nav-trash-live`): pane, three layers, light/dark (RED: fixed role = 6 failures; without the live
+update = 6 failures). Measured latency: ~0.3 s (libfm's 250 ms debounce), up to ~1.5 s with the machine loaded; the budget per transition in the test is 6 s and it warns above 2 s.
