@@ -1309,6 +1309,26 @@ private Q_SLOTS:
         QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
     }
 
+    // A choice this process made and has not saved yet (the 1 s debounce) must survive another process saving something ELSE meanwhile: the file then
+    // has another stamp, is read again, says the old value, and that is not "another process' choice" while this one holds an unsaved tick.
+    void anUnsavedChoiceOfThisProcessSurvivesAnotherProcessSavingSomethingElse() {
+        const QString file = settings().profileDir(QStringLiteral("ctx-test")) + QStringLiteral("/settings.conf");
+        settings().setClassicContextMenu(false);
+        QVERIFY(settings().save());
+        QVERIFY(!settings().refreshClassicContextMenu());
+        settings().setClassicContextMenu(true);   // ticked in this process, not saved yet
+        {   // the other process writes an unrelated key (new inode, new size)
+            QFile in(file); QVERIFY(in.open(QIODevice::ReadOnly)); QByteArray text = in.readAll(); in.close();
+            QSaveFile out(file); QVERIFY(out.open(QIODevice::WriteOnly));
+            out.write(text + "\n[ZzOtherProcess]\nunrelated=1\n"); QVERIFY(out.commit());
+        }
+        QVERIFY2(settings().refreshClassicContextMenu(), "the unsaved tick of this process was undone by a save of another key elsewhere");
+        QVERIFY(settings().classicContextMenu());
+        QVERIFY(settings().save());
+        QCOMPARE(diskValue(file, QStringLiteral("Behavior"), QStringLiteral("ClassicContextMenu")), QStringLiteral("true"));
+        settings().setClassicContextMenu(false); QVERIFY(settings().save());
+    }
+
     // The debounced save of the running application is written later by the settings writer thread. Until it lands the file still holds the OLD
     // value: reading it back must not look like another process' choice and undo the one this process just made (nor be reverted afterwards).
     void aPendingDeferredSaveOfThisProcessIsNotTakenForAnotherProcess() {
