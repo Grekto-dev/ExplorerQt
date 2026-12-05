@@ -4,7 +4,9 @@
 SPDX-License-Identifier: GPL-2.0-or-later
 """
 from pathlib import Path
+import os
 import re
+import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +23,25 @@ ENGLISH_FILES = ['README.md', 'CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md', 'do
 PORTUGUESE_WORDS = re.compile(r'\b(para|uma|dos|das|você|não|são|também|arquivo|arquivos|pasta|janela|Lixeira|Início|Origem)\b')
 ALLOWED_ACCENTED = {'Luís'}   # a name in the list of upstream authors
 LINK = re.compile(r'(?<!\!)\[[^\]]*\]\(([^)\s]+)\)|!\[[^\]]*\]\(([^)\s]+)\)')
+
+
+# The captures of the real Windows interface (and two header crops) that were removed from every commit (docs/PUBLISHING_AUDIT.md, Decision a).
+REMOVED_CAPTURES = (
+    [f'docs/fidelity/address-bar-behavior/compare-{t}-{n}.png' for t in ('clean-dark', 'clean-light', 'fluent-dark') for n in (1, 2)]
+    + ['docs/fidelity/address-bar-start/hover-windows-vs-app.png', 'docs/fidelity/address-bar-start/rest-windows-vs-app.png']
+    + [f'docs/fidelity/file-dialog-compare/{m}-{t}.png' for m in ('open', 'save', 'folder') for t in ('light', 'dark')]
+    + ['docs/fidelity/header-empty-area/header-hoje.png', 'docs/fidelity/header-empty-area/header-quero.png']
+    + [f'docs/fidelity/home-page/cmp-dark-{n}.png' for n in ('collapsed', 'compartilhado', 'favoritos', 'recent')] + ['docs/fidelity/home-page/cmp-light-recent.png']
+    + [f'docs/fidelity/this-computer-page/cmp-mode-{n}.png' for n in ('content', 'details', 'l', 'list', 'm', 's', 'xl')]
+    + [f'docs/fidelity/this-computer-page/cmp-tiles-{t}.png' for t in ('dark', 'light')])
+
+
+def git_files():
+    try:
+        r = subprocess.run(['git', '-C', str(ROOT), 'ls-files', '-z'], capture_output=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return [f for f in r.stdout.decode().split('\0') if f]
 
 
 def text(rel):
@@ -185,15 +206,58 @@ class PublicDocs(unittest.TestCase):
         self.assertTrue(m)
         self.assertEqual(m.group(1), f"{s['pct_base_surviving']:.1f}")
 
-    def test_the_publishing_audit_keeps_its_decision_block(self):
+    def test_the_publishing_audit_records_the_decisions(self):
         audit = text('docs/PUBLISHING_AUDIT.md')
+        self.assertNotIn('TODO-DECISION', audit)   # every decision is answered before the repository is public
         decision = audit[audit.index('\n## Decision'):]
-        for heading in ('### (a) Screenshots of the real Windows interface', '### (b) Personal e-mail address'):
+        self.assertIn('Decision date: 2026-12-04', decision)
+        for heading in ('### (a) Screenshots of the real Windows interface', '### (b) Personal e-mail address', '### (c) Re-creation of the repository',
+                        '### (d) Commit hashes', '### (e) Release tags'):
             self.assertIn(heading, decision)
         for part in decision.split('### (')[1:]:
-            self.assertRegex(part, r'(TODO-DECISION|Decided by and date: [^T\n]+)')   # open, or filled in by the coordinator
-        for needle in ('Windows UI screenshots', 'personal mailbox', 'Risks for the owner'):
+            self.assertIn('2026-12-04', part)
+        for needle in ('176182924+Grekto-dev@users.noreply.github.com', 'ExplorerQt-private-backup', 'REMOVED from the working tree and from all commits',
+                       'RE-CREATED', 'REMAPPED', 'v0.1.0'):
+            self.assertIn(needle, decision)
+        for needle in ('Windows UI screenshots', 'Risks for the owner', 'Tux drawing', 'Hayden'):
             self.assertIn(needle, audit)
+
+    def test_the_audit_counts_the_tracked_pngs_and_none_of_the_removed_captures_is_left(self):
+        tracked = git_files()
+        if tracked is None:
+            self.skipTest('not a git checkout')
+        pngs = [f for f in tracked if f.endswith('.png')]
+        m = re.search(r'PNG images \((\d+),', text('docs/PUBLISHING_AUDIT.md'))
+        self.assertTrue(m)
+        self.assertEqual(int(m.group(1)), len(pngs), 'the audit must quote the number of tracked PNGs')
+        for rel in REMOVED_CAPTURES:
+            with self.subTest(rel):
+                self.assertNotIn(rel, tracked)
+                self.assertFalse((ROOT / rel).exists(), rel)
+
+    def test_no_relative_link_of_any_markdown_file_is_broken(self):
+        tracked = git_files()
+        if tracked is None:
+            self.skipTest('not a git checkout')
+        known = set(tracked) | {str(parent) for f in tracked for parent in Path(f).parents}
+        broken = []
+        for rel in tracked:
+            if not rel.endswith('.md'):
+                continue
+            in_code = False
+            for number, line in enumerate(text(rel).split('\n'), 1):
+                if line.lstrip().startswith('```'):
+                    in_code = not in_code
+                if in_code:
+                    continue
+                for match in LINK.finditer(line):
+                    target = (match.group(1) or match.group(2)).split('#')[0].split('?')[0]
+                    if not target or re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:', target):
+                        continue
+                    resolved = os.path.normpath(os.path.join(os.path.dirname(rel), target))
+                    if resolved not in known and resolved != '.':
+                        broken.append(f'{rel}:{number} {target}')
+        self.assertEqual(broken, [], 'relative links to files that are not tracked')
 
     def test_the_contributors_file_states_the_licence_and_translation_rules(self):
         contributing = text('CONTRIBUTING.md')
