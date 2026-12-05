@@ -69,7 +69,8 @@ is_ours_link() {
     [[ -f "${t%/bin/$name}/$marker" ]]
 }
 is_ours_file() { [[ -f "$1" && ! -L "$1" ]] && grep -qx "StartupWMClass=$name" "$1" && grep -q "^Name=ExplorerQt" "$1"; }
-is_ours_icon() { [[ -f "$1" && ! -L "$1" ]] && grep -q 'Original artwork for this fork' "$1"; }
+# The icon of 0.2.0 carried the first comment, the one of 0.2.1 (the folder with the penguin) the second: a reinstall and --uninstall must know both.
+is_ours_icon() { [[ -f "$1" && ! -L "$1" ]] && grep -qE 'Original artwork for this fork|Application icon of ExplorerQt, provided by the project owner' "$1"; }
 
 if [[ "$mode" == uninstall ]]; then
     changed=0

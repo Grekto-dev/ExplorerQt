@@ -1139,6 +1139,35 @@ class ApplicationIcon(unittest.TestCase):
             installed = home / '.local/share/icons/hicolor/scalable/apps/explorerqt.svg'
             self.assertEqual(sha256_of(installed.read_bytes()), APP_ICON_SHA256)
 
+    def test_reinstall_upgrade_from_the_former_icon_and_uninstall_know_the_new_icon(self):
+        import subprocess as sp
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp) / 'home'
+            prefix = fake_prefix(Path(tmp))
+            icon = home / '.local/share/icons/hicolor/scalable/apps/explorerqt.svg'
+            icon.parent.mkdir(parents=True)
+            former = sp.run(['git', '-C', str(ROOT), 'show', 'cd32b962:packaging/icons/explorerqt.svg'], capture_output=True)
+            if former.returncode == 0:   # the 0.2.0 file, as an earlier install left it
+                icon.write_bytes(former.stdout)
+                self.assertEqual(sha256_of(former.stdout), FORMER_APP_ICON_SHA256)
+            for attempt in (1, 2):   # first: upgrade over the former icon; second: a plain reinstall of the new one
+                res = run_install(home, prefix)
+                self.assertEqual(res.returncode, 0, f'attempt {attempt}: {res.stderr}')
+                self.assertEqual(sha256_of(icon.read_bytes()), APP_ICON_SHA256)
+            res = run_install(home, prefix, '--uninstall')
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertFalse(icon.exists(), 'uninstall must remove the icon it installed')
+
+    def test_a_foreign_icon_of_the_same_name_is_still_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp) / 'home'
+            icon = home / '.local/share/icons/hicolor/scalable/apps/explorerqt.svg'
+            icon.parent.mkdir(parents=True)
+            icon.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+            res = run_install(home, fake_prefix(Path(tmp)))
+            self.assertNotEqual(res.returncode, 0)
+            self.assertEqual(icon.read_text(), '<svg xmlns="http://www.w3.org/2000/svg"/>')
+
     def test_the_deb_ships_the_icon_byte_for_byte(self):
         with tempfile.TemporaryDirectory() as tmp:
             res, out = DebPackage.build(self, tmp)
