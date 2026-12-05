@@ -47,7 +47,8 @@ def measure(shots, theme, ref):
     col = ref["txt_downward_reference"]["colors"][theme]
     w, h = rest.size
     px = rest.load()
-    out = {"size": (w, h), "border": "#%02x%02x%02x" % px[w // 2, 0][:3], "corner_alpha": px[0, 0][3]}
+    out = {"size": (w, h), "border": "#%02x%02x%02x" % px[w // 2, 0][:3],
+           "corner": " ".join("#%02x%02x%02x/%d" % (px[i, i][:3] + (px[i, i][3],)) for i in range(4))}
     out["surface"] = "#%02x%02x%02x" % px[w - 12, 200][:3]
     div = hexrgb(col["divider"])
     out["h_dividers"] = [y for y in range(1, h - 1) if sum(near(px[x, y], div) for x in range(20, w - 20)) > 0.9 * (w - 40)]
@@ -56,7 +57,7 @@ def measure(shots, theme, ref):
     out["v_dividers_x"] = xs
     if xs:
         x = xs[0]
-        ys = [y for y in range(1, 70) if near(px[x, y], vdiv)]
+        ys = [y for y in range(1, 58) if near(px[x, y], vdiv)]   # the closing horizontal divider (y 59) is another run
         out["v_divider_y"] = (min(ys), max(ys))
     if hover:
         hp = hover.load()
@@ -90,7 +91,7 @@ def main():
         c = r["colors"][theme]
         print(f"| {theme}: box width | {r['size'][0]} | {m['size'][0]} |")
         print(f"| {theme}: border / surface | {c['border']} / {c['surface']} | {m['border']} / {m['surface']} |")
-        print(f"| {theme}: corner pixel alpha (rounded when < 255) | rounded, radius 8 | {m['corner_alpha']} |")
+        print(f"| {theme}: corner pixels (0,0)..(3,3) (rounded: the outer ones are not the border colour) | rounded, radius 8 | {m['corner']} |")
         print(f"| {theme}: horizontal dividers y (first 3) | {r['dividers_y_rel'][:1]} (under the icon row) | {m['h_dividers'][:3]} |")
         print(f"| {theme}: vertical dividers x | {r['icon_row']['vertical_dividers_x_rel']} | {m['v_dividers_x']} |")
         print(f"| {theme}: vertical divider y | {tuple(r['icon_row']['vertical_dividers_y_rel'])} | {m.get('v_divider_y')} |")

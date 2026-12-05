@@ -1,11 +1,13 @@
 # Windows 11 modern context menu (icon row) — reference measurements
 
-Status: **reference only, no code changed.** This documents what the Windows 11 Explorer shows when
-you right-click without "Show more options" (the short menu with the icon row on top: cut / copy /
-rename / share / delete). `explorerStyleFileMenu` (`pcmanfm/explorerchrome.cpp`, ~line 1149) draws our
-version of it; until now only the classic menu and the `...` menu were measured against the VM
-(`context-menu-reference.md`, `more-menu-reference.md`). The `Ours` columns below describe the code as
-read today; they are **TODO** at pixel level (nobody has rendered our menu against these numbers yet).
+Status: **measured reference + implemented for file, folder, Recycle Bin item and folder-background menus.**
+This documents what the Windows 11 Explorer shows when you right-click without "Show more options" (the short menu with the icon row on
+top: cut / copy / rename / share / delete). The icon row is drawn by `IconRow` / `IconRowButton` in `pcmanfm/explorerchrome.cpp`
+(`explorerStyleFileMenu`, `explorerStyleFolderMenu`), with the geometry and colours of this document (`ExplorerTokens::kCtx*`,
+`ExplorerTokens::contextMenu()`); `tests/chrome/tst_ctxiconrow.cpp` reads `context-menu-modern-measurements.json` and measures our offscreen
+render against it. The `Ours (rendered)` column below was filled with `tools/fidelity/ctx_modern_measure.py` (section 9 lists what is still
+different, honestly). Earlier only the classic menu and the `...` menu had been measured against the VM (`context-menu-reference.md`,
+`more-menu-reference.md`).
 
 Labels are quoted in pt-BR, as shown by the reference (pt-BR Windows), with an English gloss the first
 time. Measurements are in physical px at 100 % (96 dpi), 1440x900, relative to the menu's outer box
@@ -89,44 +91,44 @@ beside the pointer; it is the same menu measured in `context-menu-reference.md`)
 Reference box: click (400,235) -> outer box 400..738 x 235..671 = **339 x 437**. `kMenuWidth = 339` and the
 32 px row step / 9 px separator in `explorertokens.h` (comment "partB B01") are confirmed.
 
-| Measure | Windows (measured) | Ours (code today) | Ours (rendered) |
+| Measure | Windows (measured) | Ours (code) | Ours (rendered, DPR 1) |
 |---|---|---|---|
-| Outer box | 339 x 437 (widest row decides; see 3.2) | min width 339 (`kMenuWidth`), height = QMenu sum | TODO |
-| Border | 1 px, corner radius **8** | 1 px, `border-radius:8px` | TODO |
-| Icon row interior | 58 px tall (y 1..58); divider (1 px) at y 59 | bar widget `setFixedHeight(52)` + QSS separator (1 px + 4+4 margin = 9 px) | TODO |
-| Gap divider -> first row cell | 3 px (cells start at y 63) | QMenu padding 4 + item margin 1 | TODO |
-| Row cell / pitch | 32 px, hover pill **28 px** tall (2 px margin), x 6..332 (6 px from the outer edge) | item 22 + 2x4 padding + 2x1 margin = 32; pill = 30 px, 1 px margin, x 7.. (1 border + 4 padding + 2 margin) | TODO |
-| Group separator | 9 px = 4 + 1 line + 4; line from x 4 to 334 (3 px inside the border) | `height:1px; margin:4px 8px` -> 9 px band, line inset ~12 px | TODO |
-| Bottom padding | 3 px below the last cell | QMenu padding 4 | TODO |
-| Row text | ink top = cell top + 10, cap height 11 px (Segoe UI Variable, ~14 px), origin x ~42 | app font Selawik 9 pt (12 px) | TODO |
-| Row icon | 16 px glyph, left x 16..31, 15 px inside the border | menu icons from the theme | TODO |
-| Shortcut text | right ink x <= 321 (17 px from the right edge), colour dark #cfcfcf / light #5f5f5f | QMenu shortcut column, padding-right 28 | TODO |
-| Submenu chevron | 6 x 10 ink at x 314..319 (19 px from the right edge) | QMenu arrow | TODO |
-| Icon-row buttons | 5 cells separated by **1 px dividers at x 66, 131, 196, 272** (cells 65/65/65/76/66 wide; Compartilhar is wider because its label is) | `QHBoxLayout`, 4 equal `Expanding` buttons, no dividers | TODO |
-| Vertical dividers | 36 px tall (y 12..47), colour = border colour | none | TODO |
-| Button hover plate | **56 x 48** (Compartilhar 67 x 48), x = divider+5, y 6..53 (5 px from every edge), radius ~4 | QSS `border-radius:4px`, plate = whole button box (full cell x 52 px tall) | TODO |
-| Icon in button | 16 px glyph, ink y 13..28 (centre x = cell centre) | `setIconSize(20,20)` | TODO |
-| Label in button | 12 px font, cap height 8, ink y 39..50, 10 px under the glyph | `padding:6px 4px 4px 4px`, `ToolButtonTextUnderIcon` | TODO |
-| Tooltip | `Recortar (Ctrl+X)`, `Copiar (Ctrl+C)`, `Renomear (F2)`, `Compartilhar`, `Excluir (Delete)` after ~0.6 s, above the menu | `e.action->text()` without `&` (no shortcut) | TODO |
+| Outer box | 339 x 437 (widest row decides; see 3.2) | min width 339 (`kMenuWidth`), height = QMenu sum | 339 wide; height = 1 + 62 + 32 x rows + 9 x separators + 3 + 1 (test: first cell y 63, 3 px under the divider, 3 px above the border) |
+| Border | 1 px, corner radius **8** | `1px solid`, `border-radius:8px` | border `#3b3b3b` / `#ebebeb` at mid edge; the arc is drawn (corner pixel is not the border colour) |
+| Icon row interior | 58 px tall (y 1..58); divider (1 px) at y 59 | `IconRow` = 62 px block: 58 row + 1 px divider + 3 px air; upside down: air, divider, row | divider at y **59**, from x 4 to W-5 (3 px inside the border) |
+| Gap divider -> first row cell | 3 px (cells start at y 63) | the 3 px are the row block's air | first list cell top **63** |
+| Row cell / pitch | 32 px, hover pill **28 px** tall (2 px margin), x 6..332 | item `min-height:20` + 2 x 4 padding + 2 x 2 margin = 32; margin 5 px | pill 28 px tall, x 6..332, step 32 |
+| Group separator | 9 px = 4 + 1 line + 4; line from x 4 to 334 | `height:1px; margin:4px 3px` | band 9 px (test) |
+| Bottom padding | 3 px below the last cell | `setContentsMargins` 3 on the side without a row | 3 px (test, row on top and at the bottom) |
+| Row text | ink top = cell top + 10, cap height 11 px (Segoe UI Variable, ~14 px), origin x ~42 | app font Selawik 9 pt (12 px); `padding-left:17` | text ink starts at x 43 +-2 (test, with an icon); font/size differ (see 9) |
+| Row icon | 16 px glyph, left x 16..31, 15 px inside the border | `QMenu::icon { margin-left:20px }` (box moves by half) | icon box x 16..31 (test) |
+| Shortcut text | right ink x <= 321 (17 px from the right edge), colour dark #cfcfcf / light #5f5f5f | QMenu shortcut column, `padding-right:28` | not measured (shortcut colour token `shortcut` exists, QMenu paints it with the text colour) |
+| Submenu chevron | 6 x 10 ink at x 314..319 (19 px from the right edge) | QMenu arrow of the window sheet | not measured |
+| Icon-row buttons | 5 cells separated by **1 px dividers at x 66, 131, 196, 272** (cells 65/65/65/76/66 wide; Compartilhar is wider because its label is) | fixed 64 px cells (Compartilhar 75), left aligned, first cell 1 px in; menu minimum width 339 | dividers at **66, 131, 196, 272** (exact); with fewer buttons the cells keep their width and the rest of the box stays empty, as on the reference (folder 307 px: dividers 66, 131, 196) |
+| Vertical dividers | 36 px tall (y 12..47), colour = border colour | `IconRow::paintEvent` | y **12..47**, `#3d3d3d` / `#ebebeb` |
+| Button hover plate | **56 x 48** (Compartilhar 67 x 48), x = divider+5, y 6..53 (5 px from every edge), radius ~4 | `IconRowButton::paintEvent`: cell minus 4 px sides / 5 px top-bottom, radius 4 | Recortar (6,6)-(61,53), the other four within 1 px (test) |
+| Icon in button | 16 px glyph, ink y 13..28 (centre x = cell centre) | `kCtxGlyph` 16, top 12 | ink y 14..27 (the Fluent glyph's own margin), centres 33.5 / 98.5 / 163.5 / 234.5 / 304.5 = reference +-1 |
+| Label in button | 12 px font, cap height 8, ink y 39..50, 10 px under the glyph | pixel size 12, baseline y 47 | Recortar ink (12,39)-(56,47) = the reference box (12,40)-(56,47); other labels y 39..50 |
+| Tooltip | `Recortar (Ctrl+X)`, `Copiar (Ctrl+C)`, `Renomear (F2)`, `Compartilhar`, `Excluir (Delete)` after ~0.6 s, above the menu | `label (shortcut)`, shortcut from `QKeySequence::NativeText` (Delete literal); delay = the app's tip delay | strings equal to the reference (test); delay not changed |
 
 ### 3.1 Colours
 
-| Item | Dark | Light | Ours dark / light (`explorertokens.h`) |
+| Item | Dark | Light | Ours dark / light (`ExplorerTokens::kCtxDark` / `kCtxLight`, modern context menus only) |
 |---|---|---|---|
-| Surface | `#2c2c2c` (acrylic: tints toward the wallpaper near the bottom) | `#f9f9f9`..`#fbfbfb` | `#2b2b2b` / `#fcfcfc` |
-| Border (1 px) | `#3b3b3b` | `#ebebeb` | `#454545` / `#f0f0f0` |
-| Dividers (horizontal and vertical) | `#3b3b3b`..`#3d3d3d` | `#ebebeb`..`#ededed` | `#3d3d3d` / `#ededed` |
-| Row text | `#ffffff` | `#1b1b1b` | `#f0f0f0` / `#1b1b1b` |
-| Shortcut text | `#cfcfcf` | `#5f5f5f` | (menu text colour) |
-| Disabled row text (`Esvaziar Lixeira`) | `#787878` (ink extreme) | `#a1a1a1` (ink extreme) | `#7d7d7d` / `#a0a0a0` |
-| Icon-row glyph (accent) | `#4cc2ff` | `#0078d4` | `#60cdff` / `#0078d4` |
-| Row hover pill | `#383838` | `#f2f2f2` | `#3a3a3a` / `#f2f2f3` |
-| Button hover plate | `#383838` | `#f1f1f1` | same as row hover |
-| Button pressed plate | `#343434` | `#f4f4f4` | same as hover (QSS `:pressed` = `menuHover`) |
-| Keyboard focus ring | white-ish 2 px ring (dark: not measured) | black 2 px rounded ring, **52 x 48** around the button | QSS `:focus` = hover colour fill, no ring |
+| Surface | `#2c2c2c` (acrylic: tints toward the wallpaper near the bottom) | `#f9f9f9`..`#fbfbfb` | `#2c2c2c` / `#fbfbfb` (rendered: equal; the acrylic tint is not modelled) |
+| Border (1 px) | `#3b3b3b` | `#ebebeb` | `#3b3b3b` / `#ebebeb` |
+| Dividers (horizontal and vertical) | `#3b3b3b`..`#3d3d3d` | `#ebebeb`..`#ededed` | horizontal `#3b3b3b` / `#ebebeb`, vertical `#3d3d3d` / `#ebebeb` |
+| Row text | `#ffffff` | `#1b1b1b` | `#ffffff` / `#1b1b1b` |
+| Shortcut text | `#cfcfcf` | `#5f5f5f` | token `shortcut` defined; QMenu paints the shortcut column with the text colour (not split) |
+| Disabled row text (`Esvaziar Lixeira`) | `#787878` (ink extreme) | `#a1a1a1` (ink extreme) | `#787878` / `#a1a1a1` |
+| Icon-row glyph (accent) | `#4cc2ff` | `#0078d4` | `#4cc2ff` / `#0078d4` (Fluent set: the glyph is tinted with it; the Windows-art set paints its own two-tone art) |
+| Row hover pill | `#383838` | `#f2f2f2` | `#383838` / `#f2f2f2` |
+| Button hover plate | `#383838` | `#f1f1f1` | `#383838` / `#f1f1f1` (separate from the row pill token) |
+| Button pressed plate | `#343434` | `#f4f4f4` | `#343434` / `#f4f4f4` (test: `setDown(true)`) |
+| Keyboard focus ring | white-ish 2 px ring (dark: not measured) | black 2 px rounded ring, **52 x 48** around the button | 2 px ring 52 x 48, no fill; `#000000` light, dark = the text colour `#ffffff` (a guess) |
 
-(Our dark menu tokens were marked UNMEASURED in the header; these are the first dark measurements. Light
-tokens differ by 1-5 levels from the measured ones.)
+The other menus of the app (command-bar dropdowns, `...` menu) still use `Chrome::menu*` (light: partB values, dark: own values); only the
+modern file / folder / background menus take the colours above.
 
 ### 3.2 Menu sizes (outer box, w x h; widest row decides the width)
 
@@ -194,32 +196,18 @@ is smaller than ~66 px) nor the "pointer on the divider" anchor of the flipped c
   Vincular ao Celular, Copilot, Mais opções; `Compactar para... >` = Arquivo ZIP, Arquivo 7z, Arquivo TAR, Opções
   adicionais. The submenu has the same border/surface/pill as the parent and opens over the parent's right edge.
 
-## 6. Differences already visible reading `explorerchrome.cpp` / `ExplorerAnimation::menuStyleSheet`
+## 6. Differences found when reading the code (before this work) and what became of them
 
-1. **No Compartilhar button** (and no Colar button); ours is always Cut/Copy/Rename/Delete. Windows: files 5,
-   folders 4, clipboard adds Colar, other places (drive, Home tile, Desktop Lixeira, bin item, read-only media)
-   have their own subset; buttons that do not apply are removed.
-2. Buttons are equal-width `Expanding` (QSS padding 6/4/4/4, 52 px) with a 20 px icon; Windows has cells of
-   65/65/65/76/66 px with **1 px vertical dividers**, a 16 px glyph, a 58 px interior and a 56 x 48 hover plate
-   inset 5 px from every edge.
-3. Hover/pressed/focus of the buttons share one colour in QSS and the focus ring is a fill, not a 2 px ring;
-   Windows has distinct hover (`#383838`/`#f1f1f1`) and pressed (`#343434`/`#f4f4f4`) fills and a black ring.
-4. Row pill 30 px (22 + 2x4 padding) with 1 px margins vs the measured 28 px with 2 px margins; text origin and
-   icon column (16 px glyph at x 16, text at x 42) come from Qt's own QMenu icon column.
-5. The separator under the bar is a QSS separator with 8 px side margins (line from x 9); Windows draws it from x 4 to
-   334 like every other separator.
-6. Dark tokens were "own values": measured surface `#2c2c2c`, border `#3b3b3b`, hover `#383838`, text `#ffffff`, accent
-   `#4cc2ff` (ours `#2b2b2b`, `#454545`, `#3a3a3a`, `#f0f0f0`, `#60cdff`). Light border measured `#ebebeb` (ours `#f0f0f0`),
-   surface `#f9f9f9`-`#fbfbfb` (ours `#fcfcfc`).
-7. Tooltips: ours shows the action text; Windows shows `Label (Shortcut)` (`Recortar (Ctrl+X)`, `Renomear (F2)`,
-   `Excluir (Delete)`, `Compartilhar` without shortcut).
-8. Keyboard: ours lands on the bar with Down/Up and walks it with Left/Right/Home/End, plus mnemonics without Alt;
-   Windows focuses the first button on open, walks the row with Down/Up/Left/Right, closes on Tab and shows
-   badges on Alt.
-9. The menu list is libfm's full list, not the short Windows list with the final `Mostrar mais opções` bridge
-   (known gap in `context-menu-reference.md`); the background menu uses `FolderMenu` and gets no `Colar` bar.
-10. Placement: we flip when it does not fit; Windows first slides up (overflow <= ~66 px) and anchors a flipped
-    menu with the pointer on the divider above the bottom icon row.
+1. No Compartilhar / Colar button, always Cut/Copy/Rename/Delete -> **fixed**: buttons per target (section 2.1) except where noted in 9.
+2. Equal-width `Expanding` buttons, no dividers, 20 px icon -> **fixed**: fixed cells, 1 px dividers, 16 px glyph, 58 px row, 56 x 48 plate.
+3. Hover / pressed / focus shared one colour, focus was a fill -> **fixed**: three separate looks, 2 px ring.
+4. Row pill 30 px with 1 px margins -> **fixed** for the modern file / folder / background menus: 28 px pill, 2 px margins, 5 px from the border.
+5. Separator under the bar started at x 9 -> **fixed**: the divider is drawn by the row block, x 4..W-5; group separators too.
+6. Dark tokens were own values -> **fixed** for the modern context menus (`kCtxDark`); light border `#ebebeb`, surface `#fbfbfb`.
+7. Tooltips were the action text -> **fixed**: `Recortar (Ctrl+X)`.
+8. Keyboard -> **fixed**: Menu key / Shift+F10 focuses Recortar, no wrap, Tab closes, Alt underlines (see 9).
+9. libfm's full list and the background menu without Colar -> list: **kept** (decision in 9); background: **fixed** (Colar button).
+10. Placement: flip only -> **unchanged** (see 9).
 
 ## 7. Not captured / uncertain
 
@@ -238,3 +226,49 @@ Scripts: `.state/p9/ctx-modern-20261205/tools/` (`g.py` user-session job runner 
 `bases.py`, `scenes.py`, `hov.py`, `kbd.py`, `kbd2.py`, `sub.py`, `up.py`, `bin.py`, `m3..m8.py` measurements).
 VM restored: theme dark, classic-menu key back, fixture and task removed, VM shut down, lock released.
 **Left behind:** the Recycle Bin of the VM holds one test item (`zz-bin-test.txt`, 1 KB); emptying it was not allowed.
+
+## 9. What the implementation does, decisions, and what is still different
+
+Where the row exists: single / multiple file and folder menus (`explorerStyleFileMenu`), items of the Recycle Bin, and the folder background
+(`explorerStyleFolderMenu`). Buttons by target (tested cell by cell against `icon_row_by_kind`): file(s) Recortar, Copiar, Renomear,
+Compartilhar, Excluir; folder without Compartilhar; one folder while the clipboard holds files adds Colar between Copiar and Renomear; a
+folder + file or several mixed items has four; a Recycle Bin item has Recortar + Excluir (libfm has no Cut there: the app's own action puts the
+item on the clipboard so that a paste moves it out of the bin); the background has no row, or only Colar when the clipboard holds files.
+What does not apply is **removed**, never greyed (the libfm Paste row also leaves the list of the file / folder / background menus: it is the
+button or nothing). Consequence for the menu editor: Colar of the modern file / folder / background menus is no longer a list row that can be
+reordered; Cut / Copy / Rename / Delete never were.
+
+**Compartilhar (decision).** Linux has no share sheet to call and nothing is invented (no cloud, contacts or phone link). The button is placed
+where Windows has it (after Renomear, 75 px cell) and opens the **same "Enviar para" menu the classic layout builds**
+(`ExplorerContextMenu::popupSendToMenu` = `buildSendToImpl`: shortcut on the Desktop, copy into Documents / a mounted volume / a bookmark,
+compressed folder), anchored under the button (above it when the row is at the bottom). It is offered only when every item is a local file
+(a folder, a remote item or a Recycle Bin item takes it away, as on Windows) **and** `hasSendToTargets()` finds at least one real destination
+(a Desktop or Documents folder, or a bookmarked folder); the menu itself is built when the button is pressed. No portal was used: the
+freedesktop portals have no generic "share" interface (only OpenURI / Email / FileChooser), and the sheet of Windows (contacts, nearby sharing,
+apps) has no equivalent here. The tooltip is just `Compartilhar`, as measured.
+
+**Mostrar mais opções (decision: not added).** On Windows it is the bridge from the short menu to the full classic one. Here the modern list is
+already libfm's full list, and the classic layout is a persistent choice of Folder Options (and of the `...` menu), not a second level of the same
+menu; a last row that rebuilt the classic menu for the same item would need a second popup path (a second `Fm::FileMenu` for the same files at the
+same position) and a place in the customisable list, for no command that the modern list lacks. Up on the first button still goes to the last
+row of the list, as measured, which is simply the last list row here.
+
+**Keyboard.** Menu key / Shift+F10 (`View::event` marks the context-menu event: `explorerSetKeyboardContextMenu`) puts the focus on Recortar with the
+ring; with the mouse nothing is focused until Down/Up reaches the row. Left/Right do not wrap (a fifth Right stays on Excluir), Down/Up step one
+button at a time and then continue into the list; Up on the first button goes to the last row; Tab / Shift+Tab close the menu; Enter and Space
+activate once. Alt: the app's menu filter sets `explorerShowMnemonics`; the row underlines the access key of the **action** (libfm's mnemonic, the
+same letter `MenuBarKeys` already runs) when its letter is in the label. Windows draws grey key badges (O, C, R, C, X); our keys are libfm's, not
+Windows' letters, and only the underline is drawn, not a badge.
+
+**Still different (honest list).**
+- Glyph art: the Fluent set draws Rename and Copy differently from Segoe Fluent (ink y 14..27 against 13..28); the Windows-art set paints its own.
+- Fonts: Selawik 12 px against Segoe UI Variable 14 px in the list rows (documented app-wide choice); label x extents therefore differ by a pixel or two.
+- The acrylic surface, the shadow profile (section 3.3) and the open/close animations are not modelled.
+- Placement: we flip the row to the bottom when the menu does not fit below, but do not model the slide-up band (overflow <= ~66 px) nor the
+  "pointer on the divider above the bottom row" anchor; the upward menu mirrors the block exactly (3 px, divider, row).
+- Drives, pinned tiles, nav-pane entries and the Desktop icon: Windows gives them an icon row (Copiar, Renomear / Copiar / none). Those menus are
+  other classes (computer page, home page, navigation pane) and keep their list rows; only the file / folder / bin-item / background menus have
+  the row. A drive could not be renamed from here anyway.
+- Shortcut text colour and the submenu chevron geometry were not compared numerically; the row text uses the menu text colour.
+- Dark keyboard ring is a guess (the VM only gave the light ring).
+- DPR 1.5 / 2: logical geometry is asserted (`explorer-chrome-ctxrow-dpr-*`), pixels are measured at 1x only.

@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- **The icon row of the Windows 11 style context menu follows the reference measured on the Windows 11 VM** ([docs/fidelity/context-menu-modern-reference.md](docs/fidelity/context-menu-modern-reference.md)): the buttons depend on what you right-click (a file has Cut, Copy, Rename, **Share**, Delete; a folder has no Share; a folder with files on the clipboard gets **Paste**; a Recycle Bin item has Cut and Delete; the folder background has no row, or only Paste while the clipboard holds files), what does not apply is removed instead of greyed, and the row has the measured size (339 px menu, 58 px row, 1 px dividers, 56 x 48 hover plate, 16 px glyph), the measured light and dark colours, separate hover, pressed and keyboard-focus looks, the Windows tips (`Cut (Ctrl+X)`), and keys that behave as measured (the Menu key focuses the first button, the arrows do not wrap, Tab closes the menu). Share opens the same Send to menu as the classic layout and is offered only when it has a destination. The list rows of those menus now have the measured 28 px pill. The classic menu is unchanged.
+
 ### Fixed
 
 - Unticking "Use classic context menus" in a second running ExplorerQt of the same profile now reaches the other one at once: its next context menu and its Folder Options read the saved choice (one `stat()` of the settings file per popup) instead of keeping the value loaded at start-up until a restart ([context-menu-reference.md](docs/fidelity/context-menu-reference.md)).

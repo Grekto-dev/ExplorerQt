@@ -1488,6 +1488,9 @@ private Q_SLOTS:
         }
     }
     void fileContextMenuActionBarPaintsMeasuredHoverAndIsLegibleInDark() {
+        // Updated with the measured modern context menu (docs/fidelity/context-menu-modern-reference.md 3.1): the surface is #2c2c2c / #fbfbfb (was
+        // own value / #fcfcfc), the hover plate is the 56 x 48 plate inset 4/5 px in the cell (the old probe at (4,3) of the button was a corner of the
+        // old full-cell plate) and its colour is #383838 / #f1f1f1 (was the row hover). tst_ctxiconrow measures the rest cell by cell.
         for(const bool dark : {false, true}) {
             auto w = open(dark ? darkPalette() : lightPalette());
             Fm::FilePath parent; const auto infos = oneFile(QStringLiteral("dados.csv"), &parent);
@@ -1499,12 +1502,13 @@ private Q_SLOTS:
             menu.copyAction()->setEnabled(true);
             QTest::mouseMove(&menu, QPoint(menu.width() - 3, menu.height() - 3)); QTest::qWait(60);   // pointer away from the buttons (no stale hover)
             QImage im = menu.grab().toImage().convertToFormat(QImage::Format_ARGB32);
-            const QPoint cp = copy->mapTo(&menu, QPoint(4, 3));
+            const QPoint cp = copy->mapTo(&menu, QPoint(10, copy->height() / 2));   // inside the plate, left of the glyph
             if(!out_.isEmpty()) { QDir().mkpath(out_); im.save(out_ + (dark ? QStringLiteral("/menu-file-dark.png") : QStringLiteral("/menu-file-light.png"))); }
-            QCOMPARE(hex(im, cp.x(), cp.y()), dark ? QString::fromLatin1(PCManFM::ExplorerTokens::kDark.menuBg) : QStringLiteral("#fcfcfc"));
-            QTest::mouseMove(&menu, cp); QTest::qWait(30); QTest::mouseMove(copy, QPoint(4, 3)); QTest::qWait(80);
+            const auto& ctx = PCManFM::ExplorerTokens::contextMenu(dark);
+            QCOMPARE(hex(im, cp.x(), cp.y()), QString::fromLatin1(ctx.surface));
+            QTest::mouseMove(&menu, cp); QTest::qWait(30); QTest::mouseMove(copy, QPoint(10, copy->height() / 2)); QTest::qWait(80);
             im = menu.grab().toImage().convertToFormat(QImage::Format_ARGB32);
-            QCOMPARE(hex(im, cp.x(), cp.y()), dark ? QString::fromLatin1(PCManFM::ExplorerTokens::kDark.menuHover) : QStringLiteral("#f2f2f3"));
+            QCOMPARE(hex(im, cp.x(), cp.y()), QString::fromLatin1(ctx.plateHover));
             menu.close();
         }
     }
@@ -2520,9 +2524,10 @@ private Q_SLOTS:
             for(auto* wa : menu.findChildren<QWidgetAction*>()) if(wa->defaultWidget() && wa->defaultWidget()->objectName() == QStringLiteral("explorerMenuActionBar")) bar = wa->defaultWidget();
             QVERIFY(bar || !enabledByLibfm); if(!bar) continue;
             for(auto* b : bar->findChildren<QToolButton*>()) names << b->objectName();
-            QCOMPARE(names, QStringList({QStringLiteral("menuDelete")}));
+            // an item of the Lixeira has Recortar + Excluir in the measured Windows menu (icon_row_by_kind.lixeira_item); libfm has no Cut there, the app adds one
+            QCOMPARE(names, QStringList({QStringLiteral("menuCut"), QStringLiteral("menuDelete")}));
             menu.popup(w->mapToGlobal(QPoint(100, 150))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(100);
-            QCOMPARE(bar->findChild<QToolButton*>()->isEnabled(), enabledByLibfm);
+            QCOMPARE(bar->findChild<QToolButton*>(QStringLiteral("menuDelete"))->isEnabled(), enabledByLibfm);
             QVERIFY(QKeySequence::mnemonic(menu.deleteAction()->text()) == QKeySequence(Qt::ALT | Qt::Key_D));   // "&Delete"
             if(byMnemonic) key(menu, Qt::Key_D); else { walkTo(menu, QStringLiteral("menuDelete")); key(menu, Qt::Key_Return); }
             QCOMPARE(cnt.n(3), 1);

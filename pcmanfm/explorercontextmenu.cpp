@@ -182,7 +182,8 @@ QMenu* buildSendToImpl(QWidget* parent, const std::function<QWidget*()>& dialogP
         const QString name = v.displayName().isEmpty() ? QFileInfo(root).fileName() : v.displayName();
         addTarget(Target{name, root, false});
     }
-    for(const auto& item : Fm::Bookmarks::globalInstance()->items()) {
+    const auto bookmarks = Fm::Bookmarks::globalInstance();   // keep the instance alive for the loop (items() is a reference into it)
+    for(const auto& item : bookmarks->items()) {
         const QString dir = nativePath(item->path());
         if(!dir.isEmpty() && !seen.contains(QDir::cleanPath(dir)) && QFileInfo(dir).isDir()) { seen.insert(QDir::cleanPath(dir)); addTarget(Target{item->name(), dir, false}); }
     }
@@ -607,7 +608,8 @@ bool hasSendToTargets() {
         const QString dir = QStandardPaths::writableLocation(loc);
         if(!dir.isEmpty() && QFileInfo(dir).isDir()) return true;
     }
-    for(const auto& item : Fm::Bookmarks::globalInstance()->items()) {
+    const auto bookmarks = Fm::Bookmarks::globalInstance();   // keep the instance alive: items() is a reference into it (the shared_ptr may be the only owner)
+    for(const auto& item : bookmarks->items()) {
         const QString dir = nativePath(item->path());
         if(!dir.isEmpty() && QFileInfo(dir).isDir()) return true;
     }
