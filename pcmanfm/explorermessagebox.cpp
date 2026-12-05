@@ -136,7 +136,7 @@ int Spec::resolvedEscapeId() const {
     if(has(QMessageBox::Cancel)) return QMessageBox::Cancel;
     if(buttons.size() == 1) return buttons.first().id;
     // A lone negative button (No / Abort ...): the Explorer's own boxes (Profile::Shell: "Renomear Arquivo" and "Excluir Arquivo", M-B:
-    // Esc and the X = Não) close with it; Windows' MessageBox with Sim / Não does NOT (measured by M-A: X disabled, Esc and Alt+F4
+    // Esc and the X = No) close with it; Windows' MessageBox with Yes / No does NOT (measured by M-A: X disabled, Esc and Alt+F4
     // ignored). Stock Qt closes a Yes / No QMessageBox with No, so the filter enforces the Win32 rule itself.
     if(profile == Profile::Win32) return -1;
     int reject = -1, rejects = 0;
@@ -149,7 +149,7 @@ int Spec::resolvedDefaultId() const {
     auto has = [&](int id) { return std::any_of(buttons.begin(), buttons.end(), [&](const Button& b) { return b.id == id; }); };
     if(defaultId != -1 && has(defaultId)) return defaultId;
     const QList<Button> ordered = orderedButtons();
-    // Windows' MessageBox (Win32) defaults to its FIRST button whatever the icon (M-A: Sim in Yes / No with the warning and error icons too),
+    // Windows' MessageBox (Win32) defaults to its FIRST button whatever the icon (M-A: Yes in Yes / No with the warning and error icons too),
     // as stock Qt does; the safe default is the Explorer's own boxes' rule.
     if(safeDefault && profile != Profile::Win32 && (severity == Severity::Warning || severity == Severity::Critical)) {
         // A "Yes / No" style question with something irreversible behind Yes: the default is the negative answer.

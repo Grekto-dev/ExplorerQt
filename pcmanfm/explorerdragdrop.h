@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // Drag and drop of files onto folders (file list) and onto folders of the navigation pane, as Explorer does it.
-// Measured on Windows 11: docs/fidelity/drag-drop.md (every number below comes from that table; INFERIDO items are marked there).
+// Measured on Windows 11: docs/fidelity/drag-drop.md (every number below comes from that table; INFERRED items are marked there).
 #pragma once
 #include <QObject>
 #include <QPixmap>
@@ -36,7 +36,7 @@ constexpr int kTipDX = 11;           // tip label: 11 px right of and 13 px unde
 constexpr int kTipDY = 13;
 constexpr int kTipHeight = 20;
 constexpr int kSpringDelayMs = 1000; // pointer parked on a navigation-pane node expands it after about a second
-constexpr int kScrollZonePx = 11;    // INFERIDO (DD_DEFSCROLLINSET); the rate below was measured
+constexpr int kScrollZonePx = 11;    // INFERRED (DD_DEFSCROLLINSET); the rate below was measured
 constexpr int kScrollFirstMs = 150;  // first step after entering the zone (measured 70-480 ms)
 constexpr int kScrollStepMs = 270;   // one row per ~270-295 ms, no acceleration
 
@@ -45,7 +45,7 @@ enum class Refusal { None, NoSources, IntoItself, AlreadyThere };
 struct Request {
     QStringList sources;              // absolute local paths (localPathsOf); empty when nonLocalSources
     bool nonLocalSources = false;     // the URLs are not local files (trash:///, smb://, sftp://, mtp://...): see planDrop
-    bool fromTrash = false;           // ... and all of them are in the Lixeira (trash:///)
+    bool fromTrash = false;           // ... and all of them are in the Recycle Bin (trash:///)
     // Optional, from DropUrls (computed once per drag): the sources as a set and the distinct folders they live in. planDrop() builds them when
     // they are missing; it never looks at more than kMaxSourceFolders folders on disk (more: copy, no checks that need the file system).
     QSet<QString> sourceSet;
@@ -70,7 +70,7 @@ using CanonOf = std::function<QString(const QString& path)>;
 QString cachedCanonicalOf(const QString& path);
 // Explorer's table: same volume = move, another volume = copy; Ctrl = copy; Shift = move; Alt or Ctrl+Shift = link.
 // A source that is not a local file (nonLocalSources) is never linked. It COPIES by default (nothing is deleted at a share / phone behind the
-// user's back; Shift asks for a move), except the Lixeira: libfm moves out of trash:/// by design (g_file_move; the job copies and deletes the
+// user's back; Shift asks for a move), except the Recycle Bin: libfm moves out of trash:/// by design (g_file_move; the job copies and deletes the
 // item only after the copy succeeded: \"restore elsewhere\", what Explorer does), so that is the default there. The folder-into-itself and same-volume tests look at the REAL paths (links followed) as well as at the text:
 // a destination reached through a link to the source (or to a folder inside it) is refused, and a destination that is a link to another
 // drive copies.

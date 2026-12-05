@@ -25,13 +25,13 @@ inline constexpr int kVerticalPadding = 4;  // between border and first/last row
 inline constexpr int kCornerRadius = 4;     // outer corner (reference rows 299-302: 4 px clipped)
 inline constexpr int kSeparatorInset = 4;   // divider starts 4 px inside the 1 px border on both sides (offsets 5..300 of 306)
 inline constexpr int kHoverInset = 4;       // hover pill: x422..717 of the 417..722 box (4 px inside the border), radius 4, full 24 px height
-inline constexpr int kSubmenuOverlap = 5;   // submenu outer box starts 5 px left of the parent's right edge (sendto 717 vs 722, Exibir 934 vs 939)
-inline constexpr int kSubmenuTopOffset = 3;   // submenu box top = parent row top - 3 (Enviar para/Conceder acesso/Incluir na biblioteca/Novo: 535->532, 408->405, 456->453, 605->602)
-inline constexpr int kSubmenuTopOptions = 5;  // option submenus (Exibir): box top = parent row top - 5 (385->380): first row lines up with the parent row
+inline constexpr int kSubmenuOverlap = 5;   // submenu outer box starts 5 px left of the parent's right edge (sendto 717 vs 722, View 934 vs 939)
+inline constexpr int kSubmenuTopOffset = 3;   // submenu box top = parent row top - 3 (Send to/Conceder acesso/Incluir na biblioteca/New: 535->532, 408->405, 456->453, 605->602)
+inline constexpr int kSubmenuTopOptions = 5;  // option submenus (View): box top = parent row top - 5 (385->380): first row lines up with the parent row
 inline constexpr int kShadowSide = 10;        // shadow window margins around the popup box (measured fall-off: ~9 px at the sides, 18 px below, none above)
 inline constexpr int kShadowTop = 0;
 inline constexpr int kShadowBottom = 19;
-inline constexpr int kBulletOffset = 16;    // Exibir option mark: 7x6 px dot, left edge 16 px inside the submenu box
+inline constexpr int kBulletOffset = 16;    // View option mark: 7x6 px dot, left edge 16 px inside the submenu box
 inline constexpr int kTextOffset = 36;      // text left edge inside the border (text origin from the box's left edge)
 // Width: the Windows classic menu has NO fixed minimum; its outer width is the widest row's text advance plus 36 px on the left and
 // 76 px on the right (arrow/accelerator column + margin + 1 px border), for plain, submenu, icon and check rows alike. Measured on every
@@ -66,30 +66,30 @@ struct FileMenuParts {
 // Documented in docs/fidelity/context-menu-reference.md.
 struct OmittedEntry { const char* label; const char* where; const char* reason; };
 inline constexpr OmittedEntry kWindowsOnlyOmitted[] = {
-    {"Verificar com o Microsoft Defender…", "pasta, arquivo, multi", "antivírus do Windows"},
-    {"Conceder acesso a ▸", "pasta, arquivo, fundo", "compartilhamento do Windows"},
-    {"Restaurar versões anteriores", "pasta, arquivo", "VSS/histórico de arquivos"},
-    {"Incluir na biblioteca ▸", "pasta", "bibliotecas do Windows"},
-    {"Fixar em Iniciar", "pasta, arquivo", "menu Iniciar"},
-    {"Perguntar ao Copilot", "arquivo", "Copilot"},
-    {"Compartilhar", "arquivo", "Compartilhamento do Windows"},
-    {"Dispositivo Bluetooth / Destinatário de email", "Enviar para ▸", "sem equivalente"},
-    {"Personalizar esta pasta…", "fundo", "propriedades de pasta do Windows"},
-    {"Agrupar por ▸", "fundo", "o modelo de pasta não agrupa"},
-    {"Editar (verbo edit)", "txt", "duplica \"Editar no editor de texto\"; sem verbo separado no Linux"},
-    {"Imprimir", "txt, jpg", "sem comando de impressão seguro/portável (lpr depende de fila de impressão); não simulado"},
-    {"Editar com Fotos / Editar com o Paint / Edite com o Clipchamp", "jpg, mp3", "apps do Windows; os apps reais ficam em Abrir com ▸"},
-    {"Definir como fundo da área de trabalho", "jpg", "não há comando real e seguro: depende do ambiente (gsettings do Cinnamon/GNOME, xfconf...) e mudaria o papel de parede do usuário; não ligado"},
-    {"Girar para a direita / esquerda", "jpg", "exigiria reescrever o arquivo (ImageMagick/exiftran), operação destrutiva; não ligado"},
-    {"Adicione à fila de reprodução / Toque com o Reprodutor Multimídia", "mp3", "players do Windows; o player real fica em Abrir com ▸"},
-    {"Transmitir para Dispositivo ▸", "jpg, mp3", "DLNA/Miracast do Windows"},
-    {"Abrir em nova guia / nova janela / Fixar no Acesso rápido (arquivo compactado)", "zip", "o Windows trata .zip como pasta; aqui é um arquivo (o Abrir real usa o arquivador)"},
-    {"Adicionar aos Favoritos", "arquivo", "sem persistência real"},
+    {"Verificar com o Microsoft Defender…", "folder, file, multi", "Windows antivirus"},
+    {"Conceder acesso a ▸", "folder, file, background", "Windows file sharing"},
+    {"Restaurar versões anteriores", "folder, file", "VSS/file history"},
+    {"Incluir na biblioteca ▸", "folder", "Windows libraries"},
+    {"Fixar em Iniciar", "folder, file", "Start menu"},
+    {"Perguntar ao Copilot", "file", "Copilot"},
+    {"Compartilhar", "file", "Windows sharing"},
+    {"Dispositivo Bluetooth / Destinatário de email", "Enviar para ▸", "no equivalent"},
+    {"Personalizar esta pasta…", "background", "Windows folder properties"},
+    {"Agrupar por ▸", "background", "the folder model does not group"},
+    {"Editar (verbo edit)", "txt", "duplicates \"Editar no editor de texto\" (Edit in the text editor); no separate verb on Linux"},
+    {"Imprimir", "txt, jpg", "no safe/portable print command (lpr depends on a print queue); not simulated"},
+    {"Editar com Fotos / Editar com o Paint / Edite com o Clipchamp", "jpg, mp3", "Windows apps; the real apps are under Abrir com ▸ (Open with)"},
+    {"Definir como fundo da área de trabalho", "jpg", "there is no real, safe command: it depends on the environment (Cinnamon/GNOME gsettings, xfconf...) and would change the user's wallpaper; not wired"},
+    {"Girar para a direita / esquerda", "jpg", "would need to rewrite the file (ImageMagick/exiftran), a destructive operation; not wired"},
+    {"Adicione à fila de reprodução / Toque com o Reprodutor Multimídia", "mp3", "Windows players; the real player is under Abrir com ▸ (Open with)"},
+    {"Transmitir para Dispositivo ▸", "jpg, mp3", "Windows DLNA/Miracast"},
+    {"Abrir em nova guia / nova janela / Fixar no Acesso rápido (arquivo compactado)", "zip", "Windows treats .zip as a folder; here it is a file (the real Open uses the archiver)"},
+    {"Adicionar aos Favoritos", "file", "no real persistence"},
 };
 
 struct FolderMenuParts {
     QAction* terminal = nullptr;                          // "Abrir no Terminal"
-    std::function<void(QMenu*)> fillViewMenu;             // fills "Exibir ▸" with the real Visualizar modes (exclusive, ● on the current)
+    std::function<void(QMenu*)> fillViewMenu;             // fills "Exibir ▸" with the real View modes (exclusive, ● on the current)
     std::function<void()> refresh;                        // "Atualizar"
 };
 

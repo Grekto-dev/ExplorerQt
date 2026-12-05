@@ -136,7 +136,7 @@ BoxSpec boxFor(const Input& raw) {
     auto okButton = [] { return ButtonSpec{QCoreApplication::translate("PCManFM::ExplorerNetErrors", "OK"), ButtonSpec::Action::Dismiss, true, true, false}; };
     switch(v.kind) {
     case Kind::PathNotFound:
-        // MEDIDO (M-D): title, text, one OK, Esc closes; the texts is the echo of what was typed, straight quotes.
+        // MEASURED (M-D): title, text, one OK, Esc closes; the texts is the echo of what was typed, straight quotes.
         b.failsNavigation = true;
         b.severity = Spec::Severity::Critical;
         b.title = baseTitle();
@@ -147,7 +147,7 @@ BoxSpec boxFor(const Input& raw) {
         b.inferred = in.code != G_IO_ERROR_NOT_FOUND && in.code != G_IO_ERROR_INVALID_FILENAME && in.code != G_IO_ERROR_INVALID_ARGUMENT;
         break;
     case Kind::NoPermission:
-        // MEDIDO (w11-ref/1-pasta-sem-acesso): title = the folder's name, TaskDialog instruction + text, Continuar (default, shield) / Cancelar.
+        // MEASURED (w11-ref/1-pasta-sem-acesso): title = the folder's name, TaskDialog instruction + text, Continue (default, shield) / Cancel.
         b.failsNavigation = true;
         b.severity = Spec::Severity::Warning;
         b.instruction = true;
@@ -160,7 +160,7 @@ BoxSpec boxFor(const Input& raw) {
         b.maxTextWidth = 280;   // the 352 px frame: the instruction wraps after "permissão" and the text after "permanente a" (measured)
         break;
     case Kind::NetworkError:
-        // MEDIDO (M-D): "Erro de rede", instruction, text, "Código de erro: 0x80070043 / O nome da rede não foi encontrado.", Diagnosticar / Cancelar.
+        // MEASURED (M-D): "Erro de rede", instruction, text, "Código de erro: 0x80070043 / O nome da rede não foi encontrado.", Diagnosticar / Cancel.
         b.failsNavigation = true;
         b.instruction = true;
         b.title = QCoreApplication::translate("PCManFM::ExplorerNetErrors", "Erro de rede");
@@ -178,7 +178,7 @@ BoxSpec boxFor(const Input& raw) {
         b.inferred = qstrcmp(v.windowsCode, kNameNotFound) != 0 || in.code != G_IO_ERROR_HOST_NOT_FOUND;
         break;
     case Kind::FolderInUse:
-        // Text MEDIDO (M-C, "Pasta em Uso" when renaming); applying it to opening a folder is inferred.
+        // Text MEASURED (M-C, "Pasta em Uso" when renaming); applying it to opening a folder is inferred.
         b.failsNavigation = true;
         b.inferred = true;
         b.profile = Spec::Profile::Confirm;
@@ -193,7 +193,7 @@ BoxSpec boxFor(const Input& raw) {
         b.minButtonWidth = 105;
         break;
     case Kind::DeviceInUse:
-        // DE MEMÓRIA (inventory, msg-mount-error-fm): not measured (the only optical drive of the VM is the system media).
+        // FROM MEMORY (inventory, msg-mount-error-fm): not measured (the only optical drive of the VM is the system media).
         b.inferred = true;
         b.profile = Spec::Profile::Confirm;
         b.appearance = Spec::Appearance::FollowApp;

@@ -349,7 +349,7 @@ void Skin::applyLook() {
     ExplorerDialogTheme theme = ExplorerDialogTheme::of(dark_);
     QString extra;
     if(isToolkitFileDialog(d)) {
-        // Abrir / Salvar como (M-E): 86 x 24 buttons; dark: list #191919, column header #333333, fields + button strip #383838 (light: as the others).
+        // Open / Save as (M-E): 86 x 24 buttons; dark: list #191919, column header #333333, fields + button strip #383838 (light: as the others).
         extra = QStringLiteral("QFileDialog QDialogButtonBox QPushButton { min-width:60px; max-width:60px; padding-top:3px; padding-bottom:3px; }");
         if(dark_) {
             extra += QStringLiteral("QFileDialog QAbstractItemView { background:#191919; } QFileDialog QHeaderView { background:#333333; } QFileDialog QHeaderView::section { background:#333333; }");
@@ -563,7 +563,7 @@ bool Skin::eventFilter(QObject* watched, QEvent* event) {
         if(underlay_) underlay_->update();
         break;
     case QEvent::Show:
-        // M-E: the common dialog's frame (Abrir / Salvar como) is 706 x 473 measured on Windows, opened at the size of the user's capture (981 x 690). QFileDialog sizes itself to its own sizeHint AFTER it is polished (in
+        // M-E: the common dialog's frame (Open / Save as) is 706 x 473 measured on Windows, opened at the size of the user's capture (981 x 690). QFileDialog sizes itself to its own sizeHint AFTER it is polished (in
         // its constructor), so the measured size goes in at the first show.
         if(resizable_ && !sizedOnce_ && isToolkitFileDialog(d)) {   // (the app's own dialog sets its size, minimum and position in ExplorerFileDialog::setVisible)
             sizedOnce_ = true;

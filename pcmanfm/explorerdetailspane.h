@@ -40,7 +40,7 @@ inline constexpr int kHeroHeight = 220;
 // An SVG is parsed whole by QtSvg to learn its size: a bigger file (or any .svgz, which can inflate a thousand-fold) gets no "Dimensões" row.
 inline constexpr qint64 kMaxSvgBytesForDimensions = 1024 * 1024;
 
-// THE size formatter of the details pane AND of the Este Computador page (explorerComputerSizeText calls it):
+// THE size formatter of the details pane AND of the This PC page (explorerComputerSizeText calls it):
 // "0 bytes", "1 bytes", "394 bytes", "1023 bytes", "2,37 KB", "46,2 KB", "430 KB", "1,00 MB", "1,46 GB": 3 significant digits, truncated,
 // decimal separator of the locale, no digit grouping, the Windows unit names (KB/MB/GB/TB for 1024 powers, the unit changes at 1024).
 // Measured on the VM: 1 / 1023 bytes, 1,00 KB (1024), 1,00 MB (1 MiB), 1,46 GB. NOT MEASURED: 1000..1023 KB (rolls over at 1024 like the rest).
@@ -82,8 +82,8 @@ struct Content {
 Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, int itemCount, const QLocale& locale);
 // Several items selected: only the count matters (the pane never needs the FileInfo list of a big selection).
 Content describeMany(int count);
-// The Este Computador page keeps its own selection (tiles, not a libfm model): nothing selected -> the location with its tile count,
-// one tile -> the drive rows (Tipo, Espaço usado/livre, Tamanho total, Sistema de arquivos), several -> the count.
+// The This PC page keeps its own selection (tiles, not a libfm model): nothing selected -> the location with its tile count,
+// one tile -> the drive rows (Type, Used/free space, Total size, File system), several -> the count.
 Content describeComputerPage(const ExplorerComputerPage& page, const QLocale& locale);
 // "image/png" etc. dimensions without decoding the picture; invalid size when unreadable/not local or when the file is an SVG too big to parse
 // (kMaxSvgBytesForDimensions). Blocking I/O: the pane runs it on dimensionsPool(), never on the GUI thread.
@@ -161,7 +161,7 @@ private:
     void onDimensions(const ImageKey& key, const QSize& size);
 
     QPointer<TabPage> page_;
-    QPointer<ExplorerComputerPage> computer_;   // the page's own selection/status when the tab shows Este Computador
+    QPointer<ExplorerComputerPage> computer_;   // the page's own selection/status when the tab shows This PC
     QPointer<QAbstractItemModel> model_;
     QPointer<QItemSelectionModel> selection_;
     class DetailsBody* body_ = nullptr;

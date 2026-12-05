@@ -24,7 +24,7 @@ public:
     // The project's own redrawn SVG of a role in the resource tree (icons/clean), for the scheme asked, whatever the icon theme: the app's own painters
     // that must draw exactly that art in Fluent too (the "Opções" gear, supplied by the project owner) render this file. Empty when the role has none.
     static QString redrawnArtPath(const QString& name, bool dark);
-    // The Lixeira in the state asked for: layer 1 recyclebinempty/recyclebinfull.ico, layer 2 our recycle-bin-empty/-full SVGs, Fluent the
+    // The Recycle Bin in the state asked for: layer 1 recyclebinempty/recyclebinfull.ico, layer 2 our recycle-bin-empty/-full SVGs, Fluent the
     // outline (empty) / filled (full) Delete glyph (the vendored set has no fuller bin: docs/fidelity/trash-live.md).
     static QIcon trashIcon(bool full) { return icon(full ? QStringLiteral("recycle-bin-full") : QStringLiteral("recycle-bin-empty")); }
     static QIcon icon(const QString& name);                      // follows the effective colour scheme and the icon theme; null if unknown

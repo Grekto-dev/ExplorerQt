@@ -153,7 +153,7 @@ private Q_SLOTS:
             QVERIFY2(d.maxChannel <= 4 && d.mean <= 0.6, qPrintable(where + u" max %1 mean %2"_s.arg(d.maxChannel).arg(d.mean)));
         }
     }
-    // Fluent (the default theme): the icon the Opções row of the "···" menu asks for, at the device size = the supplied SVG rendered.
+    // Fluent (the default theme): the icon the Options row of the "···" menu asks for, at the device size = the supplied SVG rendered.
     void fluentIconIsTheSuppliedSvg() {
         auto w = open();
         QAction* action = optionsAction(w.get());

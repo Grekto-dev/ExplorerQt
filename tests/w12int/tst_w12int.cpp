@@ -70,7 +70,7 @@ QPalette appPalette(bool dark) {
 
 struct Named { QString name; std::unique_ptr<ExplorerMessageBox> box; };
 
-// One box of every new family: L2 (move to Lixeira with facts, permanent delete of several, empty the Lixeira), L3 (extension change, name taken,
+// One box of every new family: L2 (move to Recycle Bin with facts, permanent delete of several, empty the Recycle Bin), L3 (extension change, name taken,
 // merge, in use, access denied), L4 (not found, no permission, eject in use).
 std::vector<Named> newBoxes(QWidget* owner) {
     std::vector<Named> out;

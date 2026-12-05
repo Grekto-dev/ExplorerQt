@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// "Filtro" of the Início page (wave 22; measured on the Windows 11 VM, .state/p8/w22-ref/filtro/RESUMO.md): a command-bar button that is only there
-// on Início, its popup (7 mutually exclusive types, a bullet marks the active one) and the type matching used by the page.
+// "Filtro" of the Home page (wave 22; measured on the Windows 11 VM, .state/p8/w22-ref/filtro/RESUMO.md): a command-bar button that is only there
+// on Home, its popup (7 mutually exclusive types, a bullet marks the active one) and the type matching used by the page.
 //   button   plate 85x36 (59 + text), funnel outline / filled accent funnel while a filter is active, text "Filtro" or the filter's name, chevron
 //   popup    224x230, 7 rows of 32 px, hover plate inset 4, bullet 6x6 at +19, text at +43
 #ifndef EXPLORERHOMEFILTER_H

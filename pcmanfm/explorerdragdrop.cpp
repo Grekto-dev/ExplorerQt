@@ -384,7 +384,7 @@ void DragOverlay::paintInto(QPainter& p) const {
     p.setRenderHint(QPainter::Antialiasing, true);
     const QRect card = cardRect();
     if(!card.isEmpty()) {
-        // white in both themes (measured); 1 px outline: #585858 on a light desktop (measured), a dark #2b2b2b one on a dark desktop (INFERIDO from a
+        // white in both themes (measured); 1 px outline: #585858 on a light desktop (measured), a dark #2b2b2b one on a dark desktop (INFERRED from a
         // graded #131313 > #202020 > #2b2b2b edge)
         p.setPen(QPen(cardBorder(), 1));
         p.setBrush(Qt::white);

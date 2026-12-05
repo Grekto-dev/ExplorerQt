@@ -716,7 +716,7 @@ QString TabPage::formatStatusText() {
 }
 
 namespace {
-// Depuração 4: where a tab goes when the folder it shows is gone: the nearest ancestor that still exists (the parent, else the one above it, up to the
+// Debugging 4: where a tab goes when the folder it shows is gone: the nearest ancestor that still exists (the parent, else the one above it, up to the
 // root), like the Windows 11 Explorer, never "close the tab". A NATIVE ancestor is checked with a stat() off the GUI thread and bounded (a dead network
 // mount above the folder must not freeze the window: a silent ancestor counts as missing); other schemes cannot be probed cheaply, the parent is used as is.
 // Nothing at all (no native ancestor answered): the home folder.
@@ -750,7 +750,7 @@ Fm::FilePath nearestExistingAncestor(const Fm::FilePath& gone) {
 void TabPage::onFolderRemoved() {
     // The folder we're showing was removed from outside (another program, a terminal). The Windows 11 Explorer keeps the window and goes to the
     // nearest ancestor that still exists; it never closes the tab (with one tab that was the whole window, and with it the application): the
-    // "close the tab" choice of Preferências is for the UNMOUNT of a removable medium (onFolderUnmount), not for this. Several tabs behave alike:
+    // "close the tab" choice of Preferences is for the UNMOUNT of a removable medium (onFolderUnmount), not for this. Several tabs behave alike:
     // each goes up on its own signal.
     qDebug("folder removed");
     if(!folder_) {
@@ -819,11 +819,11 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     }
     const bool toComputer = ExplorerComputerPage::isComputerPath(newPath);
     if(computerActive_ && toComputer) {
-        return; // already on Este Computador
+        return; // already on This PC
     }
     const bool toHome = ExplorerHomePage::isHomePath(newPath);
     if(homeActive_ && toHome) {
-        return; // already on Início
+        return; // already on Home
     }
     if(folder_) {
         // we're already in the specified dir
@@ -848,7 +848,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     ++navGeneration_;
     clearExplorerViewMode();
     if(computerActive_) {
-        // leaving Este Computador: same bookkeeping as leaving a folder (the scroll position goes to the history item)
+        // leaving This PC: same bookkeeping as leaving a folder (the scroll position goes to the history item)
         statusText_[StatusTextSelectedFiles] = QString();
         lastFolderPath_ = computerPath_;
         restorePending_ = addHistory;
@@ -862,7 +862,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         leaveComputer();
     }
     if(homeActive_) {
-        // leaving Início: same bookkeeping as leaving Este Computador
+        // leaving Home: same bookkeeping as leaving This PC
         statusText_[StatusTextSelectedFiles] = QString();
         lastFolderPath_ = homePath_;
         restorePending_ = addHistory;
@@ -916,7 +916,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     }
 
     if(toComputer) {
-        // Este Computador: no Fm::Folder, no libfm model; the page reads the volumes through GIO
+        // This PC: no Fm::Folder, no libfm model; the page reads the volumes through GIO
         restorePending_ = false;
         computerPath_ = newPath;
         title_ = tr("Este Computador");
@@ -937,7 +937,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     }
 
     if(toHome) {
-        // Início: no Fm::Folder, no libfm model; the page reads its own lists (never the disk on the GUI thread)
+        // Home: no Fm::Folder, no libfm model; the page reads its own lists (never the disk on the GUI thread)
         restorePending_ = false;
         homePath_ = newPath;
         title_ = tr("Início");
@@ -998,7 +998,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     }
 
     folderSettings_ = settings.loadFolderSettings(path());
-    // Wave 22: what the user chose in Visualizar / by clicking a column header in THIS folder (per-folder store, no disk access beyond its file)
+    // Wave 22: what the user chose in View / by clicking a column header in THIS folder (per-folder store, no disk access beyond its file)
     std::optional<ExplorerFolderViews::Entry> remembered;
     if(settings.rememberFolderViews()) {
         remembered = ExplorerFolderViews::instance()->lookup(viewKey(path()));
@@ -1163,7 +1163,7 @@ bool TabPage::canUp() {
 void TabPage::up() {
     auto _path = path();
     if(_path) {
-        // Início, Este Computador, Lixeira, Rede: Subir goes to the Área de Trabalho (Windows, the UIA name of the button)
+        // Home, This PC, Recycle Bin, Network: Up goes to the Desktop (Windows, the UIA name of the button)
         if(const auto desktop = ExplorerAddressIcon::desktopUpTarget(_path); desktop.isValid()) {
             chdir(desktop, true);
             return;
@@ -1225,7 +1225,7 @@ void TabPage::clearExplorerViewMode() {
     }
 }
 
-static QByteArray sComputerMode = "tiles";   // session-wide choice of the Este Computador mode (Windows default: Blocos)
+static QByteArray sComputerMode = "tiles";   // session-wide choice of the This PC mode (Windows default: Blocos)
 void TabPage::forgetSessionStateForTesting() { sComputerMode = "tiles"; }
 
 bool TabPage::setExplorerViewMode(const char* id) {
@@ -1262,7 +1262,7 @@ void TabPage::rememberViewMode(const QString& key, const char* id, const Explore
     if(settings.rememberFolderViews()) {
         ExplorerFolderViews::instance()->remember(key, QByteArray(id));
     }
-    if(spec) {   // the global default is a folder mode: Este Computador's own ids (tiles, content) are not one
+    if(spec) {   // the global default is a folder mode: This PC's own ids (tiles, content) are not one
         settings.setViewMode(spec->libfmMode);
         settings.setExplorerViewModeDefault(QByteArray(id));
         settings.save();
@@ -1296,7 +1296,7 @@ QTreeView* TabPage::detailsTree() const {
     return folderView_->viewMode() == Fm::FolderView::DetailedListMode ? qobject_cast<QTreeView*>(folderView_->childView()) : nullptr;
 }
 
-// the default set a folder's column changes are also remembered under ("details" for every folder, "trash" for the Lixeira only)
+// the default set a folder's column changes are also remembered under ("details" for every folder, "trash" for the Recycle Bin only)
 static QString detailsDefaultSet(bool trash) {
     return trash ? QStringLiteral("trash") : QStringLiteral("details");
 }
@@ -1312,7 +1312,7 @@ void TabPage::applyDetailsColumns() {
     auto* store = ExplorerFolderViews::instance();
     ExplorerFolderViews::Columns folder;
     if(settings.rememberFolderViews()) folder = store->columnsFor(columnsKey()).value_or(ExplorerFolderViews::Columns());
-    // Wave 45: the Lixeira has its own default set ("trash") and base: its order / hidden columns must never become the default of the other folders
+    // Wave 45: the Recycle Bin has its own default set ("trash") and base: its order / hidden columns must never become the default of the other folders
     const bool trash = explorerIsTrashRoot(path());
     const ExplorerFolderViews::Columns def = store->defaultColumns(detailsDefaultSet(trash));
     // field by field: this folder > the default set > Settings
@@ -1347,7 +1347,7 @@ void TabPage::applyDetailsColumns() {
     bindDetailsHeader();
 }
 
-// Este Computador (Details) and Início (Recentes) draw their own columns: the page reports the widths, the store remembers them under
+// This PC (Details) and Home (Recent) draw their own columns: the page reports the widths, the store remembers them under
 // "computer:///" / "home:///" and, as the default of the others, under "computer" / "home"
 void TabPage::applyPageColumns(bool home) {
     Settings& settings = static_cast<Application*>(qApp)->settings();
@@ -1399,7 +1399,7 @@ void TabPage::onDetailsColumnHidden(int visualIndex, bool hidden) {
     else hiddenLogical_.removeAll(logical);
     hiddenTouched_ = true;
     folderView_->setHiddenColumns(hiddenLogical_);
-    if(!explorerIsTrashRoot(path())) static_cast<Application*>(qApp)->settings().setHiddenColumns(hiddenLogical_);   // the Lixeira's hidden columns are not the global ones
+    if(!explorerIsTrashRoot(path())) static_cast<Application*>(qApp)->settings().setHiddenColumns(hiddenLogical_);   // the Recycle Bin's hidden columns are not the global ones
     recordDetailsColumns();
 }
 
@@ -1442,7 +1442,7 @@ void TabPage::setLegacyViewMode(Fm::FolderView::ViewMode mode, bool remember) {
 
 void TabPage::setViewMode(Fm::FolderView::ViewMode mode) {
     if(computerActive_) {
-        // status-bar buttons / legacy actions: closest Este Computador modes (mapping NOT measured)
+        // status-bar buttons / legacy actions: closest This PC modes (mapping NOT measured)
         const char* id = mode == Fm::FolderView::DetailedListMode ? "details" : mode == Fm::FolderView::CompactMode ? "list"
                        : mode == Fm::FolderView::IconMode ? "m" : "l";
         setExplorerViewMode(id);
@@ -1744,7 +1744,7 @@ bool TabPage::canOpenAdmin() {
     }
     return false;
 }
-// ---- Este Computador ------------------------------------------------------------------------------------------------
+// ---- This PC ------------------------------------------------------------------------------------------------
 
 int TabPage::scrollValue() const {
     if(homeActive_ && homePage_) {
@@ -1802,7 +1802,7 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
             return false;
         };
         computerPage_->showProperties = [this](const QString& uri) {
-            // the mount root of a local volume (a sync query of a native root cannot stall); network roots offer no Propriedades
+            // the mount root of a local volume (a sync query of a native root cannot stall); network roots offer no Properties
             const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
             GFileInfo* gi = g_file_query_info(p.gfile().get(), "standard::*,filesystem::*,time::*,access::*,unix::*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
             if(gi) {
@@ -1837,7 +1837,7 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
     folderView_->childView()->setFocusProxy(computerPage_);   // MainWindow focuses folderView()->childView(): the page gets it
     computerPage_->setFilter(QString());
     {
-        QByteArray mode = sComputerMode;   // Wave 22: the stored choice of Este Computador wins over the session default
+        QByteArray mode = sComputerMode;   // Wave 22: the stored choice of This PC wins over the session default
         if(static_cast<Application*>(qApp)->settings().rememberFolderViews()) {
             const auto stored = ExplorerFolderViews::instance()->lookup(QStringLiteral("computer:///"));
             if(stored && !stored->mode.isEmpty()) mode = stored->mode;
@@ -1845,7 +1845,7 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
         if(!computerPage_->setModeId(mode)) computerPage_->setModeId(sComputerMode);
         else sComputerMode = mode;
     }
-    applyPageColumns(false);   // wave 26: the widths of Este Computador's Details columns
+    applyPageColumns(false);   // wave 26: the widths of This PC's Details columns
     computerPage_->show();
     computerPage_->setActive(true);   // the source listens to the volumes only while the page is shown
     statusText_[StatusTextFSInfo].clear();

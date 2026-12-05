@@ -102,7 +102,7 @@ private Q_SLOTS:
     void initTestCase() { QVERIFY(root_.isValid()); QVERIFY(QDir().mkpath(root_.filePath(u"A/B"_s))); QVERIFY(QDir().mkpath(root_.filePath(u"A/C"_s))); }
     void cleanup() { QApplication::setPalette(paletteFor(false)); QCoreApplication::processEvents(); }
 
-    // Windows (VM, 96 dpi): Início = [icon 16 px at +13][chevron plate 26x24 at +38][label at +64: 9 + text + 9], NO chevron after the name.
+    // Windows (VM, 96 dpi): Home = [icon 16 px at +13][chevron plate 26x24 at +38][label at +64: 9 + text + 9], NO chevron after the name.
     // The crumb is ONE button here, so the numbers are relative to its left edge (= the bar's left edge).
     void inicioIsIconChevronNameWithNothingAfter() {
         for(const bool dark : {false, true}) {
@@ -122,7 +122,7 @@ private Q_SLOTS:
             QCOMPARE(PCManFM::BreadcrumbBehavior::kLeadWidth, 64);
         }
     }
-    // Este Computador: the same start, but the name keeps a chevron after it (Windows: `monitor › Este Computador ›`).
+    // This PC: the same start, but the name keeps a chevron after it (Windows: `monitor › Este Computador ›`).
     void thisComputerKeepsItsTrailingChevron() {
         auto w = openAt(true, u"computer:///"_s);
         auto* seg = firstSeg(w.get());
@@ -208,7 +208,7 @@ private Q_SLOTS:
         QTRY_VERIFY(w->currentPage()->path() == Fm::FilePath::fromUri("computer:///"));
         QTRY_VERIFY(!flyoutOf());
     }
-    // Windows, edit mode on Início: the field shows "Início" (selected), not the URI.
+    // Windows, edit mode on Home: the field shows "Início" (selected), not the URI.
     void editorOnInicioShowsTheName() {
         auto w = openAt(true, u"home:///"_s);
         auto* bar = barOf(w.get());
@@ -220,7 +220,7 @@ private Q_SLOTS:
         QCOMPARE(edit->selectedText(), u"Início"_s);
         bar->closeEditor();
     }
-    // ---- w33: the Lixeira, Rede and the other places that are not folders read `glyph > name`, never their URI ------------------------------------
+    // ---- w33: the Recycle Bin, Network and the other places that are not folders read `glyph > name`, never their URI ------------------------------------
     // The user's capture: ours `monitor trash:///`, Windows `monitor > Lixeira` (the glyph is the monitor in Windows too: .state/p8/ref/REPORT.md §7).
     void virtualRootsReadGlyphChevronAndNameNeverTheUri_data() {
         QTest::addColumn<QString>("uri"); QTest::addColumn<QString>("name"); QTest::addColumn<int>("kind"); QTest::addColumn<bool>("dark");
@@ -249,7 +249,7 @@ private Q_SLOTS:
         QVERIFY2(label.isValid() && label.left() >= 73 && label.left() <= 77, qPrintable(u"name ink starts at %1 (Windows: +74)"_s.arg(label.left())));
         shot(w.get(), u"w33-"_s + uri.left(uri.indexOf(u':')) + u"-"_s + AddressStartTest::name(dark) + u"-dpr%1"_s.arg(qApp->devicePixelRatio()));
     }
-    // a folder inside the Lixeira: `glyph > Lixeira > pasta`
+    // a folder inside the Recycle Bin: `glyph > Lixeira > pasta`
     void aFolderInsideTheLixeiraReadsGlyphLixeiraFolder() {
         for(const bool dark : {false, true}) {
             auto w = openAt(dark, u"trash:///pasta"_s);
@@ -262,7 +262,7 @@ private Q_SLOTS:
             shot(w.get(), u"w33-trash-folder-"_s + name(dark) + u"-dpr%1"_s.arg(qApp->devicePixelRatio()));
         }
     }
-    // edit mode: the field of the root place reads its name (INFERRED from Início / Este Computador, which were measured); a folder inside keeps its URI
+    // edit mode: the field of the root place reads its name (INFERRED from Home / This PC, which were measured); a folder inside keeps its URI
     void editorOnTheLixeiraShowsTheNameAndAFolderInsideKeepsItsUri() {
         {
             auto w = openAt(true, u"trash:///"_s);

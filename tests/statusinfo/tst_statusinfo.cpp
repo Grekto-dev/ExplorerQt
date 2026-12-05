@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Wave 5, item B: Opções de Pasta > Geral > "Mostrar o número de itens e o espaço livre na barra de status".
+// Wave 5, item B: Folder Options > General > "Mostrar o número de itens e o espaço livre na barra de status" (Show the number of items and the free space in the status bar).
 // The centred text is the centre of the WHOLE window (not of the room left between the other items), measured in pixels at three window
 // widths and (through the CTest entries) three device pixel ratios; the free space comes from a worker thread.
 #include "application.h"
@@ -410,7 +410,7 @@ private Q_SLOTS:
         QVERIFY(!ExplorerFreeSpace::query(QStringLiteral("computer:///")).valid);
         QVERIFY(!ExplorerFreeSpace::query(QStringLiteral("trash:///")).valid);
         QVERIFY(!ExplorerFreeSpace::query(QString()).valid);
-        // in a window: Este Computador shows the count and no space, and the drive is not asked about it
+        // in a window: This PC shows the count and no space, and the drive is not asked about it
         useFakeDrives();
         QTemporaryDir fx; QVERIFY(fx.isValid());
         drives_.free.insert(fx.path(), k52_5);

@@ -150,9 +150,9 @@ public:
     }
 
     void setViewMode(Fm::FolderView::ViewMode mode);
-    // remember=false: a default applied to many tabs (Opções de Pasta > Aplicar às Pastas), not the user's choice in this folder
+    // remember=false: a default applied to many tabs (Folder Options > Apply to Folders), not the user's choice in this folder
     void setLegacyViewMode(Fm::FolderView::ViewMode mode, bool remember = true);
-    static void forgetSessionStateForTesting();   // tests: what a restart forgets (the session-wide Este Computador mode)
+    static void forgetSessionStateForTesting();   // tests: what a restart forgets (the session-wide This PC mode)
     bool setExplorerViewMode(const char* id);
     const char* explorerViewModeId() const;
 
@@ -199,7 +199,7 @@ public:
         return folder_ ? folder_->path() : (computerActive_ ? computerPath_ : (homeActive_ ? homePath_ : Fm::FilePath()));
     }
 
-    // home:/// (Início) is not a Fm::Folder either: ExplorerHomePage (docs/fidelity/home-page.md)
+    // home:/// (Home) is not a Fm::Folder either: ExplorerHomePage (docs/fidelity/home-page.md)
     bool isHomePage() const {
         return homeActive_;
     }
@@ -247,7 +247,7 @@ public:
     void invertSelection();
 
     void reload();
-    // The window became the active one again: Início and Este Computador re-read what other programs changed meanwhile (no polling, no timer).
+    // The window became the active one again: Home and This PC re-read what other programs changed meanwhile (no polling, no timer).
     void windowActivated();
 
     QString title() const {
@@ -344,7 +344,7 @@ Q_SIGNALS:
     void backspacePressed();
     // emitted after a failed navigation put the tab back on the previous folder
     void previousFolderRestored();
-    // Este Computador (computer:///): the page asks the window to navigate (target: 0 here, 1 new tab, 2 new window)
+    // This PC (computer:///): the page asks the window to navigate (target: 0 here, 1 new tab, 2 new window)
     void computerOpenRequested(const Fm::FilePath& path, int target);
     void computerViewChanged();                       // mode/sort/group changed: refresh the shared view menu
     void computerViewMenuRequested(QMenu* menu);      // fill "Exibir" of the page's context menu
@@ -372,7 +372,7 @@ private:
     void bindDetailsHeader();                  // once per (re)created tree: user moves / hides
     QTreeView* detailsTree() const;
     void loadBaseColumns();
-    void applyPageColumns(bool home);          // Início / Este Computador
+    void applyPageColumns(bool home);          // Home / This PC
     void recordPageColumns(bool home);
     bool applyingColumns_ = false;
     bool hiddenTouched_ = false;
@@ -447,7 +447,7 @@ private:
     Fm::FilePathList filesToSelect_; // files to select
     bool changingDir_; // chdir is in progress
     ExplorerComputerPage* computerPage_ = nullptr;
-    Fm::FolderModel* emptyModel_ = nullptr; // source of the proxy while Este Computador is shown (View::folder() dereferences it)
+    Fm::FolderModel* emptyModel_ = nullptr; // source of the proxy while This PC is shown (View::folder() dereferences it)
     bool computerActive_ = false;
     Fm::FilePath computerPath_;
     ExplorerHomePage* homePage_ = nullptr;

@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Grekto
-# uso: qt-loop.sh MODO N  : roda o cliente Qt N vezes (timeout 6 s cada) e conta respostas vs travadas
+# usage: qt-loop.sh MODE N  : runs the Qt client N times (6 s timeout each) and counts answered vs hung
 T=/home/pedro/win11-explorer-qt/.state/worktrees/p8-w31-fd/tools/portal-spike
 . $T/session.sh env "$S"
 ok=0; hang=0

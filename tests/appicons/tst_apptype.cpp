@@ -160,7 +160,7 @@ private Q_SLOTS:
         QVERIFY(!dirContent.rows.first().value.contains(u"Fake"_s));
     }
 
-    // Changing the choice from outside (mimeapps.list replaced by rename) changes the TEXT and, in the Tipo order, the ORDER, without F5.
+    // Changing the choice from outside (mimeapps.list replaced by rename) changes the TEXT and, in the Type order, the ORDER, without F5.
     void changingTheChoiceFromOutsideChangesTheTextAndTheOrder() {
         setMimeapps(kBase);
         QTest::qWait(900);
@@ -246,7 +246,7 @@ private Q_SLOTS:
         QCOMPARE(layout.count(), 0);
     }
 
-    // The cache is by type, never by file: 50 000 files of 30 extensions resolve at most 30 times for the column too, and sorting them by Tipo costs no more
+    // The cache is by type, never by file: 50 000 files of 30 extensions resolve at most 30 times for the column too, and sorting them by Type costs no more
     // than 5 % over the same sort with the feature off (same binary, thread CPU, best of 3).
     void sortingFiftyThousandByTypeCostsTheSameAndResolvesOncePerType() {
         QTemporaryDir big;

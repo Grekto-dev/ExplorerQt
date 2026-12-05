@@ -106,7 +106,7 @@ public:
         QImage canvas(QSize(qRound(size.width() * scale), qRound(size.height() * scale)), QImage::Format_ARGB32_Premultiplied);
         canvas.fill(Qt::transparent);
         QPainter p(&canvas);
-        // The leading crumb of Início / Este Computador has a wider icon box (the room of the chevron that follows the icon): glyph at its left edge.
+        // The leading crumb of Home / This PC has a wider icon box (the room of the chevron that follows the icon): glyph at its left edge.
         const bool lead = owner_ && owner_->property("explorerLead").toBool();
         p.drawImage(lead ? 0 : (canvas.width() - glyph.width()) / 2, (canvas.height() - glyph.height()) / 2, glyph);
         p.end();
@@ -159,7 +159,7 @@ Kind kindFor(const Fm::FilePath& current, const QString& homePath) {
         }
         return Kind::Computer;
     }
-    if(current.hasUriScheme("home")) return Kind::Home;   // Início (home:///): the house glyph
+    if(current.hasUriScheme("home")) return Kind::Home;   // Home (home:///): the house glyph
     for(const char* scheme : {"trash", "computer", "menu", "recent", "search"}) {
         if(current.hasUriScheme(scheme)) return Kind::Computer;
     }
@@ -205,7 +205,7 @@ QString virtualRootName(const Fm::FilePath& current) {
 Fm::FilePath desktopUpTarget(const Fm::FilePath& current) {
     if(!current.isValid() || current.isNative()) return Fm::FilePath();
     const QString uri = QString::fromUtf8(current.uri().get());
-    if(virtualRootUri(current) != uri) return Fm::FilePath();   // a folder inside the Lixeira, a remote host...: its own parent
+    if(virtualRootUri(current) != uri) return Fm::FilePath();   // a folder inside the Recycle Bin, a remote host...: its own parent
     const QString desktop = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
     if(desktop.isEmpty()) return Fm::FilePath();
     const QByteArray local = QFile::encodeName(QDir::cleanPath(desktop));
@@ -273,14 +273,14 @@ QIcon icon(QToolButton* owner, Kind kind) {
 void apply(QToolButton* segment, const Fm::FilePath& current) {
     if(!segment || !current.isValid()) return;
     const Kind kind = kindFor(current);
-    const QString rootName = virtualRootName(current);   // Início, Este Computador, Lixeira, Rede: the place the bar starts at, if it is one of them
-    {   // the leading crumb of those places: icon + its own chevron + name (docs/fidelity/address-bar-start.md; the Lixeira and Rede in the same form: trash-live.md)
+    const QString rootName = virtualRootName(current);   // Home, This PC, Recycle Bin, Network: the place the bar starts at, if it is one of them
+    {   // the leading crumb of those places: icon + its own chevron + name (docs/fidelity/address-bar-start.md; the Recycle Bin and Network in the same form: trash-live.md)
         // EVERY first crumb has the same start (Windows: FirstCrumbStackPanel is the same in every folder, only the glyph changes): the places, the
         // root of the file system ("/", icon only: `leadFolders`) and a remote host (sftp://, smb://...: its name beside the icon). docs/fidelity/address-first-crumb.md.
         const bool leadFolders = rootName.isEmpty() && current.isNative();
         const bool lead = true;
-        // Windows (VM, address-bar-by-folder.md): no chevron after the name of Início, Lixeira, Galeria and Rede; Este Computador keeps it (it lists the
-        // drives). Only while the name is the LAST crumb: inside the Lixeira (trash:///pasta) the chevron is what separates it from the folder.
+        // Windows (VM, address-bar-by-folder.md): no chevron after the name of Home, Recycle Bin, Gallery and Network; This PC keeps it (it lists the
+        // drives). Only while the name is the LAST crumb: inside the Recycle Bin (trash:///pasta) the chevron is what separates it from the folder.
         const QString rootUri = virtualRootUri(current);
         const bool noChevron = rootUri == QLatin1String("home:///") || rootUri == QLatin1String("trash:///") || rootUri == QLatin1String("network:///");
         if(segment->property("explorerLead").toBool() != lead || segment->property("explorerNoChevron").toBool() != noChevron || segment->property("explorerLeadFolders").toBool() != leadFolders) {
@@ -301,7 +301,7 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
                          : segment->property("explorerLead").toBool() ? QSize(59, 16) : QSize();
         if(want.isValid() && segment->iconSize() != want) segment->setIconSize(want);
     }
-    segment->setProperty("explorerHomePage", current.hasUriScheme("home"));   // the Início page: the coloured house in the Fluent set (the other roots keep the monitor)
+    segment->setProperty("explorerHomePage", current.hasUriScheme("home"));   // the Home page: the coloured house in the Fluent set (the other roots keep the monitor)
     const QVariant applied = segment->property("explorerAddressKind");
     if(!applied.isValid() || applied.toInt() != int(kind)) {
         segment->setProperty("explorerAddressKind", int(kind));
@@ -323,7 +323,7 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
     }
     else {
         if(segment->toolButtonStyle() != Qt::ToolButtonTextBesideIcon) segment->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
-        // The PathBar names a root by its URI (computer:///, trash:///): the crumb reads like the Windows one (monitor > Este Computador, monitor > Lixeira).
+        // The PathBar names a root by its URI (computer:///, trash:///): the crumb reads like the Windows one (monitor > This PC, monitor > Recycle Bin).
         if(!rootName.isEmpty() && segment->text() != rootName) segment->setText(rootName);
     }
 }

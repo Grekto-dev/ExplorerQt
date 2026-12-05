@@ -559,7 +559,7 @@ void ExplorerComputerPage::fitColumn(int i) {   // double click on a divider: th
 
 void ExplorerComputerPage::layoutDetails(int top, int width) {
     // Details: column header y136..160 (25 px, outside the scroll), group headers, rows 24 px high on a 28 px pitch.
-    // Columns (content x): Nome [14,159) | Tipo [159,359) | Tamanho Total [359,487) | Espaço livre [487,615), dividers at the right edge of each.
+    // Columns (content x): Name [14,159) | Type [159,359) | Total Size [359,487) | Free space [487,615), dividers at the right edge of each.
     const int headH = 25;
     int y = top + headH;
     const int rowH = 24, pitch = 28, rowW = colRight(3) - kLeftMargin - 3;
@@ -1056,7 +1056,7 @@ void ExplorerComputerPage::openEntry(const QString& id, OpenTarget target) {
     viewport()->setCursor(Qt::BusyCursor);
     QPointer<ExplorerComputerPage> self(this);
     const quint64 generation = openGeneration_;
-    // the one place that mounts anything, and only because the user asked (double click, Enter, Abrir)
+    // the one place that mounts anything, and only because the user asked (double click, Enter, Open)
     source_->open(id, [self, id, target, generation](const QString& uri, const QString& error) {
         if(!self) return;
         self->opening_.remove(id);

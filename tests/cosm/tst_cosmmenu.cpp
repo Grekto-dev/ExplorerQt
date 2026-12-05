@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// The background menu of a folder and of the Lixeira: libfm builds it with English labels ("Empty Trash", "Create &New", "Sorting", ...); the app
+// The background menu of a folder and of the Recycle Bin: libfm builds it with English labels ("Empty Trash", "Create &New", "Sorting", ...); the app
 // relabels what it identifies by pointer (the entries libfm exposes) or by the exact libfm label (the items of the sort submenu), with the
 // Windows wording of the language: pt-BR "Esvaziar Lixeira", en-US "Empty Recycle Bin", in the Windows 11 and in the classic layout alike.
 #include "application.h"
@@ -82,7 +82,7 @@ class TstCosmMenu : public QObject {
     QTemporaryDir dir_;
     QTranslator* translator_ = nullptr;
     QLocale before_;
-    bool trashed_ = false;       // did the private session accept the file for its Lixeira (initTestCase)? the Lixeira rows below need it
+    bool trashed_ = false;       // did the private session accept the file for its Recycle Bin (initTestCase)? the Recycle Bin rows below need it
     QString trashError_;
 
     void useLanguage(bool english) {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Process lifetime with Propriedades open (docs/fidelity/properties-reference.md, "Janela avulsa"): Properties is a window of its own,
+// Process lifetime with Properties open (docs/fidelity/properties-reference.md, "Janela avulsa"): Properties is a window of its own,
 // so the application must stay alive while one is open even after the last file-manager window is closed, and must quit as soon as
 // that last Properties window goes. Unlike the QtTest suites this binary keeps Qt's DEFAULT quitOnLastWindowClosed(true) and runs the
 // real event loop (QCoreApplication::exec): lastWindowClosed/quit are only acted on inside exec().

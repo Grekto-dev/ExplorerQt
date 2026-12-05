@@ -145,9 +145,9 @@ private Q_SLOTS:
             QVERIFY2(near(run.imageWidth - 1 - run.last, run.first), qPrintable(QStringLiteral("%1: %2 free columns at the right, %3 at the left").arg(QString::fromLatin1(tag)).arg(run.imageWidth - 1 - run.last).arg(run.first)));
         }
     }
-    // Wave 6, item 1. Windows paints a SECOND divider after Início/Galeria/OneDrive, above the pinned folders (VM: same colour, same 10 px left
-    // inset, same 33 px gap, line at +16 of the gap; .state/p8/polish-ref/full/nav-*-w0-default.png y=294 and y=614). The app has no Galeria/OneDrive,
-    // so it sits between Início and the first pinned folder (Downloads here) and obeys the same right inset (kExplorerNavDividerRight = kExplorerNavDividerLeft = 10: ends at width - 11).
+    // Wave 6, item 1. Windows paints a SECOND divider after Home/Gallery/OneDrive, above the pinned folders (VM: same colour, same 10 px left
+    // inset, same 33 px gap, line at +16 of the gap; .state/p8/polish-ref/full/nav-*-w0-default.png y=294 and y=614). The app has no Gallery/OneDrive,
+    // so it sits between Home and the first pinned folder (Downloads here) and obeys the same right inset (kExplorerNavDividerRight = kExplorerNavDividerLeft = 10: ends at width - 11).
     void firstGroupDividerSitsBetweenInicioAndThePinnedFolders_data() {
         QTest::addColumn<bool>("dark");
         QTest::newRow("light") << false; QTest::newRow("dark") << true;
@@ -163,8 +163,8 @@ private Q_SLOTS:
         const QColor colour = explorerNavTokens(dark).divider;
         const QModelIndex home = findRow(tree, QStringLiteral("Início")), dl = findRow(tree, QStringLiteral("Downloads")), doc = findRow(tree, QStringLiteral("Documentos"));
         QVERIFY(home.isValid() && dl.isValid() && doc.isValid());
-        // geometry: Início -> Downloads is a 32 + 26 = 58 px pitch since wave 47 (the owner asked for Início 7 px lower while the divider and the
-        // folders stayed: .state/p8/w47/inicio-{hoje,quero}.png; it was the 65 px = 32 + 33 pitch of the divider above Este Computador, which keeps 65),
+        // geometry: Home -> Downloads is a 32 + 26 = 58 px pitch since wave 47 (the owner asked for Home 7 px lower while the divider and the
+        // folders stayed: .state/p8/w47/inicio-{hoje,quero}.png; it was the 65 px = 32 + 33 pitch of the divider above This PC, which keeps 65),
         // and ordinary rows keep 32
         QCOMPARE(tree->visualRect(dl).bottom() - tree->visualRect(home).bottom(), kExplorerNavItemHeight + 26);
         QCOMPARE(tree->visualRect(doc).bottom() - tree->visualRect(dl).bottom(), kExplorerNavItemHeight);
@@ -175,14 +175,14 @@ private Q_SLOTS:
             const Run run = dividerRun(tree, colour, QStringLiteral("Downloads"));
             const QByteArray tag = QByteArray("pane ") + QByteArray::number(paneW) + (dark ? " dark" : " light");
             QVERIFY2(run.row >= 0, tag.constData());
-            QCOMPARE(run.row, dev(tree->visualRect(dl).top() + 9));     // 17 px above Downloads' 32 px, the same distance as above Este Computador (top + 16 of 33): y 54 of the pane
+            QCOMPARE(run.row, dev(tree->visualRect(dl).top() + 9));     // 17 px above Downloads' 32 px, the same distance as above This PC (top + 16 of 33): y 54 of the pane
             QVERIFY2(near(run.first, dev(10)), qPrintable(QStringLiteral("%1: first %2 want %3").arg(QString::fromLatin1(tag)).arg(run.first).arg(dev(10))));
             QVERIFY2(near(run.last, dev(paneW - 10) - 1), qPrintable(QStringLiteral("%1: last %2 want %3 (width - 11: 10 free columns, as at the left)").arg(QString::fromLatin1(tag)).arg(run.last).arg(dev(paneW - 10) - 1)));
             QVERIFY2(near(run.imageWidth - 1 - run.last, run.first), qPrintable(QStringLiteral("%1: %2 free columns at the right, %3 at the left").arg(QString::fromLatin1(tag)).arg(run.imageWidth - 1 - run.last).arg(run.first)));
-            // no divider inside the group: neither above the other pinned folders nor above Início
+            // no divider inside the group: neither above the other pinned folders nor above Home
             QCOMPARE(dividerRun(tree, colour, QStringLiteral("Documentos")).row, -1);
             QCOMPARE(dividerRun(tree, colour, QStringLiteral("Início")).row, -1);
-            // and the one of Este Computador is still there
+            // and the one of This PC is still there
             QVERIFY(dividerRun(tree, colour).row >= 0);
         }
     }
@@ -232,7 +232,7 @@ private Q_SLOTS:
     }
 
     // Wave 7, item H1. "Excluir" of the command bar owns the glyph of the ACTIVE icon set (Fluent or clean, light/dark): applying the
-    // settings (OK / Aplicar in the Options) rebuilt it from the system theme ("user-trash" / "edit-delete", the blue bin). The pixels of
+    // settings (OK / Apply in the Options) rebuilt it from the system theme ("user-trash" / "edit-delete", the blue bin). The pixels of
     // the button's icon, and the icon the action carries, must be exactly what they were before, with the trash switch on AND off.
     static QImage paintIcon(const QIcon& icon, int side) {
         QImage image(QSize(qRound(side * dpr()), qRound(side * dpr())), QImage::Format_ARGB32_Premultiplied);
@@ -270,7 +270,7 @@ private Q_SLOTS:
         const QString setName = ExplorerIcons::iconSetName();
         for(const bool value : {trash, !trash, trash}) {
             settings.setUseTrash(value);
-            w.updateFromSettings(settings);   // what OK / Aplicar in the Options does for every window
+            w.updateFromSettings(settings);   // what OK / Apply in the Options does for every window
             QTest::qWait(30);
             const QByteArray tag = QByteArray(value ? "trash" : "delete") + (dark ? " dark" : " light") + " " + setName.toLatin1();
             QCOMPARE(ExplorerIcons::iconSetName(), setName);
@@ -288,7 +288,7 @@ private Q_SLOTS:
 
 private:
     // Wave 7, L-01. Two entries of one menu must not share a mnemonic (Alt+letter would only ever reach the first): "Data de &modificação"
-    // and "Ta&manho" both used M in Classificar, and "mai&úsculas" needed a key a pt-BR keyboard does not have. Letters compare case- and
+    // and "Ta&manho" both used M in Sort, and "mai&úsculas" needed a key a pt-BR keyboard does not have. Letters compare case- and
     // accent-insensitively, as the user types them.
     static QChar mnemonicOf(const QString& text, bool fold = true) {
         for(int i = 0; i + 1 < text.size(); ++i) {
@@ -313,7 +313,7 @@ private:
     }
 private Q_SLOTS:
     void mnemonicsAreUniqueInEveryMenuOfTheWindow() {
-        // pt-BR (the source) and English (W7R-09: Classificar read "Tam&anho" against "&Ascending" in en before the catalogue followed the source)
+        // pt-BR (the source) and English (W7R-09: Sort read "Tam&anho" against "&Ascending" in en before the catalogue followed the source)
         for(const QString& locale : {QString(), QStringLiteral("en")}) {
             AppCatalogue catalogue(locale);
             QVERIFY2(catalogue.ok(), qPrintable(locale));
@@ -329,7 +329,7 @@ private Q_SLOTS:
             QVERIFY2(report.isEmpty(), qPrintable(QStringLiteral("repeated mnemonics:\n") + report.join(QLatin1Char('\n'))));
         }
     }
-    // Classificar: every entry has a mnemonic and it is a plain letter (the Alt+key of a pt-BR keyboard), not an accented one.
+    // Sort: every entry has a mnemonic and it is a plain letter (the Alt+key of a pt-BR keyboard), not an accented one.
     void sortMenuMnemonicsAreDistinctPlainLetters() {
         setScheme(false);
         QTemporaryDir fx; QVERIFY(fx.isValid());
@@ -607,7 +607,7 @@ private:
             const int y0 = qRound((row.row.top() + 4) * r), y1 = qRound((row.row.bottom() - 3) * r), x0 = qRound((row.row.left() + 3) * r);   // the plate itself starts 2 px inside actionGeometry (item margin)
             int first = -1;
             for(int x = x0; x < x0 + qRound(37 * r) && first < 0; ++x) if(inkAt(im, x, y0, y1, bg)) first = x;
-            if(first >= 0 && !a->icon().isNull() && !a->property("explorerMenuMark").toBool()) {   // the dot of the Classificar rows is a mark (docs/fidelity/menu-dot.md), not an icon
+            if(first >= 0 && !a->icon().isNull() && !a->property("explorerMenuMark").toBool()) {   // the dot of the Sort rows is a mark (docs/fidelity/menu-dot.md), not an icon
                 const QImage art = a->icon().pixmap(QSize(16, 16), r).toImage().convertToFormat(QImage::Format_ARGB32);
                 int artLeft = -1;
                 for(int x = 0; x < art.width() && artLeft < 0; ++x) for(int y = 0; y < art.height(); ++y) if(qAlpha(art.pixel(x, y)) > 60) { artLeft = x; break; }
@@ -622,7 +622,7 @@ private:
     }
 private Q_SLOTS:
     // Wave 11, item K. User: "os ícones do dropdown de visualizar estão muito à esquerda, colados à margem do botão (...) uns 5px". The icon box
-    // of the dropdown rows of the command bar (Novo, Classificar, Visualizar) started exactly at the left edge of the hover plate (2 px from the menu item rect; the plate starts there); it now starts 7 px from the item rect = 5 px inside the plate
+    // of the dropdown rows of the command bar (New, Sort, View) started exactly at the left edge of the hover plate (2 px from the menu item rect; the plate starts there); it now starts 7 px from the item rect = 5 px inside the plate
     // (+5 logical px, scaling with the DPR) and the label moves with it (same 17 px between the icon box and the label, the menu is 5 px wider).
     void commandBarMenuIconsSitFiveLogicalPxFurtherRight_data() {
         QTest::addColumn<bool>("dark");
@@ -846,7 +846,7 @@ private Q_SLOTS:
             while(n && n != from && (!focusable(n) || from->isAncestorOf(n))) n = forward ? n->nextInFocusChain() : n->previousInFocusChain();
             return n;
         };
-        // w20 (C1): the FIRST stop of the Tab chain, counted from the window itself, is the button (before Voltar), not the last one after "Ver mais"
+        // w20 (C1): the FIRST stop of the Tab chain, counted from the window itself, is the button (before Back), not the last one after "Ver mais"
         QWidget* firstStop = w.nextInFocusChain();
         while(firstStop && firstStop != &w && !focusable(firstStop)) firstStop = firstStop->nextInFocusChain();
         QCOMPARE(firstStop, static_cast<QWidget*>(adv));
@@ -986,7 +986,7 @@ private Q_SLOTS:
         QCOMPARE(inkOf(more->menu()->actions().first()->icon()), menuInk);
         QCOMPARE(inkOf(copy->icon()), copyInk);
     }
-    // ---- wave 19, item B: the "···" button ("botão de configurações": its menu ends in Opções) recreated to the Windows 11 measure ----
+    // ---- wave 19, item B: the "···" button ("botão de configurações": its menu ends in Options) recreated to the Windows 11 measure ----
     // Reference (VM, build 26300, 96 dpi, .state/p8/w19-ref/settings-btn/): 40x36 plate radius 4, hover #272727 / pressed #222222 on the #191919 bar (dark),
     // three dots d 3.1 px, pitch 6.23 px, row 0.74 px below the plate centre, tooltip "Ver mais".
     void moreButtonMatchesTheWindowsMeasure_data() {
@@ -1070,13 +1070,13 @@ private Q_SLOTS:
         more->showMenu();
         QVERIFY(ran);
         }
-        // ---- the menu is the one it was: same rows, Opções last, hanging from the button's right edge
+        // ---- the menu is the one it was: same rows, Options last, hanging from the button's right edge
         QStringList rows; for(auto* a : more->menu()->actions()) if(!a->isSeparator() && a->isVisible()) rows << a->text();
         QVERIFY2(rows.contains(QStringLiteral("Selecionar tudo")) && rows.contains(QStringLiteral("Limpar seleção")) && rows.contains(QStringLiteral("Inverter seleção")) && rows.contains(QStringLiteral("Propriedades")), qPrintable(rows.join(QLatin1Char('|'))));
         QCOMPARE(rows.last(), QStringLiteral("Opções"));
     }
 private Q_SLOTS:
-    // Evidence for docs/fidelity (not an assertion): with W11_SHOTS_DIR set, saves the whole window, the open Visualizar menu and the open chevron menu.
+    // Evidence for docs/fidelity (not an assertion): with W11_SHOTS_DIR set, saves the whole window, the open View menu and the open chevron menu.
     void captureWave11Evidence() {
         const QByteArray dir = qgetenv("W11_SHOTS_DIR");
         if(dir.isEmpty()) QSKIP("W11_SHOTS_DIR not set");
@@ -1103,7 +1103,7 @@ private Q_SLOTS:
         }
     }
     // Evidence of wave 19 (not an assertion): with W19_SHOTS_DIR set, saves the whole window, the top-left strip in normal / hover / keyboard focus / menu
-    // open, and the command bar (normal and hover on the Copiar/Colar/Mais buttons), per theme at the current DPR.
+    // open, and the command bar (normal and hover on the Copy/Paste/Mais buttons), per theme at the current DPR.
     void captureWave19Evidence() {
         const QByteArray dir = qgetenv("W19_SHOTS_DIR");
         if(dir.isEmpty()) QSKIP("W19_SHOTS_DIR not set");

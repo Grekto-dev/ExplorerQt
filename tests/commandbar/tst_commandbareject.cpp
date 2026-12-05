@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// "Ejetar" of the command bar (wave 35), the plumbing: which drive the bar acts on (Este Computador selection / the folder and its parents), what the
+// "Ejetar" of the command bar (wave 35), the plumbing: which drive the bar acts on (This PC selection / the folder and its parents), what the
 // system says about it (canEject / canDisconnect of a FAKE source: no volume of the machine is ever touched), the action (source->eject(id), once, not
 // blocking) and a failure of the operation (the tab's own box). The rule of WHERE and WHEN the button shows is checked against the measured matrix by
 // tst_commandbarmodel; here the real window is driven.
@@ -250,7 +250,7 @@ private Q_SLOTS:
         const int ejectLeft = eject(*w)->mapTo(bar, QPoint()).x(), ejectRight = ejectLeft + eject(*w)->width();
         const int moreLeft = more->mapTo(bar, QPoint()).x();
         QVERIFY(ejectLeft > viewRight && ejectRight < moreLeft);
-        // a divider in between, as at the other two (Novo | ... | Classificar): the gap across the divider is the one the bar already has after Excluir
+        // a divider in between, as at the other two (New | ... | Sort): the gap across the divider is the one the bar already has after Delete
         auto* sort = w->findChild<QToolButton*>(u"explorerSort"_s);
         auto* del = w->findChild<QToolButton*>(u"explorerDelete"_s);
         const int dividerGap = sort->mapTo(bar, QPoint()).x() - (del->mapTo(bar, QPoint()).x() + del->width());
@@ -392,11 +392,11 @@ private Q_SLOTS:
         QVERIFY2(near(ink.iconLeft, ink.d1 + 25 * scale), qPrintable(u"icon should be 25 px after the first divider: "_s + dump));
         QVERIFY2(near(ink.d2, ink.textRight + 24 * scale), qPrintable(u"the second divider should be 24 px after the label end: "_s + dump));
         QVERIFY2(near(ink.dotsLeft, ink.d2 + 14 * scale), qPrintable(u"the dots should be 14 px after the second divider: "_s + dump));
-        // what must not change: height, and the other buttons' distances (the divider after Visualizar is where it was: 3 px after the button, 11 px gap)
+        // what must not change: height, and the other buttons' distances (the divider after View is where it was: 3 px after the button, 11 px gap)
         QCOMPARE(eject(*w)->height(), view->height());
         QCOMPARE(eject(*w)->width(), 93);   // the 79 px of the Windows button + the 14 px asked for
     }
-    // EJECT_SHOTS=<dir>: captures of the bar (light/dark) with a FAKE removable drive: selected in Este Computador, and inside its root; the Windows ones are in
+    // EJECT_SHOTS=<dir>: captures of the bar (light/dark) with a FAKE removable drive: selected in This PC, and inside its root; the Windows ones are in
     // .state/p8/w33-ref/full/cb-*-pc-usb.png and cb-*-usb-root-none.png
     void capturesOfTheBar() {
         const QString dirOut = qEnvironmentVariable("EJECT_SHOTS");
@@ -427,7 +427,7 @@ private Q_SLOTS:
     void theSourceOfTheWindowIsMadeOnlyForAFolderAndOnlyOnce() {
         const int before = world.sources;
         auto w = open(u"home:///"_s);
-        QCOMPARE(world.sources, before);      // Início: no drive source
+        QCOMPARE(world.sources, before);      // Home: no drive source
         navigate(*w, dir("plain"));
         QCOMPARE(world.sources, before + 1);
         navigate(*w, dir("usb"));

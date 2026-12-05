@@ -168,7 +168,7 @@ bool ExplorerDefaultFmBox::confirm(const QString& text, const QString& info, con
     box.setInformativeText(info);
     const int yes = box.addButton(acceptText, ExplorerMessageBox::Role::Accept);
     const int no = box.addButton(QCoreApplication::translate("PCManFM::ExplorerPortalPage", "Cancelar"), ExplorerMessageBox::Role::Reject);
-    box.setDefaultButton(no);    // Cancelar is the default: Enter never changes the system
+    box.setDefaultButton(no);    // Cancel is the default: Enter never changes the system
     box.setEscapeButton(no);
     return box.exec() == yes;
 }

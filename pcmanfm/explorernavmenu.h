@@ -22,21 +22,21 @@ namespace ExplorerNavMenu {
 
 // Node types of the Windows navigation pane (REPORT §3.3 headings).
 enum class Kind {
-    Home,            // Início
-    Gallery,         // Galeria (the app has no such node; the table is kept for completeness and tested)
-    PinnedFolder,    // pasta fixada no Acesso rápido (system folders, Área de Trabalho, bookmarks)
-    FrequentFolder,  // pasta frequente, não fixada (the app keeps no frequent list: no node reaches this table)
-    TreeFolder,      // pasta comum numa árvore (hasChildren selects the "Usuários" table, otherwise the "OEM" one)
-    UserFolder,      // pasta do usuário (personal folder under Este Computador)
-    Computer,        // Este Computador
+    Home,            // Home
+    Gallery,         // Gallery (the app has no such node; the table is kept for completeness and tested)
+    PinnedFolder,    // folder pinned to Quick access (system folders, Desktop, bookmarks)
+    FrequentFolder,  // frequent folder, not pinned (the app keeps no frequent list: no node reaches this table)
+    TreeFolder,      // ordinary folder in a tree (hasChildren selects the "Usuários" table, otherwise the "OEM" one)
+    UserFolder,      // user folder (personal folder under This PC)
+    Computer,        // This PC
     LocalDrive,      // unidade local (C:)
     OpticalDrive,    // unidade de CD
     NetworkDrive,    // unidade de rede mapeada / compartilhamento montado
-    Network,         // Rede
-    Trash,           // Lixeira
+    Network,         // Network
+    Trash,           // Recycle Bin
     LibraryRoot,     // Bibliotecas (no node in the app)
     Library,         // uma biblioteca (no node in the app)
-    Background       // área vazia da barra lateral
+    Background       // empty area of the sidebar
 };
 
 // A command of the menu. `Sep` is the separator marker of the tables.
@@ -55,13 +55,13 @@ struct Context {
     bool shift = false;
     bool hasChildren = false;      // the node has children in the tree: Expandir/Recolher is enabled and the default (bold) row
     bool expanded = false;         // "Recolher" instead of "Expandir"
-    bool pinned = false;           // the folder is already in the Quick access: "Desafixar do Acesso rápido"
+    bool pinned = false;           // the folder is already in the Quick access: "Unpin from Quick access"
     bool openable = true;          // has a location to open in a new tab/window (an unmounted volume has none)
-    bool native = false;           // a local folder: Copiar, Copiar como caminho, Terminal, Enviar para, Novo, Propriedades
+    bool native = false;           // a local folder: Copy, Copy as path, Terminal, Send to, New, Properties
     bool pinnable = false;         // can enter the Quick access (a local folder)
-    bool currentFolderPinnable = false;   // Início: "Fixar pasta atual em Acesso rápido" needs a local current folder
+    bool currentFolderPinnable = false;   // Home: "Fixar pasta atual em Acesso rápido" needs a local current folder
     bool terminalConfigured = false;
-    bool trashEmpty = true;        // Esvaziar Lixeira stays in the menu, greyed (Windows greys it for an empty bin)
+    bool trashEmpty = true;        // Esvaziar Recycle Bin stays in the menu, greyed (Windows greys it for an empty bin)
     bool unmounted = false;        // a volume that is not mounted: nothing to open, "Montar" is offered
     bool removable = false;        // a removable drive that is not optical (unmeasured on Windows: the local-drive table plus Ejetar)
     bool canEject = false;
@@ -101,7 +101,7 @@ int windowsHeight(const QList<Cmd>& rows);
 
 // One access key ('&' before a letter) per row of a menu. The first row with a letter keeps it; a later row that repeats it moves its '&' to
 // another letter of its own text (word starts first, avoiding the keys the rows after it keep), or loses it when no letter is free. Also applied to
-// a QMenu and its submenus, for the menus of the app that are not these tables (Este Computador).
+// a QMenu and its submenus, for the menus of the app that are not these tables (This PC).
 void uniqueAccessKeys(const QList<QString*>& texts);
 void uniqueAccessKeys(QMenu* menu);
 

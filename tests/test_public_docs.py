@@ -132,6 +132,32 @@ class PublicDocs(unittest.TestCase):
                 self.assertEqual(accented, set(), f'{rel} has words with Portuguese accents')
                 self.assertEqual(set(PORTUGUESE_WORDS.findall(body)), set(), f'{rel} has Portuguese words')
 
+    def test_the_public_documents_quote_the_english_interface_labels(self):
+        """The app opens in English, so a visitor sees "Other apps", not "Outros aplicativos": no msgid of the catalogue (the Portuguese
+        source strings, tools/i18n/en_catalog.py) whose English differs may appear in the user-facing documents."""
+        import ast
+        tree = ast.parse((ROOT / 'tools/i18n/en_catalog.py').read_text(encoding='utf-8'))
+        pairs = {}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and getattr(node.func, 'id', '') in ('add', 'add_gb'):
+                for arg in node.args[1:]:
+                    for elt in getattr(arg, 'elts', []):
+                        if isinstance(elt, ast.Tuple) and len(elt.elts) == 2 and all(isinstance(e, ast.Constant) for e in elt.elts):
+                            pairs.setdefault(elt.elts[0].value, elt.elts[1].value)
+
+        def norm(label):
+            return label.replace('&&{ ', '\0').replace('& } ;', '').replace('\0', '&').strip().rstrip('.…: ').strip()
+        labels = {norm(pt) for pt, en in pairs.items() if len(norm(pt)) >= 8 and '%' not in pt and '\n' not in pt and norm(pt).lower() != norm(en).lower()}
+        self.assertGreater(len(labels), 500)   # the parse really found the catalogue
+        user_docs = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/INSTALL.md',
+                     'docs/PACKAGING.md', 'docs/BUILDING.md', 'docs/ARCHITECTURE.md', 'docs/TESTING_BY_HAND.md', 'packaging/THIRD_PARTY_NOTICES.md',
+                     'explorerqt.1.in', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.md', '.github/ISSUE_TEMPLATE/feature_request.md']
+        for rel in user_docs:
+            body = text(rel).lower()
+            with self.subTest(rel):
+                found = sorted(label for label in labels if re.search(r'(?<!\w)' + re.escape(label.lower()) + r'(?!\w)', body))
+                self.assertEqual(found, [], f'{rel} quotes Portuguese interface labels; use the English text the app shows')
+
     def test_the_0_2_0_changelog_entry_is_dated_and_organised_by_category(self):
         changelog = text('CHANGELOG.md')
         entry = changelog[changelog.index('## [0.2.0]'):changelog.index('## [0.1.0]')]

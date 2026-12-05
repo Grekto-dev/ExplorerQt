@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Wave 22 (user): "um dropdown nas preferências para escolher o tema (claro, noturno ou seguir sistema)". [Appearance] Theme = system|light|dark;
-// the Preferências dropdown applies it LIVE to every open window (no restart), at once persisted; "system" is the pre-existing behaviour.
+// the Preferences dropdown applies it LIVE to every open window (no restart), at once persisted; "system" is the pre-existing behaviour.
 // Real offscreen windows; colours are read from grabbed pixels. The app runs with a LIGHT system (offscreen) and the test also fakes a dark one
 // by painting the application palette dark before choosing "Usar configuração do sistema".
 #include "application.h"
@@ -81,7 +81,7 @@ private Q_SLOTS:
         QVERIFY(st().save());
     }
 
-    // The Preferências dropdown: the three entries, the texts, the live effect on the open main window AND on Preferências itself, persisted at once.
+    // The Preferences dropdown: the three entries, the texts, the live effect on the open main window AND on Preferences itself, persisted at once.
     void theDropdownChangesEveryOpenWindowLiveAndPersists() {
         pretendSystemIs(false);
         MainWindow window(fp(fixture_.path()));
@@ -199,7 +199,7 @@ private Q_SLOTS:
         }
     }
 
-    // Início page, sidebar, status bar, tab bar and a menu follow the live change too; captures with W22_SHOTS=<dir>
+    // Home page, sidebar, status bar, tab bar and a menu follow the live change too; captures with W22_SHOTS=<dir>
     void homeSidebarStatusAndMenusFollowLive() {
         pretendSystemIs(false);
         MainWindow window(Fm::FilePath::fromUri("home:///"));

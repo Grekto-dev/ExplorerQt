@@ -303,7 +303,7 @@ QIcon ExplorerIcons::icon(const QString& name) {
     // A role only the Windows set knows (drive-system...): an icon while that set is on; the Fluent stand-in keeps a QIcon made then valid
     // after a live switch back (the engine re-resolves at every paint).
     if(light.isEmpty() && windowsSetInUse() && WindowsIcons::hasRole(name)) return QIcon(new ThemedSvgEngine(name));
-    // The two states of the Lixeira exist in every theme (Fluent: the outline / the filled Delete glyph, see fluentStandIn): the places that
+    // The two states of the Recycle Bin exist in every theme (Fluent: the outline / the filled Delete glyph, see fluentStandIn): the places that
     // show the bin follow its state by asking for one of them at every paint.
     if(light.isEmpty() && (name == QLatin1String("recycle-bin-empty") || name == QLatin1String("recycle-bin-full"))) return QIcon(new ThemedSvgEngine(name));
     return {};

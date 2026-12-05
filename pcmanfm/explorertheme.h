@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// [Appearance] Theme = system | light | dark (Preferências > Exibição > Tema). "system" (the default) leaves Qt in charge, so the application keeps
+// [Appearance] Theme = system | light | dark (Preferences > View > Tema). "system" (the default) leaves Qt in charge, so the application keeps
 // following the desktop's light/dark setting in real time, exactly as before this preference existed. "light" / "dark" pin the application to that
 // scheme: QStyleHints::setColorScheme (platform level, where the platform theme implements it) plus the application palette of the dialog skin,
 // which every window decides light/dark from (ExplorerAnimation::darkMode / ExplorerDialogTheme::paletteIsDark) and repaints on

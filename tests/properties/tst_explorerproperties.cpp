@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Windows 11 Propriedades dialog: real functions + measured geometry. Env: HOME/XDG/bus private (set in main()).
+// Windows 11 Properties dialog: real functions + measured geometry. Env: HOME/XDG/bus private (set in main()).
 #include "application.h"
 #include "explorericons.h"
 #include "explorerfileicon.h"
@@ -83,7 +83,7 @@ static QImage paintedRegion(QWidget* widget, const QRect& region) {
 }
 
 // ---- Caixas D5 (checkbox-unchecked/checkbox-checked) e aviso D6 (dialog-warning) ----
-static const std::function<void(QWidget*, const QString&)> kDefaultError = prompts().error;   // antes de initTestCase() trocá-lo
+static const std::function<void(QWidget*, const QString&)> kDefaultError = prompts().error;   // before initTestCase() swaps it
 static double luminance(const QColor& c) {
     const auto lin = [](double v) { return v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); };
     return 0.2126 * lin(c.redF()) + 0.7152 * lin(c.greenF()) + 0.0722 * lin(c.blueF());
@@ -191,7 +191,7 @@ static void openSecurity(QDialog* d) {
     QTest::mouseClick(strip, Qt::LeftButton, {}, cells[index].rect.center().toPoint());
 }
 static QCheckBox* executeBox(QDialog* d) { return child<QCheckBox>(d, "propsExecute"); }
-// as the user does it: through the Aplicar button
+// as the user does it: through the Apply button
 static bool clickApply(QDialog* d) { auto* b = child<QPushButton>(d, "propsApply"); if(!b->isEnabled()) return false; b->click(); return true; }
 
 
@@ -237,7 +237,7 @@ private Q_SLOTS:
         QLocale::setDefault(before);
     }
     void tabRowsLikeReference() {
-        // reference widths (px) of Geral, Compartilhamento, Segurança, Versões Anteriores, Personalizado in a 347px strip
+        // reference widths (px) of Geral, Compartilhamento, Security, Previous Versions, Personalizado in a 347px strip
         const QList<int> w{50, 120, 100, 130, 100};
         auto rows = layoutTabRows(w, 347, 0);
         QCOMPARE(rows.size(), 2);
@@ -264,7 +264,7 @@ private Q_SLOTS:
         // the name field starts one pixel right of the values column (88 at the reference column, further right when a long caption widens it)
         QCOMPARE(child<QLineEdit>(d, "propsName")->size(), QSize(d->width() - 31 - qMax(88, child<QLabel>(d, "propsType")->x() + 1), 23));   // 244 at the reference width 363
         QVERIFY(child<QPushButton>(d, "propsOk")->isDefault());
-        QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());   // Aplicar starts disabled like the reference
+        QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());   // Apply starts disabled like the reference
         QCOMPARE(child<QLabel>(d, "propsSize")->text(), QStringLiteral("64,0 KB (65.536 bytes)"));
         QCOMPARE(child<QLabel>(d, "propsDisk")->text(), QStringLiteral("64,0 KB (65.536 bytes)"));
         QVERIFY(child<QLabel>(d, "propsModified"));
@@ -526,7 +526,7 @@ private Q_SLOTS:
         auto* d = open({p("a.txt")});
         child<QLineEdit>(d, "propsName")->setText(QStringLiteral("b.txt"));
         QVERIFY(child<QPushButton>(d, "propsApply")->isEnabled());
-        QVERIFY(QFile::exists(p("a.txt")));                 // nothing happens before Aplicar
+        QVERIFY(QFile::exists(p("a.txt")));                 // nothing happens before Apply
         QTest::mouseClick(child<QPushButton>(d, "propsApply"), Qt::LeftButton);
         QVERIFY(!QFile::exists(p("a.txt")));
         QVERIFY(QFile::exists(p("b.txt")));
@@ -581,7 +581,7 @@ private Q_SLOTS:
         QVERIFY(isReadOnlyMode(statPath(p("ro.txt")).mode));
         auto* d2 = open({p("ro.txt")});
         QCOMPARE(child<QCheckBox>(d2, "propsReadOnly")->checkState(), Qt::Checked);
-        if(cleanArt) QVERIFY(countRgb(grabBox(child<QCheckBox>(d2, "propsReadOnly")), 0x005FB8) > 0);   // reaberto: lê o arquivo
+        if(cleanArt) QVERIFY(countRgb(grabBox(child<QCheckBox>(d2, "propsReadOnly")), 0x005FB8) > 0);   // reopened: reads the file
         child<QCheckBox>(d2, "propsReadOnly")->setChecked(false);
         QTest::mouseClick(child<QPushButton>(d2, "propsApply"), Qt::LeftButton);
         QVERIFY(statPath(p("ro.txt")).mode & S_IWUSR);
@@ -675,7 +675,7 @@ private Q_SLOTS:
         QVERIFY(!child<QLineEdit>(d, "propsName")->isEnabled() || child<QLineEdit>(d, "propsName")->isReadOnly());
     }
 
-    // ---- chmod fixture (Segurança)
+    // ---- chmod fixture (Security)
     void chmodReal() {
         QVERIFY(touch(p("perm.sh"), "#!/bin/sh"));
         QString err;
@@ -702,7 +702,7 @@ private Q_SLOTS:
         QCOMPARE(list->item(2)->text(), QStringLiteral("Outros"));
     }
 
-    // ---- "Executar" (Segurança): Permitir execução do arquivo como um programa -------------------------------------------------
+    // ---- "Run" (Security): Allow executing file as program -------------------------------------------------
     // Semantics (docs/fidelity/properties-execute.md): Allow = x for every class that has r (the owner alone when nobody can read);
     // Forbid = no x at all; state Off = no x, On = x wherever r, Mixed = anything else (tri-state, changes nothing until the user picks).
     void executeStateTable_data() {
@@ -797,14 +797,14 @@ private Q_SLOTS:
         QVERIFY(!box->isTristate());
         QVERIFY(child<QLabel>(d, "propsExecuteCaption") && child<QLabel>(d, "propsExecuteCaption")->text() == QStringLiteral("Executar"));
         QVERIFY(!child<QPushButton>(d, "propsApply")->isEnabled());                  // reflects the file, nothing pending
-        // mark: nothing happens to the file until Aplicar
+        // mark: nothing happens to the file until Apply
         box->click();
         QCOMPARE(box->checkState(), Qt::Checked);
         QCOMPARE(octal(p("ex-mark.sh")), QStringLiteral("644"));
         QVERIFY(child<QPushButton>(d, "propsApply")->isEnabled());
         QVERIFY(clickApply(d));
         QCOMPARE(octal(p("ex-mark.sh")), QStringLiteral("755"));                     // x for owner, group and others (all can read)
-        // the Permissões list above shows the new mode too (Dono: Leitura+Gravação+Execução), not the one from when the window opened
+        // the Permissions list above shows the new mode too (Dono: Leitura+Gravação+Execução), not the one from when the window opened
         auto* classes = d->findChild<QListWidget*>(QStringLiteral("propsClasses"));
         QCOMPARE(d->findChild<QWidget*>(QStringLiteral("propsPermissions"))->property("allowedRows").toString(), QStringLiteral("111"));
         classes->setCurrentRow(2);                                                    // Outros: Leitura + Execução now
@@ -1049,7 +1049,7 @@ private Q_SLOTS:
         QStringList shown;
         const auto saved = prompts().error;
         prompts().error = [&](QWidget*, const QString& text) { shown << text; };
-        QVERIFY(QFile::remove(p("ex-gone.sh")));                                       // the file vanishes before Aplicar
+        QVERIFY(QFile::remove(p("ex-gone.sh")));                                       // the file vanishes before Apply
         child<QPushButton>(d, "propsOk")->click();                                     // OK: the failure keeps the window
         prompts().error = saved;
         QCOMPARE(shown.size(), 1);
@@ -1222,7 +1222,7 @@ private Q_SLOTS:
         QVERIFY2(ours(), "Alt+Enter did not open the new dialog");
         QCOMPARE(ours()->windowTitle(), QStringLiteral("Propriedades de sel.txt"));
         cleanup();
-        // menu "…" -> Propriedades
+        // menu "…" -> Properties
         QAction* found = nullptr;
         for(auto* menu : window.findChildren<QMenu*>()) for(auto* a : menu->actions()) if(a->text() == QStringLiteral("Propriedades")) found = a;
         QVERIFY2(found, "Propriedades missing from the … menu");

@@ -89,7 +89,7 @@ StatInfo statPath(const QString& path);
 bool isReadOnlyMode(mode_t mode);
 bool setReadOnly(const QString& path, bool readOnly, bool recursive, QString* error);
 bool changeMode(const QString& path, mode_t newMode, QString* error);
-// ---- "Executar" (Segurança): allow the file to run as a program --------------------------------------------------
+// ---- "Executar" (Security): allow the file to run as a program --------------------------------------------------
 // Semantics (one place, documented in docs/fidelity/properties-execute.md):
 //   * the classes that "can read" = those with the r bit; when nobody can read, only the owner counts;
 //   * Allow   = set x for every class that can read (owner, group, others); other bits (r/w, setuid/setgid/sticky) are untouched;
@@ -127,7 +127,7 @@ struct Prompts {
     std::function<void(QWidget*, const QString& text)> error;
 };
 Prompts& prompts();
-// The default of Prompts::recursiveChoice: the framed Windows 11 dialog (388 x 247 on the VM, radio buttons, OK / Cancelar).
+// The default of Prompts::recursiveChoice: the framed Windows 11 dialog (388 x 247 on the VM, radio buttons, OK / Cancel).
 int askRecursiveAttributes(QWidget* parent, bool makeReadOnly);
 
 }   // namespace ExplorerProps

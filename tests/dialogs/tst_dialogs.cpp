@@ -336,7 +336,7 @@ private Q_SLOTS:
         }
     }
 
-    // =================================================================== Properties > Segurança > Editar... ======================================
+    // =================================================================== Properties > Security > Editar... ======================================
     void permissionsSubdialogIsFramed() {
         auto* d = openProps({p(QStringLiteral("ro.txt"))});
         QVERIFY(d);
@@ -419,7 +419,7 @@ private Q_SLOTS:
         delete d;
     }
 
-    // =================================================================== Properties > Abrir com > Alterar... =====================================
+    // =================================================================== Properties > Open with > Alterar... =====================================
     void alterarOpensTheWindows11Chooser() {
         auto* d = openProps({p(QStringLiteral("ro.txt"))});
         QVERIFY(d);
@@ -838,7 +838,7 @@ private Q_SLOTS:
         QVERIFY2(ok, "every GIO row must have toolTip == name and the elidable role");
     }
 
-    // =================================================================== Confirmar Alterações de Atributo ========================================
+    // =================================================================== Confirm Attribute Changes ========================================
     void attributesDialogHasTheMeasuredTextsAndFrame() {
         for(bool set : {true, false}) {
             int result = -1;
@@ -891,7 +891,7 @@ private Q_SLOTS:
         }
     }
     void readOnlyOnAFolderAsksThroughTheFramedDialog() {
-        // Propriedades de uma pasta > Somente leitura > OK: the confirmation is the framed dialog and its answer decides what changes.
+        // Properties of a folder > Read-only > OK: the confirmation is the framed dialog and its answer decides what changes.
         // the folder ends up read-only: give it back its write bit however the test ends (the temporary directory must be removable)
         const auto restore = qScopeGuard([&] { QFile::setPermissions(p(QStringLiteral("pasta")), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner); });
         auto* d = openProps({p(QStringLiteral("pasta"))});
@@ -953,7 +953,7 @@ private Q_SLOTS:
             }
             save(pm, QStringLiteral("legible-chooser-") + (dark ? QStringLiteral("dark") : QStringLiteral("light")));
         }
-        // Confirmar Alterações de Atributo + Permissões: classic light dialogs, children of an owner with the real sheet
+        // Confirm Attribute Changes + Permissions: classic light dialogs, children of an owner with the real sheet
         for(const char* which : {"attributes", "permissions"}) {
             QWidget owner;
             owner.setStyleSheet(PCManFM::explorerStyleSheet(dark));
@@ -975,7 +975,7 @@ private Q_SLOTS:
             }, [&] {
                 if(std::string(which) == "attributes") prompts().recursiveChoice(&owner, true);
                 else {
-                    // Segurança > Editar...: the sub-dialog is a child of the Properties window, which is a top-level of its own: it carries the
+                    // Security > Editar...: the sub-dialog is a child of the Properties window, which is a top-level of its own: it carries the
                     // light sheet of Properties. A dark main-window sheet cannot reach it, but the dialog must read right regardless.
                     auto* d = openProps({p(QStringLiteral("ro.txt"))});
                     d->show();
@@ -1045,13 +1045,13 @@ private Q_SLOTS:
         QVERIFY(g.ed);
         QStringList problems;
         int measured = 0;
-        // "Restaurar padrão…": Sim / Não
+        // "Restaurar padrão…": Yes / No
         QVERIFY(driveModal([&](QWidget* m) { inspectBox(m, QStringLiteral("restore"), problems, measured); save(m->grab(), QStringLiteral("editor-restore-") + (dark ? QStringLiteral("dark") : QStringLiteral("light"))); },
                            [&] { QTest::mouseClick(g.ed->findChild<QPushButton*>(QStringLiteral("menuEditorRestore")), Qt::LeftButton); }));
         // "Exportar…": what to export (named buttons)
         QVERIFY(driveModal([&](QWidget* m) { inspectBox(m, QStringLiteral("export"), problems, measured); save(m->grab(), QStringLiteral("editor-export-") + (dark ? QStringLiteral("dark") : QStringLiteral("light"))); },
                            [&] { QTest::mouseClick(g.ed->findChild<QPushButton*>(QStringLiteral("menuEditorExport")), Qt::LeftButton); }));
-        // Aplicar after the file changed under the editor: Recarregar / Sobrescrever / Cancelar
+        // Apply after the file changed under the editor: Recarregar / Sobrescrever / Cancel
         EMC::Config other = EMC::defaultConfig();
         EMC::Entry e;
         e.id = QStringLiteral("custom.other"); e.kind = EMC::Kind::Custom; e.label = QStringLiteral("Outra janela");
@@ -1113,7 +1113,7 @@ private Q_SLOTS:
             sawNonAscii = sawNonAscii || t.contains(QStringLiteral("[NÃO ASCII]"));
         }
         QVERIFY2(sawShell && sawLong && sawNonAscii, "the [SHELL] / [LINHA LONGA] / [NÃO ASCII] marks");
-        // explicit confirmation before accepting a command: Importar is off until the box is ticked; Cancelar is the default
+        // explicit confirmation before accepting a command: Importar is off until the box is ticked; Cancel is the default
         auto* cancel = review->findChild<QPushButton*>(QStringLiteral("menuEditorImportCancel"));
         QVERIFY(cancel && cancel->isDefault());
         QVERIFY(review->understood() && !review->understood()->isChecked());
@@ -1156,7 +1156,7 @@ private Q_SLOTS:
         QVERIFY(!review);
         QCOMPARE(g.ed->config(), before);
         QVERIFY(!QFileInfo::exists(marker));
-        // Alt+F4 / the X reach the same Cancelar
+        // Alt+F4 / the X reach the same Cancel
         for(int how = 0; how < 2; ++how) {
             QPointer<PCManFM::ExplorerMenuImportDialog> again = g.ed->importFile(file);
             QVERIFY(again);

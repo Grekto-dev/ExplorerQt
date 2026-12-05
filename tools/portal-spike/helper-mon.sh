@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Grekto
-# uso: mon.sh SEGUNDOS ARQUIVO -- comando...   : roda o comando com `dbus-monitor` do barramento PRIVADO em paralelo
+# usage: mon.sh SECONDS FILE -- command...   : runs the command with `dbus-monitor` of the PRIVATE bus in parallel
 T=/home/pedro/win11-explorer-qt/.state/worktrees/p8-w31-fd/tools/portal-spike
 . $T/session.sh env "$S"
 secs=$1; out=$2; shift 3

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // Windows 11 delete / Recycle Bin confirmations (batch L2, pcmanfm/explorerfileprompts.*): the texts and the geometry measured in M-B, and above
-// all the SAFETY policy -- nothing is deleted without an explicit "Sim"; Não / Esc / X / Alt+F4 / a cancelled box never reach libfm; Enter and
+// all the SAFETY policy -- nothing is deleted without an explicit "Sim"; No / Esc / X / Alt+F4 / a cancelled box never reach libfm; Enter and
 // Space typed before the box is up cannot confirm (400 ms input shield); the ConfirmDelete / ConfirmTrash settings are honoured.
 // The default button is "Não" (safe, focus and Enter) unless the user turns on ConfirmDeleteYesDefault ("Sim" as the default, as measured in
 // Windows): both states are driven through the real settings, read again at every box (message-boxes.md §11.4).
@@ -163,7 +163,7 @@ QPalette appPaletteOf(bool dark) {
 }
 GError* gioError(int code, const char* message) { return g_error_new_literal(G_IO_ERROR, code, message); }
 
-// A Lixeira operation on `list` with its real progress window (never run: the tests hand it the errors and the end).
+// A Recycle Bin operation on `list` with its real progress window (never run: the tests hand it the errors and the end).
 struct TrashRun {
     Fm::FileOperation op;
     std::unique_ptr<ExplorerTransferDialog> d;
@@ -174,7 +174,7 @@ struct TrashRun {
         g_error_free(err);
         return action;
     }
-    // "muito grande para a Lixeira" for the item: answers Sim in the real box.
+    // "muito grande para a Lixeira" for the item: answers Yes in the real box.
     bool answerSim() {
         Driver drv([](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); });
         const auto action = error(G_IO_ERROR_NO_SPACE);
@@ -301,7 +301,7 @@ private Q_SLOTS:
         QCOMPARE(p.dataLines, QStringList{QStringLiteral("x.bin")});
     }
 
-    // (N4) the Lixeira could not be verified: the same permanent-deletion box, with a text that says what happened (Não stays the default)
+    // (N4) the Recycle Bin could not be verified: the same permanent-deletion box, with a text that says what happened (No stays the default)
     void theUncertainPlanSaysTheLixeiraCouldNotBeVerified() {
         Prompts::Facts file; file.valid = true; file.name = QStringLiteral("documento.txt"); file.size = 1917;
         Prompts::Facts dir; dir.valid = true; dir.isDir = true; dir.name = QStringLiteral("Pasta");
@@ -323,7 +323,7 @@ private Q_SLOTS:
         QVERIFY(!Prompts::plan(Kind::MoveToTrash, 1, file, true).uncertain);
         QVERIFY(!Prompts::plan(Kind::EmptyTrash, 3, {}, true).uncertain);
         QCOMPARE(Prompts::plan(Kind::EmptyTrash, 3, {}, true).text, QStringLiteral("Tem certeza de que deseja excluir permanentemente estes 3 itens?"));
-        // the box built from it: Não is the default (focus and Enter), Esc answers Não
+        // the box built from it: No is the default (focus and Enter), Esc answers No
         ExplorerMessageBox box;
         Prompts::configure(box, Prompts::plan(Kind::DeletePermanently, 1, file, true), 1.0);
         box.ensureBuilt();
@@ -420,7 +420,7 @@ private Q_SLOTS:
     }
     void theDefaultButtonIsNaoUnlessTheOptionIsOnAndHasTheFocus() {
         QCOMPARE(Settings().confirmDeleteYesDefault(), false);            // a new configuration
-        QCOMPARE(Prompts::yesIsDefault(), false);                          // so the app default is Não
+        QCOMPARE(Prompts::yesIsDefault(), false);                          // so the app default is No
         for(const bool english : {false, true}) {
             useEnglish(english);
             const auto remove = qScopeGuard([&] { useEnglish(false); });
@@ -440,8 +440,8 @@ private Q_SLOTS:
                     QVERIFY2(box.spec().resolvedDefaultId() == expected, qPrintable(what));
                     QVERIFY2(panel->defaultButton() == panel->buttonForId(expected), qPrintable(what));
                     QVERIFY2(box.focusWidget() == static_cast<QWidget*>(panel->buttonForId(expected)), qPrintable(what + QStringLiteral(" focus")));
-                    QCOMPARE(box.spec().resolvedEscapeId(), int(QMessageBox::No));   // whatever the default: Esc / X = Não
-                    QVERIFY(panel->chrome()->closeEnabled());                         // the X exists and answers Não
+                    QCOMPARE(box.spec().resolvedEscapeId(), int(QMessageBox::No));   // whatever the default: Esc / X = No
+                    QVERIFY(panel->chrome()->closeEnabled());                         // the X exists and answers No
                     // the accent outline of the default button follows the ACTIVE default
                     const QPixmap pm = box.grab();
                     const QColor accent = dark ? QColor(255, 255, 255) : QColor(0, 120, 212);
@@ -469,7 +469,7 @@ private Q_SLOTS:
         QVERIFY(ops_.isEmpty());
     }
 
-    // ---- the policy: nothing happens without an explicit Sim ----------------------------------------------------------------------
+    // ---- the policy: nothing happens without an explicit Yes ----------------------------------------------------------------------
     void simIsTheOnlyAnswerThatReachesLibfm() {
         const QString f = makeFile();
         const Fm::FilePathList paths{fp(f)};
@@ -485,11 +485,11 @@ private Q_SLOTS:
             {"N (accelerator) after the shield", false, false, [=](ExplorerMessageBox* b) { afterShield(); tapKey(b, Qt::Key_N); }},
             {"Sim (click)", true, true, [](ExplorerMessageBox* b) { b->button(QMessageBox::Yes)->click(); }},
             {"S (accelerator) after the shield", true, true, [=](ExplorerMessageBox* b) { afterShield(); tapKey(b, Qt::Key_S); }},
-            // the default button decides Enter and Space: Não unless the option is on
+            // the default button decides Enter and Space: No unless the option is on
             {"Enter after the shield", false, true, [=](ExplorerMessageBox* b) { afterShield(); tapKey(b, Qt::Key_Return); }},
             {"Enter (keypad) after the shield", false, true, [=](ExplorerMessageBox* b) { afterShield(); tapKey(b, Qt::Key_Enter); }},
             {"Space after the shield", false, true, [=](ExplorerMessageBox* b) { afterShield(); tapKey(b, Qt::Key_Space); }},
-            // Tab moves to the OTHER button: Sim is then reached by Tab+Enter when it is not the default
+            // Tab moves to the OTHER button: Yes is then reached by Tab+Enter when it is not the default
             {"Tab, Enter after the shield", true, false, [=](ExplorerMessageBox* b) {
                  afterShield();
                  const QWidget* before = b->focusWidget();
@@ -538,13 +538,13 @@ private Q_SLOTS:
                 QTest::keyClick(w, Qt::Key_Space);
                 s.stillOpenAfterEarlyKeys = promptBox() == b && b->isVisible();
                 if(t.elapsed() < Prompts::kInputShieldMs) QTest::qWait(Prompts::kInputShieldMs - int(t.elapsed()) + 60);
-                b->button(QMessageBox::No)->click();      // then answer Não: it must have been the shield, not luck
+                b->button(QMessageBox::No)->click();      // then answer No: it must have been the shield, not luck
             });
             QVERIFY(s.stillOpenAfterEarlyKeys);
             QVERIFY2(!ran, qPrintable(QStringLiteral("an early Enter / Space confirmed the deletion (option %1)").arg(yesOn)));
             QVERIFY(ops_.isEmpty());
         }
-        // the shield ends: the very same keys press the default button -- Sim only with the option on, Não otherwise
+        // the shield ends: the very same keys press the default button -- Yes only with the option on, No otherwise
         ops_.clear();
         QCOMPARE(run(Kind::DeletePermanently, {fp(f)}, [](ExplorerMessageBox* b) { QTest::qWait(Prompts::kInputShieldMs + 80); tapKey(b, Qt::Key_Space); }), yesOn);
         QCOMPARE(ops_.size(), yesOn ? 1 : 0);
@@ -676,7 +676,7 @@ private Q_SLOTS:
         QVERIFY(ask([](ExplorerMessageBox* b) { b->windowHandle()->close(); }));
         QVERIFY(ops_.isEmpty());
         QCOMPARE(texts.last(), QStringLiteral("Excluir Vários Arquivos|Tem certeza de que deseja excluir permanentemente estes 3 itens?"));
-        // Enter after the shield: Não with the default option (nothing is emptied), Sim only when the user turned the option on
+        // Enter after the shield: No with the default option (nothing is emptied), Yes only when the user turned the option on
         QVERIFY(ask([](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));
         QVERIFY(ops_.isEmpty());
         yesDefault(true);
@@ -757,7 +757,7 @@ private Q_SLOTS:
                 const Snap now = snap(b);
                 if(now.lines.value(1).startsWith(QStringLiteral("Tipo:")) || sinceOpen.elapsed() > 4000) {
                     after = now; phase = Done;
-                    tapKey(b, Qt::Key_Return);                    // Enter on the focused default (Não): closes the box with Não
+                    tapKey(b, Qt::Key_Return);                    // Enter on the focused default (No): closes the box with No
                 }
             } else if(sinceStart.elapsed() > 9000 && b) { b->close(); phase = Done; }
         });
@@ -783,7 +783,7 @@ private Q_SLOTS:
         for(int i = 0; i < before.buttons.size(); ++i) QVERIFY2(before.buttons[i] && before.buttons[i] == after.buttons[i], "a button was recreated by the update");
         QVERIFY(before.focus && after.focus == before.focus);      // the focus never moved
         QVERIFY(after.defaultFocused);
-        QVERIFY(ops_.isEmpty());                                // Enter after the update answered Não (the default), not Sim
+        QVERIFY(ops_.isEmpty());                                // Enter after the update answered No (the default), not Yes
     }
     // the same on the engine, with every default / pixel of the box: the update changes the rows and nothing else; setDataLines (before the box is up) rebuilds
     void lateContentOfTheEngineNeverRebuildsTheBox() {
@@ -838,7 +838,7 @@ private Q_SLOTS:
             QVERIFY(oldYes.isNull());
         }
     }
-    // (M5) the count of the Lixeira arrives while the box already says "todos os itens da Lixeira": the number is put in place
+    // (M5) the count of the Recycle Bin arrives while the box already says "todos os itens da Lixeira": the number is put in place
     void lateCountOfTheBinFillsTheSentenceInPlace() {
         const QString bin = root_.filePath(QStringLiteral("bin-late"));
         QVERIFY(QDir().mkpath(bin));
@@ -893,24 +893,24 @@ private Q_SLOTS:
         Prompts::Facts dir; dir.valid = true; dir.isDir = true; dir.name = QStringLiteral("Pasta"); dir.created = file.modified;
         auto p = Prompts::plan(Kind::TooLargeForTrash, 1, file);
         QCOMPARE(p.title, QStringLiteral("Excluir Arquivo"));
-        QCOMPARE(p.text, QStringLiteral("Este arquivo é muito grande para a Lixeira.\n\nDeseja excluí-lo permanentemente?"));      // MEDIDO
+        QCOMPARE(p.text, QStringLiteral("Este arquivo é muito grande para a Lixeira.\n\nDeseja excluí-lo permanentemente?"));      // MEASURED
         QCOMPARE(p.dataLines, (QStringList{QStringLiteral("grande.bin"), QStringLiteral("Tipo: Arquivo BIN"), QStringLiteral("Tamanho: 5,00 MB"),
-                                           QStringLiteral("Data de modificação: 25/11/2026 22:54")}));                                      // MEDIDO
+                                           QStringLiteral("Data de modificação: 25/11/2026 22:54")}));                                      // MEASURED
         QCOMPARE(p.icon, Prompts::IconKind::FileX);
-        p = Prompts::plan(Kind::TooLargeForTrash, 1, dir);                                                                                 // INFERIDO
+        p = Prompts::plan(Kind::TooLargeForTrash, 1, dir);                                                                                 // INFERRED
         QCOMPARE(p.title, QStringLiteral("Excluir Pasta"));
         QCOMPARE(p.text, QStringLiteral("Esta pasta é muito grande para a Lixeira.\n\nDeseja excluí-la permanentemente?"));
         QCOMPARE(p.icon, Prompts::IconKind::FolderX);
         useEnglish(true);
         const auto remove = qScopeGuard([&] { useEnglish(false); });
-        p = Prompts::plan(Kind::TooLargeForTrash, 1, file);                                                                                // NÃO MEDIDO (en)
+        p = Prompts::plan(Kind::TooLargeForTrash, 1, file);                                                                                // NOT MEASURED (en)
         QCOMPARE(p.title, QStringLiteral("Delete File"));
         QCOMPARE(p.text, QStringLiteral("This file is too large for the Recycle Bin.\n\nDo you want to permanently delete it?"));
         QCOMPARE(Prompts::plan(Kind::TooLargeForTrash, 1, dir).text, QStringLiteral("This folder is too large for the Recycle Bin.\n\nDo you want to permanently delete it?"));
         static const QRegularExpression pt(QStringLiteral("muito grande|Excluir|Lixeira|permanentemente|Deseja|Tipo:|Tamanho:"));
         for(const QString& l : p.dataLines + QStringList{p.title, p.text}) QVERIFY2(!pt.match(l).hasMatch(), qPrintable(l));
     }
-    // the box: Não is the default (Sim with the option), the shield is on, Esc / X answer Não, light and dark, legible with the app's real style sheet
+    // the box: No is the default (Yes with the option), the shield is on, Esc / X answer No, light and dark, legible with the app's real style sheet
     void theTooLargeForTrashBoxHasTheSafetyOfTheOtherDeleteBoxesAndIsLegible() {
         Prompts::Facts file; file.valid = true; file.name = QStringLiteral("grande.bin"); file.size = 5 * 1024 * 1024; file.modified = 1795000000;
         const QPalette old = QApplication::palette();
@@ -950,20 +950,20 @@ private Q_SLOTS:
             }
         }
         QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
-        // the answers of the real call: only Sim says yes; Enter inside the shield, Esc, X and the close of the window all say no
+        // the answers of the real call: only Yes says yes; Enter inside the shield, Esc, X and the close of the window all say no
         yesDefault(false);
         const QString f = makeFile(QStringLiteral("grande.bin"));
         const auto answer = [&](std::function<void(ExplorerMessageBox*)> act) { bool r = true; Driver d(std::move(act)); r = Prompts::askTooLargeForTrash(fp(f), nullptr); return r; };
         QVERIFY(!answer([](ExplorerMessageBox* b) { tapKey(b, Qt::Key_Return); QTest::qWait(450); tapKey(b, Qt::Key_Escape); }));     // the Enter was swallowed, then Esc
-        QVERIFY(!answer([](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));                                  // the default is Não
+        QVERIFY(!answer([](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));                                  // the default is No
         QVERIFY(!answer([](ExplorerMessageBox* b) { b->windowHandle()->close(); }));
         QVERIFY(answer([](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); }));
         yesDefault(true);
-        QVERIFY(answer([](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));                                   // Sim is the default only by the user's option
+        QVERIFY(answer([](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }));                                   // Yes is the default only by the user's option
         QVERIFY(ops_.isEmpty());                                                                                                        // asking never deletes
     }
-    // the real chain: the dialog of a Lixeira operation gets "no room in the Lixeira" for an item -> the box -> a Sim notes it, the item is deleted
-    // ONLY after the operation has ended; a Não, a cancel, any other error or another operation never reach libfm
+    // the real chain: the dialog of a Recycle Bin operation gets "no room in the Lixeira" for an item -> the box -> a Yes notes it, the item is deleted
+    // ONLY after the operation has ended; a No, a cancel, any other error or another operation never reach libfm
     void aTrashOperationAsksTooLargeAndDeletesOnlyAfterSimAndTheEnd() {
         const QString f = makeFile(QStringLiteral("grande2.bin"));
         const Fm::FilePathList list{fp(f)};
@@ -982,24 +982,24 @@ private Q_SLOTS:
             if(finish) { Q_EMIT op.finished(); QTest::qWait(50); }
         };
         bool seen = false;
-        // Sim, then the end of the operation: the item is deleted permanently (once, as that item alone)
+        // Yes, then the end of the operation: the item is deleted permanently (once, as that item alone)
         runCase(Fm::FileOperation::Trash, G_IO_ERROR_NO_SPACE, [](ExplorerMessageBox* b) { QTest::qWait(450); QVERIFY(b->spec().text.startsWith(QStringLiteral("Este arquivo é muito grande para a Lixeira."))); b->button(QMessageBox::Yes)->click(); }, true, false, &seen);
         QVERIFY(seen);
         QCOMPARE(ops_.size(), 1);
         QCOMPARE(ops_[0].first, Kind::DeletePermanently);
         QCOMPARE(ops_[0].second, QStringList{f});
-        // Não / Esc / default Enter: nothing is deleted
+        // No / Esc / default Enter: nothing is deleted
         runCase(Fm::FileOperation::Trash, G_IO_ERROR_NO_SPACE, [](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::No)->click(); }, true, false, &seen);
         QVERIFY(seen); QVERIFY(ops_.isEmpty());
         runCase(Fm::FileOperation::Trash, G_IO_ERROR_NO_SPACE, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }, true, false, &seen);
         QVERIFY(seen); QVERIFY(ops_.isEmpty());
-        // Sim, then the user cancels the operation: nothing is deleted behind it
+        // Yes, then the user cancels the operation: nothing is deleted behind it
         runCase(Fm::FileOperation::Trash, G_IO_ERROR_NO_SPACE, [](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); }, true, true, &seen);
         QVERIFY(seen); QVERIFY(ops_.isEmpty());
-        // Sim, but the operation never ends normally (the dialog is dropped without finished()): nothing happens
+        // Yes, but the operation never ends normally (the dialog is dropped without finished()): nothing happens
         runCase(Fm::FileOperation::Trash, G_IO_ERROR_NO_SPACE, [](ExplorerMessageBox* b) { QTest::qWait(450); b->button(QMessageBox::Yes)->click(); }, false, false, &seen);
         QVERIFY(seen); QVERIFY(ops_.isEmpty());
-        // other errors of a Lixeira operation, and the same error of other operations, keep the ordinary error page: no deletion box
+        // other errors of a Recycle Bin operation, and the same error of other operations, keep the ordinary error page: no deletion box
         int pages = 0;
         ExplorerConflictDialog::Script script;
         script.choicePage = [&](ExplorerConflictDialog::Kind k) { if(k == ExplorerConflictDialog::Kind::Error) ++pages; return ExplorerConflictDialog::Result::Skip; };
@@ -1015,7 +1015,7 @@ private Q_SLOTS:
         }
     }
 
-    // B1 (w17 review): "Cancelar" in ANY form after the Sim to "muito grande para a Lixeira" discards the noted item. The operation then ends
+    // B1 (w17 review): "Cancelar" in ANY form after the Yes to "muito grande para a Lixeira" discards the noted item. The operation then ends
     // (libfm emits finished() whatever the way it ended) and nothing may be deleted.
     void everyWayOfGivingUpTheOperationDiscardsWhatWasNotedForPermanentDeletion() {
         ExplorerTransferDialog::setExtraShowDelayMs(0);
@@ -1212,12 +1212,12 @@ private Q_SLOTS:
             QVERIFY(d->isVisible());
         }
     }
-    // a real deletion: the window of "Excluindo" has Cancelar, no Pausar (libfm's delete job has no pause), and Cancelar stops the job between items
+    // a real deletion: the window of "Excluindo" has Cancel, no Pausar (libfm's delete job has no pause), and Cancel stops the job between items
     void cancelOnTheDeleteWindowStopsTheRealDeletionBetweenItemsAndPausarIsNotOffered() {
         const QString dir = root_.filePath(QStringLiteral("cancel-del"));
         QVERIFY(QDir().mkpath(dir + QStringLiteral("/locked")));
         const QStringList names{QStringLiteral("a-locked"), QStringLiteral("b.txt"), QStringLiteral("c.txt"), QStringLiteral("d.txt")};
-        // item 1 cannot be deleted (its folder is read-only): the job raises an error and WAITS for the answer, which is when the user clicks Cancelar
+        // item 1 cannot be deleted (its folder is read-only): the job raises an error and WAITS for the answer, which is when the user clicks Cancel
         QVERIFY(writeFile(dir + QStringLiteral("/locked/a-locked"), 10));
         for(int i = 1; i < names.size(); ++i) QVERIFY(writeFile(dir + QLatin1Char('/') + names[i], 10));
         QVERIFY(QFile::setPermissions(dir + QStringLiteral("/locked"), QFileDevice::ReadOwner | QFileDevice::ExeOwner));
@@ -1229,7 +1229,7 @@ private Q_SLOTS:
         QString remainingLine;
         ExplorerConflictDialog::Script script;
         script.choicePage = [&](ExplorerConflictDialog::Kind) {
-            // the error page is up and the job is blocked on it: the window of the operation is there; click its Cancelar, then answer Ignorar
+            // the error page is up and the job is blocked on it: the window of the operation is there; click its Cancel, then answer Ignorar
             for(QWidget* w : QApplication::topLevelWidgets()) {
                 auto* d = qobject_cast<ExplorerTransferDialog*>(w);
                 if(!d || !d->isVisible()) continue;
@@ -1342,7 +1342,7 @@ private Q_SLOTS:
         auto& settings = static_cast<Application*>(qApp)->settings();
         const bool useTrash = settings.useTrash(), confirmTrash = settings.confirmTrash(), confirmDelete = settings.confirmDelete();
         const auto restore = qScopeGuard([&] { settings.setUseTrash(useTrash); settings.setConfirmTrash(confirmTrash); settings.setConfirmDelete(confirmDelete); });
-        QCOMPARE(Settings().confirmTrash(), false);          // the defaults stay what they were: Delete -> Lixeira does not ask (Windows) ...
+        QCOMPARE(Settings().confirmTrash(), false);          // the defaults stay what they were: Delete -> Recycle Bin does not ask (Windows) ...
         QCOMPARE(Settings().confirmDelete(), true);          // ... and a permanent deletion does
         QCOMPARE(Settings().useTrash(), true);
         QTemporaryDir dir; QVERIFY(dir.isValid());
@@ -1365,28 +1365,28 @@ private Q_SLOTS:
             *seen = d.seen();
         };
         bool seen = true;
-        // Delete, useTrash, ConfirmTrash off (the default): Lixeira at once, no box
+        // Delete, useTrash, ConfirmTrash off (the default): Recycle Bin at once, no box
         settings.setUseTrash(true); settings.setConfirmTrash(false); settings.setConfirmDelete(true);
         press(Qt::NoModifier, [](ExplorerMessageBox* b) { b->close(); }, &seen);
         QVERIFY2(!seen, "Delete asked although ConfirmTrash is off");
         QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::MoveToTrash);
-        // Delete, ConfirmTrash on: the Windows box; Não leaves everything, Sim (after the shield) trashes
+        // Delete, ConfirmTrash on: the Windows box; No leaves everything, Yes (after the shield) trashes
         settings.setConfirmTrash(true);
         QString text;
         press(Qt::NoModifier, [&](ExplorerMessageBox* b) { text = b->spec().title + QLatin1Char('|') + b->spec().text; b->button(QMessageBox::No)->click(); }, &seen);
         QVERIFY(seen); QVERIFY(ops_.isEmpty());
         QCOMPARE(text, QStringLiteral("Excluir Arquivo|Tem certeza de que deseja mover este arquivo para a Lixeira?"));
-        // the default button is Não: Enter after the shield does NOT trash; Sim by the accelerator does
+        // the default button is No: Enter after the shield does NOT trash; Yes by the accelerator does
         press(Qt::NoModifier, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }, &seen);
         QVERIFY(seen); QVERIFY(ops_.isEmpty());
         press(Qt::NoModifier, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_S); }, &seen);
         QVERIFY(seen); QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::MoveToTrash);
-        // the user turns the option on (this very window, no restart): Sim is the default and Enter trashes
+        // the user turns the option on (this very window, no restart): Yes is the default and Enter trashes
         yesDefault(true);
         press(Qt::NoModifier, [](ExplorerMessageBox* b) { QTest::qWait(450); tapKey(b, Qt::Key_Return); }, &seen);
         QVERIFY(seen); QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::MoveToTrash);
         yesDefault(false);
-        // Shift+Delete, ConfirmDelete on: "permanentemente", Não is the default, an early Enter does nothing, a late Enter answers Não
+        // Shift+Delete, ConfirmDelete on: "permanentemente", No is the default, an early Enter does nothing, a late Enter answers No
         text.clear();
         press(Qt::ShiftModifier, [&](ExplorerMessageBox* b) {
             text = b->spec().text;
@@ -1404,7 +1404,7 @@ private Q_SLOTS:
         yesDefault(true);
         press(Qt::ShiftModifier, [](ExplorerMessageBox* b) {
             QVERIFY(b->panel()->defaultButton() == b->panel()->buttonForId(QMessageBox::Yes));
-            tapKey(b, Qt::Key_Return);                       // inside the shield, also with Sim as the default: nothing
+            tapKey(b, Qt::Key_Return);                       // inside the shield, also with Yes as the default: nothing
             QTest::qWait(30);
             QVERIFY(promptBox() == b);
             QTest::qWait(450); tapKey(b, Qt::Key_Return);
@@ -1422,7 +1422,7 @@ private Q_SLOTS:
         QVERIFY(QFileInfo::exists(f));
     }
 
-    // ---- the option that makes Sim the default button (message-boxes.md §11.4): off by default, saved, read again ---------------------
+    // ---- the option that makes Yes the default button (message-boxes.md §11.4): off by default, saved, read again ---------------------
     void theOptionIsOffInAFreshConfigurationAndIsSavedAndReloaded() {
         QCOMPARE(Settings().confirmDeleteYesDefault(), false);          // a brand-new Settings: the safe answer is the default
         const QString profile = QStringLiteral("fileprompts-option");
@@ -1540,7 +1540,7 @@ private Q_SLOTS:
             const auto remove = qScopeGuard([&] { useEnglish(false); });
             for(const bool dark : {false, true}) {
                 Prompts::setAppearance(dark ? ExplorerMessageBoxSpec::Appearance::Dark : ExplorerMessageBoxSpec::Appearance::Light);
-                yesDefault(dark);          // light with the default option (Não), dark with Sim as the default: both states are audited
+                yesDefault(dark);          // light with the default option (No), dark with Yes as the default: both states are audited
                 for(const Prompts::Plan& p : plans()) {
                     ExplorerMessageBox box;
                     Prompts::configure(box, p, qApp->devicePixelRatio());

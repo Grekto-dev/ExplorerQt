@@ -62,6 +62,10 @@ class Naming(unittest.TestCase):
                     self.assertIn('NewWindow', entry.get('Actions', ''))
                     self.assertRegex(parser['Desktop Action NewWindow']['Exec'], r'(^|/)explorerqt -n$')
                 self.assertNotRegex(text, r'(?i)win11')
+                # English by default and the name ExplorerQt in every language: no localized key of any kind (Name[xx], Comment[xx], ...)
+                self.assertNotRegex(text, r'(?m)^[A-Za-z-]+\[[^\]]+\]\s*=')
+                for section in parser.sections():
+                    self.assertFalse([k for k in parser[section] if '[' in k], section)
         self.assertFalse((ROOT / 'packaging/win11-explorer-qt.desktop').exists())
 
     def test_files_carry_the_new_name(self):

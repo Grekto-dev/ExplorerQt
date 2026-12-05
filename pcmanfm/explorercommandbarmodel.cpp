@@ -8,9 +8,9 @@ namespace PCManFM {
 namespace ExplorerCommandBarModel {
 
 namespace {
-constexpr int kLeftMargin = 14;     // Novo starts at x=14 of the bar (VM)
-constexpr int kRightMargin = 18;    // Detalhes ends 18 px before the right edge (VM: x 1326 + 96 of 1440)
-constexpr int kGapMenus = 4;        // between two buttons with an arrow (Classificar -> Visualizar)
+constexpr int kLeftMargin = 14;     // New starts at x=14 of the bar (VM)
+constexpr int kRightMargin = 18;    // Details ends 18 px before the right edge (VM: x 1326 + 96 of 1440)
+constexpr int kGapMenus = 4;        // between two buttons with an arrow (Sort -> View)
 constexpr int kGapButtons = 8;      // between icon buttons and between text buttons
 constexpr int kGapDivider = 11;     // across a divider
 
@@ -116,14 +116,14 @@ Layout layout(const Context& c) {
         rename = some && c.canRename;
         share = some && !c.hasFolder;
         break;
-    case Place::Home:                       // nothing is enabled, not even with a selection; Classificar is dimmed too
+    case Place::Home:                       // nothing is enabled, not even with a selection; Sort is dimmed too
         sort = false;
         break;
     case Place::Gallery:
         cut = copy = share = del = some;
         sort = false;
         break;
-    case Place::Computer:                   // Copiar (and Renomear for a drive that has a label to set) with a drive selected
+    case Place::Computer:                   // Copy (and Rename for a drive that has a label to set) with a drive selected
         copy = some;
         rename = some && c.canRename;
         break;
@@ -132,7 +132,7 @@ Layout layout(const Context& c) {
         copy = rename = false;
         break;
     case Place::Trash:
-        if(!c.trashEmpty) { cut = del = share = some; }   // Copiar stays dimmed: items of the bin are not copied
+        if(!c.trashEmpty) { cut = del = share = some; }   // Copy stays dimmed: items of the bin are not copied
         break;
     }
 
@@ -163,7 +163,7 @@ Layout layout(const Context& c) {
         menuOnly << make(c, Id::RotateRight, true);
     }
     if(c.singleArchive && fileFolder) selectionGroup << make(c, Id::ExtractAll, true);
-    // Ejetar (wave 35, VM): in Este Computador with EXACTLY ONE ejectable drive selected, and in the ROOT of an ejectable drive with nothing selected; never
+    // Ejetar (wave 35, VM): in This PC with EXACTLY ONE ejectable drive selected, and in the ROOT of an ejectable drive with nothing selected; never
     // elsewhere (not for two drives, not with an item selected in the root, not in a sub-folder, not for the system disk or a network drive). Always enabled.
     const bool eject = c.ejectable && ((c.place == Place::Computer && c.drivesSelected == 1 && c.selected == 1)
                                        || (fileFolder && c.atMediaRoot && c.selected == 0));
@@ -171,7 +171,7 @@ Layout layout(const Context& c) {
     out.optimizeFormat = eject && c.removableDisk;
     out.bar << selectionGroup << make(c, Id::More, true) << make(c, Id::Details, true);
 
-    // Dividers (VM): after Novo; after the last of Recortar..Excluir when something follows but "···"; after the place group when the selection group follows; before Detalhes.
+    // Dividers (VM): after New; after the last of Cut..Delete when something follows but "···"; after the place group when the selection group follows; before Details.
     const auto isSelectionExtra = [&](Id id) { for(const Button& g : selectionGroup) if(g.id == id) return true; return false; };
     const auto settleDividers = [&] {
         for(int i = 0; i < out.bar.size(); ++i) {
@@ -194,9 +194,9 @@ Layout layout(const Context& c) {
         }
     };
     if(!fits()) for(const Button& b : selectionGroup) move(b.id);   // 1. what follows the divider (Girar, Definir, Extrair, Esvaziar, Restaurar...)
-    if(!fits()) { out.viewAsSubmenu = true; move(Id::View); }   // 2. Visualizar (VM, wave 35: at 800 px), then Classificar (at 640 px) become submenus of "···"
+    if(!fits()) { out.viewAsSubmenu = true; move(Id::View); }   // 2. View (VM, wave 35: at 800 px), then Sort (at 640 px) become submenus of "···"
     if(!fits()) { out.sortAsSubmenu = true; move(Id::Sort); }
-    if(!fits()) move(Id::Delete);                         // 3. Excluir (VM, wave 35: at 560 px), then Compartilhar (at 480 px)
+    if(!fits()) move(Id::Delete);                         // 3. Delete (VM, wave 35: at 560 px), then Compartilhar (at 480 px)
     if(!fits()) move(Id::Share);
     for(const Button& b : menuOnly) out.overflow << b;   // Girar para a direita: always in the menu, after whatever else was left out
     settleDividers();

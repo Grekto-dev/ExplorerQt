@@ -548,7 +548,7 @@ private Q_SLOTS:
         QVERIFY2(firstMs < kHugeBudgetMs, qPrintable(QStringLiteral("first event %1 ms").arg(firstMs)));
         QVERIFY2(laterMs < kHugeBudgetMs, qPrintable(QStringLiteral("slowest later event %1 ms").arg(laterMs)));
     }
-    // DND-2: the Lixeira, shares and phones are dropped onto a local folder (they were refused); the rest stays refused.
+    // DND-2: the Recycle Bin, shares and phones are dropped onto a local folder (they were refused); the rest stays refused.
     void urlsOfTheKindsGioKnowsAreAcceptedAndTheRestRefused_data() {
         QTest::addColumn<QStringList>("urls");
         QTest::addColumn<int>("kind");
@@ -600,7 +600,7 @@ private Q_SLOTS:
         r.modifiers = Qt::AltModifier;
         QCOMPARE(int(planDrop(r, same, noLinks).action), int(Qt::IgnoreAction));      // no symlink to something that is not a local file
         r.modifiers = {};
-        r.fromTrash = true;                                                              // the Lixeira: libfm moves out of trash:/// (restore elsewhere)
+        r.fromTrash = true;                                                              // the Recycle Bin: libfm moves out of trash:/// (restore elsewhere)
         QCOMPARE(int(planDrop(r, same, noLinks).action), int(Qt::MoveAction));
         r.possible = Qt::CopyAction;                                                     // a source that only copies
         QCOMPARE(int(planDrop(r, same, noLinks).action), int(Qt::CopyAction));

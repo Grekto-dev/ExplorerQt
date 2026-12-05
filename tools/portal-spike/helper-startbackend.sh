@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Grekto
-# uso: startbackend.sh [MODO]  -> inicia o backend fake privado (log em $S/log/backend.jsonl)
+# usage: startbackend.sh [MODE]  -> starts the private fake backend (log in $S/log/backend.jsonl)
 T=/home/pedro/win11-explorer-qt/.state/worktrees/p8-w31-fd/tools/portal-spike
 . $T/session.sh env "$S"
 echo "${1:-ok}" > $S/log/mode

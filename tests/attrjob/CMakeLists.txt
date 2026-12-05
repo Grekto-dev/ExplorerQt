@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# M8 (review w12): the recursive "Somente leitura" of Propriedades off the GUI thread (docs/fidelity/properties-attributes-job.md): the walk (links, mount
+# M8 (review w12): the recursive "Somente leitura" of Properties off the GUI thread (docs/fidelity/properties-attributes-job.md): the walk (links, mount
 # points, depth, failures, cancel), the real window (heartbeat, progress box, report, closing mid-run) and the boxes' look (contrast on pixels with the real
 # style sheet in both themes, text fit at DPR 1 / 1.5 / 2 x font 100 / 120 / 150 %).
 add_executable(tst_attrjob tst_attrjob.cpp)

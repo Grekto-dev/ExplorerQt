@@ -3,9 +3,9 @@
 #pragma once
 // "Personalizar menu de contexto": the dedicated window that edits the context-menu configuration (explorermenuconfig.h).
 //   * an independent, non-modal top-level window (like Properties): the Options dialog stays usable, several windows of the file manager can
-//     keep working, and the effect of Aplicar is visible in the next context menu of any window;
+//     keep working, and the effect of Apply is visible in the next context menu of any window;
 //   * rounded corners through the shared ExplorerWindowShape helper, light/dark, resizable, geometry remembered;
-//   * every change is an undoable step on a working copy; nothing reaches the disk before Aplicar/OK;
+//   * every change is an undoable step on a working copy; nothing reaches the disk before Apply/OK;
 //   * standard entries (padlock) can be moved but never removed or edited; custom entries/submenus/separators are free;
 //   * Importar validates first and asks for confirmation (listing every command it brings) before anything is changed; nothing is executed.
 #include "explorerframeddialog.h"
@@ -69,7 +69,7 @@ public:
     bool canRedo() const { return pos_ + 1 < history_.size(); }
     QString selectedId() const;
     bool selectEntry(const QString& id);
-    QStringList problems() const;                                      // messages of the entries that block Aplicar (empty = fine)
+    QStringList problems() const;                                      // messages of the entries that block Apply (empty = fine)
 
     // ---- operations (buttons, shortcuts and tests use the same ones) -----------------------------------------------------------
     void undo();
@@ -79,7 +79,7 @@ public:
     bool moveEntry(const QString& id, const QString& newParentId, int index);
     bool moveUp();
     bool moveDown();
-    bool indent();                                                     // Avançar nível: into the previous sibling submenu
+    bool indent();                                                     // Indent: into the previous sibling submenu
     bool outdent();                                                    // Recuar nível: out of the parent submenu
     QString addEntry(bool submenu = false);                            // returns the new id
     QString addChildEntry();                                           // a command inside the selected submenu
@@ -91,7 +91,7 @@ public:
     ExplorerMenuImportDialog* importFile(const QString& path);
     void importConfig(const ExplorerMenuConfig::Config& imported, ExplorerMenuConfig::ImportMode mode);   // what the review dialog's OK does
 
-    // The file on disk changed since this window read it (another window or process wrote it): what Aplicar does about it.
+    // The file on disk changed since this window read it (another window or process wrote it): what Apply does about it.
     enum class Conflict { Cancel, Reload, Overwrite };
     static void setConflictHandler(std::function<Conflict(QWidget* parent)> handler);
 

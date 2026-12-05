@@ -449,7 +449,7 @@ bool View::handleDrag(QEvent* event) {
     if(!destination || !destination.isNative()) { clearDropFeedback(); return false; }   // computer:///, trash:///, network...: not a drop onto a local folder
     const QString destinationLocal = QString::fromUtf8(destination.localPath().get());
     if(destinationName.isEmpty()) destinationName = QFileInfo(destinationLocal).fileName();
-    // Local files are decided here; the Lixeira / network shares / phones (trash:///, smb://, sftp://, mtp://...) copy by default (Shift moves);
+    // Local files are decided here; the Recycle Bin / network shares / phones (trash:///, smb://, sftp://, mtp://...) copy by default (Shift moves);
     // hostile or foreign URLs (file://host/..., no scheme, http:, recent:...) are refused.
     const QStringList& sources = dropUrls.paths;
     if(dropUrls.kind == UrlKind::Rejected) {
@@ -663,7 +663,7 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
             menu->insertAction(menu->separator1(), action);
         }
     }
-    explorerInterceptProperties(menu, window());   // Propriedades abre o diálogo do app, não o Fm::FilePropsDialog
+    explorerInterceptProperties(menu, window());   // Properties opens the app's own dialog, not Fm::FilePropsDialog
     // Read at every popup, so toggling the option in Folder Options reaches all open windows immediately.
     if(ExplorerContextMenu::classicEnabled()) {
         ExplorerContextMenu::styleClassicFileMenu(menu, classicParts, !app->settings().terminal().isEmpty());
@@ -675,7 +675,7 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
 }
 
 void View::prepareFolderMenu(Fm::FolderMenu* menu) {
-    ExplorerFilePrompts::interceptFolderMenu(menu, path(), window());   // the "Empty Trash" entry of the Lixeira asks with the app's box
+    ExplorerFilePrompts::interceptFolderMenu(menu, path(), window());   // the "Empty Trash" entry of the Recycle Bin asks with the app's box
     ExplorerContextMenu::relabelFolderMenu(menu);   // libfm's English / own-catalogue labels -> the Windows wording of the language
     ExplorerRename::rewireCreateNewMenu(menu, this);   // L3: "Novo" creates at once and edits the name in the list
     auto folder = folderInfo();

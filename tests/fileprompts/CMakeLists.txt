@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Delete / Recycle Bin confirmations (batch L2, pcmanfm/explorerfileprompts.*): measured texts and geometry (M-B), the safety policy (nothing
-# without an explicit Sim, Esc / X / Alt+F4 / Não never reach libfm, the 400 ms input shield, the settings), pt/en, light/dark, DPR 1 / 1.5 / 2
+# without an explicit Yes, Esc / X / Alt+F4 / No never reach libfm, the 400 ms input shield, the settings), pt/en, light/dark, DPR 1 / 1.5 / 2
 # and the text-fit sweep. Captures go to $FILEPROMPTS_SHOTS when it is set (docs/fidelity/message-boxes.md §11).
 add_executable(tst_fileprompts tst_fileprompts.cpp)
 target_compile_options(tst_fileprompts PRIVATE -fexceptions)

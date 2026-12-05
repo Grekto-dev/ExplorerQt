@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Phase 8 integration: the points where the independently built branches meet in one real MainWindow
-# (details x sidebar x Este Computador, classic menu width, address bar on computer:///, drive details, Propriedades window, text fit).
+# (details x sidebar x This PC, classic menu width, address bar on computer:///, drive details, Properties window, text fit).
 # _chrome_test_env comes from tests/CMakeLists.txt.
 add_executable(tst_p8int tst_p8int.cpp)
 target_compile_options(tst_p8int PRIVATE -fexceptions)

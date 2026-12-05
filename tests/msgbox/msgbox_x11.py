@@ -137,7 +137,7 @@ def main():
                     p.kill()
                     out = (p.communicate()[0] or '').strip()
                     facts['probe-' + name] = out.replace('\n', ' | ')
-                    # the first button (OK / Sim) is the default of every combination, every time (the focus used to land on another button now
+                    # the first button (OK / Yes) is the default of every combination, every time (the focus used to land on another button now
                     # and then: QMessageBox::defaultButton() is not a declaration)
                     want = 'explorerMsgButton_1024' if buttons.startswith('ok') else 'explorerMsgButton_16384'
                     check(('FOCUS ' + want) in out, 'matrix %s: initial focus on the first button (%s)' % (name, out.split('FOCUS')[-1].strip()))

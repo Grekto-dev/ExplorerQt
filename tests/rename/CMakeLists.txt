@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Lot L3 (docs/fidelity/rename-inline.md): Novo > Pasta / Documento de Texto create at once and edit the name in the list; rename with the invalid-character
+# Lot L3 (docs/fidelity/rename-inline.md): New > Pasta / Documento de Texto create at once and edit the name in the list; rename with the invalid-character
 # balloon, the extension warning, the name-taken boxes and the file-system error boxes. Real MainWindow, list and editor, light / dark, DPR 1 / 1.5 / 2.
 # Captures go to $RENAME_SHOTS when it is set.
 add_executable(tst_rename tst_rename.cpp)

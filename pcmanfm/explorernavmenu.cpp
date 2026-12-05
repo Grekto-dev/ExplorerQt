@@ -184,38 +184,38 @@ const char* omissionReason(Cmd cmd, const Context& c) {
     switch(cmd) {
     case C::Sep: return nullptr;
     case C::Expand: return nullptr;
-    case C::NewProcess: return "o app é de instância única (D-Bus): outro processo só repassaria o pedido à janela que já existe";
-    case C::PowerShell: return "PowerShell é do Windows; o equivalente real do app é \"Abrir no Terminal\"";
-    case C::Defender: return "antivírus do Windows";
-    case C::BitLocker: return "criptografia de disco do Windows";
-    case C::Grant: return "compartilhamento do Windows";
-    case C::RestoreVersions: return "VSS/histórico de arquivos do Windows";
-    case C::IncludeLibrary: return "bibliotecas do Windows";
-    case C::PinToStart: return "menu Iniciar do Windows";
-    case C::Format: return "formatar é destrutivo e exige privilégio; sem comando seguro e portável";
-    case C::Manage: return "console de gerenciamento do Windows";
-    case C::MapDrive: return "letras de unidade não existem no Linux";
-    case C::DisconnectDrive: return "letras de unidade não existem no Linux (o compartilhamento montado tem \"Desconectar-se\")";
-    case C::RestoreLibraries: case C::HideFromNav: case C::ShowLibraries: return "o app não tem bibliotecas";
-    case C::RemoveFrequent: return "o app não guarda uma lista de pastas frequentes";
-    case C::NewTab: case C::NewWindow: return c.openable ? nullptr : "volume sem montagem: não há local para abrir (o clique no item monta)";
-    case C::PinCurrent: return c.currentFolderPinnable ? nullptr : "a pasta atual não é uma pasta local";
-    case C::Pin: return c.pinnable ? nullptr : "só pastas locais entram no Acesso rápido (favoritos); locais virtuais e volumes sem montagem não";
-    case C::Terminal: return !c.native ? "o Terminal só abre em pasta local" : (!c.terminalConfigured ? "nenhum comando de terminal configurado" : nullptr);
-    case C::CopyPath: return c.native ? nullptr : "o caminho só existe para pastas locais";
-    case C::SendTo: return c.native ? nullptr : "Enviar para só vale para pastas locais";
-    case C::Copy: return c.native ? nullptr : "só pastas locais vão para a área de transferência";
-    case C::Cut: return c.native && c.kind == Kind::TreeFolder ? nullptr : "mover a pasta pessoal/do sistema pela barra lateral não é oferecido";
+    case C::NewProcess: return "the app is single-instance (D-Bus): another process would only forward the request to the window that already exists";
+    case C::PowerShell: return "PowerShell is a Windows thing; the app's real equivalent is \"Abrir no Terminal\" (Open in Terminal)";
+    case C::Defender: return "Windows antivirus";
+    case C::BitLocker: return "Windows disk encryption";
+    case C::Grant: return "Windows file sharing";
+    case C::RestoreVersions: return "Windows VSS/file history";
+    case C::IncludeLibrary: return "Windows libraries";
+    case C::PinToStart: return "Windows Start menu";
+    case C::Format: return "formatting is destructive and needs privileges; no safe, portable command";
+    case C::Manage: return "Windows management console";
+    case C::MapDrive: return "drive letters do not exist on Linux";
+    case C::DisconnectDrive: return "drive letters do not exist on Linux (a mounted share has \"Desconectar-se\", Disconnect)";
+    case C::RestoreLibraries: case C::HideFromNav: case C::ShowLibraries: return "the app has no libraries";
+    case C::RemoveFrequent: return "the app keeps no list of frequent folders";
+    case C::NewTab: case C::NewWindow: return c.openable ? nullptr : "volume without a mount: there is no place to open (clicking the item mounts it)";
+    case C::PinCurrent: return c.currentFolderPinnable ? nullptr : "the current folder is not a local folder";
+    case C::Pin: return c.pinnable ? nullptr : "only local folders go into Quick access (bookmarks); virtual places and volumes without a mount do not";
+    case C::Terminal: return !c.native ? "the Terminal only opens in a local folder" : (!c.terminalConfigured ? "no terminal command configured" : nullptr);
+    case C::CopyPath: return c.native ? nullptr : "the path only exists for local folders";
+    case C::SendTo: return c.native ? nullptr : "Send to only applies to local folders";
+    case C::Copy: return c.native ? nullptr : "only local folders go to the clipboard";
+    case C::Cut: return c.native && c.kind == Kind::TreeFolder ? nullptr : "moving the personal/system folder from the sidebar is not offered";
     case C::Delete: return c.native && c.kind == Kind::TreeFolder ? nullptr
-                          : (c.kind == Kind::UserFolder ? "a pasta pessoal é protegida" : "objeto do sistema (Este Computador, Rede, unidade, biblioteca): não é excluído por aqui");
+                          : (c.kind == Kind::UserFolder ? "the personal folder is protected" : "system object (This PC, Network, drive, library): not deleted from here");
     case C::Rename: return c.native && c.kind == Kind::TreeFolder ? nullptr
-                          : (isSystemNode(c.kind) ? "nome de objeto do sistema (computador, unidade, Lixeira, Rede): não é renomeado por aqui" : "a pasta fixada não é renomeada pela barra lateral");
-    case C::New: return c.native ? nullptr : "Novo > Pasta só vale para pastas locais";
+                          : (isSystemNode(c.kind) ? "name of a system object (computer, drive, Recycle Bin, Network): not renamed from here" : "a pinned folder is not renamed from the sidebar");
+    case C::New: return c.native ? nullptr : "New > Folder only applies to local folders";
     case C::Properties: return c.native && c.kind != Kind::UserFolder ? nullptr
-                              : (c.kind == Kind::UserFolder ? "o Windows não oferece Propriedades neste menu" : "locais virtuais não têm janela de propriedades");
-    case C::Eject: return c.canEject ? nullptr : "esta unidade não é removível";
-    case C::Disconnect: return c.canDisconnect ? nullptr : "não há montagem para desconectar";
-    case C::AddNetworkPlace: return nullptr;   // Conectar ao servidor (diálogo do app)
+                              : (c.kind == Kind::UserFolder ? "Windows does not offer Properties in this menu" : "virtual places have no properties window");
+    case C::Eject: return c.canEject ? nullptr : "this drive is not removable";
+    case C::Disconnect: return c.canDisconnect ? nullptr : "there is no mount to disconnect";
+    case C::AddNetworkPlace: return nullptr;   // Connect to server (the app's own dialog)
     case C::EmptyTrash: return nullptr;        // shown greyed while the bin is empty
     case C::ExpandAll: case C::ExpandToCurrent: case C::NewFolder: case C::Mount: return nullptr;
     }

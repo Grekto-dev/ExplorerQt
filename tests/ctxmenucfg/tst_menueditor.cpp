@@ -116,7 +116,7 @@ private Q_SLOTS:
     // L3: the editor's configuration and the fingerprint that later detects another writer must come from the SAME read of the file. The cache
     // of the store is keyed by size + mtime, so a write that keeps both (same-length content, mtime put back) is the deterministic form of "the
     // file changed between the two reads": the editor used to show the cached text while registering the NEW file as what it had read, and the
-    // next Aplicar overwrote it without the conflict question.
+    // next Apply overwrote it without the conflict question.
     void theEditorShowsTheFileItFingerprinted() {
         Store::setFilePathOverride(storePath());
         const auto cfgWith = [](const char* id, const char* label) {
@@ -210,7 +210,7 @@ private Q_SLOTS:
     void dragAndDropMovesWithTheModelRules() {
         open();
         QTreeWidget* t = tree();
-        const QString submenu = [&] { ed_->selectEntry(S("properties")); return ed_->addEntry(true); }();   // a custom submenu after Propriedades
+        const QString submenu = [&] { ed_->selectEntry(S("properties")); return ed_->addEntry(true); }();   // a custom submenu after Properties
         QVERIFY(!submenu.isEmpty());
         t->scrollToTop();
         QCoreApplication::processEvents();
@@ -434,7 +434,7 @@ private Q_SLOTS:
         ed_.reset(new ExplorerMenuEditor(nullptr));
         ed_->setAttribute(Qt::WA_DeleteOnClose, false);
         QCOMPARE(ed_->config(), stored);
-        // an unapplied change is thrown away by Cancelar (confirmed by the handler)
+        // an unapplied change is thrown away by Cancel (confirmed by the handler)
         ed_->selectEntry(S("open"));
         ed_->moveDown();
         QVERIFY(ed_->dirty());
@@ -537,7 +537,7 @@ private Q_SLOTS:
         QCOMPARE(rootBuiltinIds(ed_->config()), allBuiltinIds(Surface::Item));
         QVERIFY(ed_->dirty());
         QVERIFY(!QFile::exists(proof));                                // importing runs nothing
-        QVERIFY(!QFile::exists(storePath()));                          // and writes nothing before Aplicar
+        QVERIFY(!QFile::exists(storePath()));                          // and writes nothing before Apply
         ed_->undo();
         QCOMPARE(ed_->config(), before);
     }
@@ -699,7 +699,7 @@ private Q_SLOTS:
         int asked = 0;
         auto choice = ExplorerMenuEditor::Conflict::Cancel;
         ExplorerMenuEditor::setConflictHandler([&](QWidget*) { ++asked; return choice; });
-        // Cancelar: nothing is written, the edits stay
+        // Cancel: nothing is written, the edits stay
         QVERIFY(!ed_->apply());
         QCOMPARE(asked, 1);
         QVERIFY(QFile(storePath()).exists());
@@ -713,7 +713,7 @@ private Q_SLOTS:
         QVERIFY(findIn(ed_->config().item, S("custom.theirs")));
         QVERIFY(!findIn(ed_->config().item, mine));
         QVERIFY(!ed_->dirty());
-        // once reloaded the next Aplicar is not a conflict
+        // once reloaded the next Apply is not a conflict
         const QString again = addValidCustom(S("De novo"));
         QVERIFY(ed_->apply());
         QCOMPARE(asked, 2);

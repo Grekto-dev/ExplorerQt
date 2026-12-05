@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Defeitos cosméticos da onda 17 (datas por idioma, ...). _chrome_test_env vem de tests/CMakeLists.txt.
+# Cosmetic defects of wave 17 (dates per language, ...). _chrome_test_env comes from tests/CMakeLists.txt.
 add_executable(tst_cosmdates tst_cosmdates.cpp)
 target_include_directories(tst_cosmdates PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(tst_cosmdates PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME cosm-dates COMMAND tst_cosmdates)
 set_tests_properties(cosm-dates PROPERTIES TIMEOUT 60 ENVIRONMENT "${_chrome_test_env};QT_SCALE_FACTOR=1")
 
-# Propriedades > Geral: legendas em UMA linha em pt-BR / en-US / en-GB, DPR 1 / 1,5 / 2 x fonte 100 / 120 / 150 %.
+# Properties > General: captions on ONE line in pt-BR / en-US / en-GB, DPR 1 / 1.5 / 2 x font 100 / 120 / 150 %.
 add_executable(tst_cosmprops tst_cosmprops.cpp)
 target_compile_definitions(tst_cosmprops PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")
 target_include_directories(tst_cosmprops PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
@@ -19,7 +19,7 @@ foreach(_dpr IN ITEMS 1 1.5 2)
     endforeach()
 endforeach()
 
-# Menu de fundo da Lixeira / de uma pasta: nada de rótulo do libfm em inglês (Esvaziar Lixeira ...). Precisa da sessão privada (GVfs trash).
+# Background menu of the Recycle Bin / of a folder: no English libfm label (Empty Recycle Bin ...). Needs the private session (GVfs trash).
 add_executable(tst_cosmmenu tst_cosmmenu.cpp)
 target_compile_definitions(tst_cosmmenu PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")
 target_include_directories(tst_cosmmenu PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Wave 13 (w13-del): every delete / empty path goes through the app's own box (pcmanfm/explorerfileprompts.*): a file system with no Lixeira
-# never reaches libfm's trash job, the context menus of the views and of the Lixeira ask with the app's box, nothing outside the prompts
+# Wave 13 (w13-del): every delete / empty path goes through the app's own box (pcmanfm/explorerfileprompts.*): a file system with no Recycle Bin
+# never reaches libfm's trash job, the context menus of the views and of the Recycle Bin ask with the app's box, nothing outside the prompts
 # module calls libfm's trashFiles / deleteFiles, names and original locations are sanitised against bidi / control characters.
 # Captures go to $DELPATHS_SHOTS when it is set.
 add_executable(tst_delpaths tst_delpaths.cpp)

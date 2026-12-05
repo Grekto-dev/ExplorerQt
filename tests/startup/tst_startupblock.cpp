@@ -148,8 +148,8 @@ private Q_SLOTS:
         }
     }
 
-    // A window opens, shows and answers events (measured: 0.4-0.7 s once the session is warm; the pre-fix code waits for the watchdog, 8 s; a loaded disk adds seconds of fdatasync to the QLockFile of QSettings) while the daemon is stuck; its side pane has no Lixeira row yet; the
-    // Excluir / Lixeira commands are the provisional ones.
+    // A window opens, shows and answers events (measured: 0.4-0.7 s once the session is warm; the pre-fix code waits for the watchdog, 8 s; a loaded disk adds seconds of fdatasync to the QLockFile of QSettings) while the daemon is stuck; its side pane has no Recycle Bin row yet; the
+    // Delete / Recycle Bin commands are the provisional ones.
     void aMainWindowOpensWhileTheDaemonIsStuck() {
         QElapsedTimer t; t.start();
         window_ = new MainWindow(fp(home_));
@@ -191,7 +191,7 @@ private Q_SLOTS:
         delete window_.data();
     }
 
-    // libfm-qt's places model (patch 0004): built at once, the Lixeira row comes with the answer; a model destroyed before the answer is safe;
+    // libfm-qt's places model (patch 0004): built at once, the Recycle Bin row comes with the answer; a model destroyed before the answer is safe;
     // an answer "no" adds nothing.
     void thePlacesModelAddsTheTrashRowWhenTheAnswerArrives() {
         if(realDaemon()) QSKIP("the real daemon never answers");
@@ -382,7 +382,7 @@ private Q_SLOTS:
         app().settings().setTabPaths({});
     }
 
-    // w19 integration: the Início page (home:///) is the new first tab. Its page reads ~/.local/share/recently-used.xbel and the store of the
+    // w19 integration: the Home page (home:///) is the new first tab. Its page reads ~/.local/share/recently-used.xbel and the store of the
     // app; none of that may be waited for on the GUI thread while the trash daemon is stuck, and a saved tab "home:///" is restored.
     void aMainWindowWithInicioOpensWhileTheDaemonIsStuck() {
         QDir().mkpath(home_ + u"/.local/share"_s);
@@ -411,7 +411,7 @@ private Q_SLOTS:
         xbel.remove();
     }
 
-    // The tabs of the last session include "home:///": the window opens, in the budget, with the Início page restored as a tab.
+    // The tabs of the last session include "home:///": the window opens, in the budget, with the Home page restored as a tab.
     void aSavedInicioTabIsRestoredWhileTheDaemonIsStuck() {
         const auto before = mainWindows();
         app().settings().setReopenLastTabs(true);

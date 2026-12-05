@@ -43,7 +43,7 @@ void dressLibfmDropMenu(QMenu* menu);
 
 // ---- the context menu of a tab ----------------------------------------------------------------------------------------------------
 struct TabMenu { QMenu* menu = nullptr; QAction* close = nullptr; QAction* closeOthers = nullptr; QAction* closeRight = nullptr; QAction* duplicate = nullptr; };
-// Fechar guia (Ctrl+W) / Fechar outras guias / Fechar guias à direita / Duplicar guia. The two "close others" rows are disabled when
+// Close tab (Ctrl+W) / Close other tabs / Close tabs to the right / Duplicate tab. The two "close others" rows are disabled when
 // there is nothing to close. The caller connects the actions; `parent` owns the menu.
 TabMenu buildTabMenu(QWidget* parent, int tabCount, int tabIndex);
 

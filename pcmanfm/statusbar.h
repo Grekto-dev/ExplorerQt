@@ -55,7 +55,7 @@ public:
     void setFsInfo(const QString& text);
     // Detailed list / large icons buttons mirror these checkable actions (the group keeps them exclusive).
     void setModeActions(QAction* details, QAction* largeIcons);
-    // Opções de Pasta > "Mostrar o número de itens e o espaço livre na barra de status": while on, the two left texts give way to ONE line
+    // Folder Options > "Mostrar o número de itens e o espaço livre na barra de status": while on, the two left texts give way to ONE line
     // ("9 itens, 52,5 GB livres" / "2 itens selecionados (1,2 MB), 52,5 GB livres") centred on the middle of the WHOLE bar, i.e. of the window
     // (not of the space left between the other items). Off (the default) leaves the bar exactly as it was.
     void setCenteredInfo(bool on);

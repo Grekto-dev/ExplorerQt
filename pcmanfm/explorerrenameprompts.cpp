@@ -114,7 +114,7 @@ QString extensionOf(const QString& name) {
 bool extensionChangeNeedsWarning(const QString& oldName, const QString& newName, bool isDir) {
     if(isDir) return false;
     const QString before = extensionOf(oldName);
-    if(before.isEmpty()) return false;   // INFERIDO: adding an extension to a file that had none does not ask (not measured)
+    if(before.isEmpty()) return false;   // INFERRED: adding an extension to a file that had none does not ask (not measured)
     return before.compare(extensionOf(newName), Qt::CaseInsensitive) != 0;
 }
 
@@ -323,7 +323,7 @@ FileFacts factsOf(const Fm::FilePath& path) {
     };
     f.modified = when("time::modified");
     f.created = when("time::created");
-    if(f.created.isEmpty()) f.created = f.modified;   // INFERIDO: a file system without a birth time shows the modification time
+    if(f.created.isEmpty()) f.created = f.modified;   // INFERRED: a file system without a birth time shows the modification time
     g_object_unref(info);
     QIcon icon;
     if(const auto local = path.localPath()) {
@@ -385,16 +385,16 @@ static ExplorerMessageBox* newBox(QWidget* parent, ExplorerMessageBox::Profile p
     return box;
 }
 
-// Sim (default, Alt+S) / Não (Alt+N): explicit texts, ids = the QMessageBox ones so exec() answers QMessageBox::Yes / No.
+// Yes (default, Alt+S) / No (Alt+N): explicit texts, ids = the QMessageBox ones so exec() answers QMessageBox::Yes / No.
 static void yesNo(ExplorerMessageBox* box, bool escapeIsNo) {
     box->addButton(Tx::tr("&Sim"), ExplorerMessageBox::Role::Accept, QMessageBox::Yes);
     box->addButton(Tx::tr("&Não"), ExplorerMessageBox::Role::Reject, QMessageBox::No);
     box->setDefaultButton(QMessageBox::Yes);
-    box->setEscapeButton(escapeIsNo ? int(QMessageBox::No) : -2);   // -2: none (M-C: Esc does not close the Sim / Não boxes, the X is disabled)
+    box->setEscapeButton(escapeIsNo ? int(QMessageBox::No) : -2);   // -2: none (M-C: Esc does not close the Yes / No boxes, the X is disabled)
 }
 
 std::unique_ptr<ExplorerMessageBox> extensionChangeBox(QWidget* parent) {
-    // MEDIDO (M-C, 544 x 148): the same box for a changed and for a removed extension; Sim (default) / Não; Esc does not close it.
+    // MEASURED (M-C, 544 x 148): the same box for a changed and for a removed extension; Yes (default) / No; Esc does not close it.
     std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Shell, ExplorerMessageBox::Severity::Warning, Tx::tr("Renomear")));
     box->setAppearance(ExplorerMessageBox::Appearance::Light);   // measured: white body even in the dark theme
     box->setText(Tx::tr("Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável."));
@@ -426,8 +426,8 @@ static QString wrapped(const QString& text, qreal pointScale, int widthPx) {
 }
 
 std::unique_ptr<ExplorerMessageBox> renameExistsBox(QWidget* parent, const QString& oldName, const QString& suggested, bool isDir, bool targetIsDir) {
-    // MEDIDO (M-C, 352 x 191) for a file: "Renomear Arquivo", blue instruction + "Já há um arquivo com o mesmo nome neste local.", Sim (default) / Não.
-    // INFERIDO: the folder title and the wording when the name taken is a folder.
+    // MEASURED (M-C, 352 x 191) for a file: "Renomear Arquivo", blue instruction + "Já há um arquivo com o mesmo nome neste local.", Yes (default) / No.
+    // INFERRED: the folder title and the wording when the name taken is a folder.
     std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Shell, ExplorerMessageBox::Severity::None,
                                                    isDir ? Tx::tr("Renomear Pasta") : Tx::tr("Renomear Arquivo")));
     box->setAppearance(ExplorerMessageBox::Appearance::Light);   // measured: identical in light and dark
@@ -439,7 +439,7 @@ std::unique_ptr<ExplorerMessageBox> renameExistsBox(QWidget* parent, const QStri
 }
 
 std::unique_ptr<ExplorerMessageBox> mergeFolderBox(QWidget* parent, const FileFacts& existing, const FileFacts& moving) {
-    // MEDIDO (M-C, 482 x 358, TaskDialog of the shell): both folders with their creation date. The engine draws ONE thumbnail: the second folder is
+    // MEASURED (M-C, 482 x 358, TaskDialog of the shell): both folders with their creation date. The engine draws ONE thumbnail: the second folder is
     // a text block under "por este?" (lacuna declared in docs/fidelity/rename-inline.md).
     std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Confirm, ExplorerMessageBox::Severity::Warning, Tx::tr("Confirmar substituição de pasta")));
     box->setText(Tx::tr("Este destino já contém uma pasta chamada '%1'.").arg(ExplorerSafeText::safeName(existing.name)));
@@ -458,7 +458,7 @@ static void retryCancel(ExplorerMessageBox* box) {
 }
 
 std::unique_ptr<ExplorerMessageBox> inUseBox(QWidget* parent, const FileFacts& item, const QString& holder) {
-    // MEDIDO (M-C, 482 x 227): "Arquivo em Uso" / "Pasta em Uso", Tentar novamente (default) / Cancelar (Esc), data of the item.
+    // MEASURED (M-C, 482 x 227): "Arquivo em Uso" / "Pasta em Uso", Tentar novamente (default) / Cancel (Esc), data of the item.
     // The holder's name is what Windows prints ("aberto em Windows PowerShell"); without one (not found in /proc) the wording of the folder box is used.
     std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Confirm, ExplorerMessageBox::Severity::Warning,
                                                    item.isDir ? Tx::tr("Pasta em Uso") : Tx::tr("Arquivo em Uso")));
@@ -480,8 +480,8 @@ std::unique_ptr<ExplorerMessageBox> inUseBox(QWidget* parent, const FileFacts& i
 }
 
 std::unique_ptr<ExplorerMessageBox> accessDeniedBox(QWidget* parent, const FileFacts& item, bool creating) {
-    // MEDIDO (M-D): "Acesso Negado à Pasta de Destino" / "Você precisa de permissão para executar esta ação" / name + creation date / Tentar novamente,
-    // Cancelar. For renaming the title is INFERIDO (the measured one is the destination folder of a copy).
+    // MEASURED (M-D): "Acesso Negado à Pasta de Destino" / "Você precisa de permissão para executar esta ação" / name + creation date / Tentar novamente,
+    // Cancel. For renaming the title is INFERRED (the measured one is the destination folder of a copy).
     std::unique_ptr<ExplorerMessageBox> box(newBox(parent, ExplorerMessageBox::Profile::Confirm, ExplorerMessageBox::Severity::Warning,
                                                    creating ? Tx::tr("Acesso Negado à Pasta de Destino")
                                                             : (item.isDir ? Tx::tr("Acesso à Pasta Negado") : Tx::tr("Acesso ao Arquivo Negado"))));
@@ -492,7 +492,7 @@ std::unique_ptr<ExplorerMessageBox> accessDeniedBox(QWidget* parent, const FileF
 }
 
 std::unique_ptr<ExplorerMessageBox> failureBox(QWidget* parent, Outcome outcome, const QString& detail, bool creating) {
-    // INFERIDO (not measured): Windows' own wording is used where it is known, a single OK button.
+    // INFERRED (not measured): Windows' own wording is used where it is known, a single OK button.
     QString text;
     switch(outcome) {
     case Outcome::NameTooLong: text = Tx::tr("O nome do arquivo é muito longo."); break;
@@ -764,7 +764,7 @@ CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool 
             const FileFacts facts = factsOf(path);
             auto box = inUseBox(dialogParent, facts, processHolding(path));
             if(box->exec() == ExplorerMessageBoxSpec::kFirstNamedId) continue;   // Tentar novamente
-            return CommitResult::KeepEditing;                                     // Cancelar: the editor stays open (measured)
+            return CommitResult::KeepEditing;                                     // Cancel: the editor stays open (measured)
         }
         case Outcome::AccessDenied: {
             auto box = accessDeniedBox(dialogParent, factsOf(path), false);
@@ -1038,7 +1038,7 @@ QString EditorFilter::text() const {
 
 void EditorFilter::fitWidth() {
     // MEASURED (M-C): the editor of "Nova pasta" is 96 x 20 px in a taller row, with the text starting 4 px inside the border. The growth rule is
-    // INFERIDO: the text plus ~34 px (4 px at the start, room to type at the end), never narrower than 96 px and never wider than the space the list
+    // INFERRED: the text plus ~34 px (4 px at the start, room to type at the end), never narrower than 96 px and never wider than the space the list
     // gave it; 20 px high (more when the font is taller), centred in the row.
     auto* le = qobject_cast<QLineEdit*>(editor_.data());
     if(!le || fullWidth_ <= 0 || fullHeight_ <= 0 || le->parentWidget() == nullptr) return;
@@ -1266,7 +1266,7 @@ void rewireCreateNewMenu(Fm::FolderMenu* menu, Fm::FolderView* view) {
             if(found) {
                 const QString fileName = QString::fromStdString(found->name());
                 const QString ext = extensionOf(fileName);
-                const QString base = Tx::tr("Novo(a) %1").arg(found->displayName());   // INFERIDO: Windows names every template "Novo(a) <tipo>"
+                const QString base = Tx::tr("Novo(a) %1").arg(found->displayName());   // INFERRED: Windows names every template "Novo(a) <tipo>"
                 const Fm::FilePath src = found->filePath();
                 QObject::connect(action, &QAction::triggered, cnm, [v, dir, base, ext, src] { createAndEdit(v, CreateKind::FromTemplate, dir, base, ext, src); });
             }

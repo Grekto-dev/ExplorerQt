@@ -155,7 +155,7 @@ public:
     // Persist the settings soon (debounced) so a crash does not lose the window state.
     void scheduleSettingsSave();
     void setWallpaper(const QString& path, const QString& modeString);
-    // `owner`: the window the dialog is opened from. A dialog opened from a modal window (Opções de Pasta) is parented to it and modal too, stacked above
+    // `owner`: the window the dialog is opened from. A dialog opened from a modal window (Folder Options) is parented to it and modal too, stacked above
     // it; without an owner it is the usual independent window.
     void preferences(const QString& page, QWidget* owner = nullptr);
     void desktopPrefrences(const QString& page);

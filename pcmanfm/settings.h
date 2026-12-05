@@ -183,7 +183,7 @@ public:
 
     // Whether the VFS has trash:///. It is NOT known when the Settings are built: asking gvfsd-trash is an IPC call that never returns when
     // the daemon is stuck on a dead network mount, and doing it here (the constructor runs before the first window) kept the application
-    // from ever opening a window. The value starts as "yes" -- the safe guess: the Lixeira path of the app asks GIO `access::can-trash` of
+    // from ever opening a window. The value starts as "yes" -- the safe guess: the Recycle Bin path of the app asks GIO `access::can-trash` of
     // every item with a time budget before libfm is called, so a wrong "yes" only costs the "delete permanently?" question that already
     // exists, while a wrong "no" would silently turn every Delete into a permanent deletion -- and startTrashProbe() corrects it from a
     // worker thread: supportTrashChanged() is emitted if the answer differs, and nothing is changed when there is no answer in time.
@@ -881,7 +881,7 @@ public:
         windowsIconTheme_ = windows;
     }
 
-    // Appearance/Theme: system (default; follows the desktop live), light or dark (Preferências > Exibição > Tema).
+    // Appearance/Theme: system (default; follows the desktop live), light or dark (Preferences > View > Tema).
     ThemePreference themePreference() const {
         return themePreference_;
     }
@@ -890,7 +890,7 @@ public:
         themePreference_ = pref;
     }
 
-    // [UI] Language: "en" (default, also for a profile without the key), "system" or a catalogue code (Preferências > Idioma).
+    // [UI] Language: "en" (default, also for a profile without the key), "system" or a catalogue code (Preferences > Idioma).
     // Read at start-up by Application::init(); the EXPLORERQT_LANG environment variable wins over it.
     QString language() const {
         return language_;
@@ -909,8 +909,8 @@ public:
         classicContextMenu_ = classic;
     }
 
-    // Opções de Pasta > Geral: centred status-bar text with the item count and the free space of the folder's drive (off by default).
-    // w20 (H6): what "+", Ctrl+T and the tab strip's double click open: the Início page (default, as measured on Windows 11) or the current folder.
+    // Folder Options > Geral: centred status-bar text with the item count and the free space of the folder's drive (off by default).
+    // w20 (H6): what "+", Ctrl+T and the tab strip's double click open: the Home page (default, as measured on Windows 11) or the current folder.
     bool newTabOpensHome() const {
         return newTabOpensHome_;
     }
@@ -946,7 +946,7 @@ public:
 
     void addContentPattern(const QString& pattern);
 
-    static QList<int> defaultColumnWidths() {   // Nome, Data, Tipo, Tamanho, ... by visual position (the factory list of "CustomColumnWidths")
+    static QList<int> defaultColumnWidths() {   // Name, Data, Type, Size, ... by visual position (the factory list of "CustomColumnWidths")
         return QList<int>{258, 144, 120, 80, 180, 180, 100, 100};
     }
 

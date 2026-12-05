@@ -451,7 +451,7 @@ private Q_SLOTS:
             QVERIFY(sub);
             QStringList labels;
             for(QAction* a : sub->actions()) labels << plain(a->text());
-            // reference order: Área de Trabalho (criar atalho), [email, bluetooth: omitted], Documentos, Pasta compactada, volumes
+            // reference order: Desktop (create shortcut), [mail, bluetooth: omitted], Documents, Compressed folder, volumes
             QCOMPARE(labels.value(0), QStringLiteral("Área de Trabalho (criar atalho)"));
             QCOMPARE(labels.value(1), QStringLiteral("Documentos"));
             if(labels.contains(QStringLiteral("Pasta compactada"))) QCOMPARE(labels.value(2), QStringLiteral("Pasta compactada"));
@@ -486,7 +486,7 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(QDir::homePath() + QStringLiteral("/Documents/a.txt")), 8000);
         QVERIFY(QFileInfo::exists(root_->filePath(QStringLiteral("a.txt"))));   // "Enviar para" copies
 
-        // Renomear is libfm's own rename action (relabelled, not copied): enabled, same object, so it starts the same inline editor.
+        // Rename is libfm's own rename action (relabelled, not copied): enabled, same object, so it starts the same inline editor.
         // The editor itself cannot be observed under QPA offscreen: the stock Windows 11 button row yields no editor there either
         // (probed while developing), so the check stops at the identity of the action.
         rightClick(w, QStringLiteral("a.txt"), [](QMenu* m) {
@@ -494,7 +494,7 @@ private Q_SLOTS:
             QVERIFY(fm);
             QCOMPARE(find(m, QStringLiteral("Renomear")), fm->renameAction());
             QVERIFY(fm->renameAction()->isEnabled());
-            QCOMPARE(find(m, QStringLiteral("Excluir")), fm->deleteAction());   // Excluir/Recortar/Copiar/Propriedades are libfm's too
+            QCOMPARE(find(m, QStringLiteral("Excluir")), fm->deleteAction());   // Delete/Cut/Copy/Properties are libfm's too
             QCOMPARE(find(m, QStringLiteral("Recortar")), fm->cutAction());
             QCOMPARE(find(m, QStringLiteral("Copiar")), fm->copyAction());
             QCOMPARE(find(m, QStringLiteral("Propriedades")), fm->propertiesAction());
@@ -577,7 +577,7 @@ private Q_SLOTS:
         rightClick(w, QString(), [](QMenu* m) {
             QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
             const QStringList got = layout(m);
-            // Reference order (omitting kWindowsOnlyOmitted): Exibir, Classificar por, Atualizar | Colar, Abrir no Terminal | ... | Novo | Propriedades
+            // Reference order (omitting kWindowsOnlyOmitted): View, Sort by, Refresh | Paste, Open in Terminal | ... | New | Properties
             QCOMPARE(got.first(), QStringLiteral("Exibir"));
             QCOMPARE(got.mid(1, 2), (QStringList{QStringLiteral("Classificar por"), QStringLiteral("Atualizar")}));
             QCOMPARE(got.at(3), QStringLiteral("-"));
@@ -901,7 +901,7 @@ private Q_SLOTS:
         const QImage full = QImage(refPath).convertToFormat(QImage::Format_RGB32);
         QVERIFY(!full.isNull());
         // Its last four groups are exactly what a FILE selection gives here:
-        // [Enviar para] [Recortar Copiar] [Criar atalho Excluir Renomear] [Propriedades] (divider top row = reference y 528).
+        // [Send to] [Cut Copy] [Criar atalho Delete Rename] [Properties] (divider top row = reference y 528).
         const QImage ref = full.copy(417, 528, 306, 728 - 528 + 1);
         settings().setClassicContextMenu(true);
         useDark();
@@ -1001,7 +1001,7 @@ private Q_SLOTS:
         QVERIFY(!QTest::currentTestFailed());
     }
 
-    // Submenu top (reference): Enviar para 535->532, Conceder acesso 408->405, Novo 605->602 (parent row top - 3); Exibir 385->380 (- 5).
+    // Submenu top (reference): Send to 535->532, Conceder acesso 408->405, New 605->602 (parent row top - 3); View 385->380 (- 5).
     void submenuTopMatchesTheReferenceOffsets() {
         settings().setClassicContextMenu(true);
         useDark();
@@ -1134,7 +1134,7 @@ private Q_SLOTS:
         QVERIFY(!box->isChecked());
         restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
         box->setChecked(true);
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);   // Aplicar: live, dialog stays
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);   // Apply: live, dialog stays
         QVERIFY(settings().classicContextMenu());
         QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
         const QString file = settings().profileDir(QStringLiteral("ctx-test")) + QStringLiteral("/settings.conf");
@@ -1145,10 +1145,10 @@ private Q_SLOTS:
             rightClick(*win, QStringLiteral("Documentos"), [](QMenu* m) { QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu")); });
         QVERIFY(!QTest::currentTestFailed());
 
-        QTest::mouseClick(restore, Qt::LeftButton);   // Restaurar Padrões
+        QTest::mouseClick(restore, Qt::LeftButton);   // Restore Defaults
         QVERIFY(!box->isChecked());
         QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        QVERIFY(settings().classicContextMenu());      // not applied until Aplicar/OK
+        QVERIFY(settings().classicContextMenu());      // not applied until Apply/OK
         QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
         QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
         QVERIFY(!settings().classicContextMenu());
@@ -1168,7 +1168,7 @@ private Q_SLOTS:
     // Root cause of the over-wide look (phase 8, item 3): Qt reserves an icon/check column before the text of EVERY row as soon as one row has
     // an icon (+20 px) or a check mark (+8 px), so the text sat at x 46-58 instead of the reference's 37 and the 16 px icon 3 px left of the
     // reference's 11. Windows keeps the 36 px margin constant. Measured on the rendered popups (text first ink 36..39 = 37 +- the glyph's
-    // side bearing; icon ink x 11 +- 1), for real menus with icons (Abrir no Terminal, Novo, Abrir com), marks (Exibir, Classificar por) and none.
+    // side bearing; icon ink x 11 +- 1), for real menus with icons (Open in Terminal, New, Open with), marks (View, Sort by) and none.
     void textOriginAndIconColumnStayAtTheWindowsPositions() {
         settings().setClassicContextMenu(true);
         // The Terminal row takes the clean `terminal` art or, without it, the host theme's `utilities-terminal`; make that icon exist for

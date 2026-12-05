@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // Wave 19 integration. The four lots of the wave were written apart:
-//   * w19-home built ExplorerHomeStore (showRecent / showFrequent / clearHistory) and the Início page;
-//   * w19-dialogs left the privacy boxes and the Limpar button of Opções de Pasta disabled / bound to the old Settings lists;
+//   * w19-home built ExplorerHomeStore (showRecent / showFrequent / clearHistory) and the Home page;
+//   * w19-dialogs left the privacy boxes and the Limpar button of Folder Options disabled / bound to the old Settings lists;
 //   * w19-chrome moved the advanced menu to the top-left corner, resized "···" and shrank the command-bar icons;
 //   * w19-trash made the start-up independent of the trash daemon (tests/startup).
 // Here: the boxes and the button are LIVE, and the page, the corner button, "···" and the themed dialogs work together.
@@ -100,7 +100,7 @@ private Q_SLOTS:
     void init() { store_->clearHistory(); store_->setShowRecent(true); store_->setShowFrequent(true); }
     void cleanup() { closeDialogs(); QApplication::setPalette(oldPalette_); }
 
-    // ---- (a) Opções de Pasta > Geral > Privacidade ----------------------------------------------------------------------------------------
+    // ---- (a) Folder Options > General > Privacy ----------------------------------------------------------------------------------------
     void privacyBoxesAreEnabledAndReflectTheStore() {
         store_->setShowRecent(false);
         MainWindow w(fp(dir_.path()));
@@ -127,7 +127,7 @@ private Q_SLOTS:
         auto* recent = d->findChild<QCheckBox*>(u"showRecentFiles"_s);
         auto* frequent = d->findChild<QCheckBox*>(u"showFrequentFolders"_s);
         QVERIFY(recent && frequent);
-        // Cancelar: nothing is written
+        // Cancel: nothing is written
         recent->setChecked(false);
         frequent->setChecked(false);
         QVERIFY(box(d, QDialogButtonBox::Apply)->isEnabled());
@@ -135,7 +135,7 @@ private Q_SLOTS:
         QTest::mouseClick(box(d, QDialogButtonBox::Cancel), Qt::LeftButton);
         QTRY_VERIFY(!w.findChild<QDialog*>(u"explorerFolderOptions"_s));
         QVERIFY(store_->showRecent() && store_->showFrequent());
-        // Aplicar: written, dialog stays, Apply is disabled again
+        // Apply: written, dialog stays, Apply is disabled again
         d = options(w);
         QVERIFY(d);
         d->findChild<QCheckBox*>(u"showRecentFiles"_s)->setChecked(false);
@@ -152,7 +152,7 @@ private Q_SLOTS:
         store_->flush();
         ExplorerHomeStore reread(store_->filePath());
         QVERIFY(!reread.showRecent() && !reread.showFrequent());
-        // reopened: reflects the state; Restaurar Padrões turns both back on (pending until OK)
+        // reopened: reflects the state; Restore Defaults turns both back on (pending until OK)
         d = options(w);
         QVERIFY(d);
         QVERIFY(!d->findChild<QCheckBox*>(u"showRecentFiles"_s)->isChecked());
@@ -176,7 +176,7 @@ private Q_SLOTS:
         QVERIFY(clear && clear->isEnabled());   // always available, like the button of Windows (the system list cannot be counted here)
         QTest::mouseClick(clear, Qt::LeftButton);
         QCOMPARE(clear->text(), u"Pendente"_s);
-        QVERIFY(!store_->frequentFolders(10).isEmpty() && !store_->openedFiles().isEmpty());   // nothing happens before Aplicar / OK
+        QVERIFY(!store_->frequentFolders(10).isEmpty() && !store_->openedFiles().isEmpty());   // nothing happens before Apply / OK
         QTest::mouseClick(box(d, QDialogButtonBox::Cancel), Qt::LeftButton);
         QTRY_VERIFY(!w.findChild<QDialog*>(u"explorerFolderOptions"_s));
         QVERIFY(!store_->frequentFolders(10).isEmpty() && !store_->openedFiles().isEmpty());
@@ -219,7 +219,7 @@ private Q_SLOTS:
         QTest::mouseClick(box(d, QDialogButtonBox::Ok), Qt::LeftButton);
         QTRY_VERIFY_WITH_TIMEOUT(page->recentsAreOff() && page->showsEmptyState(), 5000);
         QVERIFY(!page->emptyLinkText().isEmpty());
-        // ... and the link of the page opens Opções de Pasta showing the boxes (the same dialog)
+        // ... and the link of the page opens Folder Options showing the boxes (the same dialog)
         QSignalSpy spy(page, &ExplorerHomePage::privacySettingsRequested);
         QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::NoModifier, page->emptyLinkRect().center());
         QCOMPARE(spy.count(), 1);
@@ -227,7 +227,7 @@ private Q_SLOTS:
         QVERIFY(!w.findChild<QDialog*>(u"explorerFolderOptions"_s)->findChild<QCheckBox*>(u"showRecentFiles"_s)->isChecked());
     }
 
-    // Opções de Pasta is centred on its window and inside the screen (its size is only known after the layout runs).
+    // Folder Options is centred on its window and inside the screen (its size is only known after the layout runs).
     void folderOptionsIsCentredOnItsWindowAndInsideTheScreen() {
         MainWindow w(fp(dir_.path()));
         w.show();
@@ -244,7 +244,7 @@ private Q_SLOTS:
         QVERIFY2(qAbs(g.center().x() - wg.center().x()) <= 3, qPrintable(u"horizontal centre %1 vs window %2"_s.arg(g.center().x()).arg(wg.center().x())));
     }
 
-    // ---- (b) the corner button, the Início tab and the "+" ---------------------------------------------------------------------------------
+    // ---- (b) the corner button, the Home tab and the "+" ---------------------------------------------------------------------------------
     void cornerButtonTabsAndPlusLiveTogetherWithInicio_data() {
         QTest::addColumn<bool>("dark"); QTest::addColumn<int>("width");
         for(const int width : {760, 1280}) {
@@ -269,7 +269,7 @@ private Q_SLOTS:
         QVERIFY(title && tabs && adv && plus && minimize);
         QCOMPARE(tabs->count(), 1);
         QVERIFY2(!tabs->tabIcon(0).isNull(), "the Início tab has the house icon");
-        // "+" opens Início (whatever the current tab shows), six times: the strip overflows at 760 px and scrolls
+        // "+" opens Home (whatever the current tab shows), six times: the strip overflows at 760 px and scrolls
         for(int i = 0; i < 6; ++i) {
             plus->click();
             QTRY_COMPARE_WITH_TIMEOUT(tabs->count(), i + 2, 3000);
@@ -296,7 +296,7 @@ private Q_SLOTS:
         tabs->setCurrentIndex(0);
         QTest::qWait(100);
         QVERIFY(tabs->tabRect(0).left() >= 0);
-        // the corner menu opens below the button with Preferências, over the page
+        // the corner menu opens below the button with Preferences, over the page
         QVERIFY(adv->menu());
         adv->menu()->popup(adv->mapToGlobal(QPoint(0, adv->height())));
         QTRY_VERIFY(adv->menu()->isVisible());
@@ -337,7 +337,7 @@ private Q_SLOTS:
         QTRY_COMPARE(plate().name(), QColor(QLatin1String(t.plate)).name());
     }
 
-    // ---- (c) the command bar on the Início page --------------------------------------------------------------------------------------------
+    // ---- (c) the command bar on the Home page --------------------------------------------------------------------------------------------
     void commandBarAndMoreButtonWorkOnTheInicioPage() {
         QApplication::setPalette(appPalette(true));
         ExplorerIcons::installTheme();
@@ -361,20 +361,20 @@ private Q_SLOTS:
         for(QAction* a : more->menu()->actions()) if(!a->isSeparator() && a->isVisible()) { texts << a->text(); enabled[a->text()] = a->isEnabled(); }
         qInfo().noquote() << "more menu on Início:" << texts.join(u" | "_s);
         QVERIFY2(!texts.contains(u"Fixar no Acesso rápido"_s) && !texts.contains(u"Compactar para arquivo ZIP"_s) && !texts.contains(u"Copiar caminho"_s),
-                 qPrintable(texts.join(u" | "_s)));   // nothing selected on Início: only the page-wide entries
+                 qPrintable(texts.join(u" | "_s)));   // nothing selected on Home: only the page-wide entries
         QVERIFY(!texts.isEmpty());
         bool properties = false, options = false;
         for(const QString& t : texts) { properties |= t.contains(u"Propriedades"_s); options |= t.contains(u"Opções"_s); }
         QVERIFY(properties && options);
         for(const QString& t : texts) if(t.contains(u"Propriedades"_s)) QVERIFY2(!enabled[t], "Propriedades is disabled on Início (Windows)");
         more->menu()->close();
-        // Opções (the last item) opens the dialog with the privacy boxes
+        // Options (the last item) opens the dialog with the privacy boxes
         for(QAction* a : more->menu()->actions()) if(a->text().contains(u"Opções"_s)) a->trigger();
         QTRY_VERIFY_WITH_TIMEOUT(w.findChild<QDialog*>(u"explorerFolderOptions"_s), 3000);
         QVERIFY(w.findChild<QDialog*>(u"explorerFolderOptions"_s)->findChild<QCheckBox*>(u"showRecentFiles"_s)->isEnabled());
     }
 
-    // ---- (f) the dark hover / pressed fills of every command-bar button are the measured ones (Detalhes, Classificar, Visualizar, Mais, ···) -----
+    // ---- (f) the dark hover / pressed fills of every command-bar button are the measured ones (Details, Sort, View, Mais, ···) -----
     void darkCommandHoverAndPressedAreTheWindowsOnes() {
         QCOMPARE(QString::fromLatin1(ExplorerTokens::kDark.cmdHover), u"#272727"_s);
         QCOMPARE(QString::fromLatin1(ExplorerTokens::kDark.cmdPressed), u"#222222"_s);
@@ -384,7 +384,7 @@ private Q_SLOTS:
         QCOMPARE(QString::fromLatin1(ExplorerTokens::kLight.cmdPressed), u"#f9f9f9"_s);
     }
 
-    // ---- (d) the themed dialogs follow the scheme with the Início page open ---------------------------------------------------------------
+    // ---- (d) the themed dialogs follow the scheme with the Home page open ---------------------------------------------------------------
     void dialogsFollowTheSchemeWithInicioOpen_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
     void dialogsFollowTheSchemeWithInicioOpen() {
         QFETCH(bool, dark);
@@ -404,7 +404,7 @@ private Q_SLOTS:
         QApplication::setPalette(appPalette(!dark));
         QTRY_COMPARE_WITH_TIMEOUT(w.currentPage()->homePage()->dark(), !dark, 3000);
         QTRY_VERIFY_WITH_TIMEOUT(dark ? bodyOf(d->grab().toImage()).lightness() > 190 : bodyOf(d->grab().toImage()).lightness() < 90, 3000);
-        // "Abrir Preferências…" stacks the themed Preferências over it, button order OK / Cancelar / Aplicar of the app's style
+        // "Abrir Preferências…" stacks the themed Preferences over it, button order OK / Cancel / Apply of the app's style
         QApplication::setPalette(appPalette(dark));
         QTest::qWait(100);
         QTest::mouseClick(d->findChild<QPushButton*>(u"openPreferences"_s) ? d->findChild<QPushButton*>(u"openPreferences"_s) : nullptr, Qt::LeftButton);

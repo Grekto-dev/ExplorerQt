@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Cliente Qt de teste: QFileDialog estático. Uso: qt_open_test [open|openmulti|save|dir]
-// Imprime o que o QFileDialog devolveu e se o diálogo "nativo" (portal) foi usado.
+// Qt test client: static QFileDialog. Usage: qt_open_test [open|openmulti|save|dir]
+// Prints what the QFileDialog returned and whether the "native" (portal) dialog was used.
 #include <QApplication>
 #include <QFileDialog>
 #include <QTimer>
@@ -26,8 +26,8 @@ int main(int argc, char **argv) {
         fprintf(stderr, "platformTheme name=%s usePlatformNativeDialog(FileDialog)=%d\n",
                 qPrintable(th->name()), th->usePlatformNativeDialog(QPlatformTheme::FileDialog));
 #endif
-    // O tema xdgdesktopportal lê FileChooser.version de forma ASSÍNCRONA (qxdgdesktopportaltheme.cpp);
-    // sem rodar o event loop antes, o 1o diálogo cai no tema base (GTK3). Um app real já girou o loop.
+    // The xdgdesktopportal theme reads FileChooser.version ASYNCHRONOUSLY (qxdgdesktopportaltheme.cpp);
+    // without running the event loop first, the 1st dialog falls back to the base theme (GTK3). A real app has already spun the loop.
     if (qEnvironmentVariableIsEmpty("SPIKE_NO_WARMUP")) {
         QElapsedTimer et; et.start();
         while (et.elapsed() < 600) QCoreApplication::processEvents(QEventLoop::AllEvents, 50);

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Data of the "Início" page (docs/fidelity/home-page.md): Acesso rápido tiles, Recentes, Favoritos, Compartilhado.
+// Data of the "Início" page (docs/fidelity/home-page.md): Quick access tiles, Recent, Favorites, Shared.
 // ExplorerHomeSource is the replaceable interface (tests use a fixture); ExplorerGioHomeSource is the production one: it reads the
 // system's recently-used.xbel and checks that local entries still exist on a DETACHED worker thread, so a dead network mount can delay
 // the list but never the window. Nothing is mounted, no cookie or network is read; non-local URIs are listed without being touched.
@@ -19,24 +19,24 @@ class QIODevice;
 
 namespace PCManFM {
 
-// One tile of Acesso rápido.
+// One tile of Quick access.
 struct ExplorerHomeFolder {
     QString uri;          // file:///... or a remote URI
     QString name;         // display name
     QString subtitle;     // "Armazenado localmente" for the known folders, else the location of the parent
     QString iconRole;     // ExplorerIcons role ("downloads", "folder", ...)
     bool pinned = false;  // pinned (pin glyph, "Fixo" tooltip, "Desafixar") or frequent
-    bool known = false;   // a known folder (Área de Trabalho, Downloads, ...): cannot be unpinned by the page, it is part of the set
+    bool known = false;   // a known folder (Desktop, Downloads, ...): cannot be unpinned by the page, it is part of the set
     bool local = true;
 };
 
-// One row of Recentes / Favoritos / Compartilhado.
+// One row of Recent / Favorites / Shared.
 struct ExplorerHomeFile {
     QString uri;
     QString name;
     QString location;     // the parent folder, Windows style ("pedro/w8-fixture")
     QString mime;
-    QDateTime accessed;   // invalid = unknown (Favoritos, Compartilhado)
+    QDateTime accessed;   // invalid = unknown (Favorites, Shared)
     qint64 size = -1;     // bytes, -1 = unknown
     bool local = true;
     bool isDir = false;
@@ -50,7 +50,7 @@ struct ExplorerHomeSnapshot {
     QList<ExplorerHomeFile> shared;
 };
 
-constexpr int kExplorerHomeMaxRecent = 100;   // Recentes shows at most this many rows (UNMEASURED in the Windows reference: the VM had < 30)
+constexpr int kExplorerHomeMaxRecent = 100;   // Recent shows at most this many rows (UNMEASURED in the Windows reference: the VM had < 30)
 constexpr int kExplorerHomeMaxFrequent = 20;  // frequent folders after the pinned ones (UNMEASURED)
 
 class ExplorerHomeSource : public QObject {
@@ -58,9 +58,9 @@ class ExplorerHomeSource : public QObject {
 public:
     using QObject::QObject;
     virtual ExplorerHomeSnapshot snapshot() const = 0;
-    virtual void refresh() = 0;                 // asks again (Atualizar); never blocks
+    virtual void refresh() = 0;                 // asks again (Refresh); never blocks
     virtual void setActive(bool active) { Q_UNUSED(active); }
-    // The window became the active one again while Início is shown: other programs may have deleted/moved files meanwhile. One cheap, coalesced
+    // The window became the active one again while Home is shown: other programs may have deleted/moved files meanwhile. One cheap, coalesced
     // re-read (a worker stats the rows); no timer.
     virtual void viewed() { refresh(); }
     // "Fixar no Acesso rápido" / "Desafixar" of a local folder (the same list as the sidebar's pinned folders)

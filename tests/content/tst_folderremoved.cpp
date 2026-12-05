@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Depuração 4 (QA exploratório): apagar POR FORA a pasta que uma aba mostra fechava a aba e, com uma aba só, a janela e o aplicativo
-// (`closeOnUnmount` vale true por padrão e `TabPage::onFolderRemoved` o aplicava também à pasta apagada). Como o Explorador do Windows 11, a
-// janela NÃO fecha: a aba vai para o ancestral existente mais próximo. Janelas reais offscreen, a pasta apagada por um processo `rm -rf` (o
-// monitor do libfm é quem avisa), esperas por condição (QTRY), nada de tempo fixo. docs/fidelity/folder-removed.md.
+// Debugging 4 (exploratory QA): deleting FROM OUTSIDE the folder a tab shows used to close the tab and, with a single tab, the window and the application
+// (`closeOnUnmount` is true by default and `TabPage::onFolderRemoved` applied it to the deleted folder as well). Like Windows 11 Explorer, the
+// window does NOT close: the tab goes to the nearest existing ancestor. Real offscreen windows, the folder deleted by an `rm -rf` process (libfm's
+// monitor does the notifying), waits on conditions (QTRY), no fixed sleeps. docs/fidelity/folder-removed.md.
 #include "application.h"
 #include "mainwindow.h"
 #include "tabpage.h"
@@ -176,7 +176,7 @@ private Q_SLOTS:
         QCOMPARE(tabsOf(w)->count(), 1);
     }
 
-    // the other value of Preferências (\"go to the home folder\" on unmount) is about the UNMOUNT too: a removed folder goes to its ancestor, not home
+    // the other value of Preferences (\"go to the home folder\" on unmount) is about the UNMOUNT too: a removed folder goes to its ancestor, not home
     void theHomeChoiceOfUnmountDoesNotDecideARemoval() {
         auto& settings = static_cast<Application*>(qApp)->settings();
         const auto restore = qScopeGuard([&settings] { settings.setCloseOnUnmount(true); });
@@ -226,7 +226,7 @@ private Q_SLOTS:
         QPointer<TabPage> p(page);
         auto folder = page->folder();
         Q_EMIT folder->unmount();
-        QTRY_VERIFY(!p);                       // the "close the tab" option of Preferências still closes the tab of an unmounted volume
+        QTRY_VERIFY(!p);                       // the "close the tab" option of Preferences still closes the tab of an unmounted volume
         QCOMPARE(tabsOf(w)->count(), 1);
         QVERIFY(w && w->isVisible());
     }

@@ -229,7 +229,7 @@ class FileDialogCliInXephyr(unittest.TestCase):
     def test_the_selection_of_the_list_is_returned_with_shift_tab_and_type_ahead(self):
         proc = self.start('open', '--dir', self.dir)
         self.open_window(proc)
-        self.session.key('Tab', shift=True)   # the focus starts in Nome; Shift+Tab goes back round to the LIST (measured order, tst_filedialog)
+        self.session.key('Tab', shift=True)   # the focus starts in Name; Shift+Tab goes back round to the LIST (measured order, tst_filedialog)
         time.sleep(0.4)
         self.session.type('b')                # type-ahead: the first item that starts with "b" (b.txt)
         time.sleep(0.5)

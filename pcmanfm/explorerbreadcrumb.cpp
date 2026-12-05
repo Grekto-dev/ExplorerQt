@@ -1191,7 +1191,7 @@ void BreadcrumbBehavior::refresh() {
             requestProbe(dir);
             painted = probedKnown_ && probedDir_ == dir && (probedHas_ || (showHidden() && probedHasHidden_));
         }
-        // Início, Lixeira, Rede: no chevron after the name (Windows). Not when a crumb follows it: inside the Lixeira (and after Subir, libfm keeps the
+        // Home, Recycle Bin, Network: no chevron after the name (Windows). Not when a crumb follows it: inside the Recycle Bin (and after Up, libfm keeps the
         // crumbs that were ahead) the chevron separates the name from the next one.
         if(segment->property("explorerNoChevron").toBool() && i == segs.size() - 1) painted = false;
         const bool active = painted && native;
@@ -1431,7 +1431,7 @@ bool BreadcrumbBehavior::eventFilter(QObject* watched, QEvent* event) {
                 bar_->closeEditor();
                 return true;
             }
-            // Início / Este Computador show their NAME in the field (Windows), not the URI: Enter on the untouched name goes back to the page.
+            // Home / This PC show their NAME in the field (Windows), not the URI: Enter on the untouched name goes back to the page.
             if((key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) && edit->property("explorerShownText").isValid()
                && edit->text() == edit->property("explorerShownText").toString())
                 edit->setText(edit->property("explorerShownUri").toString());
@@ -1483,8 +1483,8 @@ void BreadcrumbBehavior::polishEditor() {
         edit->setProperty("explorerEscFilter", true);
         edit->installEventFilter(this);
         // Windows, edit mode on the places that have no folder path: the field reads "Início" (selected) / "Este Computador", never "home:///".
-        // The Lixeira and Rede are the same kind of place: INFERRED (not measured in the VM) that they read "Lixeira" / "Rede"; a folder inside
-        // the Lixeira keeps its URI (trash:///pasta) in the field.
+        // The Recycle Bin and Network are the same kind of place: INFERRED (not measured in the VM) that they read "Lixeira" / "Rede"; a folder inside
+        // the Recycle Bin keeps its URI (trash:///pasta) in the field.
         const QString uri = bar_->path().isValid() ? QString::fromUtf8(bar_->path().uri().get()) : QString();
         const QString shown = bar_->path().isValid() && ExplorerAddressIcon::virtualRootUri(bar_->path()) == uri ? ExplorerAddressIcon::virtualRootName(bar_->path()) : QString();
         if(!shown.isEmpty() && edit->text() == uri) {
@@ -1700,9 +1700,9 @@ void BreadcrumbBehavior::lateArrived(const QByteArray& dir, bool probeOnly, cons
     if(flyout_ && dir == flyoutDir_) listingArrived(dir, listing);
 }
 
-// The places under the leading chevron. Windows lists the children of its Desktop (Início, Galeria, OneDrive, Área de Trabalho, Documentos, Downloads, Imagens,
-// Músicas, Vídeos, the user's folder, Este Computador, Rede, Lixeira…): the same locations this program has, in that order. INFERRED from the one list shown
-// in the VM (10 rows visible of a longer one). Galeria / OneDrive have no counterpart here.
+// The places under the leading chevron. Windows lists the children of its Desktop (Home, Gallery, OneDrive, Desktop, Documentos, Downloads, Imagens,
+// Music, Videos, the user's folder, This PC, Network, Recycle Bin…): the same locations this program has, in that order. INFERRED from the one list shown
+// in the VM (10 rows visible of a longer one). Gallery / OneDrive have no counterpart here.
 QList<QPair<QString, QByteArray>> BreadcrumbBehavior::leadPlaces() {
     QList<QPair<QString, QByteArray>> out;
     out.append({tr("Início"), QByteArray("home:///")});

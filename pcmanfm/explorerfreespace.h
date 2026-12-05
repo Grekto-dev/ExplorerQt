@@ -29,7 +29,7 @@ public:
     // The blocking query: `where` is a local path or a URI. Invalid for virtual schemes and for places that report no (or a zero) capacity.
     // Runs on the worker; public so tests can exercise it directly.
     static Info query(const QString& where);
-    // True for the folders that have no drive behind them (Este Computador, Lixeira, busca, recentes, rede...): never queried.
+    // True for the folders that have no drive behind them (This PC, Recycle Bin, busca, recentes, rede...): never queried.
     static bool isVirtualLocation(const QString& where);
     // Test seam: replaces query() on the worker thread (nullptr = the real one). The function must be thread-safe.
     static void setQueryOverride(std::function<Info(const QString&)> fn);

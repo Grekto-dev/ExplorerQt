@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Atualização automática (w43-live): o que a interface mostra quando OUTRO PROCESSO muda a pasta por fora. Janelas reais offscreen, pasta privada
-// criada pelo teste, as mudanças feitas por `sh`/`touch`/`mv`... (processos de verdade, o monitor do libfm é quem avisa), esperas por condição
-// (nada de tempo fixo) e a LATÊNCIA medida em ms (relógio de parede só para a latência; CPU sempre por CLOCK_*_CPUTIME_ID).
+// Live update (w43-live): what the interface shows when ANOTHER PROCESS changes the folder from outside. Real offscreen windows, a private folder
+// created by the test, changes made by `sh`/`touch`/`mv`... (real processes, libfm's monitor does the notifying), waits on conditions
+// (no fixed sleeps) and the LATENCY measured in ms (wall clock only for the latency; CPU always via CLOCK_*_CPUTIME_ID).
 //
-// Modo MEDIÇÃO: `LIVE_MATRIX=<arquivo.tsv>` grava uma linha por (superfície, mudança): latência em ms, -1 = nunca atualizou em 6 s. Com
-// `LIVE_MEASURE=1` nada é afirmado (só mede). Sem LIVE_MEASURE cada linha é AFIRMADA: o que já atualiza sozinho tem de continuar atualizando e as
-// LACUNAS conhecidas (kGaps) têm de continuar sendo lacunas (uma lacuna que passa a funcionar derruba o teste até sair da lista: o teste é a
-// prova de cada correção). docs/fidelity/live-updates.md.
+// MEASURE mode: `LIVE_MATRIX=<file.tsv>` writes one line per (surface, change): latency in ms, -1 = never updated within 6 s. With
+// `LIVE_MEASURE=1` nothing is asserted (it only measures). Without LIVE_MEASURE every line is ASSERTED: whatever already updates by itself must keep updating and the
+// known GAPS (kGaps) must keep being gaps (a gap that starts to work fails the test until it leaves the list: the test is the
+// proof of each fix). docs/fidelity/live-updates.md.
 #include "application.h"
 #include "mainwindow.h"
 #include "tabpage.h"
@@ -49,7 +49,7 @@ using namespace Qt::StringLiterals;
 namespace {
 constexpr int kTimeoutMs = 6000;
 
-// "superfície|mudança" que HOJE não atualiza sozinha (lacunas medidas; a lista encolhe a cada correção)
+// "surface|change" that does NOT update by itself TODAY (measured gaps; the list shrinks with every fix)
 const QSet<QString>& kGaps() {
     static const QSet<QString> gaps = {
         // search:// is a one-shot walk of the folders (libfm's search job): the result folder has no monitor at all
@@ -64,7 +64,7 @@ double cpuMs(clockid_t id) { timespec ts; ::clock_gettime(id, &ts); return ts.tv
 double threadCpuMs() { return cpuMs(CLOCK_THREAD_CPUTIME_ID); }
 double processCpuMs() { return cpuMs(CLOCK_PROCESS_CPUTIME_ID); }
 
-// um processo de verdade, fora do aplicativo (bloqueia o laço de eventos por alguns ms: a latência conta a partir do fim do comando)
+// a real process, outside the application (it blocks the event loop for a few ms: latency counts from the end of the command)
 bool outside(const QString& dir, const QString& script) {
     QProcess p;
     p.setWorkingDirectory(dir);
@@ -73,7 +73,7 @@ bool outside(const QString& dir, const QString& script) {
 }
 
 using Probe = std::function<bool()>;
-// ms até a condição valer (laço de eventos rodando), -1 se não valeu em `timeout`
+// ms until the condition holds (event loop running), -1 if it did not hold within `timeout`
 double waitFor(const Probe& probe, int timeout = kTimeoutMs) {
     QElapsedTimer t;
     t.start();
@@ -84,7 +84,7 @@ double waitFor(const Probe& probe, int timeout = kTimeoutMs) {
     }
 }
 
-// o que o usuário vê: o modelo (com filtro e ordem) que a visão mostra
+// what the user sees: the model (with filter and order) that the view shows
 struct Seen {
     QAbstractItemView* view = nullptr;
     Fm::ProxyFolderModel* proxy = nullptr;
@@ -430,7 +430,7 @@ private Q_SLOTS:
     }
 
 
-    // ---- 7. Lixeira (items put in the bin by ANOTHER process: the freedesktop folders are written directly) ---------------------------
+    // ---- 7. Recycle Bin (items put in the bin by ANOTHER process: the freedesktop folders are written directly) ---------------------------
     void trash() {
         if(!qEnvironmentVariableIsSet("LIVE_PRIVATE_SESSION")) QSKIP("needs run-live.sh (private gvfsd-trash)");
         const QString bin = QString::fromLocal8Bit(qgetenv("XDG_DATA_HOME")) + u"/Trash"_s;
@@ -456,7 +456,7 @@ private Q_SLOTS:
         rec(u"Lixeira"_s, u"esvaziada por outro processo"_s, waitFor([&] { return s.rows() == 0; }));
     }
 
-    // ---- 8. Início (Recentes / Acesso rápido / Favoritos) --------------------------------------------------------------------------------
+    // ---- 8. Home (Recent / Quick access / Favorites) --------------------------------------------------------------------------------
     void homePage() {
         const QString home = QDir::homePath();
         const QString xbel = QString::fromLocal8Bit(qgetenv("XDG_DATA_HOME")) + u"/recently-used.xbel"_s;
@@ -507,7 +507,7 @@ private Q_SLOTS:
         rec(u"Início"_s, u"pasta do Acesso rápido apagada por fora (ao voltar à janela)"_s, hadDocs ? waitFor([&] { return !hp->tileUris().contains(docUri); }, 4000) : -2, hadDocs ? QString() : u"(a pasta nem era mostrada)"_s);
     }
 
-    // ---- 9. Este Computador: the page follows its source; the source follows the monitor and (not) the free space ------------------------------
+    // ---- 9. This PC: the page follows its source; the source follows the monitor and (not) the free space ------------------------------
     void computerPage() {
         class Fake : public ExplorerComputerSource {
         public:
@@ -693,7 +693,7 @@ private Q_SLOTS:
         rec(u"FUSE/rede (sem inotify)"_s, u"criar arquivo pelo servidor"_s, waitFor([&] { return s.has(u"new.txt"_s); }, 12000), monitor ? u"o libfm tem monitor (o GIO usa inotify local/sondagem)"_s : u"sem monitor"_s);
         QVERIFY(outside(src, u"rm b.txt"_s));
         rec(u"FUSE/rede (sem inotify)"_s, u"apagar pelo servidor"_s, waitFor([&] { return !s.has(u"b.txt"_s); }, 12000));
-        // F5 (Atualizar) must still show the truth
+        // F5 (Refresh) must still show the truth
         w->currentPage()->reload();
         rec(u"FUSE/rede (sem inotify)"_s, u"Atualizar (F5) mostra tudo"_s, waitFor([&] { return s.has(u"new.txt"_s) && !s.has(u"b.txt"_s); }, 12000));
     }
@@ -763,7 +763,7 @@ private Q_SLOTS:
 };
 
 int main(int argc, char** argv) {
-    // run-live.sh makes HOME/XDG_*/D-Bus BEFORE this process starts (gvfsd-trash must inherit them: the Lixeira is the test's own); without it the
+    // run-live.sh makes HOME/XDG_*/D-Bus BEFORE this process starts (gvfsd-trash must inherit them: the Recycle Bin is the test's own); without it the
     // same isolation as the other window tests (no session bus, everything in a temporary folder).
     QTemporaryDir config;
     if(!config.isValid()) return 2;

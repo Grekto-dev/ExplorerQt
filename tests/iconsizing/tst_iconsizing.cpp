@@ -228,7 +228,7 @@ private Q_SLOTS:
         QCOMPARE(IconFrame::categoryOf(QStringLiteral("inode-directory")), IconFrame::Category::Folder);
         QCOMPARE(IconFrame::categoryOf(QStringLiteral("application-x-executable")), IconFrame::Category::App);
         QCOMPARE(IconFrame::categoryOf(QStringLiteral("go-next")), IconFrame::Category::None);
-        QCOMPARE(IconFrame::categoryOf(QStringLiteral("home")), IconFrame::Category::None);   // the house of Início / the address bar is a glyph at exact sizes
+        QCOMPARE(IconFrame::categoryOf(QStringLiteral("home")), IconFrame::Category::None);   // the house of Home / the address bar is a glyph at exact sizes
     }
 
     void theWindowsThemeFitsEveryFileRoleToItsFrame_data() {

@@ -81,14 +81,14 @@ class FolderOptionsTest : public QObject {
         const double la = luminance(a), lb = luminance(b);
         return (qMax(la, lb) + 0.05) / (qMin(la, lb) + 0.05);
     }
-    // Indicador do widget real (grab de verdade, com o DPR da janela); `rect` em coordenadas lógicas do checkbox.
+    // Indicator of the real widget (a real grab, with the window's DPR); `rect` in the checkbox's logical coordinates.
     static QRect indicatorRect(QCheckBox* box) {
         QStyleOptionButton option;
         option.initFrom(box);
         option.rect = box->rect();
         return box->style()->subElementRect(QStyle::SE_CheckBoxIndicator, &option, box);
     }
-    // Recorte do grab() da JANELA real (o que o usuário vê, com o fundo e o DPR dela), em coordenadas lógicas do widget.
+    // Crop of the real WINDOW's grab() (what the user sees, with its background and DPR), in the widget's logical coordinates.
     static QImage grabRect(QWidget* widget, const QRect& logical) {
         QWidget* top = widget->window();
         const QImage image = top->grab().toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
@@ -96,8 +96,8 @@ class FolderOptionsTest : public QObject {
         const QPoint origin = widget->mapTo(top, logical.topLeft());
         return image.copy(QRect(QPoint(qFloor(origin.x() * dpr), qFloor(origin.y() * dpr)), QSize(qRound(logical.width() * dpr), qRound(logical.height() * dpr))));
     }
-    // `expected` (a arte pintada sobre o fundo) está em algum ponto de `logical` da janela real, pixel a pixel. A posição física de um
-    // widget a DPR fracionário é arredondada pelo Qt; procura-se ±3 px em torno da prevista, em vez de supor o arredondamento.
+    // `expected` (the art painted over the background) is somewhere inside `logical` of the real window, pixel by pixel. The physical position of a
+    // widget at a fractional DPR is rounded by Qt; we search ±3 px around the predicted one instead of assuming the rounding.
     static bool windowContains(QWidget* widget, const QRect& logical, const QImage& expected) {
         QWidget* top = widget->window();
         const QImage image = top->grab().toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
@@ -130,7 +130,7 @@ static QPointF subPixelPhase(QWidget* widget, const QRect& logical) {
             for(int x = 0; x < image.width(); ++x) n += (image.pixel(x, y) & 0xffffff) == (rgb & 0xffffff);
         return n;
     }
-    static QColor surroundOf(QCheckBox* box) {   // fundo real ao lado da caixa, lido da janela já pintada
+    static QColor surroundOf(QCheckBox* box) {   // real background next to the box, read from the already painted window
         return grabRect(box, QRect(-2, box->height() / 2, 1, 1)).pixelColor(0, 0);
     }
 private Q_SLOTS:
@@ -145,8 +145,8 @@ private Q_SLOTS:
         app()->settings().load(QStringLiteral("folder-options-test"));
     }
 
-    // Windows' property-sheet buttons (OK, Cancelar, Aplicar) and the page buttons (Personalizar..., Restaurar Padrões, Limpar, Remover ícones
-    // baixados) are text only; the dialog keeps their measured size and the OK default.
+    // Windows' property-sheet buttons (OK, Cancel, Apply) and the page buttons (Customize..., Restore Defaults, Clear, Remove downloaded
+    // icons) are text only; the dialog keeps their measured size and the OK default.
     void everyButtonOfTheDialogIsTextOnly_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
     void everyButtonOfTheDialogIsTextOnly() {
         QFETCH(bool, dark);
@@ -244,8 +244,8 @@ private Q_SLOTS:
         QTRY_VERIFY(window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")) == nullptr);
     }
 
-    // w19: the "Preferências" tab opens THE Preferences window, stacked modal over Opções de Pasta; two clicks never make two windows, Esc closes only the top
-    // one, and the pending choices of Opções de Pasta (and its OK / Cancelar / Aplicar) are untouched.
+    // w19: the "Preferências" tab opens THE Preferences window, stacked modal over Folder Options; two clicks never make two windows, Esc closes only the top
+    // one, and the pending choices of Folder Options (and its OK / Cancel / Apply) are untouched.
     void preferencesTabOpensPreferencesOnceStackedOverTheOptions() {
         QTemporaryDir root;
         QVERIFY(root.isValid());
@@ -277,14 +277,14 @@ private Q_SLOTS:
         QTRY_COMPARE(preferencesWindows().size(), 1);
         QPointer<PreferencesDialog> prefs = preferencesWindows().first();
         QVERIFY(QTest::qWaitForWindowExposed(prefs));
-        QCOMPARE(prefs->parentWidget(), dialog);                 // stacked over the Opções de Pasta window
+        QCOMPARE(prefs->parentWidget(), dialog);                 // stacked over the Folder Options window
         QVERIFY(prefs->isModal());
         QCOMPARE(QApplication::activeModalWidget(), prefs.data());
         openPrefs->click();                                       // a second click (programmatic: the modal blocks the mouse) raises, never duplicates
         openPrefs->click();
         QCOMPARE(preferencesWindows().size(), 1);
         QCOMPARE(window.findChildren<PreferencesDialog*>().size(), 1);   // one object, not just one visible window
-        // Esc closes only Preferências; Opções de Pasta is still there with its pending choice
+        // Esc closes only Preferences; Folder Options is still there with its pending choice
         QTest::keyClick(prefs, Qt::Key_Escape);
         QTRY_VERIFY(!prefs);
         QVERIFY(dialog->isVisible());
@@ -297,10 +297,10 @@ private Q_SLOTS:
         QTRY_COMPARE(preferencesWindows().size(), 0);
         QTest::keyClick(dialog, Qt::Key_Escape);
         QTRY_VERIFY(window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")) == nullptr);
-        QVERIFY(!app()->settings().openActivatedFoldersInNewWindow());   // Cancelar-like close: nothing was applied
+        QVERIFY(!app()->settings().openActivatedFoldersInNewWindow());   // Cancel-like close: nothing was applied
     }
 
-    // w20 (D1): Preferências already open WITHOUT an owner (from the menu) and then asked for through Opções de Pasta (application-modal): it must become
+    // w20 (D1): Preferences already open WITHOUT an owner (from the menu) and then asked for through Folder Options (application-modal): it must become
     // that window's modal child and answer to the mouse and the keyboard -- it used to stay visible and inert behind the modal.
     void preferencesOpenedFromTheMenuStaysUsableFromTheOptions() {
         QTemporaryDir root;
@@ -320,7 +320,7 @@ private Q_SLOTS:
         auto* openPrefs = dialog->findChild<QPushButton*>(QStringLiteral("openPreferences"));
         QVERIFY(openPrefs);
         QTest::mouseClick(openPrefs, Qt::LeftButton);
-        QTRY_COMPARE(prefs->parentWidget(), dialog);                   // the same window, now stacked over Opções de Pasta
+        QTRY_COMPARE(prefs->parentWidget(), dialog);                   // the same window, now stacked over Folder Options
         QVERIFY(prefs->isModal());
         QVERIFY(prefs->isVisible());
         QTRY_COMPARE(QApplication::activeModalWidget(), prefs.data());
@@ -331,7 +331,7 @@ private Q_SLOTS:
         const QPoint at(box->width() > 8 ? 6 : 1, box->height() / 2);
         QTest::mouseClick(box, Qt::LeftButton, {}, at);
         QTRY_COMPARE(box->isChecked(), !before);
-        // ... and to the keyboard: Esc closes it, Opções de Pasta is still there
+        // ... and to the keyboard: Esc closes it, Folder Options is still there
         QTest::keyClick(prefs, Qt::Key_Escape);
         QTRY_VERIFY(!prefs);
         QVERIFY(dialog->isVisible());
@@ -339,7 +339,7 @@ private Q_SLOTS:
         QTRY_VERIFY(window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")) == nullptr);
     }
 
-    // w20 (H6): "Abrir novas abas em: Início | Esta pasta" in Geral (and in Preferências): default Início; applied with Aplicar; Restaurar Padrões goes back.
+    // w20 (H6): "Abrir novas abas em: Início | Esta pasta" in Geral (and in Preferences): default Home; applied with Apply; Restore Defaults goes back.
     void newTabChoiceIsInGeneralAndInPreferences() {
         QTemporaryDir root;
         QVERIFY(root.isValid());
@@ -359,11 +359,11 @@ private Q_SLOTS:
         QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
         combo->setCurrentIndex(1);
         QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        QVERIFY(settings.newTabOpensHome());                            // nothing is applied before Aplicar
+        QVERIFY(settings.newTabOpensHome());                            // nothing is applied before Apply
         QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);
         QVERIFY(!settings.newTabOpensHome());
         QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        auto* prefs = openPreferences();                                // Preferências shows the same value
+        auto* prefs = openPreferences();                                // Preferences shows the same value
         QVERIFY(prefs);
         auto* prefsCombo = prefs->findChild<QComboBox*>(QStringLiteral("newTabOpensHome"));
         QVERIFY2(prefsCombo, "Preferências has the choice too");
@@ -816,7 +816,7 @@ private Q_SLOTS:
         box = dialog->findChild<QCheckBox*>(QStringLiteral("centeredStatusInfo"));
         QVERIFY(!box->isChecked());
         box->setChecked(true);
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);   // Aplicar: live, the dialog stays
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);   // Apply: live, the dialog stays
         QVERIFY(settings.centeredStatusInfo());
         QVERIFY(window.findChild<StatusBar*>()->centeredInfo());
         QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
@@ -829,7 +829,7 @@ private Q_SLOTS:
         QVERIFY(second.findChild<StatusBar*>()->centeredInfo());
 
         auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
-        QTest::mouseClick(restore, Qt::LeftButton);                   // Restaurar Padrões: off, applied only on Aplicar/OK
+        QTest::mouseClick(restore, Qt::LeftButton);                   // Restore Defaults: off, applied only on Apply/OK
         QVERIFY(!box->isChecked());
         QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
         QVERIFY(settings.centeredStatusInfo());

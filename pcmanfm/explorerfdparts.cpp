@@ -420,7 +420,7 @@ void ExplorerFdView::dress() {
         tree->header()->setMinimumSectionSize(40);
         tree->header()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
         if(tree->model()) PCManFM::explorerKeepDetailsOrder(tree);   // the order of the Windows columns survives every model reset (a new folder)
-        // MEDIDO: Nome 272 / Data de modificação 144 / Tipo 120 / Tamanho 80 (per visual column; 0 = hidden columns)
+        // MEASURED: Name 272 / Date modified 144 / Type 120 / Size 80 (per visual column; 0 = hidden columns)
         // A bigger font makes the date / size texts wider than the measured columns: those two grow with the text (the name and the type are
         // elided in the middle with the full text as tooltip, as before).
         const QFontMetrics fm(tree->font());
@@ -441,9 +441,9 @@ void ExplorerFdView::dress() {
     }
 }
 
-// Windows, resized (round2/H): the columns already measured keep their widths and Nome is the one that grows. At the measured width (and under it)
-// nothing changes: Nome is 272 and the Size column is reached by scrolling, as on Windows.
-// A width the user gave a column wins over the calculated one (and the calculated Nome shrinks / grows with the others), so a resize of the window, a new
+// Windows, resized (round2/H): the columns already measured keep their widths and Name is the one that grows. At the measured width (and under it)
+// nothing changes: Name is 272 and the Size column is reached by scrolling, as on Windows.
+// A width the user gave a column wins over the calculated one (and the calculated Name shrinks / grows with the others), so a resize of the window, a new
 // folder or a new mode never undoes a drag.
 void ExplorerFdView::fitColumns() {
     auto* tree = qobject_cast<QTreeView*>(childView());
@@ -553,7 +553,7 @@ public:
     QWidget* row = nullptr; QWidget* command = nullptr; QWidget* nav = nullptr;
     Fm::PathBar* bar = nullptr;
     QToolButton *back = nullptr, *forward = nullptr, *recent = nullptr, *up = nullptr;
-    QToolButton *barHistory = nullptr, *barRefresh = nullptr;   // inside the address box: the history chevron and Refresh (MEDIDO: 68 px right of the crumbs)
+    QToolButton *barHistory = nullptr, *barRefresh = nullptr;   // inside the address box: the history chevron and Refresh (MEASURED: 68 px right of the crumbs)
     QLabel* barIcon = nullptr;                                  // the folder icon before the crumbs
     QAction* searchAction = nullptr;
     QLineEdit* search = nullptr;
@@ -623,8 +623,8 @@ namespace {
 
 QString rowSheet(bool dark) {
     const auto& c = PCManFM::ExplorerTokens::chrome(dark);
-    const QString bg = dark ? QStringLiteral("#191919") : QStringLiteral("#FFFFFF");               // MEDIDO: faixa de navegação / campos
-    const QString border = dark ? QStringLiteral("#3A3A3A") : QStringLiteral("#D9D9D9");           // light MEDIDO (#D9D9D9); dark INFERIDO
+    const QString bg = dark ? QStringLiteral("#191919") : QStringLiteral("#FFFFFF");               // MEASURED: navigation strip / fields
+    const QString border = dark ? QStringLiteral("#3A3A3A") : QStringLiteral("#D9D9D9");           // light MEASURED (#D9D9D9); dark INFERRED
     return PCManFM::explorerStyleSheet(dark) + QStringLiteral(
         "QWidget#explorerFdAddressRow { background:%1; }\n"
         "QToolButton#explorerFdNav { background:transparent; border:0; border-radius:4px; padding:0; margin:0; min-height:0; }\n"
@@ -644,9 +644,9 @@ QString rowSheet(bool dark) {
 
 QString commandSheet(bool dark) {
     const auto& c = PCManFM::ExplorerTokens::chrome(dark);
-    const QString bg = dark ? QStringLiteral("#202020") : QStringLiteral("#F5F6F7");               // MEDIDO (claro #F5F6F7, fio #E8E9EA; escuro #202020)
-    const QString line = dark ? QStringLiteral("#2B2B2B") : QStringLiteral("#E8E9EA");             // dark INFERIDO
-    const QString hover = dark ? QString::fromLatin1(c.cmdHover) : QStringLiteral("#DCEBF4");      // MEDIDO (claro): hover de Organizar
+    const QString bg = dark ? QStringLiteral("#202020") : QStringLiteral("#F5F6F7");               // MEASURED (claro #F5F6F7, fio #E8E9EA; escuro #202020)
+    const QString line = dark ? QStringLiteral("#2B2B2B") : QStringLiteral("#E8E9EA");             // dark INFERRED
+    const QString hover = dark ? QString::fromLatin1(c.cmdHover) : QStringLiteral("#DCEBF4");      // MEASURED (claro): hover de Organizar
     return QStringLiteral(
         "QWidget#explorerFdCommandBar { background:%1; border:0; border-bottom:1px solid %2; }\n"
         "QToolButton#explorerFdCmd { background:transparent; border:0; border-radius:4px; padding:0 8px; margin:0; min-height:0; color:%3; }\n"
@@ -678,7 +678,7 @@ QIcon tinted(const QString& name, int glyph, int box, const QColor& color) {
     out.addPixmap(pm);
     return out;
 }
-// The view-mode glyph of the command bar (MEDIDO: thin lines for Details; the app's "view" art is a list with bullets): drawn here, 16 px.
+// The view-mode glyph of the command bar (MEASURED: thin lines for Details; the app's "view" art is a list with bullets): drawn here, 16 px.
 QIcon viewGlyph(bool dark, int mode) {
     const qreal dpr = qApp->devicePixelRatio() > 0 ? qApp->devicePixelRatio() : 1.0;
     QPixmap pm(QSize(int(std::ceil(16 * dpr)), int(std::ceil(16 * dpr))));
@@ -719,7 +719,7 @@ void ExplorerFdParts::Private::buildAddressRow() {
     nav(forward, QStringLiteral("forward"), QCoreApplication::translate("ExplorerFileDialog", "Avançar"));
     nav(recent, QStringLiteral("chevron-down"), QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
     nav(up, QStringLiteral("up"), QCoreApplication::translate("ExplorerFileDialog", "Subir"));
-    for(QToolButton* b : {back, forward, recent}) b->setFocusPolicy(Qt::NoFocus);   // MEDIDO (round2/F): Tab goes Subir -> address -> search -> commands -> pane -> list; Alt+Left/Right and the menu reach these
+    for(QToolButton* b : {back, forward, recent}) b->setFocusPolicy(Qt::NoFocus);   // MEASURED (round2/F): Tab goes Up -> address -> search -> commands -> pane -> list; Alt+Left/Right and the menu reach these
     recent->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
     forward->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Avançar (Alt + Seta para a Direita)"));
     recentMenu = new QMenu(recent);
@@ -744,7 +744,7 @@ void ExplorerFdParts::Private::buildAddressRow() {
     bar->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Barra de endereços"));
     PCManFM::explorerPolishAddress(bar);
     if(auto* area = bar->findChild<QScrollArea*>()) area->setFocusPolicy(Qt::NoFocus);   // the crumbs are the tab stops, not their scroll area
-    // inside the box (MEDIDO): the folder icon before the crumbs; after them the history chevron and Refresh. The crumbs / the typing editor keep the room between.
+    // inside the box (MEASURED): the folder icon before the crumbs; after them the history chevron and Refresh. The crumbs / the typing editor keep the room between.
     barIcon = new QLabel(bar);
     barIcon->setObjectName(QStringLiteral("explorerFdBarIcon"));
     barIcon->setAttribute(Qt::WA_TransparentForMouseEvents, true);
@@ -754,7 +754,7 @@ void ExplorerFdParts::Private::buildAddressRow() {
     barHistory->setIconSize(QSize(16, 16));
     barHistory->setAccessibleName(QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
     barHistory->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Locais recentes"));
-    barHistory->setFocusPolicy(Qt::TabFocus);   // MEDIDO (behaviors): Subir -> crumbs -> the address chevron -> search
+    barHistory->setFocusPolicy(Qt::TabFocus);   // MEASURED (behaviors): Up -> crumbs -> the address chevron -> search
     barHistory->installEventFilter(tips);
     barHistory->setMenu(recentMenu);
     barHistory->setPopupMode(QToolButton::InstantPopup);
@@ -803,7 +803,7 @@ void ExplorerFdParts::Private::buildAddressRow() {
         barHistory->setGeometry(mirrored(bar, barW - 67, 32), 1, 32, 32);
         barRefresh->setGeometry(mirrored(bar, barW - 33, 32), 1, 32, 32);
         barIcon->raise(); barHistory->raise(); barRefresh->raise();
-        // MEDIDO: the control is 204x36 (UIA) but the box it draws is 202x34, 1 px inside it (border x 491..692, y 41..74 of the frame)
+        // MEASURED: the control is 204x36 (UIA) but the box it draws is 202x34, 1 px inside it (border x 491..692, y 41..74 of the frame)
         search->setGeometry(mirrored(row, w - 11 - kSearchWidth + 1, kSearchWidth - 2), 9 + 1, kSearchWidth - 2, kSearchHeight - 2);
     });
 }
@@ -880,7 +880,7 @@ void ExplorerFdParts::Private::buildCommandBar() {
 
     QObject::connect(newFolder, &QToolButton::clicked, q, [this] { q->createNewFolder(); });
 
-    // ---- modo de exibição (MEDIDO: menu with extra grandes, grandes, médios, pequenos, Lista, Detalhes (+ Blocos, Conteúdo: libfm has no layout)) ----
+    // ---- view mode (MEASURED: menu with extra large, large, medium, small, List, Details (+ Tiles, Content: libfm has no layout)) ----
     viewMenu = new QMenu(viewButton);
     PCManFM::ExplorerAnimation::styleMenu(viewMenu);
     auto* group = new QActionGroup(viewMenu);
@@ -922,16 +922,16 @@ void ExplorerFdParts::Private::refreshOrganize() {
     actCut->setEnabled(any && !readOnly);
     actCopy->setEnabled(any);
     actPaste->setEnabled(!readOnly && clipFiles && folder);
-    actUndo->setEnabled(false);          // MEDIDO: always disabled (nothing to undo in a dialog)
+    actUndo->setEnabled(false);          // MEASURED: always disabled (nothing to undo in a dialog)
     actRedo->setEnabled(false);
-    actSelectAll->setEnabled(multi && itemCountNow() > 0);   // MEDIDO: disabled; enabled here only where it selects (ExistingFiles): divergence, see the doc
+    actSelectAll->setEnabled(multi && itemCountNow() > 0);   // MEASURED: disabled; enabled here only where it selects (ExistingFiles): divergence, see the doc
     actLayout->setEnabled(true);
-    actOptions->setEnabled(false);       // MEDIDO: disabled
+    actOptions->setEnabled(false);       // MEASURED: disabled
     actDelete->setEnabled(any && !readOnly);
     actRename->setEnabled(any && !readOnly);
-    actRemoveProps->setEnabled(false);   // MEDIDO: enabled for a file; not built (no property writer): disabled, documented divergence
+    actRemoveProps->setEnabled(false);   // MEASURED: enabled for a file; not built (no property writer): disabled, documented divergence
     actProps->setEnabled(true);
-    actClose->setEnabled(false);         // MEDIDO: disabled in every state
+    actClose->setEnabled(false);         // MEASURED: disabled in every state
 }
 
 void ExplorerFdParts::Private::buildNavPane() {
@@ -968,7 +968,7 @@ void ExplorerFdParts::Private::buildNavPane() {
         const auto local = p.isNative() ? p.localPath() : Fm::CStrPtr();
         if(local) navigate(QString::fromLocal8Bit(local.get()), true);   // trash:/// network:/// and other places: phase 1 has no remote / virtual folders
     });
-    // MEDIDO (round2/D): the Windows tree opens scrolled so that "Vídeos" is the first row. Done only when the scroll range lets the row land
+    // MEASURED (round2/D): the Windows tree opens scrolled so that "Vídeos" is the first row. Done only when the scroll range lets the row land
     // exactly on the top (a clamped scroll would cut a row in half).
     QTimer::singleShot(60, q, [this] {
         QTreeView* tree = PCManFM::explorerNavTree(side);
@@ -1146,7 +1146,7 @@ void ExplorerFdParts::Private::applyTheme() {
     recent->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("chevron-down")));
     up->setIcon(PCManFM::ExplorerIcons::icon(QStringLiteral("up")));
     viewButton->setIcon(viewGlyph(darkNow, mode == ViewMode::Icons ? 2 : 0));
-    const QColor grey = darkNow ? QColor(0xC8, 0xC8, 0xC8) : QColor(0x6D, 0x6D, 0x6D);   // MEDIDO: the Windows lupa / chevron / refresh ink is a mid grey
+    const QColor grey = darkNow ? QColor(0xC8, 0xC8, 0xC8) : QColor(0x6D, 0x6D, 0x6D);   // MEASURED: the Windows lupa / chevron / refresh ink is a mid grey
     searchAction->setIcon(tinted(QStringLiteral("search"), 12, 16, grey));
     barHistory->setIcon(tinted(QStringLiteral("chevron-down"), 14, 16, grey));
     barRefresh->setIcon(tinted(QStringLiteral("refresh"), 14, 16, grey));
@@ -1219,7 +1219,7 @@ bool ExplorerFdParts::Private::navigate(const QString& raw, bool record) {
     return true;
 }
 
-// MEDIDO (round2/F, Tab from the footer): Subir -> the address bar (its crumbs) -> search -> the command bar -> the navigation pane -> the list (last).
+// MEASURED (round2/F, Tab from the footer): Up -> the address bar (its crumbs) -> search -> the command bar -> the navigation pane -> the list (last).
 QList<QWidget*> ExplorerFdParts::Private::tabChain() const {
     QList<QWidget*> order;
     order << up;
@@ -1339,7 +1339,7 @@ void ExplorerFdParts::setSearchText(const QString& text) {
 QString ExplorerFdParts::searchText() const { return d->search->text(); }
 
 void ExplorerFdParts::setViewMode(ViewMode mode) {
-    const int index = mode == ViewMode::Details ? 5 : (mode == ViewMode::List ? 4 : 2);   // Detalhes / Lista / Ícones médios
+    const int index = mode == ViewMode::Details ? 5 : (mode == ViewMode::List ? 4 : 2);   // Details / List / Medium icons
     if(QAction* a = d->viewMenu->actions().value(index)) a->trigger();
 }
 ExplorerFdParts::ViewMode ExplorerFdParts::viewMode() const { return d->mode; }
@@ -1353,7 +1353,7 @@ QString ExplorerFdParts::Private::makeNewFolder() {
     if(readOnly || current.isEmpty() || !folder || isRemote(current)) return QString();
     const QString base = QCoreApplication::translate("ExplorerFileDialog", "Nova pasta");
     for(int n = 1; n < 1000; ++n) {
-        const QString name = n == 1 ? base : QStringLiteral("%1 (%2)").arg(base).arg(n);   // MEDIDO: "Nova pasta"; the numbered form is Windows'
+        const QString name = n == 1 ? base : QStringLiteral("%1 (%2)").arg(base).arg(n);   // MEASURED: "Nova pasta"; the numbered form is Windows'
         // a local folder that has just answered the listing: mkdir(2) (Fm::Folder::makeDirectory is an unimplemented stub); EEXIST = take the next number
         const QString candidate = (current == QLatin1String("/") ? QString() : current) + QLatin1Char('/') + name;
         if(::mkdir(candidate.toLocal8Bit().constData(), 0777) == 0) {
@@ -1413,16 +1413,16 @@ QString ExplorerFdParts::Private::emptyMessage() const {
     if(!folder) return QString();
     if(errored) {
         switch(errorCode) {
-        case G_IO_ERROR_PERMISSION_DENIED: return QCoreApplication::translate("ExplorerFileDialog", "Você não tem permissão para acessar esta pasta.");   // INFERIDO
-        case G_IO_ERROR_NOT_FOUND: return QCoreApplication::translate("ExplorerFileDialog", "O caminho não existe.");                                       // MEDIDO (round2/C, the same sentence)
-        case G_IO_ERROR_NOT_DIRECTORY: return QCoreApplication::translate("ExplorerFileDialog", "O caminho não é uma pasta.");                              // INFERIDO
-        default: return QCoreApplication::translate("ExplorerFileDialog", "Não foi possível abrir esta pasta.");                                           // INFERIDO
+        case G_IO_ERROR_PERMISSION_DENIED: return QCoreApplication::translate("ExplorerFileDialog", "Você não tem permissão para acessar esta pasta.");   // INFERRED
+        case G_IO_ERROR_NOT_FOUND: return QCoreApplication::translate("ExplorerFileDialog", "O caminho não existe.");                                       // MEASURED (round2/C, the same sentence)
+        case G_IO_ERROR_NOT_DIRECTORY: return QCoreApplication::translate("ExplorerFileDialog", "O caminho não é uma pasta.");                              // INFERRED
+        default: return QCoreApplication::translate("ExplorerFileDialog", "Não foi possível abrir esta pasta.");                                           // INFERRED
         }
     }
     if(!folder->isLoaded() || proxy->rowCount() > 0) return QString();
     const bool filtered = !filter.search.isEmpty() || !filter.filter.patterns.isEmpty() || filter.onlyDirs;
-    if(filtered && model && model->rowCount() > 0) return QCoreApplication::translate("ExplorerFileDialog", "Nenhum item corresponde à pesquisa.");   // MEDIDO (behaviors 5, round2/E)
-    return QCoreApplication::translate("ExplorerFileDialog", "Esta pasta está vazia.");                                                                    // INFERIDO (the VM text was lost, round2/E)
+    if(filtered && model && model->rowCount() > 0) return QCoreApplication::translate("ExplorerFileDialog", "Nenhum item corresponde à pesquisa.");   // MEASURED (behaviors 5, round2/E)
+    return QCoreApplication::translate("ExplorerFileDialog", "Esta pasta está vazia.");                                                                    // INFERRED (the VM text was lost, round2/E)
 }
 
 QLabel* ExplorerFdParts::Private::ensureEmptyLabel() {

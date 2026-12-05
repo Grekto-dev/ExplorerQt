@@ -46,19 +46,19 @@ target_compile_options(tst_viewpersist PRIVATE -fexceptions)
 target_link_libraries(tst_viewpersist PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-view-persist COMMAND tst_viewpersist)
 set_tests_properties(explorer-view-persist PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
-# Depuração 4: apagar por fora a pasta aberta não fecha a janela; a aba vai para o ancestral existente (docs/fidelity/folder-removed.md).
+# Debugging 4: deleting the open folder from outside does not close the window; the tab goes to the nearest existing ancestor (docs/fidelity/folder-removed.md).
 add_executable(tst_folderremoved content/tst_folderremoved.cpp)
 target_compile_options(tst_folderremoved PRIVATE -fexceptions)
 target_link_libraries(tst_folderremoved PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-folder-removed COMMAND tst_folderremoved)
 set_tests_properties(explorer-folder-removed PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
-# Depuração 6 (QA2 F1): Classificar > Tipo ordena pelo TEXTO da coluna (explorerTypeText), com desempate por nome; custo <= 2x o da ordenação por MIME.
+# Debugging 6 (QA2 F1): Sort > Type orders by the column TEXT (explorerTypeText), ties broken by name; cost <= 2x that of ordering by MIME.
 add_executable(tst_sorttype content/tst_sorttype.cpp)
 target_compile_options(tst_sorttype PRIVATE -fexceptions)
 target_link_libraries(tst_sorttype PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-sort-type COMMAND tst_sorttype)
 set_tests_properties(explorer-sort-type PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
-# Depuração 6 (QA2 V1) + w45: o menu Classificar marca a coluna ativa e a direção ativa com o ponto do Windows (claro/escuro, LTR/RTL, DPR 1/1,5/2; nos DPR altos a tela é grande: o menu não quebra em duas colunas).
+# Debugging 6 (QA2 V1) + w45: the Sort menu marks the active column and the active direction with the Windows dot (light/dark, LTR/RTL, DPR 1/1.5/2; at high DPR the screen is large: the menu does not wrap into two columns).
 add_executable(tst_sortmenu content/tst_sortmenu.cpp)
 target_compile_options(tst_sortmenu PRIVATE -fexceptions)
 target_link_libraries(tst_sortmenu PRIVATE pcmanfm-core Qt6::Test)
@@ -68,14 +68,14 @@ foreach(_dpr IN ITEMS 1.5 2)
     add_test(NAME explorer-sort-menu-dpr-${_dpr} COMMAND tst_sortmenu)
     set_tests_properties(explorer-sort-menu-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
 endforeach()
-# Depuração 6 (QA2 F2): "Abrir no Terminal" com o terminal configurado ausente usa outro instalado (lista de fallback) ou avisa; PATH controlado, programas falsos.
+# Debugging 6 (QA2 F2): "Open in Terminal" with the configured terminal missing uses another installed one (fallback list) or warns; controlled PATH, fake programs.
 add_executable(tst_terminal content/tst_terminal.cpp)
 target_compile_options(tst_terminal PRIVATE -fexceptions)
 target_link_libraries(tst_terminal PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-terminal COMMAND tst_terminal)
 set_tests_properties(explorer-terminal PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
 # w43-live: what the UI shows when ANOTHER process changes the folder (matrix surface x change, latency in ms; docs/fidelity/live-updates.md).
-# run-live.sh makes the private HOME/XDG tree and the D-Bus session first (gvfsd-trash serves the test's own Lixeira).
+# run-live.sh makes the private HOME/XDG tree and the D-Bus session first (gvfsd-trash serves the test's own Recycle Bin).
 find_program(LIVE_DBUS_RUN_SESSION dbus-run-session)
 find_program(LIVE_BASH bash)
 add_executable(tst_liveupdates live/tst_liveupdates.cpp)
@@ -109,7 +109,7 @@ foreach(_dpr IN ITEMS 1.5 2)   # the width is stored in LOGICAL px: the same slo
     add_test(NAME explorer-widths-persist-dpr-${_dpr} COMMAND tst_widthspersist)
     set_tests_properties(explorer-widths-persist-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
 endforeach()
-# Wave 22: Preferências > Tema (system|light|dark), applied live to every window and persisted.
+# Wave 22: Preferences > Tema (system|light|dark), applied live to every window and persisted.
 add_executable(tst_themepref content/tst_themepref.cpp)
 target_compile_options(tst_themepref PRIVATE -fexceptions)
 target_compile_definitions(tst_themepref PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")
@@ -121,7 +121,7 @@ target_compile_options(tst_nav PRIVATE -fexceptions)
 target_include_directories(tst_nav PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(tst_nav PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME nav-ui COMMAND tst_nav)
-# w33: the Lixeira row follows trash:/// live (empty / full glyph) in the three icon layers. The wrapper makes the private HOME/XDG tree and the
+# w33: the Recycle Bin row follows trash:/// live (empty / full glyph) in the three icon layers. The wrapper makes the private HOME/XDG tree and the
 # D-Bus session (gvfsd-trash serves the test's own bin); the Windows-theme rows need the synthetic icon hooks.
 if(EXPLORER_TEST_HOOKS)
     find_program(TRASHLIVE_DBUS_RUN_SESSION dbus-run-session)
@@ -134,7 +134,7 @@ if(EXPLORER_TEST_HOOKS)
         add_test(NAME nav-trash-live COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_trashlive>)
         set_tests_properties(nav-trash-live PROPERTIES TIMEOUT 300
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
-        # w45: the Lixeira's own columns (Local Original, Data de Exclusão), same private-bin wrapper
+        # w45: the Recycle Bin's own columns (Original Location, Date Deleted), same private-bin wrapper
         add_executable(tst_trashcols nav/tst_trashcols.cpp)
         target_compile_options(tst_trashcols PRIVATE -fexceptions)
         target_include_directories(tst_trashcols PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/common)
@@ -366,7 +366,7 @@ foreach(_dpr IN ITEMS 1 1.5 2)
     set_tests_properties(${_fc_name} PROPERTIES TIMEOUT 400 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endforeach()
 
-# Wave 24 integration: the live theme dropdown (w22) x the gear of the "···" menu and the new start of the address bar (w23) x Início > Filtro (w22).
+# Wave 24 integration: the live theme dropdown (w22) x the gear of the "···" menu and the new start of the address bar (w23) x Home > Filter (w22).
 add_executable(tst_w24int w24int/tst_w24int.cpp)
 target_include_directories(tst_w24int PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(tst_w24int PRIVATE pcmanfm-core Qt6::Test Qt6::Svg)

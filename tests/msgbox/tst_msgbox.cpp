@@ -75,7 +75,7 @@ void fillConfirm(ExplorerMessageBox& b, bool dark, bool fromBin) {
     if(fromBin) lines << QStringLiteral("Local original:") << QStringLiteral("C:\\Users\\Public\\ExplorerFidelityPhase5\\task-owned\\pass2");
     b.setDataLines(lines, thumb);
     b.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
-    b.setDefaultButton(QMessageBox::Yes);   // measured: Sim is the default of "Excluir Arquivo" (documented in message-boxes.md)
+    b.setDefaultButton(QMessageBox::Yes);   // measured: Yes is the default of "Excluir Arquivo" (documented in message-boxes.md)
 }
 
 QPixmap shotOf(QWidget* w) { return w->grab(); }
@@ -196,14 +196,14 @@ private Q_SLOTS:
         QCOMPARE(baseSpec(Sev::Information, QMessageBox::Ok, false).resolvedEscapeId(), int(QMessageBox::Ok));            // a lone button
         QCOMPARE(baseSpec(Sev::Question, QMessageBox::Ok | QMessageBox::Cancel, false).resolvedEscapeId(), int(QMessageBox::Cancel));
         QCOMPARE(baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel, false).resolvedEscapeId(), int(QMessageBox::Cancel));
-        // Sim / Não: Windows' MessageBox has no Esc and a disabled X (M-A, measured); the Explorer's own boxes (Shell) close with Não.
+        // Yes / No: Windows' MessageBox has no Esc and a disabled X (M-A, measured); the Explorer's own boxes (Shell) close with No.
         // (baseSpec() leaves the DEFAULT profile of a Spec, Shell: the Win32 rule has to be asked for.)
         Spec win32 = baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No, false);
         win32.profile = Spec::Profile::Win32;
         QCOMPARE(win32.resolvedEscapeId(), -1);
         Spec shell = baseSpec(Sev::Question, QMessageBox::Yes | QMessageBox::No, false);
         shell.profile = Spec::Profile::Shell;
-        QCOMPARE(shell.resolvedEscapeId(), int(QMessageBox::No));   // M-B: Esc / X on \"Excluir Arquivo\" (Sim / Nao) = Nao
+        QCOMPARE(shell.resolvedEscapeId(), int(QMessageBox::No));   // M-B: Esc / X on \"Delete File\" (Yes / No) = No
         Spec none;
         none.buttons = {{kNamed+0, QStringLiteral("A"), Spec::Role::Accept}, {kNamed+1, QStringLiteral("B"), Spec::Role::Accept}};
         QCOMPARE(none.resolvedEscapeId(), -1);   // two ordinary choices: no Esc, the X is disabled (as the Win32 box)
@@ -212,7 +212,7 @@ private Q_SLOTS:
         QCOMPARE(declared.resolvedEscapeId(), int(QMessageBox::No));   // declared wins
     }
     void defaultButtonRules() {
-        // Declared default: honoured even when it is the destructive-looking one (Windows' "Excluir Arquivo" defaults to Sim).
+        // Declared default: honoured even when it is the destructive-looking one (Windows' "Excluir Arquivo" defaults to Yes).
         Spec del = baseSpec(Sev::Warning, QMessageBox::Yes | QMessageBox::No, false);
         del.defaultId = QMessageBox::Yes;
         QCOMPARE(del.resolvedDefaultId(), int(QMessageBox::Yes));
@@ -317,7 +317,7 @@ private Q_SLOTS:
         const QRect foot = panel->footerRect();
         QVERIFY(foot.contains(btns[0]->geometry()));
         QCOMPARE(foot.height(), strip);   // the strip (without the line over it) from the measured layout
-        // Order: Sim, Não.
+        // Order: Yes, No.
         QVERIFY(btns[0]->x() < btns[1]->x());
         QCOMPARE(panel->idOf(btns[0]), int(QMessageBox::Yes));
     }
@@ -533,7 +533,7 @@ private Q_SLOTS:
         QCOMPARE(box.exec(), int(QMessageBox::No));
     }
     void yesNoHasNoEscapeInTheWin32BoxButAShellBoxClosesWithNo() {
-        {   // measured (M-A): Sim / Não, Esc and Alt+F4 are ignored and the X is disabled
+        {   // measured (M-A): Yes / No, Esc and Alt+F4 are ignored and the X is disabled
             ExplorerMessageBox box;
             box.setProfile(Spec::Profile::Win32);
             box.setText(QStringLiteral("Salvar?"));
@@ -610,7 +610,7 @@ private Q_SLOTS:
         QVERIFY(show(&own).isEmpty());
         QCOMPARE(ExplorerMessageBoxFilter::panelOf(&own)->spec().resolvedEscapeId(), int(QMessageBox::No));
         own.hide();
-        // named Sim / Nao buttons (YesRole / NoRole), as the Properties window builds them, close with Nao
+        // named Yes / Nao buttons (YesRole / NoRole), as the Properties window builds them, close with Nao
         QMessageBox named(QMessageBox::Question, QStringLiteral("T"), QStringLiteral("?"), QMessageBox::NoButton);
         auto* yes = named.addButton(QStringLiteral("Sim"), QMessageBox::YesRole);
         auto* no = named.addButton(QStringLiteral("Não"), QMessageBox::NoRole);
@@ -763,7 +763,7 @@ private Q_SLOTS:
         }
     }
     void filterFollowsTheMeasuredDefaultAndKeepsTheSafeOneForTheExplorerProfiles() {
-        {   // Windows' MessageBox (the filter's default profile): the first button, Sim, even with the warning icon (M-A) -- what stock Qt does too
+        {   // Windows' MessageBox (the filter's default profile): the first button, Yes, even with the warning icon (M-A) -- what stock Qt does too
             QMessageBox box(QMessageBox::Warning, QStringLiteral("T"), QStringLiteral("Tem certeza?"), QMessageBox::Yes | QMessageBox::No);   // no default declared
             QVERIFY(show(&box).isEmpty());
             auto* panel = ExplorerMessageBoxFilter::panelOf(&box);
@@ -941,7 +941,7 @@ private Q_SLOTS:
                     if(panel->informativeLabel()->isVisibleTo(panel)) text(QStringLiteral("informative text"), panel->informativeLabel()->geometry(), 4.5);
                     const QRect fr = panel->frameRect();
                     text(QStringLiteral("title"), QRect(fr.x() + 8, fr.y() + 6, 80, 18), 4.5);
-                    if(panel->chrome()->closeEnabled())   // a disabled X (a Win32 Sim / Não box: M-A) is dimmed on purpose, like any disabled control
+                    if(panel->chrome()->closeEnabled())   // a disabled X (a Win32 Yes / No box: M-A) is dimmed on purpose, like any disabled control
                         text(QStringLiteral("close X"), panel->chrome()->closeButton()->geometry().adjusted(12, 8, -12, -8), 3.0);
                     const QColor strip = inkOf(pm, panel->footerRect().adjusted(2, 4, -2, -2)).bg;
                     for(QAbstractButton* b : panel->buttons()) {
@@ -1244,7 +1244,7 @@ private Q_SLOTS:
         QCOMPARE(n, 64);
         QCOMPARE(hashes.size(), 64);   // every combination looks different (icon, buttons, colours)
     }
-    void captureRichBox() {   // the "Excluir Arquivo" shape: question, data block with a thumbnail, Sim default
+    void captureRichBox() {   // the "Excluir Arquivo" shape: question, data block with a thumbnail, Yes default
         for(bool dark : {false, true}) {
             ExplorerMessageBox box;
             box.setProfile(Spec::Profile::Shell);
@@ -1303,7 +1303,7 @@ private Q_SLOTS:
     }
     void captureShellReferences() {
         for(bool dark : {false, true}) {
-            {   // "Renomear": warning, two paragraphs, Sim / Não
+            {   // "Renomear": warning, two paragraphs, Yes / No
                 ExplorerMessageBox b;
                 b.setProfile(Spec::Profile::Shell);
                 b.setAppearance(dark ? Spec::Appearance::Dark : Spec::Appearance::Light);

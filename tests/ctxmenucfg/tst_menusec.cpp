@@ -362,7 +362,7 @@ private Q_SLOTS:
     }
 
     // ================================================================================================================================
-    // (4) a custom label equal to a standard item (Excluir, Colar, Abrir...) is refused
+    // (4) a custom label equal to a standard item (Delete, Paste, Open...) is refused
     // ================================================================================================================================
     void labelsThatImpersonateAStandardItemAreRefused_data() {
         QTest::addColumn<QString>("label");

@@ -205,7 +205,7 @@ class NavTest : public QObject {
         return src.isValid() ? pm->itemFromIndex(src) : nullptr;
     }
     // Every node of the tree maps back to a live item of the PlacesModel that carries the same name (not just "a valid index"):
-    // the text of the node equals the text of the source item, except the personal folder under Este Computador (dir name).
+    // the text of the node equals the text of the source item, except the personal folder under This PC (dir name).
     void verifyMapping(QTreeView* tree) {
         walk(tree->model(), QModelIndex(), [&](const QModelIndex& i) {
             QStandardItem* it = srcItem(i);
@@ -432,8 +432,8 @@ private Q_SLOTS:
         QVERIFY(showAndFocusPane(w, view));
         const QModelIndex dl = findRow(view, QStringLiteral("Downloads")), doc = findRow(view, QStringLiteral("Documentos"));
         QVERIFY(dl.isValid() && doc.isValid());
-        // wave 6: Downloads is the first row of the pinned group and owns the divider gap above its 32 px (like Este Computador); wave 47 (owner's
-        // request, Início 7 px lower, the rest in place): 26 px for the pinned group, the 33 px stay above Este Computador
+        // wave 6: Downloads is the first row of the pinned group and owns the divider gap above its 32 px (like This PC); wave 47 (owner's
+        // request, Home 7 px lower, the rest in place): 26 px for the pinned group, the 33 px stay above This PC
         QCOMPARE(view->visualRect(dl).height(), kExplorerNavItemHeight + 26);
         QCOMPARE(view->visualRect(doc).height(), kExplorerNavItemHeight);
         QCOMPARE(view->visualRect(doc).bottom() - view->visualRect(dl).bottom(), kExplorerNavItemHeight);
@@ -512,7 +512,7 @@ private Q_SLOTS:
             const int top = r.bottom() + 1 - kExplorerNavItemHeight + (kExplorerNavItemHeight - kExplorerNavIconSize) / 2;
             const QRect box(36, top, kExplorerNavIconSize, kExplorerNavIconSize);
             QImage want(got.size(), QImage::Format_RGB32); want.fill(Qt::white);
-            // the Lixeira row shows the empty or the full bin (w33): the node says which (Qt::UserRole + 104), the picture is that state's
+            // the Recycle Bin row shows the empty or the full bin (w33): the node says which (Qt::UserRole + 104), the picture is that state's
             const QIcon wanted = role == QLatin1String("trash") ? ExplorerIcons::trashIcon(idx.data(Qt::UserRole + 104).toBool()) : ExplorerIcons::icon(role);
             { QPainter p(&want); wanted.paint(&p, box, Qt::AlignCenter, QIcon::Normal); }
             if(got.copy(box) != want.copy(box)) { got.copy(box).save(QStringLiteral("/home/pedro/.hermes/cache/scratch/nav/got_%1.png").arg(role)); want.copy(box).save(QStringLiteral("/home/pedro/.hermes/cache/scratch/nav/want_%1.png").arg(role)); }
@@ -637,7 +637,7 @@ private Q_SLOTS:
         QList<QPair<int, QString>> got;
         QObject::connect(paneOf(w), &Fm::SidePane::chdirRequested, paneOf(w), [&](int type, const Fm::FilePath& path) { got << qMakePair(type, QString::fromUtf8(path.localPath().get())); });
         tree->setCurrentIndex(findRow(tree, QStringLiteral("Imagens")));      // the current folder is neither of the clicked ones
-        // The text, never the QModelIndex: the tree's nodes are recreated by every rebuild, and the Lixeira row of the PlacesModel (a late answer of gvfsd-trash:
+        // The text, never the QModelIndex: the tree's nodes are recreated by every rebuild, and the Recycle Bin row of the PlacesModel (a late answer of gvfsd-trash:
         // the model waits only 300 ms for it) arrives in the middle of this test on a loaded machine; an index kept across the right clicks then dangles
         // (a wrong text, or a SIGSEGV in QStandardItem::child at the comparison below).
         const QString keep = tree->currentIndex().data().toString();
@@ -661,7 +661,7 @@ private Q_SLOTS:
             menu->close();
             tree->setCurrentIndex(findRow(tree, QStringLiteral("Imagens")));         // (the new tab navigated: put the cursor back)
         }
-        // a child of Este Computador: the personal folder
+        // a child of This PC: the personal folder
         tree->setExpanded(findRow(tree, QStringLiteral("Este Computador")), true);
         got.clear();
         QMenu* menu = rightClick(tree, tree->model()->index(0, 0, findRow(tree, QStringLiteral("Este Computador"))));
@@ -924,7 +924,7 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(downs + QStringLiteral("/b.txt")), 5000);
         QTRY_VERIFY_WITH_TIMEOUT(!QFile::exists(fx.filePath(QStringLiteral("b.txt"))), 5000);
         QVERIFY(!QFile::exists(docs + QStringLiteral("/b.txt")));
-        // places that cannot receive files refuse the drag (the PlacesView rules): Este Computador and Rede
+        // places that cannot receive files refuse the drag (the PlacesView rules): This PC and Network
         for(const QString& label : {QStringLiteral("Este Computador"), QStringLiteral("Rede")}) {
             QMimeData mime; mime.setUrls({QUrl::fromLocalFile(fx.filePath(QStringLiteral("c.txt")))});
             const QPoint pos(70, tree->visualRect(findRow(tree, label)).bottom() + 1 - kExplorerNavItemHeight / 2);
@@ -1070,12 +1070,12 @@ private Q_SLOTS:
         QVERIFY(QFile::exists(src));
         // and the same valid file IS accepted by a normal place (the refusals above are not a broken drop)
         { QMimeData mime; mime.setUrls({QUrl::fromLocalFile(src)}); int n = 0;
-          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 0, &n)); QVERIFY2(n == 4, qPrintable(menuTexts_.join(QLatin1Char('|')))); }   // Copiar, Mover, Criar link, Cancelar
+          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 0, &n)); QVERIFY2(n == 4, qPrintable(menuTexts_.join(QLatin1Char('|')))); }   // Copy, Mover, Criar link, Cancel
         QTRY_VERIFY_WITH_TIMEOUT(none(), 5000);
         QFile::remove(docs + QStringLiteral("/c.txt"));
     }
 
-    // Review of wave 26 (DND-2): a plain left drag of the Lixeira / a share / a phone onto a LOCAL place acts at once too (it was refused).
+    // Review of wave 26 (DND-2): a plain left drag of the Recycle Bin / a share / a phone onto a LOCAL place acts at once too (it was refused).
     void aLeftDragFromTheLixeiraOrAShareOntoAPlaceActsAtOnce() {
         QTemporaryDir fx; QVERIFY(fx.isValid());
         MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
@@ -1101,7 +1101,7 @@ private Q_SLOTS:
         };
         const auto leave = [&] { QDragLeaveEvent e; QApplication::sendEvent(tree->viewport(), &e); };
         QVERIFY(drag({QStringLiteral("trash:///a.txt")}, Qt::NoModifier, false));
-        QCOMPARE(PCManFM::ExplorerDnd::Session::instance().overlay()->tipLabel(), QStringLiteral("Mover para Documentos"));   // out of the Lixeira: libfm moves
+        QCOMPARE(PCManFM::ExplorerDnd::Session::instance().overlay()->tipLabel(), QStringLiteral("Mover para Documentos"));   // out of the Recycle Bin: libfm moves
         leave();
         QVERIFY(drag({QStringLiteral("smb://nas/share/a.txt")}, Qt::NoModifier, false));
         QCOMPARE(PCManFM::ExplorerDnd::Session::instance().overlay()->tipLabel(), QStringLiteral("Copiar para Documentos"));   // a share: copy
@@ -1258,8 +1258,8 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(trashFiles + QStringLiteral("/a.txt")), 4000);
     }
 
-    // w13-del: a drop on the Lixeira of an item that has no Lixeira (a medium the trash job refuses) must not reach libfm's trash job, which would ask
-    // "delete them instead?" by itself afterwards: the app's own box asks to delete PERMANENTLY, Não (the default) keeps the file.
+    // w13-del: a drop on the Recycle Bin of an item that has no Recycle Bin (a medium the trash job refuses) must not reach libfm's trash job, which would ask
+    // "delete them instead?" by itself afterwards: the app's own box asks to delete PERMANENTLY, No (the default) keeps the file.
     void droppingOnTheTrashAnItemWithNoLixeiraAsksWithTheAppBoxInsteadOfLibfm() {
         QTemporaryDir fx; makeFixture(fx);
         MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
@@ -1275,7 +1275,7 @@ private Q_SLOTS:
         ExplorerFilePrompts::setOperationHook([&](ExplorerFilePrompts::Kind k, const Fm::FilePathList& paths) {
             for(const auto& p : paths) ops << QString::number(int(k)) + QLatin1Char(':') + QString::fromUtf8(p.toString().get());
         });
-        ExplorerFilePrompts::setCanTrashHook([](const Fm::FilePath&) { return false; });       // the medium has no Lixeira
+        ExplorerFilePrompts::setCanTrashHook([](const Fm::FilePath&) { return false; });       // the medium has no Recycle Bin
         const auto unhook = qScopeGuard([] { ExplorerFilePrompts::setOperationHook({}); ExplorerFilePrompts::setCanTrashHook({}); });
         bool yes = false; int boxes = 0, libfmBoxes = 0; QString text;
         QTimer answer;
@@ -1291,7 +1291,7 @@ private Q_SLOTS:
           QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Lixeira")), &mime, 0, &n)); }       // "Mover aqui"
         QTRY_COMPARE_WITH_TIMEOUT(boxes, 1, 4000);
         QVERIFY2(text.contains(QStringLiteral("permanentemente")), qPrintable(text));
-        QVERIFY(ops.isEmpty()); QVERIFY(QFile::exists(src));                                         // Não: nothing happened
+        QVERIFY(ops.isEmpty()); QVERIFY(QFile::exists(src));                                         // No: nothing happened
         yes = true;
         { QMimeData mime; mime.setUrls({QUrl::fromLocalFile(src)}); int n = 0;
           QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Lixeira")), &mime, 0, &n)); }
@@ -1333,7 +1333,7 @@ private Q_SLOTS:
         QTRY_VERIFY(findRow(tree, QStringLiteral("Loop deep")).isValid());
         // the tree does not refuse these on the UI (as PlacesView): the menu opens...
         for(const QString& label : {QStringLiteral("Loop self"), QStringLiteral("Loop deep")}) {
-            for(int entry : {0, 1}) {                                       // Copiar aqui, Mover aqui
+            for(int entry : {0, 1}) {                                       // Copy here, Move here
                 QMimeData mime; mime.setUrls({QUrl::fromLocalFile(top)}); int n = 0;
                 QVERIFY2(dragOnto(tree, findRow(tree, label), &mime, entry, &n), qPrintable(label));
                 QVERIFY2(n == 4, qPrintable(menuTexts_.join(QLatin1Char('|'))));
@@ -1356,7 +1356,7 @@ private Q_SLOTS:
         for(const QString& n : {QStringLiteral("a.txt"), QStringLiteral("o.txt"), QStringLiteral("sub")}) { QFile::remove(docs + QLatin1Char('/') + n); QDir(docs + QLatin1Char('/') + n).removeRecursively(); }
         // files of TWO directories in one drop: all arrive, the sources stay (copy)
         { QMimeData mime; mime.setUrls({QUrl::fromLocalFile(fx.filePath(QStringLiteral("a.txt"))), QUrl::fromLocalFile(other.filePath(QStringLiteral("o.txt")))}); int n = 0;
-          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 0, &n)); QVERIFY2(n == 4, qPrintable(menuTexts_.join(QLatin1Char('|')))); }   // Copiar, Mover, Criar link, Cancelar
+          QVERIFY(dragOnto(tree, findRow(tree, QStringLiteral("Documentos")), &mime, 0, &n)); QVERIFY2(n == 4, qPrintable(menuTexts_.join(QLatin1Char('|')))); }   // Copy, Mover, Criar link, Cancel
         QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(docs + QStringLiteral("/a.txt")) && QFile::exists(docs + QStringLiteral("/o.txt")), 6000);
         QVERIFY(QFile::exists(fx.filePath(QStringLiteral("a.txt"))) && QFile::exists(other.filePath(QStringLiteral("o.txt"))));
         // a folder next to a file (several kinds at once), moved: both arrive and leave the origin
@@ -1992,7 +1992,7 @@ private Q_SLOTS:
         QVERIFY(pinInk(QStringLiteral("Documentos")) > 4);
         QCOMPARE(pinInk(QStringLiteral("Início")), 0);
         QCOMPARE(pinInk(QStringLiteral("Rede")), 0);
-        // order: Início, pinned..., divider, Este Computador, Rede
+        // order: Home, pinned..., divider, This PC, Network
         const QRect pc = tree->visualRect(findRow(tree, QStringLiteral("Este Computador")));
         const QRect dl = tree->visualRect(findRow(tree, QStringLiteral("Downloads")));
         QVERIFY(pc.top() > dl.top());
@@ -2273,12 +2273,12 @@ private Q_SLOTS:
         MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
         QVERIFY(showAndFocusPane(w, tree));
         QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
-        // Início: only Expandir (grey: no children), the two openers and "Fixar pasta atual em Acesso rápido" (Fixar em Iniciar omitted)
+        // Home: only Expandir (grey: no children), the two openers and "Fixar pasta atual em Acesso rápido" (Fixar em Iniciar omitted)
         QMenu* m = rightClick(tree, findRow(tree, QStringLiteral("Início"))); QVERIFY(m);
         QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "Fixar pasta atual em Acesso rápido"}));
         QVERIFY(isDisabled(m, QStringLiteral("Expandir"))); QVERIFY(!isBold(m, QStringLiteral("Expandir")));
         m->close();
-        // pinned folder: Desafixar, openers, Terminal | Copiar como caminho | Enviar para | Copiar | Novo | Propriedades
+        // pinned folder: Unpin, openers, Terminal | Copy as path | Send to | Copy | New | Properties
         for(const char* name : {"Downloads", "Documentos", "Imagens", "Músicas", "Vídeos", "Área de Trabalho"}) {
             m = rightClick(tree, findRow(tree, QString::fromUtf8(name))); QVERIFY2(m, name);
             QCOMPARE(menuLines(m), lines({"Expandir", "-", "Desafixar do Acesso rápido", "Abrir em nova guia", "Abrir em nova janela", "Abrir no Terminal", "-",
@@ -2288,7 +2288,7 @@ private Q_SLOTS:
             QVERIFY(subMenuOf(m, QStringLiteral("Novo")));
             m->close();
         }
-        // Este Computador, collapsed then expanded: bold Expandir / Recolher; the Windows-only rows are gone
+        // This PC, collapsed then expanded: bold Expandir / Recolher; the Windows-only rows are gone
         // (the index is taken again: the menus above pump events, and an asynchronous places update (trash, volumes) may have rebuilt the rows
         // since the first lookup; a stale index crashed isExpanded() once under load)
         pc = findRow(tree, QStringLiteral("Este Computador")); QVERIFY(pc.isValid());
@@ -2302,16 +2302,16 @@ private Q_SLOTS:
         QCOMPARE(menuLines(m), lines({"Recolher", "-", "Abrir em nova guia", "Abrir em nova janela", "-", "Adicionar um local de rede"}));
         QVERIFY(isBold(m, QStringLiteral("Recolher")));
         m->close();
-        // the personal folder (UserFolder table: no Propriedades, no Excluir here)
+        // the personal folder (UserFolder table: no Properties, no Delete here)
         m = rightClick(tree, tree->model()->index(0, 0, pc)); QVERIFY(m);
         QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir no Terminal", "-", "Abrir em nova guia", "Abrir em nova janela", "Fixar no Acesso rápido", "Copiar como caminho",
                                       "-", "Enviar para", "-", "Copiar", "-", "Novo"}));
         m->close();
-        // Rede (the row below it is machine dependent: only the head is fixed)
+        // Network (the row below it is machine dependent: only the head is fixed)
         m = rightClick(tree, findRow(tree, QStringLiteral("Rede"))); QVERIFY(m);
         QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela"}));
         m->close();
-        // Lixeira, when this session has one: Esvaziar Lixeira with its icon, grey while the bin is empty
+        // Recycle Bin, when this session has one: Esvaziar Recycle Bin with its icon, grey while the bin is empty
         const QModelIndex trash = findRow(tree, QStringLiteral("Lixeira"));
         if(trash.isValid()) {
             m = rightClick(tree, trash); QVERIFY(m);
@@ -2331,7 +2331,7 @@ private Q_SLOTS:
                                       "-", "Enviar para", "-", "Copiar", "-", "Novo", "-", "Propriedades"}));
         m->close();
         m = rightClick(tree, findRow(tree, QStringLiteral("Início")), Qt::ShiftModifier); QVERIFY(m);
-        QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "Fixar pasta atual em Acesso rápido"}));   // Abrir em novo processo omitted
+        QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "Fixar pasta atual em Acesso rápido"}));   // Open in new process omitted
         m->close();
         m = rightClick(tree, findRow(tree, QStringLiteral("Este Computador")), Qt::ShiftModifier); QVERIFY(m);
         QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "-", "Adicionar um local de rede"}));
@@ -2351,7 +2351,7 @@ private Q_SLOTS:
         QVERIFY2(m->width() >= m->minimumWidth() && m->width() <= m->minimumWidth() + 2, qPrintable(QStringLiteral("%1 vs %2").arg(m->width()).arg(m->minimumWidth())));
         int rowsN = 0, seps = 0; for(QAction* a : m->actions()) (a->isSeparator() ? seps : rowsN)++;
         QCOMPARE(m->height(), 24 * rowsN + 7 * seps + 10);
-        // submenu rows have the arrow (an attached menu), only the Terminal row has an icon (Esvaziar Lixeira is the other Windows one)
+        // submenu rows have the arrow (an attached menu), only the Terminal row has an icon (Esvaziar Recycle Bin is the other Windows one)
         for(QAction* a : m->actions()) {
             if(a->isSeparator()) continue;
             const QString t = ExplorerNavMenu::plain(a->text());
@@ -2376,7 +2376,7 @@ private Q_SLOTS:
         QObject::connect(pane, &Fm::SidePane::chdirRequested, pane, [&](int t, const Fm::FilePath& p) { chdir << qMakePair(t, QString::fromUtf8(p.localPath().get())); });
         const QString docs = QDir(home_).filePath(QStringLiteral("Documents"));
         const QModelIndex doc = findRow(tree, QStringLiteral("Documentos"));
-        // Terminal / Novo > Pasta / Copiar como caminho / Copiar: all on the clicked folder
+        // Terminal / New > Folder / Copy as path / Copy: all on the clicked folder
         QMenu* m = rightClick(tree, doc); QVERIFY(m);
         QVERIFY2(triggerRow(m, QStringLiteral("Abrir no Terminal")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
         QCOMPARE(terminal, QStringList{docs});
@@ -2397,7 +2397,7 @@ private Q_SLOTS:
         QVERIFY(QApplication::clipboard()->mimeData() && QApplication::clipboard()->mimeData()->hasUrls());
         QCOMPARE(QApplication::clipboard()->mimeData()->urls().value(0).toLocalFile(), docs);
         m->close();
-        // Início: "Fixar pasta atual" pins the folder shown in the window
+        // Home: "Fixar pasta atual" pins the folder shown in the window
         const QString current = fx.path();
         m = rightClick(tree, findRow(tree, QStringLiteral("Início"))); QVERIFY(m);
         auto bookmarks = Fm::Bookmarks::globalInstance();
@@ -2414,7 +2414,7 @@ private Q_SLOTS:
         QVERIFY2(triggerRow(m, QStringLiteral("Desafixar do Acesso rápido")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
         QVERIFY(!pinnedPaths().contains(current));
         m->close();
-        // personal folder: Fixar no Acesso rápido -> bookmark -> Desafixar
+        // personal folder: Pin to Quick access -> bookmark -> Unpin
         tree->setExpanded(findRow(tree, QStringLiteral("Este Computador")), true);
         const auto personalMenu = [&] { m = rightClick(tree, tree->model()->index(0, 0, findRow(tree, QStringLiteral("Este Computador")))); return m != nullptr; };
         QTRY_VERIFY_WITH_TIMEOUT(personalMenu(), 5000);
@@ -2446,7 +2446,7 @@ private Q_SLOTS:
         QObject::connect(paneOf(w), &Fm::SidePane::hiddenPlaceSet, paneOf(w), [&](const QString& uri, bool hide) { if(hide) hidden << uri; });
         const QString uri = QUrl::fromLocalFile(QDir(home_).filePath(QStringLiteral("Videos"))).toString();
         const auto restore = qScopeGuard([&] { proxy->setHidden(uri, false); });
-        // Propriedades: the app's own window for that folder
+        // Properties: the app's own window for that folder
         QMenu* m = rightClick(tree, findRow(tree, QStringLiteral("Vídeos"))); QVERIFY(m);
         QVERIFY2(triggerRow(m, QStringLiteral("Propriedades")), qPrintable(menuLines(m).join(QLatin1Char('|'))));
         QDialog* dlg = nullptr;
@@ -2563,7 +2563,7 @@ private Q_SLOTS:
             QTest::mouseMove(vp, QPoint(80, pcy)); QTest::qWait(30);
             QCOMPARE(vp->cursor().shape(), Qt::PointingHandCursor);
         }
-        // the 6 px above Início, the divider gap above Este Computador and the empty area below the last row are background: the arrow
+        // the 6 px above Home, the divider gap above This PC and the empty area below the last row are background: the arrow
         QTest::mouseMove(vp, QPoint(80, 2)); QTest::qWait(30);
         QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);
         QTest::mouseMove(vp, QPoint(80, tree->visualRect(pc).top() + 4)); QTest::qWait(30);
@@ -2614,9 +2614,9 @@ public:
     }
 private Q_SLOTS:
 
-    // ---- item 11 (changed by the user, wave 47): Início starts 13 px under the top of the pane, at every device pixel ratio ----
-    // REPORT §5 measured 6 px on Windows; the owner asked for Início 7 px lower ("só uma pequena alteração estética", pair of crops
-    // .state/p8/w47/inicio-hoje.png = before, inicio-quero.png = wanted: only the Início row moved, icon y 28-39 -> 35-46, text 34-39 -> 41-46;
+    // ---- item 11 (changed by the user, wave 47): Home starts 13 px under the top of the pane, at every device pixel ratio ----
+    // REPORT §5 measured 6 px on Windows; the owner asked for Home 7 px lower ("só uma pequena alteração estética", pair of crops
+    // .state/p8/w47/inicio-hoje.png = before, inicio-quero.png = wanted: only the Home row moved, icon y 28-39 -> 35-46, text 34-39 -> 41-46;
     // the divider under it, y=67, and everything below stayed). The owner's wish wins over the measurement.
     void firstRowStartsThirteenPixelsBelowThePaneTop() {
         const QPalette original = QApplication::palette();
@@ -2635,8 +2635,8 @@ private Q_SLOTS:
             QCOMPARE(tree->visualRect(start).top(), 0);
             QCOMPARE(tree->visualRect(start).height(), kExplorerNavItemHeight + 13);
             QCOMPARE(tree->visualRect(dl).top() - tree->visualRect(start).top(), kExplorerNavItemHeight + 13);
-            QCOMPARE(tree->visualRect(dl).height(), kExplorerNavItemHeight + 26);   // wave 6 gave the pinned group a 33 px gap; the 7 px went to Início, so 26
-            // pixels: select Início (dark/light fills differ from the pane) and find where the row's fill starts
+            QCOMPARE(tree->visualRect(dl).height(), kExplorerNavItemHeight + 26);   // wave 6 gave the pinned group a 33 px gap; the 7 px went to Home, so 26
+            // pixels: select Home (dark/light fills differ from the pane) and find where the row's fill starts
             tree->setCurrentIndex(start); QTest::qWait(60);
             const QImage img = tree->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
             QCOMPARE(img.devicePixelRatio(), dpr);
@@ -2659,8 +2659,8 @@ private Q_SLOTS:
         }
     }
 
-    // The owner's pair of crops (.state/p8/w47/inicio-{hoje,quero}.png, 219x83, dark; pane top = crop y 13): ONLY Início moved, 7 px down. Pane
-    // coordinates of the wanted picture (crop y - 13): Início's 32 px at 13..44 (icon box 21..36, glyph ink centred on y 29, text ink inside it),
+    // The owner's pair of crops (.state/p8/w47/inicio-{hoje,quero}.png, 219x83, dark; pane top = crop y 13): ONLY Home moved, 7 px down. Pane
+    // coordinates of the wanted picture (crop y - 13): Home's 32 px at 13..44 (icon box 21..36, glyph ink centred on y 29, text ink inside it),
     // the divider under it at 54 and Downloads' 32 px at 71..102, exactly where they were before the change (6 + 32 + 33 = 71); Documentos at
     // 103. The numbers are literals on purpose: they are the picture, not the production constants.
     void inicioIsSevenPixelsLowerAndTheRestOfThePaneStaysPut() {
@@ -2680,20 +2680,20 @@ private Q_SLOTS:
             QCOMPARE(contentTop(start), 13);
             QCOMPARE(contentTop(dl), 71);          // unchanged by the request
             QCOMPARE(contentTop(doc), 103);
-            // the rows below the pinned group did not move either: Este Computador's content starts where 6 + 32 + 33 + 32 * (rows) + 33 put it
+            // the rows below the pinned group did not move either: This PC's content starts where 6 + 32 + 33 + 32 * (rows) + 33 put it
             const QModelIndex pc = findRow(tree, QStringLiteral("Este Computador"));
             QVERIFY(pc.isValid());
             const int pinned = (contentTop(pc) - kExplorerNavDividerExtra - 71) / kExplorerNavItemHeight;   // rows from Downloads up to (and including) the one above the divider
             QCOMPARE(contentTop(pc), 71 + pinned * kExplorerNavItemHeight + kExplorerNavDividerExtra);
             QVERIFY(pinned >= 3);
-            // pixels, with the pointer parked and another row selected (Início idle: no fill, only its glyph and its label)
+            // pixels, with the pointer parked and another row selected (Home idle: no fill, only its glyph and its label)
             tree->setCurrentIndex(dl); QTest::qWait(60);
             QTest::mouseMove(w.currentPage()->folderView()->childView()->viewport(), QPoint(5, 5)); QTest::qWait(30);
             const QImage img = tree->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
             QCOMPARE(img.devicePixelRatio(), dpr);
             const QColor pane = explorerNavTokens(dark).paneBackground, divider = explorerNavTokens(dark).divider;
             const auto dev = [&](double logical) { return int(std::lround(logical * dpr)); };
-            // the divider: a run of the divider colour on the row 54 (+-1 device px), none above it (nothing inside Início's 45 px)
+            // the divider: a run of the divider colour on the row 54 (+-1 device px), none above it (nothing inside Home's 45 px)
             int dividerRow = -1;
             for(int y = 0; y < img.height() && dividerRow < 0; ++y) if(QColor(img.pixel(dev(40), y)) == divider) dividerRow = y;
             QVERIFY2(dividerRow >= 0, tag.constData());
@@ -2717,13 +2717,13 @@ private Q_SLOTS:
             QVERIFY2(icon.first >= dev(13) && label.first >= dev(13), qPrintable(QStringLiteral("%1: ink above the row (%2, %3)").arg(QString::fromLatin1(tag)).arg(icon.first).arg(label.first)));
             QVERIFY2(icon.second < dev(45) && label.second < dev(45), qPrintable(QStringLiteral("%1: ink below the row (%2, %3)").arg(QString::fromLatin1(tag)).arg(icon.second).arg(label.second)));
             if(dpr != 1.0) continue;     // the pointer checks need the 800x600 offscreen screen of DPR 1 (the other entries are geometry/pixels only)
-            // pointer: the 13 px above Início and the 26 px gap above Downloads are background, only the 32 px of Início (13..44) are a link
+            // pointer: the 13 px above Home and the 26 px gap above Downloads are background, only the 32 px of Home (13..44) are a link
             QWidget* vp = tree->viewport();
             const auto onScreen = [&](const QPoint& p) { return vp->screen()->geometry().contains(vp->mapToGlobal(p)); };
             QVERIFY(onScreen(QPoint(150, 50)));
             int chdirs = 0;
             QObject::connect(paneOf(w), &Fm::SidePane::chdirRequested, paneOf(w), [&](int, const Fm::FilePath&) { ++chdirs; });
-            for(const int y : {2, 10, 12, 45, 50, 70}) {         // 6..12 used to be Início's own content
+            for(const int y : {2, 10, 12, 45, 50, 70}) {         // 6..12 used to be Home's own content
                 movePointer(vp, QPoint(150, y));
                 QVERIFY2(vp->cursor().shape() == Qt::ArrowCursor, qPrintable(QStringLiteral("%1: hand at y=%2 (background)").arg(QString::fromLatin1(tag)).arg(y)));
                 QTest::mouseClick(vp, Qt::LeftButton, {}, QPoint(80, y)); QTest::qWait(40);
@@ -2739,7 +2739,7 @@ private Q_SLOTS:
             const QImage hov = tree->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
             const auto fillRows = [&](const QImage& im, int y0, int y1) { int n = 0; for(int y = y0; y < y1; ++y) if(QColor(im.pixel(150, y)) != pane) ++n; return n; };
             QCOMPARE(fillRows(hov, 0, 13), 0);                                 // no hover fill in the 13 px above
-            QCOMPARE(fillRows(hov, 13, 45), 32);                               // the whole 32 px of Início
+            QCOMPARE(fillRows(hov, 13, 45), 32);                               // the whole 32 px of Home
             QCOMPARE(fillRows(hov, 45, 54), 0);                                // and nothing below it up to the divider
             QTest::mouseClick(vp, Qt::LeftButton, {}, QPoint(80, 29));
             QTRY_COMPARE_WITH_TIMEOUT(tree->currentIndex(), start, 4000);
@@ -2787,7 +2787,7 @@ private Q_SLOTS:
             }
             const QModelIndex before = tree->currentIndex();
             const QString pathBefore = QString::fromUtf8(w.currentPage()->path().toString().get());
-            // the pointer in the padding: the arrow and no fill anywhere in the row. Wave 5 (item E): the divider line of Este Computador now runs
+            // the pointer in the padding: the arrow and no fill anywhere in the row. Wave 5 (item E): the divider line of This PC now runs
             // from x 10 to the pane's last column, so its own 1 px row is either the divider colour or the background (never a hover fill)
             movePointer(vp, QPoint(150, padY)); QTest::qWait(60);
             QCOMPARE(vp->cursor().shape(), Qt::ArrowCursor);
@@ -2828,7 +2828,7 @@ private Q_SLOTS:
     }
 
 public:
-    // ---- Excluir / Renomear / Esvaziar Lixeira run for real: confirmation or dialog first, then on the path of the clicked node ----
+    // ---- Delete / Rename / Esvaziar Recycle Bin run for real: confirmation or dialog first, then on the path of the clicked node ----
     struct DialogAnswer { QString cls, title, text, edit; bool seen = false; };
     // Answers the next modal dialog (the commands run a nested loop inside the call): records its class, title, text and line edit, optionally types
     // `newName`, then accepts or rejects it. `answer` is polled from the event loop that the command itself runs.
@@ -2839,7 +2839,7 @@ public:
             a->seen = true;
             a->cls = QString::fromLatin1(m->metaObject()->className()); a->title = m->windowTitle();
             if(auto* le = m->findChild<QLineEdit*>()) { a->edit = le->text(); if(!newName.isEmpty()) le->setText(newName); }
-            if(auto* eb = qobject_cast<ExplorerMessageBox*>(m)) {      // the delete / Lixeira confirmations (L2): the engine's own box, not a QMessageBox
+            if(auto* eb = qobject_cast<ExplorerMessageBox*>(m)) {      // the delete / Recycle Bin confirmations (L2): the engine's own box, not a QMessageBox
                 a->text = eb->spec().text;
                 if(QAbstractButton* b = eb->button(accept ? QMessageBox::Yes : QMessageBox::No)) b->click(); else eb->done(accept ? QMessageBox::Yes : QMessageBox::No);
             } else if(auto* box = qobject_cast<QMessageBox*>(m)) {
@@ -2877,7 +2877,7 @@ private Q_SLOTS:
         QTest::qWait(500);       // the bookmark inserts rebuild the tree a few times: let it settle, nodes are looked up again at each call
         const auto node = [&](const char* n) { return findRow(tree, QString::fromLatin1(n)); };
 
-        // Excluir -> asks (and says it is the Lixeira), "No" leaves everything; "Yes" takes only the clicked folder away
+        // Delete -> asks (and says it is the Recycle Bin), "No" leaves everything; "Yes" takes only the clicked folder away
         DialogAnswer a = runAndAnswer(tree, ExplorerNavMenu::Cmd::Delete, node("victim"), false);
         QVERIFY2(a.seen, "Excluir did not ask for a confirmation");
         QCOMPARE(a.cls, QStringLiteral("ExplorerMessageBox"));
@@ -2889,7 +2889,7 @@ private Q_SLOTS:
         QVERIFY2(QFileInfo::exists(bystander), "Excluir took another folder");
         QVERIFY(QFileInfo::exists(fx.filePath(QStringLiteral("a.txt"))));
 
-        // Renomear -> the dialog opens on the clicked folder's own name; cancel leaves it, OK renames that folder only
+        // Rename -> the dialog opens on the clicked folder's own name; cancel leaves it, OK renames that folder only
         a = runAndAnswer(tree, ExplorerNavMenu::Cmd::Rename, node("bystander"), false);
         QVERIFY2(a.seen, "Renomear did not open a dialog");
         QCOMPARE(a.edit, QStringLiteral("bystander"));
@@ -2942,13 +2942,13 @@ private Q_SLOTS:
         QVERIFY2(personal.data(Qt::UserRole + 103).toBool(), "the home child is not marked");
         int marked = 0; walk(tree->model(), QModelIndex(), [&](const QModelIndex& i) { if(i.data(Qt::UserRole + 103).toBool()) ++marked; });
         QCOMPARE(marked, 1);
-        // its menu is the personal-folder one (no Excluir / Renomear / Cortar, nothing destructive), whatever the text of the path
+        // its menu is the personal-folder one (no Delete / Rename / Cortar, nothing destructive), whatever the text of the path
         QMenu* m = rightClick(tree, personal); QVERIFY(m);
         const QStringList lines = menuLines(m);
         for(const char* gone : {"Excluir", "Renomear", "Recortar", "Propriedades"}) QVERIFY2(!lines.contains(QString::fromUtf8(gone)), gone);
         QVERIFY(lines.contains(QStringLiteral("Copiar como caminho")));
         m->close();
-        // a bookmark of the very same folder is a pinned folder, not the personal one (no mark, and its menu keeps Propriedades)
+        // a bookmark of the very same folder is a pinned folder, not the personal one (no mark, and its menu keeps Properties)
         auto bookmarks = Fm::Bookmarks::globalInstance();
         const auto restore = qScopeGuard([&] { const auto all = bookmarks->items(); for(const auto& i : all) bookmarks->remove(i); QMetaObject::invokeMethod(bookmarks.get(), "save", Qt::DirectConnection); });
         bookmarks->insert(fp(fx.path()), QStringLiteral("fixture"), -1);

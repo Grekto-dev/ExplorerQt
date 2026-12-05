@@ -73,7 +73,7 @@ struct Job {
     Fm::FilePathList paths;      // checkTrash: every item to be asked about
     bool checkTrash = false;
     ExplorerFilePrompts::ProbeHook probe;   // tests: runs first, in the worker
-    bool noUsbTrash = false;     // libfm's configuration: no Lixeira on removable media (its trash job refuses them)
+    bool noUsbTrash = false;     // libfm's configuration: no Recycle Bin on removable media (its trash job refuses them)
     ExplorerFilePrompts::TrashSupport support = ExplorerFilePrompts::TrashSupport::Unknown;
     Fm::GCancellablePtr cancel{g_cancellable_new(), false};
     Fm::GFileInfoPtr info;       // the item (or the only child of the trash)
@@ -274,7 +274,7 @@ const char* const kSvgFolder =
     "<path d=\"M2.4 7 Q2.4 5.4 4 5.4 H10.2 Q11.4 5.4 12 6.3 L12.9 8.4 H2.4 Z\" fill=\"url(#t)\"/>"
     "<rect x=\"2.4\" y=\"8.2\" width=\"32.3\" height=\"22.6\" rx=\"1.4\" fill=\"url(#f)\" stroke=\"#f2c25a\" stroke-width=\"0.5\"/>";
 
-// A key that reaches the box in its first kInputShieldMs is dropped (Esc excepted: it answers Não, which is always safe), together with the
+// A key that reaches the box in its first kInputShieldMs is dropped (Esc excepted: it answers No, which is always safe), together with the
 // shortcuts (Alt+S). Installed on the application for the lifetime of the box: the key goes to the focused button, not to the dialog.
 class ConfirmShield final : public QObject {
 public:
@@ -352,7 +352,7 @@ ExplorerFilePrompts::Plan ExplorerFilePrompts::plan(Kind kind, int count, const 
         const bool dir = single.valid && single.isDir;
         p.thumbnail = true;
         p.title = dir ? tr("Excluir Pasta") : tr("Excluir Arquivo");
-        if(kind == Kind::TooLargeForTrash)     // file: MEDIDO (M-B, two paragraphs); folder: INFERIDO (same sentence, feminine)
+        if(kind == Kind::TooLargeForTrash)     // file: MEASURED (M-B, two paragraphs); folder: INFERRED (same sentence, feminine)
             p.text = dir ? tr("Esta pasta é muito grande para a Lixeira.\n\nDeseja excluí-la permanentemente?")
                          : tr("Este arquivo é muito grande para a Lixeira.\n\nDeseja excluí-lo permanentemente?");
         else if(!permanent) p.text = dir ? tr("Tem certeza de que deseja mover esta pasta para a Lixeira?") : tr("Tem certeza de que deseja mover este arquivo para a Lixeira?");
@@ -382,7 +382,7 @@ ExplorerFilePrompts::Plan ExplorerFilePrompts::plan(Kind kind, int count, const 
     } else {
         p.text = p.uncertain ? tr("Não foi possível verificar se estes %1 itens podem ir para a Lixeira. Tem certeza de que deseja excluí-los permanentemente?").arg(count)
                : count > 1 ? tr("Tem certeza de que deseja excluir permanentemente estes %1 itens?").arg(count)
-                           : tr("Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?");    // INFERIDO: count unknown
+                           : tr("Tem certeza de que deseja excluir permanentemente todos os itens da Lixeira?");    // INFERRED: count unknown
         p.icon = IconKind::Warning;
     }
     return p;
@@ -417,8 +417,8 @@ void ExplorerFilePrompts::configure(ExplorerMessageBox& box, const Plan& plan, q
     if(!plan.dataLines.isEmpty()) box.setDataLines(plan.dataLines, thumbnailOf(plan, dpr));
     box.addButton(tr("&Sim"), ExplorerMessageBoxSpec::Role::Accept, QMessageBox::Yes);
     box.addButton(tr("&Não"), ExplorerMessageBoxSpec::Role::Reject, QMessageBox::No);
-    box.setDefaultButton(yesIsDefault() ? int(QMessageBox::Yes) : int(QMessageBox::No));   // Não unless the user chose Sim
-    box.setEscapeButton(QMessageBox::No);       // Esc, the X and Alt+F4: Não
+    box.setDefaultButton(yesIsDefault() ? int(QMessageBox::Yes) : int(QMessageBox::No));   // No unless the user chose Yes
+    box.setEscapeButton(QMessageBox::No);       // Esc, the X and Alt+F4: No
 }
 
 bool ExplorerFilePrompts::ask(const Plan& plan, QWidget* owner, LateSource late) {
@@ -526,7 +526,7 @@ void ExplorerFilePrompts::deleteAfterOperation(Fm::FileOperation* op, std::share
     if(!op || !items) return;
     QPointer<QWidget> where(parent);
     QObject::connect(op, &Fm::FileOperation::finished, op, [op, items, where] {
-        // Only an operation that ended on its own deletes anything: a cancel of any kind (the window's, an error page's Cancelar, the X, Alt+F4, a
+        // Only an operation that ended on its own deletes anything: a cancel of any kind (the window's, an error page's Cancel, the X, Alt+F4, a
         // critical error) marks the list, and the job itself says it was cancelled.
         if(items->cancelled() || op->isCancelled()) { items->cancel(); return; }
         std::vector<DeferredDeletes::Entry> entries = items->take();
@@ -556,7 +556,7 @@ void ExplorerFilePrompts::setProbeHook(ProbeHook h) { probeHook() = std::move(h)
 
 ExplorerFilePrompts::TrashSupport ExplorerFilePrompts::trashSupport(const Fm::FilePathList& paths, int budgetMs) {
     if(paths.empty()) return TrashSupport::Yes;
-    if(canTrashHook()) {                                       // tests: a file system with no Lixeira, simulated
+    if(canTrashHook()) {                                       // tests: a file system with no Recycle Bin, simulated
         for(const auto& p : paths) if(!canTrashHook()(p)) return TrashSupport::No;
         return TrashSupport::Yes;
     }
@@ -620,7 +620,7 @@ bool confirmPaths(ExplorerFilePrompts::Kind kind, const Fm::FilePathList& paths,
     ExplorerFilePrompts::LateSource source;
     if(lateRead) {
         plan.reserveThumb = true;
-        plan.reserveLines = paths.front().hasUriScheme("trash") ? 6 : 4;      // name / type / size / date (+ "Local original:" and the path, in the Lixeira)
+        plan.reserveLines = paths.front().hasUriScheme("trash") ? 6 : 4;      // name / type / size / date (+ "Local original:" and the path, in the Recycle Bin)
         source = [lateRead, kind, uncertain](ExplorerFilePrompts::Plan* out) {
             const auto state = lateRead->poll();
             if(state != ExplorerFilePrompts::Late::Ready) return state;
@@ -636,11 +636,11 @@ bool confirmPaths(ExplorerFilePrompts::Kind kind, const Fm::FilePathList& paths,
 
 Fm::FileOperation* ExplorerFilePrompts::trashFiles(Fm::FilePathList paths, bool prompt, QWidget* parent) {
     if(paths.empty()) return nullptr;
-    // An item that cannot go to the Lixeira must never reach libfm's trash job: it would ask "delete them instead?" itself, afterwards, with
-    // its own box (English, Sim as the default, no 400 ms shield, not the option of the user). The question is ours, up front, and it is about the
+    // An item that cannot go to the Recycle Bin must never reach libfm's trash job: it would ask "delete them instead?" itself, afterwards, with
+    // its own box (English, Yes as the default, no 400 ms shield, not the option of the user). The question is ours, up front, and it is about the
     // PERMANENT deletion of every item (the box says so: "excluir permanentemente estes N itens"), whatever `prompt` and ConfirmDelete say.
     // The same when the answer could not be had (Unknown: the query did not finish in kInteractiveBudgetMs -- a hung mount -- or failed): not
-    // being sure is not a reason to let libfm ask; the box says that the Lixeira could not be verified. Não is the default, Esc / X are Não.
+    // being sure is not a reason to let libfm ask; the box says that the Recycle Bin could not be verified. No is the default, Esc / X are No.
     if(g_deciding) return nullptr;                   // re-entered while the answer is awaited (no user input is dispatched meanwhile): do nothing
     QPointer<QWidget> owner(parent);
     g_deciding = true;
@@ -704,7 +704,7 @@ Fm::FileOperation* ExplorerFilePrompts::deleteSelection(Fm::FilePathList paths, 
     auto* app = qobject_cast<Application*>(qApp);
     if(!app) return nullptr;
     Settings& settings = app->settings();
-    const bool inTrash = paths.front().hasUriScheme("trash");       // what is in the Lixeira is deleted, not trashed again
+    const bool inTrash = paths.front().hasUriScheme("trash");       // what is in the Recycle Bin is deleted, not trashed again
     if(settings.useTrash() && !permanent && !inTrash) return trashFiles(std::move(paths), settings.confirmTrash(), parent);
     return deleteFiles(std::move(paths), settings.confirmDelete(), parent);
 }
@@ -724,8 +724,8 @@ void ExplorerFilePrompts::interceptFileMenu(Fm::FileMenu* menu, QWidget* owner) 
 }
 
 void ExplorerFilePrompts::interceptFolderMenu(Fm::FolderMenu* menu, const Fm::FilePath& folder, QWidget* owner) {
-    // The folder menu of the Lixeira starts with libfm's "Empty Trash" entry (added by its constructor, before anything else), wired to
-    // deleteFiles(trash:///, prompt = true) -- but ONLY when the folder is not empty at the moment the menu is built. With the Lixeira empty
+    // The folder menu of the Recycle Bin starts with libfm's "Empty Trash" entry (added by its constructor, before anything else), wired to
+    // deleteFiles(trash:///, prompt = true) -- but ONLY when the folder is not empty at the moment the menu is built. With the Recycle Bin empty
     // or still loading the first action is one of libfm's own typed entries ("Select All" in the multi-selection views): that one must keep
     // its handler. libfm exposes its entries by pointer, so the entry is recognised by what it is NOT, and by the separator libfm adds
     // right after it, never by its position alone (or by its text, which a translation changes).
@@ -739,7 +739,7 @@ void ExplorerFilePrompts::interceptFolderMenu(Fm::FolderMenu* menu, const Fm::Fi
     }
     if(QAction* next = actions.value(1); !next || !next->isSeparator()) return;
     empty->setProperty("explorerEmptyIntercepted", true);
-    empty->setText(tr("Esvaziar Lixeira"));   // libfm's label is English ("Empty Trash"); Windows: Esvaziar Lixeira / Empty Recycle Bin
+    empty->setText(tr("Esvaziar Lixeira"));   // libfm's label is English ("Empty Trash"); Windows: Esvaziar Recycle Bin / Empty Recycle Bin
     empty->setObjectName(QStringLiteral("explorerEmptyTrash"));
     QObject::disconnect(empty, &QAction::triggered, nullptr, nullptr);
     QPointer<QWidget> win(owner);

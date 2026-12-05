@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Onda 31: escolher OUTRO idioma em Preferências > Idioma avisa que é preciso reiniciar o programa: uma caixa (ExplorerMessageBox) modal sobre as
-// Preferências, com «Reiniciar agora» e «Reiniciar depois»; o padrão, o Esc e o X são «depois» (nunca fechar o programa por acidente). «Agora» chama
-// Application::restartForLanguage(), aqui trocado por um gancho (EXPLORER_TEST_HOOKS) que só registra a chamada: o processo do teste nunca reinicia.
-// «Depois» mantém a escolha gravada e deixa a nota embutida da página («A mudança vale na próxima abertura.» + «Reiniciar agora») como lembrete.
-// Não avisa: o mesmo idioma que já está em uso, EXPLORERQT_LANG definida (vale mais que a escolha, reiniciar não mudaria nada), construir/restaurar a
-// página. Tudo roda com HOME/XDG privados.
-//   LANGPREFS_SHOTS=<dir>  grava a página e a caixa (claro/escuro, pt e en) para olhar com os próprios olhos.
+// Wave 31: choosing ANOTHER language in Preferences > Language warns that the program has to restart: a modal box (ExplorerMessageBox) over
+// Preferences, with «Reiniciar agora» (Restart now) and «Reiniciar depois» (Restart later); the default, Esc and the X mean "later" (never close the program by accident). "Now" calls
+// Application::restartForLanguage(), swapped here for a hook (EXPLORER_TEST_HOOKS) that only records the call: the test process never restarts.
+// "Later" keeps the saved choice and leaves the note embedded in the page («A mudança vale na próxima abertura.» + «Reiniciar agora») as a reminder.
+// No warning for: the same language that is already in use, EXPLORERQT_LANG set (it wins over the choice, a restart would change nothing), building/restoring the
+// page. Everything runs with a private HOME/XDG.
+//   LANGPREFS_SHOTS=<dir>  writes the page and the box (light/dark, pt and en) so you can look at them yourself.
 #include "application.h"
 #include "explorerlanguage.h"
 #include "explorermessagebox.h"

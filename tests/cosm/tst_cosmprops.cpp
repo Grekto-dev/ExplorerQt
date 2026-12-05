@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Propriedades > Geral: every caption of the left column ("Tamanho em disco:", "Modificado em:", "Acessado em:", ...) sits on ONE line, whatever the
+// Properties > Geral: every caption of the left column ("Tamanho em disco:", "Modificado em:", "Acessado em:", ...) sits on ONE line, whatever the
 // language, the DPR (QT_SCALE_FACTOR) and the font scale (TEXTFIT_FONT_SCALE 1 / 1.2 / 1.5): the column is as wide as the widest caption, the
 // window grows with it, and the values keep their room. Geometry is read from the real dialog.
 #include "application.h"

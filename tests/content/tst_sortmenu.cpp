@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Debug 6 (QA2 V1) + w45: the Classificar menu marks the active column AND the active direction (Crescente / Decrescente) with the same mark, a DOT as
-// on the Windows 11 VM (measured on the dark Classificar menu of the Lixeira, 100 %: a 6 x 6 px box holding a circle of diameter 5, its left edge 18 px
+// Debug 6 (QA2 V1) + w45: the Sort menu marks the active column AND the active direction (Crescente / Decrescente) with the same mark, a DOT as
+// on the Windows 11 VM (measured on the dark Sort menu of the Recycle Bin, 100 %: a 6 x 6 px box holding a circle of diameter 5, its left edge 18 px
 // inside the menu's inner left edge = 19 px from the outer edge, vertically centred on the row, colour = the secondary text colour: white 77.2 % in dark,
 // black 62 % in light), and the marks move when the user clicks. Pixels of the real popup, light and dark, left-to-right (dot on the left) and
 // right-to-left (mirrored), at DPR 1 / 1.5 / 2 (QT_SCALE_FACTOR). The non-exclusive rows of the menu (Pastas primeiro ...) are not touched.
@@ -108,7 +108,7 @@ class SortMenuTest : public QObject {
         if(qAbs(mid.red() - want) > (d > 1 ? 10 : 4)) return u"the middle of the dot is %1, the Windows colour %2"_s.arg(mid.red()).arg(want);
         return QString();
     }
-    // opens the Classificar popup of `w`, hands the grabbed image to `body`, closes it
+    // opens the Sort popup of `w`, hands the grabbed image to `body`, closes it
     template <class F> void withSortMenu(MainWindow* w, F body) {
         auto* button = w->findChild<QToolButton*>(u"explorerSort"_s);
         QVERIFY(button && button->menu());

@@ -29,7 +29,7 @@ QJsonObject loadFixture() {
 // nature (JSON key) + selection (JSON key) -> the model's input. The selection is described by what the VM selected (docs/fidelity/commandbar-by-folder.md).
 bool contextFor(const QString& nature, const QString& sel, Context* c) {
     *c = Context();
-    // natures that are all "a folder" for the bar: the matrix is identical (Imagens/Músicas/Vídeos only differ in the Classificar menu)
+    // natures that are all "a folder" for the bar: the matrix is identical (Imagens/Music/Videos only differ in the Sort menu)
     static const QStringList folders = {u"capturas"_s, u"comum"_s, u"desktop"_s, u"documentos"_s, u"downloads"_s, u"imagens"_s, u"musicas"_s,
                                         u"videos"_s, u"onedrive"_s};
     if(folders.contains(nature)) c->place = Place::Folder;
@@ -52,7 +52,7 @@ bool contextFor(const QString& nature, const QString& sel, Context* c) {
     if(sel == u"imagem"_s) c->allImages = true;
     if(sel == u"zip"_s) c->singleArchive = true;
     if(c->place == Place::Folder && nature == u"capturas"_s && sel == u"varios"_s) c->allImages = true;   // the two files of Capturas de Tela are images
-    if(c->place == Place::Gallery) c->allImages = true;                                                   // the Galeria holds pictures only
+    if(c->place == Place::Gallery) c->allImages = true;                                                   // the Gallery holds pictures only
     if(c->place == Place::DriveRoot) { c->hasFolder = true; c->canRename = false; }                       // C:\ holds the protected system folders (INFERRED, see the doc)
     if(c->place == Place::Computer && sel == u"unidade-CD"_s) c->canRename = false;                       // an optical drive has no label to set
     return true;
@@ -196,7 +196,7 @@ private Q_SLOTS:
         const auto signature = [](Place p, bool empty = false) { Context c; c.place = p; c.trashEmpty = empty; return describe(layout(c).bar).join(u" "_s); };
         QSet<QString> seen;
         for(Place p : {Place::Folder, Place::Home, Place::Gallery, Place::Computer, Place::Trash}) seen.insert(signature(p));
-        QCOMPARE(seen.size(), 5);   // five natures, five different bars (Rede = Este Computador without selection; Lixeira vazia = a plain dimmed bar)
+        QCOMPARE(seen.size(), 5);   // five natures, five different bars (Network = This PC without selection; Recycle Bin vazia = a plain dimmed bar)
         QVERIFY(signature(Place::Trash, true) != signature(Place::Trash));
     }
 
@@ -234,13 +234,13 @@ private Q_SLOTS:
         QCOMPARE(int(l.overflow[1].id), int(Id::RotateLeft));
         QCOMPARE(int(l.overflow[2].id), int(Id::RotateRight));
 
-        l = bar(640);   // then Classificar / Visualizar become submenus; Compartilhar and Excluir stay
+        l = bar(640);   // then Sort / View become submenus; Compartilhar and Delete stay
         QVERIFY(l.sortAsSubmenu && l.viewAsSubmenu);
         QVERIFY(!has(l.bar, Id::Sort) && !has(l.bar, Id::View));
         QVERIFY(has(l.bar, Id::Share) && has(l.bar, Id::Delete));
         QCOMPARE(int(l.overflow[0].id), int(Id::SetAsBackground));
 
-        l = bar(480);   // Novo, Recortar, Copiar, Colar, Renomear, ···, Detalhes
+        l = bar(480);   // New, Cut, Copy, Paste, Rename, ···, Details
         QStringList ids;
         for(const Button& b : l.bar) ids << QString::number(int(b.id));
         QCOMPARE(ids, (QStringList{QString::number(int(Id::New)), QString::number(int(Id::Cut)), QString::number(int(Id::Copy)), QString::number(int(Id::Paste)),
@@ -315,15 +315,15 @@ private Q_SLOTS:
         }
         QStringList gotDividers; QList<int> gotWidths;
         for(const Button& b : lay.bar) { gotDividers << (b.dividerAfter ? u"┃"_s : QString()); gotWidths << b.width; }
-        QCOMPARE(textsOf(lay.bar), texts);                 // the order, Ejetar between Visualizar and ···
+        QCOMPARE(textsOf(lay.bar), texts);                 // the order, Ejetar between View and ···
         // Ejetar is 79 wide in the VM; the user asked for 14 px more on its left (kEjectPaddingLeftAskedByUser): the ONE difference from the measured JSON, kept out of the fixture.
         for(int i = 0; i < lay.bar.size() && i < widths.size(); ++i) if(lay.bar[i].id == Id::Eject) { QCOMPARE(widths[i], kEjectMeasuredWidth); widths[i] += kEjectPaddingLeftAskedByUser; }
         QCOMPARE(gotWidths, widths);
         if(want) QVERIFY(find(lay.bar, Id::Eject)->enabled);   // always enabled when it exists
-        // the dividers: after Novo, after Excluir, after Visualizar and after Ejetar (the one before "···" without it is a separate always-there divider)
+        // the dividers: after New, after Delete, after View and after Ejetar (the one before "···" without it is a separate always-there divider)
         for(int i = 0; i < lay.bar.size(); ++i) {
-            if(lay.bar[i].id == Id::More) continue;        // the model's flag after "···" is the gap to Detalhes
-            // Without Ejetar the VM flags the divider before "···" after Visualizar; the model leaves that one to the bar (it is there in EVERY folder, the
+            if(lay.bar[i].id == Id::More) continue;        // the model's flag after "···" is the gap to Details
+            // Without Ejetar the VM flags the divider before "···" after View; the model leaves that one to the bar (it is there in EVERY folder, the
             // chrome draws it, and the 79 cells of commandbar-by-folder.json do not flag it): here it must at least be measured as a divider.
             if(lay.bar[i].id == Id::View && !want) { QCOMPARE(dividers[i], u"┃"_s); continue; }
             QCOMPARE(gotDividers[i], dividers[i]);
@@ -380,7 +380,7 @@ private Q_SLOTS:
         QVERIFY(!lay.sortAsSubmenu);
         ctx.width = 640;
         const Layout narrow640 = layout(ctx);
-        QVERIFY(narrow640.sortAsSubmenu && narrow640.viewAsSubmenu);                  // 'Classificar › · Visualizar › · Ejetar'
+        QVERIFY(narrow640.sortAsSubmenu && narrow640.viewAsSubmenu);                  // 'Sort › · View › · Ejetar'
         QCOMPARE(int(narrow640.overflow.value(0).id), int(Id::Eject));
         QVERIFY(narrow640.optimizeFormat);                                           // Otimizar / Formatar stay in "···" when Ejetar leaves
     }

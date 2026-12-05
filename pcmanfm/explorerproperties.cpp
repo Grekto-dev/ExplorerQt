@@ -304,7 +304,7 @@ bool renameEntry(const QString& path, const QString& newName, QString* newPath, 
     return true;
 }
 
-// ---- light / dark tones of Propriedades and of its small windows (w19). Light = the measured Win32 values the window always had (byte for byte);
+// ---- light / dark tones of Properties and of its small windows (w19). Light = the measured Win32 values the window always had (byte for byte);
 // dark = the app's dark dialog tokens. A widget reads its own palette (pinned on the window), so a sub-window and a live theme change just work.
 namespace PropsLook {
 struct Tone {
@@ -349,7 +349,7 @@ inline Tone toneOf(bool dark) {
     return t;
 }
 inline Tone toneFor(const QWidget* w) { return toneOf(isDark(w)); }
-// the light palette Propriedades always pinned on itself, and its dark twin
+// the light palette Properties always pinned on itself, and its dark twin
 inline QPalette paletteOf(const Tone& t) {
     QPalette p;
     p.setColor(QPalette::Window, t.body); p.setColor(QPalette::Base, t.listFill); p.setColor(QPalette::Button, t.btnFill);
@@ -396,7 +396,7 @@ QToolTip { background:@tipFill@; color:@text@; border:1px solid @tipBorder@; }
 }  // namespace PropsLook
 
 // "Confirmar Alterações de Atributo" (batch L8-c, M-G section 4): a Win32 dialog, 388 x 247 on the VM, light in both themes. The radio
-// buttons of Windows 11 are the same classic ones as the check boxes of Propriedades.
+// buttons of Windows 11 are the same classic ones as the check boxes of Properties.
 namespace {
 class ClassicRadio final : public QRadioButton {
 public:
@@ -513,7 +513,7 @@ Prompts& prompts() {
             QMessageBox box(QMessageBox::Question, title, text, QMessageBox::NoButton, parent);
             auto* yes = box.addButton(QCoreApplication::translate("PCManFM::ExplorerProperties", "Sim"), QMessageBox::YesRole);
             auto* no = box.addButton(QCoreApplication::translate("PCManFM::ExplorerProperties", "Não"), QMessageBox::NoRole);
-            box.setEscapeButton(no);   // Esc / X = Não (never the confirmed answer); declared here, not left to the box's own detection
+            box.setEscapeButton(no);   // Esc / X = No (never the confirmed answer); declared here, not left to the box's own detection
             box.exec();
             return box.clickedButton() == yes;
         };
@@ -1795,7 +1795,7 @@ private:
     }
 
     void editPermissions() {
-        // "Permissões para <nome>" (M-G): a Windows 11 frame (title, X, shadow, drag) like every other window of Propriedades.
+        // "Permissões para <nome>" (M-G): a Windows 11 frame (title, X, shadow, drag) like every other window of Properties.
         ExplorerFramedDialog dlg(this, tr("Permissões para %1").arg(QFileInfo(paths_.front()).fileName()), ExplorerFramedDialog::classicTheme());
         dlg.setObjectName(QStringLiteral("explorerPropertiesPermissions"));
         dlg.followApp(QString(), QStringLiteral("QPushButton { margin:1px; padding:0; }"));   // light: the palette alone (classic); dark: the app's dark dialog, buttons keep the fixed 75 x 23
@@ -1924,7 +1924,7 @@ private:
         for(const auto& r : keys) col0 = qMax(col0, int(std::ceil(advance(r.first))) + S(14));
         col0 = qMax(col0, int(std::ceil(advance(tr("Propriedade")))) + S(14));
         tree->setColumnWidth(0, col0);
-        // Copiar: Ctrl+C copies the selected rows with the FULL values (what is painted may be elided in the middle)
+        // Copy: Ctrl+C copies the selected rows with the FULL values (what is painted may be elided in the middle)
         auto* copy = new QShortcut(QKeySequence::Copy, tree);
         copy->setContext(Qt::WidgetShortcut);
         connect(copy, &QShortcut::activated, tree, [tree] {

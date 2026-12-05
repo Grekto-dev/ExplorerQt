@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
-// Wave 19: EVERY dialog of the app follows the application's light/dark scheme (Preferências and Opções de Pasta included), with rounded
-// corners, the X in the theme, Windows' button order (OK, Cancelar, Aplicar) and Fluent controls. The same sweep drives the inventory of
+// Wave 19: EVERY dialog of the app follows the application's light/dark scheme (Preferences and Folder Options included), with rounded
+// corners, the X in the theme, Windows' button order (OK, Cancel, Apply) and Fluent controls. The same sweep drives the inventory of
 // docs/fidelity/dialog-theme-audit.md: `DIALOGTHEME_SHOTS=<dir>` writes a capture of each dialog and every case prints an `AUDIT|` line.
 #include "application.h"
 #include "bulkrename.h"
@@ -131,7 +131,7 @@ class DialogThemeTest : public QObject {
             {QStringLiteral("color"), [](MainWindow* w) -> QWidget* { auto* d = new QColorDialog(QColor(0x20, 0x80, 0xc0), w); d->setOption(QColorDialog::DontUseNativeDialog); return d; }},
             {QStringLiteral("font"), [](MainWindow* w) -> QWidget* { auto* d = new QFontDialog(w); d->setOption(QFontDialog::DontUseNativeDialog); return d; }},
             {QStringLiteral("filedialog"), [](MainWindow* w) -> QWidget* { auto* d = new QFileDialog(w, QStringLiteral("Abrir"), QDir::rootPath()); d->setOption(QFileDialog::DontUseNativeDialog); return d; }},
-            // the app's common dialog (FD-3): Abrir / Salvar como / Selecionar pasta, in the sweep like every other dialog
+            // the app's common dialog (FD-3): Open / Save as / Select folder, in the sweep like every other dialog
             {QStringLiteral("explorerfd-open"), [this](MainWindow* w) -> QWidget* {
                 auto* d = new ExplorerFileDialog(w, QStringLiteral("Abrir"), work_.path(), QStringLiteral("Texto (*.txt);;Todos (*)")); d->setFileMode(QFileDialog::ExistingFile); return d; }},
             {QStringLiteral("explorerfd-save"), [this](MainWindow* w) -> QWidget* {
@@ -206,7 +206,7 @@ class DialogThemeTest : public QObject {
         p.body = bodyOf(img);
         p.corners = roundedCorners(img);
         if(ExplorerDialogChrome* c = chromeOf(d)) { p.framed = true; p.chromeDark = c->theme().dark; }
-        else if(d->windowFlags() & Qt::FramelessWindowHint) { p.framed = true; p.chromeDark = luminance(p.body) < 0.12; }   // Propriedades / the menu editor paint their own rounded frame
+        else if(d->windowFlags() & Qt::FramelessWindowHint) { p.framed = true; p.chromeDark = luminance(p.body) < 0.12; }   // Properties / the menu editor paint their own rounded frame
         p.order = buttonOrder(d);
         if(!shotDir_.isEmpty()) pm.save(QStringLiteral("%1/%2-%3-dpr%4.png").arg(shotDir_, name, dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(dprNow()));
         return p;
@@ -371,7 +371,7 @@ private Q_SLOTS:
         }
     }
 
-    // The sub-windows that only exist while a modal runs: "Permissões para ..." (Propriedades > Editar...) and the "Abrir com" chooser.
+    // The sub-windows that only exist while a modal runs: "Permissões para ..." (Properties > Editar...) and the "Abrir com" chooser.
     void subWindowsFollowTheApp_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
     void subWindowsFollowTheApp() {
         QFETCH(bool, dark);
@@ -504,7 +504,7 @@ private Q_SLOTS:
                 QWidget* d = c.make(&window);
                 const QString tag = QStringLiteral("%1 %2").arg(c.name, dark ? QStringLiteral("dark") : QStringLiteral("light"));
                 if(!d || !showAndWait(d)) { problems << tag + QStringLiteral(" not exposed"); continue; }
-                if(c.name == QLatin1String("folderoptions")) {   // every page of Opções de Pasta, not just the first
+                if(c.name == QLatin1String("folderoptions")) {   // every page of Folder Options, not just the first
                     auto* tabs = d->findChild<QTabWidget*>();
                     for(int i = 0; tabs && i < tabs->count(); ++i) {
                         tabs->setCurrentIndex(i);

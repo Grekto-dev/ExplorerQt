@@ -5,7 +5,7 @@
 //  * the boxes (ExplorerMessageBox): Esc / X / Alt+F4 are safe, "Continuar" does nothing but close, Retry runs once;
 //  * a REAL tab (MainWindow): a folder without permission, a typed path that does not exist, several in a row, a remote scheme;
 //    the tab goes back to the previous folder, the breadcrumb too, and the history gets nothing; one non-modal box per tab;
-//  * mount / eject failures of Este Computador;
+//  * mount / eject failures of This PC;
 //  * pixels: contrast >= 4.5:1 with the REAL style sheet of the app (light and dark), text fit, DPR 1 / 1.5 / 2.
 #include "application.h"
 #include "explorerchrome.h"
@@ -142,7 +142,7 @@ struct Window {
 };
 }  // namespace
 
-// A source of Este Computador whose eject fails with GIO's BUSY.
+// A source of This PC whose eject fails with GIO's BUSY.
 class FailingSource : public ExplorerComputerSource {
 public:
     using ExplorerComputerSource::ExplorerComputerSource;
@@ -615,7 +615,7 @@ private Q_SLOTS:
         QVERIFY(!win.page()->canForward());
     }
 
-    // ---- Este Computador: eject in use ---------------------------------------------------------------------------------------------------
+    // ---- This PC: eject in use ---------------------------------------------------------------------------------------------------
     void ejectInUseShowsTheBoxAndRetryEjectsAgain() {
         FailingSource* source = nullptr;
         explorerSetComputerSourceFactory([&source](QObject* parent) {
@@ -679,7 +679,7 @@ private Q_SLOTS:
         QCOMPARE(toggle->text(), QStringLiteral("Ver detalhes"));
         QVERIFY(panel->dataLabels().isEmpty());
         QCOMPARE(box->height(), collapsedH);
-        QTest::keyClick(box, Qt::Key_Escape);                        // Esc still answers Cancelar
+        QTest::keyClick(box, Qt::Key_Escape);                        // Esc still answers Cancel
         QVERIFY(!box || !box->isVisible());
     }
 

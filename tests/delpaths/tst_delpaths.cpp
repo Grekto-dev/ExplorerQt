@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // Wave 13 (w13-del): EVERY way to delete or empty goes through the app's own box (pcmanfm/explorerfileprompts.*): "Não" is the default
-// button, 400 ms input shield, Esc / X / Alt+F4 answer Não, the option is read at every box. What this suite proves, with the libfm calls
+// button, 400 ms input shield, Esc / X / Alt+F4 answer No, the option is read at every box. What this suite proves, with the libfm calls
 // replaced by the operation hook (nothing real is touched) and with the real libfm where it matters:
-//   * a file system with no Lixeira (simulated by the can-trash hook, and a real tmpfs): Delete does NOT reach libfm's trash job (which would ask
+//   * a file system with no Recycle Bin (simulated by the can-trash hook, and a real tmpfs): Delete does NOT reach libfm's trash job (which would ask
 //     "delete them instead?" itself, no shield); the app's box asks to delete PERMANENTLY and only "Sim" runs the deletion;
 //   * every entry point shows the app's box and none shows a libfm QMessageBox: Delete, Shift+Delete, the context menu of the views (file and folder,
-//     modern and Windows 10 style, "Mover para a Lixeira" and "Excluir"), the menus inside the Lixeira (item and "Empty Trash");
+//     modern and Windows 10 style, "Mover para a Lixeira" and "Excluir"), the menus inside the Recycle Bin (item and "Empty Trash");
 //   * no source file outside the prompts module calls libfm's trashFiles / deleteFiles (the guard that keeps a new entry point from being born);
 //   * the name and the original location in the box are sanitised against bidi / control characters.
 #include "application.h"
@@ -208,7 +208,7 @@ class DelPathsTest : public QObject {
         for(QAction* a : m->actions()) if(a == fm->deleteAction()) { a->trigger(); return true; }
         return false;
     }
-    // libfm's "Empty Trash" entry of the folder menu of the Lixeira (the Windows 10 layout moves it); the app relabels it "Esvaziar Lixeira".
+    // libfm's "Empty Trash" entry of the folder menu of the Recycle Bin (the Windows 10 layout moves it); the app relabels it "Esvaziar Lixeira".
     static QAction* emptyEntry(QMenu* m) {
         for(QAction* a : m->actions()) if(!a->isSeparator() && !a->menu() && a->property("explorerEmptyIntercepted").toBool()) return a;
         return nullptr;
@@ -245,7 +245,7 @@ private Q_SLOTS:
         QCOMPARE(g_libfmBoxes, 0);            // no test of this file may have shown a libfm box, whatever else it checked
     }
 
-    // ---- (A2) a file system with no Lixeira ------------------------------------------------------------------------------------------
+    // ---- (A2) a file system with no Recycle Bin ------------------------------------------------------------------------------------------
     void trashSupportReadsGioOfTheItemItselfAndDoesNotFollowLinks() {
         const QString dir = makeFixture(QStringLiteral("support"), {QStringLiteral("a.txt")});
         Prompts::setCanTrashHook({});
@@ -272,7 +272,7 @@ private Q_SLOTS:
 
     void deleteOnAFileSystemWithoutTrashAsksToDeletePermanentlyAndNeverTrashes() {
         const QString dir = makeFixture(QStringLiteral("notrash"), {QStringLiteral("a.txt")});
-        resetHooks(false);                       // the can-trash hook: no Lixeira here
+        resetHooks(false);                       // the can-trash hook: no Recycle Bin here
         MainWindow w(fp(dir));
         showWindow(w);
         w.currentPage()->selectAll();
@@ -288,7 +288,7 @@ private Q_SLOTS:
             if(text) *text = d.text_;
             return d.seen();
         };
-        // Each policy of the settings: the question is asked whatever they say (the user asked for the Lixeira, not for this)
+        // Each policy of the settings: the question is asked whatever they say (the user asked for the Recycle Bin, not for this)
         for(const bool confirmTrash : {false, true}) for(const bool confirmDelete : {false, true}) {
             policy(true, confirmTrash, confirmDelete);
             QString title, text;
@@ -302,11 +302,11 @@ private Q_SLOTS:
             QVERIFY(ops_[0].second.value(0).endsWith(QStringLiteral("/a.txt")));
         }
         policy(true, false, true);
-        // Não is the default: Enter after the shield, Esc, the X and Alt+F4 delete nothing
+        // No is the default: Enter after the shield, Esc, the X and Alt+F4 delete nothing
         QVERIFY(press(Qt::NoModifier, [](ExplorerMessageBox* b) { QTest::qWait(450); QTest::keyClick(b->focusWidget() ? b->focusWidget() : b, Qt::Key_Return); })); QVERIFY(ops_.isEmpty());
         QVERIFY(press(Qt::NoModifier, [](ExplorerMessageBox* b) { QTest::keyClick(b->focusWidget() ? b->focusWidget() : b, Qt::Key_Escape); })); QVERIFY(ops_.isEmpty());
         QVERIFY(press(Qt::NoModifier, [](ExplorerMessageBox* b) { QVERIFY(b->windowHandle()); b->windowHandle()->close(); })); QVERIFY(ops_.isEmpty());
-        // an Enter inside the 400 ms shield does nothing, even when the user chose Sim as the default
+        // an Enter inside the 400 ms shield does nothing, even when the user chose Yes as the default
         settings().setConfirmDeleteYesDefault(true);
         QVERIFY(press(Qt::NoModifier, [](ExplorerMessageBox* b) { QTest::keyClick(b->focusWidget() ? b->focusWidget() : b, Qt::Key_Return); QTest::qWait(60); QVERIFY(promptBox() == b); b->button(QMessageBox::No)->click(); }));
         QVERIFY(ops_.isEmpty());
@@ -350,7 +350,7 @@ private Q_SLOTS:
         QTest::qWait(450);
         policy(true, false, true);
         w.activateWindow(); QTRY_VERIFY(w.isActiveWindow());
-        // Não first: the file stays and no box of libfm shows up
+        // No first: the file stays and no box of libfm shows up
         { Driver d(kNao); QTest::keyClick(&w, Qt::Key_Delete); QTest::qWait(300); QVERIFY2(d.seen(), "no app box"); }
         QVERIFY(QFileInfo::exists(f));
         QCOMPARE(g_libfmBoxes, 0);
@@ -360,8 +360,8 @@ private Q_SLOTS:
         QCOMPARE(g_libfmBoxes, 0);
     }
 
-    // (N4) Unknown ("could not be verified": a hung mount, a failed query) is NOT the trash route: libfm would ask by itself, in English, with Sim
-    // as the default and no shield. The app's box asks (Não default, shield on), and only a Sim reaches libfm -- as a deletion.
+    // (N4) Unknown ("could not be verified": a hung mount, a failed query) is NOT the trash route: libfm would ask by itself, in English, with Yes
+    // as the default and no shield. The app's box asks (No default, shield on), and only a Yes reaches libfm -- as a deletion.
     void unknownTrashSupportAsksWithTheAppBoxAndNeverReachesLibfmWithoutSim() {
         const QString dir = makeFixture(QStringLiteral("unknown"), {});
         Fm::FilePathList gone{fp(dir + QStringLiteral("/nao-existe.txt"))};
@@ -390,7 +390,7 @@ private Q_SLOTS:
         showWindow(w);
         w.currentPage()->selectAll();
         QTest::qWait(450);
-        policy(true, false, true);                      // Delete -> Lixeira with no confirmation: the default of the app
+        policy(true, false, true);                      // Delete -> Recycle Bin with no confirmation: the default of the app
         w.activateWindow(); QTRY_VERIFY(w.isActiveWindow());
         ops_.clear();
         Heartbeat hb; QElapsedTimer t;
@@ -430,7 +430,7 @@ private Q_SLOTS:
     void theContextMenuOfAFileAsksWithTheAppBoxInBothMenuStyles() {
         const QString dir = makeFixture(QStringLiteral("ctx-file"), {QStringLiteral("a.txt")});
         for(const bool classic : {false, true}) {
-            // "Mover para a Lixeira" with the confirmation on: the app's Windows box, Não = nothing, Sim = the Lixeira
+            // "Mover para a Lixeira" with the confirmation on: the app's Windows box, No = nothing, Yes = the Recycle Bin
             policy(true, true, true);
             Outcome o = viaContextMenu(dir, QStringLiteral("a.txt"), classic, kNao);
             QVERIFY2(o.seen, "the context menu did not open the app's box"); QVERIFY(o.ops.isEmpty());
@@ -439,11 +439,11 @@ private Q_SLOTS:
             QVERIFY2(o.lines.value(0) == QStringLiteral("a.txt"), qPrintable(o.lines.join(QLatin1Char('|'))));
             o = viaContextMenu(dir, QStringLiteral("a.txt"), classic, kSim);
             QVERIFY(o.seen); QCOMPARE(o.ops.size(), 1); QCOMPARE(o.ops[0].first, Kind::MoveToTrash);
-            // the confirmation off (the default): the Lixeira at once, like the Delete key
+            // the confirmation off (the default): the Recycle Bin at once, like the Delete key
             policy(true, false, true);
             o = viaContextMenu(dir, QStringLiteral("a.txt"), classic, kNao, false);
             QVERIFY(!o.seen); QCOMPARE(o.ops.size(), 1); QCOMPARE(o.ops[0].first, Kind::MoveToTrash);
-            // "Excluir" (no Lixeira in the settings): the permanent box
+            // "Excluir" (no Recycle Bin in the settings): the permanent box
             policy(false, false, true);
             o = viaContextMenu(dir, QStringLiteral("a.txt"), classic, kNao);
             QVERIFY(o.seen); QVERIFY(o.ops.isEmpty());
@@ -454,7 +454,7 @@ private Q_SLOTS:
             policy(false, false, false);
             o = viaContextMenu(dir, QStringLiteral("a.txt"), classic, kNao, false);
             QVERIFY(!o.seen); QCOMPARE(o.ops.size(), 1); QCOMPARE(o.ops[0].first, Kind::DeletePermanently);
-            // a file system with no Lixeira: "Mover para a Lixeira" turns into the permanent question whatever the settings say
+            // a file system with no Recycle Bin: "Mover para a Lixeira" turns into the permanent question whatever the settings say
             resetHooks(false);
             policy(true, false, false);
             o = viaContextMenu(dir, QStringLiteral("a.txt"), classic, kNao);
@@ -485,7 +485,7 @@ private Q_SLOTS:
         }
     }
 
-    // ---- the Lixeira itself: the menu of an item and "Empty Trash" -------------------------------------------------------------------------
+    // ---- the Recycle Bin itself: the menu of an item and "Empty Trash" -------------------------------------------------------------------------
     void insideTheLixeiraTheMenusAskWithTheAppBox() {
         if(!g_privateSession) QSKIP("not an isolated session (private HOME / XDG_DATA_HOME / dbus): the real Recycle Bin is not touched");
         const QString dir = makeFixture(QStringLiteral("to-trash"), {QStringLiteral("na-lixeira.txt")});
@@ -503,7 +503,7 @@ private Q_SLOTS:
         policy(true, false, true);
         for(const bool classic : {false, true}) {
             settings().setClassicContextMenu(classic);
-            // an item of the Lixeira: "Excluir" is a permanent deletion, asked by the app's box
+            // an item of the Recycle Bin: "Excluir" is a permanent deletion, asked by the app's box
             ops_.clear(); g_libfmBoxes = 0;
             { Driver d(kNao); bool pressed = false;
               rightClick(w, name, [&](QMenu* m) { pressed = pressDelete(m); });
@@ -514,7 +514,7 @@ private Q_SLOTS:
               rightClick(w, name, [&](QMenu* m) { pressed = pressDelete(m); });
               QVERIFY(pressed); QTRY_VERIFY_WITH_TIMEOUT(d.seen(), 4000);
               QCOMPARE(ops_.size(), 1); QCOMPARE(ops_[0].first, Kind::DeletePermanently); }
-            // the background of the Lixeira: libfm's "Empty Trash" entry opens the app's "Esvaziar" box
+            // the background of the Recycle Bin: libfm's "Empty Trash" entry opens the app's "Esvaziar" box
             ops_.clear();
             { Driver d(kNao); bool found = false;
               rightClick(w, QString(), [&](QMenu* m) {
@@ -539,7 +539,7 @@ private Q_SLOTS:
         QTRY_COMPARE_WITH_TIMEOUT(Prompts::trashItemCount(Fm::FilePath::fromUri("trash:///"), nullptr), 0, 10000);
     }
 
-    // ---- (N1) the first entry of the folder menu of the Lixeira is \"Empty Trash\" ONLY when libfm made it: otherwise it is \"Select All\" ----------------
+    // ---- (N1) the first entry of the folder menu of the Recycle Bin is \"Empty Trash\" ONLY when libfm made it: otherwise it is \"Select All\" ----------------
     // libfm adds \"Empty Trash\" only when the folder is not empty at the moment the menu is built: with the bin empty, or still loading, the first
     // action is \"Select All\" and must keep selecting (it used to be rewired to emptyTrash).
     void theSelectAllEntryOfTheLixeiraMenuIsNeverRewiredToEmptyTrash() {

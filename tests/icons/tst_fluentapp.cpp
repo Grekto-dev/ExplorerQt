@@ -175,7 +175,7 @@ private Q_SLOTS:
         QCOMPARE(QIcon::themeName(), QStringLiteral("win11-fluent"));                     // ... but never applied
         QCOMPARE(QIcon::fallbackThemeName(), QStringLiteral("win11-fluent"));
     }
-    // Windows' dialog buttons (OK, Cancelar, Aplicar, Fechar, Ajuda...) carry no icon: a QDialogButtonBox of the app must not dress its
+    // Windows' dialog buttons (OK, Cancel, Apply, Close, Help...) carry no icon: a QDialogButtonBox of the app must not dress its
     // buttons with the theme's "dialog-ok" / "dialog-cancel" / "dialog-apply" glyphs, in either scheme (docs/fidelity/icon-themes.md).
     void theAppStyleRefusesButtonIconsWhateverThePlatformThemeSays() {
         struct Asking : QCommonStyle {   // what a GNOME / Cinnamon platform theme answers

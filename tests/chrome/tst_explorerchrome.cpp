@@ -511,7 +511,7 @@ private Q_SLOTS:
         QCOMPARE(details->toolTip(), QStringLiteral("Mostrar ou ocultar o painel de detalhes."));
         QVERIFY(!find(QStringLiteral("explorerShare"))->isEnabled());
         QCOMPARE(find(QStringLiteral("explorerCopy"))->toolButtonStyle(), Qt::ToolButtonIconOnly);
-        // Detalhes sits at the right edge, after the spacer
+        // Details sits at the right edge, after the spacer
         QVERIFY(find(QStringLiteral("explorerDetails"))->mapTo(cmd, QPoint()).x() > cmd->width() - 140);
     }
     void annotatedCommandPixmapDpr_data() {
@@ -566,7 +566,7 @@ private Q_SLOTS:
         QCOMPARE(b->devicePixelRatioF(), dpr);
         QCOMPARE(b->iconSize(), QSize(20, 20));
         const QIcon icon = b->icon();
-        QVERIFY(b->isEnabled());   // Detalhes is enabled too since item 10: it goes through the same enabled/disabled states
+        QVERIFY(b->isEnabled());   // Details is enabled too since item 10: it goes through the same enabled/disabled states
         struct State { bool dark; bool enabled; QImage actual; QImage ink; };
         QList<State> states;
         // Capture all transitions on the same widget before ever replacing its icon.
@@ -1034,7 +1034,7 @@ private Q_SLOTS:
         };
         auto checkProperties = [&](const QString& name) {
             trigger(QStringLiteral("Propriedades"));
-            QWidget* dialog = nullptr;   // the app's own Propriedades dialog (never Fm::FilePropsDialog)
+            QWidget* dialog = nullptr;   // the app's own Properties dialog (never Fm::FilePropsDialog)
             for(auto* widget : QApplication::topLevelWidgets()) {
                 if(widget->objectName() == QLatin1String("explorerProperties") && widget->isVisible()) dialog = widget;
             }

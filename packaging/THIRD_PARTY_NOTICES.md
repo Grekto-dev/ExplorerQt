@@ -53,7 +53,7 @@ user's own computer (`~/.local/share/explorerqt/icons-windows`), a small subset 
 https://github.com/HaydenReeve/WindowsIcons at the pinned commit `9442e3ef014520d4337409a24be10b970a36d66b` (HTTPS only, host
 `raw.githubusercontent.com`, sha256 of every file pinned in `pcmanfm/data/windows-icons-manifest.json`). That repository declares no license and
 is not affiliated with this project or with Microsoft; its use is the user's own choice and responsibility. The user can delete the downloaded
-files at any time ("Remover ícones baixados").
+files at any time ("Remove downloaded icons").
 
 ## Redrawn icons (own work, layer 2 of the Windows theme)
 

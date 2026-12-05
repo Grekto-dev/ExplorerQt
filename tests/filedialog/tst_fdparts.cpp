@@ -142,8 +142,8 @@ private Q_SLOTS:
         setPalette(false);
     }
 
-    // ---- geometry (MEDIDO) ----
-    void theSearchBoxDrawsItsMeasuredBorderInsideTheSlot() {   // MEDIDO: control 204x36 at (490,40), visible box 202x34 at (491,41) of the frame, border #D9D9D9
+    // ---- geometry (MEASURED) ----
+    void theSearchBoxDrawsItsMeasuredBorderInsideTheSlot() {   // MEASURED: control 204x36 at (490,40), visible box 202x34 at (491,41) of the frame, border #D9D9D9
         Fixture fx; fx.mkdir(u"sub"_s);
         ExplorerFdParts parts;
         showAndActivate(parts);
@@ -221,7 +221,7 @@ private Q_SLOTS:
         QCOMPARE(t->header()->sectionSize(t->header()->logicalIndex(1)), 144);
         QCOMPARE(t->header()->sectionSize(t->header()->logicalIndex(2)), 120);
         QCOMPARE(t->header()->sectionSize(t->header()->logicalIndex(3)), 80);
-        // Windows order: Nome, Data de modificação, Tipo, Tamanho (the labels come from the translated model; here the logical columns)
+        // Windows order: Name, Date modified, Type, Size (the labels come from the translated model; here the logical columns)
         QCOMPARE(t->header()->logicalIndex(0), int(Fm::FolderModel::ColumnFileName));
         QCOMPARE(t->header()->logicalIndex(1), int(Fm::FolderModel::ColumnFileMTime));
         QCOMPARE(t->header()->logicalIndex(2), int(Fm::FolderModel::ColumnFileType));
@@ -238,7 +238,7 @@ private Q_SLOTS:
         QCOMPARE(names(parts), (QStringList{u"pasta"_s, u"a.txt"_s, u"b.log"_s}));
     }
 
-    // ---- colours of the rows (MEDIDO: round2/G dark, open-light light) ----
+    // ---- colours of the rows (MEASURED: round2/G dark, open-light light) ----
     void selectionHoverAndFocusColoursLightAndDark_data() {
         QTest::addColumn<bool>("dark");
         QTest::newRow("light") << false;
@@ -302,7 +302,7 @@ private Q_SLOTS:
         QSignalSpy changed(&parts, &ExplorerFdParts::directoryChanged);
         load(parts, a);
         QVERIFY(!parts.canGoBack());
-        QVERIFY(!parts.backButton()->isEnabled());                          // MEDIDO: Voltar disabled at the opening
+        QVERIFY(!parts.backButton()->isEnabled());                          // MEASURED: Back disabled at the opening
         QVERIFY(!parts.forwardButton()->isEnabled());
         QVERIFY(parts.upButton()->isEnabled());
         QCOMPARE(parts.recentButton()->toolTip(), u"Locais recentes"_s);
@@ -412,7 +412,7 @@ private Q_SLOTS:
         QCOMPARE(parts.emptyText(), QString());
         parts.setSearchText(u"zzz"_s);
         QTRY_COMPARE(parts.itemCount(), 0);
-        QCOMPARE(parts.emptyText(), u"Nenhum item corresponde à pesquisa."_s);   // MEDIDO (round2/E, behaviors 5)
+        QCOMPARE(parts.emptyText(), u"Nenhum item corresponde à pesquisa."_s);   // MEASURED (round2/E, behaviors 5)
         parts.setSearchText(QString());
         QTRY_COMPARE(parts.itemCount(), 4);
         QCOMPARE(parts.searchBox()->text(), QString());
@@ -422,13 +422,13 @@ private Q_SLOTS:
         ExplorerFdParts parts;
         showAndActivate(parts);
         load(parts, fx.path(u"vazia"_s));
-        QTRY_COMPARE(parts.emptyText(), u"Esta pasta está vazia."_s);        // INFERIDO (the measured text was lost in the VM session)
+        QTRY_COMPARE(parts.emptyText(), u"Esta pasta está vazia."_s);        // INFERRED (the measured text was lost in the VM session)
         const QString closed = fx.path(u"fechada"_s);
         QVERIFY(QFile::setPermissions(closed, QFileDevice::Permissions()));
         struct Restore { QString p; ~Restore() { QFile::setPermissions(p, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner); } } restore{closed};
         if(::access(closed.toLocal8Bit().constData(), R_OK) == 0) QSKIP("running with permissions that ignore the mode (root)");
         load(parts, closed);
-        QTRY_COMPARE(parts.emptyText(), u"Você não tem permissão para acessar esta pasta."_s);   // INFERIDO
+        QTRY_COMPARE(parts.emptyText(), u"Você não tem permissão para acessar esta pasta."_s);   // INFERRED
     }
 
     // ---- ordering ----
@@ -436,7 +436,7 @@ private Q_SLOTS:
         Fixture fx; fx.mkdir(u"zdir"_s); touch(fx.path(u"b.txt"_s), 3000); touch(fx.path(u"a.txt"_s), 1000); touch(fx.path(u"c.txt"_s), 2000);
         ExplorerFdParts parts;
         showAndActivate(parts);
-        parts.resize(900, 400);                                              // wide enough for the 4th column (Tamanho is beyond 544 px)
+        parts.resize(900, 400);                                              // wide enough for the 4th column (Size is beyond 544 px)
         load(parts, fx.path());
         auto* t = tree(parts);
         QTRY_COMPARE(t->model()->rowCount(), 4);
@@ -444,7 +444,7 @@ private Q_SLOTS:
         const auto clickSection = [&](int logical) {
             QTest::mouseClick(h->viewport(), Qt::LeftButton, Qt::NoModifier, QPoint(h->sectionViewportPosition(logical) + h->sectionSize(logical) / 2, 10));
         };
-        clickSection(0);   // Nome
+        clickSection(0);   // Name
         QTRY_COMPARE(h->sortIndicatorSection(), 0);
         QVERIFY(h->isSortIndicatorShown());                                  // the arrow (the content style draws it centred on the section)
         const Qt::SortOrder first = h->sortIndicatorOrder();
@@ -454,7 +454,7 @@ private Q_SLOTS:
         QTRY_VERIFY(h->sortIndicatorOrder() != first);
         const QStringList reversed = names(parts);
         QCOMPARE(reversed.mid(1), (QStringList{ascending.at(3), ascending.at(2), ascending.at(1)}));
-        // Tamanho
+        // Size
         const int sizeLogical = h->logicalIndex(3);
         clickSection(sizeLogical);
         QTRY_COMPARE(h->sortIndicatorSection(), sizeLogical);
@@ -558,7 +558,7 @@ private Q_SLOTS:
         const QString first = parts.createNewFolder();
         QCOMPARE(first, fx.path(u"Nova pasta"_s));
         QVERIFY(QFileInfo(first).isDir());
-        // the editor opens by itself with the whole name selected (MEDIDO: UIRenameTextElement "Nova pasta", name selected)
+        // the editor opens by itself with the whole name selected (MEASURED: UIRenameTextElement "Nova pasta", name selected)
         QLineEdit* editor = nullptr;
         QTRY_VERIFY((editor = parts.view()->childView()->viewport()->findChild<QLineEdit*>()) != nullptr);
         QCOMPARE(editor->text(), u"Nova pasta"_s);
@@ -819,7 +819,7 @@ private Q_SLOTS:
         QCOMPARE(parts.directory(), fx.path(u"ok"_s));
     }
 
-    // ---- keyboard: Tab inside the parts (MEDIDO round2/F): Subir -> address crumbs -> search -> commands -> navigation pane -> list ----
+    // ---- keyboard: Tab inside the parts (MEASURED round2/F): Up -> address crumbs -> search -> commands -> navigation pane -> list ----
     void tabOrderInsideThePartsIsTheMeasuredOne() {
         Fixture fx; fx.mkdir(u"a/b"_s);
         ExplorerFdParts parts;
@@ -843,7 +843,7 @@ private Q_SLOTS:
             QVERIFY2(!c.contains(parts.backButton()) && !c.contains(parts.forwardButton()) && !c.contains(parts.recentButton()), qPrintable(when));
             const int search = int(c.indexOf(parts.searchBox())), organize = int(c.indexOf(parts.organizeButton())), nav = int(c.indexOf(parts.navTree())),
                       list = int(c.indexOf(parts.view()->childView())), view = int(c.indexOf(parts.viewModeButton())), nf = int(c.indexOf(parts.newFolderButton()));
-            QVERIFY2(search > 1, qPrintable(when));                          // the address crumbs sit between Subir and the search box
+            QVERIFY2(search > 1, qPrintable(when));                          // the address crumbs sit between Up and the search box
             for(int i = 1; i < search; ++i) QVERIFY2(parts.pathBar()->isAncestorOf(c.at(i)), qPrintable(when));
             QVERIFY2(search < organize && organize < nf && nf < view && view < nav && nav < list, qPrintable(when + u": "_s + QString::number(search) + u","_s + QString::number(organize) + u","_s + QString::number(nav) + u","_s + QString::number(list)));
             QCOMPARE(c.last(), static_cast<QWidget*>(parts.view()->childView()));   // the list is the last stop
@@ -887,8 +887,8 @@ private Q_SLOTS:
         QTRY_COMPARE(tree(fresh)->model()->rowCount(), 2);
         const QList<QColor> reference = strips(fresh);
         for(int i = 0; i < live.size(); ++i) QCOMPARE(hex(live.at(i)), hex(reference.at(i)));
-        QCOMPARE(hex(live.at(1)), u"#202020"_s);                            // MEDIDO: barra de comandos escura
-        QCOMPARE(hex(live.at(2)), u"#191919"_s);                            // MEDIDO: lista escura
+        QCOMPARE(hex(live.at(1)), u"#202020"_s);                            // MEASURED: dark command bar
+        QCOMPARE(hex(live.at(2)), u"#191919"_s);                            // MEASURED: dark list
     }
 
     // A picture of the parts for the reviewer (only when FDPARTS_SHOTS names a folder): light and dark, with a selection and a hover.
@@ -992,7 +992,7 @@ private Q_SLOTS:
         QTRY_COMPARE(tree(parts)->model()->rowCount(), 2);
         QCOMPARE(parts.view()->userColumnWidths(), (QList<int>{0, 0, 0, 0}));
         const int nameBefore = sizes(parts).at(0);
-        parts.resize(900, 400);                       // the layout moves the Nome column (calculated), not the user
+        parts.resize(900, 400);                       // the layout moves the Name column (calculated), not the user
         QTRY_VERIFY(sizes(parts).at(0) > nameBefore);
         QTest::qWait(500);
         QCOMPARE(parts.view()->userColumnWidths(), (QList<int>{0, 0, 0, 0}));
@@ -1027,9 +1027,9 @@ private Q_SLOTS:
         QTest::qWait(300);
         QCOMPARE(sizes(parts).at(1), user.at(1));
         QCOMPARE(parts.view()->userColumnWidths(), user);
-        // Nome (not touched) took the extra room of the wider window
+        // Name (not touched) took the extra room of the wider window
         QVERIFY(sizes(parts).at(0) >= before.at(0));
-        // the Nome divider: also a user width, absolute
+        // the Name divider: also a user width, absolute
         mouseDrag(&parts, columnDividerPoint(parts, 0), -40);
         QCOMPARE(parts.view()->userColumnWidths().at(0), sizes(parts).at(0));
         const int nome = sizes(parts).at(0);
@@ -1152,7 +1152,7 @@ private Q_SLOTS:
     // ---- the header bar after the last section: the user's capture showed a LIGHTER band there (the style's empty-area colour from the palette) ----
     // QHeaderView paints the room right of the last section itself (CE_HeaderEmptyArea); it must be the colour of the sections (the list's own colour:
     // #FFFFFF / #191919, measured: "o fundo do cabecalho = o fundo da lista"). The band only exists once a column is narrower than the room (the user
-    // dragged a divider), so the slot drags the Nome divider with the real mouse and looks at the band, in both themes and at three widths.
+    // dragged a divider), so the slot drags the Name divider with the real mouse and looks at the band, in both themes and at three widths.
     void theHeaderBarIsOneColourAfterTheLastSection_data() {
         QTest::addColumn<bool>("dark");
         QTest::addColumn<int>("width");
@@ -1188,10 +1188,10 @@ private Q_SLOTS:
             QVERIFY2(bad.isEmpty(), qPrintable(u"%1 (%2 px wide, band from x=%3): %4"_s.arg(QString::fromLatin1(when)).arg(width).arg(end).arg(bad.mid(0, 6).join(u"; "_s))));
         };
         look("before any drag");
-        // drag the Nome divider 230 px to the left: the other columns keep their width, the room appears at the right
+        // drag the Name divider 230 px to the left: the other columns keep their width, the room appears at the right
         const int dividerX = h->sectionViewportPosition(0) + h->sectionSize(0) - 1;
         const QPoint from = h->viewport()->mapTo(&parts, QPoint(dividerX, 10));
-        mouseDrag(&parts, from, -230);   // Nome stops at the minimum section size (40)
+        mouseDrag(&parts, from, -230);   // Name stops at the minimum section size (40)
         QTest::qWait(100);
         const int end = h->length() - h->offset();
         QVERIFY2(end + 20 < h->viewport()->width(), qPrintable(u"the drag left no band (sections end at %1 of %2): the slot proves nothing"_s.arg(end).arg(h->viewport()->width())));

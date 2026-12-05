@@ -1,41 +1,41 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Grekto
-# portal-optin.sh — PROTÓTIPO (spike w31) do instalador opt-in do backend de portal FileChooser do ExplorerQt.
-# Só escreve sob $XDG_DATA_HOME / $XDG_CONFIG_HOME (nunca /usr, nunca root). Não toca no systemd a menos que
-# PORTAL_OPTIN_SYSTEMCTL=1. Use num ambiente privado para testar (ver session.sh).
+# portal-optin.sh — PROTOTYPE (spike w31) of the opt-in installer of ExplorerQt's FileChooser portal backend.
+# Only writes under $XDG_DATA_HOME / $XDG_CONFIG_HOME (never /usr, never root). Does not touch systemd unless
+# PORTAL_OPTIN_SYSTEMCTL=1. Use it in a private environment to test (see session.sh).
 #
 #   portal-optin.sh status
-#   portal-optin.sh install  --exec "/caminho/explorerqt --portal-backend"   # liga
-#   portal-optin.sh refresh                                                   # regenera a pasta de .portal (idempotente)
-#   portal-optin.sh off | on        # interruptor sem apagar arquivos (FileChooser volta ao padrão do sistema)
-#   portal-optin.sh uninstall       # remove exatamente os arquivos criados
+#   portal-optin.sh install  --exec "/path/explorerqt --portal-backend"       # turn on
+#   portal-optin.sh refresh                                                   # regenerate the .portal folder (idempotent)
+#   portal-optin.sh off | on        # switch without deleting files (FileChooser goes back to the system default)
+#   portal-optin.sh uninstall       # remove exactly the files that were created
 set -eu
 DATA=${XDG_DATA_HOME:-$HOME/.local/share}; CONF=${XDG_CONFIG_HOME:-$HOME/.config}
 NAME=org.freedesktop.impl.portal.desktop.explorerqt
-DIR=$DATA/explorerqt/portal                                   # vira XDG_DESKTOP_PORTAL_DIR do xdg-desktop-portal
+DIR=$DATA/explorerqt/portal                                   # becomes XDG_DESKTOP_PORTAL_DIR of xdg-desktop-portal
 DROPIN=$CONF/systemd/user/xdg-desktop-portal.service.d/explorerqt.conf
 SVC=$DATA/dbus-1/services/$NAME.service
-STATE=$DATA/explorerqt/portal-state                           # "on" | "off" + linha Exec=
+STATE=$DATA/explorerqt/portal-state                           # "on" | "off" + Exec= line
 SYS=/usr/share/xdg-desktop-portal
 self=$(readlink -f "$0")
 
-restart_portal() {   # reinício do serviço DO USUÁRIO (sem root); só se o chamador pedir
+restart_portal() {   # restart of the USER's service (no root); only if the caller asks
   if [ "${PORTAL_OPTIN_SYSTEMCTL:-0}" = 1 ]; then
     systemctl --user daemon-reload; systemctl --user restart xdg-desktop-portal
   else echo "(não reiniciei o portal: rode  systemctl --user daemon-reload && systemctl --user restart xdg-desktop-portal)"; fi
 }
 
-refresh() {          # (re)gera a pasta: symlinks dos .portal do sistema + nosso .portal + portals.conf
+refresh() {          # (re)generates the folder: symlinks of the system .portal files + our .portal + portals.conf
   [ -f "$STATE" ] || { echo "não instalado"; return 1; }
   mkdir -p "$DIR"; find "$DIR" -maxdepth 1 -type l -delete
   for f in "$SYS"/portals/*.portal; do [ -e "$f" ] && ln -s "$f" "$DIR/$(basename "$f")"; done
   printf '[portal]\nDBusName=%s\nInterfaces=org.freedesktop.impl.portal.FileChooser;\nUseIn=none-explorerqt\n' "$NAME" > "$DIR/explorerqt.portal"
-  # config = cópia da do sistema para o desktop atual + (se ligado) a linha do FileChooser. SUBSTITUI, não mescla.
+  # config = copy of the system one for the current desktop + (if on) the FileChooser line. REPLACES, does not merge.
   d=$(printf '%s' "${XDG_CURRENT_DESKTOP:-}" | cut -d: -f1 | tr 'A-Z' 'a-z'); src=$SYS/$d-portals.conf; [ -f "$src" ] || src=$SYS/portals.conf
   { if [ -f "$src" ]; then grep -v '^org.freedesktop.impl.portal.FileChooser=' "$src"; else echo "[preferred]"; echo "default=*"; fi
     if grep -q '^on' "$STATE"; then
-      # explorerqt primeiro; o 2º item NÃO é usado em runtime pelo portal (só 1 backend por interface), mas documenta o padrão
+      # explorerqt first; the 2nd item is NOT used at runtime by the portal (only 1 backend per interface), but documents the default
       echo "org.freedesktop.impl.portal.FileChooser=explorerqt;gtk;"
     fi; } > "$DIR/portals.conf"
 }
@@ -47,7 +47,7 @@ case ${1:-status} in
     mkdir -p "$DATA/explorerqt" "$(dirname "$DROPIN")" "$(dirname "$SVC")"
     printf 'on\nExec=%s\n' "$exec_line" > "$STATE"
     printf '[D-BUS Service]\nName=%s\nExec=%s\n' "$NAME" "$exec_line" > "$SVC"
-    # ExecStartPre com '-' : se o ExplorerQt for desinstalado, o portal ainda sobe (falha ignorada)
+    # ExecStartPre with '-': if ExplorerQt gets uninstalled, the portal still starts (failure ignored)
     printf '[Service]\nEnvironment=XDG_DESKTOP_PORTAL_DIR=%s\nExecStartPre=-%s refresh\n' "$DIR" "$self" > "$DROPIN"
     refresh; echo "instalado:"; "$0" status; restart_portal;;
   refresh) refresh;;

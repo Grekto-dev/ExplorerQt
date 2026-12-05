@@ -1,23 +1,23 @@
 #!/usr/bin/python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Grekto
-"""Backend FAKE de org.freedesktop.impl.portal.FileChooser (SPIKE w31, sem UI).
+"""FAKE backend of org.freedesktop.impl.portal.FileChooser (SPIKE w31, no UI).
 
-Uso (sempre numa sessão D-Bus PRIVADA, ver run-spike.sh):
+Usage (always in a PRIVATE D-Bus session, see run-spike.sh):
   fake_filechooser_backend.py --log L.jsonl --mode-file M [--uri file:///x.txt]
                               [--name org.freedesktop.impl.portal.desktop.explorerqt]
 
-O comportamento é lido do arquivo --mode-file A CADA chamada (muda sem reiniciar):
+The behaviour is read from the --mode-file file ON EVERY call (changes without a restart):
   ok            -> response 0, uris=[--uri]
-  cancel        -> response 1, results vazio
-  other         -> response 2 (erro "outro") 
-  hang          -> nunca responde (a chamada fica pendurada)
-  slow:N        -> responde ok depois de N segundos
-  dbuserror     -> devolve erro D-Bus (org.freedesktop.DBus.Error.Failed)
-  crash         -> sai com os._exit(3) ao receber a chamada
-  delegate:NOME -> repassa a chamada ao backend NOME (ex.: org.freedesktop.impl.portal.desktop.gtk)
-                   e devolve a resposta dele; se NOME falhar/não existir -> cancel (modo de falha seguro)
-Registra cada chamada em JSON-lines: método, handle, app_id, parent_window, title, options.
+  cancel        -> response 1, empty results
+  other         -> response 2 ("other" error) 
+  hang          -> never answers (the call stays pending)
+  slow:N        -> answers ok after N seconds
+  dbuserror     -> returns a D-Bus error (org.freedesktop.DBus.Error.Failed)
+  crash         -> exits with os._exit(3) when the call arrives
+  delegate:NAME -> forwards the call to backend NAME (e.g. org.freedesktop.impl.portal.desktop.gtk)
+                   and returns its answer; if NAME fails/does not exist -> cancel (safe failure mode)
+Logs every call as JSON lines: method, handle, app_id, parent_window, title, options.
 """
 import argparse, json, os, sys, time
 import gi
@@ -103,8 +103,8 @@ class Backend:
         t_call = time.time()
 
         def done(resp, results):
-            # Qt 6.8 (xdgdesktopportal) assina o sinal Response DEPOIS de receber o handle: resposta instantânea
-            # perde a corrida e o app trava. Por isso respostas só saem após --min-reply-ms desde a chamada.
+            # Qt 6.8 (xdgdesktopportal) subscribes to the Response signal AFTER it receives the handle: an instant answer
+            # loses the race and the app hangs. That is why answers only go out after --min-reply-ms since the call.
             wait = self.a.min_reply_ms / 1000.0 - (time.time() - t_call)
             if wait > 0:
                 GLib.timeout_add(int(wait * 1000) + 1, lambda: (done(resp, results), False)[1])
@@ -149,7 +149,7 @@ class Backend:
                            GLib.VariantType("(ua{sv})"), Gio.DBusCallFlags.NONE, -1, None, cb)
         else:
             uri = self.a.uri
-            if opts.get("directory"):          # modo pasta: devolve a pasta do --uri
+            if opts.get("directory"):          # folder mode: returns the folder of --uri
                 uri = uri.rsplit("/", 1)[0]
             done(0, {"uris": [uri]})
 
