@@ -127,7 +127,7 @@ class PublicDocs(unittest.TestCase):
         changelog = text('CHANGELOG.md')
         self.assertRegex(changelog, r'(?m)^## \[0\.1\.0\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.2\.0\] - \d{4}-\d{2}-\d{2}$')
-        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:- .+\n\n)*## \[0\.2\.0\]')   # an Unreleased section (empty or a list of entries) above the current release
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.2\.0\]')   # an Unreleased section (empty or with its entries) right above the current release
         for version in ('0.1.0', '0.2.0'):
             self.assertTrue((ROOT / f'docs/RELEASE_NOTES_{version}.md').is_file(), version)
         current = re.search(r'set\(EXPLORERQT_VERSION "([^"]+)"\)', text('CMakeLists.txt')).group(1)

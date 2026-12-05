@@ -24,6 +24,9 @@
 #include <QItemSelectionModel>
 #include <QStandardItemModel>
 #include <QHelpEvent>
+#include <QTextDocument>
+#include <QTextLayout>
+#include <QTextOption>
 #include <QToolTip>
 #include <QLabel>
 #include <QWheelEvent>
@@ -35,6 +38,7 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include "settings.h"
+#include "explorersafetext.h"
 
 using namespace PCManFM;
 
@@ -867,6 +871,334 @@ private Q_SLOTS:
         auto w2 = open(false, "details");
         QTRY_VERIFY(w2.view->model()->rowCount() >= 8);
         QVERIFY(!itemTip(w2, QStringLiteral("notas.txt")).isNull());   // and back on
+    }
+
+    // ---- w61: the item tip starts with the COMPLETE name when the label is cut (docs/fidelity/icon-label-expand.md) ----------------
+    // Explorer (reference VM) does not grow the label of a selected/hovered item; it puts the whole name, wrapped, in the tip.
+    static QStringList longNames() {
+        const QString cjkUnit = QString::fromUtf8("日本語のとても長いファイル名を表示するテストですこれは切り捨てられるはずです");   // 36 characters, 3 bytes each
+        const QString cjk = cjkUnit + cjkUnit + QString::fromUtf8("日本語のとても") + QStringLiteral(".txt");   // 79 characters + 4, 241 bytes: a name is at most 255 bytes
+        const QString arabicUnit = QString::fromUtf8("اسم ملف طويل جدا لاختبار عرض الاسم الكامل عندما يكون الملصق مقطوعا ");   // 2 bytes per letter
+        const QString arabic = arabicUnit + arabicUnit + QStringLiteral(".txt");
+        QString emoji;
+        for(int i = 0; i < 9; ++i) emoji += QString::fromUtf8("📁 relatório ");   // 4 + 1 + 10 bytes each
+        return {
+            QStringLiteral("Relatorio anual de vendas regionais do exercicio fiscal de dois mil e vinte e seis versao final revisada com mais algumas palavras para passar de quatro linhas em qualquer modo.txt"),
+            QStringLiteral("Relatorio_anual_de_vendas_regionais_do_exercicio_fiscal_2026_versao_final_revisada_sem_nenhum_espaco_e_com_muitos_caracteres_para_passar_de_qualquer_celula_de_qualquer_modo.txt"),
+            QStringLiteral("sem extensao mas com um nome muito longo para caber na celula do modo de icones e ainda mais palavras para garantir que o corte aconteca em todos os modos de exibicao disponiveis"),
+            QStringLiteral("abc.extensaomuitolongaextensaomuitolongaextensaomuitolongaextensaomuitolongaextensaomuitolongaextensaomuitolongaextensaomuitolongaextensaomuitolongaextensaomuitolonga"),
+            cjk, arabic, emoji.trimmed(),
+            QStringLiteral("falso\nTamanho: 0 bytes\n") + QStringLiteral("nome muito longo com quebra de linha dentro dele para testar texto seguro no tip do item cortado pela celula do modo de icones grandes"),
+        };
+    }
+    QString makeLongFolder(const QString& dir) {
+        QDir d(dir);
+        const QString folder = QStringLiteral("pasta com nome muito longo para testar como o Explorador corta o nome de pastas e mais algumas palavras para garantir o corte em qualquer modo");
+        if(!d.mkpath(folder)) return QString();
+        return folder;
+    }
+    static QStringList tipPlainLines(QWidget* tip) {
+        auto* label = qobject_cast<QLabel*>(tip);
+        if(!label) return {};
+        QTextDocument doc;
+        doc.setHtml(label->text());
+        return doc.toPlainText().split(QLatin1Char('\n'));
+    }
+    // The real help event over the plate of `row`; the lines of the tip that appeared (empty list = none) and its box
+    QStringList tipLinesOf(Win& w, int row, QSize* box = nullptr) {
+        QToolTip::hideText();
+        QPoint pos = plateOf(w, row).center();
+        if(auto* tree = qobject_cast<QTreeView*>(w.child)) pos.setX(tree->header()->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + 40);   // the Name cell
+        QHelpEvent ev(QEvent::ToolTip, pos, w.child->viewport()->mapToGlobal(pos));
+        for(int i = 0; i < 20; ++i) {
+            QApplication::sendEvent(w.child->viewport(), &ev);
+            QTest::qWait(30);
+            if(QWidget* tip = visibleTip()) { if(box) *box = tip->size(); return tipPlainLines(tip); }
+        }
+        return {};
+    }
+    int rowNamed(const Win& w, const QString& name) const {
+        for(int r = 0; r < w.view->model()->rowCount(); ++r) if(rowIdx(w, r).data().toString() == name) return r;
+        return -1;
+    }
+    // Lines of text really painted in the label area of a cell (bands of rows that differ from the background), from the grab
+    int drawnLabelLines(Win& w, int row) {
+        auto* list = qobject_cast<QListView*>(w.child);
+        const QImage img = grabSettled(w.child->viewport());
+        const double dpr = img.devicePixelRatio();
+        const QRect plate = plateOf(w, row);
+        const int top = plate.top() + 3 + list->iconSize().height() + 1;
+        const QColor bg = at(img, QPoint(plate.left() - 1 > 0 ? plate.left() - 1 : plate.left(), plate.bottom() + 2));
+        int bands = 0;
+        bool inBand = false;
+        for(int dy = int(std::floor(top * dpr)); dy < int(std::ceil((plate.bottom() + 1) * dpr)) && dy < img.height(); ++dy) {
+            bool ink = false;
+            for(int dx = int(std::floor(plate.left() * dpr)); dx < int(std::ceil((plate.right() + 1) * dpr)) && dx < img.width(); ++dx)
+                if(!sameColor(img.pixelColor(dx, dy), bg, 60)) { ink = true; break; }
+            if(ink && !inBand) ++bands;
+            inBand = ink;
+        }
+        return bands;
+    }
+
+    void tipStartsWithTheWholeNameWhenTheLabelIsCut_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::addColumn<QString>("mode");
+        for(const bool dark : {false, true})
+            for(const char* m : {"xl", "l", "m", "details"})   // (compact modes: libfm sizes each item to its own text, no ellipsis ever, so no tip line)
+                QTest::newRow(qPrintable(QStringLiteral("%1-%2").arg(QLatin1String(dark ? "dark" : "light"), QLatin1String(m)))) << dark << QString::fromLatin1(m);
+    }
+    void tipStartsWithTheWholeNameWhenTheLabelIsCut() {
+        QFETCH(bool, dark);
+        QFETCH(QString, mode);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        QStringList cut = longNames();
+        for(const QString& n : cut) QVERIFY2(writeFile(dir.filePath(n), 3), qPrintable(n));
+        const QString folder = makeLongFolder(dir.path());
+        QVERIFY(!folder.isEmpty());
+        cut << folder;
+        const QStringList fits = {QStringLiteral("a.txt"), QStringLiteral("curto.txt"), QStringLiteral("Alfa")};
+        QVERIFY(writeFile(dir.filePath(fits[0]), 3));
+        QVERIFY(writeFile(dir.filePath(fits[1]), 3));
+        QVERIFY(QDir(dir.path()).mkpath(fits[2]));
+        auto w = open(dark, mode.toLatin1().constData(), dir.path());
+        QTRY_VERIFY(w.view->model()->rowCount() == cut.size() + fits.size());
+        const QFont tipFont = QToolTip::font();
+        const QFontMetrics fm(tipFont);
+        int withName = 0;
+        for(const QString& name : cut) {
+            const int row = rowNamed(w, name);
+            QVERIFY2(row >= 0, qPrintable(name));
+            QSize box;
+            const QStringList lines = tipLinesOf(w, row, &box);
+            QVERIFY2(!lines.isEmpty(), qPrintable(mode + QStringLiteral(": no tip for ") + name));
+            const QString info = rowIdx(w, row).data(Qt::ToolTipRole).toString();
+            const QStringList infoLines = info.split(QLatin1Char('\n'));
+            // an Extra large cell can hold the whole of a short CJK / Arabic name: then nothing is cut and nothing is added
+            if(lines.size() == infoLines.size()) { QVERIFY2(mode == QLatin1String("xl") && fm.horizontalAdvance(name) < 3 * 256, qPrintable(mode + QStringLiteral(": cut label but no name line: ") + name)); QCOMPARE(lines, infoLines); QToolTip::hideText(); continue; }
+            ++withName;
+            QVERIFY2(lines.size() > infoLines.size(), qPrintable(mode + QStringLiteral(": cut label but no name line: ") + lines.join(QLatin1Char('|'))));
+            QVERIFY(lines[0] != infoLines[0]);
+            const QString expected = explorerSafeText(name);
+            const int nameCount = explorerWrapTipName(expected, tipFont, 399).size();
+            const QStringList nameLines = lines.mid(0, nameCount);
+            // the usual lines follow (a very long one, like a long extension in "Tipo:", wraps too: compare the text, not the line count)
+            QCOMPARE(lines.mid(nameCount).join(QLatin1Char(' ')).remove(QLatin1Char(' ')), infoLines.join(QLatin1Char(' ')).remove(QLatin1Char(' ')));
+            // the complete name, in order (the blank at a wrap point is dropped; a newline of the name became U+FFFD on the same line)
+            QString joined;
+            for(const QString& l : nameLines) joined += l;
+            QCOMPARE(joined.remove(QLatin1Char(' ')), QString(expected).remove(QLatin1Char(' ')));
+            for(const QString& l : nameLines)
+                QVERIFY2(fm.horizontalAdvance(l) <= 399 + 1, qPrintable(QStringLiteral("a name line of %1 px: ").arg(fm.horizontalAdvance(l)) + l));
+            // Explorer's box: 15 px per line + 5, at most 413 px wide
+            QCOMPARE(box.height(), 15 * lines.size() + 5);
+            QVERIFY2(box.width() <= 413 + 2, qPrintable(QStringLiteral("box %1 px for ").arg(box.width()) + lines.join(QLatin1Char('|'))));
+            QToolTip::hideText();
+        }
+        QVERIFY2(withName >= cut.size() - 2, qPrintable(QStringLiteral("%1 of %2 cut names got the name line").arg(withName).arg(cut.size())));
+        for(const QString& name : fits) {
+            const int row = rowNamed(w, name);
+            QVERIFY2(row >= 0, qPrintable(name));
+            const QStringList lines = tipLinesOf(w, row);
+            QVERIFY2(!lines.isEmpty(), qPrintable(name));
+            QCOMPARE(lines.join(QLatin1Char('\n')), rowIdx(w, row).data(Qt::ToolTipRole).toString());   // nothing added when the name is whole
+            QToolTip::hideText();
+        }
+    }
+
+    // The decision follows what is DRAWN: the label has an ellipsis exactly when a line of the text was left out of the lines painted
+    void cutDecisionMatchesTheDrawnLabel_data() {
+        QTest::addColumn<QString>("mode");
+        for(const char* m : {"xl", "l", "m"}) QTest::newRow(m) << QString::fromLatin1(m);
+    }
+    void cutDecisionMatchesTheDrawnLabel() {
+        QFETCH(QString, mode);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        QStringList names;
+        // names that grow word by word, so that some of them end exactly on the last line that fits and the next one spills over
+        // letters without ascenders or descenders only: the lines of text never touch, so the bands of ink are the lines
+        QString name;
+        const QString letters = QStringLiteral("aeonmursxczvw");
+        for(int i = 0; i < 28; ++i) { name += QString(6, letters[i % letters.size()]) + QLatin1Char(' '); names << name.trimmed(); }
+        for(int i = 10; i <= 240; i += 10) names << QString(i, QLatin1Char('x'));   // one token: breaks anywhere
+        for(const QString& n : names) QVERIFY2(writeFile(dir.filePath(n), 1), qPrintable(n));
+        auto w = open(false, mode.toLatin1().constData(), dir.path());
+        QTRY_VERIFY(w.view->model()->rowCount() == names.size());
+        auto* list = qobject_cast<QListView*>(w.child);
+        QVERIFY(list);
+        away(w);
+        int cutCount = 0, wholeCount = 0, checked = 0;
+        for(const QString& n : names) {
+            const int row = rowNamed(w, n);
+            QVERIFY(row >= 0);
+            list->scrollTo(rowIdx(w, row));
+            QTest::qWait(20);
+            const QRect cell = list->visualRect(rowIdx(w, row));
+            if(!list->viewport()->rect().contains(cell)) continue;
+            const int drawn = drawnLabelLines(w, row);
+            // the lines the text takes at the width of the label (the same Qt line breaking libfm's delegate uses, counted without any height limit)
+            QTextLayout all(n, list->font());
+            QTextOption wrap;
+            wrap.setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
+            all.setTextOption(wrap);
+            int needed = 0;
+            all.beginLayout();
+            for(;;) { QTextLine ln = all.createLine(); if(!ln.isValid()) break; ln.setLineWidth(cell.width() - 2 * 3 - 4); ++needed; }
+            all.endLayout();
+            const bool drawnCut = needed > drawn;
+            QVERIFY2(explorerLabelIsCut(list, rowIdx(w, row)) == drawnCut,
+                     qPrintable(QStringLiteral("%1 %2: %3 lines needed, %4 drawn, explorerLabelIsCut=%5").arg(mode, n).arg(needed).arg(drawn).arg(explorerLabelIsCut(list, rowIdx(w, row)))));
+            ++checked;
+            (drawnCut ? cutCount : wholeCount)++;
+        }
+        QVERIFY2(checked >= 10 && cutCount >= 3 && wholeCount >= 3, qPrintable(QStringLiteral("checked %1, cut %2, whole %3").arg(checked).arg(cutCount).arg(wholeCount)));
+    }
+
+    // Details: the name line belongs to the Name cell (Windows was not measured over the other columns: the tip of the row stays as it was)
+    void detailsTipOverAnotherColumnKeepsTheUsualLines() {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString name = QStringLiteral("Relatorio anual de vendas regionais do exercicio fiscal de dois mil e vinte e seis versao final revisada com mais algumas palavras.txt");
+        QVERIFY(writeFile(dir.filePath(name), 3));
+        auto w = open(false, "details", dir.path());
+        QTRY_VERIFY(w.view->model()->rowCount() == 1);
+        auto* tree = qobject_cast<QTreeView*>(w.child);
+        QVERIFY(tree);
+        const QString info = rowIdx(w, 0).data(Qt::ToolTipRole).toString();
+        const QPoint onName(tree->header()->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + 40, tree->visualRect(rowIdx(w, 0)).center().y());
+        tree->header()->resizeSection(Fm::FolderModel::ColumnFileMTime, 40);   // so narrow that the date itself is cut: still no name line over it
+        QTest::qWait(60);
+        const QPoint onDate(tree->header()->sectionViewportPosition(Fm::FolderModel::ColumnFileMTime) + 20, onName.y());
+        auto tipAt = [&](const QPoint& pos) {
+            QToolTip::hideText();
+            QHelpEvent ev(QEvent::ToolTip, pos, tree->viewport()->mapToGlobal(pos));
+            for(int i = 0; i < 20; ++i) {
+                QApplication::sendEvent(tree->viewport(), &ev);
+                QTest::qWait(30);
+                if(QWidget* tip = visibleTip()) return tipPlainLines(tip);
+            }
+            return QStringList();
+        };
+        const QStringList onNameLines = tipAt(onName);
+        QVERIFY2(onNameLines.size() > info.split(QLatin1Char('\n')).size(), "the cut name on the Name cell: name line added");
+        QCOMPARE(tipAt(onDate).join(QLatin1Char('\n')), info);
+    }
+
+    // Explorer does not grow a selected or hovered label: nothing below the cell changes (the pixels under it are the same as unselected)
+    void selectingOrHoveringACutLabelDoesNotGrowIt_data() { QTest::addColumn<QString>("mode"); QTest::newRow("l") << QStringLiteral("l"); QTest::newRow("m") << QStringLiteral("m"); QTest::newRow("xl") << QStringLiteral("xl"); }
+    void selectingOrHoveringACutLabelDoesNotGrowIt() {
+        QFETCH(QString, mode);
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        QStringList names;
+        for(int i = 0; i < 24; ++i) names << QStringLiteral("%1 relatorio anual de vendas regionais do exercicio fiscal versao final revisada com muitas palavras a mais para cortar e mais um monte de palavras extras para garantir quatro linhas ate no modo extra grande do explorador.txt").arg(i, 2, 10, QLatin1Char('0'));
+        for(const QString& n : names) QVERIFY2(writeFile(dir.filePath(n), 1), qPrintable(n));
+        auto w = open(false, mode.toLatin1().constData(), dir.path());
+        QTRY_VERIFY(w.view->model()->rowCount() == names.size());
+        auto* list = qobject_cast<QListView*>(w.child);
+        away(w);
+        const QModelIndex idx = rowIdx(w, 0);
+        QVERIFY(explorerLabelIsCut(list, idx));
+        const QRect plate = plateOf(w, 0), cell = list->visualRect(idx);
+        const QRect below(cell.left(), plate.bottom() + 2, cell.width(), qMax(10, qMin(40, list->viewport()->height() - plate.bottom() - 4)));
+        auto crop = [&](const QImage& img) { const double r = img.devicePixelRatio(); return img.copy(QRect(int(below.left() * r), int(below.top() * r), int(below.width() * r), int(below.height() * r))); };
+        const QImage before = crop(grabSettled(list->viewport()));
+        list->selectionModel()->select(idx, QItemSelectionModel::ClearAndSelect);
+        list->setCurrentIndex(idx);
+        QTest::qWait(60);
+        const QImage selected = crop(grabSettled(list->viewport()));
+        QCOMPARE(selected, before);                                  // the label stays at its size: no pixel below it changes
+        QCOMPARE(plateOf(w, 0), plate);                              // and neither does the plate
+        hoverRow(w, 0, plate.center());
+        const QImage hovered = crop(grabSettled(list->viewport()));
+        QCOMPARE(hovered, before);
+    }
+
+    // the wrapping rule of the name in the tip
+    void tipNameWrapsAtWordsThenAnywhere() {
+        const QFont font = QToolTip::font();
+        const QFontMetrics fm(font);
+        const int maxW = 399;
+        // words: no line breaks inside a word that fits a line, every line within the width, nothing lost
+        QString words;
+        for(int i = 0; i < 25; ++i) words += QStringLiteral("palavra%1 ").arg(i);
+        words = words.trimmed() + QStringLiteral(".txt");
+        QStringList lines = explorerWrapTipName(words, font, maxW);
+        QVERIFY(lines.size() >= 2);
+        QCOMPARE(lines.join(QLatin1Char(' ')).simplified(), words);
+        for(const QString& l : lines) QVERIFY2(fm.horizontalAdvance(l) <= maxW, qPrintable(l));
+        for(const QString& l : lines.mid(0, lines.size() - 1)) QVERIFY2(!l.endsWith(QLatin1Char(' ')), qPrintable(l));
+        for(const QString& l : lines.mid(1)) QVERIFY2(!l.startsWith(QLatin1Char(' ')), qPrintable(l));
+        // one token: breaks anywhere, nothing lost, every line within the width
+        const QString token = QString(200, QLatin1Char('W')) + QStringLiteral(".txt");
+        lines = explorerWrapTipName(token, font, maxW);
+        QVERIFY(lines.size() >= 3);
+        QCOMPARE(lines.join(QString()), token);
+        for(const QString& l : lines) QVERIFY2(fm.horizontalAdvance(l) <= maxW, qPrintable(l));
+        // a short name stays on one line, a single character too
+        QCOMPARE(explorerWrapTipName(QStringLiteral("a.txt"), font, maxW), QStringList{QStringLiteral("a.txt")});
+        QCOMPARE(explorerWrapTipName(QStringLiteral("x"), font, maxW), QStringList{QStringLiteral("x")});
+    }
+
+    // Nothing runs per item: Ctrl+A on a big folder, painting and resting costs no cut test; the help event tests ONE item
+#ifdef EXPLORER_TEST_HOOKS
+    void ctrlAAndPaintRunNoCutTestAndTheTipRunsOne() {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        for(int i = 0; i < 600; ++i) QVERIFY(writeFile(dir.filePath(QStringLiteral("arquivo com um nome razoavelmente longo numero %1 para ocupar linhas.txt").arg(i)), 1));
+        auto w = open(false, "l", dir.path());
+        QTRY_VERIFY(w.view->model()->rowCount() == 600);
+        away(w);
+        explorerLabelCutCallsForTests(true);
+        w.child->setFocus();
+        QTest::keyClick(w.child, Qt::Key_A, Qt::ControlModifier);
+        QTest::qWait(150);
+        (void)grabSettled(w.child->viewport());
+        w.child->viewport()->update();
+        QTest::qWait(150);
+        QCOMPARE(explorerLabelCutCallsForTests(false), 0);          // 600 selected, repainted: not one test of a label
+        QToolTip::hideText();
+        (void)tipLinesOf(w, 3);
+        QVERIFY2(explorerLabelCutCallsForTests(false) >= 1 && explorerLabelCutCallsForTests(false) <= 3, qPrintable(QString::number(explorerLabelCutCallsForTests(false))));   // the one item under the pointer
+    }
+#endif
+
+    // CPU time of the thread: one cut test on a 50 000-item folder costs what it costs on a folder of 5, and Ctrl+A is not slower to paint
+    void cutTestCostDoesNotGrowWithTheFolder() {
+        auto cpuNs = [] { timespec ts; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts); return qint64(ts.tv_sec) * 1000000000 + ts.tv_nsec; };
+        auto make = [](int n, QStandardItemModel& model) {
+            for(int i = 0; i < n; ++i) model.appendRow(new QStandardItem(QStringLiteral("Relatório de vendas do trimestre número %1 versão final revisada.txt").arg(i)));
+        };
+        qint64 perCall[2];
+        int k = 0;
+        for(const int n : {5, 50000}) {
+            QStandardItemModel model;
+            make(n, model);
+            QListView list;
+            list.setViewMode(QListView::IconMode);
+            list.setUniformItemSizes(true);
+            list.setIconSize(QSize(96, 96));
+            list.setGridSize(QSize(116, 132));
+            list.setModel(&model);
+            list.resize(900, 600);
+            list.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&list));
+            list.selectAll();
+            qint64 best = -1;
+            for(int round = 0; round < 3; ++round) {
+                const qint64 t0 = cpuNs();
+                for(int i = 0; i < 200; ++i) (void)explorerLabelIsCut(&list, model.index(i % qMin(n, 5), 0));
+                const qint64 t = (cpuNs() - t0) / 200;
+                best = best < 0 ? t : qMin(best, t);
+            }
+            perCall[k++] = best;
+        }
+        qInfo() << "label cut test, CPU ns per call: 5 items" << perCall[0] << " 50000 items" << perCall[1];
+        // (Debug build: a handful of microseconds. The point is that the two numbers are of the same order.)
+        QVERIFY2(perCall[1] < 8 * perCall[0] + 200000, qPrintable(QStringLiteral("%1 vs %2 ns").arg(perCall[1]).arg(perCall[0])));
+        QVERIFY2(perCall[1] < 2000000, qPrintable(QString::number(perCall[1])));
     }
 
     // ---- captures for the eye (not a check): W17H_CAPTURE_DIR=<dir> saves one PNG per mode / theme with the hover, selected and ------

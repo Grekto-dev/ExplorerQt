@@ -6,7 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
 - Fixed: a second running instance of a profile no longer puts its old settings back when it saves, which undid choices such as unticking "Use classic context menus"; a save now writes only the keys the saving process changed.
+
+### Changed
+
+- **The item tip starts with the complete file name when the label is cut with an ellipsis** (icon views and Details), wrapped to 399 px like the Windows File Explorer does; its other lines wrap at the same width. The label itself does not grow on selection or hover: the reference does not either ([icon-label-expand.md](docs/fidelity/icon-label-expand.md)).
 
 ## [0.2.0] - 2026-12-04
 

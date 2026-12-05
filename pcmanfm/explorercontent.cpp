@@ -58,6 +58,8 @@
 #include <QToolTip>
 #include <QApplication>
 #include <QLabel>
+#include <QTextLayout>
+#include <QTextOption>
 #include "explorercontextmenu.h"
 
 namespace PCManFM {
@@ -882,6 +884,94 @@ void explorerPaintCellPlates(QListView* list, QPainter* painter, const QRegion& 
     painter->restore();
 }
 
+// ---- w61: Explorer shows the COMPLETE name in the item tip when the label is cut (docs/fidelity/icon-label-expand.md) ----------------
+#ifdef EXPLORER_TEST_HOOKS
+namespace { std::atomic<int> g_labelCutCalls{0}; }
+int explorerLabelCutCallsForTests(bool reset) { return reset ? g_labelCutCalls.exchange(0) : g_labelCutCalls.load(); }
+#endif
+bool explorerLabelIsCut(const QAbstractItemView* view, const QModelIndex& index) {
+#ifdef EXPLORER_TEST_HOOKS
+    g_labelCutCalls.fetch_add(1, std::memory_order_relaxed);
+#endif
+    // One item, asked on a help event: never per item at rest or on paint (a folder of 50 000 names costs nothing until the pointer rests).
+    if(!view || !index.isValid() || index.column() != Fm::FolderModel::ColumnFileName) return false;
+    const QString text = index.data(Qt::DisplayRole).toString();
+    if(text.isEmpty()) return false;
+    const auto* list = qobject_cast<const QListView*>(view);
+    if(list && list->viewMode() == QListView::IconMode) {
+        // libfm's FolderItemDelegate::drawText, step by step: the label gets the cell minus the margins, below the icon; the lines that
+        // fit are drawn and the last one carries the ellipsis. The text is cut exactly when a line does not fit.
+        QSize margins(3, 3), itemSize = list->gridSize(), iconSize = list->iconSize();
+        if(const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName))) {
+            margins = d->getMargins();
+            if(d->itemSize().isValid()) itemSize = d->itemSize();
+            if(d->iconSize().isValid()) iconSize = d->iconSize();
+        }
+        if(!itemSize.isValid()) return false;
+        const QFont font = list->font();
+        const QFontMetrics fm(font);
+        // textRect = (0, 0, W, H) adjusted by (2, 2, -2, -2): width W - 4, bottom edge H - 2, the first line at y = 2
+        const qreal w = itemSize.width() - 2 * margins.width() - 4;
+        const qreal bottom = itemSize.height() - 2 * margins.height() - iconSize.height() - 2;
+        if(w <= 0) return false;
+        QTextLayout layout(text, font);
+        QTextOption option;
+        option.setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
+        layout.setTextOption(option);
+        bool cut = false;
+        qreal height = 0;
+        layout.beginLayout();
+        for(;;) {
+            QTextLine line = layout.createLine();
+            if(!line.isValid()) break;
+            line.setLineWidth(w);
+            height += fm.leading();
+            line.setPosition(QPointF(0, height));
+            if(height + line.height() + 2 > bottom) { cut = true; break; }
+            height += line.height();
+        }
+        layout.endLayout();
+        return cut;
+    }
+    // Details and the compact modes: one line, elided at the width of the text rectangle
+    QStyleOptionViewItem opt;
+    opt.initFrom(view->viewport());
+    opt.widget = view;
+    opt.index = index;
+    opt.rect = view->visualRect(index);
+    opt.font = view->font();
+    opt.fontMetrics = QFontMetrics(opt.font);
+    opt.decorationSize = view->iconSize();
+    opt.decorationPosition = QStyleOptionViewItem::Left;
+    opt.features = QStyleOptionViewItem::HasDisplay | QStyleOptionViewItem::HasDecoration;
+    opt.text = text;
+    QStyle* style = view->style();
+    const QRect textRect = style->subElementRect(QStyle::SE_ItemViewItemText, &opt, view);
+    const int margin = style->pixelMetric(QStyle::PM_FocusFrameHMargin, &opt, view) + 1;   // QCommonStyle insets the text by this much
+    return opt.fontMetrics.horizontalAdvance(text) > textRect.width() - 2 * margin;
+}
+
+QStringList explorerWrapTipName(const QString& name, const QFont& font, int maxWidth) {
+    // Explorer wraps the name in the tip at word boundaries and, inside a token with no space, at any character (measured)
+    QTextLayout layout(name, font);
+    QTextOption option;
+    option.setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
+    layout.setTextOption(option);
+    QStringList lines;
+    layout.beginLayout();
+    for(;;) {
+        QTextLine line = layout.createLine();
+        if(!line.isValid()) break;
+        line.setLineWidth(qMax(1, maxWidth));
+        QString piece = name.mid(line.textStart(), line.textLength());
+        while(piece.endsWith(QLatin1Char(' ')) && piece.size() > 1 && line.textStart() + line.textLength() < name.size()) piece.chop(1);   // the blank at a break
+        lines << piece;
+    }
+    layout.endLayout();
+    if(lines.isEmpty()) lines << name;
+    return lines;
+}
+
 QLocale explorerInfoTipLocale() {
     // the decimal separator follows the user's locale; the C locale ("no language chosen") keeps the app's source language, pt-BR
     const QLocale l;
@@ -1119,6 +1209,7 @@ QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeByt
 
 namespace {
 constexpr int kTipLineHeight = 15, kTipPadX = 6, kTipPadTop = 2, kTipPadBottom = 1, kTipBelowPointer = 18;   // measured (2-tooltips)
+constexpr int kTipNameMaxWidth = 399;   // w61 measured: wrapped tips are 409-413 px wide = text <= ~399 px + 2 x 6 padding + 2 border
 QWidget* visibleTipLabel() {
     for(QWidget* w : QApplication::topLevelWidgets())
         if(w->isVisible() && w->inherits("QTipLabel")) return w;
@@ -1149,8 +1240,17 @@ bool explorerShowItemTip(QAbstractItemView* view, const QHelpEvent* he) {
     if(auto* app = qobject_cast<Application*>(QCoreApplication::instance()); app && app->settings().noItemTooltip()) return false;   // the user's choice (Preferences)
     const QModelIndex idx = view->indexAt(he->pos());
     if(!idx.isValid()) return false;
-    const QString text = idx.data(Qt::ToolTipRole).toString();
+    QString text = idx.data(Qt::ToolTipRole).toString();
     if(text.isEmpty()) return false;
+    // w61: the label is cut (ellipsis) => the first lines of the tip are the whole name, wrapped like Explorer does
+    if(explorerLabelIsCut(view, idx)) {
+        const QString name = explorerSafeText(idx.data(Qt::DisplayRole).toString());
+        text = name + QLatin1Char('\n') + text;
+    }
+    // Explorer wraps every line of the tip at its maximum width (measured on the name and on a long "Tipo:" line)
+    QStringList shown;
+    for(const QString& line : text.split(QLatin1Char('\n'))) shown << explorerWrapTipName(line, QToolTip::font(), kTipNameMaxWidth);
+    text = shown.join(QLatin1Char('\n'));
     // Qt places a tip at pointer + (2, 16); Explorer's box starts at pointer + (0, 18)
     QToolTip::showText(he->globalPos() + QPoint(-2, kTipBelowPointer - 16), itemTipHtml(text), view->viewport(), view->visualRect(idx));
     QWidget* tip = visibleTipLabel();
