@@ -911,6 +911,10 @@ public:
     void setClassicContextMenu(bool classic) {
         classicContextMenu_ = classic;
     }
+    // Another running process of the same profile (another D-Bus session, a window kept from before) may have saved a different choice since this one
+    // read the file; its menus would stay as they were until a restart. Adopts the file's value (one stat() while the file is the same; the key is
+    // read again only when it was replaced) unless this process has an unsaved choice of its own, and returns the value now in force. No timer, no watcher.
+    bool refreshClassicContextMenu();
 
     // Folder Options > Geral: centred status-bar text with the item count and the free space of the folder's drive (off by default).
     // w20 (H6): what "+", Ctrl+T and the tab strip's double click open: the Home page (default, as measured on Windows 11) or the current folder.
@@ -1007,6 +1011,16 @@ private:
     // that never touched a key cannot put its stale copy over what another process (a second instance) saved since.
     QMap<QString, QVariant> persisted_;
     QString persistedFile_;
+    // Identity of `persistedFile_` (mtime, size, inode: a save replaces the file, so the inode changes) when this process last read it, or {} when
+    // unknown (after a save of its own); refreshClassicContextMenu() reads the key again only when the file on disk is another one.
+    struct DiskStamp {
+        qint64 mtimeNs = -1;
+        qint64 size = -1;
+        quint64 inode = 0;
+        bool operator==(const DiskStamp& other) const = default;
+    };
+    DiskStamp diskStamp_;
+    static DiskStamp stampOf(const QString& path);   // {} when the file cannot be stat'ed
 
     int toIconSize(int size, IconType type) const;
 

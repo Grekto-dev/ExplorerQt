@@ -599,7 +599,8 @@ QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files) { return bu
 
 bool classicEnabled() {
     auto* app = qobject_cast<Application*>(QCoreApplication::instance());
-    return app && app->settings().classicContextMenu();
+    // Asked at every popup: a choice another running process saved since this one read the file counts at once (Settings::refreshClassicContextMenu).
+    return app && app->settings().refreshClassicContextMenu();
 }
 
 Palette palette(bool dark) {

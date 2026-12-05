@@ -40,7 +40,9 @@
 #include <QDebug>
 
 #include <algorithm>
+#include <optional>
 #include <pthread.h>
+#include <sys/stat.h>
 
 namespace PCManFM {
 
@@ -368,7 +370,47 @@ bool sameAsOnDisk(const QVariant& onDisk, const QVariant& memory) {
         return true;
     }
 }
+
+// What the file says about the context-menu style (false when the key is absent), read as plain text: a QSettings object would share one parsed
+// copy per path with the writer thread's pending ones, and its sync() could write that thread's keys from the GUI thread. No value when unreadable.
+std::optional<bool> classicContextMenuOnDisk(const QString& filePath) {
+    QFile file(filePath);
+    if(!file.open(QIODevice::ReadOnly)) return std::nullopt;
+    bool inBehavior = false;
+    const QByteArray key = "ClassicContextMenu=";
+    for(const QByteArray& raw : file.readAll().split('\n')) {
+        const QByteArray line = raw.trimmed();
+        if(line.startsWith('[')) inBehavior = line == "[Behavior]";
+        else if(inBehavior && line.startsWith(key)) return QVariant(QString::fromUtf8(line.mid(key.size()).trimmed())).toBool();
+    }
+    return false;
+}
 }  // namespace
+
+Settings::DiskStamp Settings::stampOf(const QString& path) {
+    struct stat st;
+    if(::stat(QFile::encodeName(path).constData(), &st) != 0) return {};
+    return {qint64(st.st_mtim.tv_sec) * 1000000000 + st.st_mtim.tv_nsec, qint64(st.st_size), quint64(st.st_ino)};
+}
+
+bool Settings::refreshClassicContextMenu() {
+    if(persistedFile_.isEmpty()) return classicContextMenu_;
+    const DiskStamp now = stampOf(persistedFile_);
+    if(now == DiskStamp{} || now == diskStamp_) return classicContextMenu_;   // no such file, or the one this process already knows
+    diskStamp_ = now;   // taken before reading: a file replaced while it is read has another stamp at the next call
+    const std::optional<bool> onDisk = classicContextMenuOnDisk(persistedFile_);
+    if(!onDisk) {
+        diskStamp_ = {};
+        return classicContextMenu_;
+    }
+    const QString key = QStringLiteral("Behavior/ClassicContextMenu");
+    const bool known = persisted_.contains(key) ? persisted_.value(key).toBool() : classicContextMenu_;   // what this process last read or wrote
+    if(*onDisk != known && classicContextMenu_ == known) {   // another process changed it, and this one has no unsaved choice to keep
+        classicContextMenu_ = *onDisk;
+        persisted_.insert(key, *onDisk);   // not ours to write back
+    }
+    return classicContextMenu_;
+}
 
 bool Settings::load(QString profile) {
     profileName_ = profile;
@@ -396,6 +438,7 @@ bool Settings::saveDeferred() {
 }
 
 bool Settings::loadFile(QString filePath) {
+    const DiskStamp stamp = stampOf(filePath);   // before the read: a file replaced meanwhile is seen as new by refreshClassicContextMenu()
     QSettings settings(filePath, QSettings::IniFormat);
     settings.beginGroup(QStringLiteral("System"));
     fallbackIconThemeName_ = settings.value(QStringLiteral("FallbackIconThemeName")).toString();
@@ -633,6 +676,7 @@ bool Settings::loadFile(QString filePath) {
         else ++it;
     }
     persistedFile_ = filePath;
+    diskStamp_ = stamp;
     return true;
 }
 
@@ -831,7 +875,13 @@ bool Settings::saveFile(QString filePath, bool deferSync) {
     // save per-folder settings
     Fm::FolderConfig::saveCache();
 
-    const auto remember = [&] { persisted_ = writer.current(); persistedFile_ = filePath; };
+    // A deferred write lands later: the stamp stays that of the file as it is now, and the writer's replacement is then read once (it says what this
+    // process holds). After a write of its own right here the stamp is unknown, so the next refresh reads the file once.
+    const auto remember = [&] {
+        persisted_ = writer.current();
+        if(!deferSync || filePath != persistedFile_) diskStamp_ = {};
+        persistedFile_ = filePath;
+    };
     if(deferSync) {   // the writer thread syncs and deletes it; the status of a deferred write is not known here
         const bool fine = filled->status() == QSettings::NoError;
         if(fine) remember();

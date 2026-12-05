@@ -373,7 +373,7 @@ private:
     // "Menus de contexto" row (context-menu style). Self-contained: own control, own saved value, own apply step.
     // Must run right after the page's restoreButton(): that last widget moves into one row with the checkbox (two text lines).
     void buildContextMenuStyleRow(QVBoxLayout* layout) {
-        savedClassicMenu_ = settings_.classicContextMenu();
+        savedClassicMenu_ = settings_.refreshClassicContextMenu();   // what the file says now, also when another process saved it
         auto* restoreItem = layout->takeAt(layout->count() - 1);
         QWidget* restore = restoreItem->widget();
         delete restoreItem;
@@ -535,7 +535,7 @@ private:
     void refreshAfterPreferences() {
         if(apply_ && !apply_->isEnabled()) {
             saved_ = Options::read(settings_);
-            savedClassicMenu_ = settings_.classicContextMenu();
+            savedClassicMenu_ = settings_.refreshClassicContextMenu();
             savedStatusInfo_ = settings_.centeredStatusInfo();
             savedNewTabHome_ = settings_.newTabOpensHome();
             loadControls(saved_);

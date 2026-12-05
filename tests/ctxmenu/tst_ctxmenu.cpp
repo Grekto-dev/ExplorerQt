@@ -28,6 +28,7 @@
 #include <QPalette>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QSaveFile>
 #include <QScopeGuard>
 #include <QSettings>
 #include <QTabWidget>
@@ -1242,6 +1243,91 @@ private Q_SLOTS:
         QVERIFY(!dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"))->isChecked());
         QTest::keyClick(dialog, Qt::Key_Escape);
         QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+    }
+
+    // Bug report (third time): "untick the classic menus, Apply/OK, and the new menu must show up at once". The choice is saved by the process that
+    // owns the dialog, but a SECOND running process of the same profile (another D-Bus session, a window kept from before) holds its own copy of the
+    // settings read at start-up: its menus stayed classic for good, and its Folder Options showed the box ticked. The other process is played by
+    // plain edits of the file (a new inode each time, like QSettings/QSaveFile); this one must follow the file at the next popup, without a restart.
+    void aChoiceSavedByAnotherProcessReachesTheMenusAtOnce() {
+        const QString file = settings().profileDir(QStringLiteral("ctx-test")) + QStringLiteral("/settings.conf");
+        const auto classicOnDisk = [&] { return diskValue(file, QStringLiteral("Behavior"), QStringLiteral("ClassicContextMenu")); };
+        const auto otherProcessSaves = [&](bool classic) {   // the other process: reads the file, changes one key, writes it back whole
+            QFile in(file);
+            QVERIFY(in.open(QIODevice::ReadOnly));
+            QString text = QString::fromUtf8(in.readAll());
+            in.close();
+            const QString from = QStringLiteral("ClassicContextMenu=") + (classic ? QStringLiteral("false") : QStringLiteral("true"));
+            QVERIFY2(text.contains(from), qPrintable(from));
+            text.replace(from, QStringLiteral("ClassicContextMenu=") + (classic ? QStringLiteral("true") : QStringLiteral("false")));
+            QSaveFile out(file);
+            QVERIFY(out.open(QIODevice::WriteOnly));
+            out.write(text.toUtf8());
+            QVERIFY(out.commit());
+        };
+        const auto isClassic = [](MainWindow& w) {
+            bool classic = false;
+            rightClick(w, QStringLiteral("Documentos"), [&](QMenu* m) { classic = m->objectName() == QLatin1String("explorerClassicMenu"); });
+            return classic;
+        };
+        settings().setClassicContextMenu(true);
+        QVERIFY(settings().save());
+        QCOMPARE(classicOnDisk(), QStringLiteral("true"));
+        MainWindow w1(path(root_->path()));
+        MainWindow w2(path(root_->path()));
+        w1.show(); w2.show();
+        QVERIFY(isClassic(w1));   // control: this process read `true` and nothing changed yet
+
+        otherProcessSaves(false);   // untick + Apply in the other process
+        QCOMPARE(classicOnDisk(), QStringLiteral("false"));
+        QVERIFY2(!isClassic(w1), "a menu of another process' window kept the classic style after the file said false");
+        QVERIFY2(!isClassic(w2), "second window of the same process");
+        QVERIFY(!settings().classicContextMenu());
+
+        // this process saving something of its own neither undoes the other's choice nor lets the next menu fall back
+        settings().setDetailsPaneWidth(333);
+        QVERIFY(settings().save());
+        QCOMPARE(classicOnDisk(), QStringLiteral("false"));
+        QCOMPARE(diskValue(file, QStringLiteral("Window"), QStringLiteral("DetailsPaneWidth")), QStringLiteral("333"));
+        QVERIFY(!isClassic(w1));
+
+        // ... and the other way round
+        otherProcessSaves(true);
+        QVERIFY2(isClassic(w1), "ticking the box in another process must reach this one too");
+        QVERIFY(isClassic(w2));
+
+        // Folder Options opened here shows what the file says, and unticking there writes false for good
+        otherProcessSaves(false);
+        showExplorerFolderOptions(&w1);
+        auto* dialog = w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
+        QVERIFY(dialog);
+        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
+        QVERIFY(box);
+        QVERIFY2(!box->isChecked(), "the box showed the value this process read at start-up, not the file's");
+        QVERIFY(!dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Apply)->isEnabled());
+        QTest::keyClick(dialog, Qt::Key_Escape);
+        QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+    }
+
+    // The debounced save of the running application is written later by the settings writer thread. Until it lands the file still holds the OLD
+    // value: reading it back must not look like another process' choice and undo the one this process just made (nor be reverted afterwards).
+    void aPendingDeferredSaveOfThisProcessIsNotTakenForAnotherProcess() {
+        const QString file = settings().profileDir(QStringLiteral("ctx-test")) + QStringLiteral("/settings.conf");
+        settings().setClassicContextMenu(true);
+        QVERIFY(settings().save());
+        QVERIFY(settings().refreshClassicContextMenu());   // the file is read once: true
+        ExplorerAsyncSave::waitIdle();
+        ExplorerAsyncSave::setEnabled(true);
+        ExplorerAsyncSave::setJobDelayForTests(400);   // a slow disk: the write lands 400 ms after the request
+        const auto asyncOff = qScopeGuard([] { ExplorerAsyncSave::waitIdle(); ExplorerAsyncSave::setJobDelayForTests(0); ExplorerAsyncSave::setEnabled(false); });
+        settings().setClassicContextMenu(false);
+        QVERIFY(settings().saveDeferred());
+        QCOMPARE(diskValue(file, QStringLiteral("Behavior"), QStringLiteral("ClassicContextMenu")), QStringLiteral("true"));   // not on disk yet
+        QVERIFY2(!settings().refreshClassicContextMenu(), "the old value still on disk was taken for another process' choice");
+        ExplorerAsyncSave::waitIdle();
+        QCOMPARE(diskValue(file, QStringLiteral("Behavior"), QStringLiteral("ClassicContextMenu")), QStringLiteral("false"));
+        QVERIFY(!settings().refreshClassicContextMenu());   // landed: the same value, read once more
+        QVERIFY(!settings().refreshClassicContextMenu());
     }
 
     // The general rule behind the test above: a save writes the keys THIS process changed (plus the ones the file lacks), so the processes that
