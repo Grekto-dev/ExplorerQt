@@ -100,7 +100,7 @@ removable uses the Fluent icon. The Windows logo over the C: disk was **omitted*
 ## Evidence
 
 Private Xephyr `:93`, `computer_shot` (the app's real window with simulated volumes), light/dark, clean and Fluent: `docs/fidelity/this-computer-page/`
-(`cmp-tiles-*.png` = Windows on the left × ours on the right; `cmp-mode-*.png`; `ours-*-{hover,selected,context-*}.png`; `ours-*-linux.png` with Linux-style volumes, red bar ≥ 90%).
+(comparison sheets, Windows on the left × ours on the right. Reference capture of the Windows interface: not distributed with the repository (third-party material). `ours-*-{hover,selected,context-*}.png`; `ours-*-linux.png` with Linux-style volumes, red bar ≥ 90%).
 Visual result: positions of header, chevron, name, bar, space text and icon within ±1 px of the frame (8 px offset = the width of the app's sidebar, 160 × 168).
 
 ## NOT MEASURED / limits

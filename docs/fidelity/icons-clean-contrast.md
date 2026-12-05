@@ -12,7 +12,7 @@ The product minimum is **3:1**, not a measurement of Windows Explorer. The measu
 
 - The product ink takes precedence over the measured `fill_light`/`fill_dark`: pins lighten in dark and darken in light, as do the expanders in light. Fragile subpixel strokes (plus and top chevron) gain width in the generated output.
 - Light backgrounds require a darker amber in the folder silhouette and punctual adjustments of blue, purple, green and gray in other colored icons. Dark lightens the tones that did not separate from the selections, but keeps a dark border on the scalable folder drawing for the light Options panel.
-- **Revised on 2026-11-23 (yellow folders):** the rules that recolored the folder tab/front in both schemes (brown `#714A13…`, front `#FFF0A1`) were removed: they were the cause of “the folders got the wrong colors”. Only the **bottom lip** (≈ 2 % of the height) is still darkened (light: `#986514`; scalable dark: `#B8801C`, because of the always-light Options panel; hidden: opacity 0.75). Per-region numbers and before/after in [icons-clean-d1.md](icons-clean-d1.md). The `folder` rows of the tables below describe the state of `6685be6`.
+- **Revised on 2026-11-23 (yellow folders):** the rules that recolored the folder tab/front in both schemes (brown `#714A13…`, front `#FFF0A1`) were removed: they were the cause of “the folders got the wrong colors”. Only the **bottom lip** (≈ 2 % of the height) is still darkened (light: `#986514`; scalable dark: `#B8801C`, because of the always-light Options panel; hidden: opacity 0.75). Per-region numbers and before/after in `icons-clean-d1.md` (not published). The `folder` rows of the tables below describe the state of `6685be6`.
 - In documents, the existing outline gained a dark blue-gray ink and thickness in the scalable output; the light sheet remains distinguishable in dark and the outline in light. The strokes of the 16/32 px text variants also darken. The 27 px scalable illustration proves the outline; the fold is visible in the crops, but distinguishing the 23 lines of the 256 px drawing at that size is not required. Icons of hidden items remain attenuated, but are generated with opacity 0.75 where 0.50 made the shape illegible; they are not disabled actions.
 
 ## Before/after measurements
@@ -44,13 +44,9 @@ The two strips are **not** window captures of the application: they are the Qt 6
 
 In both strips, the first row is `6685be6`, and the second is the corrected generation. Each glyph was rasterized by the Qt 6.8.3 SVG plugin and kept at the indicated size, with no enlargement. Columns: `pin-nav`, `expand`, `tree-expand`, `pin`, `folder` (all 16 px), `text-document` (16/32/27 px). The first four use the side pane selection; folder and text use page backgrounds and the last column uses the Options background.
 
-![Before and after in light, at native pixels](icons-clean-contrast/raster-claro.png)
-
-![Before and after in dark, at native pixels](icons-clean-contrast/raster-escuro.png)
-
 Crops of the **Opções de Pasta** (Folder Options) dialog, unscaled: before on the left, after on the right; light shell on top, dark at the bottom. The panel remains light in both schemes.
 
-![Text illustration in the real dialog](icons-clean-contrast/opcoes.png)
+The three illustrations of this section (the two strips and the dialog crops) are not in the repository.
 
 ## Validation
 

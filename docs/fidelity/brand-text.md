@@ -83,7 +83,7 @@ All the other interface texts, in pt-BR (source), en, en_GB and in the 53 remain
 - **Fidelity docs** (`docs/fidelity/*`) and code comments: they cite Windows as the measured reference.
 - **Identifiers**: `IconTheme=windows`, `windowsIconsDownload`/`windowsIcons*` (objectName), `explorerwindowsicons.*`, `windows-icons.verified`, `file-dialog-windows.json`, `windowsSearchIndexer` (option key), `win11-*` (Qt theme names), test names.
 - **Untranslated internal tables** of `explorercontextmenu.h` and `omissionReason()` of `explorernavmenu.cpp` («antivírus do Windows» (Windows antivirus)…): documentation of the omitted rows, never displayed.
-- **Resources and credits**: Fluent System Icons / Selawik (attribution), 28 PNGs of `docs/fidelity` (see the inventory).
+- **Resources and credits**: Fluent System Icons / Selawik (attribution), the PNGs of `docs/fidelity` (own captures of ExplorerQt; the reference captures of the Windows interface are not distributed, see `docs/PUBLISHING_AUDIT.md`).
 
 ## 4. Translations
 

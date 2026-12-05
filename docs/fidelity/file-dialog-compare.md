@@ -4,15 +4,8 @@ Author: Grekto. Branch `phase8/w31-fd`. The REAL dialog (`explorerqt --file-dial
 (1280x800, `-dpi 96`, metacity, `QT_FONT_DPI=96`, `QT_SCALE_FACTOR=1`, `LC_ALL=pt_BR.UTF-8`, `EXPLORERQT_LANG=pt_BR`, 100% DPI), with a 30-item fixture folder (the 6 folders and
 3 files of the Windows `w31-fixtures` folder, with the same dates, plus 21 `relatorio-NN.txt` and 3 `imagem-N.png`), and captured with `import -window root`. The reference is the
 706x473 visible frame (DWM, at (235,137)) of the PNGs in `.state/p8/w31-ref/{open-light,save-light,folder-light,dark}`. The numbers below come from the PIXELS of the two images (script
-`w31-meas.py`: row/column sweeps by color), not from constants in the code. Side-by-side images (Windows on the left, ExplorerQt on the right): `file-dialog-compare/*.png`.
+`w31-meas.py`: row/column sweeps by color), not from constants in the code. The side-by-side images (Windows on the left, ExplorerQt on the right) are not in the repository. Reference capture of the Windows interface: not distributed with the repository (third-party material).
 Complete final captures (not committed): `.state/w31-shots/` of the worktree.
-
-![Open, light](file-dialog-compare/open-light.png)
-![Save as, light](file-dialog-compare/save-light.png)
-![Select folder, light](file-dialog-compare/folder-light.png)
-![Open, dark](file-dialog-compare/open-dark.png)
-![Save as, dark](file-dialog-compare/save-dark.png)
-![Select folder, dark](file-dialog-compare/folder-dark.png)
 
 ## 1. MEASURED × IMPLEMENTED (numbers)
 

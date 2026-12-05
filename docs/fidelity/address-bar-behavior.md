@@ -175,7 +175,7 @@ Dark theme: measured values; light theme: **NOT MEASURED** ⇒ the same roles wi
 | Click on the empty area → text field with the full path selected; Esc cancels (without clearing the search filter); Enter navigates; focus loss restores | **closed as expected from Explorer** (NOT MEASURED in the video) — `PathBar::openEditor` already did it; Esc was what was missing | `emptyAreaOpensTheEditor…`, `escapeCancelsEditing…`, `escapeInTheEditorLeavesTheSearchFilterAlone`, `enterNavigates…`, `losingFocusRestores…` |
 | Right button, hover on the icon/icon's chevron, hover/keyboard in the flyout, light theme, curves | **open** — §6/§7 | — |
 
-Captures (private Xephyr :93, see `docs/fidelity/address-bar-behavior/compare-*.png`: left column = Windows frame, right = our app in the same state).
+Captures (private Xephyr :93; in each comparison the left column was the Windows frame and the right one our app in the same state). Reference capture of the Windows interface: not distributed with the repository (third-party material).
 
 RED→GREEN verification (`tests/chrome/tst_addressbar.cpp`, 24 tests, `EXPLORER_ICON_SET=fluent`, offscreen): before the implementation — 15 of 23 tests failed (hover, pressed, tint, cursor, flyout, glyph, last segment's chevron, Esc vs search filter); after — 24/24. The 6 editing tests that already passed (click on the empty area, Esc cancels, Enter navigates, focus loss) stay as a regression guard; Esc only passed because the global window shortcut cleared the search and moved the focus (test `escapeInTheEditorLeavesTheSearchFilterAlone` was red). CTest serial -j2 without the heavy ones on both builds: `clean` 57/57, `fluent` 39/39 (the base `fluent` had 38).
 

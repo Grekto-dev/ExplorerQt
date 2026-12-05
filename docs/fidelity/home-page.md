@@ -95,6 +95,6 @@ Double click opens; middle click on a tile opens in a new tab.
 ## Captures
 
 `docs/fidelity/home-page/` (offscreen, VM fixture): `home-{dark,light}-dpr{1,2}-{recent,favorites,shared,collapsed}.png` and `window-dpr{1,2}.png`
-(whole window with the side bar and the tab). `cmp-*.png`: **on top the VM frame** (content area 1264×684), **below the implementation** (same width, different fixture data):
-dark-recent, dark-favoritos, dark-compartilhado, dark-collapsed, light-recent. Remaining visible differences: file icons (Fluent in place of the Windows ones), vector illustrations, the folder
+(whole window with the side bar and the tab). Comparison sheets (dropped from the repository): **on top the VM frame** (content area 1264×684), **below the implementation** (same width, different fixture data):
+dark-recent, dark-favoritos, dark-compartilhado, dark-collapsed, light-recent. Reference capture of the Windows interface: not distributed with the repository (third-party material). Remaining visible differences: file icons (Fluent in place of the Windows ones), vector illustrations, the folder
 separator (`/` instead of `\\`), glyphs 8 % wider (Selawik × Segoe UI Variable).

@@ -2,7 +2,7 @@
 # Column bar: the empty space to the right of the last column (wave 46)
 
 User request: "attached are how the top column bar looks now and how I want it to look". Two 1716x36 px captures, dark theme, Details mode
-(`header-empty-area/header-hoje.png` = how it was, `header-empty-area/header-quero.png` = how the user wants it; originals in `.state/p8/w46/`).
+(the first one shows how it was, the second how the user wants it; originals in `.state/p8/w46/`). Reference capture of the Windows interface: not distributed with the repository (third-party material).
 
 ## 1. The difference (measured with PIL, not eyeballed)
 
