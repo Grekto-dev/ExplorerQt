@@ -137,6 +137,8 @@ class PublicDocs(unittest.TestCase):
         self.assertEqual(current, '0.2.2')
         self.assertIn(f'## [{current}]', changelog)
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('README.md'))
+        self.assertIn(f'version **{current}**', text('README.md'))   # the status line
+        self.assertIn(f'ExplorerQt {current} is the latest release', text('SECURITY.md'))
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('docs/INSTALL.md'))
         self.assertIn(f'Version: 1:{current}', text('docs/PACKAGING.md'))
         # every mention of the package in the install and packaging guides is the current one (a single stale line must not survive)
