@@ -24,7 +24,7 @@ fi
 sources=(
     "$repo/scripts/run.sh"
     "$repo/packaging/explorerqt.desktop"
-    "$repo/icons/explorer/scalable/places/folder.svg"
+    "$repo/packaging/icons/explorerqt.svg"
 )
 targets=(
     "$prefix/.local/bin/explorerqt"

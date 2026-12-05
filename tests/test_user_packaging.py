@@ -1091,6 +1091,72 @@ class VersionAuthority(unittest.TestCase):
         self.assertNotIn('2.4.1+win11explorer1', (ROOT / 'scripts/make-deb.sh').read_text())
 
 
+# w62: the application icon (a folder with a Tux-style penguin, supplied by the project owner).
+APP_ICON_SHA256 = '68516d5cd13e98f33bb0407c71aa72a268ab82b393d6b4ae81fa1681cf484b0b'      # the shipped file
+APP_ICON_DRAWING_SHA256 = 'a4a4419168dcbcdf1a4d9dc8ad4378d0c537d228787368f19d2365a92b6621c9'   # from `<svg` to the end = the file as supplied, minus a leading newline
+FORMER_APP_ICON_SHA256 = '351d47628c6d51d8b0bd5a2715f90cf4daad44baa864f59fa6a55e007617616a'    # the folder with a blue arrow (0.2.0)
+
+
+def sha256_of(data: bytes) -> str:
+    import hashlib
+    return hashlib.sha256(data).hexdigest()
+
+
+class ApplicationIcon(unittest.TestCase):
+    ICON = ROOT / 'packaging/icons/explorerqt.svg'
+
+    def test_the_packaged_svg_is_the_owners_new_icon(self):
+        data = self.ICON.read_bytes()
+        self.assertNotEqual(sha256_of(data), FORMER_APP_ICON_SHA256, 'still the former icon')
+        self.assertEqual(sha256_of(data), APP_ICON_SHA256)
+        self.assertEqual(sha256_of(data[data.index(b'<svg'):]), APP_ICON_DRAWING_SHA256, 'the drawing itself must stay as supplied')
+
+    def test_the_svg_carries_no_embedded_pictures_text_references_or_personal_metadata(self):
+        text = self.ICON.read_text(encoding='utf-8')
+        for token in ('<image', '<text', '<font', 'href', 'http://www.w3.org/1999/xlink', 'file://', 'inkscape', 'sodipodi', '<metadata',
+                      '<title', '<desc', '/home/', '/Users/', 'Downloads'):
+            self.assertNotIn(token, text, token)
+        self.assertTrue(text.startswith('<?xml version="1.0" encoding="UTF-8"?>\n<!-- SPDX-License-Identifier: GPL-2.0-or-later -->'))
+        self.assertIn('provided by the project owner', text)
+        self.assertIn('Larry Ewing', text)
+        self.assertRegex(text, r'viewBox="0 0 120 120"')
+
+    def test_every_installer_takes_the_one_file(self):
+        # the portable prefix (and so the .deb and install-stable / install-user, which copy it) and the dev installer read packaging/icons/explorerqt.svg
+        self.assertIn("repo / 'packaging/icons/explorerqt.svg'", (ROOT / 'scripts/portable_prefix.py').read_text())
+        self.assertIn('packaging/icons/explorerqt.svg', (ROOT / 'scripts/install-dev.sh').read_text())
+        cmake = (ROOT / 'pcmanfm/CMakeLists.txt').read_text()
+        self.assertEqual(cmake.count('packaging/icons/explorerqt.svg'), 3, 'resource (BASE + FILES) and install(FILES)')
+        self.assertNotIn('RENAME explorerqt.svg', cmake, 'the install rule must not rename a theme folder into the application icon')
+
+    def test_install_user_copies_the_new_icon_to_the_user_theme(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp) / 'home'
+            home.mkdir()
+            prefix = fake_prefix(Path(tmp))
+            res = run_install(home, prefix)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            installed = home / '.local/share/icons/hicolor/scalable/apps/explorerqt.svg'
+            self.assertEqual(sha256_of(installed.read_bytes()), APP_ICON_SHA256)
+
+    def test_the_deb_ships_the_icon_byte_for_byte(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res, out = DebPackage.build(self, tmp)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            deb = next(out.glob('explorerqt_*_amd64.deb'))
+            data = subprocess.run(['dpkg-deb', '--fsys-tarfile', str(deb)], capture_output=True).stdout
+            import io
+            import tarfile
+            with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+                member = tar.extractfile('./usr/share/icons/hicolor/scalable/apps/explorerqt.svg')
+                self.assertEqual(sha256_of(member.read()), APP_ICON_SHA256)
+
+    def test_the_fake_prefix_used_by_these_tests_holds_the_repo_icon(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            prefix = fake_prefix(Path(tmp))
+            self.assertEqual(sha256_of((prefix / 'share/icons/hicolor/scalable/apps/explorerqt.svg').read_bytes()), APP_ICON_SHA256)
+
+
 class DebPackage(unittest.TestCase):
     ALLOWED = {'libc6', 'libstdc++6', 'libglib2.0-0t64', 'libmenu-cache3', 'libexif12', 'libxcb-cursor0', 'libxkbcommon-x11-0',
                'libxkbcommon0', 'libgl1', 'libegl1', 'libfontconfig1', 'libfreetype6', 'libdbus-1-3', 'libx11-xcb1',

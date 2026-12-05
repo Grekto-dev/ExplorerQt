@@ -45,7 +45,7 @@ class DevInstallerTest(unittest.TestCase):
             self.assertTrue(icon.is_file())
             self.assertTrue(icon.is_symlink(), 'Development icon must follow the original fork artwork live')
             self.assertTrue(desktop.is_symlink(), 'Development desktop entry must follow this checkout')
-            self.assertEqual(icon.resolve(), ROOT / 'icons/explorer/scalable/places/folder.svg')
+            self.assertEqual(icon.resolve(), ROOT / 'packaging/icons/explorerqt.svg')   # w62: the application icon, not a theme folder
             relative = {str(p.relative_to(home)) for p in home.rglob('*')}
             self.assertEqual(relative, {
                 '.local', '.local/bin', '.local/bin/explorerqt',

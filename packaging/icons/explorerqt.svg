@@ -1,17 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- SPDX-License-Identifier: GPL-2.0-or-later. Original artwork for this fork. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- Application icon of ExplorerQt, provided by the project owner; the penguin is a Tux-style rendition (Tux was created by Larry Ewing). -->
+<svg width="512" height="512" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e0a82e"/><stop offset="1" stop-color="#c88a12"/>
+    <linearGradient id="folderBack" x1="60" y1="17" x2="60" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E3A100"/>
+      <stop offset="1" stop-color="#C98700"/>
     </linearGradient>
-    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffd662"/><stop offset="1" stop-color="#f2b930"/>
+
+    <linearGradient id="folderFront" x1="60" y1="27" x2="60" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7D564"/>
+      <stop offset="1" stop-color="#F4C433"/>
+    </linearGradient>
+
+    <linearGradient id="penguinBody" x1="60" y1="55" x2="60" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2D323A"/>
+      <stop offset="1" stop-color="#171A1F"/>
+    </linearGradient>
+
+    <linearGradient id="penguinBelly" x1="60" y1="66" x2="60" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#ECECEC"/>
+    </linearGradient>
+
+    <linearGradient id="beak" x1="60" y1="69" x2="60" y2="75" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F9C23C"/>
+      <stop offset="1" stop-color="#EAA51A"/>
+    </linearGradient>
+
+    <linearGradient id="feet" x1="60" y1="98" x2="60" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6B93A"/>
+      <stop offset="1" stop-color="#E49811"/>
     </linearGradient>
   </defs>
-  <path d="M24 56a14 14 0 0 1 14-14h58l22 24h98a14 14 0 0 1 14 14v112a14 14 0 0 1-14 14H38a14 14 0 0 1-14-14z" fill="url(#back)"/>
-  <rect x="24" y="92" width="208" height="122" rx="14" fill="url(#front)"/>
-  <rect x="44" y="112" width="70" height="14" rx="7" fill="#fff" opacity=".55"/>
-  <circle cx="196" cy="168" r="26" fill="#0f6cbd"/>
-  <path d="M184 168h24m-10-10 10 10-10 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Folder back -->
+  <path
+    d="M8 24C8 20.134 11.134 17 15 17H49C52.3 17 54.7 18.2 57.2 20.8L63 27H106C109.866 27 113 30.134 113 34V46H8V24Z"
+    fill="url(#folderBack)"
+  />
+
+  <!-- Folder front -->
+  <path
+    d="M8 39C8 35.134 11.134 32 15 32H50C53.2 32 55.5 31 58 28.5L61.5 25H105C108.866 25 112 28.134 112 32V96C112 99.866 108.866 103 105 103H15C11.134 103 8 99.866 8 96V39Z"
+    fill="url(#folderFront)"
+  />
+
+  <!-- Penguin body -->
+  <ellipse cx="60" cy="78.5" rx="25" ry="29.5" fill="url(#penguinBody)"/>
+
+  <!-- Penguin wings -->
+  <ellipse cx="44.5" cy="79" rx="9.5" ry="20" fill="#1B73B8"/>
+  <ellipse cx="75.5" cy="79" rx="9.5" ry="20" fill="#1B73B8"/>
+
+  <!-- Penguin belly -->
+  <ellipse cx="60" cy="84" rx="16.5" ry="20" fill="url(#penguinBelly)"/>
+
+  <!-- Eyes -->
+  <ellipse cx="53.5" cy="63.5" rx="5.5" ry="7" fill="white"/>
+  <ellipse cx="66.5" cy="63.5" rx="5.5" ry="7" fill="white"/>
+  <circle cx="54.5" cy="64.5" r="2.1" fill="#202020"/>
+  <circle cx="65.5" cy="64.5" r="2.1" fill="#202020"/>
+
+  <!-- Beak -->
+  <path
+    d="M60 68.5C56.5 68.5 53.5 69.4 50.8 71.1C53 74 56.2 75.7 60 75.7C63.8 75.7 67 74 69.2 71.1C66.5 69.4 63.5 68.5 60 68.5Z"
+    fill="url(#beak)"
+  />
+
+  <!-- Feet -->
+  <ellipse cx="49.5" cy="102.5" rx="10.5" ry="4.8" fill="url(#feet)"/>
+  <ellipse cx="70.5" cy="102.5" rx="10.5" ry="4.8" fill="url(#feet)"/>
 </svg>

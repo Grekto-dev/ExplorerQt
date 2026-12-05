@@ -42,6 +42,8 @@ set(pcmanfm_CORE_SRCS
     exploreraboutdialog.cpp
     exploreraboutdialog.h
     explorerorigindata.h
+    explorerappicon.cpp
+    explorerappicon.h
     explorerlegacymigration.cpp
     explorerlegacymigration.h
     explorerdefaultfm.cpp
@@ -244,9 +246,14 @@ qt6_add_resources(pcmanfm-core selawik_fonts
     FILES "${PROJECT_SOURCE_DIR}/fonts/selawik/selawk.ttf"
           "${PROJECT_SOURCE_DIR}/fonts/selawik/selawkb.ttf"
           "${PROJECT_SOURCE_DIR}/fonts/selawik/selawksb.ttf")
-install(FILES "${PROJECT_SOURCE_DIR}/icons/explorer/scalable/places/folder.svg"
-    DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps"
-    RENAME explorerqt.svg)
+# The icon of the application (the folder with the penguin): ONE file, packaging/icons/explorerqt.svg. It is compiled in as
+# :/appicon/explorerqt.svg (window icon, About, file dialog; explorerappicon.cpp) and installed for the menu / launcher / taskbar.
+qt6_add_resources(pcmanfm-core app_icon
+    PREFIX "/appicon"
+    BASE "${PROJECT_SOURCE_DIR}/packaging/icons"
+    FILES "${PROJECT_SOURCE_DIR}/packaging/icons/explorerqt.svg")
+install(FILES "${PROJECT_SOURCE_DIR}/packaging/icons/explorerqt.svg"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps")
 
 set_source_files_properties(exploreraboutdialog.cpp PROPERTIES COMPILE_DEFINITIONS "EXPLORERQT_GIT_COMMIT=\"${EXPLORERQT_GIT_COMMIT}\"")
 

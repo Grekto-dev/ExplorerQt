@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+- **New application icon:** a folder with a penguin replaces the folder with a blue arrow in the menu, launcher, taskbar, window, About page and file dialog; the packages install the same SVG.
+
 ## [0.2.0] - 2026-12-04
 
 Second release. The headline is a Windows 11 style Open / Save dialog that other programs can use; the release also adds automatic folder updates, a six-column Recycle Bin, file icons that follow the default application, an opt-in default file manager button, a measured speed-up of the Details view in big folders, four more libfm-qt patches and a long list of fixes. The numbers below come from the documents linked next to them; the [release notes](docs/RELEASE_NOTES_0.2.0.md) list what is known not to work.
