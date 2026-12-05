@@ -211,9 +211,12 @@ class Elevation(unittest.TestCase):
     # ---- the two scripts as TEXT ---------------------------------------------------------------------------------------------------------------
     def test_the_first_line_says_what_the_polkit_window_is_about(self):
         # polkit shows the first 38 and the last 37 characters of `<program> <arguments>`
-        for text, word in ((INSTALL, "instalar"), (REMOVE, "remover")):
-            self.assertEqual(text.split("\n")[0], "# ExplorerQt: " + word + " arquivos do portal")
+        # the line is in ENGLISH (the default language of the app; the script text is not translated)
+        for text, word in ((INSTALL, "install"), (REMOVE, "remove")):
+            self.assertEqual(text.split("\n")[0], "# ExplorerQt: " + word + " the portal files")
             self.assertIn("# ExplorerQt: " + word, ("/usr/bin/sh -c " + text)[:38])
+            self.assertTrue(text.split("\n")[0].isascii())
+            self.assertNotRegex(text.split("\n")[0], r"arquivos|instalar|remover")
 
     def test_the_root_scripts_name_only_system_programs_and_the_fixed_paths(self):
         for name, text, programs in (("install", INSTALL, {"/usr/bin/mktemp", "/usr/bin/rm", "/usr/bin/install", "/usr/bin/grep", "/usr/bin/cat"}),

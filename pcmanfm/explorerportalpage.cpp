@@ -454,7 +454,7 @@ void ExplorerPortalPage::installClicked() {
     const QString info = tr("Arquivos que serão gravados:") + QLatin1Char('\n') + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kPortalDest)) + QLatin1Char('\n')
                          + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kServiceDest)) + QLatin1String("\n\n")
                          + tr("Os dois arquivos valem para todos os usuários deste computador e apontam para esta instalação, em %1. O programa do portal é %1/libexec/explorerqt-portal.").arg(prefix);
-    const bool yes = confirm(tr("O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto \"# ExplorerQt: instalar arquivos do portal\". O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt."),
+    const bool yes = confirm(tr("O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto \"# ExplorerQt: install the portal files\". O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt."),
                              info, tr("Instalar"));
     if(!yes) {
         setActionResult(tr("Cancelado: nada foi alterado."), false);
@@ -504,7 +504,7 @@ void ExplorerPortalPage::removeClicked() {
     }
     const QString info = tr("Arquivos que serão removidos:") + QLatin1Char('\n') + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kPortalDest)) + QLatin1Char('\n')
                          + explorerSafeText(QString::fromLatin1(ExplorerPortalElevate::kServiceDest));
-    const bool yes = confirm(tr("O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto \"# ExplorerQt: remover arquivos do portal\". O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda."),
+    const bool yes = confirm(tr("O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto \"# ExplorerQt: remove the portal files\". O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda."),
                              info, tr("Remover"));
     if(!yes) {
         setActionResult(tr("Cancelado: nada foi alterado."), false);

@@ -1,0 +1,420 @@
+{
+ "batch": 14,
+ "what": "w54: the pkexec comment line of the portal install/remove scripts is English (\"# ExplorerQt: install the portal files\" / \"# ExplorerQt: remove the portal files\"): the two confirmation messages of Preferences > Other apps quote it; 49 languages (arn, ie, kab, lg never had these two messages)",
+ "todo": [
+  {
+   "id": 1900,
+   "context": "PCManFM::ExplorerPortalPage",
+   "source": "O ExplorerQt vai pedir a senha de administrador na janela do sistema e gravar estes dois arquivos em /usr/share. São arquivos de texto inertes: não ligam nada sozinhos. Para usar o diálogo do ExplorerQt nos outros aplicativos você ainda precisa clicar em Ativar. A janela de senha vai mostrar o comando /usr/bin/sh com o texto \"# ExplorerQt: install the portal files\". O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Instalar aqui, no ExplorerQt.",
+   "en": "ExplorerQt will ask for the administrator password in the system window and write these two files to /usr/share. They are plain text files and don't turn anything on by themselves. To use the ExplorerQt dialog in other apps, you still need to click Turn on. The password window will show the command /usr/bin/sh with the text \"# ExplorerQt: install the portal files\". The system shows the command, but it doesn't prove who asked for it: enter the password only after you have clicked Install here, in ExplorerQt.",
+   "numerus": false,
+   "comment": null,
+   "hint": "Preferences > Other apps: the confirmation window before the administrator password (pkexec/polkit). Keep file names, commands and 'ExplorerQt' untranslated (/usr/share, /usr/bin/sh, ExplorerQt). The quoted line \"# ExplorerQt: ...\" is the literal first line of a system script, now in English: copy it exactly (do NOT translate it); it replaces the Portuguese line the previous translation quoted, and the note that the line was always Portuguese is gone."
+  },
+  {
+   "id": 1901,
+   "context": "PCManFM::ExplorerPortalPage",
+   "source": "O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto \"# ExplorerQt: remove the portal files\". O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda.",
+   "en": "ExplorerQt will ask for the administrator password in the system window and delete the ExplorerQt system files in /usr/share. The password window will show the command /usr/bin/sh with the text \"# ExplorerQt: remove the portal files\". The system shows the command, but it doesn't prove who asked for it: enter the password only after you have clicked Remove here, in ExplorerQt. The option itself (your portals.conf) doesn't change.",
+   "numerus": false,
+   "comment": null,
+   "hint": "Preferences > Other apps: the confirmation window before the administrator password (pkexec/polkit). Keep file names, commands and 'ExplorerQt' untranslated (/usr/share, /usr/bin/sh, ExplorerQt). The quoted line \"# ExplorerQt: ...\" is the literal first line of a system script, now in English: copy it exactly (do NOT translate it); it replaces the Portuguese line the previous translation quoted, and the note that the line was always Portuguese is gone."
+  }
+ ],
+ "out": {
+  "ar": {
+   "1900": "سيطلب ExplorerQt كلمة مرور المسؤول في نافذة النظام ويكتب هذين الملفين في /usr/share. هما ملفان نصيان عاديان ولا يشغّلان أي شيء من تلقاء نفسيهما. ولاستخدام مربع ExplorerQt الحواري في التطبيقات الأخرى ما زال عليك النقر على تشغيل. ستعرض نافذة كلمة المرور الأمر /usr/bin/sh مع النص \"# ExplorerQt: install the portal files\". يعرض النظام الأمر لكنه لا يثبت من طلبه: أدخل كلمة المرور فقط بعد أن تنقر تثبيت هنا، في ExplorerQt.",
+   "1901": "سيطلب ExplorerQt كلمة مرور المسؤول في نافذة النظام ويحذف ملفات نظام ExplorerQt الموجودة في /usr/share. ستعرض نافذة كلمة المرور الأمر /usr/bin/sh مع النص \"# ExplorerQt: remove the portal files\". يعرض النظام الأمر لكنه لا يثبت من طلبه: أدخل كلمة المرور فقط بعد أن تنقر إزالة هنا، في ExplorerQt. أما الخيار نفسه (ملف portals.conf الخاص بك) فلا يتغير."
+  },
+  "ast": {
+   "1900": "ExplorerQt va pidir la contraseña d'alministrador na ventana del sistema y va escribir estos dos ficheros en /usr/share. Son ficheros de testu planu y nun activen nada por ellos mesmos. Pa usar el diálogu d'ExplorerQt n'otres aplicaciones, entá tienes de facer clic n'Activar. La ventana de contraseña va amosar el comandu /usr/bin/sh col testu \"# ExplorerQt: install the portal files\". El sistema amuesa'l comandu, pero nun prueba quién lu pidió: escribi la contraseña namás dempués de facer clic n'Instalar equí, n'ExplorerQt.",
+   "1901": "ExplorerQt va pidir la contraseña d'alministrador na ventana del sistema y va desaniciar los ficheros del sistema d'ExplorerQt que tán en /usr/share. La ventana de contraseña va amosar el comandu /usr/bin/sh col testu \"# ExplorerQt: remove the portal files\". El sistema amuesa'l comandu, pero nun prueba quién lu pidió: escribi la contraseña namás dempués de facer clic en Quitar equí, n'ExplorerQt. La opción en sí (el to portals.conf) nun camuda."
+  },
+  "bg": {
+   "1900": "ExplorerQt ще поиска паролата на администратора в системния прозорец и ще запише тези два файла в /usr/share. Те са обикновени текстови файлове и сами по себе си не включват нищо. За да използвате диалоговия прозорец на ExplorerQt в други приложения, все още трябва да щракнете върху „Включване“. Прозорецът за парола ще покаже командата /usr/bin/sh с текста \"# ExplorerQt: install the portal files\". Системата показва командата, но не доказва кой я е поискал: въведете паролата едва след като щракнете върху „Инсталиране“ тук, в ExplorerQt.",
+   "1901": "ExplorerQt ще поиска паролата на администратора в системния прозорец и ще изтрие системните файлове на ExplorerQt в /usr/share. Прозорецът за парола ще покаже командата /usr/bin/sh с текста \"# ExplorerQt: remove the portal files\". Системата показва командата, но не доказва кой я е поискал: въведете паролата едва след като щракнете върху „Премахване“ тук, в ExplorerQt. Самата опция (вашият portals.conf) не се променя."
+  },
+  "ca": {
+   "1900": "L’ExplorerQt demanarà la contrasenya d’administrador a la finestra del sistema i escriurà aquests dos fitxers a /usr/share. Són fitxers de text simple i no activen res per si sols. Per utilitzar el diàleg de l’ExplorerQt en altres aplicacions, encara heu de fer clic a Activa. La finestra de contrasenya mostrarà l’ordre /usr/bin/sh amb el text \"# ExplorerQt: install the portal files\". El sistema mostra l’ordre, però no prova qui l’ha demanada: introduïu la contrasenya només després de fer clic a Instal·la aquí, a l’ExplorerQt.",
+   "1901": "L’ExplorerQt demanarà la contrasenya d’administrador a la finestra del sistema i suprimirà els fitxers del sistema de l’ExplorerQt que hi ha a /usr/share. La finestra de contrasenya mostrarà l’ordre /usr/bin/sh amb el text \"# ExplorerQt: remove the portal files\". El sistema mostra l’ordre, però no prova qui l’ha demanada: introduïu la contrasenya només després de fer clic a Elimina aquí, a l’ExplorerQt. L’opció en si (el vostre portals.conf) no canvia."
+  },
+  "cs": {
+   "1900": "ExplorerQt v systémovém okně požádá o heslo správce a zapíše tyto dva soubory do /usr/share. Jsou to obyčejné textové soubory, které samy nic nezapínají. Chcete-li používat dialog ExplorerQt v ostatních aplikacích, musíte ještě kliknout na Zapnout. Okno pro heslo ukáže příkaz /usr/bin/sh s textem \"# ExplorerQt: install the portal files\". Systém příkaz ukáže, ale neprokáže, kdo o něj požádal: heslo zadejte až poté, co zde v ExplorerQt kliknete na Nainstalovat.",
+   "1901": "ExplorerQt v systémovém okně požádá o heslo správce a smaže systémové soubory ExplorerQt v /usr/share. Okno pro heslo ukáže příkaz /usr/bin/sh s textem \"# ExplorerQt: remove the portal files\". Systém příkaz ukáže, ale neprokáže, kdo o něj požádal: heslo zadejte až poté, co zde v ExplorerQt kliknete na Odebrat. Samotná možnost (váš portals.conf) se nemění."
+  },
+  "cy": {
+   "1900": "Bydd ExplorerQt yn gofyn am gyfrinair y gweinyddwr yn ffenestr y system ac yn ysgrifennu'r ddwy ffeil hyn i /usr/share. Ffeiliau testun plaen ydyn nhw ac nid ydyn nhw'n troi dim ymlaen ar eu pen eu hunain. I ddefnyddio deialog ExplorerQt mewn apiau eraill, mae angen i chi glicio Troi ymlaen o hyd. Bydd y ffenestr cyfrinair yn dangos y gorchymyn /usr/bin/sh gyda'r testun \"# ExplorerQt: install the portal files\". Mae'r system yn dangos y gorchymyn, ond nid yw'n profi pwy a'i gofynnodd: rhowch y cyfrinair dim ond ar ôl i chi glicio Gosod yma, yn ExplorerQt.",
+   "1901": "Bydd ExplorerQt yn gofyn am gyfrinair y gweinyddwr yn ffenestr y system ac yn dileu ffeiliau system ExplorerQt sydd yn /usr/share. Bydd y ffenestr cyfrinair yn dangos y gorchymyn /usr/bin/sh gyda'r testun \"# ExplorerQt: remove the portal files\". Mae'r system yn dangos y gorchymyn, ond nid yw'n profi pwy a'i gofynnodd: rhowch y cyfrinair dim ond ar ôl i chi glicio Dileu yma, yn ExplorerQt. Nid yw'r opsiwn ei hun (portals.conf y defnyddiwr) yn newid."
+  },
+  "da": {
+   "1900": "ExplorerQt beder om administratoradgangskoden i systemvinduet og skriver disse to filer i /usr/share. Det er almindelige tekstfiler, og de slår ikke noget til af sig selv. For at bruge ExplorerQts dialogboks i andre apps skal du stadig klikke på Slå til. Adgangskodevinduet viser kommandoen /usr/bin/sh med teksten \"# ExplorerQt: install the portal files\". Systemet viser kommandoen, men beviser ikke, hvem der bad om den: skriv først adgangskoden, når du har klikket på Installér her i ExplorerQt.",
+   "1901": "ExplorerQt beder om administratoradgangskoden i systemvinduet og sletter ExplorerQts systemfiler i /usr/share. Adgangskodevinduet viser kommandoen /usr/bin/sh med teksten \"# ExplorerQt: remove the portal files\". Systemet viser kommandoen, men beviser ikke, hvem der bad om den: skriv først adgangskoden, når du har klikket på Fjern her i ExplorerQt. Selve indstillingen (din portals.conf) ændres ikke."
+  },
+  "de": {
+   "1900": "ExplorerQt fragt im Systemfenster nach dem Administratorkennwort und schreibt diese beiden Dateien nach /usr/share. Es sind reine Textdateien, die von sich aus nichts einschalten. Um das ExplorerQt-Dialogfeld in anderen Apps zu verwenden, müssen Sie noch auf „Einschalten“ klicken. Das Passwortfenster zeigt den Befehl /usr/bin/sh mit dem Text \"# ExplorerQt: install the portal files\". Das System zeigt den Befehl an, beweist aber nicht, wer ihn angefordert hat: Geben Sie das Kennwort erst ein, nachdem Sie hier in ExplorerQt auf „Installieren“ geklickt haben.",
+   "1901": "ExplorerQt fragt im Systemfenster nach dem Administratorkennwort und löscht die ExplorerQt-Systemdateien in /usr/share. Das Passwortfenster zeigt den Befehl /usr/bin/sh mit dem Text \"# ExplorerQt: remove the portal files\". Das System zeigt den Befehl an, beweist aber nicht, wer ihn angefordert hat: Geben Sie das Kennwort erst ein, nachdem Sie hier in ExplorerQt auf „Entfernen“ geklickt haben. Die Option selbst (Ihre portals.conf) ändert sich nicht."
+  },
+  "el": {
+   "1900": "Το ExplorerQt θα ζητήσει τον κωδικό πρόσβασης διαχειριστή στο παράθυρο του συστήματος και θα γράψει αυτά τα δύο αρχεία στο /usr/share. Είναι απλά αρχεία κειμένου και από μόνα τους δεν ενεργοποιούν τίποτα. Για να χρησιμοποιήσετε το παράθυρο διαλόγου του ExplorerQt σε άλλες εφαρμογές, πρέπει ακόμα να κάνετε κλικ στο «Ενεργοποίηση». Το παράθυρο κωδικού θα δείξει την εντολή /usr/bin/sh με το κείμενο \"# ExplorerQt: install the portal files\". Το σύστημα δείχνει την εντολή, αλλά δεν αποδεικνύει ποιος την ζήτησε: πληκτρολογήστε τον κωδικό μόνο αφού κάνετε κλικ στο «Εγκατάσταση» εδώ, στο ExplorerQt.",
+   "1901": "Το ExplorerQt θα ζητήσει τον κωδικό πρόσβασης διαχειριστή στο παράθυρο του συστήματος και θα διαγράψει τα αρχεία συστήματος του ExplorerQt που βρίσκονται στο /usr/share. Το παράθυρο κωδικού θα δείξει την εντολή /usr/bin/sh με το κείμενο \"# ExplorerQt: remove the portal files\". Το σύστημα δείχνει την εντολή, αλλά δεν αποδεικνύει ποιος την ζήτησε: πληκτρολογήστε τον κωδικό μόνο αφού κάνετε κλικ στο «Κατάργηση» εδώ, στο ExplorerQt. Η ίδια η επιλογή (το portals.conf σας) δεν αλλάζει."
+  },
+  "eo": {
+   "1900": "ExplorerQt petos la pasvorton de administranto en la sistema fenestro kaj skribos ĉi tiujn du dosierojn en /usr/share. Ili estas simplaj tekstaj dosieroj kaj mem nenion ŝaltas. Por uzi la dialogon de ExplorerQt en aliaj aplikaĵoj, vi ankoraŭ devas alklaki Ŝalti. La pasvorta fenestro montros la komandon /usr/bin/sh kun la teksto \"# ExplorerQt: install the portal files\". La sistemo montras la komandon, sed ne pruvas, kiu petis ĝin: enigu la pasvorton nur post kiam vi alklakis Instali ĉi tie, en ExplorerQt.",
+   "1901": "ExplorerQt petos la pasvorton de administranto en la sistema fenestro kaj forigos la sistemajn dosierojn de ExplorerQt en /usr/share. La pasvorta fenestro montros la komandon /usr/bin/sh kun la teksto \"# ExplorerQt: remove the portal files\". La sistemo montras la komandon, sed ne pruvas, kiu petis ĝin: enigu la pasvorton nur post kiam vi alklakis Forigi ĉi tie, en ExplorerQt. La opcio mem (via portals.conf) ne ŝanĝiĝas."
+  },
+  "es": {
+   "1900": "ExplorerQt pedirá la contraseña de administrador en la ventana del sistema y escribirá estos dos archivos en /usr/share. Son archivos de texto sin efecto propio: no activan nada por sí solos. Para usar el cuadro de diálogo de ExplorerQt en las demás aplicaciones, todavía tiene que hacer clic en Activar. La ventana de contraseña mostrará el comando /usr/bin/sh con el texto \"# ExplorerQt: install the portal files\". El sistema muestra el comando, pero no demuestra quién lo pidió: escriba la contraseña solo después de hacer clic en Instalar aquí, en ExplorerQt.",
+   "1901": "ExplorerQt pedirá la contraseña de administrador en la ventana del sistema y eliminará los archivos del sistema de ExplorerQt que están en /usr/share. La ventana de contraseña mostrará el comando /usr/bin/sh con el texto \"# ExplorerQt: remove the portal files\". El sistema muestra el comando, pero no demuestra quién lo pidió: escriba la contraseña solo después de hacer clic en Quitar aquí, en ExplorerQt. La opción en sí (su portals.conf) no cambia."
+  },
+  "es_VE": {
+   "1900": "ExplorerQt pedirá la contraseña de administrador en la ventana del sistema y escribirá estos dos archivos en /usr/share. Son archivos de texto simples y no activan nada por sí solos. Para usar el cuadro de diálogo de ExplorerQt en otras aplicaciones, todavía debe hacer clic en Activar. La ventana de contraseña mostrará el comando /usr/bin/sh con el texto \"# ExplorerQt: install the portal files\". El sistema muestra el comando, pero no demuestra quién lo pidió: escriba la contraseña solo después de hacer clic en Instalar aquí, en ExplorerQt.",
+   "1901": "ExplorerQt pedirá la contraseña de administrador en la ventana del sistema y eliminará los archivos del sistema de ExplorerQt que están en /usr/share. La ventana de contraseña mostrará el comando /usr/bin/sh con el texto \"# ExplorerQt: remove the portal files\". El sistema muestra el comando, pero no demuestra quién lo pidió: escriba la contraseña solo después de hacer clic en Quitar aquí, en ExplorerQt. La opción en sí (el portals.conf del usuario) no cambia."
+  },
+  "et": {
+   "1900": "ExplorerQt küsib süsteemiaknas administraatori parooli ja kirjutab need kaks faili kausta /usr/share. Need on tavalised tekstifailid ja ei lülita ise midagi sisse. ExplorerQt dialoogi kasutamiseks teistes rakendustes peate siiski klõpsama nuppu Lülita sisse. Parooliaken näitab käsku /usr/bin/sh tekstiga \"# ExplorerQt: install the portal files\". Süsteem näitab käsku, kuid ei tõesta, kes selle esitas: sisestage parool alles pärast seda, kui olete klõpsanud siin ExplorerQt'is nuppu Paigalda.",
+   "1901": "ExplorerQt küsib süsteemiaknas administraatori parooli ja kustutab ExplorerQt süsteemifailid kaustas /usr/share. Parooliaken näitab käsku /usr/bin/sh tekstiga \"# ExplorerQt: remove the portal files\". Süsteem näitab käsku, kuid ei tõesta, kes selle esitas: sisestage parool alles pärast seda, kui olete klõpsanud siin ExplorerQt'is nuppu Eemalda. Suvand ise (teie portals.conf) ei muutu."
+  },
+  "eu": {
+   "1900": "ExplorerQt-ek administratzailearen pasahitza eskatuko du sistemaren leihoan eta bi fitxategi hauek /usr/share karpetan idatziko ditu. Testu-fitxategi arruntak dira eta ez dute ezer aktibatzen beren kabuz. ExplorerQt-en elkarrizketa-koadroa beste aplikazioetan erabiltzeko, oraindik Aktibatu aukeran klik egin behar duzu. Pasahitz-leihoak /usr/bin/sh komandoa erakutsiko du, \"# ExplorerQt: install the portal files\" testuarekin. Sistemak komandoa erakusten du, baina ez du frogatzen nork eskatu duen: idatzi pasahitza hemen, ExplorerQt-en, Instalatu aukeran klik egin ondoren soilik.",
+   "1901": "ExplorerQt-ek administratzailearen pasahitza eskatuko du sistemaren leihoan eta /usr/share karpetako ExplorerQt-en sistema-fitxategiak ezabatuko ditu. Pasahitz-leihoak /usr/bin/sh komandoa erakutsiko du, \"# ExplorerQt: remove the portal files\" testuarekin. Sistemak komandoa erakusten du, baina ez du frogatzen nork eskatu duen: idatzi pasahitza hemen, ExplorerQt-en, Kendu aukeran klik egin ondoren soilik. Aukerak berak (zure portals.conf) ez du aldaketarik izaten."
+  },
+  "fi": {
+   "1900": "ExplorerQt pyytää järjestelmän ikkunassa ylläpitäjän salasanaa ja kirjoittaa nämä kaksi tiedostoa kansioon /usr/share. Ne ovat tavallisia tekstitiedostoja, eivätkä ne ota mitään käyttöön itsestään. Jos haluat käyttää ExplorerQt:n valintaikkunaa muissa sovelluksissa, sinun täytyy vielä valita Ota käyttöön. Salasanaikkuna näyttää komennon /usr/bin/sh ja tekstin \"# ExplorerQt: install the portal files\". Järjestelmä näyttää komennon, mutta ei todista, kuka sitä pyysi: kirjoita salasana vasta, kun olet valinnut tässä ExplorerQt:ssä Asenna.",
+   "1901": "ExplorerQt pyytää järjestelmän ikkunassa ylläpitäjän salasanaa ja poistaa ExplorerQt:n järjestelmätiedostot kansiosta /usr/share. Salasanaikkuna näyttää komennon /usr/bin/sh ja tekstin \"# ExplorerQt: remove the portal files\". Järjestelmä näyttää komennon, mutta ei todista, kuka sitä pyysi: kirjoita salasana vasta, kun olet valinnut tässä ExplorerQt:ssä Poista. Itse asetus (oma portals.conf) ei muutu."
+  },
+  "fil": {
+   "1900": "Hihingin ng ExplorerQt ang password ng administrator sa window ng system at isusulat ang dalawang file na ito sa /usr/share. Mga payak na text file ang mga ito at wala silang ino-on nang mag-isa. Para magamit ang dialog ng ExplorerQt sa ibang app, kailangan mo pa ring i-click ang I-on. Ipapakita ng window ng password ang command na /usr/bin/sh na may tekstong \"# ExplorerQt: install the portal files\". Ipinapakita ng system ang command, pero hindi nito pinatutunayan kung sino ang humiling nito: ilagay lang ang password pagkatapos mong i-click ang I-install dito, sa ExplorerQt.",
+   "1901": "Hihingin ng ExplorerQt ang password ng administrator sa window ng system at buburahin ang mga file ng system ng ExplorerQt na nasa /usr/share. Ipapakita ng window ng password ang command na /usr/bin/sh na may tekstong \"# ExplorerQt: remove the portal files\". Ipinapakita ng system ang command, pero hindi nito pinatutunayan kung sino ang humiling nito: ilagay lang ang password pagkatapos mong i-click ang Alisin dito, sa ExplorerQt. Hindi magbabago ang opsyon mismo (ang portals.conf mo)."
+  },
+  "fr": {
+   "1900": "ExplorerQt va demander le mot de passe administrateur dans la fenêtre du système et écrire ces deux fichiers dans /usr/share. Ce sont de simples fichiers texte qui n’activent rien par eux-mêmes. Pour utiliser la boîte de dialogue d’ExplorerQt dans d’autres applications, vous devez encore cliquer sur Activer. La fenêtre de mot de passe affichera la commande /usr/bin/sh avec le texte \"# ExplorerQt: install the portal files\". Le système affiche la commande, mais ne prouve pas qui l’a demandée : saisissez le mot de passe seulement après avoir cliqué sur Installer ici, dans ExplorerQt.",
+   "1901": "ExplorerQt va demander le mot de passe administrateur dans la fenêtre du système et supprimer les fichiers système d’ExplorerQt situés dans /usr/share. La fenêtre de mot de passe affichera la commande /usr/bin/sh avec le texte \"# ExplorerQt: remove the portal files\". Le système affiche la commande, mais ne prouve pas qui l’a demandée : saisissez le mot de passe seulement après avoir cliqué sur Supprimer ici, dans ExplorerQt. L’option elle-même (votre portals.conf) ne change pas."
+  },
+  "ga": {
+   "1900": "Iarrfaidh ExplorerQt focal faire an riarthóra i bhfuinneog an chórais agus scríobhfaidh sé an dá chomhad seo go /usr/share. Is comhaid théacs shimplí iad agus ní chuireann siad aon rud ar siúl leo féin. Chun dialóg ExplorerQt a úsáid in aipeanna eile, caithfidh tú Cuir ar siúl a chliceáil fós. Taispeánfaidh an fhuinneog focal faire an t-ordú /usr/bin/sh leis an téacs \"# ExplorerQt: install the portal files\". Taispeánann an córas an t-ordú, ach ní chruthaíonn sé cé a d'iarr é: ná hiontráil an focal faire ach tar éis duit Suiteáil a chliceáil anseo, in ExplorerQt.",
+   "1901": "Iarrfaidh ExplorerQt focal faire an riarthóra i bhfuinneog an chórais agus scriosfaidh sé comhaid chórais ExplorerQt atá i /usr/share. Taispeánfaidh an fhuinneog focal faire an t-ordú /usr/bin/sh leis an téacs \"# ExplorerQt: remove the portal files\". Taispeánann an córas an t-ordú, ach ní chruthaíonn sé cé a d'iarr é: ná hiontráil an focal faire ach tar éis duit Bain a chliceáil anseo, in ExplorerQt. Ní athraíonn an rogha féin (do portals.conf)."
+  },
+  "gl": {
+   "1900": "ExplorerQt pedirá o contrasinal de administrador na xanela do sistema e escribirá estes dous ficheiros en /usr/share. Son ficheiros de texto simples e non activan nada por si sos. Para usar a caixa de diálogo de ExplorerQt noutras aplicacións, aínda ten que premer en Activar. A xanela de contrasinal amosará o comando /usr/bin/sh co texto \"# ExplorerQt: install the portal files\". O sistema amosa o comando, pero non proba quen o pediu: introduza o contrasinal só despois de premer en Instalar aquí, en ExplorerQt.",
+   "1901": "ExplorerQt pedirá o contrasinal de administrador na xanela do sistema e eliminará os ficheiros do sistema de ExplorerQt que están en /usr/share. A xanela de contrasinal amosará o comando /usr/bin/sh co texto \"# ExplorerQt: remove the portal files\". O sistema amosa o comando, pero non proba quen o pediu: introduza o contrasinal só despois de premer en Quitar aquí, en ExplorerQt. A opción en si (o portals.conf do usuario) non cambia."
+  },
+  "he": {
+   "1900": "ExplorerQt יבקש את סיסמת המנהל בחלון המערכת ויכתוב את שני הקבצים האלה אל /usr/share. אלה קובצי טקסט רגילים והם אינם מפעילים דבר בעצמם. כדי להשתמש בתיבת הדו-שיח של ExplorerQt באפליקציות אחרות עדיין צריך ללחוץ על הפעלה. חלון הסיסמה יציג את הפקודה /usr/bin/sh עם הטקסט \"# ExplorerQt: install the portal files\". המערכת מציגה את הפקודה אך אינה מוכיחה מי ביקש אותה: הקלידו את הסיסמה רק אחרי שלחצתם כאן, ב-ExplorerQt, על התקנה.",
+   "1901": "ExplorerQt יבקש את סיסמת המנהל בחלון המערכת וימחק את קובצי המערכת של ExplorerQt שנמצאים ב-/usr/share. חלון הסיסמה יציג את הפקודה /usr/bin/sh עם הטקסט \"# ExplorerQt: remove the portal files\". המערכת מציגה את הפקודה אך אינה מוכיחה מי ביקש אותה: הקלידו את הסיסמה רק אחרי שלחצתם כאן, ב-ExplorerQt, על הסרה. האפשרות עצמה (portals.conf שלכם) אינה משתנה."
+  },
+  "hi": {
+   "1900": "ExplorerQt सिस्टम विंडो में व्यवस्थापक का पासवर्ड माँगेगा और ये दोनों फ़ाइलें /usr/share में लिखेगा. ये सादे टेक्स्ट फ़ाइलें हैं और अपने आप कुछ भी चालू नहीं करतीं. अन्य ऐप्स में ExplorerQt का डायलॉग उपयोग करने के लिए आपको अब भी \"चालू करें\" पर क्लिक करना होगा. पासवर्ड विंडो में कमांड /usr/bin/sh और पाठ \"# ExplorerQt: install the portal files\" दिखेगा. सिस्टम कमांड दिखाता है, लेकिन यह साबित नहीं करता कि उसे किसने माँगा: पासवर्ड तभी दर्ज करें जब आप यहाँ, ExplorerQt में, \"इंस्टॉल करें\" पर क्लिक कर चुके हों.",
+   "1901": "ExplorerQt सिस्टम विंडो में व्यवस्थापक का पासवर्ड माँगेगा और /usr/share में ExplorerQt की सिस्टम फ़ाइलें मिटा देगा. पासवर्ड विंडो में कमांड /usr/bin/sh और पाठ \"# ExplorerQt: remove the portal files\" दिखेगा. सिस्टम कमांड दिखाता है, लेकिन यह साबित नहीं करता कि उसे किसने माँगा: पासवर्ड तभी दर्ज करें जब आप यहाँ, ExplorerQt में, \"हटाएँ\" पर क्लिक कर चुके हों. विकल्प अपने आप में (आपका portals.conf) नहीं बदलता."
+  },
+  "hr": {
+   "1900": "ExplorerQt će u sistemskom prozoru zatražiti lozinku administratora i zapisati ove dvije datoteke u /usr/share. To su obične tekstualne datoteke i same ništa ne uključuju. Da biste dijalog programa ExplorerQt koristili u drugim aplikacijama, još morate kliknuti Uključi. Prozor za lozinku prikazat će naredbu /usr/bin/sh s tekstom \"# ExplorerQt: install the portal files\". Sistem prikazuje naredbu, ali ne dokazuje tko ju je zatražio: lozinku upišite tek nakon što ovdje, u programu ExplorerQt, kliknete Instaliraj.",
+   "1901": "ExplorerQt će u sistemskom prozoru zatražiti lozinku administratora i izbrisati sistemske datoteke programa ExplorerQt u /usr/share. Prozor za lozinku prikazat će naredbu /usr/bin/sh s tekstom \"# ExplorerQt: remove the portal files\". Sistem prikazuje naredbu, ali ne dokazuje tko ju je zatražio: lozinku upišite tek nakon što ovdje, u programu ExplorerQt, kliknete Ukloni. Sama opcija (vaš portals.conf) ne mijenja se."
+  },
+  "hu": {
+   "1900": "Az ExplorerQt elkéri a rendszergazdai jelszót a rendszerablakban, és kiírja ezt a két fájlt a /usr/share mappába. Egyszerű szövegfájlok, és maguktól semmit sem kapcsolnak be. Ha az ExplorerQt párbeszédablakát más alkalmazásokban is használni szeretné, még rá kell kattintania a Bekapcsolás gombra. A jelszóablak az /usr/bin/sh parancsot fogja mutatni a \"# ExplorerQt: install the portal files\" szöveggel. A rendszer megmutatja a parancsot, de nem bizonyítja, ki kérte: a jelszót csak azután adja meg, hogy itt, az ExplorerQt-ban rákattintott a Telepítés gombra.",
+   "1901": "Az ExplorerQt elkéri a rendszergazdai jelszót a rendszerablakban, és törli az ExplorerQt rendszerfájljait a /usr/share mappából. A jelszóablak az /usr/bin/sh parancsot fogja mutatni a \"# ExplorerQt: remove the portal files\" szöveggel. A rendszer megmutatja a parancsot, de nem bizonyítja, ki kérte: a jelszót csak azután adja meg, hogy itt, az ExplorerQt-ban rákattintott az Eltávolítás gombra. Maga a lehetőség (az Ön portals.conf fájlja) nem változik."
+  },
+  "id": {
+   "1900": "ExplorerQt akan meminta kata sandi administrator di jendela sistem dan menulis dua file ini ke /usr/share. Keduanya file teks biasa dan tidak mengaktifkan apa pun dengan sendirinya. Untuk memakai dialog ExplorerQt di aplikasi lain, Anda masih perlu mengklik Aktifkan. Jendela kata sandi akan menampilkan perintah /usr/bin/sh dengan teks \"# ExplorerQt: install the portal files\". Sistem menampilkan perintahnya, tetapi tidak membuktikan siapa yang memintanya: masukkan kata sandi hanya setelah Anda mengklik Instal di sini, di ExplorerQt.",
+   "1901": "ExplorerQt akan meminta kata sandi administrator di jendela sistem dan menghapus file sistem ExplorerQt di /usr/share. Jendela kata sandi akan menampilkan perintah /usr/bin/sh dengan teks \"# ExplorerQt: remove the portal files\". Sistem menampilkan perintahnya, tetapi tidak membuktikan siapa yang memintanya: masukkan kata sandi hanya setelah Anda mengklik Hapus di sini, di ExplorerQt. Opsinya sendiri (portals.conf Anda) tidak berubah."
+  },
+  "is": {
+   "1900": "ExplorerQt biður um stjórnandalykilorðið í kerfisglugganum og skrifar þessar tvær skrár í /usr/share. Þetta eru venjulegar textaskrár sem kveikja ekki á neinu sjálfar. Til að nota glugga ExplorerQt í öðrum forritum þarftu enn að smella á Kveikja. Lykilorðsglugginn sýnir skipunina /usr/bin/sh með textanum \"# ExplorerQt: install the portal files\". Kerfið sýnir skipunina en sannar ekki hver bað um hana: sláðu lykilorðið inn aðeins eftir að þú hefur smellt á Setja upp hér, í ExplorerQt.",
+   "1901": "ExplorerQt biður um stjórnandalykilorðið í kerfisglugganum og eyðir kerfisskrám ExplorerQt sem eru í /usr/share. Lykilorðsglugginn sýnir skipunina /usr/bin/sh með textanum \"# ExplorerQt: remove the portal files\". Kerfið sýnir skipunina en sannar ekki hver bað um hana: sláðu lykilorðið inn aðeins eftir að þú hefur smellt á Fjarlægja hér, í ExplorerQt. Valkosturinn sjálfur (portals.conf notandans) breytist ekki."
+  },
+  "it": {
+   "1900": "ExplorerQt chiederà la password di amministratore nella finestra di sistema e scriverà questi due file in /usr/share. Sono semplici file di testo e non attivano nulla da soli. Per usare la finestra di dialogo di ExplorerQt nelle altre app devi comunque fare clic su Attiva. La finestra della password mostrerà il comando /usr/bin/sh con il testo \"# ExplorerQt: install the portal files\". Il sistema mostra il comando, ma non dimostra chi lo ha richiesto: inserisci la password solo dopo aver fatto clic su Installa qui, in ExplorerQt.",
+   "1901": "ExplorerQt chiederà la password di amministratore nella finestra di sistema ed eliminerà i file di sistema di ExplorerQt che si trovano in /usr/share. La finestra della password mostrerà il comando /usr/bin/sh con il testo \"# ExplorerQt: remove the portal files\". Il sistema mostra il comando, ma non dimostra chi lo ha richiesto: inserisci la password solo dopo aver fatto clic su Rimuovi qui, in ExplorerQt. L'opzione in sé (il tuo portals.conf) non cambia."
+  },
+  "ja": {
+   "1900": "ExplorerQt はシステム ウィンドウで管理者のパスワードを求め、この 2 つのファイルを /usr/share に書き込みます。これらは単純なテキスト ファイルで、それだけでは何もオンになりません。他のアプリで ExplorerQt のダイアログを使うには、さらに [オンにする] をクリックする必要があります。パスワード ウィンドウには、コマンド /usr/bin/sh と、テキスト「# ExplorerQt: install the portal files」が表示されます。システムはコマンドを表示しますが、誰が要求したのかは証明しません。ここ ExplorerQt で [インストール] をクリックした後にだけ、パスワードを入力してください。",
+   "1901": "ExplorerQt はシステム ウィンドウで管理者のパスワードを求め、/usr/share にある ExplorerQt のシステム ファイルを削除します。パスワード ウィンドウには、コマンド /usr/bin/sh と、テキスト「# ExplorerQt: remove the portal files」が表示されます。システムはコマンドを表示しますが、誰が要求したのかは証明しません。ここ ExplorerQt で [削除] をクリックした後にだけ、パスワードを入力してください。オプション自体 (ユーザーの portals.conf) は変わりません。"
+  },
+  "ka": {
+   "1900": "ExplorerQt სისტემის ფანჯარაში მოითხოვს ადმინისტრატორის პაროლს და ამ ორ ფაილს ჩაწერს /usr/share-ში. ეს უბრალო ტექსტური ფაილებია და თავისით არაფერს რთავს. ExplorerQt-ის დიალოგის სხვა აპლიკაციებში გამოსაყენებლად მაინც უნდა დააწკაპუნოთ „ჩართვა“-ზე. პაროლის ფანჯარა აჩვენებს ბრძანებას /usr/bin/sh ტექსტით \"# ExplorerQt: install the portal files\". სისტემა აჩვენებს ბრძანებას, მაგრამ არ ადასტურებს, ვინ მოითხოვა იგი: პაროლი შეიყვანეთ მხოლოდ მას შემდეგ, რაც აქ, ExplorerQt-ში დააწკაპუნებთ „დაყენება“-ზე.",
+   "1901": "ExplorerQt სისტემის ფანჯარაში მოითხოვს ადმინისტრატორის პაროლს და წაშლის ExplorerQt-ის სისტემის ფაილებს /usr/share-ში. პაროლის ფანჯარა აჩვენებს ბრძანებას /usr/bin/sh ტექსტით \"# ExplorerQt: remove the portal files\". სისტემა აჩვენებს ბრძანებას, მაგრამ არ ადასტურებს, ვინ მოითხოვა იგი: პაროლი შეიყვანეთ მხოლოდ მას შემდეგ, რაც აქ, ExplorerQt-ში დააწკაპუნებთ „წაშლა“-ზე. თვით პარამეტრი (თქვენი portals.conf) არ იცვლება."
+  },
+  "kk": {
+   "1900": "ExplorerQt жүйе терезесінде әкімшінің құпиясөзін сұрайды және осы екі файлды /usr/share ішіне жазады. Бұл қарапайым мәтіндік файлдар, олар өздігінен ештеңені қоспайды. ExplorerQt диалогын басқа қолданбаларда пайдалану үшін Қосу түймесін әлі басу керек. Құпиясөз терезесі /usr/bin/sh пәрменін \"# ExplorerQt: install the portal files\" мәтінімен көрсетеді. Жүйе пәрменді көрсетеді, бірақ оны кім сұрағанын дәлелдемейді: құпиясөзді осында, ExplorerQt ішінде Орнату түймесін басқаннан кейін ғана енгізіңіз.",
+   "1901": "ExplorerQt жүйе терезесінде әкімшінің құпиясөзін сұрайды және /usr/share ішіндегі ExplorerQt жүйелік файлдарын жояды. Құпиясөз терезесі /usr/bin/sh пәрменін \"# ExplorerQt: remove the portal files\" мәтінімен көрсетеді. Жүйе пәрменді көрсетеді, бірақ оны кім сұрағанын дәлелдемейді: құпиясөзді осында, ExplorerQt ішінде Жою түймесін басқаннан кейін ғана енгізіңіз. Опцияның өзі (сіздің portals.conf) өзгермейді."
+  },
+  "ko": {
+   "1900": "ExplorerQt가 시스템 창에서 관리자 암호를 요청하고 이 두 파일을 /usr/share에 씁니다. 두 파일은 일반 텍스트 파일이며 그 자체로는 아무것도 켜지 않습니다. 다른 앱에서 ExplorerQt 대화 상자를 사용하려면 켜기를 클릭해야 합니다. 암호 창에는 명령 /usr/bin/sh와 \"# ExplorerQt: install the portal files\" 텍스트가 표시됩니다. 시스템은 명령을 보여 주지만 누가 요청했는지는 증명하지 않습니다. 여기 ExplorerQt에서 설치를 클릭한 다음에만 암호를 입력하세요.",
+   "1901": "ExplorerQt가 시스템 창에서 관리자 암호를 요청하고 /usr/share에 있는 ExplorerQt 시스템 파일을 삭제합니다. 암호 창에는 명령 /usr/bin/sh와 \"# ExplorerQt: remove the portal files\" 텍스트가 표시됩니다. 시스템은 명령을 보여 주지만 누가 요청했는지는 증명하지 않습니다. 여기 ExplorerQt에서 제거를 클릭한 다음에만 암호를 입력하세요. 옵션 자체(사용자의 portals.conf)는 바뀌지 않습니다."
+  },
+  "lt": {
+   "1900": "ExplorerQt sistemos lange paprašys administratoriaus slaptažodžio ir įrašys šiuos du failus į /usr/share. Tai paprasti tekstiniai failai, patys nieko neįjungia. Norėdami naudoti ExplorerQt dialogo langą kitose programose, vis tiek turite spustelėti Įjungti. Slaptažodžio lange bus rodoma komanda /usr/bin/sh su tekstu \"# ExplorerQt: install the portal files\". Sistema parodo komandą, bet neįrodo, kas jos paprašė: slaptažodį įveskite tik spustelėję Įdiegti čia, ExplorerQt lange.",
+   "1901": "ExplorerQt sistemos lange paprašys administratoriaus slaptažodžio ir ištrins ExplorerQt sistemos failus, esančius /usr/share. Slaptažodžio lange bus rodoma komanda /usr/bin/sh su tekstu \"# ExplorerQt: remove the portal files\". Sistema parodo komandą, bet neįrodo, kas jos paprašė: slaptažodį įveskite tik spustelėję Pašalinti čia, ExplorerQt lange. Pati parinktis (naudotojo portals.conf) nesikeičia."
+  },
+  "lv": {
+   "1900": "ExplorerQt sistēmas logā pieprasīs administratora paroli un ierakstīs šos divus failus mapē /usr/share. Tie ir vienkārši teksta faili, un paši nekā neieslēdz. Lai izmantotu ExplorerQt dialoglodziņu citās lietotnēs, jums joprojām jānoklikšķina uz Ieslēgt. Paroles logā būs redzama komanda /usr/bin/sh ar tekstu \"# ExplorerQt: install the portal files\". Sistēma parāda komandu, bet neapliecina, kas to pieprasīja: ievadiet paroli tikai pēc tam, kad esat noklikšķinājis uz Instalēt šeit, ExplorerQt.",
+   "1901": "ExplorerQt sistēmas logā pieprasīs administratora paroli un izdzēsīs ExplorerQt sistēmas failus mapē /usr/share. Paroles logā būs redzama komanda /usr/bin/sh ar tekstu \"# ExplorerQt: remove the portal files\". Sistēma parāda komandu, bet neapliecina, kas to pieprasīja: ievadiet paroli tikai pēc tam, kad esat noklikšķinājis uz Noņemt šeit, ExplorerQt. Pati opcija (jūsu portals.conf) nemainās."
+  },
+  "nb_NO": {
+   "1900": "ExplorerQt ber om administratorpassordet i systemvinduet og skriver disse to filene til /usr/share. Det er rene tekstfiler som ikke slår på noe av seg selv. Hvis du vil bruke ExplorerQt-vinduet i andre apper, må du fortsatt klikke Slå på. Passordvinduet viser kommandoen /usr/bin/sh med teksten \"# ExplorerQt: install the portal files\". Systemet viser kommandoen, men beviser ikke hvem som ba om den: Skriv inn passordet først etter at du har klikket Installer her, i ExplorerQt.",
+   "1901": "ExplorerQt ber om administratorpassordet i systemvinduet og sletter systemfilene til ExplorerQt i /usr/share. Passordvinduet viser kommandoen /usr/bin/sh med teksten \"# ExplorerQt: remove the portal files\". Systemet viser kommandoen, men beviser ikke hvem som ba om den: Skriv inn passordet først etter at du har klikket Fjern her, i ExplorerQt. Selve valget (portals.conf-filen din) endres ikke."
+  },
+  "nl": {
+   "1900": "ExplorerQt vraagt in het systeemvenster om het beheerderswachtwoord en schrijft deze twee bestanden naar /usr/share. Het zijn gewone tekstbestanden en ze zetten zelf niets aan. Om het ExplorerQt-dialoogvenster in andere apps te gebruiken, moet u nog steeds op Inschakelen klikken. Het wachtwoordvenster toont de opdracht /usr/bin/sh met de tekst \"# ExplorerQt: install the portal files\". Het systeem toont de opdracht, maar bewijst niet wie erom heeft gevraagd: voer het wachtwoord pas in nadat u hier in ExplorerQt op Installeren hebt geklikt.",
+   "1901": "ExplorerQt vraagt in het systeemvenster om het beheerderswachtwoord en verwijdert de systeembestanden van ExplorerQt in /usr/share. Het wachtwoordvenster toont de opdracht /usr/bin/sh met de tekst \"# ExplorerQt: remove the portal files\". Het systeem toont de opdracht, maar bewijst niet wie erom heeft gevraagd: voer het wachtwoord pas in nadat u hier in ExplorerQt op Verwijderen hebt geklikt. De optie zelf (uw portals.conf) verandert niet."
+  },
+  "oc": {
+   "1900": "ExplorerQt demandarà lo senhal de l’administrator dins la fenèstra del sistèma e escriurà aqueles dos fichièrs dins /usr/share. Son de fichièrs tèxte simples e activan pas res tot sols. Per utilizar la bóstia de dialòg d’ExplorerQt dins las autras aplicacions, vos cal encara clicar sus Activar. La fenèstra de senhal mostrarà la comanda /usr/bin/sh amb lo tèxte \"# ExplorerQt: install the portal files\". Lo sistèma mòstra la comanda, mas pròva pas qual l’a demandada : picatz lo senhal pas qu’aprèp aver clicat sus Installar aicí, dins ExplorerQt.",
+   "1901": "ExplorerQt demandarà lo senhal de l’administrator dins la fenèstra del sistèma e suprimirà los fichièrs del sistèma d’ExplorerQt que son dins /usr/share. La fenèstra de senhal mostrarà la comanda /usr/bin/sh amb lo tèxte \"# ExplorerQt: remove the portal files\". Lo sistèma mòstra la comanda, mas pròva pas qual l’a demandada : picatz lo senhal pas qu’aprèp aver clicat sus Suprimir aicí, dins ExplorerQt. L’opcion en se (vòstre portals.conf) cambia pas."
+  },
+  "pl": {
+   "1900": "ExplorerQt poprosi o hasło administratora w oknie systemowym i zapisze te dwa pliki w /usr/share. To zwykłe pliki tekstowe, które same niczego nie włączają. Aby używać okna ExplorerQt w innych aplikacjach, nadal musisz kliknąć Włącz. Okno z hasłem pokaże polecenie /usr/bin/sh z tekstem \"# ExplorerQt: install the portal files\". System pokazuje polecenie, ale nie dowodzi, kto o nie poprosił: wpisz hasło dopiero po kliknięciu Zainstaluj tutaj, w programie ExplorerQt.",
+   "1901": "ExplorerQt poprosi o hasło administratora w oknie systemowym i usunie pliki systemowe programu ExplorerQt z /usr/share. Okno z hasłem pokaże polecenie /usr/bin/sh z tekstem \"# ExplorerQt: remove the portal files\". System pokazuje polecenie, ale nie dowodzi, kto o nie poprosił: wpisz hasło dopiero po kliknięciu Usuń tutaj, w programie ExplorerQt. Sama opcja (Twój portals.conf) się nie zmienia."
+  },
+  "pt": {
+   "1900": "O ExplorerQt vai pedir a palavra-passe de administrador na janela do sistema e escrever estes dois ficheiros em /usr/share. São ficheiros de texto simples e não ligam nada por si sós. Para utilizar a janela do ExplorerQt nas outras aplicações, ainda tem de clicar em Ativar. A janela de palavra-passe vai mostrar o comando /usr/bin/sh com o texto \"# ExplorerQt: install the portal files\". O sistema mostra o comando, mas não prova quem o pediu: introduza a palavra-passe só depois de clicar em Instalar aqui, no ExplorerQt.",
+   "1901": "O ExplorerQt vai pedir a palavra-passe de administrador na janela do sistema e eliminar os ficheiros do sistema do ExplorerQt que estão em /usr/share. A janela de palavra-passe vai mostrar o comando /usr/bin/sh com o texto \"# ExplorerQt: remove the portal files\". O sistema mostra o comando, mas não prova quem o pediu: introduza a palavra-passe só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (o portals.conf do utilizador) não muda."
+  },
+  "ro": {
+   "1900": "ExplorerQt va cere parola de administrator în fereastra sistemului și va scrie aceste două fișiere în /usr/share. Sunt fișiere text simple și nu activează nimic de la sine. Pentru a folosi caseta de dialog ExplorerQt în alte aplicații, trebuie totuși să faceți clic pe Activează. Fereastra de parolă va afișa comanda /usr/bin/sh cu textul „# ExplorerQt: install the portal files”. Sistemul arată comanda, dar nu dovedește cine a cerut-o: introduceți parola abia după ce ați făcut clic pe Instalează aici, în ExplorerQt.",
+   "1901": "ExplorerQt va cere parola de administrator în fereastra sistemului și va șterge fișierele de sistem ExplorerQt din /usr/share. Fereastra de parolă va afișa comanda /usr/bin/sh cu textul „# ExplorerQt: remove the portal files”. Sistemul arată comanda, dar nu dovedește cine a cerut-o: introduceți parola abia după ce ați făcut clic pe Elimină aici, în ExplorerQt. Opțiunea în sine (portals.conf al dumneavoastră) nu se modifică."
+  },
+  "ru": {
+   "1900": "ExplorerQt запросит пароль администратора в системном окне и запишет эти два файла в /usr/share. Это обычные текстовые файлы, сами по себе они ничего не включают. Чтобы использовать диалог ExplorerQt в других приложениях, всё равно нужно нажать «Включить». В окне пароля будет показана команда /usr/bin/sh с текстом \"# ExplorerQt: install the portal files\". Система показывает команду, но не доказывает, кто её запросил: вводите пароль только после того, как нажмёте «Установить» здесь, в ExplorerQt.",
+   "1901": "ExplorerQt запросит пароль администратора в системном окне и удалит системные файлы ExplorerQt из /usr/share. В окне пароля будет показана команда /usr/bin/sh с текстом \"# ExplorerQt: remove the portal files\". Система показывает команду, но не доказывает, кто её запросил: вводите пароль только после того, как нажмёте «Удалить» здесь, в ExplorerQt. Сам параметр (ваш portals.conf) не меняется."
+  },
+  "si": {
+   "1900": "ExplorerQt පද්ධති කවුළුවෙන් පරිපාලක මුරපදය ඉල්ලා, මෙම ගොනු දෙක /usr/share වෙත ලියයි. ඒවා සාමාන්‍ය පෙළ ගොනු වන අතර තනිවම කිසිවක් ක්‍රියාත්මක නොකරයි. වෙනත් යෙදුම්වල ExplorerQt සංවාදය භාවිතා කිරීමට, ඔබට තවමත් \"ක්‍රියාත්මක කරන්න\" ක්ලික් කළ යුතුය. මුරපද කවුළුව /usr/bin/sh විධානය \"# ExplorerQt: install the portal files\" පෙළ සමඟ පෙන්වයි. පද්ධතිය විධානය පෙන්වයි, නමුත් එය ඉල්ලා සිටියේ කවුදැයි ඔප්පු නොකරයි: මුරපදය ඇතුළත් කරන්න, මෙහි ExplorerQt තුළ \"ස්ථාපනය කරන්න\" ක්ලික් කළ පසු පමණි.",
+   "1901": "ExplorerQt පද්ධති කවුළුවෙන් පරිපාලක මුරපදය ඉල්ලා, /usr/share හි ඇති ExplorerQt පද්ධති ගොනු මකයි. මුරපද කවුළුව /usr/bin/sh විධානය \"# ExplorerQt: remove the portal files\" පෙළ සමඟ පෙන්වයි. පද්ධතිය විධානය පෙන්වයි, නමුත් එය ඉල්ලා සිටියේ කවුදැයි ඔප්පු නොකරයි: මුරපදය ඇතුළත් කරන්න, මෙහි ExplorerQt තුළ \"ඉවත් කරන්න\" ක්ලික් කළ පසු පමණි. විකල්පය (ඔබේ portals.conf) වෙනස් නොවේ."
+  },
+  "sk_SK": {
+   "1900": "ExplorerQt si vyžiada heslo správcu v systémovom okne a zapíše tieto dva súbory do /usr/share. Sú to obyčajné textové súbory a samy nič nezapínajú. Ak chcete používať dialógové okno ExplorerQt v iných aplikáciách, stále musíte kliknúť na Zapnúť. Okno s heslom zobrazí príkaz /usr/bin/sh s textom \"# ExplorerQt: install the portal files\". Systém príkaz zobrazí, ale nepreukazuje, kto oň požiadal: heslo zadajte až po kliknutí na Nainštalovať tu, v ExplorerQt.",
+   "1901": "ExplorerQt si vyžiada heslo správcu v systémovom okne a odstráni systémové súbory ExplorerQt v /usr/share. Okno s heslom zobrazí príkaz /usr/bin/sh s textom \"# ExplorerQt: remove the portal files\". Systém príkaz zobrazí, ale nepreukazuje, kto oň požiadal: heslo zadajte až po kliknutí na Odstrániť tu, v ExplorerQt. Samotná možnosť (váš portals.conf) sa nemení."
+  },
+  "sl": {
+   "1900": "ExplorerQt bo v sistemskem oknu zahteval skrbniško geslo in zapisal ti dve datoteki v /usr/share. To sta navadni besedilni datoteki, ki sami po sebi ničesar ne vklopita. Če želite pogovorno okno ExplorerQt uporabljati v drugih aplikacijah, morate še vedno klikniti Vklopi. Okno za geslo bo prikazalo ukaz /usr/bin/sh z besedilom \"# ExplorerQt: install the portal files\". Sistem prikaže ukaz, vendar ne dokazuje, kdo ga je zahteval: geslo vnesite šele, ko tukaj, v programu ExplorerQt, kliknete Namesti.",
+   "1901": "ExplorerQt bo v sistemskem oknu zahteval skrbniško geslo in izbrisal sistemske datoteke programa ExplorerQt v /usr/share. Okno za geslo bo prikazalo ukaz /usr/bin/sh z besedilom \"# ExplorerQt: remove the portal files\". Sistem prikaže ukaz, vendar ne dokazuje, kdo ga je zahteval: geslo vnesite šele, ko tukaj, v programu ExplorerQt, kliknete Odstrani. Sama možnost (vaš portals.conf) se ne spremeni."
+  },
+  "sv": {
+   "1900": "ExplorerQt ber om administratörslösenordet i systemfönstret och skriver de här två filerna till /usr/share. Det är vanliga textfiler som inte slår på något av sig själva. För att använda ExplorerQts dialogruta i andra program måste du fortfarande klicka på Slå på. Lösenordsfönstret visar kommandot /usr/bin/sh med texten \"# ExplorerQt: install the portal files\". Systemet visar kommandot men bevisar inte vem som bad om det: ange lösenordet först efter att du har klickat på Installera här, i ExplorerQt.",
+   "1901": "ExplorerQt ber om administratörslösenordet i systemfönstret och tar bort ExplorerQts systemfiler i /usr/share. Lösenordsfönstret visar kommandot /usr/bin/sh med texten \"# ExplorerQt: remove the portal files\". Systemet visar kommandot men bevisar inte vem som bad om det: ange lösenordet först efter att du har klickat på Ta bort här, i ExplorerQt. Själva alternativet (din portals.conf) ändras inte."
+  },
+  "tr": {
+   "1900": "ExplorerQt, sistem penceresinde yönetici parolasını isteyecek ve bu iki dosyayı /usr/share içine yazacak. Bunlar düz metin dosyalarıdır ve kendi başlarına hiçbir şeyi açmazlar. ExplorerQt iletişim kutusunu diğer uygulamalarda kullanmak için yine de Aç'a tıklamanız gerekir. Parola penceresi, \"# ExplorerQt: install the portal files\" metniyle /usr/bin/sh komutunu gösterecek. Sistem komutu gösterir ancak onu kimin istediğini kanıtlamaz: parolayı yalnızca buradaki ExplorerQt'de Yükle'ye tıkladıktan sonra girin.",
+   "1901": "ExplorerQt, sistem penceresinde yönetici parolasını isteyecek ve /usr/share içindeki ExplorerQt sistem dosyalarını silecek. Parola penceresi, \"# ExplorerQt: remove the portal files\" metniyle /usr/bin/sh komutunu gösterecek. Sistem komutu gösterir ancak onu kimin istediğini kanıtlamaz: parolayı yalnızca buradaki ExplorerQt'de Kaldır'a tıkladıktan sonra girin. Seçeneğin kendisi (portals.conf dosyanız) değişmez."
+  },
+  "ug": {
+   "1900": "ExplorerQt سېستېما كۆزنىكىدە باشقۇرغۇچىنىڭ پارولىنى سورايدۇ ۋە بۇ ئىككى ھۆججەتنى /usr/share غا يازىدۇ. ئۇلار ئاددىي تېكىست ھۆججىتى بولۇپ، ئۆزلۈكىدىن ھېچنېمىنى ئاچمايدۇ. باشقا ئەپلەردە ExplorerQt سۆزلەشكۈسىنى ئىشلىتىش ئۈچۈن يەنىلا «ئېچىش» نى چېكىشىڭىز كېرەك. پارول كۆزنىكىدە /usr/bin/sh بۇيرۇقى ۋە \"# ExplorerQt: install the portal files\" تېكىستى كۆرۈنىدۇ. سېستېما بۇيرۇقنى كۆرسىتىدۇ، لېكىن ئۇنى كىمنىڭ تەلەپ قىلغانلىقىنى ئىسپاتلىمايدۇ: پارولنى پەقەت بۇ يەردە، ExplorerQt تا «قاچىلاش» نى چەككەندىن كېيىنلا كىرگۈزۈڭ.",
+   "1901": "ExplorerQt سېستېما كۆزنىكىدە باشقۇرغۇچىنىڭ پارولىنى سورايدۇ ۋە /usr/share دىكى ExplorerQt نىڭ سېستېما ھۆججەتلىرىنى ئۆچۈرىدۇ. پارول كۆزنىكىدە /usr/bin/sh بۇيرۇقى ۋە \"# ExplorerQt: remove the portal files\" تېكىستى كۆرۈنىدۇ. سېستېما بۇيرۇقنى كۆرسىتىدۇ، لېكىن ئۇنى كىمنىڭ تەلەپ قىلغانلىقىنى ئىسپاتلىمايدۇ: پارولنى پەقەت بۇ يەردە، ExplorerQt تا «ئېلىۋېتىش» نى چەككەندىن كېيىنلا كىرگۈزۈڭ. تاللانمىنىڭ ئۆزى (portals.conf ھۆججىتىڭىز) ئۆزگەرمەيدۇ."
+  },
+  "uk": {
+   "1900": "ExplorerQt запитає пароль адміністратора у системному вікні та запише ці два файли в /usr/share. Це звичайні текстові файли, і самі по собі вони нічого не вмикають. Щоб користуватися діалогом ExplorerQt в інших програмах, потрібно ще натиснути «Увімкнути». У вікні пароля буде показано команду /usr/bin/sh з текстом \"# ExplorerQt: install the portal files\". Система показує команду, але не доводить, хто її запросив: вводьте пароль лише після того, як натиснете «Установити» тут, в ExplorerQt.",
+   "1901": "ExplorerQt запитає пароль адміністратора у системному вікні та видалить системні файли ExplorerQt у /usr/share. У вікні пароля буде показано команду /usr/bin/sh з текстом \"# ExplorerQt: remove the portal files\". Система показує команду, але не доводить, хто її запросив: вводьте пароль лише після того, як натиснете «Видалити» тут, в ExplorerQt. Сам параметр (ваш portals.conf) не змінюється."
+  },
+  "vi": {
+   "1900": "ExplorerQt sẽ yêu cầu mật khẩu quản trị viên trong cửa sổ của hệ thống và ghi hai tệp này vào /usr/share. Chúng là các tệp văn bản thường và tự chúng không bật gì cả. Để dùng hộp thoại của ExplorerQt trong các ứng dụng khác, bạn vẫn cần bấm Bật. Cửa sổ mật khẩu sẽ hiện lệnh /usr/bin/sh cùng văn bản \"# ExplorerQt: install the portal files\". Hệ thống hiện lệnh, nhưng không chứng minh ai đã yêu cầu: chỉ nhập mật khẩu sau khi bạn đã bấm Cài đặt ở đây, trong ExplorerQt.",
+   "1901": "ExplorerQt sẽ yêu cầu mật khẩu quản trị viên trong cửa sổ của hệ thống và xóa các tệp hệ thống của ExplorerQt trong /usr/share. Cửa sổ mật khẩu sẽ hiện lệnh /usr/bin/sh cùng văn bản \"# ExplorerQt: remove the portal files\". Hệ thống hiện lệnh, nhưng không chứng minh ai đã yêu cầu: chỉ nhập mật khẩu sau khi bạn đã bấm Xóa ở đây, trong ExplorerQt. Bản thân tùy chọn (portals.conf của bạn) không thay đổi."
+  },
+  "zh_CN": {
+   "1900": "ExplorerQt 将在系统窗口中请求管理员密码，并把这两个文件写入 /usr/share。它们是纯文本文件，本身不会开启任何功能。若要在其他应用中使用 ExplorerQt 对话框，你仍需点击“开启”。密码窗口会显示命令 /usr/bin/sh 以及文本 \"# ExplorerQt: install the portal files\"。系统会显示该命令，但无法证明是谁请求的：请在这里的 ExplorerQt 中点击“安装”之后，再输入密码。",
+   "1901": "ExplorerQt 将在系统窗口中请求管理员密码，并删除 /usr/share 中 ExplorerQt 的系统文件。密码窗口会显示命令 /usr/bin/sh 以及文本 \"# ExplorerQt: remove the portal files\"。系统会显示该命令，但无法证明是谁请求的：请在这里的 ExplorerQt 中点击“移除”之后，再输入密码。该选项本身（你的 portals.conf）不会改变。"
+  },
+  "zh_TW": {
+   "1900": "ExplorerQt 會在系統視窗中要求輸入管理員密碼，並將這兩個檔案寫入 /usr/share。它們是單純的文字檔，本身不會開啟任何功能。若要在其他應用程式中使用 ExplorerQt 對話方塊，您仍需按一下「開啟」。密碼視窗會顯示命令 /usr/bin/sh 和文字 \"# ExplorerQt: install the portal files\"。系統會顯示命令，但無法證明是誰要求的：請在這裡的 ExplorerQt 中按一下「安裝」之後，才輸入密碼。",
+   "1901": "ExplorerQt 會在系統視窗中要求輸入管理員密碼，並刪除位於 /usr/share 的 ExplorerQt 系統檔案。密碼視窗會顯示命令 /usr/bin/sh 和文字 \"# ExplorerQt: remove the portal files\"。系統會顯示命令，但無法證明是誰要求的：請在這裡的 ExplorerQt 中按一下「移除」之後，才輸入密碼。選項本身 (使用者的 portals.conf) 不會變更。"
+  }
+ },
+ "meta": {
+  "ar": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "ast": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "bg": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "ca": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "cs": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "cy": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "da": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "de": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "el": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "eo": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "es": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "es_VE": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "et": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "eu": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "fi": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "fil": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "fr": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "ga": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "gl": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "he": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "hi": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "hr": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "hu": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "id": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "is": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "it": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "ja": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "ka": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "kk": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "ko": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "lt": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "lv": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "nb_NO": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "nl": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "oc": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "pl": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "pt": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "ro": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "ru": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "si": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "sk_SK": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "sl": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "sv": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "tr": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "ug": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "uk": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "vi": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "zh_CN": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  },
+  "zh_TW": {
+   "confidence": "machine",
+   "notes": "w54 portal command line in English: the quoted pkexec comment is now English; derived from the earlier translation of the same message (quoted line replaced, the \"always Portuguese\" parenthetical dropped)"
+  }
+ }
+}

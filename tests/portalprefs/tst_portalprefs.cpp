@@ -280,9 +280,6 @@ QStringList workDirs() { return QDir(QDir::tempPath()).entryList({u"explorerqt-p
 // w31 FD-6b: Portuguese words and accented letters that must not appear in an English session (the page, its boxes and the results of the actions).
 QString portugueseIn(const QString& text) {
     QString plain = Qt::mightBeRichText(text) ? QTextDocumentFragment::fromHtml(text).toPlainText() : text;
-    // the first line of each root script is a literal comment the system password window shows; the English text quotes it as it is
-    plain.remove(u"# ExplorerQt: instalar arquivos do portal"_s);
-    plain.remove(u"# ExplorerQt: remover arquivos do portal"_s);
     static const QRegularExpression accents(u"[áàâãéêíóôõúç]"_s, QRegularExpression::CaseInsensitiveOption);
     static const QRegularExpression words(u"\\b(não|nada|foi|arquivos?|senha|janela|sistema|falhou|concluído|cancelad[oa]|cancelar|remover|instalar|instalando|removendo|ativad[oa]|ativar|"
                                           u"desativar|estado|acima|abaixo|aplicativos?|diálogo|opção|programa|pasta|caminho|encontr\\w+|você|uma?|dos|das|pelo|pela|para|que|com|"
@@ -1048,7 +1045,7 @@ private Q_SLOTS:
         QVERIFY2(seen.info.contains(u"/usr/share/xdg-desktop-portal/portals/explorerqt.portal"_s) && seen.info.contains(u"/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.explorerqt.service"_s), qPrintable(seen.info));
         QCOMPARE(seen.info.count(u"/usr/share/"_s), 2);
         QVERIFY2(seen.text.contains(u"inertes"_s) && seen.text.contains(u"não ligam nada sozinhos"_s) && seen.text.contains(u"clicar em Ativar"_s), qPrintable(seen.text));
-        QVERIFY2(seen.text.contains(u"# ExplorerQt: instalar arquivos do portal"_s) && seen.text.contains(u"não prova quem o pediu"_s) && seen.text.contains(u"só depois de clicar em Instalar aqui"_s), qPrintable(seen.text));
+        QVERIFY2(seen.text.contains(u"# ExplorerQt: install the portal files"_s) && seen.text.contains(u"não prova quem o pediu"_s) && seen.text.contains(u"só depois de clicar em Instalar aqui"_s), qPrintable(seen.text));
         QVERIFY2(seen.info.contains(u"valem para todos os usuários deste computador"_s) && seen.info.contains(u"apontam para esta instalação, em "_s + rig.sb.prefix), qPrintable(seen.info));
         QCOMPARE(seen.defaultButton, u"Cancelar"_s);
         QVERIFY2(seen.info.contains(rig.sb.prefix + u"/libexec/explorerqt-portal"_s), qPrintable(seen.info));
@@ -1067,8 +1064,8 @@ private Q_SLOTS:
         }
         // the polkit window shows the first 38 and last 37 characters of `<program> <args...>`: the first ones name the action
         const QString commandLine = u"/usr/bin/sh -c "_s + argv.at(3);
-        QVERIFY2(commandLine.left(38).contains(u"# ExplorerQt: instalar"_s), qPrintable(commandLine.left(38)));
-        QVERIFY(argv.at(3).startsWith(u"# ExplorerQt: instalar arquivos do portal\n"_s));
+        QVERIFY2(commandLine.left(38).contains(u"# ExplorerQt: install"_s), qPrintable(commandLine.left(38)));
+        QVERIFY(argv.at(3).startsWith(u"# ExplorerQt: install the portal files\n"_s));
         const QRegularExpression programs(u"/usr/bin/[a-z]+"_s);
         QStringList seenPrograms;
         for(auto it = programs.globalMatch(argv.at(3)); it.hasNext();) seenPrograms << it.next().captured();
@@ -1463,8 +1460,8 @@ private Q_SLOTS:
         QCOMPARE(install, (QStringList{u"/usr/bin/sh"_s, u"-c"_s, QString::fromLatin1(Elev::kInstallScript), u"explorerqt-system-files"_s, u"/opt/explorerqt"_s}));
         QCOMPARE(remove, (QStringList{u"/usr/bin/sh"_s, u"-c"_s, QString::fromLatin1(Elev::kRemoveScript), u"explorerqt-system-files"_s}));
         // the first characters of the command line name the action (polkit shows the first 38 and the last 37)
-        QVERIFY(QString(u"/usr/bin/sh -c "_s + install.at(2)).left(38).contains(u"instalar"_s));
-        QVERIFY(QString(u"/usr/bin/sh -c "_s + remove.at(2)).left(38).contains(u"remover"_s));
+        QVERIFY(QString(u"/usr/bin/sh -c "_s + install.at(2)).left(38).contains(u"# ExplorerQt: install"_s));
+        QVERIFY(QString(u"/usr/bin/sh -c "_s + remove.at(2)).left(38).contains(u"# ExplorerQt: remove"_s));
     }
 
     // root re-checks the two fixed destinations itself: somebody else's file, a link, a directory, a file of the .deb: refused (exit 3), NOTHING written
@@ -1607,8 +1604,8 @@ private Q_SLOTS:
         QVERIFY2(result.startsWith(u"Concluído: os arquivos do sistema foram removidos."_s), qPrintable(result));
         QCOMPARE(rig.stub.calls(), 1);
         QCOMPARE(rig.stub.argv(), (QStringList{u"--disable-internal-agent"_s, u"/usr/bin/sh"_s, u"-c"_s, QString::fromLatin1(Elev::kRemoveScript), u"explorerqt-system-files"_s}));
-        QVERIFY(Elev::kRemoveScript[0] == '#' && QString::fromLatin1(Elev::kRemoveScript).startsWith(u"# ExplorerQt: remover arquivos do portal\n"_s));
-        QVERIFY(QString(u"/usr/bin/sh -c "_s + QString::fromLatin1(Elev::kRemoveScript)).left(38).contains(u"remover"_s));
+        QVERIFY(Elev::kRemoveScript[0] == '#' && QString::fromLatin1(Elev::kRemoveScript).startsWith(u"# ExplorerQt: remove the portal files\n"_s));
+        QVERIFY(QString(u"/usr/bin/sh -c "_s + QString::fromLatin1(Elev::kRemoveScript)).left(38).contains(u"# ExplorerQt: remove"_s));
         QVERIFY(!QFileInfo::exists(rig.portalDest()) && !QFileInfo::exists(rig.serviceDest()));
         QCOMPARE(labelText(u"portalStatusFiles"_s), u"não instalados"_s);   // by itself
         QVERIFY(!buttonShown("portalRemoveSystem") && buttonShown("portalInstallSystem"));
