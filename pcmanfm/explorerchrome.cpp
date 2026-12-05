@@ -9,6 +9,7 @@
 #include "explorerfolderoptions.h"
 #include "exploreranimation.h"
 #include "explorerchrome.h"
+#include "explorercontextmenu.h"
 #include "explorerbreadcrumb.h"
 #include "explorertransient.h"
 #include "exploreraddressicon.h"
@@ -17,6 +18,7 @@
 #include "explorercomputerpage.h"
 #include "explorerejecttarget.h"
 #include <memory>
+#include <algorithm>
 #include <QFontDatabase>
 #include <QApplication>
 #include <QCoreApplication>
@@ -52,6 +54,9 @@
 #include <QGuiApplication>
 #include <libfm-qt6/pathbar.h>
 #include <libfm-qt6/filemenu.h>
+#include <libfm-qt6/foldermenu.h>
+#include <libfm-qt6/utilities.h>
+#include <QMimeData>
 #include <libfm-qt6/core/bookmarks.h>
 #include <QMenu>
 #include <QWidgetAction>
@@ -193,13 +198,13 @@ private:
 // Fluent set has no two-tone glyphs, so the whole glyph is tinted - an approximation, not the two-tone original).
 class AccentIcon : public QIconEngine {
 public:
-    explicit AccentIcon(QString name) : name_(std::move(name)) {}
-    QIconEngine* clone() const override { return new AccentIcon(name_); }
+    explicit AccentIcon(QString name, QString colour = QString()) : name_(std::move(name)), colour_(std::move(colour)) {}
+    QIconEngine* clone() const override { return new AccentIcon(name_, colour_); }
     QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override {
         QPixmap px = ExplorerIcons::icon(name_).pixmap(size, mode, state);
         if(mode == QIcon::Disabled || px.isNull()) return px;
         QPainter q(&px); q.setCompositionMode(QPainter::CompositionMode_SourceIn);
-        q.fillRect(px.rect(), QColor(QLatin1String(ExplorerTokens::chrome(ExplorerAnimation::darkMode()).iconAccent)));
+        q.fillRect(px.rect(), colour_.isEmpty() ? QColor(QLatin1String(ExplorerTokens::chrome(ExplorerAnimation::darkMode()).iconAccent)) : QColor(colour_));
         return px;
     }
     void paint(QPainter* p, const QRect& rect, QIcon::Mode mode, QIcon::State state) override {
@@ -207,7 +212,7 @@ public:
         p->drawPixmap(rect, px);
     }
 private:
-    QString name_;
+    QString name_, colour_;   // colour_: a fixed tint (the modern context menu's measured accent) instead of the command bar's
 };
 // The clean chevron-down keeps 4.6x2.3 units of ink in a 16-unit box; drawn this much larger it reads as the 5-7 px Windows chevron.
 // Wave 19: the "Menu avançado" button moved to the top-left of the title strip (Chrome-style, ExplorerTokens::kTabMenu*), so the search field has its measured
@@ -374,10 +379,10 @@ void scaleCommandGlyph(QToolButton* button, QAction* action) {
     apply();
     QObject::connect(action, &QAction::changed, button, apply);
 }
-QIcon accentIcon(const char* name) {
+QIcon accentIcon(const char* name, const char* tint = nullptr) {
     const QString id = QString::fromLatin1(name);
     // Clean: two-tone art as drawn (ink + accent, `.dark` twin). Fluent has no two-tone glyphs: the whole glyph is tinted (AccentIcon).
-    return ExplorerIcons::icon(id).isNull() ? QIcon(new LineIcon(id)) : seamIcon(name, QIcon(new AccentIcon(id)));
+    return ExplorerIcons::icon(id).isNull() ? QIcon(new LineIcon(id)) : seamIcon(name, QIcon(new AccentIcon(id, tint ? QString::fromLatin1(tint) : QString())));
 }
 QIcon icon(const char* name) {
     const QString id = QString::fromLatin1(name);
@@ -1069,13 +1074,121 @@ bool explorerInstallFonts() {
 }
 
 namespace {
-// Keyboard model of the file-menu action bar. The four libfm actions leave the list (they are drawn as buttons), so what the
-// list used to give for free is kept here:
-//  - Down/Up land on the bar (QMenu treats it as one entry) and put the focus on its first/last enabled button;
-//  - Left/Right/Home/End move between the enabled buttons; Enter/Return/Space activate the focused one (once);
-//  - the libfm mnemonics of the removed entries ("&Move to Trash"/"&Delete" -> T/D, no modifier, as QMenu does) still work;
-//    when another entry shares the letter ("Open in New Win&dow" next to "&Delete") the key cycles through all the
-//    candidates, bar button included, like QMenu does for ordinary entries, instead of shadowing either of them.
+using CtxColors = ExplorerTokens::ContextMenu;
+bool g_keyboardContextMenu = false;   // set by View around the context-menu event of the Menu key / Shift+F10
+
+// Style sheet of the modern context menus (file, folder, background): the measured 28 px pill in a 32 px step, the 4+1+4 separator that starts 3 px
+// inside the border, the icon / text columns at x 16 / 42. Built once per colour scheme (a popup only assigns the cached string).
+QString modernContextMenuSheet(bool dark) {
+    static QString cache[2];
+    QString& sheet = cache[dark ? 1 : 0];
+    if(sheet.isEmpty()) {
+        const CtxColors& c = ExplorerTokens::contextMenu(dark);
+        sheet = QStringLiteral(
+            "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:8px; padding:0px; }"
+            "QMenu::item { min-height:%8px; padding:4px 28px 4px 17px; border-radius:4px; margin:2px %9px; }"   // 17 = the label column: text ink at x 43 with the icon box at 16..31
+            "QMenu::icon { margin-left:%10px; }"
+            "QMenu::item:selected { background:%4; color:%2; }"
+            "QMenu::item:disabled { color:%5; }"
+            "QMenu::separator { height:1px; background:%6; margin:4px %7px; }")
+            .arg(QLatin1String(c.surface), QLatin1String(c.text), QLatin1String(c.border), QLatin1String(c.rowHover), QLatin1String(c.disabled), QLatin1String(c.divider))
+            .arg(ExplorerTokens::kCtxDividerInset).arg(20).arg(ExplorerTokens::kCtxPillMargin).arg(2 * ExplorerTokens::kCtxIconShift);
+    }
+    return sheet;
+}
+
+// One button of the icon row. It is painted by hand: hover, pressed and keyboard focus are three different looks on Windows (a 56 x 48 plate in two
+// colours and a 2 px ring), and the cells are 64 / 75 px with a 16 px glyph and a 12 px label, none of which a toolbar-button style sheet can say.
+class IconRowButton : public QToolButton {
+public:
+    IconRowButton(QWidget* parent, const CtxColors& c) : QToolButton(parent), plateHover_(QLatin1String(c.plateHover)), platePressed_(QLatin1String(c.platePressed)), ring_(QLatin1String(c.ring)), text_(QLatin1String(c.text)), disabled_(QLatin1String(c.disabled)) {
+        setFocusPolicy(Qt::TabFocus);   // reachable from the keyboard (MenuBarKeys drives it); a mouse click does not leave a focus ring behind
+        setAttribute(Qt::WA_Hover);
+        setAutoRaise(true);
+    }
+    void setLabel(const QString& plain, const QString& withMnemonic) { label_ = plain; mnemonic_ = withMnemonic; }
+    QSize sizeHint() const override { return QSize(ExplorerTokens::kCtxCellWidth, ExplorerTokens::kCtxRowHeight); }
+protected:
+    void paintEvent(QPaintEvent*) override {
+        namespace T = ExplorerTokens;
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const bool on = isEnabled();
+        const QRectF plate(T::kCtxPlateInsetX, T::kCtxPlateInsetY, width() - 2 * T::kCtxPlateInsetX, T::kCtxRowHeight - 2 * T::kCtxPlateInsetY);
+        if(on && (isDown() || underMouse())) {
+            p.setPen(Qt::NoPen); p.setBrush(isDown() ? platePressed_ : plateHover_);
+            p.drawRoundedRect(plate, T::kCtxPlateRadius, T::kCtxPlateRadius);
+        }
+        if(on && hasFocus()) {   // keyboard focus: a 2 px ring of 52 x 48 around the button, not a fill
+            const qreal t = T::kCtxRingThickness;
+            const QRectF ring(plate.center().x() - T::kCtxRingWidth / 2.0 + t / 2, plate.top() + t / 2, T::kCtxRingWidth - t, plate.height() - t);
+            p.setPen(QPen(ring_, t)); p.setBrush(Qt::NoBrush);
+            p.drawRoundedRect(ring, T::kCtxPlateRadius - 1, T::kCtxPlateRadius - 1);
+        }
+        const QIcon::Mode mode = on ? QIcon::Normal : QIcon::Disabled;
+        const QPixmap glyph = icon().pixmap(QSize(T::kCtxGlyph, T::kCtxGlyph), devicePixelRatioF(), mode);
+        if(!glyph.isNull()) p.drawPixmap(QPointF((width() - T::kCtxGlyph) / 2, T::kCtxGlyphTop), glyph);
+        QFont f = font(); f.setPixelSize(T::kCtxLabelPx);
+        p.setFont(f); p.setPen(on ? text_ : disabled_);
+        const QFontMetrics fm(f);
+        const bool keys = window() && window()->property("explorerShowMnemonics").toBool();   // Alt held: the access key is underlined (Windows: no underline without Alt)
+        p.drawText(QRectF(0, T::kCtxLabelBaseline - fm.ascent(), width(), fm.height()), Qt::AlignHCenter | Qt::AlignTop | Qt::TextSingleLine | (keys ? Qt::TextShowMnemonic : Qt::TextHideMnemonic),
+                   mnemonic_.isEmpty() ? label_ : mnemonic_);
+    }
+private:
+    QColor plateHover_, platePressed_, ring_, text_, disabled_;
+    QString label_, mnemonic_;
+};
+
+// The row itself: 58 px of cells (left to right, fixed width, 1 px dividers between them) + the 1 px divider that closes it + 3 px of air; upside down
+// (menu opened upward) the same block is mirrored: air, divider, cells. QMenu gives the widget the full interior width.
+class IconRow : public QWidget {
+public:
+    IconRow(QMenu* menu, const CtxColors& c) : QWidget(menu), divider_(QLatin1String(c.divider)), vertical_(QLatin1String(c.verticalDivider)) {
+        setObjectName(QStringLiteral("explorerMenuActionBar"));
+        setFixedHeight(ExplorerTokens::kCtxRowBlock);
+    }
+    void addCell(IconRowButton* b, int width) { cells_ << Cell{b, width}; }
+    int naturalWidth() const { int w = 1; for(const auto& c : cells_) w += c.width + 1; return w; }
+    void setFlipped(bool up) { if(flipped_ == up) return; flipped_ = up; layoutCells(); update(); }
+    QSize sizeHint() const override { return QSize(naturalWidth(), ExplorerTokens::kCtxRowBlock); }
+    QSize minimumSizeHint() const override { return sizeHint(); }
+    void layoutCells() {
+        const int y = rowTop();
+        int x = 1;
+        for(const auto& c : cells_) { c.button->setGeometry(mirrored(QRect(x, y, c.width, ExplorerTokens::kCtxRowHeight))); x += c.width + 1; }
+    }
+protected:
+    void resizeEvent(QResizeEvent* e) override { QWidget::resizeEvent(e); layoutCells(); }
+    void showEvent(QShowEvent* e) override { QWidget::showEvent(e); layoutCells(); }
+    void paintEvent(QPaintEvent*) override {
+        namespace T = ExplorerTokens;
+        QPainter p(this);
+        const int line = flipped_ ? 3 : T::kCtxRowHeight;   // the closing divider is the edge of the row that faces the list
+        p.fillRect(mirrored(QRect(T::kCtxDividerInset, line, width() - 2 * T::kCtxDividerInset, 1)), divider_);
+        int x = 1;
+        for(int i = 0; i + 1 < cells_.size(); ++i) {
+            x += cells_[i].width;
+            p.fillRect(mirrored(QRect(x, rowTop() + T::kCtxVDividerTop, 1, T::kCtxVDividerHeight)), vertical_);
+            x += 1;
+        }
+    }
+private:
+    struct Cell { IconRowButton* button; int width; };
+    int rowTop() const { return flipped_ ? ExplorerTokens::kCtxRowBlock - ExplorerTokens::kCtxRowHeight : 0; }
+    QRect mirrored(const QRect& r) const { return QStyle::visualRect(layoutDirection(), rect(), r); }
+    QList<Cell> cells_; QColor divider_, vertical_; bool flipped_ = false;
+};
+
+// Keyboard model of the icon row (measured on the VM, docs/fidelity/context-menu-modern-reference.md section 5). The libfm actions leave the list (they
+// are drawn as buttons), so what the list used to give for free is kept here:
+//  - Menu key / Shift+F10: the first button takes the focus (2 px ring); with the mouse nothing is focused until Down/Up reaches the row;
+//  - Left/Right walk the buttons WITHOUT wrapping (the fifth Right stays on Excluir), Home/End jump; Down/Up also step one button at a time and, at
+//    the end of the row, go on into the list (Up on the first button wraps to the last row, as QMenu does for every first entry);
+//  - Tab / Shift+Tab close the menu; Enter/Return/Space activate the focused button (once);
+//  - the libfm mnemonics of the removed entries ("&Move to Trash"/"&Delete" -> T/D, no modifier, as QMenu does) still work; when another entry
+//    shares the letter ("Open in New Win&dow" next to "&Delete") the key cycles through all the candidates, bar button included, like QMenu does for
+//    ordinary entries, instead of shadowing either of them.
 class MenuBarKeys : public QObject {
 public:
     struct Item { QAction* action; QToolButton* button; };
@@ -1084,15 +1197,21 @@ public:
         for(const auto& it : items_) it.button->installEventFilter(this);
         QObject::connect(menu, &QMenu::aboutToHide, this, [this] { cycle_ = -1; });
     }
+    void focusFirst() { if(!menu_->isVisible()) return; menu_->setActiveAction(barAction_); focusEnabled(true); }
     bool eventFilter(QObject* o, QEvent* e) override {
         if(e->type() != QEvent::KeyPress) return false;
         auto* ke = static_cast<QKeyEvent*>(e);
         const int k = ke->key();
+        if(k == Qt::Key_Tab || k == Qt::Key_Backtab) { menu_->close(); return true; }   // Windows closes the menu on Tab
         if(auto* b = qobject_cast<QToolButton*>(o)) {   // focus is inside the bar
             if(k == Qt::Key_Left || k == Qt::Key_Right) { step(b, ((k == Qt::Key_Right) == (b->layoutDirection() == Qt::LeftToRight)) ? 1 : -1); return true; }
             if(k == Qt::Key_Home || k == Qt::Key_End) { focusEnabled(k == Qt::Key_Home); return true; }
             if(k == Qt::Key_Return || k == Qt::Key_Enter) { if(b->isEnabled()) b->click(); return true; }
-            // Space: QAbstractButton clicks on its own; Up/Down/Escape travel on to the QMenu.
+            if(k == Qt::Key_Down || k == Qt::Key_Up) {   // one button per press; past the end of the row the menu takes over
+                const auto l = enabledButtons(); const int i = l.indexOf(b), j = i + (k == Qt::Key_Down ? 1 : -1);
+                if(i >= 0 && j >= 0 && j < l.size()) { l.at(j)->setFocus(Qt::TabFocusReason); return true; }
+            }
+            // Space: QAbstractButton clicks on its own; the rest travels on to the QMenu.
         }
         if(k == Qt::Key_Down || k == Qt::Key_Up) {
             if(o == menu_) QTimer::singleShot(0, this, [this, up = (k == Qt::Key_Up)] { arrive(up); });   // after the menu moved its active entry
@@ -1105,10 +1224,10 @@ private:
     struct Cand { QAction* list; int bar; };
     QList<QToolButton*> enabledButtons() const { QList<QToolButton*> l; for(const auto& it : items_) if(it.button->isEnabled()) l << it.button; return l; }
     void focusEnabled(bool first) { const auto l = enabledButtons(); if(!l.isEmpty()) (first ? l.first() : l.last())->setFocus(Qt::TabFocusReason); }
-    void step(QToolButton* from, int dir) {
+    void step(QToolButton* from, int dir) {   // no wrap: the end of the row stays where it is
         const auto l = enabledButtons(); if(l.isEmpty()) return;
         const int i = l.indexOf(from);
-        l.at(i < 0 ? 0 : (i + dir + l.size()) % l.size())->setFocus(Qt::TabFocusReason);
+        l.at(i < 0 ? 0 : qBound(0, i + dir, int(l.size()) - 1))->setFocus(Qt::TabFocusReason);
     }
     void arrive(bool up) {
         if(!menu_->isVisible()) return;
@@ -1142,7 +1261,79 @@ private:
     }
     QMenu* menu_; QWidgetAction* barAction_; QList<Item> items_; int cycle_ = -1;
 };
+
+// The label with an `&` before the letter the action's own mnemonic names, when the label contains that letter (the key then does what the underline
+// says: MenuBarKeys runs the button for it). An action without a mnemonic, or whose letter is not in the label, leaves the label plain.
+QString labelWithAccessKey(const QString& label, const QString& actionText) {
+    const QKeySequence m = QKeySequence::mnemonic(actionText);
+    if(m.isEmpty()) return QString();
+    const int i = label.indexOf(QChar(int(m[0].key())), 0, Qt::CaseInsensitive);
+    return i < 0 ? QString() : label.left(i) + QLatin1Char('&') + label.mid(i);
+}
+
+struct RowEntry { QAction* action; const char* id; const char* glyph; QString label; QString tip; bool accent; int cell; bool leaveList; };
+
+bool clipboardHasFiles() {
+    const QClipboard* cb = QApplication::clipboard();
+    const QMimeData* data = cb ? cb->mimeData() : nullptr;
+    return data && data->hasUrls();
+}
+QString withShortcut(const QString& label, const QString& shortcut) { return shortcut.isEmpty() ? label : label + QStringLiteral(" (") + shortcut + QLatin1Char(')'); }
+QString nativeKeys(QKeySequence::StandardKey k) { return QKeySequence(k).toString(QKeySequence::NativeText); }
+
+// The icon row (+ its keyboard model) of a modern context menu, and the sheet. `entries` are in display order; a libfm action leaves the list
+// (removeAction, NOT setVisible(false): a hidden QAction is also disabled by Qt and trigger() would do nothing). No entry: no row, only the sheet.
+void installModernContextMenu(QMenu* menu, const QList<RowEntry>& entries, const QPoint& popupPos) {
+    menu->setStyleSheet(modernContextMenuSheet(ExplorerAnimation::darkMode()));
+    const CtxColors& c = ExplorerTokens::contextMenu(ExplorerAnimation::darkMode());
+    for(const auto& e : entries) if(e.action && e.leaveList) menu->removeAction(e.action);
+    menu->setContentsMargins(0, ExplorerTokens::kCtxListPadding, 0, ExplorerTokens::kCtxListPadding);
+    if(entries.isEmpty()) return;
+    auto* row = new IconRow(menu, c);
+    QList<MenuBarKeys::Item> items;
+    for(const auto& e : entries) {
+        auto* b = new IconRowButton(row, c);
+        b->setObjectName(QString::fromLatin1(e.id)); b->setText(e.label); b->setAccessibleName(e.label); b->setToolTip(e.tip);
+        b->setLabel(e.label, labelWithAccessKey(e.label, e.action->text()));   // the access key of the action underlined while Alt is held
+        b->setIcon(e.accent ? accentIcon(e.glyph, c.accent) : icon(e.glyph));
+        QAction* act = e.action;   // THE libfm action: the button only forwards to it (no duplicate behaviour)
+        const auto sync = [b, act] { b->setEnabled(act->isEnabled()); };
+        sync(); QObject::connect(act, &QAction::changed, b, sync);
+        QObject::connect(b, &QToolButton::clicked, act, [act, menu, b, row] {
+            // where an action that opens another menu (Compartilhar) puts it: under the button, above it when the row is at the bottom
+            const bool up = menu->property("explorerRowUp").toBool();
+            menu->setProperty("explorerRowAnchor", QPoint(b->mapToGlobal(QPoint(ExplorerTokens::kCtxPlateInsetX, 0)).x(), up ? b->mapToGlobal(QPoint(0, ExplorerTokens::kCtxPlateInsetY)).y() : b->mapToGlobal(QPoint(0, b->height() - ExplorerTokens::kCtxPlateInsetY)).y()));
+            Q_UNUSED(row)
+            menu->close(); act->trigger();
+        });
+        row->addCell(b, e.cell); items << MenuBarKeys::Item{act, b};
+    }
+    menu->setMinimumWidth(qMax(menu->minimumWidth(), row->naturalWidth() + 2));
+    auto* barAction = new QWidgetAction(menu); barAction->setDefaultWidget(row);
+    auto* keys = new MenuBarKeys(menu, barAction, items);
+    const bool keyboard = g_keyboardContextMenu;
+    // The popup direction is only known when the menu opens: below the pointer if it fits, otherwise above it.
+    const QPoint override = popupPos;
+    QObject::connect(menu, &QMenu::aboutToShow, menu, [menu, barAction, row, keys, override, keyboard] {
+        const QList<QAction*> others = [&] { QList<QAction*> l; for(auto* a : menu->actions()) if(a != barAction) l << a; return l; }();
+        menu->removeAction(barAction);
+        menu->addAction(barAction);   // measure with the row below
+        const QPoint pos = override.x() == INT_MIN ? QCursor::pos() : override;
+        const QScreen* screen = QGuiApplication::screenAt(pos); if(!screen) screen = QGuiApplication::primaryScreen();
+        const bool down = pos.y() + menu->sizeHint().height() <= screen->availableGeometry().bottom();
+        menu->removeAction(barAction);
+        if(down && !others.isEmpty()) menu->insertAction(others.first(), barAction);
+        else if(down) menu->addAction(barAction);
+        else menu->addAction(barAction);
+        row->setFlipped(!down); menu->setProperty("explorerRowUp", !down);
+        // 3 px of air between the border and the list on the side where the row is not
+        menu->setContentsMargins(0, down ? 0 : ExplorerTokens::kCtxListPadding, 0, down ? ExplorerTokens::kCtxListPadding : 0);
+        if(keyboard) QTimer::singleShot(0, keys, [keys] { keys->focusFirst(); });
+    });
+}
 }  // namespace
+
+void explorerSetKeyboardContextMenu(bool keyboard) { g_keyboardContextMenu = keyboard; }
 
 void explorerStyleFileMenu(Fm::FileMenu* menu) { explorerStyleFileMenu(menu, QPoint(INT_MIN, INT_MIN)); }
 
@@ -1150,51 +1341,59 @@ void explorerStyleFileMenu(Fm::FileMenu* menu, const QPoint& popupPos) {
     // Idempotent: the bar widget is parentless until the menu first shows (QWidgetAction owns it), so findChild cannot guard.
     if(!menu || menu->property("explorerFileMenuStyled").toBool()) return;
     menu->setProperty("explorerFileMenuStyled", true);
-    ExplorerAnimation::styleMenu(menu);
     menu->setMinimumWidth(ExplorerTokens::kMenuWidth);
-    const auto& c = ExplorerTokens::chrome(ExplorerAnimation::darkMode());
-    auto* bar = new QWidget(menu); bar->setObjectName(QStringLiteral("explorerMenuActionBar"));
-    auto* row = new QHBoxLayout(bar); row->setContentsMargins(0,0,0,0); row->setSpacing(0);
-    bar->setStyleSheet(QStringLiteral("QToolButton { border:0; border-radius:4px; background:transparent; padding:6px 4px 4px 4px; color:%1; }"
-                                      "QToolButton:hover, QToolButton:focus { background:%2; } QToolButton:pressed { background:%2; } QToolButton:disabled { color:%3; }")
-                           .arg(QLatin1String(c.text), QLatin1String(c.menuHover), QLatin1String(c.textDisabled)));
-    struct Entry { QAction* action; const char* id; const char* glyph; QString label; };
-    const Entry entries[] = {{menu->cutAction(), "menuCut", "cut", QObject::tr("Recortar")}, {menu->copyAction(), "menuCopy", "copy", QObject::tr("Copiar")},
-                             {menu->renameAction(), "menuRename", "rename", QObject::tr("Renomear")}, {menu->deleteAction(), "menuDelete", "delete", QObject::tr("Excluir")}};
-    QList<MenuBarKeys::Item> items;
-    for(const auto& e : entries) {
-        if(!e.action) continue;   // e.g. the trash has no cut/rename
-        auto* b = new QToolButton(bar); b->setObjectName(QString::fromLatin1(e.id)); b->setText(e.label); b->setAccessibleName(e.label);
-        const bool accent = e.glyph[0] == 'c' || e.glyph[0] == 'r';
-        b->setIcon(accent ? accentIcon(e.glyph) : icon(e.glyph)); b->setIconSize(QSize(20,20)); b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
-        b->setFocusPolicy(Qt::TabFocus);   // reachable from the keyboard (MenuBarKeys drives it); a mouse click does not leave a focus plate behind
-        b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed); b->setFixedHeight(52); b->setToolTip(e.action->text().remove(QLatin1Char('&')));
-        QAction* act = e.action;   // THE libfm action: the button only forwards to it (no duplicate behaviour)
-        const auto sync = [b, act] { b->setEnabled(act->isEnabled()); };
-        sync(); QObject::connect(act, &QAction::changed, b, sync);
-        QObject::connect(b, &QToolButton::clicked, act, [act, menu] { menu->close(); act->trigger(); });
-        row->addWidget(b); items << MenuBarKeys::Item{act, b};
-        // Leave the list by removeAction, NOT setVisible(false): a hidden QAction is also disabled by Qt (trigger() would do nothing).
-        menu->removeAction(act);
+    namespace T = ExplorerTokens;
+    const auto& files = menu->files();
+    const bool allTrash = !files.empty() && std::all_of(files.begin(), files.end(), [](const auto& f) { return f->path().hasUriScheme("trash"); });
+    bool allFilesOnDisk = !files.empty();   // Compartilhar: only when EVERY item is a local file (a folder or a remote item takes it away, as on Windows)
+    for(const auto& f : files) if(f->isDir() || !f->isNative() || f->path().hasUriScheme("trash")) allFilesOnDisk = false;
+    const QString lCut = QObject::tr("Recortar"), lCopy = QObject::tr("Copiar"), lRename = QObject::tr("Renomear"), lDelete = QObject::tr("Excluir"), lShare = QObject::tr("Compartilhar");
+    const QString lPaste = QCoreApplication::translate("PCManFM::MainWindow", "Colar");   // existing catalogue entry (the command bar's Colar)
+    QAction* cut = menu->cutAction();
+    if(!cut && allTrash && menu->deleteAction()) {   // an item of the Lixeira: Recortar + Excluir (measured); libfm has no Cut there, so the app's own action moves it out via the clipboard
+        cut = new QAction(QIcon(), QObject::tr("R&ecortar"), menu);
+        Fm::FilePathList paths; for(const auto& f : files) paths.push_back(f->path());
+        QObject::connect(cut, &QAction::triggered, cut, [paths] { Fm::cutFilesToClipboard(paths); });
     }
-    if(items.isEmpty()) { delete bar; return; }
-    auto* barAction = new QWidgetAction(menu); barAction->setDefaultWidget(bar);
-    new MenuBarKeys(menu, barAction, items);
-    auto* sep = new QAction(menu); sep->setSeparator(true);
-    // The popup direction is only known when the menu opens: below the pointer if it fits, otherwise above it.
-    const QPoint override = popupPos;
-    QObject::connect(menu, &QMenu::aboutToShow, menu, [menu, barAction, sep, override] {
-        const QList<QAction*> others = [&] { QList<QAction*> l; for(auto* a : menu->actions()) if(a != barAction && a != sep) l << a; return l; }();
-        menu->removeAction(barAction); menu->removeAction(sep);
-        menu->addAction(sep); menu->addAction(barAction);   // measure with the bar below
-        const QPoint pos = override.x() == INT_MIN ? QCursor::pos() : override;
-        const QScreen* screen = QGuiApplication::screenAt(pos); if(!screen) screen = QGuiApplication::primaryScreen();
-        const bool down = pos.y() + menu->sizeHint().height() <= screen->availableGeometry().bottom();
-        menu->removeAction(barAction); menu->removeAction(sep);
-        if(down && !others.isEmpty()) { menu->insertAction(others.first(), sep); menu->insertAction(sep, barAction); }
-        else if(down) { menu->addAction(barAction); }
-        else { menu->addAction(sep); menu->addAction(barAction); }
-    });
+    QAction* share = nullptr;
+    if(allFilesOnDisk && ExplorerContextMenu::hasSendToTargets()) {
+        share = new QAction(QIcon(), QObject::tr("Compartilhar"), menu);
+        QPointer<QWidget> owner(menu->parentWidget());
+        const Fm::FileInfoList list = files;
+        QObject::connect(share, &QAction::triggered, share, [owner, list, menu] {
+            // the menu is already closed: its row is where the "Enviar para" menu opens (below the button, above it when the row is at the bottom)
+            ExplorerContextMenu::popupSendToMenu(owner, list, menu->property("explorerRowAnchor").toPoint(), menu->property("explorerRowUp").toBool());
+        });
+    }
+    QAction* paste = nullptr;   // Colar in the row: only for ONE folder, and only while the clipboard holds files (never greyed, never a second row in the list)
+    if(menu->pasteAction() && files.size() == 1 && files.front()->isDir() && menu->pasteAction()->isEnabled() && clipboardHasFiles()) paste = menu->pasteAction();
+    QList<RowEntry> entries;
+    const auto add = [&](QAction* a, const char* id, const char* glyph, const QString& label, const QString& tip, bool accent, int cell, bool leave) {
+        if(a) entries << RowEntry{a, id, glyph, label, tip, accent, cell, leave};
+    };
+    add(cut, "menuCut", "cut", lCut, withShortcut(lCut, nativeKeys(QKeySequence::Cut)), true, T::kCtxCellWidth, menu->cutAction() != nullptr);
+    add(menu->copyAction(), "menuCopy", "copy", lCopy, withShortcut(lCopy, nativeKeys(QKeySequence::Copy)), true, T::kCtxCellWidth, true);
+    add(paste, "menuPaste", "paste", lPaste, withShortcut(lPaste, nativeKeys(QKeySequence::Paste)), true, T::kCtxCellWidth, true);
+    add(menu->renameAction(), "menuRename", "rename", lRename, withShortcut(lRename, QKeySequence(Qt::Key_F2).toString(QKeySequence::NativeText)), true, T::kCtxCellWidth, true);
+    add(share, "menuShare", "share", lShare, lShare, true, T::kCtxShareCellWidth, false);
+    add(menu->deleteAction(), "menuDelete", "delete", lDelete, withShortcut(lDelete, QStringLiteral("Delete")), false, T::kCtxCellWidth, true);
+    if(menu->pasteAction() && !paste) menu->removeAction(menu->pasteAction());   // not applicable: removed, not greyed
+    installModernContextMenu(menu, entries, popupPos);
+}
+
+void explorerStyleFolderMenu(Fm::FolderMenu* menu) { explorerStyleFolderMenu(menu, QPoint(INT_MIN, INT_MIN)); }
+
+void explorerStyleFolderMenu(Fm::FolderMenu* menu, const QPoint& popupPos) {
+    if(!menu || menu->property("explorerFileMenuStyled").toBool()) return;
+    menu->setProperty("explorerFileMenuStyled", true);
+    QAction* paste = menu->pasteAction();
+    QList<RowEntry> entries;
+    if(paste && paste->isEnabled() && clipboardHasFiles()) {
+        const QString lPaste = QCoreApplication::translate("PCManFM::MainWindow", "Colar");
+        entries << RowEntry{paste, "menuPaste", "paste", lPaste, withShortcut(lPaste, nativeKeys(QKeySequence::Paste)), true, ExplorerTokens::kCtxCellWidth, true};
+    }
+    else if(paste) menu->removeAction(paste);   // no files to paste: the row is gone, not greyed
+    installModernContextMenu(menu, entries, popupPos);
 }
 
 namespace {

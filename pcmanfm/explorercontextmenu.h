@@ -10,6 +10,7 @@
 
 class QAction;
 class QMenu;
+class QWidget;
 namespace Fm { class FileMenu; class FolderMenu; }
 
 namespace PCManFM {
@@ -132,6 +133,13 @@ void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString&
 
 // "Enviar para ▸" of the file menu for the given local items (null when there is no real target). Used by the navigation pane menu.
 QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files);
+// "Compartilhar" of the modern menu's icon row. Linux has no share sheet to call (no cloud/contacts integration is invented): the button opens the
+// SAME "Enviar para" menu as the classic layout (shortcut on the Desktop, copy to Documents / a mounted volume / a bookmark, compressed folder),
+// anchored at the button. It is offered only when that menu has at least one real destination: hasSendToTargets() is the cheap check (a Desktop or
+// Documents folder, or a bookmarked folder, exists); popupSendToMenu() builds the real menu when the button is pressed (owner = the view; the menu
+// deletes itself when it closes, the FileMenu that asked is already gone).
+bool hasSendToTargets();
+void popupSendToMenu(QWidget* owner, const Fm::FileInfoList& files, const QPoint& globalAnchor, bool upward);
 
 // Pure helpers (also used by the tests).
 QString windowsQuotedPaths(const QStringList& paths);        // "C:\a"\n"C:\b" analogue: "/a"\n"/b"

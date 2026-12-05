@@ -132,7 +132,7 @@ bool archiverCanCreate() {
 
 // Order and labels of the Windows "Enviar para" submenu (measured: dark-folder-hover-sendto.png): Desktop (criar atalho),
 // [Mail recipient, Bluetooth device: omitted], Documents, Compressed folder, drives. Bookmarks (our addition) come last.
-QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files, bool* hasCompress) {
+QMenu* buildSendToImpl(QWidget* parent, const std::function<QWidget*()>& dialogParent, const Fm::FileInfoList& files, bool* hasCompress) {
     struct Target { QString label; QString dir; bool shortcut = false; };
     QList<Target> targets;
     QSet<QString> seen;
@@ -150,14 +150,13 @@ QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files, bool* hasCompre
     sub->setObjectName(QStringLiteral("explorerSendToMenu"));
     Fm::FilePathList sources;
     for(const auto& f : files) sources.push_back(f->path());
-    QPointer<QMenu> guard(parent);
     const auto addTarget = [&](const Target& t) {
         const QString label = QString(t.label).replace(QLatin1Char('&'), QStringLiteral("&&"));
         if(t.shortcut)
-            sub->addAction(makeAction(sub, label, sub, [files, dir = t.dir, guard] { createShortcuts(guard ? guard->parentWidget() : nullptr, files, dir); }));
+            sub->addAction(makeAction(sub, label, sub, [files, dir = t.dir, dialogParent] { createShortcuts(dialogParent(), files, dir); }));
         else
-            sub->addAction(makeAction(sub, label, sub, [sources, dir = t.dir, guard] {
-                Fm::FileOperation::copyFiles(sources, Fm::FilePath::fromLocalPath(dir.toUtf8().constData()), guard ? guard->parentWidget() : nullptr);
+            sub->addAction(makeAction(sub, label, sub, [sources, dir = t.dir, dialogParent] {
+                Fm::FileOperation::copyFiles(sources, Fm::FilePath::fromLocalPath(dir.toUtf8().constData()), dialogParent());
             }));
     };
     for(const auto& t : targets) addTarget(t);
@@ -189,6 +188,11 @@ QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files, bool* hasCompre
     }
     if(sub->isEmpty()) { delete sub; return nullptr; }   // nothing real to send to: omit the entry instead of showing an empty submenu
     return sub;
+}
+// The classic layout and the navigation pane: the dialogs of a Send to action belong to the menu's parent, as long as that menu lives.
+QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files, bool* hasCompress) {
+    QPointer<QMenu> guard(parent);
+    return buildSendToImpl(parent, [guard]() -> QWidget* { return guard ? guard->parentWidget() : nullptr; }, files, hasCompress);
 }
 
 // Default text editor (g_app_info default for text/plain), for "Editar no editor de texto". Null when none is configured.
@@ -596,6 +600,28 @@ void applyClassicStyle(QMenu* menu) { applyStyle(menu); }
 bool popupCompositingAvailable() { return compositingAvailable(); }
 
 QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files) { return buildSendTo(parent, files, nullptr); }
+
+bool hasSendToTargets() {
+    // The same sources as buildSendTo(), without building anything: this runs on every right click of a file.
+    for(const auto loc : {QStandardPaths::DesktopLocation, QStandardPaths::DocumentsLocation}) {
+        const QString dir = QStandardPaths::writableLocation(loc);
+        if(!dir.isEmpty() && QFileInfo(dir).isDir()) return true;
+    }
+    for(const auto& item : Fm::Bookmarks::globalInstance()->items()) {
+        const QString dir = nativePath(item->path());
+        if(!dir.isEmpty() && QFileInfo(dir).isDir()) return true;
+    }
+    return false;
+}
+
+void popupSendToMenu(QWidget* owner, const Fm::FileInfoList& files, const QPoint& globalAnchor, bool upward) {
+    QPointer<QWidget> keep(owner);
+    QMenu* sub = buildSendToImpl(owner, [keep]() -> QWidget* { return keep.data(); }, files, nullptr);
+    if(!sub) return;   // the destinations went away between the right click and the press
+    sub->setAttribute(Qt::WA_DeleteOnClose);
+    ExplorerAnimation::styleMenu(sub);
+    sub->popup(upward ? globalAnchor - QPoint(0, sub->sizeHint().height()) : globalAnchor);
+}
 
 bool classicEnabled() {
     auto* app = qobject_cast<Application*>(QCoreApplication::instance());

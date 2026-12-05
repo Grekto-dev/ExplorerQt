@@ -4,7 +4,7 @@
 #include <QString>
 #include <QPoint>
 
-namespace Fm { class FileMenu; }
+namespace Fm { class FileMenu; class FolderMenu; }
 
 namespace PCManFM {
 // Chrome stylesheet (tab strip, address row, command bar, menus, tooltips) for the given/current colour scheme.
@@ -19,6 +19,13 @@ bool explorerInstallFonts();
 // `popupPos` (optional) overrides QCursor::pos() as the place the menu opens at (tests).
 void explorerStyleFileMenu(Fm::FileMenu* menu, const QPoint& popupPos);
 void explorerStyleFileMenu(Fm::FileMenu* menu);
+// Background menu of a folder (modern layout): no icon row, except a single "Colar" button when the clipboard holds files.
+// The libfm Paste entry always leaves the list (it is the button or nothing: what does not apply is removed, not greyed).
+void explorerStyleFolderMenu(Fm::FolderMenu* menu, const QPoint& popupPos);
+void explorerStyleFolderMenu(Fm::FolderMenu* menu);
+// The next explorerStyleFileMenu()/explorerStyleFolderMenu() call belongs to a menu opened with the keyboard (Menu key, Shift+F10):
+// the first button of the icon row takes the focus on show, as on Windows. View sets it around the context-menu event.
+void explorerSetKeyboardContextMenu(bool keyboard);
 // Address bar (Fm::PathBar): first segment becomes the Fluent computer glyph (icon only, name in the tooltip);
 // re-applied whenever the bar rebuilds its segments. Safe to call repeatedly on the same bar.
 void explorerPolishAddress(QWidget* pathBar);

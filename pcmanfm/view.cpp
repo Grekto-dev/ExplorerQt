@@ -19,6 +19,7 @@
 
 
 #include "view.h"
+#include <QContextMenuEvent>
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermenu.h>
 #include "application.h"
@@ -237,6 +238,14 @@ void View::updateEmptyLabel() {
 }
 
 bool View::event(QEvent* event) {
+    if(event->type() == QEvent::ContextMenu) {
+        // Menu key / Shift+F10 (not the right button): the first button of the icon row takes the focus when the menu opens (explorerSetKeyboardContextMenu).
+        // The menu is built and run inside this event, so the flag only has to outlive the call.
+        explorerSetKeyboardContextMenu(static_cast<QContextMenuEvent*>(event)->reason() == QContextMenuEvent::Keyboard);
+        const bool handled = Fm::FolderView::event(event);
+        explorerSetKeyboardContextMenu(false);
+        return handled;
+    }
     switch(event->type()) {   // the label's ink / text / size follow these (w28: they used to be picked up by the 200 ms timer)
     case QEvent::LanguageChange: case QEvent::FontChange: case QEvent::ApplicationFontChange: case QEvent::StyleChange:
         scheduleEmptyLabelUpdate();
@@ -704,6 +713,7 @@ void View::prepareFolderMenu(Fm::FolderMenu* menu) {
     else {
         ExplorerContextMenu::FolderMenuParts parts;
         parts.terminal = terminalAction;
+        explorerStyleFolderMenu(menu);   // no icon row, only Colar while the clipboard holds files; the libfm Paste row leaves the list
         ExplorerContextMenu::customizeModernFolderMenu(menu, parts, folder ? folder->path() : Fm::FilePath());
     }
 }

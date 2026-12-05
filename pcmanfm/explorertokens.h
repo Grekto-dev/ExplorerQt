@@ -59,6 +59,43 @@ inline constexpr Chrome kDark{
 
 inline constexpr const Chrome& chrome(bool dark) { return dark ? kDark : kLight; }
 
+// Modern context menus (file / folder / folder background): colours measured on the reference VM, dark and light, build 26300 at 96 dpi
+// (docs/fidelity/context-menu-modern-reference.md section 3.1). They are separate from Chrome::menu* on purpose: the dropdowns of the command
+// bar keep their older (light: partB) values, and the hover / pressed / focus states of the icon-row buttons are three different things here.
+// The light surface is acrylic (#f9f9f9..#fbfbfb), #fbfbfb is the value at the first list row.
+struct ContextMenu {
+    const char* surface;        // menu fill
+    const char* border;         // 1 px outline, radius 8
+    const char* divider;        // horizontal separators
+    const char* verticalDivider;   // between the icon-row cells
+    const char* text;           // rows and icon-row labels
+    const char* shortcut;       // right column of a row (Enter, Ctrl+Shift+C)
+    const char* disabled;       // disabled row text
+    const char* accent;         // icon-row glyphs of Recortar / Copiar / Colar / Renomear / Compartilhar
+    const char* rowHover;       // pill under the hovered row
+    const char* plateHover;     // plate under the hovered icon-row button
+    const char* platePressed;   // ... while pressed (darker than hover in dark, lighter in light)
+    const char* ring;           // 2 px keyboard focus ring (dark: not measured; the text colour is the best-known value)
+};
+inline constexpr ContextMenu kCtxLight{"#fbfbfb", "#ebebeb", "#ebebeb", "#ebebeb", "#1b1b1b", "#5f5f5f", "#a1a1a1", "#0078d4", "#f2f2f2", "#f1f1f1", "#f4f4f4", "#000000"};
+inline constexpr ContextMenu kCtxDark{"#2c2c2c", "#3b3b3b", "#3b3b3b", "#3d3d3d", "#ffffff", "#cfcfcf", "#787878", "#4cc2ff", "#383838", "#383838", "#343434", "#ffffff"};
+inline constexpr const ContextMenu& contextMenu(bool dark) { return dark ? kCtxDark : kCtxLight; }
+// Icon row geometry (px at 96 dpi, relative to the interior of the menu = outer box minus the 1 px border; measured, +-1).
+inline constexpr int kCtxRowHeight = 58;         // the row's own height; a 1 px divider follows (or precedes it, upside down) and 3 px of air
+inline constexpr int kCtxRowBlock = 58 + 1 + 3;  // row + divider + the 3 px gap to the first list cell
+inline constexpr int kCtxCellWidth = 64;         // one cell; 1 px vertical dividers sit between cells, the first cell starts 1 px in
+inline constexpr int kCtxShareCellWidth = 75;    // Compartilhar is wider because its label is (plate 67 instead of 56)
+inline constexpr int kCtxPlateInsetX = 4, kCtxPlateInsetY = 5;   // plate = cell minus 4 px left/right, 5 px top/bottom: 56 x 48
+inline constexpr int kCtxPlateRadius = 4;
+inline constexpr int kCtxGlyph = 16, kCtxGlyphTop = 12;          // glyph box top inside the row
+inline constexpr int kCtxLabelPx = 12, kCtxLabelBaseline = 47;   // label font px size, baseline y inside the row (cap height 8)
+inline constexpr int kCtxVDividerTop = 11, kCtxVDividerHeight = 36;
+inline constexpr int kCtxRingWidth = 52, kCtxRingThickness = 2;  // keyboard ring: 52 x 48, 2 px
+inline constexpr int kCtxDividerInset = 3;       // horizontal separators run from 3 px inside the border
+inline constexpr int kCtxListPadding = 3;        // the 3 px between border and first/last list cell when no icon row is on that side
+inline constexpr int kCtxIconShift = 10;         // QSS centres the icon in a column that grows with margin-left (box moves by half): icon box x 16..31
+inline constexpr int kCtxPillMargin = 5;         // pill / cell margin from the interior edge (6 px from the outer edge)
+
 // Geometry (px at 96 dpi, measured: heights_px in measurements.json).
 inline constexpr int kStripHeight = 38;    // tab/title strip, +1 divider
 inline constexpr int kAddressRowHeight = 48;
