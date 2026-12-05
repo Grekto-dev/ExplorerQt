@@ -1235,13 +1235,13 @@ Príklady: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Net
     </message>
     <message>
         <location filename="../application.cpp" line="193"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>Run PCManFM-Qt na pozadí</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>Run ExplorerQt na pozadí</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="196"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>Ukončiť PCManFM-Qt</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>Ukončiť ExplorerQt</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="199"/>

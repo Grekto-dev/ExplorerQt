@@ -21,6 +21,7 @@ Maintenance release: a settings bug that undid the "Use classic context menus" c
 ### Fixed
 
 - A second running instance of a profile no longer puts its old settings back when it saves, which undid choices such as unticking "Use classic context menus"; a save now writes only the keys the saving process changed ([context-menu-reference.md](docs/fidelity/context-menu-reference.md)).
+- The descriptions of `--daemon-mode` and `--quit` in `explorerqt --help` named PCManFM-Qt; they now name ExplorerQt, in every language that translates them (only the program name changed in the translations).
 
 ## [0.2.0] - 2026-12-04
 

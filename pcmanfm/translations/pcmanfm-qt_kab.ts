@@ -1142,13 +1142,13 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     </message>
     <message>
         <location filename="../application.cpp" line="190"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>Selkem PCManFM-Qt deg ugilal</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>Selkem ExplorerQt deg ugilal</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="193"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>Ffeɣ seg PCManFM-Qt</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>Ffeɣ seg ExplorerQt</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="196"/>

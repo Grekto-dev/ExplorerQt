@@ -1234,13 +1234,13 @@ Esimerkkejä: AudioVideo, Audio, Video, Development, Education, Game, Graphics, 
     </message>
     <message>
         <location filename="../application.cpp" line="193"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>Suorita PCManFM-Qt palveluna</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>Suorita ExplorerQt palveluna</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="196"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>Lopeta PCManFM-Qt</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>Lopeta ExplorerQt</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="199"/>

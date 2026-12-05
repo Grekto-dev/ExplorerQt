@@ -1283,13 +1283,13 @@ Esempi: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Networ
     </message>
     <message>
         <location filename="../application.cpp" line="193"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>Esegui PcManFM-qt come demone</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>Esegui ExplorerQt come demone</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="196"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>Esci da PcManFm-qt</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>Esci da ExplorerQt</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="211"/>

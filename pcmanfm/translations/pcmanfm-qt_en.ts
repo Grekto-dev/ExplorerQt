@@ -2795,12 +2795,12 @@ Do you still want to merge this folder</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Run PCManFM-Qt as a daemon</source>
+        <source>Run ExplorerQt as a daemon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Quit PCManFM-Qt</source>
+        <source>Quit ExplorerQt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

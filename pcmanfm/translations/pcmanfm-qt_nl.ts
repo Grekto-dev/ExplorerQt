@@ -1233,13 +1233,13 @@ Voorbeelden: AudioVideo;Audio;Video;Development;Education;Game;Graphics;Network;
     </message>
     <message>
         <location filename="../application.cpp" line="193"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>PCManFM-Qt uitvoeren als achtergronddienst</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>ExplorerQt uitvoeren als achtergronddienst</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="196"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>PCManFM-Qt afsluiten</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>ExplorerQt afsluiten</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="199"/>

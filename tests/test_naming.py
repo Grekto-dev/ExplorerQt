@@ -46,6 +46,24 @@ class Naming(unittest.TestCase):
         self.assertRegex(cmake, r'(?m)^set\(EXPLORERQT_VERSION "0\.2\.1"\)')
         self.assertNotIn('preview', re.search(r'(?m)^set\(EXPLORERQT_VERSION "[^"]*"\)', cmake).group(0))
 
+    def test_command_line_option_texts_name_this_application(self):
+        # The descriptions of --help come from tr() calls in application.cpp (and from the catalogues keyed on them):
+        # none may name the upstream program.
+        source = (ROOT / 'pcmanfm/application.cpp').read_text(encoding='utf-8')
+        body = source[source.index('bool Application::parseCommandLineArgs()'):]
+        body = body[:body.index('parser.process(')]
+        self.assertGreater(len(re.findall(r'tr\(\"', body)), 10)   # the option list was really found
+        self.assertNotRegex(body, r'(?i)pcmanfm')
+        self.assertIn('tr("Run ExplorerQt as a daemon")', body)
+        self.assertIn('tr("Quit ExplorerQt")', body)
+        for rel in ('pcmanfm/translations/pcmanfm-qt.ts', 'pcmanfm/translations/pcmanfm-qt_pt_BR.ts', 'pcmanfm/translations/pcmanfm-qt_ja.ts'):
+            with self.subTest(rel):
+                ts = (ROOT / rel).read_text(encoding='utf-8')
+                self.assertIn('<source>Run ExplorerQt as a daemon</source>', ts)
+                self.assertIn('<source>Quit ExplorerQt</source>', ts)
+                self.assertNotIn('<source>Run PCManFM-Qt as a daemon</source>', ts)
+                self.assertNotIn('<source>Quit PCManFM-Qt</source>', ts)
+
     def test_desktop_entries(self):
         for rel in ('packaging/explorerqt.desktop', 'packaging/explorerqt.desktop.in'):
             with self.subTest(rel):

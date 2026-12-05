@@ -1236,13 +1236,13 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     </message>
     <message>
         <location filename="../application.cpp" line="193"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>Εκτέλεση του PCManFM-Qt ως δαίμονα</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>Εκτέλεση του ExplorerQt ως δαίμονα</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="196"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>Έξοδος του PCManFM-Qt</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>Έξοδος του ExplorerQt</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="199"/>

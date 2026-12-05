@@ -1215,13 +1215,13 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     </message>
     <message>
         <location filename="../application.cpp" line="193"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>Exekutatu PCManFM-Qt deabru gisa</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>Exekutatu ExplorerQt deabru gisa</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="196"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>Irten PCManFM-Qt</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>Irten ExplorerQt</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="199"/>

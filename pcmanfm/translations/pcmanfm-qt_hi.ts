@@ -1234,13 +1234,13 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     </message>
     <message>
         <location filename="../application.cpp" line="193"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>PCManFM-Qt को डेमन के रूप में चलाएँ</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>ExplorerQt को डेमन के रूप में चलाएँ</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="196"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>PCManFM-Qt से बाहर आएं</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>ExplorerQt से बाहर आएं</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="199"/>

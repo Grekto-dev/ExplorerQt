@@ -2803,13 +2803,13 @@ Do you still want to merge this folder</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>Run PCManFM-Qt as a daemon</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>Run ExplorerQt as a daemon</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>Quit PCManFM-Qt</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>Quit ExplorerQt</translation>
     </message>
     <message>
         <location line="+3"/>

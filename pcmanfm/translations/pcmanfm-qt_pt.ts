@@ -1296,13 +1296,13 @@ Exemplos: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     </message>
     <message>
         <location filename="../application.cpp" line="193"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>Executar o PCManFM-Qt como um daemon</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>Executar o ExplorerQt como um daemon</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="196"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>Sair do PCManFM-Qt</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>Sair do ExplorerQt</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="211"/>

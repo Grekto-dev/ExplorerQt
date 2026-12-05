@@ -1234,13 +1234,13 @@ Primjeri: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     </message>
     <message>
         <location filename="../application.cpp" line="193"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>Pokreni PCManFM-Qt kao demona</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>Pokreni ExplorerQt kao demona</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="196"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>Zatvori PCManFM-Qt</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>Zatvori ExplorerQt</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="199"/>

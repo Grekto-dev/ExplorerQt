@@ -1234,13 +1234,13 @@ Ví dụ: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
     </message>
     <message>
         <location filename="../application.cpp" line="193"/>
-        <source>Run PCManFM-Qt as a daemon</source>
-        <translation>Chạy PCManFM-Qt dưới dạng tiến trình nền</translation>
+        <source>Run ExplorerQt as a daemon</source>
+        <translation>Chạy ExplorerQt dưới dạng tiến trình nền</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="196"/>
-        <source>Quit PCManFM-Qt</source>
-        <translation>Thoát PCManFM-Qt</translation>
+        <source>Quit ExplorerQt</source>
+        <translation>Thoát ExplorerQt</translation>
     </message>
     <message>
         <location filename="../application.cpp" line="199"/>

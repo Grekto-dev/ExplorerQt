@@ -15,10 +15,10 @@ BINARY = Path(os.environ.get('EXPLORER_BINARY', Path(__file__).resolve().parents
 
 
 class CommandLineSafety(unittest.TestCase):
-    def run_cli(self, arguments):
+    def run_cli(self, arguments, **extra_env):
         with tempfile.TemporaryDirectory(prefix='explorer-cli-') as config:
             env = dict(os.environ, QT_QPA_PLATFORM='offscreen', XDG_CONFIG_HOME=config,
-                       XDG_CACHE_HOME=str(Path(config)/'cache'), XDG_DATA_HOME=str(Path(config)/'data'))
+                       XDG_CACHE_HOME=str(Path(config)/'cache'), XDG_DATA_HOME=str(Path(config)/'data'), **extra_env)
             return subprocess.run([str(BINARY), *arguments], env=env, text=True,
                                   capture_output=True, timeout=10, check=False)
 
@@ -26,6 +26,13 @@ class CommandLineSafety(unittest.TestCase):
         result = self.run_cli(['--version'])
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.strip(), 'explorerqt 0.2.1')
+
+    def test_help_names_this_application_in_the_option_descriptions(self):
+        result = self.run_cli(['--help'], EXPLORERQT_LANG='en')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('Run ExplorerQt as a daemon', result.stdout)
+        self.assertIn('Quit ExplorerQt', result.stdout)
+        self.assertNotIn('PCManFM-Qt', result.stdout)
 
     def test_desktop_takeover_options_return_failure(self):
         for arguments in (['--desktop'], ['--desktop-off'], ['--desktop-pref','general'],
