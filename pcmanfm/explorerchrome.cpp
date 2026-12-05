@@ -1316,7 +1316,10 @@ void installModernContextMenu(QMenu* menu, const QList<RowEntry>& entries, const
             Q_UNUSED(row)
             menu->close(); act->trigger();
         });
-        row->addCell(b, e.cell); items << MenuBarKeys::Item{act, b};
+        // The cells are measured with the pt-BR labels (64 px, 75 for Compartilhar: the width follows the label there too); a language with longer labels
+        // widens its cell (2 px of air on each side of the text) instead of clipping the text at both ends.
+        QFont labelFont = b->font(); labelFont.setPixelSize(ExplorerTokens::kCtxLabelPx);
+        row->addCell(b, qMax(e.cell, QFontMetrics(labelFont).horizontalAdvance(e.label) + 4)); items << MenuBarKeys::Item{act, b};
     }
     menu->setMinimumWidth(qMax(menu->minimumWidth(), row->naturalWidth() + 2));
     auto* barAction = new QWidgetAction(menu); barAction->setDefaultWidget(row);

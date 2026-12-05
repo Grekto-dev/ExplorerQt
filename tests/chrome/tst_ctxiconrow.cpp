@@ -577,6 +577,42 @@ private Q_SLOTS:
         QCOMPARE(QString::fromUtf8(data->data(u"x-special/gnome-copied-files"_s)).startsWith(cut ? u"cut"_s : u"copy"_s), true);
     }
 
+    // Cells are 64 px (Compartilhar 75) as measured with the pt-BR labels; a language whose labels are longer must widen its cells (Windows does the same
+    // for Compartilhar), not clip the text: "Ausschneiden", "Переименовать", "Cambiar nombre" were cut at both ends.
+    void longLabelsWidenTheirCellInsteadOfBeingClipped() {
+        struct Longer : QTranslator {
+            QString translate(const char* context, const char* source, const char*, int) const override {
+                if(qstrcmp(context, "QObject") != 0) return QString();
+                static const QHash<QByteArray, QString> m{{"Recortar", u"Ausschneiden"_s}, {"Copiar", u"Копировать"_s}, {"Renomear", u"Переименовать"_s}, {"Compartilhar", u"Поделиться ссылкой"_s}, {"Excluir", u"Eliminar archivo"_s}};
+                return m.value(QByteArray(source));
+            }
+            bool isEmpty() const override { return false; }
+        } longer;
+        QApplication::installTranslator(&longer);
+        const auto remove = qScopeGuard([&] { QApplication::removeTranslator(&longer); });
+        QApplication::setPalette(lightPalette());
+        FileCase c; openFile(c, u"relatorio.txt"_s);
+        QMenu& menu = *c.menu;
+        park(menu);
+        const QImage im = grabOf(menu);
+        const QStringList order{u"menuCut"_s, u"menuCopy"_s, u"menuRename"_s, u"menuShare"_s, u"menuDelete"_s};
+        QCOMPARE(barNames(menu), order);
+        const QColor surface = im.pixelColor(menu.width() - 12, 100);
+        int previousRight = 0;
+        for(const QString& name : order) {
+            QToolButton* b = button(menu, name); QVERIFY(b);
+            QFont f = b->font(); f.setPixelSize(PCManFM::ExplorerTokens::kCtxLabelPx);
+            const int advance = QFontMetrics(f).horizontalAdvance(b->text());
+            QVERIFY2(advance <= b->width() - 2, qPrintable(u"%1: label %2 px in a %3 px cell"_s.arg(b->text()).arg(advance).arg(b->width())));
+            const QRect r(b->mapTo(&menu, QPoint()), b->size());
+            QVERIFY2(r.left() > previousRight, "cells must not overlap"); previousRight = r.right();
+            // the ink of the label stops before the edges of the cell: the first and last columns of the cell are still surface
+            for(const int x : {r.left(), r.right()}) for(int y = 39; y <= 50; ++y) QVERIFY2(near(im.pixelColor(x, y), surface, 6), qPrintable(u"%1: ink reaches the cell edge at x=%2,y=%3"_s.arg(b->text()).arg(x).arg(y)));
+        }
+        QVERIFY2(previousRight < menu.width() - 1, "the row must fit in the menu");
+        menu.close();
+    }
+
     // Colar of the row really pastes: into the folder under the pointer (file menu of one folder) and into the folder itself (background menu).
     void colarPastesIntoTheFolderAndTheBackground_data() { QTest::addColumn<bool>("cut"); QTest::addColumn<bool>("background"); QTest::newRow("copy-folder") << false << false; QTest::newRow("cut-folder") << true << false; QTest::newRow("copy-background") << false << true; }
     void colarPastesIntoTheFolderAndTheBackground() {
