@@ -30,6 +30,11 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 - **A second running ExplorerQt could undo a choice made in another, for example "Use classic context menus" in Folder Options.** Every process kept its own copy of the settings and wrote all of them when it saved, so a process that had loaded the old value (a second session, a window opened before the change) put it back when it saved or quit, and the next start read it again. Reproduced with two instances of one profile: the file went from `ClassicContextMenu=false` back to `true`. A save now writes only the keys that process changed since it last read or wrote the file, plus the keys the file lacks and the ones the loader normalised or migrated. [context-menu-reference.md](fidelity/context-menu-reference.md).
 - **`explorerqt --help` named the upstream program** in the descriptions of `--daemon-mode` and `--quit`; they now say ExplorerQt, in every language that translates them.
 
+### Tests and origin
+
+- **364 CTest entries** (310 in a Release configuration, which does not compile the test hooks), the same number as in 0.2.0: the tests of this release are new slots inside existing entries (item tip, settings writer, application icon, `--help`, naming).
+- **Origin of the code, measured again:** 69.1 % of the original PCManFM-Qt lines are still present and 83.0 % of today's application code (59,011 of 71,138 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+
 ## Known limitations
 
 Please read these before filing a bug. The limitations of [0.2.0](RELEASE_NOTES_0.2.0.md#known-limitations) and [0.1.0](RELEASE_NOTES_0.1.0.md) still apply unless this list says otherwise. The main ones:

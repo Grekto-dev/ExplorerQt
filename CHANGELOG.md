@@ -17,6 +17,7 @@ Maintenance release: a settings bug that undid the "Use classic context menus" c
 ### Changed
 
 - **The item tip starts with the complete file name when the label is cut with an ellipsis** (icon views and Details), wrapped to 399 px like the Windows File Explorer does; its other lines wrap at the same width. The label itself does not grow on selection or hover: the reference does not either ([icon-label-expand.md](docs/fidelity/icon-label-expand.md)).
+- **Tests and origin statistics:** 364 CTest entries (310 in a Release configuration); measured again for this release, 69.1 % of the original PCManFM-Qt lines are still present and 83.0 % of today's application code is new ([ORIGIN.md](docs/ORIGIN.md)).
 
 ### Fixed
 

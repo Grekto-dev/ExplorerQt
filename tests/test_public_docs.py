@@ -231,11 +231,19 @@ class PublicDocs(unittest.TestCase):
     def test_the_counts_quoted_by_the_release_documents_are_the_measured_ones(self):
         import json
         s = json.loads(text('docs/origin-stats.json'))
-        for rel in ('CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md'):
-            self.assertTrue(f"{s['ctest_entries']} CTest entries" in text(rel), f'{rel} must quote the measured number of CTest entries')
-        m = re.search(r'([\d.]+) % of the original PCManFM-Qt lines are still present', text('docs/RELEASE_NOTES_0.2.0.md'))
+        changelog = text('CHANGELOG.md')
+        current = changelog[changelog.index('## [0.2.1]'):changelog.index('## [0.2.0]')]   # the release the measurement belongs to
+        for rel, body in (('CHANGELOG.md [0.2.1]', current), ('docs/RELEASE_NOTES_0.2.1.md', text('docs/RELEASE_NOTES_0.2.1.md'))):
+            self.assertTrue(f"{s['ctest_entries']} CTest entries" in body, f'{rel} must quote the measured number of CTest entries')
+            m = re.search(r'([\d.]+) % of the original PCManFM-Qt lines are still present', body)
+            self.assertTrue(m, rel)
+            self.assertEqual(m.group(1), f"{s['pct_base_surviving']:.1f}", rel)
+        m = re.search(r"([\d.]+) % of today's application code \(([\d,]+) of ([\d,]+) lines\) was written after the fork", text('docs/RELEASE_NOTES_0.2.1.md'))
         self.assertTrue(m)
-        self.assertEqual(m.group(1), f"{s['pct_base_surviving']:.1f}")
+        self.assertEqual(m.groups(), (f"{s['pct_new_lines']:.1f}", f"{s['new_lines']:,}", f"{s['head_lines']:,}"))
+        m = re.search(r"\((\d+) in a Release configuration", text('docs/RELEASE_NOTES_0.2.1.md'))
+        self.assertTrue(m)
+        self.assertLess(int(m.group(1)), s['ctest_entries'])
 
     def test_the_publishing_audit_records_the_decisions(self):
         audit = text('docs/PUBLISHING_AUDIT.md')
