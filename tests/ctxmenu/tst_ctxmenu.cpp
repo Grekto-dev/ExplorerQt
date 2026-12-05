@@ -4,6 +4,7 @@
 #include "application.h"
 #include "explorercontextmenu.h"
 #include "explorericons.h"
+#include "explorerasyncsave.h"
 #include "explorerfolderoptions.h"
 #include "explorertokens.h"
 #include "mainwindow.h"
@@ -26,6 +27,7 @@
 #include <QMenu>
 #include <QPalette>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QScopeGuard>
 #include <QSettings>
 #include <QTabWidget>
@@ -75,6 +77,18 @@ QAction* findAny(QMenu* m, std::initializer_list<const char*> texts) {
     for(QAction* a : m->actions())
         for(const char* t : texts) if(plain(a->text()) == QString::fromUtf8(t)) return a;
     return nullptr;
+}
+// Raw text of the key in the settings file ("" when absent): the bytes on disk, not a QSettings view that shares one in-memory copy per path.
+static QString diskValue(const QString& file, const QString& group, const QString& key) {
+    QFile f(file);
+    if(!f.open(QIODevice::ReadOnly)) return QString();
+    QString current;
+    for(const QByteArray& raw : f.readAll().split('\n')) {
+        const QString line = QString::fromUtf8(raw).trimmed();
+        if(line.startsWith(QLatin1Char('['))) current = line.mid(1, line.size() - 2);
+        else if(current == group && line.startsWith(key + QLatin1Char('='))) return line.mid(key.size() + 1);
+    }
+    return QString();
 }
 }  // namespace
 
@@ -1162,6 +1176,125 @@ private Q_SLOTS:
         settings().setClassicContextMenu(false);
         settings().load(QStringLiteral("ctx-test"));
         QVERIFY(settings().classicContextMenu());
+    }
+
+    // Bug report: "unticking the classic menus has no effect". Every process keeps its OWN copy of the Settings and used to write ALL of it: a second
+    // instance (another D-Bus session, a stale window) that had read the file while the box was ticked put `ClassicContextMenu=true` back the next
+    // time it saved (debounced save, quit). The choice is applied and saved by the dialog, so what the file says afterwards must stay.
+    void untickingTheClassicMenuSurvivesAStaleSettingsWriter() {
+        const QString profile = QStringLiteral("ctx-test");
+        const QString file = settings().profileDir(profile) + QStringLiteral("/settings.conf");
+        const auto classicOnDisk = [&] { return diskValue(file, QStringLiteral("Behavior"), QStringLiteral("ClassicContextMenu")); };
+        settings().setClassicContextMenu(true);
+        QVERIFY(settings().save());
+        QCOMPARE(classicOnDisk(), QStringLiteral("true"));
+        Settings stale;   // the other process: it read the file while the box was ticked
+        QVERIFY(stale.load(profile));
+        QVERIFY(stale.classicContextMenu());
+        stale.setDetailsPaneWidth(417);   // ... and changed something of its own, which must still reach the file
+
+        MainWindow w1(path(root_->path()));
+        MainWindow w2(path(root_->path()));
+        w1.show(); w2.show();
+        showExplorerFolderOptions(&w1);
+        auto* dialog = w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
+        QVERIFY(dialog);
+        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
+        QVERIFY(box && box->isChecked());
+        auto* apply = dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Apply);
+        box->setChecked(false);
+        QVERIFY(apply->isEnabled());
+        QTest::mouseClick(apply, Qt::LeftButton);
+        QVERIFY(!settings().classicContextMenu());
+        QCOMPARE(classicOnDisk(), QStringLiteral("false"));   // (i) saved
+
+        // the stale process now saves: on the GUI thread (quit) and through the settings writer thread (debounce)
+        QVERIFY(stale.save());
+        QCOMPARE(classicOnDisk(), QStringLiteral("false"));   // (iii) not reverted
+        QCOMPARE(diskValue(file, QStringLiteral("Window"), QStringLiteral("DetailsPaneWidth")), QStringLiteral("417"));   // its own change did get there
+        {
+            ExplorerAsyncSave::waitIdle();
+            ExplorerAsyncSave::setEnabled(true);
+            const auto asyncOff = qScopeGuard([] { ExplorerAsyncSave::waitIdle(); ExplorerAsyncSave::setEnabled(false); });
+            stale.setDetailsPaneWidth(418);
+            QVERIFY(stale.saveDeferred());
+            ExplorerAsyncSave::waitIdle();
+        }
+        QCOMPARE(classicOnDisk(), QStringLiteral("false"));
+        QCOMPARE(diskValue(file, QStringLiteral("Window"), QStringLiteral("DetailsPaneWidth")), QStringLiteral("418"));
+        QVERIFY(settings().save());   // this process saving again (its quit) keeps it too
+        QCOMPARE(classicOnDisk(), QStringLiteral("false"));
+
+        // (ii) the next menu of EVERY open window is the Windows 11 one
+        for(MainWindow* win : {&w1, &w2})
+            rightClick(*win, QStringLiteral("Documentos"), [](QMenu* m) {
+                QVERIFY(m->objectName() != QLatin1String("explorerClassicMenu"));
+                QVERIFY(m->findChild<QWidget*>(QStringLiteral("explorerMenuActionBar")));
+            });
+        QVERIFY(!QTest::currentTestFailed());
+
+        // (iv) reopening the options shows the box unticked
+        QTest::mouseClick(dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        showExplorerFolderOptions(&w1);
+        dialog = w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
+        QVERIFY(dialog);
+        QVERIFY(!dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"))->isChecked());
+        QTest::keyClick(dialog, Qt::Key_Escape);
+        QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+    }
+
+    // The general rule behind the test above: a save writes the keys THIS process changed (plus the ones the file lacks), so the processes that
+    // share a profile cannot undo each other's choices; a save to another file still writes everything.
+    void settingsSaveOnlyWhatThisProcessChanged() {
+        const QString profile = QStringLiteral("ctx-test");
+        const QString file = settings().profileDir(profile) + QStringLiteral("/settings.conf");
+        const auto value = [&](const char* group, const char* key) { return diskValue(file, QString::fromLatin1(group), QString::fromLatin1(key)); };
+        QFile::remove(file);
+        Settings a, b;
+        QVERIFY(a.load(profile));
+        QVERIFY(b.load(profile));
+        QVERIFY(a.save());   // the first save of a profile has no file to respect: it writes every key
+        QCOMPARE(value("Behavior", "ClassicContextMenu"), QStringLiteral("false"));
+        QCOMPARE(value("Window", "DetailsPaneWidth"), QStringLiteral("302"));
+        QVERIFY(!value("Appearance", "Theme").isEmpty());
+
+        a.setClassicContextMenu(true);
+        a.setSingleClick(true);
+        QVERIFY(a.save());
+        b.setDetailsPaneWidth(417);
+        QVERIFY(b.save());   // b never touched the first two: they stay as a saved them
+        QCOMPARE(value("Behavior", "ClassicContextMenu"), QStringLiteral("true"));
+        QCOMPARE(value("Behavior", "SingleClick"), QStringLiteral("true"));
+        QCOMPARE(value("Window", "DetailsPaneWidth"), QStringLiteral("417"));
+        a.setSingleClick(false);
+        QVERIFY(a.save());   // a is stale about the width: it does not write it back
+        QCOMPARE(value("Window", "DetailsPaneWidth"), QStringLiteral("417"));
+        QCOMPARE(value("Behavior", "SingleClick"), QStringLiteral("false"));
+        b.setClassicContextMenu(true);   // b changes it, then changes it back: every change reaches the file
+        QVERIFY(b.save());
+        QCOMPARE(value("Behavior", "ClassicContextMenu"), QStringLiteral("true"));
+        b.setClassicContextMenu(false);
+        QVERIFY(b.save());
+        QCOMPARE(value("Behavior", "ClassicContextMenu"), QStringLiteral("false"));
+        a.setClassicContextMenu(true);   // restore what the "another name" check below expects of a
+
+        // a key that vanished from the file (hand edit, older version) comes back on the next save
+        QString text;
+        { QFile f(file); QVERIFY(f.open(QIODevice::ReadOnly)); text = QString::fromUtf8(f.readAll()); }
+        text.remove(QRegularExpression(QStringLiteral("^DetailsPaneWidth=.*\\n"), QRegularExpression::MultilineOption));
+        { QFile f(file); QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate)); f.write(text.toUtf8()); }
+        QVERIFY(value("Window", "DetailsPaneWidth").isEmpty());
+        QVERIFY(b.save());
+        QCOMPARE(value("Window", "DetailsPaneWidth"), QStringLiteral("417"));
+
+        // saving under another name is a copy of the whole state, not a patch of a file this process never read
+        const QString other = settings().profileDir(QStringLiteral("ctx-test-other")) + QStringLiteral("/settings.conf");
+        QFile::remove(other);
+        QVERIFY(a.save(QStringLiteral("ctx-test-other")));
+        QCOMPARE(diskValue(other, QStringLiteral("Behavior"), QStringLiteral("ClassicContextMenu")), QStringLiteral("true"));
+        QCOMPARE(diskValue(other, QStringLiteral("Window"), QStringLiteral("DetailsPaneWidth")), QStringLiteral("302"));
+        QFile::remove(other);
     }
 
 

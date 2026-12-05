@@ -23,7 +23,10 @@
 
 #include <QByteArray>
 #include "explorertheme.h"
+#include <QMap>
 #include <QObject>
+#include <QString>
+#include <QVariant>
 #include <functional>
 #include <memory>
 #include <libfm-qt6/folderview.h>
@@ -997,6 +1000,13 @@ public:
 private:
     bool loadFile(QString filePath);
     bool saveFile(QString filePath, bool deferSync = false);
+    // Every key this class persists, handed to `writer` (a ChangedKeysWriter, see settings.cpp). saveFile() runs it against the real file, loadFile() against
+    // a recording writer to learn what the loaded state looks like.
+    template<class Writer> void writeValues(Writer& writer);
+    // What this process last read from / wrote to `persistedFile_`, "Group/key" -> value: a save writes only the keys that differ from it, so a process
+    // that never touched a key cannot put its stale copy over what another process (a second instance) saved since.
+    QMap<QString, QVariant> persisted_;
+    QString persistedFile_;
 
     int toIconSize(int size, IconType type) const;
 
