@@ -6,14 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-### Fixed
+## [0.2.1] - 2026-12-05
 
-- Fixed: a second running instance of a profile no longer puts its old settings back when it saves, which undid choices such as unticking "Use classic context menus"; a save now writes only the keys the saving process changed.
+Maintenance release: a settings bug that undid the "Use classic context menus" choice, the item tip that shows the whole name of a cut label, and a new application icon (a folder with a penguin).
+
+### Added
+
+- **A new application icon:** a folder with a penguin replaces the folder with a blue arrow in the menu, launcher, taskbar, window, About page and file dialog; the packages install the same SVG. The window and the About page now use the icon that ships inside the program, not the folder of the icon theme.
 
 ### Changed
 
 - **The item tip starts with the complete file name when the label is cut with an ellipsis** (icon views and Details), wrapped to 399 px like the Windows File Explorer does; its other lines wrap at the same width. The label itself does not grow on selection or hover: the reference does not either ([icon-label-expand.md](docs/fidelity/icon-label-expand.md)).
-- **New application icon:** a folder with a penguin replaces the folder with a blue arrow in the menu, launcher, taskbar, window, About page and file dialog; the packages install the same SVG.
+
+### Fixed
+
+- A second running instance of a profile no longer puts its old settings back when it saves, which undid choices such as unticking "Use classic context menus"; a save now writes only the keys the saving process changed ([context-menu-reference.md](docs/fidelity/context-menu-reference.md)).
 
 ## [0.2.0] - 2026-12-04
 
@@ -101,5 +108,6 @@ First release. Forked from PCManFM-Qt 2.4.1 (see [docs/ORIGIN.md](docs/ORIGIN.md
 
 See [docs/RELEASE_NOTES_0.1.0.md](docs/RELEASE_NOTES_0.1.0.md).
 
+[0.2.1]: https://github.com/Grekto-dev/ExplorerQt/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Grekto-dev/ExplorerQt/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Grekto-dev/ExplorerQt/releases/tag/v0.1.0

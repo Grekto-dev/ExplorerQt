@@ -127,11 +127,13 @@ class PublicDocs(unittest.TestCase):
         changelog = text('CHANGELOG.md')
         self.assertRegex(changelog, r'(?m)^## \[0\.1\.0\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.2\.0\] - \d{4}-\d{2}-\d{2}$')
-        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.2\.0\]')   # an Unreleased section (empty or with its entries) right above the current release
+        self.assertRegex(changelog, r'(?m)^## \[0\.2\.1\] - \d{4}-\d{2}-\d{2}$')
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.2\.1\]')   # an Unreleased section (empty or with its entries) right above the current release
+        self.assertRegex(changelog, r'(?m)^## \[0\.2\.1\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.2\.0\]')   # and the current release right above the previous one
         for version in ('0.1.0', '0.2.0'):
             self.assertTrue((ROOT / f'docs/RELEASE_NOTES_{version}.md').is_file(), version)
         current = re.search(r'set\(EXPLORERQT_VERSION "([^"]+)"\)', text('CMakeLists.txt')).group(1)
-        self.assertEqual(current, '0.2.0')
+        self.assertEqual(current, '0.2.1')
         self.assertIn(f'## [{current}]', changelog)
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('README.md'))
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('docs/INSTALL.md'))
@@ -189,6 +191,15 @@ class PublicDocs(unittest.TestCase):
         for heading in ('## Download', '## What is new', '### Added', '### Changed', '### Fixed', '### Performance', '## Known limitations'):
             self.assertIn(heading, notes)
         self.assertIn('Released 2026-12-04', notes)
+
+    def test_the_0_2_1_changelog_entry_is_dated_and_organised_by_category(self):
+        changelog = text('CHANGELOG.md')
+        entry = changelog[changelog.index('## [0.2.1]'):changelog.index('## [0.2.0]')]
+        self.assertTrue(entry.startswith('## [0.2.1] - 2026-12-05\n\nMaintenance release: '))
+        for heading in ('### Added', '### Changed', '### Fixed'):
+            self.assertIn(heading, entry)
+        self.assertLess(entry.index('### Added'), entry.index('### Changed'))
+        self.assertLess(entry.index('### Changed'), entry.index('### Fixed'))
 
     def test_the_release_notes_point_to_the_checksum_file_of_the_release(self):
         # The package embeds the commit it was built from and the notes live in that commit, so the notes cannot quote the
