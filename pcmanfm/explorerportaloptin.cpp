@@ -404,39 +404,83 @@ QByteArray withFileChooser(const QByteArray& text, QString* error)
     return lines.join('\n');
 }
 
-QString codeText(const QString& code)
+namespace {
+
+// One sentence per code. `text` is the source key of the catalogues (pt-BR, the app's source language); `english` is the same sentence in English,
+// what the command line prints: explorerqt-portal loads no catalogue (it is QtCore + QtDBus only), and English is the default language of the app.
+// portal/tests/test_optin.py keeps `english` equal to the English catalogue.
+struct CodeText { const char* code; const char* text; const char* english; };
+
+const CodeText* findCodeText(const QString& code)
 {
-    static const struct { const char* code; const char* text; } kTexts[] = {
-        {"enabled", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal.")},
-        {"disabled", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Desativado: o arquivo de configuração voltou ao que era.")},
-        {"already-enabled", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Já estava ativado.")},
-        {"already-configured", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós.")},
-        {"not-enabled", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não estava ativado; nada a desfazer.")},
-        {"forgotten", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O registro do ExplorerQt foi apagado; o portals.conf não foi tocado.")},
-        {"files-not-installed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install.")},
-        {"modified-by-others", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget.")},
-        {"target-is-symlink", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo.")},
-        {"target-unreadable", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não foi possível ler o portals.conf.")},
-        {"target-too-large", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O portals.conf tem mais de 64 KiB; recusamos editá-lo.")},
-        {"config-dir-not-a-directory", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "~/.config/xdg-desktop-portal existe mas não é uma pasta.")},
-        {"file-chooser-none", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso.")},
-        {"no-record", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não há registro do ExplorerQt para esquecer.")},
-        {"stale-record", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado.")},
-        {"profile-updated", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.")},
-        {"invalid-profile", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Nome de perfil inválido (use só letras, números, _ e -).")},
-        {"busy", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Outro processo está ativando/desativando o portal agora; tente de novo.")},
-        {"backup-failed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado.")},
-        {"write-failed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não foi possível gravar o portals.conf; nada foi alterado.")},
-        {"state-write-failed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não foi possível gravar o registro do ExplorerQt; nada foi alterado.")},
-        {"state-corrupt", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf.")},
-        {"restore-failed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "A cópia de segurança não confere com o registro; o portals.conf não foi tocado.")},
+    static const CodeText kTexts[] = {
+        {"enabled", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Ativado: o diálogo do ExplorerQt será usado pelos apps que usam o portal depois do reinício do portal."),
+         "Enabled: the ExplorerQt dialog will be used by apps that use the portal after the portal restarts."},
+        {"disabled", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Desativado: o arquivo de configuração voltou ao que era."),
+         "Disabled: the configuration file is back to what it was."},
+        {"already-enabled", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Já estava ativado."),
+         "It was already enabled."},
+        {"already-configured", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O portals.conf já começa com explorerqt na linha do FileChooser (feito à mão); nada foi gravado, nada será desfeito por nós."),
+         "portals.conf already starts with explorerqt on the FileChooser line (done by hand); nothing was written, and we will not undo anything."},
+        {"not-enabled", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não estava ativado; nada a desfazer."),
+         "It was not enabled; nothing to undo."},
+        {"forgotten", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O registro do ExplorerQt foi apagado; o portals.conf não foi tocado."),
+         "The ExplorerQt record was deleted; portals.conf was not touched."},
+        {"files-not-installed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Os arquivos do sistema (.portal, .service e o executável do backend) não estão todos instalados: instale o pacote .deb ou rode scripts/portal-system-files.sh install."),
+         "Not all of the system files (.portal, .service and the backend executable) are installed: install the .deb package or run scripts/portal-system-files.sh install."},
+        {"modified-by-others", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O portals.conf foi alterado depois da nossa gravação; recusamos mexer nele. Revise-o à mão e, depois, use --forget."),
+         "portals.conf was changed after we wrote it; we refuse to touch it. Review it by hand and then use --forget."},
+        {"target-is-symlink", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O portals.conf é um link simbólico (gerenciado por outra ferramenta); recusamos substituí-lo."),
+         "portals.conf is a symbolic link (managed by another tool); we refuse to replace it."},
+        {"target-unreadable", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não foi possível ler o portals.conf."),
+         "portals.conf couldn't be read."},
+        {"target-too-large", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O portals.conf tem mais de 64 KiB; recusamos editá-lo."),
+         "portals.conf is larger than 64 KiB; we refuse to edit it."},
+        {"config-dir-not-a-directory", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "~/.config/xdg-desktop-portal existe mas não é uma pasta."),
+         "~/.config/xdg-desktop-portal exists but is not a folder."},
+        {"file-chooser-none", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "A configuração tem FileChooser=none (o usuário desligou o seletor de arquivos); recusamos mudar isso."),
+         "The configuration has FileChooser=none (the user turned the file chooser off); we refuse to change that."},
+        {"no-record", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não há registro do ExplorerQt para esquecer."),
+         "There is no ExplorerQt record to forget."},
+        {"stale-record", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O registro do ExplorerQt estava obsoleto (o arquivo já voltou ao que era) e foi apagado."),
+         "The ExplorerQt record was stale (the file had already gone back to what it was) and was deleted."},
+        {"profile-updated", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado."),
+         "The dialog of other applications now uses the given profile; portals.conf was not touched."},
+        {"invalid-profile", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Nome de perfil inválido (use só letras, números, _ e -)."),
+         "Invalid profile name (use only letters, digits, _ and -)."},
+        {"busy", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Outro processo está ativando/desativando o portal agora; tente de novo."),
+         "Another process is enabling/disabling the portal right now; try again."},
+        {"backup-failed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não foi possível gravar a cópia de segurança do portals.conf; nada foi alterado."),
+         "The backup copy of portals.conf couldn't be written; nothing was changed."},
+        {"write-failed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não foi possível gravar o portals.conf; nada foi alterado."),
+         "portals.conf couldn't be written; nothing was changed."},
+        {"state-write-failed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "Não foi possível gravar o registro do ExplorerQt; nada foi alterado."),
+         "The ExplorerQt record couldn't be written; nothing was changed."},
+        {"state-corrupt", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "O registro do ExplorerQt está ilegível; apague-o com --forget depois de conferir o portals.conf."),
+         "The ExplorerQt record is unreadable; delete it with --forget after checking portals.conf."},
+        {"restore-failed", QT_TRANSLATE_NOOP("ExplorerPortalOptIn", "A cópia de segurança não confere com o registro; o portals.conf não foi tocado."),
+         "The backup copy doesn't match the record; portals.conf was not touched."},
     };
-    for(const auto& t : kTexts) {
+    for(const CodeText& t : kTexts) {
         if(code == QLatin1String(t.code)) {
-            return QCoreApplication::translate("ExplorerPortalOptIn", t.text);
+            return &t;
         }
     }
-    return code;
+    return nullptr;
+}
+
+}  // namespace
+
+QString codeText(const QString& code)
+{
+    const CodeText* t = findCodeText(code);
+    return t ? QCoreApplication::translate("ExplorerPortalOptIn", t->text) : code;
+}
+
+QString codeTextEnglish(const QString& code)
+{
+    const CodeText* t = findCodeText(code);
+    return t ? QString::fromUtf8(t->english) : code;
 }
 
 Status status(const Dirs& d)

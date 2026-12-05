@@ -117,5 +117,8 @@ Result forget(const Dirs& dirs);
 // (file-chooser-none). `previous` of the line (or, without it, of `default=`) is kept after our name; none of them: `gtk;`.
 QByteArray withFileChooser(const QByteArray& text, QString* error);
 QString codeText(const QString& code);   // one plain sentence per code, for command line use; pt-BR source, translated through the "ExplorerPortalOptIn" catalogue when the process has one installed
+// The same sentence in English, whatever catalogue is installed: what the command line (explorerqt-portal) prints, since English is the default
+// language of the app and the command line has no translator. An unknown code is returned as it is.
+QString codeTextEnglish(const QString& code);
 
 }  // namespace ExplorerPortalOptIn

@@ -1,5 +1,6 @@
 # Tests of explorerqt-portal (docs/fidelity/file-dialog-portal.md): Python, own runners, private sessions only.
 #   portal-optin        opt-in (--status/--enable/--disable/--forget) in file sandboxes
+#   portal-cli-language the command line prints ENGLISH by default (any desktop locale) and its English table equals the English catalogue
 #   portal-system-files scripts/portal-system-files.sh and the data files of packaging/portal (--destdir / recording stub, never sudo)
 #   portal-session      COMPLETE private session (dbus-daemon, xdg-desktop-portal, fake reference backend, fake dialog; Gio client + zenity)
 #   portal-profile      the REAL backend (activated by the bus) + the REAL `explorerqt --file-dialog` child with SYNTHETIC Hayden icons: the dialog of another
@@ -15,6 +16,7 @@ set(_env "PORTAL_BIN=$<TARGET_FILE:explorerqt-portal>;PORTAL_BIN_NOHOOKS=$<TARGE
 set(_env_profile "PORTAL_BUILD_DIR=${CMAKE_BINARY_DIR};EXPLORERQT_BIN=$<TARGET_FILE:explorerqt>;FD_SYNTH_BIN=${CMAKE_BINARY_DIR}/tests/filedialog/fd_synth_icons;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 if(EXPLORER_TEST_HOOKS)
     add_test(NAME portal-optin COMMAND ${PORTAL_TEST_PYTHON} ${_t}/test_optin.py)
+    add_test(NAME portal-cli-language COMMAND ${PORTAL_TEST_PYTHON} ${_t}/test_cli_language.py)
     add_test(NAME portal-system-files COMMAND ${PORTAL_TEST_PYTHON} ${_t}/test_system_files.py)
     add_test(NAME portal-session COMMAND ${PORTAL_TEST_PYTHON} ${_t}/run_portal_tests.py test_session)
     add_test(NAME portal-mutation-nodelay COMMAND ${PORTAL_TEST_PYTHON} ${_t}/check_mutation.py nodelay
@@ -39,7 +41,7 @@ if(EXPLORER_TEST_HOOKS)
     set_tests_properties(portal-profile portal-mutation-noprofile-icons PROPERTIES ENVIRONMENT "${_env};${_env_profile}")
     set_tests_properties(portal-profile portal-mutation-noprofile portal-mutation-noprofile-icons PROPERTIES TIMEOUT 600 SKIP_RETURN_CODE 77 RUN_SERIAL TRUE)
     set_tests_properties(portal-mutation-noprofile PROPERTIES ENVIRONMENT "${_env}")
-    set_tests_properties(portal-optin portal-system-files portal-session portal-mutation-nodelay portal-mutation-nodelegate
+    set_tests_properties(portal-optin portal-cli-language portal-system-files portal-session portal-mutation-nodelay portal-mutation-nodelegate
         portal-mutation-nolimit portal-mutation-noclosekill PROPERTIES ENVIRONMENT "${_env}" TIMEOUT 600)
     set_tests_properties(portal-session portal-mutation-nodelay portal-mutation-nodelegate portal-mutation-nolimit portal-mutation-noclosekill
         PROPERTIES SKIP_RETURN_CODE 77 RUN_SERIAL TRUE)

@@ -7,6 +7,8 @@
 //   explorerqt-portal --enable | --disable | --forget [--json]
 //   explorerqt-portal --help | --version
 //
+// Every message is ENGLISH (the default language of the app): this program loads no catalogue. The sentences of the opt-in come from
+// OptIn::codeTextEnglish().
 // docs/fidelity/file-dialog-portal.md
 #include "portalservice.h"
 
@@ -47,17 +49,17 @@ const char* outcomeName(OptIn::Outcome o)
 
 void usage(QTextStream& out)
 {
-    out << "uso: explorerqt-portal [--backend]\n"
-           "     explorerqt-portal --status [--json]\n"
-           "     explorerqt-portal --enable | --disable | --forget [--json]\n"
+    out << "usage: explorerqt-portal [--backend]\n"
+           "       explorerqt-portal --status [--json]\n"
+           "       explorerqt-portal --enable | --disable | --forget [--json]\n"
            "\n"
-           "  --backend   executa o backend D-Bus do seletor de arquivos (é o que o .service faz; padrão sem argumentos)\n"
-           "  --status    mostra se a opção está ligada, quais arquivos de sistema existem e qual arquivo seria editado\n"
-           "  --enable    liga: grava só ~/.config/xdg-desktop-portal/[<desktop>-]portals.conf (com cópia de segurança do que já existia)\n"
-           "  --disable   desliga: devolve o arquivo ao que era (recusa se alguém o alterou depois de nós)\n"
-           "  --forget    apaga só o registro do ExplorerQt, sem tocar no portals.conf\n"
-           "  --json      saída para scripts\n"
-           "Nada é reiniciado: depois de --enable/--disable encerre a sessão ou rode  "
+           "  --backend   run the D-Bus backend of the file dialog (what the .service does; the default with no arguments)\n"
+           "  --status    show whether the option is on, which system files exist and which file would be edited\n"
+           "  --enable    turn on: writes only ~/.config/xdg-desktop-portal/[<desktop>-]portals.conf (backing up what was there)\n"
+           "  --disable   turn off: gives the file back as it was (refuses if someone changed it after us)\n"
+           "  --forget    delete only ExplorerQt's record, without touching portals.conf\n"
+           "  --json      output for scripts\n"
+           "Nothing is restarted: after --enable/--disable, log out and back in or run  "
         << OptIn::kRestartCommand << "\n";
 }
 
@@ -89,19 +91,19 @@ int runOptIn(const QString& action, bool json)
             out << QJsonDocument(o).toJson(QJsonDocument::Compact) << "\n";
             return 0;
         }
-        out << "estado: " << modeName(s.mode) << "\n";
-        out << "arquivos de sistema: " << (s.health.ok() ? "ok" : "INCOMPLETOS") << "  (.portal " << (s.health.portalFile ? "sim" : "NÃO")
-            << ", .service " << (s.health.serviceFile ? "sim" : "NÃO") << ", executável " << (s.health.backendExecutable ? "sim" : "NÃO") << ")\n";
-        out << "arquivo que o portal usa hoje: " << (s.effectiveConf.isEmpty() ? QStringLiteral("(nenhum)") : s.effectiveConf) << "\n";
-        out << "arquivo que seria editado: " << s.targetConf << "\n";
+        out << "state: " << modeName(s.mode) << "\n";
+        out << "system files: " << (s.health.ok() ? "ok" : "INCOMPLETE") << "  (.portal " << (s.health.portalFile ? "yes" : "NO")
+            << ", .service " << (s.health.serviceFile ? "yes" : "NO") << ", executable " << (s.health.backendExecutable ? "yes" : "NO") << ")\n";
+        out << "file the portal uses today: " << (s.effectiveConf.isEmpty() ? QStringLiteral("(none)") : s.effectiveConf) << "\n";
+        out << "file that would be edited: " << s.targetConf << "\n";
         if(s.mode == OptIn::Mode::Enabled && !s.health.ok()) {
-            out << "ATENÇÃO: ligado, mas os arquivos de sistema estão incompletos: desligue com --disable.\n";
+            out << "WARNING: enabled, but the system files are incomplete: turn it off with --disable.\n";
         }
         if(s.baseSourceChanged) {
-            out << "aviso: o arquivo do sistema de onde copiamos a configuração mudou desde então (desligue e ligue de novo para recopiar).\n";
+            out << "note: the system file the configuration was copied from has changed since (turn it off and on again to copy it again).\n";
         }
         if(!s.problem.isEmpty()) {
-            out << "problema: " << OptIn::codeText(s.problem) << "\n";
+            out << "problem: " << OptIn::codeTextEnglish(s.problem) << "\n";
         }
         return 0;
     }
@@ -122,14 +124,14 @@ int runOptIn(const QString& action, bool json)
         o.insert(QStringLiteral("restartNeeded"), r.restartNeeded);
         out << QJsonDocument(o).toJson(QJsonDocument::Compact) << "\n";
     } else {
-        out << OptIn::codeText(r.code) << "\n";
+        out << OptIn::codeTextEnglish(r.code) << "\n";
         if(!r.detail.isEmpty() && r.outcome != OptIn::Outcome::Done) {
             out << "  " << r.detail << "\n";
         }
         if(r.restartNeeded) {
-            out << "Para valer, o portal precisa reiniciar (ele só lê a configuração ao iniciar): encerre e inicie a sessão, ou rode\n"
+            out << "For this to take effect the portal must restart (it only reads the configuration at start-up): log out and back in, or run\n"
                 << "  " << OptIn::kRestartCommand << "\n"
-                << "(um diálogo de arquivo aberto naquele instante será fechado). Nada foi reiniciado por este programa.\n";
+                << "(a file dialog open at that moment will be closed). Nothing was restarted by this program.\n";
         }
     }
     return r.outcome == OptIn::Outcome::Done || r.outcome == OptIn::Outcome::NoChange ? 0 : 1;
@@ -159,7 +161,7 @@ int main(int argc, char** argv)
                   a == QLatin1String("--disable") || a == QLatin1String("--forget")) {
             action = a;
         } else {
-            err << "explorerqt-portal: argumento desconhecido: " << a << "\n";
+            err << "explorerqt-portal: unknown argument: " << a << "\n";
             usage(err);
             return 2;
         }
@@ -168,7 +170,7 @@ int main(int argc, char** argv)
         return runOptIn(action, json);
     }
     if(json) {
-        err << "explorerqt-portal: --json não se aplica ao backend\n";
+        err << "explorerqt-portal: --json does not apply to the backend\n";
         return 2;
     }
     PortalService service;
