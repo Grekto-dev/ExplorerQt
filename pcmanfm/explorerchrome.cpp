@@ -1125,8 +1125,11 @@ protected:
             p.setPen(QPen(ring_, t)); p.setBrush(Qt::NoBrush);
             p.drawRoundedRect(ring, T::kCtxPlateRadius - 1, T::kCtxPlateRadius - 1);
         }
+        // The glyph is rendered once per mode and device pixel ratio (the icon engines of the themes rasterise an SVG on every pixmap() call and a
+        // hover repaints the button): the menu lives for one popup, so the cache needs no invalidation.
         const QIcon::Mode mode = on ? QIcon::Normal : QIcon::Disabled;
-        const QPixmap glyph = icon().pixmap(QSize(T::kCtxGlyph, T::kCtxGlyph), devicePixelRatioF(), mode);
+        QPixmap& glyph = glyph_[on ? 0 : 1];
+        if(glyph.isNull() || glyph.devicePixelRatio() != devicePixelRatioF()) glyph = icon().pixmap(QSize(T::kCtxGlyph, T::kCtxGlyph), devicePixelRatioF(), mode);
         if(!glyph.isNull()) p.drawPixmap(QPointF((width() - T::kCtxGlyph) / 2, T::kCtxGlyphTop), glyph);
         QFont f = font(); f.setPixelSize(T::kCtxLabelPx);
         p.setFont(f); p.setPen(on ? text_ : disabled_);
@@ -1138,6 +1141,7 @@ protected:
 private:
     QColor plateHover_, platePressed_, ring_, text_, disabled_;
     QString label_, mnemonic_;
+    QPixmap glyph_[2];
 };
 
 // The row itself: 58 px of cells (left to right, fixed width, 1 px dividers between them) + the 1 px divider that closes it + 3 px of air; upside down

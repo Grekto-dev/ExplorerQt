@@ -11,6 +11,7 @@
 #include "explorercontextmenu.h"
 #include "exploreranimation.h"
 #include "explorertokens.h"
+#include "explorericons.h"
 #include <QtTest>
 #include <csignal>
 #include <QClipboard>
@@ -24,10 +25,13 @@
 #include <QWidgetAction>
 #include <QScreen>
 #include <QKeyEvent>
+#include <QElapsedTimer>
+#include <QHBoxLayout>
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermenu.h>
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/core/bookmarks.h>
 
 using namespace Qt::StringLiterals;
 
@@ -407,6 +411,65 @@ private Q_SLOTS:
         QVERIFY2(qAbs(icon.left() - box[0].toInt()) <= 1 && qAbs(icon.right() - box[1].toInt()) <= 1, qPrintable(u"icon box %1..%2"_s.arg(icon.left()).arg(icon.right())));
         QVERIFY2(qAbs(textLeft - lr[u"text_ink_left_x_rel"_s].toInt()) <= 2, qPrintable(u"text ink starts at %1, measured %2"_s.arg(textLeft).arg(lr[u"text_ink_left_x_rel"_s].toInt())));
         menu.close();
+    }
+
+    // ---- evidence for the visual comparison and the cost of the popup (only with the env switches; no assertion on the clock) ------------------
+    void rendersTheOtherMenusForTheVisualComparison_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void rendersTheOtherMenusForTheVisualComparison() {
+        if(shots_.isEmpty()) QSKIP("set CTXROW_SHOTS=<dir> to write the grabs");
+        QFETCH(bool, dark);
+        QApplication::setPalette(dark ? darkPalette() : lightPalette());
+        const QString tag = dark ? u"dark"_s : u"light"_s;
+        const auto render = [&](const Fm::FileInfoList& infos, const Fm::FilePath& parent, const QString& name, bool clip) {
+            setClipboardFiles(clip);
+            Fm::FileMenu menu(infos, infos.front(), parent);
+            PCManFM::explorerStyleFileMenu(&menu, QPoint(20, 10)); show(menu, QPoint(20, 10)); park(menu);
+            save(grabOf(menu), u"ctxrow-%1-%2"_s.arg(tag, name)); menu.close();
+        };
+        Fm::FilePath parent;
+        render(infosFor({u"Pasta"_s}, {true}, &parent), parent, u"folder"_s, false);
+        render(infosFor({u"Pasta"_s}, {true}, &parent), parent, u"folder-clip"_s, true);
+        render(infosFor({u"a.txt"_s, u"b.txt"_s}, {false, false}, &parent), parent, u"two-files"_s, false);
+        render(trashInfos(&parent), parent, u"bin-item"_s, false);
+        QApplication::setPalette(dark ? darkPalette() : lightPalette());
+        PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+        w.resize(900, 600); w.show(); QVERIFY(QTest::qWaitForWindowExposed(&w)); QTest::qWait(300);
+        QTRY_VERIFY(w.currentPage() && w.currentPage()->folderView() && w.currentPage()->folderView()->folderInfo());
+        setClipboardFiles(true);
+        Fm::FolderMenu menu(w.currentPage()->folderView());
+        PCManFM::explorerStyleFolderMenu(&menu, QPoint(20, 10)); show(menu, QPoint(20, 10)); park(menu);
+        save(grabOf(menu), u"ctxrow-%1-background-clip"_s.arg(tag)); menu.close();
+    }
+    void popupCost() {
+        if(qEnvironmentVariableIsEmpty("CTXROW_BENCH")) QSKIP("set CTXROW_BENCH=1 to time the popup");
+        QApplication::setPalette(lightPalette());
+        Fm::FilePath parent; const auto infos = infosFor({u"relatorio.txt"_s}, {false}, &parent);
+        const auto keepBookmarks = Fm::Bookmarks::globalInstance();   // a window holds it in the application; without an owner every call would re-read the file
+        const auto timeIt = [&](bool modern) {
+            QElapsedTimer t; qint64 total = 0, shown = 0;
+            for(int i = 0; i < 40; ++i) {
+                t.start();
+                Fm::FileMenu menu(infos, infos.front(), parent);
+                if(modern) PCManFM::explorerStyleFileMenu(&menu, QPoint(20, 10));
+                else {   // the previous implementation, as it was: the shared menu sheet + a toolbar-button QSS bar of four Expanding buttons with 20 px icons
+                    PCManFM::ExplorerAnimation::styleMenu(&menu);
+                    auto* bar = new QWidget(&menu); auto* row = new QHBoxLayout(bar); row->setContentsMargins(0, 0, 0, 0); row->setSpacing(0);
+                    bar->setStyleSheet(u"QToolButton { border:0; border-radius:4px; background:transparent; padding:6px 4px 4px 4px; color:#1b1b1b; }QToolButton:hover, QToolButton:focus { background:#f2f2f3; } QToolButton:pressed { background:#f2f2f3; } QToolButton:disabled { color:#a0a0a0; }"_s);
+                    for(const QString& n : {u"Recortar"_s, u"Copiar"_s, u"Renomear"_s, u"Excluir"_s}) {
+                        auto* b = new QToolButton(bar); b->setIcon(PCManFM::ExplorerIcons::icon(n == u"Recortar"_s ? u"cut"_s : n == u"Copiar"_s ? u"copy"_s : n == u"Renomear"_s ? u"rename"_s : u"delete"_s)); b->setText(n); b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon); b->setIconSize(QSize(20, 20)); b->setFixedHeight(52);
+                        b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed); row->addWidget(b);
+                    }
+                    auto* wa = new QWidgetAction(&menu); wa->setDefaultWidget(bar); menu.insertAction(menu.actions().first(), wa);
+                }
+                total += t.nsecsElapsed();
+                t.start(); menu.popup(QPoint(20, 10)); QCoreApplication::processEvents(); menu.close(); shown += t.nsecsElapsed();
+            }
+            return QPair<qint64, qint64>(total / 40 / 1000, shown / 40 / 1000);
+        };
+        timeIt(true); timeIt(false);   // warm up
+        QPair<qint64, qint64> a{0, 0}, b{0, 0};
+        for(int r = 0; r < 3; ++r) { const auto x = timeIt(true), y = timeIt(false); a.first += x.first; a.second += x.second; b.first += y.first; b.second += y.second; }
+        qInfo().noquote() << u"per menu in us (build + style | show + close): new %1 | %2, old %3 | %4"_s.arg(a.first / 3).arg(a.second / 3).arg(b.first / 3).arg(b.second / 3);
     }
 
     // ---- (d) the menu that opens upward: the row at the bottom, the divider above it ------------------------------------
