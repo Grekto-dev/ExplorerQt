@@ -4,6 +4,7 @@
 #include "mainwindow.h"
 #include "application.h"
 #include "tabpage.h"
+#include "explorerappicon.h"
 #include "explorericons.h"
 #include "explorerfolderoptions.h"
 #include "exploreranimation.h"
@@ -1767,14 +1768,13 @@ void MainWindow::applyExplorerTheme() {
     if(explorerSearch_) { syncSearchActions(explorerSearch_); explorerSearch_->update(); }
     applyExplorerNavStyle(ui.sidePane, ui.statusbar, dark);   // nav front
     if(ui.splitter) ui.splitter->setStyleSheet(QStringLiteral("QSplitter::handle { background:%1; width:1px; }").arg(explorerNavTokens(dark).splitter.name()));   // same rule as setupExplorerNav()
-    // The QIcon resolves lazily, but the window may have already published its old pixmaps.
-    setWindowIcon(icon("folder"));
+    // The window icon is the application's own and does not follow the icon theme (setupExplorerChrome): nothing to refresh here.
 }
 
 void MainWindow::setupExplorerChrome() {
     setWindowFlag(Qt::FramelessWindowHint); setContentsMargins(1,1,1,1); setMinimumSize(760,420);
     if(!explorerInstallFonts()) setFont(QFont(QStringLiteral("Noto Sans"),ExplorerTokens::kFontPointSize));   // Selawik 9 pt = application font when embedded
-    setWindowIcon(icon("folder"));
+    setWindowIcon(ExplorerAppIcon::icon());   // the taskbar / Alt+Tab picture: the app's icon, not the folder of the icon theme
     explorerDark_ = ExplorerAnimation::darkMode();
     explorerIconSet_ = ExplorerIcons::iconSetName();
     // QToolBar caches style-derived layout metrics at polish time.

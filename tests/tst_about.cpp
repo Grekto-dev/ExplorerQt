@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "application.h"
+#include "explorerappicon.h"
 #include "exploreraboutdialog.h"
 #include "explorerorigindata.h"
 #include "explorertheme.h"
@@ -14,9 +15,11 @@
 #include <QDir>
 #include <QFile>
 #include <QLabel>
+#include <QPainter>
 #include <QRegularExpression>
 #include <QScopeGuard>
 #include <QScreen>
+#include <QSvgRenderer>
 #include <QStandardPaths>
 #include <QTabBar>
 #include <QTabWidget>
@@ -75,6 +78,62 @@ Ink measure(const QImage& img) {
         if(c >= 3.0) r.inkPixels += it.value();
     }
     return r;
+}
+
+// The packaged application icon (packaging/icons/explorerqt.svg: the folder with the penguin) rendered straight by QtSvg at a device size: the reference
+// the window icon and the About logo are compared with. Nothing here goes through the app's own icon code.
+QImage packagedIcon(const QSize& size) {
+    QSvgRenderer renderer(QStringLiteral(EXPLORER_APP_ICON_SVG));
+    QImage image(size, QImage::Format_ARGB32_Premultiplied);
+    image.fill(Qt::transparent);
+    QPainter painter(&image);
+    renderer.render(&painter);
+    return image;
+}
+
+// Mean absolute difference per channel (0..255) of two pictures of the same size, over premultiplied ARGB.
+double meanDifference(const QImage& a, const QImage& b) {
+    const QImage x = a.convertToFormat(QImage::Format_ARGB32_Premultiplied), y = b.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+    if(x.size() != y.size()) return 1e9;
+    qint64 sum = 0;
+    for(int row = 0; row < x.height(); ++row) {
+        const uchar* p = x.constScanLine(row);
+        const uchar* q = y.constScanLine(row);
+        for(int i = 0; i < x.width() * 4; ++i) sum += qAbs(int(p[i]) - int(q[i]));
+    }
+    return double(sum) / (double(x.width()) * x.height() * 4);
+}
+
+// The artwork this icon replaced (a yellow folder with a blue disc and an arrow), kept here only as the negative control of the check above.
+QByteArray formerAppIconSvg() {
+    return QByteArray(
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\">\n"
+        "  <defs>\n"
+        "    <linearGradient id=\"back\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n"
+        "      <stop offset=\"0\" stop-color=\"#e0a82e\"/><stop offset=\"1\" stop-color=\"#c88a12\"/>\n"
+        "    </linearGradient>\n"
+        "    <linearGradient id=\"front\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n"
+        "      <stop offset=\"0\" stop-color=\"#ffd662\"/><stop offset=\"1\" stop-color=\"#f2b930\"/>\n"
+        "    </linearGradient>\n"
+        "  </defs>\n"
+        "  <path d=\"M24 56a14 14 0 0 1 14-14h58l22 24h98a14 14 0 0 1 14 14v112a14 14 0 0 1-14 14H38a14 14 0 0 1-14-14z\" fill=\"url(#back)\"/>\n"
+        "  <rect x=\"24\" y=\"92\" width=\"208\" height=\"122\" rx=\"14\" fill=\"url(#front)\"/>\n"
+        "  <rect x=\"44\" y=\"112\" width=\"70\" height=\"14\" rx=\"7\" fill=\"#fff\" opacity=\".55\"/>\n"
+        "  <circle cx=\"196\" cy=\"168\" r=\"26\" fill=\"#0f6cbd\"/>\n"
+        "  <path d=\"M184 168h24m-10-10 10 10-10 10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n"
+        "</svg>\n"
+        "\n");
+}
+
+// What distinguishes the new picture from the old one (a blue disc with an arrow on a yellow folder): the blue wing of the penguin, its white belly and
+// its dark body sit at fixed places of the 120 x 120 drawing. `image` is a square picture of the whole icon.
+bool looksLikeTheFolderWithThePenguin(const QImage& image, QString* why) {
+    const auto at = [&](double x, double y) { return image.pixelColor(int(x / 120.0 * image.width()), int(y / 120.0 * image.height())); };
+    const QColor wing = at(38, 79), belly = at(60, 92), body = at(60, 56), folder = at(20, 70);
+    const auto near = [](const QColor& c, int r, int g, int b, int tol) { return qAbs(c.red() - r) <= tol && qAbs(c.green() - g) <= tol && qAbs(c.blue() - b) <= tol; };
+    const bool ok = near(wing, 0x1B, 0x73, 0xB8, 40) && near(belly, 0xF4, 0xF4, 0xF4, 24) && body.lightness() < 90 && near(folder, 0xF5, 0xCC, 0x48, 40);
+    if(!ok && why) *why = QStringLiteral("wing %1 belly %2 body %3 folder %4").arg(wing.name(), belly.name(), body.name(), folder.name());
+    return ok;
 }
 
 class UrlSink : public QObject {
@@ -345,6 +404,70 @@ private Q_SLOTS:
                     for(const char* word : {"AI model", "native speakers", "modelo de IA", "inteligência artificial", "Translations other than", "Traduções"})
                         QVERIFY2(!t.contains(QLatin1String(word), Qt::CaseInsensitive), word);
                 }
+            });
+        }
+    }
+
+    // w62: the icon of the application is the folder with the penguin (packaging/icons/explorerqt.svg), compiled into the executable.
+    void theAppIconIsThePackagedArtwork() {
+        for(const int edge : {16, 32, 48, 256}) {
+            const QImage got = PCManFM::ExplorerAppIcon::icon().pixmap(QSize(edge, edge), 1.0).toImage();
+            QCOMPARE(got.size(), QSize(edge, edge));
+            const double diff = meanDifference(got, packagedIcon(QSize(edge, edge)));
+            QVERIFY2(diff < 1.5, qPrintable(u"edge %1: mean difference %2"_s.arg(edge).arg(diff)));
+        }
+        QString why;
+        QVERIFY2(looksLikeTheFolderWithThePenguin(PCManFM::ExplorerAppIcon::icon().pixmap(QSize(256, 256), 1.0).toImage(), &why), qPrintable(why));
+        // control: the check does tell the former artwork (folder with a blue disc and an arrow) from the new one
+        QSvgRenderer former(formerAppIconSvg());
+        QVERIFY(former.isValid());
+        QImage formerImage(256, 256, QImage::Format_ARGB32_Premultiplied);
+        formerImage.fill(Qt::transparent);
+        { QPainter painter(&formerImage); former.render(&painter); }
+        QVERIFY(!looksLikeTheFolderWithThePenguin(formerImage, nullptr));
+        // the file the packages install is the very resource the program draws (byte for byte)
+        QFile resource(PCManFM::ExplorerAppIcon::resourcePath()), packaged(QStringLiteral(EXPLORER_APP_ICON_SVG));
+        QVERIFY(resource.open(QIODevice::ReadOnly) && packaged.open(QIODevice::ReadOnly));
+        QCOMPARE(resource.readAll(), packaged.readAll());
+    }
+
+    void theWindowsOfTheAppCarryTheAppIconNotAFolder() {
+        QTemporaryDir directory;
+        QVERIFY(directory.isValid());
+        PCManFM::MainWindow window(Fm::FilePath::fromLocalPath(directory.path().toUtf8().constData()));
+        QDialog plain;   // every other top level (dialogs, the file dialog's title icon) inherits the application's icon
+        const QList<QPair<QString, QIcon>> icons = {{u"application"_s, QGuiApplication::windowIcon()}, {u"main window"_s, window.windowIcon()},
+                                                   {u"plain dialog"_s, plain.windowIcon()}};
+        for(const auto& [what, icon] : icons) {
+            QVERIFY2(!icon.isNull(), qPrintable(what));
+            for(const int edge : {16, 32, 48, 256}) {
+                const QImage got = icon.pixmap(QSize(edge, edge), 1.0).toImage();
+                const double diff = meanDifference(got, packagedIcon(QSize(edge, edge)));
+                QVERIFY2(diff < 1.5, qPrintable(u"%1 at %2 px: mean difference %3"_s.arg(what).arg(edge).arg(diff)));
+            }
+            QString why;
+            QVERIFY2(looksLikeTheFolderWithThePenguin(icon.pixmap(QSize(256, 256), 1.0).toImage(), &why), qPrintable(what + u": "_s + why));
+        }
+        // it does not follow the icon theme (the Fluent / Windows folder is what a view draws, not what a window is)
+        for(const bool dark : {true, false}) {
+            setScheme(dark);
+            QVERIFY(meanDifference(window.windowIcon().pixmap(QSize(48, 48), 1.0).toImage(), packagedIcon(QSize(48, 48))) < 1.5);
+        }
+    }
+
+    void theAboutPageShowsTheAppIcon() {
+        for(const bool dark : {false, true}) {
+            setScheme(dark);
+            inspectAbout([dark](ExplorerAboutDialog* d) {
+                auto* logo = d->findChild<QLabel*>(u"aboutIcon"_s);
+                QVERIFY(logo);
+                QTRY_VERIFY(!logo->pixmap().isNull());
+                const QImage got = logo->pixmap().toImage();
+                QCOMPARE(got.width(), got.height());
+                const double diff = meanDifference(got, packagedIcon(got.size()));
+                QVERIFY2(diff < 1.5, qPrintable(u"%1: mean difference %2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(diff)));
+                QString why;
+                QVERIFY2(looksLikeTheFolderWithThePenguin(got, &why), qPrintable(why));
             });
         }
     }
