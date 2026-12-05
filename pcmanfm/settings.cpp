@@ -349,6 +349,25 @@ private:
     QStringList groups_;
     QMap<QString, QVariant> current_;
 };
+
+// Does the value read back from the file (a QString or QStringList, whatever the type that was written) say what `memory` holds? Only the plain types are
+// compared; for the others (sizes, lists) the loader keeps the file's value as it is.
+bool sameAsOnDisk(const QVariant& onDisk, const QVariant& memory) {
+    switch(memory.typeId()) {
+    case QMetaType::Bool:
+        return onDisk.toString() == (memory.toBool() ? QLatin1String("true") : QLatin1String("false"));
+    case QMetaType::Int:
+    case QMetaType::UInt:
+    case QMetaType::LongLong:
+    case QMetaType::ULongLong:
+    case QMetaType::QString:
+        return onDisk.toString() == memory.toString();
+    case QMetaType::QStringList:
+        return onDisk.toStringList() == memory.toStringList();
+    default:
+        return true;
+    }
+}
 }  // namespace
 
 bool Settings::load(QString profile) {
@@ -530,9 +549,11 @@ bool Settings::loadFile(QString filePath) {
     // One-time migration of the PCManFM defaults this fork changed (saveFile always writes every key, so existing profiles
     // carry the OLD defaults): only when the profile predates the marker AND the value is still EXACTLY the old default
     // (256,144,120,80,180,180,100,100 / 128); anything the user set differently is kept. saveFile() writes the marker.
+    QStringList migratedKeys;   // the file still holds the old value: the next save must write the new one (see persisted_)
     if(settings.value(QStringLiteral("ExplorerDefaultsVersion"), 0).toInt() < 2) {
         if(thumbnailIconSize_ == 128) {
             thumbnailIconSize_ = 96;
+            migratedKeys << QStringLiteral("FolderView/ThumbnailIconSize");
         }
         const QList<int> oldWidths{256, 144, 120, 80, 180, 180, 100, 100};
         QList<int> cur;
@@ -544,6 +565,7 @@ bool Settings::loadFile(QString filePath) {
         }
         if(ok && cur == oldWidths) {
             customColumnWidths_ = QVariantList{258,144,120,80,180,180,100,100};
+            migratedKeys << QStringLiteral("FolderView/CustomColumnWidths");
         }
     }
     hiddenColumns_ = settings.value(QStringLiteral("HiddenColumns"), QVariantList{
@@ -600,6 +622,16 @@ bool Settings::loadFile(QString filePath) {
     ChangedKeysWriter loaded;
     writeValues(loaded);
     persisted_ = loaded.current();
+    for(const QString& key : std::as_const(migratedKeys)) {
+        persisted_.remove(key);
+    }
+    // A value the loader normalised (clamped size, unknown theme name read as the default, "Windows" in another case, ...) is not what the file says:
+    // it is ours to write at the next save, as it always was.
+    const QSettings onDisk(filePath, QSettings::IniFormat);
+    for(auto it = persisted_.begin(); it != persisted_.end();) {
+        if(onDisk.contains(it.key()) && !sameAsOnDisk(onDisk.value(it.key()), it.value())) it = persisted_.erase(it);
+        else ++it;
+    }
     persistedFile_ = filePath;
     return true;
 }
