@@ -31,9 +31,9 @@ HINTS = {
                                    "scripts/portal-system-files.sh, libexec/explorerqt-portal, 'ExplorerQt'). Some messages are the text of a confirmation window "
                                    "or a status line (Installed / Installing / Failed / Done / Canceled) of the buttons 'Install system files' / 'Remove system files': plain, short, "
                                    "friendly words; '%1' is replaced by the program (a path, a message or an exit code); keep the 'Turn on' button name consistent with the other messages of this page. "
-                                   "The quoted lines \"# ExplorerQt: instalar arquivos do portal\" / \"# ExplorerQt: remover arquivos do portal\" are the literal first line of a system "
+                                   "The quoted lines \"# ExplorerQt: install the portal files\" / \"# ExplorerQt: remove the portal files\" are the literal first line of a system "
                                    "script: copy them exactly as they are (do NOT translate them).",
-    "ExplorerPortalOptIn": "Sentence printed by the command line of the portal opt-in (plain text). Keep file names, options (--forget) and paths untranslated.",
+    "ExplorerPortalOptIn": "Sentence of the portal opt-in (plain text; the command line itself prints the English one). Keep file names, options (--forget) and paths untranslated.",
     "PCManFM::PreferencesDialog": "Label of an item in the list of pages of Preferences (short).",
 }
 

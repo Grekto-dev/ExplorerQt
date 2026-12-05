@@ -50,7 +50,7 @@ Exec=)TXT"
 //     (-m 0644 -o root -g root; install replaces a link at the destination, it does not write through it).
 // Status of every command is checked (`set -e` is not used: it ignores what sits inside `if`); grep exit 2 is an error, not "no match".
 const char kInstallScript[] =
-    R"SH(# ExplorerQt: instalar arquivos do portal
+    R"SH(# ExplorerQt: install the portal files
 LC_ALL=C; export LC_ALL
 set -u
 umask 077
@@ -90,7 +90,7 @@ exit 0
 // Constant too, no arguments. For EACH of the two fixed paths root itself checks: not a link, a regular file, our marker, not listed by the
 // package. Only if both pass (an absent one is skipped) it removes them; otherwise exit 3 and nothing is removed.
 const char kRemoveScript[] =
-    R"SH(# ExplorerQt: remover arquivos do portal
+    R"SH(# ExplorerQt: remove the portal files
 LC_ALL=C; export LC_ALL
 set -u
 umask 077

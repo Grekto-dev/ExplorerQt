@@ -173,7 +173,7 @@ class OptInTests(unittest.TestCase):
         p = b.run('--enable')
         self.assertEqual(p.returncode, 0)
         self.assertIn('systemctl --user restart xdg-desktop-portal', p.stdout)
-        self.assertIn('Nada foi reiniciado', p.stdout)
+        self.assertIn('Nothing was restarted', p.stdout)
 
     # --- a conf the user already had ---------------------------------------------------------------------------------------------------
     def test_preexisting_user_conf_is_backed_up_edited_in_place_and_restored_byte_for_byte(self):
@@ -374,7 +374,7 @@ class OptInTests(unittest.TestCase):
         b.js('--enable')
         os.remove(b.exe)
         p = b.run('--status')
-        self.assertIn('INCOMPLETOS', p.stdout)
+        self.assertIn('INCOMPLETE', p.stdout)
         self.assertIn('--disable', p.stdout)
         # and the user can still turn it off
         self.assertEqual(b.js('--disable')[1]['code'], 'disabled')
