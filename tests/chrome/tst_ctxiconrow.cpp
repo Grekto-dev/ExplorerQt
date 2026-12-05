@@ -14,6 +14,7 @@
 #include "explorericons.h"
 #include <QtTest>
 #include <csignal>
+#include <unistd.h>
 #include <QClipboard>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -178,7 +179,33 @@ private Q_SLOTS:
         QCOMPARE(barNames(menu), expected);
         for(auto* b : barOf(menu)->findChildren<QToolButton*>()) QVERIFY2(b->isEnabled() || trash, qPrintable(b->objectName() + u" is greyed: a button that does not apply must be removed"_s));
         if(menu.pasteAction()) QCOMPARE(menu.actions().count(menu.pasteAction()), 0);   // Colar is in the row or nowhere: never a second row in the list
+        // the actions drawn as buttons are not rows of the list as well (a duplicated "Renomear" survived a mutation of the earlier version of this test)
+        for(QAction* a : {menu.cutAction(), menu.copyAction(), menu.renameAction(), menu.deleteAction()}) if(a && !trash) QVERIFY2(menu.actions().count(a) == 0, qPrintable(a->text() + u" is both a button and a row"_s));
         menu.close();
+    }
+    // Measured on read-only media: a folder there has only Copiar, a file Copiar + Compartilhar (what does not apply is removed, never greyed).
+    void aReadOnlyFolderLeavesOnlyWhatStillApplies() {
+        if(geteuid() == 0) QSKIP("root can write everywhere");
+        const QString ro = dir_.path() + u"/somente-leitura"_s;
+        QDir().mkpath(ro + u"/Pasta"_s); { QFile f(ro + u"/arquivo.txt"_s); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
+        QFile::setPermissions(ro, QFileDevice::ReadOwner | QFileDevice::ExeOwner);
+        const auto restore = qScopeGuard([&] { QFile::setPermissions(ro, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner); });
+        const auto infoOf = [](const QString& full) {
+            const Fm::FilePath path = Fm::FilePath::fromLocalPath(full.toUtf8().constData());
+            GFileInfo* gi = g_file_query_info(path.gfile().get(), "*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+            Fm::FileInfoList infos; infos.push_back(std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path, path.parent())); return infos;
+        };
+        for(const bool folder : {true, false}) {
+            const auto infos = infoOf(ro + (folder ? u"/Pasta"_s : u"/arquivo.txt"_s));
+            QVERIFY2(!infos.front()->isDeletable(), "the fixture must be read-only for libfm");
+            Fm::FileMenu menu(infos, infos.front(), infos.front()->path().parent());
+            PCManFM::explorerStyleFileMenu(&menu, QPoint(20, 10));
+            show(menu, QPoint(20, 10));
+            const QStringList want = folder ? QStringList{u"menuCopy"_s} : QStringList{u"menuCopy"_s, u"menuShare"_s};
+            QCOMPARE(barNames(menu), want);
+            for(QAction* a : {menu.cutAction(), menu.renameAction(), menu.deleteAction()}) QCOMPARE(menu.actions().count(a), 0);
+            menu.close();
+        }
     }
     void aFolderBackgroundHasNoRowWithoutClipboardAndOnlyColarWithFiles() {
         QApplication::setPalette(lightPalette());

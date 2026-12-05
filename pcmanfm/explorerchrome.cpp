@@ -1393,7 +1393,11 @@ void explorerStyleFileMenu(Fm::FileMenu* menu, const QPoint& popupPos) {
     if(menu->pasteAction() && files.size() == 1 && files.front()->isDir() && menu->pasteAction()->isEnabled() && clipboardHasFiles()) paste = menu->pasteAction();
     QList<RowEntry> entries;
     const auto add = [&](QAction* a, const char* id, const char* glyph, const QString& label, const QString& tip, bool accent, int cell, bool leave, const char* menuSlot = nullptr) {
-        if(a) entries << RowEntry{a, id, glyph, label, tip, accent, cell, leave, menuSlot};
+        if(!a) return;
+        // An action that does not apply to this item (libfm disables Cut / Rename / Delete in a read-only folder, Copy of an unreadable file) has no
+        // button: measured, a folder on read-only media has only Copiar and a file there Copiar + Compartilhar; "removed, never greyed".
+        if(!a->isEnabled()) { if(leave) menu->removeAction(a); return; }
+        entries << RowEntry{a, id, glyph, label, tip, accent, cell, leave, menuSlot};
     };
     // Rename and Delete are wired to other receivers by View (inline edit, the app's own confirmation), which survive the removal from the list
     add(cut, "menuCut", "cut", lCut, withShortcut(lCut, nativeKeys(QKeySequence::Cut)), true, T::kCtxCellWidth, menu->cutAction() != nullptr, "onCutTriggered");
