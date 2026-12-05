@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- Unticking "Use classic context menus" in a second running ExplorerQt of the same profile now reaches the other one at once: its next context menu and its Folder Options read the saved choice (one `stat()` of the settings file per popup) instead of keeping the value loaded at start-up until a restart ([context-menu-reference.md](docs/fidelity/context-menu-reference.md)).
+
 ## [0.2.1] - 2026-12-05
 
 Maintenance release: a settings bug that undid the "Use classic context menus" choice, the item tip that shows the whole name of a cut label, and a new application icon (a folder with a penguin). The [release notes](docs/RELEASE_NOTES_0.2.1.md) list what is known not to work.
