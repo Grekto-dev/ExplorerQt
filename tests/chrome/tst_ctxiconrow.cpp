@@ -681,6 +681,25 @@ private Q_SLOTS:
         QCOMPARE(QFileInfo::exists(file), !cut);
     }
 
+    // Right to left: the row is mirrored (Recortar at the right edge, Excluir at the left one) and Left walks forward, as every row of buttons does.
+    void rightToLeftMirrorsTheRowAndTheArrows() {
+        QApplication::setLayoutDirection(Qt::RightToLeft);
+        const auto ltr = qScopeGuard([] { QApplication::setLayoutDirection(Qt::LeftToRight); });
+        FileCase c; openFile(c, u"rtl.txt"_s);
+        QMenu& menu = *c.menu;
+        QToolButton* cut = button(menu, u"menuCut"_s); QToolButton* copy = button(menu, u"menuCopy"_s); QToolButton* del = button(menu, u"menuDelete"_s);
+        QVERIFY(cut && copy && del);
+        QCOMPARE(menu.layoutDirection(), Qt::RightToLeft);
+        QVERIFY2(cut->mapTo(&menu, QPoint()).x() > copy->mapTo(&menu, QPoint()).x() && copy->mapTo(&menu, QPoint()).x() > del->mapTo(&menu, QPoint()).x(), "the row must run right to left");
+        QVERIFY2(cut->mapTo(&menu, QPoint()).x() + cut->width() >= menu.width() - 3, "Recortar sits at the right edge");
+        cut->setFocus(Qt::TabFocusReason); QTest::qWait(30);
+        QTest::keyClick(cut, Qt::Key_Left); QTest::qWait(30);
+        QVERIFY2(copy->hasFocus(), "Left walks on to the next button in a right-to-left row");
+        QTest::keyClick(copy, Qt::Key_Right); QTest::qWait(30);
+        QVERIFY(cut->hasFocus());
+        menu.close();
+    }
+
     // ---- Compartilhar: the "Enviar para" menu of the classic layout, only when it has a real target ----------------------
     void shareOpensTheSendToMenuAnchoredAtTheButton() {
         FileCase c; openFile(c, u"relatorio.txt"_s);
