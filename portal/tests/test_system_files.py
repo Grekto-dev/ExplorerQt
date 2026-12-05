@@ -57,22 +57,45 @@ class SystemFiles(unittest.TestCase):
     def test_the_plan_is_printed_and_a_no_changes_nothing(self):
         p = self.run_script('install', '--destdir', self.dest, '--prefix', self.prefix, inp='n\n')
         self.assertEqual(p.returncode, 1)
-        self.assertIn('O que será feito', p.stdout)
+        self.assertIn('What will be done', p.stdout)
         self.assertIn(os.path.join(self.dest, PORTAL), p.stdout)
-        self.assertIn('NÃO ligam nada', p.stdout)
+        self.assertIn('do NOT turn anything on', p.stdout)
         self.assertEqual(self.files(), [])
+
+    def test_the_question_is_in_english_and_only_y_proceeds(self):
+        self.assertIn("read -r -p 'Continue? [y/N] '", rd(SCRIPT))   # read -p only shows the prompt on a terminal: check the source
+        for answer, writes in (('y\n', True), ('Y\n', True), ('yes\n', True), ('n\n', False), ('\n', False), ('s\n', False), ('', False)):
+            p = self.run_script('install', '--destdir', self.dest, '--prefix', self.prefix, inp=answer)
+            self.assertEqual(p.returncode, 0 if writes else 1, (answer, p.stdout, p.stderr))
+            self.assertEqual(len(self.files()), 2 if writes else 0, answer)
+            if writes:
+                self.assertIn('Done.', p.stdout)
+                self.run_script('remove', '--destdir', self.dest, '--yes')
+            else:
+                self.assertIn('Cancelled; nothing was changed.', p.stdout)
+        self.assertNotRegex(p.stdout + p.stderr, '[^\\x00-\\x7f]')   # no Portuguese (or any non-ASCII) left in the user messages
+
+    def test_status_says_missing_and_not_ours_in_english(self):
+        st = self.run_script('status', '--destdir', self.dest, '--prefix', self.prefix)
+        self.assertIn('missing', st.stdout)
+        os.makedirs(os.path.dirname(os.path.join(self.dest, PORTAL)))
+        with open(os.path.join(self.dest, PORTAL), 'w') as f:
+            f.write('[portal]\nDBusName=somebody.else\n')
+        st = self.run_script('status', '--destdir', self.dest, '--prefix', self.prefix)
+        self.assertIn('present, NOT ours', st.stdout)
+        self.assertNotRegex(st.stdout + st.stderr, '[^\\x00-\\x7f]')
 
     def test_second_install_is_a_no_op_and_remove_deletes_only_ours(self):
         self.run_script('install', '--destdir', self.dest, '--prefix', self.prefix, '--yes')
         p = self.run_script('install', '--destdir', self.dest, '--prefix', self.prefix, '--yes')
-        self.assertIn('nada a fazer', p.stdout.lower())
+        self.assertIn('nothing to do', p.stdout.lower())
         st = self.run_script('status', '--destdir', self.dest, '--prefix', self.prefix)
-        self.assertIn('presente (nosso)', st.stdout)
-        self.assertIn('igual ao que', st.stdout)
+        self.assertIn('present (ours)', st.stdout)
+        self.assertIn('identical to what', st.stdout)
         p = self.run_script('remove', '--destdir', self.dest, '--yes')
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertEqual(self.files(), [])
-        self.assertIn('Nada a fazer', self.run_script('remove', '--destdir', self.dest, '--yes').stdout)
+        self.assertIn('Nothing to do.', self.run_script('remove', '--destdir', self.dest, '--yes').stdout)
 
     def test_a_file_that_is_not_ours_is_never_overwritten_or_removed(self):
         os.makedirs(os.path.dirname(os.path.join(self.dest, PORTAL)))
