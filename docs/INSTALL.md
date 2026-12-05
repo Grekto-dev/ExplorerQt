@@ -4,15 +4,15 @@ ExplorerQt installs in one of two ways: the `.deb` package (system-wide, needs r
 
 ## Install the `.deb` (Ubuntu 24.04 / Linux Mint 22, amd64)
 
-Download `explorerqt_0.2.1_amd64.deb` from the [Releases](https://github.com/Grekto-dev/ExplorerQt/releases) page and run:
+Download `explorerqt_0.2.2_amd64.deb` from the [Releases](https://github.com/Grekto-dev/ExplorerQt/releases) page and run:
 
 ```bash
-sudo apt install ./explorerqt_0.2.1_amd64.deb
+sudo apt install ./explorerqt_0.2.2_amd64.deb
 ```
 
 The package puts the application in `/opt/explorerqt/`, a link at `/usr/bin/explorerqt`, a desktop entry (`Exec=/opt/explorerqt/bin/...`) and the icon in `/usr/share/icons`. It has no maintainer scripts: no `update-alternatives`, no default MIME handler, no autostart. License texts are in `/usr/share/doc/explorerqt/` together with a Debian-format `copyright`.
 
-The `Version:` field is `1:0.2.1`: the epoch `1:` is permanent, so later versions keep ordering above any earlier package build; the file name has no epoch. `EXPLORERQT_VERSION` in `CMakeLists.txt` is the single source of the version (About page, `--version`, man page and package). A pre-release such as `0.2.1-preview.1` becomes `0.2.1~preview.1` in the package so that it sorts before `0.2.1`.
+The `Version:` field is `1:0.2.2`: the epoch `1:` is permanent, so later versions keep ordering above any earlier package build; the file name has no epoch. `EXPLORERQT_VERSION` in `CMakeLists.txt` is the single source of the version (About page, `--version`, man page and package). A pre-release such as `0.2.2-preview.1` becomes `0.2.2~preview.1` in the package so that it sorts before `0.2.2`.
 
 To build the `.deb` yourself from an existing build:
 
