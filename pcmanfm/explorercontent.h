@@ -6,6 +6,8 @@
 #include <QColor>
 #include <QLocale>
 #include <QString>
+#include <QStringList>
+#include <QFont>
 #include <QProxyStyle>
 #include <QSize>
 #include <QVector>
@@ -93,6 +95,17 @@ QString explorerInfoTipSize(quint64 bytes, const QLocale& locale = QLocale());
 bool explorerShowItemTip(QAbstractItemView* view, const QHelpEvent* event);
 // The widget-level style sheet of that tip (one source for the test and the view).
 QString explorerItemTipStyleSheet(bool dark, bool rounded);
+
+// w61: Explorer starts the item tip with the COMPLETE name when the label of the item is cut with an ellipsis (it does not grow the label).
+// True when the label of `nameIndex` (the Name cell) is cut in the current view: icon modes = libfm's own layout (the lines that fit under
+// the icon at the cell width), Details/compact = the name is wider than its text rectangle. Cheap for ONE item; never call it per item.
+bool explorerLabelIsCut(const QAbstractItemView* view, const QModelIndex& nameIndex);
+// The name as the lines of the tip: wrapped at word boundaries (anywhere inside a token with no space) to at most `maxWidth` px.
+QStringList explorerWrapTipName(const QString& name, const QFont& font, int maxWidth = 399);
+#ifdef EXPLORER_TEST_HOOKS
+// Number of explorerLabelIsCut() calls since the last reset (reset=true zeroes it): proves that nothing tests labels per item.
+int explorerLabelCutCallsForTests(bool reset = false);
+#endif
 
 // QSS for scrollbars (16 px track, thin thumb, no arrows) and the file-list views. Scoped by the
 // property explorerContent=true on the views; scroll bar rules are generic so the navigation pane
