@@ -18,6 +18,7 @@ Maintenance release: the Cut, Copy and Paste buttons in the icon row of the Wind
 
 - **The icon row has the geometry, colours and keyboard behaviour measured on the reference:** a 339 px menu, a 58 px row, 1 px dividers, a 56 x 48 hover plate, a 16 px glyph, the light and dark colours, separate hover, pressed and keyboard-focus looks, the Windows tips (`Cut (Ctrl+X)`), and keys that behave as measured (the Menu key focuses the first button, the arrows do not wrap, Tab closes the menu). The list rows of those menus have the measured 28 px pill. Differences that remain are listed in the [reference](docs/fidelity/context-menu-modern-reference.md#9-what-the-implementation-does-decisions-and-what-is-still-different) and the release notes.
 - **The classic context menu choice follows the saved file across processes.** Unticking "Use classic context menus" in one running ExplorerQt now reaches another running instance of the same profile: its next context menu and its Folder Options read the saved choice (one `stat()` of the settings file per popup) instead of keeping the value loaded at start-up until a restart ([context-menu-reference.md](docs/fidelity/context-menu-reference.md)).
+- **Tests and origin statistics:** 367 CTest entries (313 in a Release configuration); measured again for this release, 69.1 % of the original PCManFM-Qt lines are still present and 83.1 % of today's application code is new ([ORIGIN.md](docs/ORIGIN.md)).
 
 ### Fixed
 

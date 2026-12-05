@@ -33,6 +33,11 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 - **An action that does not apply is left out of the icon row instead of being shown greyed**, as on the reference: for example Cut, Rename and Delete in a read-only folder.
 - **A lifetime bug in the Send to menu.** It walked the list of bookmarks while the list could have no other owner (no window open), so it could read a list that was already freed. It now keeps the list alive for the loop. No crash of the installed application was reported; a test found it.
 
+### Tests and origin
+
+- **367 CTest entries** (313 in a Release configuration, which does not compile the test hooks), against 364 (310) in 0.2.1. The three new entries run the icon row test at three scales; the other new tests of this release (the Cut / Copy / Paste buttons clicked for real, the drive menu, the settings reader, the Send to bookmarks) are new slots inside existing entries. The Release figure is the number of entries a Release configuration lists; it was counted by configuring, not from a Release build of this exact commit.
+- **Origin of the code, measured again:** 69.1 % of the original PCManFM-Qt lines are still present and 83.1 % of today's application code (59,451 of 71,578 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+
 ## Known limitations
 
 Please read these before filing a bug. The limitations of [0.2.1](RELEASE_NOTES_0.2.1.md#known-limitations), [0.2.0](RELEASE_NOTES_0.2.0.md#known-limitations) and [0.1.0](RELEASE_NOTES_0.1.0.md) still apply unless this list says otherwise. The main ones:
