@@ -84,14 +84,14 @@ English is the default language: the app opens in English whatever the system lo
 
 ## Known limitations
 
-The full list, with the reasons, is in the [0.2.1 release notes](docs/RELEASE_NOTES_0.2.1.md#known-limitations). The ones that matter most:
+The full list, with the reasons, is in the [0.2.2 release notes](docs/RELEASE_NOTES_0.2.2.md#known-limitations). The ones that matter most:
 
 - X11 only; Wayland is untested.
 - The translations are machine-generated and unreviewed.
 - The file chooser portal was proven only in isolated test sessions, not on a full everyday desktop session; Firefox, Electron and GTK 4 applications are untested.
 - `org.freedesktop.FileManager1` is not implemented: "Show in folder" from other programs does not open ExplorerQt, even with the default file manager button.
 - The look was measured against one Windows 11 reference machine (100 % scale); other desktops' themes and fonts can differ.
-- Opening a folder of 50,000 files in Details view costs about 2.9 s of CPU on one core (Release build, files on tmpfs; see the release notes for the measurements).
+- Opening a folder of 50,000 files in Details view costs about 2.9 s of CPU on one core (Release build, files on tmpfs; the measurements are in the [0.2.0 release notes](docs/RELEASE_NOTES_0.2.0.md)).
 
 ## Origin and credits
 
@@ -110,4 +110,4 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 ## More documentation
 
-[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.2.1](docs/RELEASE_NOTES_0.2.1.md) ([0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
+[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.2.2](docs/RELEASE_NOTES_0.2.2.md) ([0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
