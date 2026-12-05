@@ -334,7 +334,8 @@ private Q_SLOTS:
         QVERIFY(request(&one, {clickDownload, {}, {}}, new Seen));
         QTRY_VERIFY2(folders(one) > 40, "the open window did not redraw its folders with the Windows icon");
         QTRY_VERIFY(folders(two) > 40);
-        QVERIFY(near(one.windowIcon().pixmap(32, 32).toImage().pixelColor(16, 16), windowsFolderColour()));
+        // w62: the window icon is the application's own (the folder with the penguin), not the folder of the icon theme: it never turns into the Windows folder
+        QVERIFY(!near(one.windowIcon().pixmap(32, 32).toImage().pixelColor(16, 16), windowsFolderColour()));
         ExplorerIconTheme::useFluent();
         QTRY_COMPARE(folders(one), 0);
         QTRY_COMPARE(folders(two), 0);
