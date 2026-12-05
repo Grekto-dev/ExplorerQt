@@ -190,12 +190,14 @@ class PublicDocs(unittest.TestCase):
             self.assertIn(heading, notes)
         self.assertIn('Released 2026-12-04', notes)
 
-    def test_the_release_notes_carry_the_package_and_the_checksum_placeholder_or_a_real_checksum(self):
+    def test_the_release_notes_point_to_the_checksum_file_of_the_release(self):
+        # The package embeds the commit it was built from and the notes live in that commit, so the notes cannot quote the
+        # package's own SHA-256: they point to the SHA256SUMS file that is attached to the release.
         notes = text('docs/RELEASE_NOTES_0.2.0.md')
         self.assertIn('explorerqt_0.2.0_amd64.deb', notes)
-        m = re.search(r'SHA-256: `([^`]+)`', notes)
-        self.assertTrue(m, 'the download section must state the SHA-256 of the package')
-        self.assertTrue(m.group(1) == '@DEB_SHA256@' or re.fullmatch(r'[0-9a-f]{64}', m.group(1)), m.group(1))
+        self.assertIn('`SHA256SUMS` file attached to the release', notes)
+        self.assertIn('sha256sum -c SHA256SUMS', notes)
+        self.assertNotIn('@DEB_SHA256@', notes)
 
     def test_the_counts_quoted_by_the_release_documents_are_the_measured_ones(self):
         import json

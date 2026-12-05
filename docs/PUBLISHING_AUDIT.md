@@ -67,7 +67,7 @@ This is a technical inventory for the owner, **not legal advice**. Nothing in it
 - The project page is fixed to `https://github.com/Grekto-dev/ExplorerQt` (README, notices, `debian-copyright`, `SECURITY.md`, issue template links). The links to `/releases` and `/security/advisories/new` work only once the repository exists with Releases and private vulnerability reporting enabled.
 - The git remote named `origin` of the development repository points to the former repository (now `ExplorerQt-private-backup`, private, see Decision c); it must not be reused for the push.
 - Which refs to push: the 210 local branches are internal work branches (`phase*/…`); the upstream `master` mirror is 16 commits ahead of tag 2.4.1 and is not an ancestor of the release line. Chosen: push only the release branch (as `main`, to the re-created repository: no force and no shared history with the former one), the upstream tags (they carry the history of the fork base; they must point at the rewritten commits, in particular `2.4.1` at `39f315d3`, which `tools/origin_stats.py` uses to name the base), `v0.1.0` and `v0.2.0`.
-- The release notes carry a placeholder, `@DEB_SHA256@`, for the SHA-256 of the `.deb`; it must be replaced by the value of the file that is attached to the release before the release is published.
+- The release notes do not quote the SHA-256 of the `.deb`: the package embeds the commit it was built from and the notes live in that same commit, so the checksum is published in the `SHA256SUMS` file attached to the release (and repeated in the text of the GitHub release).
 
 ## Decision
 

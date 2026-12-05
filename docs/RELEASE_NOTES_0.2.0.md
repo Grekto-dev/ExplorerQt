@@ -9,7 +9,7 @@ ExplorerQt is an independent project. It is not affiliated with, sponsored by or
 Attached to the release:
 
 - `explorerqt_0.2.0_amd64.deb` for Ubuntu 24.04 / Linux Mint 22 (amd64): `sudo apt install ./explorerqt_0.2.0_amd64.deb`
-  - SHA-256: `@DEB_SHA256@` (check with `sha256sum explorerqt_0.2.0_amd64.deb`)
+  - SHA-256: listed in the `SHA256SUMS` file attached to the release (check with `sha256sum -c SHA256SUMS`)
 - Source: the repository tag `v0.2.0` (the release also carries a source tarball and a `SHA256SUMS` file). Build instructions: [BUILDING.md](BUILDING.md) and [INSTALL.md](INSTALL.md).
 
 The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched libfm-qt), adds the `explorerqt` command, a menu entry and an icon, and has no maintainer scripts: it changes no default application and starts nothing by itself.
