@@ -6,14 +6,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-05
+
+Maintenance release: the Cut, Copy and Paste buttons in the icon row of the Windows 11 style context menu did nothing in 0.2.0 and 0.2.1 and work now; the icon row follows the menu measured on the Windows 11 reference machine; and a second running ExplorerQt picks up a change of "Use classic context menus" made in another. The [release notes](docs/RELEASE_NOTES_0.2.2.md) list what is known not to work.
+
+### Added
+
+- **The icon row of the Windows 11 style context menu has the buttons the reference has for what you right-click** ([context-menu-modern-reference.md](docs/fidelity/context-menu-modern-reference.md)): **Share** for files (it opens the same Send to menu as the classic layout and is offered only when that menu has a destination), **Paste** for a folder while the clipboard holds files and for the folder background, Cut and Delete for an item in the Recycle Bin, and **Copy** for a drive in This Computer (the drive's folder goes to the clipboard). The classic menu is unchanged.
+
 ### Changed
 
-- **The icon row of the Windows 11 style context menu follows the reference measured on the Windows 11 VM** ([docs/fidelity/context-menu-modern-reference.md](docs/fidelity/context-menu-modern-reference.md)): the buttons depend on what you right-click (a file has Cut, Copy, Rename, **Share**, Delete; a folder has no Share; a folder with files on the clipboard gets **Paste**; a Recycle Bin item has Cut and Delete; a drive in This Computer has Copy; the folder background has no row, or only Paste while the clipboard holds files), what does not apply is removed instead of greyed, and the row has the measured size (339 px menu, 58 px row, 1 px dividers, 56 x 48 hover plate, 16 px glyph), the measured light and dark colours, separate hover, pressed and keyboard-focus looks, the Windows tips (`Cut (Ctrl+X)`), and keys that behave as measured (the Menu key focuses the first button, the arrows do not wrap, Tab closes the menu). Share opens the same Send to menu as the classic layout and is offered only when it has a destination. The list rows of those menus now have the measured 28 px pill. The classic menu is unchanged.
+- **The icon row has the geometry, colours and keyboard behaviour measured on the reference:** a 339 px menu, a 58 px row, 1 px dividers, a 56 x 48 hover plate, a 16 px glyph, the light and dark colours, separate hover, pressed and keyboard-focus looks, the Windows tips (`Cut (Ctrl+X)`), and keys that behave as measured (the Menu key focuses the first button, the arrows do not wrap, Tab closes the menu). The list rows of those menus have the measured 28 px pill. Differences that remain are listed in the [reference](docs/fidelity/context-menu-modern-reference.md#9-what-the-implementation-does-decisions-and-what-is-still-different) and the release notes.
+- **The classic context menu choice follows the saved file across processes.** Unticking "Use classic context menus" in one running ExplorerQt now reaches another running instance of the same profile: its next context menu and its Folder Options read the saved choice (one `stat()` of the settings file per popup) instead of keeping the value loaded at start-up until a restart ([context-menu-reference.md](docs/fidelity/context-menu-reference.md)).
 
 ### Fixed
 
-- The Cut, Copy and Paste buttons of the icon row of the Windows 11 style context menu did nothing (Qt disconnects an action from its menu when the action is removed from the list, and that took libfm's own connection with it); they now put the files on the clipboard and paste into the folder. A button whose label is longer than its cell (German, Russian, Spanish...) widens the cell instead of being clipped, and an action that does not apply (Cut, Rename, Delete in a read-only folder) is left out of the row instead of being shown greyed.
-- Unticking "Use classic context menus" in a second running ExplorerQt of the same profile now reaches the other one at once: its next context menu and its Folder Options read the saved choice (one `stat()` of the settings file per popup) instead of keeping the value loaded at start-up until a restart ([context-menu-reference.md](docs/fidelity/context-menu-reference.md)).
+- **The Cut, Copy and Paste buttons of the icon row did nothing in 0.2.0 and 0.2.1.** Qt disconnects an action from its menu when the action is removed from the menu's list, and that also removed libfm's own connection of the action; the buttons then triggered actions that nobody was listening to. They now put the files on the clipboard and paste them into the folder (Rename and Delete were not affected).
+- A button whose label is longer than its cell (German, Russian, Spanish...) is no longer cut off at both ends: the cell grows to the width of the label. The measured cell widths are kept where the label fits.
+- An action that does not apply (Cut, Rename and Delete in a read-only folder) is left out of the icon row instead of being shown greyed, as on the reference.
+- A lifetime bug in the Send to menu: it walked the bookmarks list while nothing else owned the bookmarks, so with no other owner (for example no window open) it could read a list that was already freed. It now keeps the list alive for the loop. No crash of the installed application was reported; a test found it.
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.2.2.md](docs/RELEASE_NOTES_0.2.2.md#known-limitations).
 
 ## [0.2.1] - 2026-12-05
 

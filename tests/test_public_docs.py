@@ -128,12 +128,13 @@ class PublicDocs(unittest.TestCase):
         self.assertRegex(changelog, r'(?m)^## \[0\.1\.0\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.2\.0\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.2\.1\] - \d{4}-\d{2}-\d{2}$')
-        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.2\.1\]')   # an Unreleased section (empty or with its entries) right above the current release
-        self.assertRegex(changelog, r'(?m)^## \[0\.2\.1\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.2\.0\]')   # and the current release right above the previous one
+        self.assertRegex(changelog, r'(?m)^## \[0\.2\.2\] - \d{4}-\d{2}-\d{2}$')
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.2\.2\]')   # an Unreleased section (empty or with its entries) right above the current release
+        self.assertRegex(changelog, r'(?m)^## \[0\.2\.2\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.2\.1\]')   # and the current release right above the previous one
         for version in ('0.1.0', '0.2.0', '0.2.1'):
             self.assertTrue((ROOT / f'docs/RELEASE_NOTES_{version}.md').is_file(), version)
         current = re.search(r'set\(EXPLORERQT_VERSION "([^"]+)"\)', text('CMakeLists.txt')).group(1)
-        self.assertEqual(current, '0.2.1')
+        self.assertEqual(current, '0.2.2')
         self.assertIn(f'## [{current}]', changelog)
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('README.md'))
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('docs/INSTALL.md'))
@@ -204,6 +205,17 @@ class PublicDocs(unittest.TestCase):
             self.assertIn(heading, entry)
         self.assertLess(entry.index('### Added'), entry.index('### Changed'))
         self.assertLess(entry.index('### Changed'), entry.index('### Fixed'))
+
+    def test_the_0_2_2_changelog_entry_is_dated_and_organised_by_category(self):
+        changelog = text('CHANGELOG.md')
+        entry = changelog[changelog.index('## [0.2.2]'):changelog.index('## [0.2.1]')]
+        self.assertTrue(entry.startswith('## [0.2.2] - 2026-12-05\n\nMaintenance release: '))
+        for heading in ('### Added', '### Changed', '### Fixed', '### Known limitations'):
+            self.assertIn(heading, entry)
+        self.assertLess(entry.index('### Added'), entry.index('### Changed'))
+        self.assertLess(entry.index('### Changed'), entry.index('### Fixed'))
+        self.assertLess(entry.index('### Fixed'), entry.index('### Known limitations'))
+        self.assertIn('did nothing in 0.2.0 and 0.2.1', entry)   # the buttons that never worked are said to have been broken, not silently fixed
 
     def test_the_0_2_1_release_notes_have_their_sections_and_the_honest_download_line(self):
         notes = text('docs/RELEASE_NOTES_0.2.1.md')
