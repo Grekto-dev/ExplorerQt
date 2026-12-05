@@ -28,6 +28,7 @@
 #include <QElapsedTimer>
 #include <QHBoxLayout>
 #include <libfm-qt6/filemenu.h>
+#include <libfm-qt6/utilities.h>
 #include <libfm-qt6/foldermenu.h>
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/folderconfig.h>
@@ -558,6 +559,63 @@ private Q_SLOTS:
         menu.setProperty("explorerShowMnemonics", false); menu.update(); QTest::qWait(60);
         QVERIFY(diffBox(grabOf(menu), plain, QRect(r.left(), 36, r.width(), 18)).isEmpty());
         menu.close();
+    }
+
+    // The buttons must DO what the libfm action does: a click on Copiar / Recortar puts the item on the clipboard (a real mouse click, like the user's).
+    void copyAndCutButtonsPutTheFilesOnTheClipboard_data() { QTest::addColumn<QString>("id"); QTest::addColumn<bool>("cut"); QTest::newRow("copy") << u"menuCopy"_s << false; QTest::newRow("cut") << u"menuCut"_s << true; }
+    void copyAndCutButtonsPutTheFilesOnTheClipboard() {
+        QFETCH(QString, id); QFETCH(bool, cut);
+        QApplication::clipboard()->clear();
+        FileCase c; openFile(c, u"para-copiar.txt"_s);
+        QToolButton* b = button(*c.menu, id); QVERIFY(b);
+        QTest::mouseClick(b, Qt::LeftButton, Qt::NoModifier, b->rect().center());
+        QVERIFY2(!c.menu->isVisible(), "the click must close the menu");
+        const QMimeData* data = QApplication::clipboard()->mimeData();
+        QVERIFY2(data && data->hasUrls(), "nothing reached the clipboard: Qt disconnects a removed action from its menu, so the libfm slot never ran");
+        QCOMPARE(data->urls().size(), 1);
+        QVERIFY(data->urls().first().toLocalFile().endsWith(u"para-copiar.txt"_s));
+        QCOMPARE(QString::fromUtf8(data->data(u"x-special/gnome-copied-files"_s)).startsWith(cut ? u"cut"_s : u"copy"_s), true);
+    }
+
+    // Colar of the row really pastes: into the folder under the pointer (file menu of one folder) and into the folder itself (background menu).
+    void colarPastesIntoTheFolderAndTheBackground_data() { QTest::addColumn<bool>("cut"); QTest::addColumn<bool>("background"); QTest::newRow("copy-folder") << false << false; QTest::newRow("cut-folder") << true << false; QTest::newRow("copy-background") << false << true; }
+    void colarPastesIntoTheFolderAndTheBackground() {
+        QFETCH(bool, cut); QFETCH(bool, background);
+        const QString tag = u"%1%2"_s.arg(cut ? u"cut"_s : u"copy"_s).arg(background ? u"bg"_s : u"folder"_s);
+        const QString sources = dir_.path() + u"/src-"_s + tag, target = dir_.path() + u"/dst-"_s + tag;
+        QDir().mkpath(sources); QDir().mkpath(target);
+        const QString file = sources + u"/colar.txt"_s;
+        { QFile f(file); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
+        Fm::FilePathList paths; paths.push_back(Fm::FilePath::fromLocalPath(file.toUtf8().constData()));
+        if(cut) Fm::cutFilesToClipboard(paths); else Fm::copyFilesToClipboard(paths);
+        const QString expected = target + u"/colar.txt"_s;
+        if(!background) {
+            const Fm::FilePath tp = Fm::FilePath::fromLocalPath(target.toUtf8().constData());
+            GFileInfo* gi = g_file_query_info(tp.gfile().get(), "*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+            Fm::FileInfoList infos; infos.push_back(std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, tp, tp.parent()));
+            Fm::FileMenu menu(infos, infos.front(), tp);   // as FolderView builds it for one selected folder: the cwd of the menu is that folder (Paste goes there)
+            PCManFM::explorerStyleFileMenu(&menu, QPoint(20, 10));
+            show(menu, QPoint(20, 10));
+            QToolButton* b = button(menu, u"menuPaste"_s); QVERIFY(b);
+            QTest::mouseClick(b, Qt::LeftButton, Qt::NoModifier, b->rect().center());
+        }
+        else {
+            PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(target.toUtf8().constData()));
+            w.resize(900, 600); w.show(); QVERIFY(QTest::qWaitForWindowExposed(&w)); QTest::qWait(300);
+            QTRY_VERIFY(w.currentPage() && w.currentPage()->folderView() && w.currentPage()->folderView()->folderInfo());
+            Fm::FolderMenu menu(w.currentPage()->folderView());
+            PCManFM::explorerStyleFolderMenu(&menu, QPoint(20, 10));
+            show(menu, QPoint(20, 10));
+            QToolButton* b = button(menu, u"menuPaste"_s); QVERIFY(b);
+            QTest::mouseClick(b, Qt::LeftButton, Qt::NoModifier, b->rect().center());
+            QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(expected), 8000);
+            QTest::qWait(200);
+            QCOMPARE(QFileInfo::exists(file), !cut);
+            return;
+        }
+        QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(expected), 8000);
+        QTest::qWait(200);
+        QCOMPARE(QFileInfo::exists(file), !cut);
     }
 
     // ---- Compartilhar: the "Enviar para" menu of the classic layout, only when it has a real target ----------------------

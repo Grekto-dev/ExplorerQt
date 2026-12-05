@@ -1275,7 +1275,7 @@ QString labelWithAccessKey(const QString& label, const QString& actionText) {
     return i < 0 ? QString() : label.left(i) + QLatin1Char('&') + label.mid(i);
 }
 
-struct RowEntry { QAction* action; QByteArray id; QByteArray glyph; QString label; QString tip; bool accent; int cell; bool leaveList; };
+struct RowEntry { QAction* action; QByteArray id; QByteArray glyph; QString label; QString tip; bool accent; int cell; bool leaveList; const char* menuSlot = nullptr; };   // menuSlot: the slot of the menu itself that the action was wired to (see installModernContextMenu)
 
 bool clipboardHasFiles() {
     const QClipboard* cb = QApplication::clipboard();
@@ -1290,7 +1290,13 @@ QString nativeKeys(QKeySequence::StandardKey k) { return QKeySequence(k).toStrin
 void installModernContextMenu(QMenu* menu, const QList<RowEntry>& entries, const QPoint& popupPos) {
     menu->setStyleSheet(modernContextMenuSheet(ExplorerAnimation::darkMode()));
     const CtxColors& c = ExplorerTokens::contextMenu(ExplorerAnimation::darkMode());
-    for(const auto& e : entries) if(e.action && e.leaveList) menu->removeAction(e.action);
+    for(const auto& e : entries) {
+        if(!e.action || !e.leaveList) continue;
+        menu->removeAction(e.action);
+        // QMenu::actionEvent(ActionRemoved) runs action->disconnect(menu): every connection from the action to the MENU itself is gone, and libfm wires Cut /
+        // Copy / Paste exactly so (FileMenu::onCutTriggered...). Without this the buttons forward to an action that does nothing.
+        if(e.menuSlot) QObject::connect(e.action, &QAction::triggered, menu, [menu, slot = QByteArray(e.menuSlot)] { QMetaObject::invokeMethod(menu, slot.constData()); });
+    }
     menu->setContentsMargins(0, ExplorerTokens::kCtxListPadding, 0, ExplorerTokens::kCtxListPadding);
     if(entries.isEmpty()) return;
     auto* row = new IconRow(menu, c);
@@ -1383,12 +1389,13 @@ void explorerStyleFileMenu(Fm::FileMenu* menu, const QPoint& popupPos) {
     QAction* paste = nullptr;   // Colar in the row: only for ONE folder, and only while the clipboard holds files (never greyed, never a second row in the list)
     if(menu->pasteAction() && files.size() == 1 && files.front()->isDir() && menu->pasteAction()->isEnabled() && clipboardHasFiles()) paste = menu->pasteAction();
     QList<RowEntry> entries;
-    const auto add = [&](QAction* a, const char* id, const char* glyph, const QString& label, const QString& tip, bool accent, int cell, bool leave) {
-        if(a) entries << RowEntry{a, id, glyph, label, tip, accent, cell, leave};
+    const auto add = [&](QAction* a, const char* id, const char* glyph, const QString& label, const QString& tip, bool accent, int cell, bool leave, const char* menuSlot = nullptr) {
+        if(a) entries << RowEntry{a, id, glyph, label, tip, accent, cell, leave, menuSlot};
     };
-    add(cut, "menuCut", "cut", lCut, withShortcut(lCut, nativeKeys(QKeySequence::Cut)), true, T::kCtxCellWidth, menu->cutAction() != nullptr);
-    add(menu->copyAction(), "menuCopy", "copy", lCopy, withShortcut(lCopy, nativeKeys(QKeySequence::Copy)), true, T::kCtxCellWidth, true);
-    add(paste, "menuPaste", "paste", lPaste, withShortcut(lPaste, nativeKeys(QKeySequence::Paste)), true, T::kCtxCellWidth, true);
+    // Rename and Delete are wired to other receivers by View (inline edit, the app's own confirmation), which survive the removal from the list
+    add(cut, "menuCut", "cut", lCut, withShortcut(lCut, nativeKeys(QKeySequence::Cut)), true, T::kCtxCellWidth, menu->cutAction() != nullptr, "onCutTriggered");
+    add(menu->copyAction(), "menuCopy", "copy", lCopy, withShortcut(lCopy, nativeKeys(QKeySequence::Copy)), true, T::kCtxCellWidth, true, "onCopyTriggered");
+    add(paste, "menuPaste", "paste", lPaste, withShortcut(lPaste, nativeKeys(QKeySequence::Paste)), true, T::kCtxCellWidth, true, "onPasteTriggered");
     add(menu->renameAction(), "menuRename", "rename", lRename, withShortcut(lRename, QKeySequence(Qt::Key_F2).toString(QKeySequence::NativeText)), true, T::kCtxCellWidth, true);
     add(share, "menuShare", "share", lShare, lShare, true, T::kCtxShareCellWidth, false);
     add(menu->deleteAction(), "menuDelete", "delete", lDelete, withShortcut(lDelete, QStringLiteral("Delete")), false, T::kCtxCellWidth, true);
@@ -1405,7 +1412,7 @@ void explorerStyleFolderMenu(Fm::FolderMenu* menu, const QPoint& popupPos) {
     QList<RowEntry> entries;
     if(paste && paste->isEnabled() && clipboardHasFiles()) {
         const QString lPaste = QCoreApplication::translate("PCManFM::MainWindow", "Colar");
-        entries << RowEntry{paste, "menuPaste", "paste", lPaste, withShortcut(lPaste, nativeKeys(QKeySequence::Paste)), true, ExplorerTokens::kCtxCellWidth, true};
+        entries << RowEntry{paste, "menuPaste", "paste", lPaste, withShortcut(lPaste, nativeKeys(QKeySequence::Paste)), true, ExplorerTokens::kCtxCellWidth, true, "onPasteActionTriggered"};
     }
     else if(paste) menu->removeAction(paste);   // no files to paste: the row is gone, not greyed
     installModernContextMenu(menu, entries, popupPos);
