@@ -1,0 +1,977 @@
+{
+ "meta": {
+  "source": "Windows 11 VM (libvirt windows11), Windows 11 Pro 26H2 build 26300.9711, pt-BR, 1440x900, 100% (AppliedDPI 96), Explorer window moved with MoveWindow to (185,0,1287,640), Details view, real right-click via QEMU input (virsh input-send-event), screenshots via virsh screenshot; theme switched with WM_SETTINGCHANGE (ImmersiveColorSet); classic-menu registry key removed during the session and restored.",
+  "capture_date": "2026-12-05",
+  "coordinates": "px relative to the menu's outer box top-left (the 1 px border pixel is (0,0)) unless 'abs'",
+  "images_not_distributed": true,
+  "tolerance": "+-1 px; colours read from PNG pixels (acrylic surface varies +-3 with the wallpaper)"
+ },
+ "txt_downward_reference": {
+  "click_abs": [
+   400,
+   235
+  ],
+  "box_abs": [
+   400,
+   235,
+   738,
+   671
+  ],
+  "size": [
+   339,
+   437
+  ],
+  "placement": "outer top-left == click point (menu opens exactly at the pointer)",
+  "layers_y": {
+   "border_top": 0,
+   "icon_row_interior": [
+    1,
+    58
+   ],
+   "icon_row_height_interior": 58,
+   "divider_under_icon_row": 59,
+   "gap_to_first_cell": 3,
+   "first_cell_top": 63,
+   "cell_height": 32,
+   "hover_pill_inside_cell": "cell top+2 .. cell bottom-2 (28 px tall)",
+   "separator_band_px": 9,
+   "separator_structure": "4 px + 1 px line + 4 px",
+   "last_cell_to_border_gap": 3,
+   "border_bottom": 436
+  },
+  "height_formula": "1 + 58 + 1 + 3 + 32*N + 9*(groups-1 after the first) + 3 + 1 (verified: 437 = 1+58+1+3+11*32+2*9+3+1... see doc)",
+  "dividers_y_rel": [
+   59,
+   323,
+   396
+  ],
+  "text_rows_ink_y_rel": [
+   [
+    73,
+    83
+   ],
+   [
+    105,
+    115
+   ],
+   [
+    137,
+    150
+   ],
+   [
+    169,
+    182
+   ],
+   [
+    201,
+    211
+   ],
+   [
+    234,
+    246
+   ],
+   [
+    265,
+    278
+   ],
+   [
+    297,
+    310
+   ],
+   [
+    338,
+    348
+   ],
+   [
+    370,
+    383
+   ],
+   [
+    411,
+    425
+   ]
+  ],
+  "row_pitch_px": 32,
+  "group_separator_extra_px": 9,
+  "text_ink_top_above_cell_top": 10,
+  "corner_radius_px": 8,
+  "border_px": 1,
+  "icon_row": {
+   "buttons": [
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "vertical_dividers_x_rel": [
+    66,
+    131,
+    196,
+    272
+   ],
+   "vertical_dividers_y_rel": [
+    12,
+    47
+   ],
+   "vertical_divider_height": 36,
+   "cells_x_rel": [
+    [
+     1,
+     65
+    ],
+    [
+     67,
+     130
+    ],
+    [
+     132,
+     195
+    ],
+    [
+     197,
+     271
+    ],
+    [
+     273,
+     337
+    ]
+   ],
+   "plate_hover_bbox_rel": {
+    "cut": [
+     6,
+     6,
+     61,
+     53
+    ],
+    "copy": [
+     71,
+     6,
+     126,
+     53
+    ],
+    "rename": [
+     136,
+     6,
+     191,
+     53
+    ],
+    "share": [
+     201,
+     6,
+     267,
+     53
+    ],
+    "delete": [
+     277,
+     6,
+     333,
+     53
+    ]
+   },
+   "plate_size": "56x48 (Compartilhar 67x48 = label width + 2*?)",
+   "plate_inset_from_divider_px": 5,
+   "plate_inset_from_border_px": 5,
+   "plate_inset_top_bottom_px": 5,
+   "icon_glyph_band_y_rel": [
+    13,
+    28
+   ],
+   "icon_glyph_size_px": "16 (ink 14-16 wide)",
+   "icon_centers_x_rel": [
+    33.5,
+    98.5,
+    163.5,
+    235,
+    304
+   ],
+   "label_band_y_rel": [
+    39,
+    50
+   ],
+   "label_ink_x_rel": {
+    "Recortar": [
+     12,
+     56
+    ],
+    "Copiar": [
+     82,
+     116
+    ],
+    "Renomear": [
+     137,
+     191
+    ],
+    "Compartilhar": [
+     199,
+     269
+    ],
+    "Excluir": [
+     289,
+     322
+    ]
+   },
+   "label_cap_height_px": 8,
+   "label_font_px_est": 12,
+   "icon_to_label_gap_px": 10
+  },
+  "list_row": {
+   "icon_left_ink_x_rel": 17,
+   "icon_size_px": 16,
+   "icon_box_x_rel": [
+    16,
+    31
+   ],
+   "text_ink_left_x_rel": 43,
+   "text_origin_est_x_rel": 42,
+   "shortcut_right_ink_x_rel": 321,
+   "chevron_ink_bbox_rel": [
+    314,
+    106,
+    319,
+    115
+   ],
+   "chevron_size": "6x10",
+   "chevron_right_gap_to_outer_edge": 19,
+   "pill_x_rel": [
+    6,
+    332
+   ],
+   "pill_margin_from_outer_edge_px": 6,
+   "pill_height_px": 28,
+   "text_cap_height_px": 11,
+   "text_font_px_est": 14
+  },
+  "colors": {
+   "dark": {
+    "surface": "#2c2c2c",
+    "border": "#3b3b3b",
+    "divider": "#3b3b3b..#3d3d3d",
+    "vertical_divider": "#3d3d3d",
+    "text": "#ffffff",
+    "shortcut_text": "#cfcfcf",
+    "label_text": "#ffffff",
+    "icon_accent": "#4cc2ff",
+    "hover_pill": "#383838",
+    "hover_button_plate": "#383838",
+    "pressed_button_plate": "#343434",
+    "tooltip": "see doc"
+   },
+   "light": {
+    "surface": "#f9f9f9..#fbfbfb (acrylic)",
+    "border": "#ebebeb",
+    "divider": "#ebebeb",
+    "vertical_divider": "#ebebeb",
+    "text": "#1b1b1b",
+    "shortcut_text": "#5f5f5f",
+    "label_text": "#1a1a1a",
+    "icon_accent": "#0078d4",
+    "hover_pill": "#f2f2f2",
+    "hover_button_plate": "#f1f1f1",
+    "pressed_button_plate": "#f4f4f4"
+   }
+  },
+  "shadow_ratio_menu_over_base": {
+   "note": "(pixel with menu)/(pixel without), median of columns/rows beside a 307x405 folder menu over the list",
+   "dark": {
+    "bottom_1_to_21px": [
+     0.76,
+     0.8,
+     0.8,
+     0.8,
+     0.84,
+     0.84,
+     0.84,
+     0.88,
+     0.88,
+     0.92,
+     0.92,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "right_1_to_21px": [
+     0.92,
+     0.92,
+     0.92,
+     0.96,
+     0.96,
+     0.96,
+     0.96,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "left_1_to_21px": [
+     0.92,
+     0.92,
+     0.92,
+     0.96,
+     0.96,
+     0.96,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "light": {
+    "bottom_1_to_21px": [
+     0.878,
+     0.886,
+     0.89,
+     0.898,
+     0.906,
+     0.918,
+     0.925,
+     0.933,
+     0.945,
+     0.953,
+     0.961,
+     0.969,
+     0.976,
+     0.98,
+     0.988,
+     0.992,
+     0.992,
+     0.996,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "right_1_to_21px": [
+     0.949,
+     0.957,
+     0.965,
+     0.973,
+     0.976,
+     0.984,
+     0.988,
+     0.992,
+     0.996,
+     0.996,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "left_1_to_21px": [
+     0.949,
+     0.957,
+     0.965,
+     0.973,
+     0.976,
+     0.984,
+     0.988,
+     0.992,
+     0.996,
+     0.996,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "focus_ring_keyboard_light": {
+   "bbox_abs_menu_opened_by_Shift+F10": [
+    388,
+    241,
+    439,
+    288
+   ],
+   "size": "52x48",
+   "thickness_px": 2,
+   "colour": "black (light theme); rounded"
+  }
+ },
+ "m8_raw": {
+  "dark": {
+   "row_abrir_icon_bbox_rel": [
+    18,
+    71,
+    29,
+    86
+   ],
+   "row_abrir_text_bbox_rel": [
+    43,
+    73,
+    73,
+    83
+   ],
+   "row_abrir_shortcut_bbox_rel": [
+    256,
+    76,
+    282,
+    83
+   ],
+   "row_abrircom_chevron_bbox_rel": [
+    314,
+    106,
+    319,
+    115
+   ],
+   "row_abrircom_icon_bbox_rel": [
+    17,
+    104,
+    31,
+    118
+   ],
+   "row_copiarcaminho_shortcut_bbox_rel": [
+    255,
+    267,
+    321,
+    275
+   ],
+   "row_propriedades_shortcut_bbox_rel": [
+    255,
+    299,
+    305,
+    307
+   ],
+   "abrir_text_extreme_rgb": [
+    255,
+    255,
+    255
+   ],
+   "shortcut_text_extreme_rgb": [
+    207,
+    207,
+    207
+   ],
+   "iconrow_label_extreme_rgb": [
+    255,
+    255,
+    255
+   ],
+   "iconrow_icon_most_saturated_rgb": [
+    76,
+    194,
+    255
+   ],
+   "label_recortar_bbox_rel": [
+    12,
+    40,
+    56,
+    47
+   ],
+   "surface_rgb_at_row_abrir": [
+    44,
+    44,
+    44
+   ],
+   "shadow_ratio_menu_over_base_bottom_1to21px": [
+    0.76,
+    0.8,
+    0.8,
+    0.8,
+    0.84,
+    0.84,
+    0.84,
+    0.88,
+    0.88,
+    0.92,
+    0.92,
+    0.96,
+    0.96,
+    0.96,
+    0.96,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shadow_ratio_right_1to21px": [
+    0.92,
+    0.92,
+    0.92,
+    0.96,
+    0.96,
+    0.96,
+    0.96,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shadow_ratio_left_1to21px": [
+    0.92,
+    0.92,
+    0.92,
+    0.96,
+    0.96,
+    0.96,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "light": {
+   "row_abrir_icon_bbox_rel": [
+    18,
+    71,
+    29,
+    86
+   ],
+   "row_abrir_text_bbox_rel": [
+    43,
+    73,
+    72,
+    83
+   ],
+   "row_abrir_shortcut_bbox_rel": [
+    256,
+    76,
+    282,
+    83
+   ],
+   "row_abrircom_chevron_bbox_rel": [
+    315,
+    106,
+    319,
+    115
+   ],
+   "row_abrircom_icon_bbox_rel": [
+    17,
+    104,
+    31,
+    118
+   ],
+   "row_copiarcaminho_shortcut_bbox_rel": [
+    255,
+    267,
+    321,
+    275
+   ],
+   "row_propriedades_shortcut_bbox_rel": [
+    255,
+    299,
+    305,
+    307
+   ],
+   "abrir_text_extreme_rgb": [
+    27,
+    27,
+    27
+   ],
+   "shortcut_text_extreme_rgb": [
+    95,
+    95,
+    95
+   ],
+   "iconrow_label_extreme_rgb": [
+    26,
+    26,
+    26
+   ],
+   "iconrow_icon_most_saturated_rgb": [
+    0,
+    120,
+    212
+   ],
+   "label_recortar_bbox_rel": [
+    12,
+    40,
+    56,
+    47
+   ],
+   "surface_rgb_at_row_abrir": [
+    251,
+    250,
+    251
+   ],
+   "shadow_ratio_menu_over_base_bottom_1to21px": [
+    0.878,
+    0.886,
+    0.89,
+    0.898,
+    0.906,
+    0.918,
+    0.925,
+    0.933,
+    0.945,
+    0.953,
+    0.961,
+    0.969,
+    0.976,
+    0.98,
+    0.988,
+    0.992,
+    0.992,
+    0.996,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shadow_ratio_right_1to21px": [
+    0.949,
+    0.957,
+    0.965,
+    0.973,
+    0.976,
+    0.984,
+    0.988,
+    0.992,
+    0.996,
+    0.996,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shadow_ratio_left_1to21px": [
+    0.949,
+    0.957,
+    0.965,
+    0.973,
+    0.976,
+    0.984,
+    0.988,
+    0.992,
+    0.996,
+    0.996,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "sizes_observed": {
+  "note": "outer box size (w,h) from the left-border run + top/bottom/right detection; widths are determined by the widest label (+ shortcut column). Same in dark/light unless noted.",
+  "txt": [
+   339,
+   437
+  ],
+  "lnk": [
+   339,
+   437
+  ],
+  "zip": [
+   339,
+   492
+  ],
+  "exe": [
+   344,
+   437
+  ],
+  "jpg_png": [
+   408,
+   654
+  ],
+  "folder": [
+   307,
+   405
+  ],
+  "multi_txt_2": [
+   339,
+   405
+  ],
+  "mixed_or_multi5": [
+   315,
+   373
+  ],
+  "drive_c": [
+   287,
+   364
+  ],
+  "home_pinned_downloads_tile": [
+   331,
+   398
+  ],
+  "nav_downloads": [
+   331,
+   405
+  ],
+  "nav_lixeira": [
+   315,
+   234
+  ],
+  "home_lixeira_tile": [
+   313,
+   273
+  ],
+  "bin_item": [
+   315,
+   268
+  ],
+  "folder_background": [
+   277,
+   259
+  ],
+  "folder_background_with_clipboard": [
+   277,
+   350
+  ],
+  "trash_folder_background_empty": [
+   276,
+   211
+  ],
+  "trash_folder_background_with_item": [
+   276,
+   243
+  ]
+ },
+ "placement_observed": [
+  {
+   "case": "txt, window y=0",
+   "click_y": 235,
+   "box_y": [
+    235,
+    671
+   ],
+   "icon_row": "top"
+  },
+  {
+   "case": "txt, window y=0",
+   "click_y": 404,
+   "box_y": [
+    338,
+    773
+   ],
+   "icon_row": "top",
+   "note": "shifted up 66 px, bottom 79 px above screen bottom(852)"
+  },
+  {
+   "case": "exe/readonly txt",
+   "click_y": [
+    403,
+    431
+   ],
+   "box_y": [
+    337,
+    773
+   ],
+   "icon_row": "top"
+  },
+  {
+   "case": "txt",
+   "click_y": 478,
+   "box_y": [
+    101,
+    537
+   ],
+   "icon_row": "bottom",
+   "note": "flipped: the pointer is on the divider above the bottom icon row (box bottom = click_y+59); first test, window y=74"
+  },
+  {
+   "case": "txt, window y=200",
+   "click_y": 687,
+   "box_y": [
+    310,
+    746
+   ],
+   "icon_row": "bottom",
+   "note": "flipped, bottom = click_y+59"
+  },
+  {
+   "case": "jpg 654 tall",
+   "click_y": [
+    347,
+    375
+   ],
+   "box_y": [
+    71,
+    724
+   ],
+   "icon_row": "top",
+   "note": "too tall for either side: pinned 128 px above the screen bottom"
+  },
+  {
+   "case": "folder 405 tall",
+   "click_y": 379,
+   "box_y": [
+    376,
+    780
+   ],
+   "icon_row": "top"
+  },
+  {
+   "case": "folder background (no clipboard)",
+   "click_y": 560,
+   "box_y": [
+    301,
+    559
+   ],
+   "note": "flipped: bottom = click_y"
+  },
+  {
+   "case": "folder background with Colar",
+   "click_y": 560,
+   "box_y": [
+    270,
+    619
+   ],
+   "icon_row": "bottom (single Colar button)"
+  }
+ ],
+ "icon_row_by_kind": {
+  "file_single": [
+   "Recortar",
+   "Copiar",
+   "Renomear",
+   "Compartilhar",
+   "Excluir"
+  ],
+  "folder_single": [
+   "Recortar",
+   "Copiar",
+   "Renomear",
+   "Excluir"
+  ],
+  "folder_single_clipboard_has_files": [
+   "Recortar",
+   "Copiar",
+   "Colar",
+   "Renomear",
+   "Excluir"
+  ],
+  "files_2": [
+   "Recortar",
+   "Copiar",
+   "Renomear",
+   "Compartilhar",
+   "Excluir"
+  ],
+  "folder_plus_file_or_mixed_5": [
+   "Recortar",
+   "Copiar",
+   "Renomear",
+   "Excluir"
+  ],
+  "drive_c": [
+   "Copiar",
+   "Renomear"
+  ],
+  "home_pinned_tile_or_nav_entry": [
+   "Copiar"
+  ],
+  "lixeira_tile_or_nav_entry": [],
+  "lixeira_desktop_icon": [
+   "Renomear"
+  ],
+  "lixeira_item": [
+   "Recortar",
+   "Excluir"
+  ],
+  "folder_background": [],
+  "folder_background_clipboard_has_files": [
+   "Colar"
+  ],
+  "read_only_media_folder": [
+   "Copiar"
+  ],
+  "read_only_media_exe": [
+   "Copiar",
+   "Compartilhar"
+  ],
+  "rule": "buttons that do not apply are removed, never greyed; Compartilhar only when every selected item is a file"
+ },
+ "tooltips": {
+  "cut": "Recortar (Ctrl+X)",
+  "copy": "Copiar (Ctrl+C)",
+  "rename": "Renomear (F2)",
+  "share": "Compartilhar",
+  "delete": "Excluir (Delete)"
+ },
+ "keyboard": {
+  "open_by": "Shift+F10",
+  "initial_focus": "Recortar (2 px ring)",
+  "down": "next button, one per press (Recortar>Copiar>Renomear)",
+  "left_right": "between buttons, no wrap (5th Right stays on Excluir)",
+  "up_from_first": "wraps to the last list row",
+  "tab": "closes the menu",
+  "esc": "closes",
+  "alt": "access-key badges O C R1 C1 X / A I1 N T F ... I2 P",
+  "enter_on_share": "opens the Compartilhar sheet (separate window); Esc via QEMU did not close it, the X button did"
+ },
+ "not_measured": [
+  "row pressed colour",
+  "dark keyboard ring",
+  "animations",
+  "125/150 % DPI",
+  "submenu geometry (visual only)",
+  "placement rule beyond 7 points"
+ ]
+}
