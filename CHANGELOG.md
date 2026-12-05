@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 
+- The Cut, Copy and Paste buttons of the icon row of the Windows 11 style context menu did nothing (Qt disconnects an action from its menu when the action is removed from the list, and that took libfm's own connection with it); they now put the files on the clipboard and paste into the folder. A button whose label is longer than its cell (German, Russian, Spanish...) widens the cell instead of being clipped, and an action that does not apply (Cut, Rename, Delete in a read-only folder) is left out of the row instead of being shown greyed.
 - Unticking "Use classic context menus" in a second running ExplorerQt of the same profile now reaches the other one at once: its next context menu and its Folder Options read the saved choice (one `stat()` of the settings file per popup) instead of keeping the value loaded at start-up until a restart ([context-menu-reference.md](docs/fidelity/context-menu-reference.md)).
 
 ## [0.2.1] - 2026-12-05

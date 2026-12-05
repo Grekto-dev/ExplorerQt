@@ -261,6 +261,9 @@ same letter `MenuBarKeys` already runs) when its letter is in the label. Windows
 Windows' letters, and only the underline is drawn, not a badge.
 
 **Still different (honest list).**
+- Cell width: 64 px (Compartilhar 75) are the pt-BR measurements; a cell grows to label advance + 4 px when its label is longer (German, Russian, Spanish...), as the Compartilhar cell does on Windows. The reference VM is pt-BR only, so no other language was measured; in English the Compartilhar cell stays 75 px although "Share" is shorter.
+- Menu width: `kMenuWidth` 339 is a constant minimum; the reference sizes follow the widest label (folder 307, folder with clipboard 328, mixed items 315/317, Recycle Bin item 315, background 277), so those menus are 10-32 px wider here.
+- Keyboard: the Menu key opens the menu with the focus on Recortar (checked in a private X session); Shift+F10 did not open any context menu there, the application does not handle it itself.
 - Glyph art: the Fluent set draws Rename and Copy differently from Segoe Fluent (ink y 14..27 against 13..28); the Windows-art set paints its own.
 - Fonts: Selawik 12 px against Segoe UI Variable 14 px in the list rows (documented app-wide choice); label x extents therefore differ by a pixel or two.
 - The acrylic surface, the shadow profile (section 3.3) and the open/close animations are not modelled.
