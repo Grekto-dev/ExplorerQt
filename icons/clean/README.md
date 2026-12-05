@@ -1,15 +1,15 @@
-# icons/clean: nosso redesenho (camada 2 do tema Windows)
+# icons/clean: our redraw (layer 2 of the Windows theme)
 
-Conjunto próprio de SVG desenhados à mão no estilo do Explorador do Windows 11, **clean room** (só capturas de tela como referência, sem traçado
-automático, nenhum arquivo do Windows; regras em `docs/fidelity/icon-cleanroom-process.md`). Obra do projeto, GPL-2.0-or-later como o restante.
-**Risco legal e a decisão do dono: `docs/fidelity/icons-clean.md` (fim) e `docs/fidelity/icon-themes.md`.**
+A set of SVGs of our own, drawn by hand in the style of Windows 11 File Explorer, **clean room** (screenshots only as a reference, no automatic
+tracing, no Windows file; rules in `docs/fidelity/icon-cleanroom-process.md`). Work of the project, GPL-2.0-or-later like the rest.
+**Legal risk and the owner's decision: `docs/fidelity/icons-clean.md` (end) and `docs/fidelity/icon-themes.md`.**
 
-- `svg/` arte (`nome[@16|@32|@48][.dark].svg`), `mapping.json` (nomes, aliases, `file`, `colored`, `sizes`), `palette.json`, `provenance.json`.
-- `tools/icons/build_clean_theme.py` gera, na configuração do CMake (`CleanTheme.cmake`), os temas `win11-redrawn` e `win11-redrawn-dark`
-  (`Inherits=win11-fluent[-dark]`) mais `redrawn-names.json` e `redrawn-aliases.json`; o recurso Qt `redrawn_icons` os embute **sempre**
-  (`pcmanfm/CMakeLists.txt`). Ele só é consultado quando o tema de ícones **Windows** está ativo; o tema Fluent não o usa.
-- Ordem no tema Windows: ícone do Hayden (baixado pelo usuário) > este redesenho > Fluent. Papel → fonte: `docs/fidelity/icon-themes.md`.
-- `source/`: arte entregue pelo dono do projeto, **byte a byte** (a engrenagem de `settings` e, desde a onda 41, o Tux sobre um disco rígido que é a unidade do sistema,
-  `drive-system`: no lugar do ícone baixado cujo desenho era o logotipo do Windows); o que mudou na cópia de `svg/`, o sha256 e o crédito cortesia
-  do Tux estão em `source/README.md`; `tools/icons/derive_tux_drive.py --check` confere a derivação.
-- Verificação: `python3 tools/icons/cleanroom_check.py` e `python3 tools/icons/build_clean_theme.py --check` (o CTest `windows-icons-contract` roda os dois).
+- `svg/` artwork (`name[@16|@32|@48][.dark].svg`), `mapping.json` (names, aliases, `file`, `colored`, `sizes`), `palette.json`, `provenance.json`.
+- `tools/icons/build_clean_theme.py` generates, at CMake configure time (`CleanTheme.cmake`), the `win11-redrawn` and `win11-redrawn-dark` themes
+  (`Inherits=win11-fluent[-dark]`) plus `redrawn-names.json` and `redrawn-aliases.json`; the Qt resource `redrawn_icons` **always** embeds them
+  (`pcmanfm/CMakeLists.txt`). It is only consulted when the **Windows** icon theme is active; the Fluent theme does not use it.
+- Order in the Windows theme: Hayden's icon (downloaded by the user) > this redraw > Fluent. Role → source: `docs/fidelity/icon-themes.md`.
+- `source/`: artwork delivered by the project owner, **byte for byte** (the gear of `settings` and, since wave 41, the Tux on a hard disk that is the system drive,
+  `drive-system`: in place of the downloaded icon whose drawing was the Windows logo); what changed in the copy under `svg/`, the sha256 and the courtesy
+  credit for the Tux are in `source/README.md`; `tools/icons/derive_tux_drive.py --check` verifies the derivation.
+- Verification: `python3 tools/icons/cleanroom_check.py` and `python3 tools/icons/build_clean_theme.py --check` (the CTest `windows-icons-contract` runs both).
