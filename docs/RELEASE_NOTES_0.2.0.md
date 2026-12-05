@@ -37,7 +37,7 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 - **A command bar that follows the folder and the selection**, built from a rule tested against a matrix measured on the Windows 11 reference; an **Eject** button for removable drives; **Rotate left / right** for pictures (JPEG by its EXIF orientation, PNG/BMP by pixels, written atomically) and **Set as desktop background** (through the desktop's own tool, without a shell, asynchronously, copying nothing). [commandbar-by-folder.md](fidelity/commandbar-by-folder.md), [image-actions.md](fidelity/image-actions.md).
 - **A Language page in Preferences** in the language in use; changing language asks "restart now / later" (Esc = later). The Sort menu marks the sorted column and direction with the Windows-style dot.
 - **Translations.** The catalogue grew from 1,312 messages per language in 0.1.0 to 1,571, **all machine-translated and unreviewed** except English (`en`, `en_GB`) and Portuguese (Brazil), which are written by hand. 52 machine translations are shipped: 49 complete and 3 partial (Interlingue, Kabyle, Luganda); Mapudungun has none. Per-language counts: [i18n-translations.md](i18n-translations.md).
-- **Tests**: 363 CTest entries (310 in a Release configuration, which does not compile the test hooks), against 241 in 0.1.0.
+- **Tests**: 364 CTest entries (310 in a Release configuration, which does not compile the test hooks), against 241 in 0.1.0.
 
 ### Changed
 

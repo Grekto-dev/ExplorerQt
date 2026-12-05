@@ -23,7 +23,7 @@ Second release. The headline is a Windows 11 style Open / Save dialog that other
 - **Language page of Preferences** written in the language in use; changing the language asks "restart now / later" (Esc = later).
 - **The Sort menu marks the sorted column and direction** with the Windows-style dot (6x6 px).
 - **Translations**: the catalogue grew from 1,312 messages per language in 0.1.0 to 1,571 (the dialog and the portal page, the default file manager box, the Recycle Bin columns, the reworded texts, the QA fixes), machine-translated into the shipped languages; **nobody has reviewed these translations**. 49 languages are complete, Interlingue, Kabyle and Luganda are partial, Mapudungun has none ([docs/i18n-translations.md](docs/i18n-translations.md)). English (`en`, `en_GB`) and Portuguese (Brazil) are written by hand.
-- **Test suite**: 363 CTest entries (310 in a Release configuration, which does not compile the test hooks), against 241 in 0.1.0.
+- **Test suite**: 364 CTest entries (310 in a Release configuration, which does not compile the test hooks), against 241 in 0.1.0.
 
 ### Changed
 
