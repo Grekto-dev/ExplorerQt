@@ -9,6 +9,8 @@
 #include "application.h"
 #include "exploreranimation.h"
 #include "explorerbreadcrumb.h"
+#include "explorerappicon.h"
+#include "explorerdialogchrome.h"
 #include "explorerdialogskin.h"
 #include "explorerfdcore.h"
 #include "explorerfdmemory.h"
@@ -26,6 +28,7 @@
 #include <libfm-qt6/libfmqt.h>
 
 #include <QApplication>
+#include <QBuffer>
 
 #include <memory>
 #include <QDir>
@@ -517,6 +520,19 @@ Outcome runRealDialog(const Request& rq) {
         state.insert(QStringLiteral("dark"), PCManFM::ExplorerAnimation::darkMode());
         state.insert(QStringLiteral("themeName"), QIcon::themeName());
         state.insert(QStringLiteral("fallbackThemeName"), QIcon::fallbackThemeName());
+        // The icons of the window: what the window manager gets (QWidget::windowIcon, QWindow::icon) and the glyph the title draws (the app's own icon).
+        for(const int edge : {16, 32, 48, 256}) {
+            const auto png = [edge](const QIcon& icon) {
+                QByteArray bytes;
+                QBuffer buffer(&bytes);
+                buffer.open(QIODevice::WriteOnly);
+                icon.pixmap(QSize(edge, edge), 1.0).save(&buffer, "PNG");
+                return QString::fromLatin1(bytes.toBase64());
+            };
+            state.insert(QStringLiteral("windowIcon%1").arg(edge), png(dlg.windowIcon()));
+            if(dlg.windowHandle()) state.insert(QStringLiteral("qwindowIcon%1").arg(edge), png(dlg.windowHandle()->icon()));
+            if(const auto* chrome = ExplorerDialogSkin::chromeOf(&dlg); chrome && edge == 16) state.insert(QStringLiteral("titleIcon16"), png(chrome->titleIcon()));
+        }
         QFile f(png + QStringLiteral(".json"));
         if(f.open(QIODevice::WriteOnly | QIODevice::Truncate)) f.write(QJsonDocument(state).toJson(QJsonDocument::Compact));
         return o;
@@ -656,6 +672,9 @@ int runFileDialogCli(int& argc, char** argv) {
     }
 #endif
     QApplication app(argc, argv);
+    // The icon of the application on the window the other program gets (_NET_WM_ICON) and, through it, on the title glyph: the main app sets it in
+    // Application's constructor, this bare QApplication would leave the window manager's generic picture.
+    QGuiApplication::setWindowIcon(PCManFM::ExplorerAppIcon::icon());
     QCoreApplication::setApplicationName(QStringLiteral("explorerqt"));
     QCoreApplication::setOrganizationName(QString());
     QGuiApplication::setApplicationDisplayName(QStringLiteral("ExplorerQt"));

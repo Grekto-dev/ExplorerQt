@@ -7,6 +7,7 @@
 // minimum / first position / owner / memory under an explicit key / Esc, X and Alt+F4 / input shield / initial focus / Tab order / footer band.
 // Everything the user chooses reaches the caller only through ExplorerFdFooter::acceptRequested (already resolved and confirmed).
 
+#include "explorerappicon.h"
 #include "explorerdialogchrome.h"
 #include "explorerdialogskin.h"
 #include "explorerfdmemory.h"
@@ -331,11 +332,13 @@ public:
         q->setMinimumSize(outerFor(minimumVisible()));
     }
 
-    // the owner's / the app's icon before the title (MEASURED: 16 px, the Windows common dialog shows the application's); the folder art when there is none
+    // the owner's / the app's icon before the title (MEASURED: 16 px, the Windows common dialog shows the application's): the caller's own icon when it set
+    // one, else the application's (also in a program that never set its own: the command line / portal process), the folder art only without the SVG engine
     void applyTitleIcon() {
         ExplorerDialogChrome* c = chrome();
         if(!c) return;
         QIcon icon = q->windowIcon();
+        if(icon.isNull()) icon = PCManFM::ExplorerAppIcon::icon();
         if(icon.isNull()) icon = PCManFM::ExplorerIcons::icon(QStringLiteral("folder"));
         c->setTitleIcon(icon);
     }
@@ -405,6 +408,9 @@ ExplorerFileDialog::ExplorerFileDialog(QWidget* parent, const QString& caption, 
     setProperty("explorerFileDialog", true);   // ExplorerDialogSkin dresses it by this property (FD-3), not by qobject_cast<QFileDialog*>
     setModal(true);
     setWindowFlag(Qt::WindowContextHelpButtonHint, false);
+    // The window's own icon is the application's when the program has none (a bare QApplication: the command line / the portal backend, an embedder):
+    // the generic picture of the window manager otherwise. An icon the caller sets later replaces it (WindowIconChange -> the title follows).
+    if(QGuiApplication::windowIcon().isNull()) setWindowIcon(PCManFM::ExplorerAppIcon::icon());
 
     // Footer first, parts second: the default focus chain is then Name, Type, Accept, Cancel, upper part (the measured Tab order); applyTabOrder() pins it.
     auto* layout = new QVBoxLayout(this);

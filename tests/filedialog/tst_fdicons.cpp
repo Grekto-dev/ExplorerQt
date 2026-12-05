@@ -14,6 +14,7 @@
 #include "explorerwindowsicons.h"
 #include "settings.h"
 #include "synthetic_windows_set.h"
+#include "fd_appicon_ref.h"
 #include <libfm-qt6/core/folderconfig.h>
 #include <QApplication>
 #include <QCryptographicHash>
@@ -272,6 +273,27 @@ private Q_SLOTS:
         writeSettings(u"default"_s, u"[Appearance]\nIconTheme=fluent\nTheme=dark\n"_s);   // the two choices are independent
         const Child dark = cli(u"open"_s, QString());
         QVERIFY2(!dark.shot.isNull() && hasNoSyntheticColour(dark.shot) && dark.state.value(u"dark"_s).toBool(), qPrintable(dark.err));
+    }
+    // w62: the dialog another program gets (`explorerqt --file-dialog`, the portal backend runs the same process) has the application's icon on the window
+    // (QWidget::windowIcon, QWindow::icon: _NET_WM_ICON) and on the glyph of the title, not the generic window nor the folder of the icon theme.
+    void theCommandLineDialogCarriesTheAppIconOnTheWindowAndTheTitle() {
+        for(const QString& mode : {u"open"_s, u"save"_s}) {
+            writeSettings(u"default"_s, u"[Appearance]\nIconTheme=fluent\n"_s);
+            const Child c = cli(mode, QString());
+            QVERIFY2(!c.shot.isNull(), qPrintable(c.err));
+            QStringList problems;
+            const auto image = [&](const QString& key) { return QImage::fromData(QByteArray::fromBase64(c.state.value(key).toString().toLatin1()), "PNG"); };
+            for(const int edge : {16, 32, 48, 256}) {
+                for(const QString& what : {u"windowIcon"_s, u"qwindowIcon"_s}) {
+                    const QString key = what + QString::number(edge);
+                    const double diff = FdAppIconRef::meanDifference(image(key), FdAppIconRef::packaged(QSize(edge, edge)));
+                    if(!(diff < 1.5)) problems << u"%1 %2: mean difference %3"_s.arg(mode, key).arg(diff);
+                }
+            }
+            const double title = FdAppIconRef::meanDifference(image(u"titleIcon16"_s), FdAppIconRef::packaged(QSize(16, 16)));
+            if(!(title < 1.5)) problems << u"%1 titleIcon16: mean difference %2"_s.arg(mode).arg(title);
+            QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+        }
     }
     void theEnvironmentVariableBeatsTheSavedChoiceLikeInTheApp() {
         writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\n"_s);

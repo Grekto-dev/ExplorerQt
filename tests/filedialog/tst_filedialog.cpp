@@ -9,8 +9,10 @@
 #include "explorerfdcore.h"
 #include "explorerfdfooter.h"
 #include "explorerfdparts.h"
+#include "explorerappicon.h"
 #include "explorerfiledialog.h"
 #include "explorerframeddialog.h"
+#include "fd_appicon_ref.h"
 
 #include <QAbstractButton>
 #include <QApplication>
@@ -1166,6 +1168,55 @@ private Q_SLOTS:
             QVERIFY(top < bottom);
             dlg.hide();
         }
+    }
+
+    // w62: the dialog of a program that is NOT the app (the command line / the portal backend run a bare QApplication, a QFileDialog-compatible embedder
+    // too) carries the application's icon, not the generic window and not the folder of the icon theme: on the window (QWidget::windowIcon, QWindow::icon,
+    // what the window manager shows) and on the glyph the title draws.
+    void theDialogOfABareApplicationCarriesTheAppIconOnTheWindowAndTheTitle() {
+        QVERIFY2(QGuiApplication::windowIcon().isNull(), "this test needs an application without an icon of its own");
+        ExplorerFileDialog dlg(nullptr, u"Abrir"_s, QDir::homePath());
+        QStringList problems;
+        const auto check = [&](const QString& what, const QIcon& icon) {
+            for(const int edge : {16, 32, 48, 256}) {
+                const double diff = FdAppIconRef::meanDifference(icon.pixmap(QSize(edge, edge), 1.0).toImage(), FdAppIconRef::packaged(QSize(edge, edge)));
+                if(!(diff < 1.5)) problems << u"%1 at %2 px: mean difference %3"_s.arg(what).arg(edge).arg(diff);
+            }
+        };
+        check(u"windowIcon before show"_s, dlg.windowIcon());
+        dlg.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+        check(u"windowIcon"_s, dlg.windowIcon());
+        QVERIFY(dlg.windowHandle());
+        check(u"QWindow::icon"_s, dlg.windowHandle()->icon());
+        auto* chrome = ExplorerDialogSkin::chromeOf(&dlg);
+        QVERIFY(chrome);
+        const double title = FdAppIconRef::meanDifference(chrome->titleIcon().pixmap(QSize(16, 16), 1.0).toImage(), FdAppIconRef::packaged(QSize(16, 16)));
+        if(!(title < 1.5)) problems << u"the title glyph: mean difference %1"_s.arg(title);
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+    }
+    // ... and an icon the CALLER sets (before or after the first show) wins, on the window and on the title.
+    void anIconTheCallerSetsWinsOverTheAppIcon() {
+        QPixmap red(64, 64);
+        red.fill(QColor(200, 30, 30));
+        const QIcon mine(red);
+        const auto isMine = [&](const QIcon& icon) { return icon.pixmap(QSize(16, 16), 1.0).toImage().pixelColor(8, 8).red() > 150 && icon.pixmap(QSize(16, 16), 1.0).toImage().pixelColor(8, 8).green() < 80; };
+        {
+            ExplorerFileDialog before(nullptr, u"Abrir"_s, QDir::homePath());
+            before.setWindowIcon(mine);
+            before.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&before));
+            QVERIFY(isMine(before.windowIcon()));
+            QVERIFY(before.windowHandle() && isMine(before.windowHandle()->icon()));
+            auto* chrome = ExplorerDialogSkin::chromeOf(&before);
+            QVERIFY(chrome && isMine(chrome->titleIcon()));
+        }
+        ExplorerFileDialog after(nullptr, u"Abrir"_s, QDir::homePath());
+        after.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&after));
+        after.setWindowIcon(mine);
+        QTRY_VERIFY(ExplorerDialogSkin::chromeOf(&after) && isMine(ExplorerDialogSkin::chromeOf(&after)->titleIcon()));
+        QVERIFY(after.windowHandle() && isMine(after.windowHandle()->icon()));
     }
 };
 
