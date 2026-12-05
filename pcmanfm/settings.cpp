@@ -320,6 +320,37 @@ QString Settings::profileDir(QString profile, bool useFallback) {
     return dirName;
 }
 
+// ---- what a save writes -----------------------------------------------------------------------------------------------------------------
+// Each process of the application keeps its own copy of the Settings and used to write ALL of it: a second instance (another D-Bus session, a window
+// that outlived a change made elsewhere) put every key it had read at start-up back over the file when it saved, undoing the other one's choices
+// ("untick the classic context menus" came back ticked). The writer below hands a key to the file only when this process changed it since it last
+// read or wrote the file, or when the file does not have it yet.
+namespace {
+class ChangedKeysWriter {
+public:
+    ChangedKeysWriter() = default;   // recording only: no file, `current()` is the whole state
+    ChangedKeysWriter(QSettings* target, const QMap<QString, QVariant>* persisted) : target_(target), persisted_(persisted) {}
+
+    void beginGroup(const QString& group) { groups_.append(group); if(target_) target_->beginGroup(group); }
+    void endGroup() { groups_.removeLast(); if(target_) target_->endGroup(); }
+    void remove(const QString& key) { if(target_) target_->remove(key); }
+    void setValue(const QString& key, const QVariant& value) {
+        const QString full = groups_.isEmpty() ? key : groups_.join(QLatin1Char('/')) + QLatin1Char('/') + key;
+        current_.insert(full, value);
+        if(!target_) return;
+        if(persisted_ && persisted_->contains(full) && persisted_->value(full) == value && target_->contains(key)) return;   // not ours to write
+        target_->setValue(key, value);
+    }
+    const QMap<QString, QVariant>& current() const { return current_; }
+
+private:
+    QSettings* target_ = nullptr;
+    const QMap<QString, QVariant>* persisted_ = nullptr;
+    QStringList groups_;
+    QMap<QString, QVariant> current_;
+};
+}  // namespace
+
 bool Settings::load(QString profile) {
     profileName_ = profile;
     QString fileName = profileDir(profile, true) + QStringLiteral("/settings.conf");
@@ -566,12 +597,15 @@ bool Settings::loadFile(QString filePath) {
     contentPatterns_.removeDuplicates();
     settings.endGroup();
 
+    ChangedKeysWriter loaded;
+    writeValues(loaded);
+    persisted_ = loaded.current();
+    persistedFile_ = filePath;
     return true;
 }
 
-bool Settings::saveFile(QString filePath, bool deferSync) {
-    std::unique_ptr<QSettings> filled(new QSettings(filePath, QSettings::IniFormat));
-    QSettings& settings = *filled;
+template<class Writer>
+void Settings::writeValues(Writer& settings) {
 
     settings.beginGroup(QStringLiteral("System"));
     settings.setValue(QStringLiteral("FallbackIconThemeName"), fallbackIconThemeName_);
@@ -742,9 +776,6 @@ bool Settings::saveFile(QString filePath, bool deferSync) {
     settings.setValue(QStringLiteral("PathBarButtons"), pathBarButtons_);
     settings.endGroup();
 
-    // save per-folder settings
-    Fm::FolderConfig::saveCache();
-
     settings.beginGroup(QStringLiteral("Search"));
     settings.setValue(QStringLiteral("searchNameCaseInsensitive"), searchNameCaseInsensitive_);
     settings.setValue(QStringLiteral("searchContentCaseInsensitive"), searchContentCaseInsensitive_);
@@ -756,14 +787,29 @@ bool Settings::saveFile(QString filePath, bool deferSync) {
     settings.setValue(QStringLiteral("NamePatterns"), namePatterns_);
     settings.setValue(QStringLiteral("ContentPatterns"), contentPatterns_);
     settings.endGroup();
+}
 
+bool Settings::saveFile(QString filePath, bool deferSync) {
+    std::unique_ptr<QSettings> filled(new QSettings(filePath, QSettings::IniFormat));
+    // Another file than the one this process read (a save under another profile name) is written whole.
+    const bool patch = filePath == persistedFile_;
+    ChangedKeysWriter writer(filled.get(), patch ? &persisted_ : nullptr);
+    writeValues(writer);
+
+    // save per-folder settings
+    Fm::FolderConfig::saveCache();
+
+    const auto remember = [&] { persisted_ = writer.current(); persistedFile_ = filePath; };
     if(deferSync) {   // the writer thread syncs and deletes it; the status of a deferred write is not known here
-        const bool fine = settings.status() == QSettings::NoError;
+        const bool fine = filled->status() == QSettings::NoError;
+        if(fine) remember();
         ExplorerAsyncSave::adoptSettings(filled.release());
         return fine;
     }
-    settings.sync();
-    return settings.status() == QSettings::NoError;
+    filled->sync();
+    const bool fine = filled->status() == QSettings::NoError;
+    if(fine) remember();
+    return fine;
 }
 
 void Settings::setRecentFilesNumber(int n) {
