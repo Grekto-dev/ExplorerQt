@@ -69,17 +69,48 @@ name selected (blue selection). It replaces the label. This already exists in th
 
 ## 5. What the app does (this wave)
 
-* The app's label is libfm-qt's `FolderItemDelegate` (icon + up to 3 lines, `...` at the end of the last one). Windows allows 4
-  lines; the app keeps libfm's 3 (changing it moves the grid): **CHOICE / known divergence**, unchanged.
-* The item tip (`explorerShowItemTip`) puts the complete name, wrapped to <= 399 px, as the first lines of the tip **only when the
-  label of that item is cut** in the current view: the same test the delegate uses (icon modes: the lines that fit under the icon
-  at the cell width; list/compact/details: the text is wider than its rectangle). It is evaluated for the ONE item under the pointer,
-  on the help event; nothing runs per item, at rest or on paint (0 ms/s idle, no cost with Ctrl+A on 50 000 items).
+* The label is libfm-qt's `FolderItemDelegate` (icon + up to 3 lines, `...` at the end of the last one). Windows allows 4 lines;
+  the app keeps libfm's 3 (changing it moves the grid): **CHOICE / known divergence**, unchanged. Small icons and List in the app
+  size each item to its own text and never cut it (Windows cuts Small icons at a column width): **known divergence**, unchanged,
+  so those modes never get a name line.
+* `explorerShowItemTip` (`pcmanfm/explorercontent.cpp`, help event of the item views) puts the complete name, wrapped to <= 399 px,
+  as the first lines of the tip **only when the label of that item is cut** in the current view. `explorerLabelIsCut()` decides:
+  icon modes = libfm's own layout (`FolderItemDelegate::drawText` step by step: the lines that fit under the icon at the cell
+  width, cut exactly when a further line does not fit); Details = the name is wider than its text rectangle, and only over the
+  Name cell (**CHOICE**: the other columns keep the usual lines). The name goes through `explorerSafeText` (no forged lines, no
+  bidi controls), then every line of the tip wraps at 399 px (`explorerWrapTipName`: word boundaries, anywhere inside a token with
+  no space; **MEASURED** for the name and the long `Tipo:` line, **INFERRED** for the other lines).
+* It runs for the ONE item under the pointer, on the help event. Nothing runs per item, at rest, on paint or on Ctrl+A: a test
+  counts the calls (0 with 600 items selected and repainted, 1-3 for one help event) and a CPU-time test shows the cost of one
+  decision does not depend on the folder (13 us per call in a Debug build with 5 or 50 000 items). Idle cost: 0.
 * Labels are NOT expanded on selection or hover: Explorer does not do it in the reference VM, and an expansion would be a
-  second behaviour with its own cost on large selections.
+  second behaviour with its own cost on large selections. A test pins it (no pixel below the cell changes when a cut label is
+  selected or hovered).
 
 Open decision for the owner: if the Windows they use DOES grow the label of a selected item (older builds did), tell us the
 Windows build and we measure that build; the expansion would be implemented only for the selected items inside the viewport.
+
+Tests (`tests/content/tst_hover.cpp`, CTest `explorer-hover*`, DPR 1 / 1.5 / 2, light and dark): `tipStartsWithTheWholeNameWhenTheLabelIsCut`
+(Extra large, Large, Medium, Details: ASCII with and without spaces, no extension, long extension, CJK, Arabic, emoji, a name with a
+newline, a folder; names that fit get no extra line; box 15 x lines + 5, <= 413 px), `cutDecisionMatchesTheDrawnLabel` (the decision
+equals "a line of the text was left out of the lines really painted", counted from the grab), `detailsTipOverAnotherColumnKeepsTheUsualLines`,
+`selectingOrHoveringACutLabelDoesNotGrowIt`, `tipNameWrapsAtWordsThenAnywhere`, `ctrlAAndPaintRunNoCutTestAndTheTipRunsOne`,
+`cutTestCostDoesNotGrowWithTheFolder`. RED on the base behaviour (no name line): 8 + 3 failures. Mutations, each killed by at least one
+slot: never cut, always cut, no wrapping, name without safe text, wrong fit (+17 px), name line over every column, cut test inside the
+paint loop, label that grows when selected.
+
+Performance (CPU time of the app, pinned core, 6 runs each of the base build and this build, interleaved, Debug builds, host load 6-9;
+the bench of `docs`-external harness `bench.py`, step names as in it): the paint and scroll path is untouched (the diff only adds code
+reached from the help event), and the numbers agree: `malloc` counts are equal to 0.1 % in every step; CPU medians, with the 10 ms
+resolution of the clock and the load, overlap.
+
+| step (50 000 items) | CPU s before (median, min..max) | CPU s after | mallocs k before / after |
+|---|---|---|---|
+| view-icons | 0.145 (0.12..0.22) | 0.160 (0.12..0.20) | 28.83 / 28.82 |
+| scroll100-icons | 0.155 (0.13..0.21) | 0.150 (0.13..0.17) | 71.69 / 71.67 |
+| select-all (Ctrl+A, first paint) | 0.345 (0.30..0.39) | 0.350 (0.30..0.46) | 306.90 / 306.88 |
+
+No gain is claimed and no regression is measurable at this resolution.
 
 ## 6. Evidence and state of the VM
 
