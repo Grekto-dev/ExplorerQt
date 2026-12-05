@@ -1,6 +1,6 @@
 # Wave 27 integration (`phase8/w27-int`)
 
-Four wave 26 branches written separately, merged with `--no-ff` in this order onto `phase8/int` (`33cee270`):
+Four wave 26 branches written separately, merged with `--no-ff` in this order onto `phase8/int` (`d4b2130d`):
 `w26-name` (ExplorerQt, `~/.config/explorerqt`, migration, About), `w26-widths` (navigation pane width and per-folder columns, `folder-views.json` v2),
 `w26-dnd` (drag and drop, `pcmanfm/explorerdragdrop.*`), `w26-perf` (only `tools/perf` and `docs/perf`).
 

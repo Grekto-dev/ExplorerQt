@@ -75,7 +75,7 @@ int leadingRun(const QImage& im, int x0, int y0, int dx, int dy, int limit, int 
 int colorDistance(QRgb a, QRgb b) { return qAbs(qRed(a) - qRed(b)) + qAbs(qGreen(a) - qGreen(b)) + qAbs(qBlue(a) - qBlue(b)); }
 QRgb tokenRgb(const char* hex) { return QColor(QLatin1String(hex)).rgb(); }
 
-// The per-pixel shadow of before w28 (copied verbatim from explorerwindowshape.cpp at 79d8a4cc): the oracle of the row/column version.
+// The per-pixel shadow of before w28 (copied verbatim from explorerwindowshape.cpp at 599cb8a6): the oracle of the row/column version.
 QImage referenceShadow(const QSize& logical, qreal dpr, int margin, int radius) {
     constexpr qreal kShadowAlpha = 0.45, kShadowTau = 7.0, kShadowOffset = 4.0;
     const QSize px(qRound(logical.width() * dpr), qRound(logical.height() * dpr));

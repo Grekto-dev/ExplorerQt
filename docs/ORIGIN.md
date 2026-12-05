@@ -25,13 +25,13 @@ The numbers are stored in a file and are **never computed while the program runs
 
 ## Numbers (generated)
 
-Measured at commit `f24c61c4f4`, the last code commit before the commit that records this document (field `measured_at` of `docs/origin-stats.json`). The commit is stored so that `--check` reproduces the same result at any time; the table **does not update itself** when the code changes, only when somebody runs `--write` (see "How to update").
+Measured at commit `4e3fb3ed2e`, the last code commit before the commit that records this document (field `measured_at` of `docs/origin-stats.json`). The commit is stored so that `--check` reproduces the same result at any time; the table **does not update itself** when the code changes, only when somebody runs `--write` (see "How to update").
 
 <!-- origin-stats:begin -->
 | Measure | Value |
 |---|---|
-| Base (last upstream commit) | `56312ce4a0` (tag 2.4.1), 1,757 upstream commits |
-| Measured at commit | `f24c61c4f4` (1,021 project commits after the base) |
+| Base (last upstream commit) | `39f315d3d3` (tag 2.4.1), 1,757 upstream commits |
+| Measured at commit | `4e3fb3ed2e` (1,021 project commits after the base) |
 | Application source at the base (`pcmanfm/*.{cpp,h,ui}`) | 43 files, 17,542 lines |
 | Application source now | 191 files, 70,784 lines |
 | Lines still original (blame -w -M -C) | 12,127 (17.1 % of the current code) |
@@ -81,7 +81,7 @@ Measured at commit `f24c61c4f4`, the last code commit before the commit that rec
 
 ## Why the number fell (94.6 % → 69.1 %)
 
-An earlier version of this document and of `README.md` said **75.5 % new code and 94.6 % of the base code still present**, measured at commit `29fb8b6097`. Today's numbers are **82.9 % and 69.1 %**. Both pairs were right for the commit they were measured at; what changed is the code. Between that commit and the one measured now the project removed dead code and PCManFM-Qt's desktop-manager mode, and rewrote parts of upstream files.
+An earlier version of this document and of `README.md` said **75.5 % new code and 94.6 % of the base code still present**, measured at commit `663c075f1f`. Today's numbers are **82.9 % and 69.1 %**. Both pairs were right for the commit they were measured at; what changed is the code. Between that commit and the one measured now the project removed dead code and PCManFM-Qt's desktop-manager mode, and rewrote parts of upstream files.
 
 Of the 17,542 lines that PCManFM-Qt 2.4.1 had in `pcmanfm/`, **30.9 % are no longer in the code**, as follows:
 
@@ -95,7 +95,7 @@ Two remarks to read the numbers correctly:
 - "Of the base code, still present" (69.1 %) and "lines still original" of the current code (17.1 %) answer different questions (the first has as its denominator what upstream had, the second what the project has today, which grew). Neither of them reduces the attribution: what remains is PCManFM-Qt code.
 - "Rewritten" in the table of numbers means that fewer than half of the file's **current** lines are original; this also happens when a file only grew (`view.cpp` keeps 245 of its 250 original lines and has 777 today). That is why the count (6 files) is not a count of files rewritten from scratch.
 
-**Attribution has not changed.** ExplorerQt is still a derivative of PCManFM-Qt 2.4.1 (GPL-2.0-or-later; authors Hong Jen Yee (PCMan), the LXQt team, tsujan and many others, 175 distinct author names in the history; see `AUTHORS`). The files that came from upstream keep their headers and copyright notices, the complete upstream history is in this repository (the base `56312ce4a0`, tag 2.4.1, contains every removed file), and `LICENSE`, `AUTHORS` and `README.upstream.md` stay as they are.
+**Attribution has not changed.** ExplorerQt is still a derivative of PCManFM-Qt 2.4.1 (GPL-2.0-or-later; authors Hong Jen Yee (PCMan), the LXQt team, tsujan and many others, 175 distinct author names in the history; see `AUTHORS`). The files that came from upstream keep their headers and copyright notices, the complete upstream history is in this repository (the base `39f315d3d3`, tag 2.4.1, contains every removed file), and `LICENSE`, `AUTHORS` and `README.upstream.md` stay as they are.
 
 ## Verdict
 

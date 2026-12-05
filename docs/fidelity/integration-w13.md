@@ -1,6 +1,6 @@
 # Wave 13 integration (w13-del, w13-ren)
 
-Author: Grekto. Branch `phase8/w13-int` (base `phase8/w12-int` `9088c58`), `--no-ff` merges in this order: `phase8/w13-del` (`e2a356a`), `phase8/w13-ren` (`b4234ea`).
+Author: Grekto. Branch `phase8/w13-int` (base `phase8/w12-int` `10c4b7c`), `--no-ff` merges in this order: `phase8/w13-del` (`6458122`), `phase8/w13-ren` (`6a557e4`).
 Documents from each side: [message-boxes.md](message-boxes.md) §M4 (w13-del), [rename-inline.md](rename-inline.md) and [dialogs-l8.md](dialogs-l8.md) (w13-ren).
 
 ## Conflicts and how they were resolved

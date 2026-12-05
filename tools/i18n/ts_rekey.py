@@ -20,7 +20,7 @@ import re
 import sys
 from xml.sax.saxutils import escape
 
-# (context, old English source, new Portuguese source): the exact diff of f6defb3 (main-win.ui and view.cpp).
+# (context, old English source, new Portuguese source): the exact diff of 0c65129 (main-win.ui and view.cpp).
 REKEY = [
     ("MainWindow", "Show &Hidden", "&Itens ocultos"),
     ("MainWindow", "&Ascending", "&Crescente"),
@@ -42,7 +42,7 @@ REKEY = [
     ("PCManFM::View", "Open in New T&ab", "Abrir em nova &guia"),
     ("PCManFM::View", "Open in New Win&dow", "Abrir em nova &janela"),
     ("PCManFM::View", "Open in Termina&l", "Abrir no &Terminal"),
-    # Later, the mnemonic letters of the sort menu and of the classic context menus were made unique (14b1897): the sources changed
+    # Later, the mnemonic letters of the sort menu and of the classic context menus were made unique (1077487): the sources changed
     # again. Chained after the steps above, so a catalogue at either stage ends on the current source.
     ("MainWindow", "Ta&manho", "Tam&anho"),
     ("MainWindow", "Diferenciar mai&úsculas e minúsculas", "Di&ferenciar maiúsculas e minúsculas"),

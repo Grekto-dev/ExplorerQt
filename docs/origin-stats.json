@@ -1,5 +1,5 @@
 {
-  "base_commit": "56312ce4a0c728155a9127372bc7b84651caad08",
+  "base_commit": "39f315d3d375c73af92e2c5c855373ad142fb38e",
   "base_file_survival": [
     [
       "pcmanfm/desktopwindow.cpp",
@@ -277,11 +277,11 @@
   "files_renamed": 0,
   "files_rewritten": 6,
   "files_unchanged": 6,
-  "first_own_commit": "243767085e02343263b60190d71ff19c187c304e",
+  "first_own_commit": "ab55f376943172dfda4244e698383cc5e1def849",
   "head_files": 191,
   "head_lines": 70784,
   "head_nonblank": 65394,
-  "measured_at": "f24c61c4f4bc6b07163363c5b93a7eee5de6b3a3",
+  "measured_at": "4e3fb3ed2e793e3c94e6e2939f37ff856eaff52d",
   "method": "git blame -w -M -C over tracked pcmanfm/*.{cpp,h,ui}; original = lines attributed to commits up to the base",
   "new_lines": 58657,
   "new_nonblank": 54626,

@@ -1,7 +1,7 @@
 # Reliability of the real visual pause test
 
 Scope: `liveOperationPauseButtonWaitsForBackendAck`, on snapshot
-`337002eb8b54ce9e486e7e1a1106eb24a0b50459`. No change to the controller,
+`648cc3ec3c75dd7e7869298e1290475f267f51d7`. No change to the controller,
 the dialog, the libfm-qt engine, or the overlay patches.
 
 ## Reproduction and causality

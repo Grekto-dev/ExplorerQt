@@ -1,6 +1,6 @@
 # Wave 19 integration (`phase8/w19-int`)
 
-Base `phase8/w18-fix` (`1c45d4b`, installed). `--no-ff` merges, in this order: `w19-trash` (02e672f), `w19-home` (c33ce15), `w19-chrome` (a115e70), `w19-dialogs` (fdd5b8c).
+Base `phase8/w18-fix` (`6036bc8`, installed). `--no-ff` merges, in this order: `w19-trash` (bad2d7f), `w19-home` (d9a7bcd), `w19-chrome` (865c894), `w19-dialogs` (f66a291).
 
 ## Conflicts
 **No text conflicts** in the four merges (`ort` strategy; `en_catalog.py`, `pcmanfm-qt_en*.ts`, `pcmanfm/CMakeLists.txt`, `tests/CMakeLists.txt`, `application.*`, `mainwindow.cpp`, `tabpage.cpp`,
@@ -35,7 +35,7 @@ The command bar buttons with a menu (New, Sort, View, "···") keep the hover c
 
 # Wave 19 review fixes (`phase8/w20-fix`)
 
-Base `d9fbc88` (installed). H1 (privacy tied to `ExplorerHomeStore`) and H2 (`home:///` tab in the Launcher) were already closed by the integrator and **confirmed** by test, not redone: H1 = `theOpenInicioPageFollowsThePrivacyBoxesAndLimpar` / `okAndApplyWriteCancelDoesNot` (`tests/w19int`); H2 = `aSavedInicioTabIsRestoredWhileTheDaemonIsStuck` (`tests/startup`). Both passed in the final state.
+Base `e0bf15b` (installed). H1 (privacy tied to `ExplorerHomeStore`) and H2 (`home:///` tab in the Launcher) were already closed by the integrator and **confirmed** by test, not redone: H1 = `theOpenInicioPageFollowsThePrivacyBoxesAndLimpar` / `okAndApplyWriteCancelDoesNot` (`tests/w19int`); H2 = `aSavedInicioTabIsRestoredWhileTheDaemonIsStuck` (`tests/startup`). Both passed in the final state.
 
 | Finding | Fix | Test (RED → GREEN) |
 |---|---|---|

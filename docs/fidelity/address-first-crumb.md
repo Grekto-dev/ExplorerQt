@@ -82,7 +82,7 @@ Windows (96 dpi, UIA/pixels): 16x16 icon at +13 (ink ≈ +14..28), 5x8 chevron c
 `tests/chrome/tst_firstcrumb.cpp` (`explorer-firstcrumb`, `-dpr-1.5`, `-dpr-2`; light and dark): opens 12 kinds of folder (Trash, Network, Home, This PC, `~`, subfolder, `/mnt`, `/`, `sftp://`, few and many breadcrumbs, long path scrolled to the start) and measures the ink (icon, chevron, text) in the grab; it requires: chevron ink EQUAL to the Trash's (tolerance 0 physical px at DPR 1; 1 px at 1.5/2), the same icon ink across folders with the same glyph, the icon inside the 16 px cell at +13 and centered, the 5x8 chevron centered at +50.5, the text at +74 (±1 logical px by bearing); the `/` crumb has only icon + chevron.
 `FIRSTCRUMB_TABLE=<file>` writes this doc's table, `FIRSTCRUMB_SHOTS=<dir>` the captures. `tst_addressstart::folderStartIsTheSameGroupAsThePlaces` (formerly `folderStartIsUnchanged`, which pinned the old 69 px) and the subfolder menu anchor in `tst_addressbar` (26 px plate) follow the new pattern.
 
-* RED on the base (HEAD 597cf1ee + only the test): fails at the 3 DPRs, light and dark (chevron at +54 instead of +48, text at +83, remote host at +161, places' icon at +15).
+* RED on the base (HEAD 0a229088 + only the test): fails at the 3 DPRs, light and dark (chevron at +54 instead of +48, text at +83, remote host at +161, places' icon at +15).
 * Mutations that fail it (DPR 1): places with +3 px of left padding (icon at +16, text at +77); places' chevron box +3 px; without the 4 px less on the breadcrumb after the root (text at +78).
 * GREEN: 4/4 at the 3 DPRs; `explorer-addressstart*`, `explorer-navhover*`, `explorer-addressbar*` stay green.
 

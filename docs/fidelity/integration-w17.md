@@ -1,6 +1,6 @@
 # Wave 17 integration (`phase8/w17-int`)
 
-Base `phase8/w16-icons` (`3bbcbbb`). `--no-ff` merges, in this order: `w17-robust`, `w17-attrs`, `w17-hover`, `w17-cosm`, `w17-boxes`.
+Base `phase8/w16-icons` (`cf0f4af`). `--no-ff` merges, in this order: `w17-robust`, `w17-attrs`, `w17-hover`, `w17-cosm`, `w17-boxes`.
 
 ## Conflicts and resolution
 | Merge | File | Resolution |

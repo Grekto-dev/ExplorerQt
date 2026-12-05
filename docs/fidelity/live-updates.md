@@ -21,7 +21,7 @@ Machine with load ~7-10 (other agents), Debug (-O0), `taskset` on 1 core for the
 * Inactive/minimized window: nothing changes in libfm (the model is updated the same way, for free); offscreen does not really minimize (the row records this).
 * The cache flag is the sharing of the `Folder` itself; there is no reload on focus.
 
-## Table: surface × change → updates by itself? (latency ms; before the fixes = HEAD c981df85)
+## Table: surface × change → updates by itself? (latency ms; before the fixes = HEAD 539d186b)
 
 Typical latencies (range of 3-6 repetitions). «=» = same as the row of the first surface.
 

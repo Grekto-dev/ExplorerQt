@@ -60,6 +60,19 @@ def find_base():
     return git('rev-parse', first + '^').strip(), first
 
 
+def base_tag(base):
+    """Name of the upstream release tag of the base commit. If the history was rewritten (a signed upstream commit loses its signature
+    and gets a new hash) the tag may be missing or point at the old commit: then a tag whose commit has the very same tree names it."""
+    exact = git('describe', '--tags', '--exact-match', base, check=False).strip()
+    if exact:
+        return exact
+    tree = git('rev-parse', base + '^{tree}').strip()
+    for name in sorted(git('tag', '--list').split()):
+        if git('rev-parse', '--verify', '-q', name + '^{tree}', check=False).strip() == tree:
+            return name
+    return git('describe', '--tags', base, check=False).strip()
+
+
 def blame(commit, path, upstream):
     """(original lines, original non-blank, total, non-blank) of `path` at `commit`."""
     out = git('blame', '--porcelain', '-w', '-M', '-C', commit, '--', path, check=True)
@@ -160,7 +173,7 @@ def measure(at, ctest_entries):
     names.pop('', None)
     return {
         'method': 'git blame -w -M -C over tracked pcmanfm/*.{cpp,h,ui}; original = lines attributed to commits up to the base',
-        'base_commit': base, 'base_tag': (git('describe', '--tags', '--exact-match', base, check=False).strip() or git('describe', '--tags', base, check=False).strip()),
+        'base_commit': base, 'base_tag': base_tag(base),
         'first_own_commit': first_ours, 'measured_at': head,
         'upstream_commits': len(upstream), 'own_commits': ours_n,
         'base_files': len(base_files), 'base_lines': base_total, 'base_nonblank': base_nb,

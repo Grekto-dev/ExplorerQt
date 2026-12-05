@@ -1,6 +1,6 @@
 # "Intermittent" SEGFAULTs of `tst_addressbar_flyout` and `tst_explorerchrome` — root cause
 
-Origin: during the gate of agent `w7-fixc` (base `233a2d5`), `explorer-addressbar-flyout` died with SIGSEGV in the `MainWindow` destructor and
+Origin: during the gate of agent `w7-fixc` (base `67b64b7`), `explorer-addressbar-flyout` died with SIGSEGV in the `MainWindow` destructor and
 `explorer-chrome` in `findChild`, with a fluent build compiling in parallel. Nothing reproduced afterwards. This note records the investigation (W9-C).
 
 ## Verdict
@@ -39,7 +39,7 @@ because they make timeouts blow — they do not cause the failure. That is why n
 3. **The production-race hypothesis was ruled out**: 1138 runs under load (6 `yes` loops with `nice 19` + up to 13 tests in parallel + other agents'
    builds, average load 10–17) without **any** fatal signal — see numbers below; ASAN (with `detect_stack_use_after_return`) and UBSAN clean.
 
-## Investigation numbers (before the fix, base `be1c672`)
+## Investigation numbers (before the fix, base `7ab46aa`)
 
 | Run | Target | Runs | SIGSEGV/ABRT/ASAN |
 |---|---|---|---|

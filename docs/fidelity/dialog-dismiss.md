@@ -16,7 +16,7 @@ focus either, **there is never a `WindowDeactivate` or a `MouseButtonPress`**. T
 Evidence 1 (spy filter on the probe's `qApp`, `CHD_SPY=1`, XTEST click on the owner window with the modal chooser open): no `MouseButtonPress`
 (type 2) on any widget; the only activity is the `WindowDeactivate`/`FocusIn` from opening the chooser.
 
-Evidence 2 (`tests/test_chooser_dismiss_xephyr.py`, private Xephyr + metacity, pointer via XTEST; "before" = commit 3ba98843, "after" = this one):
+Evidence 2 (`tests/test_chooser_dismiss_xephyr.py`, private Xephyr + metacity, pointer via XTEST; "before" = commit 611ad27f, "after" = this one):
 
 | click | before | after |
 |---|---|---|

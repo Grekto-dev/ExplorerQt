@@ -21,7 +21,7 @@ The process rules (source = only the VM screen, no automatic tracing, captures o
 | States | Disabled = Normal at 0.36 opacity. |
 | Aliases | Alias of a non-redrawn name → canonical name → Fluent (`redrawn-aliases.json`). |
 
-The documents `icons-clean-d1…d7`, `icons-clean-ws2` and `icons-clean-dpr` (per-family measurements) were **not restored**: they are in git history (commit `18d0a66`).
+The documents `icons-clean-d1…d7`, `icons-clean-ws2` and `icons-clean-dpr` (per-family measurements) were **not restored**: they are in git history (commit `167b235`).
 
 ### Points of use (audited)
 
@@ -37,10 +37,10 @@ The documents `icons-clean-d1…d7`, `icons-clean-ws2` and `icons-clean-dpr` (pe
   `drive-removable` resolves in the `ExplorerIcons::icon()` wrapper, but not through `QIcon::fromTheme()`; the aliases
   `window-*` have files in the clean theme and the frame paints them (see the D5/D6 section below).
 
-### D5/D6: what is wired to the UI and what is not (`phase7/wired2`, code 78428a5)
+### D5/D6: what is wired to the UI and what is not (`phase7/wired2`, code 434183d)
 
 This section describes the **real** matrix of the `phase7/wired2` branch (frame/commands, surfaces and dialogs fronts, plus the
-review fixes: search ✕, chevrons, Show highlight, dialogs' icon helper). It replaces the text of base `962d191`.
+review fixes: search ✕, chevrons, Show highlight, dialogs' icon helper). It replaces the text of base `9362007`.
 
 Rule common to the wired surfaces: the Clean SVG is only used if the Clean set is active **and** the name has Clean artwork in both
 schemes (`ExplorerIcons::hasCleanArt`, or `cleanSetActive()` + `resourcePath(name)` containing `win11-clean`, or the helper
@@ -77,7 +77,7 @@ VM measurement; contrasts cited are WCAG ratios of the app's raster.
 | Item | State |
 |---|---|
 | Legacy `TabPage` filter (`FilterBar`, `tabpage.cpp`) | `QLineEdit::setClearButtonEnabled(true)` with the **native** clear; `search-clear` applies only to the header search (`explorerSearch`). |
-| Submenu chevron of the **classic** menu | The classic menu has its own `QMenu::right-arrow` only if `arrowImage()` (`explorercontextmenu.cpp`) can write the PNG to the cache. With the cache **not writable** (`arrowImage()` empty) it has no rule of its own and would inherit the clean arrow from the window's sheet. There is only a comment in the code (`explorerchrome.cpp`, ~1402); **the comment gets the justification wrong**: it says "QSS cannot unset an inherited image", but the same file uses `image:none` (~1364) for the indicator of the More/⌄ buttons, so a `QMenu::right-arrow { image:none }` in the classic menu's sheet would be possible. It was neither done nor was the comment corrected in this round (the compiled and tested code is 78428a5). No test for the scenario. |
+| Submenu chevron of the **classic** menu | The classic menu has its own `QMenu::right-arrow` only if `arrowImage()` (`explorercontextmenu.cpp`) can write the PNG to the cache. With the cache **not writable** (`arrowImage()` empty) it has no rule of its own and would inherit the clean arrow from the window's sheet. There is only a comment in the code (`explorerchrome.cpp`, ~1402); **the comment gets the justification wrong**: it says "QSS cannot unset an inherited image", but the same file uses `image:none` (~1364) for the indicator of the More/⌄ buttons, so a `QMenu::right-arrow { image:none }` in the classic menu's sheet would be possible. It was neither done nor was the comment corrected in this round (the compiled and tested code is 434183d). No test for the scenario. |
 | **Descending** sort arrow at 1× | Below the 3:1 gate (2–3 connected px; `QEXPECT_FAIL` only in that case in `sortArrowsStayLegibleInBothSchemes`, light and dark), but **faithful to the reference**: the VM's own reference measures 3.69:1 (light) and 4.70:1 (dark) and 3 connected px (see [icons-clean-d5.md](icons-clean-d5.md), "Contraste da seta de ordenação" (Sort arrow contrast)). Our SVG: 3.41 and 4.58. At 1.5× and 2× it passes. Thickening the stroke worsens the measured similarity. |
 | Sort menu | `sort-asc`/`sort-desc` arrive through `view-sort-ascending/descending` of the `.ui` via the theme, with no new wiring: "Ascending" and "Descending" **do not have distinct icons** (same line drawing, they do not indicate direction). |
 | Tri-state and disabled boxes | `OptionsCheckBox`/`ClassicCheck` keep their own painter in those states; `checkbox-indeterminate` and the disabled variants are not consumed. |

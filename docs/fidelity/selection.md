@@ -34,7 +34,7 @@ Not measured in this first reference: click/Ctrl/Shift, empty click, escape/canc
 
 ## Cycle 2: cleanup target and compositing (2026-11-12)
 
-Base: `41e4c33ee009b6813535751e47b866226cead9e3`. New evidence, in this worktree: `.state/alpha-proof/cycle2/`. The full 70,728-byte/11-file diff was read (`review-ui-41e-full.diff`, SHA-256 `6db41ed320cbd07a31a9ba8f037adc796094c862c60b32178e58d5f2cea21a0e`), not the truncated artifact.
+Base: `6f8e72427e9328b7a2e36c0a4f9299ed5e386771`. New evidence, in this worktree: `.state/alpha-proof/cycle2/`. The full 70,728-byte/11-file diff was read (`review-ui-41e-full.diff`, SHA-256 `6db41ed320cbd07a31a9ba8f037adc796094c862c60b32178e58d5f2cea21a0e`), not the truncated artifact.
 
 - Display: CLI, `DISPLAY` and `EXPLORER_XTEST_DISPLAY` must match before the WM and before each X11 open, including cleanup. PID/starttime, peer, ancestry and flock remain. Two tests without a real server intercept opens/input and went from RED (one improper open in each case) to GREEN (zero opens/injections). The native case also refuses `--session --display :19` under real ownership of `:20`, before creating `wm.log`.
 - Alpha: only the local brush changed, to RGBA `(0,102,204,85)`, keeping the border `(0,120,212)`. It is a SourceOver model inferred from the PNGs, not an observed Windows API. On the grid reference, inclusive ROI `(374,398)–(704,417)`: 105 black pixels become `(0,34,68)`; the 6,620 pixels agree with the model within 1 level/channel. White becomes `(170,204,238)`.
@@ -51,7 +51,7 @@ The before/after desktop snapshots were identical. The historical baseline alrea
 
 ## Fixes from the S1/L1/L2/L3/N1 review (2026-10-31)
 
-Fix worktree: `.state/worktrees/fix-ui-review`, base `785bc3b`. Evidence from this round is kept in that worktree's `.state/`, not in the historical `.state/selection-proof/`.
+Fix worktree: `.state/worktrees/fix-ui-review`, base `b5adf8b`. Evidence from this round is kept in that worktree's `.state/`, not in the historical `.state/selection-proof/`.
 
 - L1: icon replacement in `initStyleOption`, after the Qt base. The regression actually paints a magenta `DecorationRole` with a known name and compares the image with the default painting using the expected SVG. It also checks preservation of the path role and of the model's icon, and the fallback for an unknown name. The sidebar aliases translate existing roles (Home, documents, downloads, media, computer, network, optical drive, trash), without creating paths, services, accounts or a OneDrive entry.
 - L2: each child view reuses its single own style proxy, located among the direct children even when QSS wraps `style()`. Repetition, navigation and details/icons switching preserve that boundary; the global style stays alive and intact. The painting regression keeps separately checking the RGB fill `(170,204,238)` and the border `(0,120,212)`.

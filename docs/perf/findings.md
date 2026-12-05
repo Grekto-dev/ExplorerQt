@@ -6,11 +6,11 @@ Build: `.state/build-asan` = Debug + `-fsanitize=address,undefined -fno-omit-fra
 
 | finding | status | commit |
 |---|---|---|
-| F1 `sortActions[-1]` (stack-buffer-overflow) | **fixed** (C1): the new page does not write column -1 | 5239fc58 |
-| F2 `eventFilter` with the child view being destroyed (vptr) | **fixed** (C2): the filter leaves the old child before the mode switch | a5e7d64e |
-| F3 `QPointer<QDialog>` of an object being destroyed | **fixed** (C3): compares the raw `QObject*` | 07490e7d |
-| F4 `static_cast<Application*>(qApp)` | **fixed** (C4): `qobject_cast` | 8990d4b9 |
-| F7 freed balloon read by the `rename` test | **fixed in the test** (`QPointer`) | b0d2a979 |
+| F1 `sortActions[-1]` (stack-buffer-overflow) | **fixed** (C1): the new page does not write column -1 | a452d83b |
+| F2 `eventFilter` with the child view being destroyed (vptr) | **fixed** (C2): the filter leaves the old child before the mode switch | 554561aa |
+| F3 `QPointer<QDialog>` of an object being destroyed | **fixed** (C3): compares the raw `QObject*` | 9305a9d0 |
+| F4 `static_cast<Application*>(qApp)` | **fixed** (C4): `qobject_cast` | cce9309e |
+| F7 freed balloon read by the `rename` test | **fixed in the test** (`QPointer`) | f67b247f |
 | F5 leaks (LSan), F6 false positives | unchanged (not the project's / low severity) | — |
 
 **"Green" ASan subset (build-asan, `ASAN_LEAKS=0`, private session per test):** `explorer-ui` (127 cases), `explorer-w24int`, `explorer-theme-pref`, `bars-fluent-dpr1`, `explorer-home`, `startup-block`, `w19int`, `explorer-content`, `explorer-large-icons`, `explorer-view-persist`, `explorer-addressbar`, `explorer-ctxmenu`, `explorer-computer`, `windows-theme`, `explorer-properties`, `explorer-p8int-dpr-1`, `delpaths-dpr-1`, `neterrors-dpr-1`, `explorer-transferdlg`, `nav-ui`, `explorer-folder-options`, `fileprompts-dpr-1`, `icon-sizing`, `i18n-catalogues` etc.: **zero ASan/UBSan reports** (no `asan.*`/`ubsan.*` file). Remaining failures are timing ones, see below.

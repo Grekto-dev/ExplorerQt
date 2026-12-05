@@ -11,7 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 SAVED = json.loads((ROOT / 'docs/origin-stats.json').read_text())
 # the tips of the four branches merged by wave 27: name, widths, drag and drop, performance (tools and documents only)
-TIPS = {'w26-name': '5854ed7c', 'w26-widths': '25eb11f3', 'w26-dnd': '88053b9c', 'w26-perf': '9d666902'}
+TIPS = {'w26-name': 'f6468864', 'w26-widths': '37141747', 'w26-dnd': '63cc3741', 'w26-perf': 'b162a5c0'}
 # files only the united tree has: the rename + migration, the widths store, the drag-and-drop engine, the About, the integration test itself
 UNITED_FILES = ('pcmanfm/explorerlegacymigration.cpp', 'pcmanfm/explorerfolderviews.cpp', 'pcmanfm/explorerdragdrop.cpp',
                 'pcmanfm/exploreraboutdialog.cpp', 'tests/w27int/tst_w27int.cpp')

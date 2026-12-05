@@ -100,7 +100,7 @@ the color (#d6d6d6 / #383838) and the vertical position did not change; with a v
 
 Tests (`tests/bars/tst_bars.cpp`, CTest `bars-{fluent,clean}-dpr{1,15,2}`): `groupDividerFollowsThePaneWidth`, `firstGroupDividerSitsBetweenInicioAndThePinnedFolders`,
 `groupDividerKeepsTheSymmetricRightInsetOfAnOddPane` (formerly `…KeepsTheMeasuredRightInset…`) and `groupDividerStopsBeforeAVisibleScrollBar` now require
-**free columns on the right == free columns on the left** (±1 device px) and last column = `width − 11`. RED on base 4e0bcd8 (`pane 158 light: last 130 want 147`;
+**free columns on the right == free columns on the left** (±1 device px) and last column = `width − 11`. RED on base 16f0771 (`pane 158 light: last 130 want 147`;
 at DPR 1.5 `last 196 want 221`), GREEN afterwards.
 
 ### 1c. Wave 6 (item 1) — the SECOND divider: between Home and the pinned folders
@@ -141,7 +141,7 @@ Request: "just a small aesthetic change" (translated from the Portuguese origina
 `inicio-quero.png` (as I want it). Surface = the **Home row of the side pane** (crop: 1 px line at the end of the command bar at y = 12, the pane's vertical
 divider at x = 205, that of the "New" button at x = 102 on rows 0–5; the pane starts at y = 13). Measured by PIL: the images are identical **except** for the
 Home row, 7 px lower (icon y 28–39 → 35–46, text 34–39 → 41–46, same x); the divider under it (y = 67, #383838) did **not** move. A render of the app
-from base 9e57d333 (private Xephyr, dark, DPR 1, pt_BR) is **pixel for pixel equal** to the "today" image in the text region (maximum difference 0) and on the line at the end of the
+from base bdc76c03 (private Xephyr, dark, DPR 1, pt_BR) is **pixel for pixel equal** to the "today" image in the text region (maximum difference 0) and on the line at the end of the
 command bar/divider (y = 55 below it, as in the crop): the "today" image is this same app, not another version/scale.
 
 | (pane coordinates, logical px) | before | after |

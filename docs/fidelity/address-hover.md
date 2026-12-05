@@ -6,7 +6,7 @@ User request (with two crops of our app): "we also need to fix the size of the b
 
 REAL pointer (XTEST) in a private Xephyr, 1120x650 window, row background `#1a2128` (dark) / `#f0f5fa` (light); `.state/w32-cap.py`, `.state/w32-shots/xephyr/`.
 
-| | before (base ba85c080) | after | Windows |
+| | before (base e6402b87) | after | Windows |
 |---|---|---|---|
 | Back/Forward/Up/Refresh, shape | **24 x 36**, SQUARE corners (x = button + 12, y = row − 2) | **32 x 32**, radius 4, centered on the glyph, 8 px below the top of the row | 32 x 32 = UIA, radius ~4 |
 | color, dark hover | OPAQUE `#363636` (+28/+21/+14 over the background) | +13 over the background (white 6 %) | +12/+13 |

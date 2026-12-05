@@ -1,6 +1,6 @@
 # Common file dialog (Open / Save as / Select folder) — technical design (w31-fd)
 
-Author: Grekto. Status: **DESIGN, nothing built.** Base: `phase8/int` 769a5fca, branch `phase8/w31-fd`. Reconnaissance done only by reading the code, the cited
+Author: Grekto. Status: **DESIGN, nothing built.** Base: `phase8/int` c8aa05de, branch `phase8/w31-fd`. Reconnaissance done only by reading the code, the cited
 primary sources and the system (read-only). Nothing was installed or changed outside this file.
 Convention: **VERIFIED** (I read the code/doc/file and cite where) · **INFERRED** (my deduction) · **UNCERTAIN** (I did not verify; stated as coming from memory or left as a question).
 The measurement of the real dialog in the VM belongs to ANOTHER agent (`.state/p8/w31-ref/`, still empty when I wrote this): this document does **not** repeat measurements; the existing ones
@@ -350,7 +350,7 @@ I did not measure: the dialog's build time, memory cost, real behavior on Waylan
 6. i18n: accept real pt-BR + en/en_GB and the other languages falling back to the source until there is a translation?
 
 ## Sources read in this task
-- Repository code (worktree `p8-w31-fd`, base 769a5fca) and `.deps/src/libfm-qt/src/{filedialog,filedialoghelper,pathedit}.*`.
+- Repository code (worktree `p8-w31-fd`, base c8aa05de) and `.deps/src/libfm-qt/src/{filedialog,filedialoghelper,pathedit}.*`.
 - `https://flatpak.github.io/xdg-desktop-portal/docs/` : `doc-org.freedesktop.portal.FileChooser.html`, `doc-org.freedesktop.impl.portal.FileChooser.html`, `portals.conf.html`, `writing-a-new-backend.html`.
 - `https://raw.githubusercontent.com/flatpak/xdg-desktop-portal/main/desktop-portal/xdp-portal-config.c` (`.portal` discovery, branch `main`).
 - `https://doc.qt.io/qt-6/qfiledialog.html`, `https://doc.qt.io/qt-6/qpa.html`, and `src/gui/kernel/{qguiapplication,qplatformthemefactory}.cpp` from qtbase's `dev` branch (via raw.githubusercontent.com).

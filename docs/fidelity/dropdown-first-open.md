@@ -8,7 +8,7 @@ opening it again makes it go back to normal)”. The attached screenshot no long
 Under all the conditions below, the 1st opening of each dropdown was EQUAL to the 2nd (popup geometry, sizeHint and pixels, difference 0) and the popup was complete.
 No production code was changed.
 
-Measurements (private Xephyr, real Debug app and also the installed Release `0.2.0-d84541e`, clean start per run, XTEST click):
+Measurements (private Xephyr, real Debug app and also the installed Release `0.2.0-9b30bc8`, clean start per run, XTEST click):
 
 | dropdown | 1st opening | 2nd opening |
 |---|---|---|
@@ -30,7 +30,7 @@ Setup (everything in a PRIVATE Xephyr, `+extension COMPOSITE/DAMAGE/RENDER`, pri
 - compositor: `muffin` 6.6.3 alone AND the `cinnamon` 6.6 shell itself (with panel, window effects on, Mint-Y-Dark-Aqua theme) as the manager. Proof that it
   was compositing: the `_NET_WM_CM_S0` selection has an owner (that is what the app's `compositingAvailable()` reads) and a second manual `XCompositeRedirectSubwindows` gives `BadAccess`.
   Software GL (llvmpipe) in both; `-glamor` also falls back to llvmpipe here. The user's real GPU was not covered.
-- app: the INSTALLED Release `0.2.0-d84541e` (and the HEAD Debug), with `--profile visual-preview` and a copy of the real `settings.conf` (Hayden/`IconTheme=windows`,
+- app: the INSTALLED Release `0.2.0-9b30bc8` (and the HEAD Debug), with `--profile visual-preview` and a copy of the real `settings.conf` (Hayden/`IconTheme=windows`,
   `Language=pt_BR`, `Theme=system`, thumbnail mode 96, saved maximized window), `folder-views.json`, Hayden icon cache and `windows-icons.verified` seal.
 - user environment (read from the real Cinnamon process): `QT_QPA_PLATFORMTHEME=kde` (the plugin does not exist in the package: Qt falls back to `gtk3` through
   `XDG_CURRENT_DESKTOP=X-Cinnamon`; checked in `/proc/<pid>/maps`: `libqgtk3.so` + `libgtk-3` loaded), `QT_ACCESSIBILITY=1` with a live AT-SPI bus,

@@ -5,7 +5,7 @@ User request: "we also want the window to have rounded corners". This document s
 
 ## 1. Diagnosis of the main window (before)
 
-| Point | Situation in `phase8/int` (8f70f14) |
+| Point | Situation in `phase8/int` (0ad2915) |
 |---|---|
 | Creation | `MainWindow` (QMainWindow) with `Qt::FramelessWindowHint` (`setupExplorerChrome`), no window-manager decoration (`_MOTIF_WM_HINTS` without decoration), type `_NET_WM_WINDOW_TYPE_NORMAL`, no `WM_TRANSIENT_FOR` |
 | Title bar | its own: `TitleBar` (tabs + `CaptionButton` minimize/maximize/close), 38 px + divider |
@@ -84,7 +84,7 @@ See the end of this file (§7) for the numbers of the final run.
   (corners out, middle in, radius ≈ 5 px on row 0, disappears on maximize); square corners by profile and by `plain`; reading of the backing store
   after partial repaints of the corners (idempotent); two windows.
 * **RED**: the same test against the binary without `ExplorerWindowShapeController::attach` fails (see §7); the X11 verifier against the base
-  `8f70f14` fails on the 4 corners (`TL corner is not the desktop colour: (127,147,161) vs (0,0,0)`).
+  `0ad2915` fails on the 4 corners (`TL corner is not the desktop colour: (127,147,161) vs (0,0,0)`).
 * `tests/run_main_window_x11.sh <binary> <none|compositor> <output>` (CTest `main-window-x11-none|compositor`, `-DEXPLORER_X11_TESTS=ON`, label `x11`):
   private Xephyr (never :0/:1) + metacity `--no-composite` / Muffin (GL, `_NET_WM_CM_S0` with an owner). It asserts: `WM_TRANSIENT_FOR` absent, type NORMAL,
   no SKIP_TASKBAR; with a compositor, a 32-bit visual + `_GTK_FRAME_EXTENTS`=24, corners of the visible frame **not black** over the white desktop and with a shadow
@@ -110,25 +110,25 @@ See the end of this file (§7) for the numbers of the final run.
 
 ## 6. Side finding (not fixed)
 
-Under **metacity** the double click on the title does **not** maximize (not even on the base `8f70f14`): the initial press becomes `startSystemMove()` and the WM swallows the
+Under **metacity** the double click on the title does **not** maximize (not even on the base `0ad2915`): the initial press becomes `startSystemMove()` and the WM swallows the
 release, so Qt does not see the second click as a double click. Under **Muffin** it maximizes. The verifier uses the maximize button when the double click does not work and records which was used.
 
 ## 7. Final run
 
-Tree at `caadd66` (code = `69d6fe3`, then docs only). Serial CTest `-j1`, private environment, libfm overlay of `p6-integration` verified (`diff -r` of the rebuilt source = identical, headers and `fm-qt6_export.h` equal, `.so` newer than the source):
+Tree at `a0b95c0` (code = `deeb32c`, then docs only). Serial CTest `-j1`, private environment, libfm overlay of `p6-integration` verified (`diff -r` of the rebuilt source = identical, headers and `fm-qt6_export.h` equal, `.so` newer than the source):
 
 | Build | Result |
 |---|---|
 | `EXPLORER_ICON_THEME=clean` | 100/100 pass (840 s), includes `explorer-windowshape-dpr-1/1.5/2`, `explorer-chrome*`, `nav-ui*`, `explorer-p8int*`, `fidelity-harness`, `explorer-properties*` |
 | Fluent-only | 75/75 pass (518 s) |
 | X11 verifier (private Xephyr) | `main-window-x11` none/compositor at 100% and 150%, light and dark: all the asserted facts pass; `props-window-x11` (Properties, after the helper extraction) none/compositor pass |
-| RED | without `attach()` the tests fail (`WA_TranslucentBackground` false, `shape` null); the X11 verifier against the base `8f70f14` fails on the 4 corners |
+| RED | without `attach()` the tests fail (`WA_TranslucentBackground` false, `shape` null); the X11 verifier against the base `0ad2915` fails on the 4 corners |
 
 Only adjustment to an existing test: `explorer-chrome*` (`cleanCaptionButtonsPaintTheD5SvgsInEveryState`) now ignores the pixels of the top-right corner of the **window** ((radius+1)² square) when looking for "lost pixels" of the Close button: measured, at 200% the inner ring of the arc tints (78,0) at 4/255 and at 150% the pixel (68,12); they belong to the window shape, not to the button. Tolerance not relaxed. A run with `EXPLORER_WINDOW_CHROME=translucent EXPLORER_WINDOW_SHADOW=1` forced across the whole CTest (composited X11 mode on offscreen): **fails** in tests that measure the whole window (`explorer-ui` minimum width 808≠760, `nav-ui`, `explorer-chrome`: positions shift by 24 px), as expected: that mode only exists on composited X11, out of reach of the offscreen CTest; the geometry tests run in the default offscreen mode (no margin).
 
 Captures (Xephyr+Muffin GL / metacity, `docs/fidelity/window-corners/`): `canto-sup-esq-ampliado-12x.png` (compositor light/dark, mask light/dark), `compositor-escuro.png`, `sem-compositor-claro.png`, `maximizada-reta.png`. Inspected by eye: smooth antialiased arc and continuous border on the compositor (soft shadow, no black pixel or notch); 1 px steps and no black corner on the mask; maximized square, 1 px border, no margin.
 
-**Conflict with `phase8/polish-bars` (9260162)**: `git merge-tree` with this branch reports no textual conflict (explorerchrome.cpp, tests/CMakeLists.txt, tst_explorerchrome.cpp touch distinct sections). Untested semantic risk: `tst_bars` measures glyphs in the bars in window coordinates (on offscreen the margin is 0, so it should not change) and the Close button test of both branches touches near the same loop.
+**Conflict with `phase8/polish-bars` (f7c3c7e)**: `git merge-tree` with this branch reports no textual conflict (explorerchrome.cpp, tests/CMakeLists.txt, tst_explorerchrome.cpp touch distinct sections). Untested semantic risk: `tst_bars` measures glyphs in the bars in window coordinates (on offscreen the margin is 0, so it should not change) and the Close button test of both branches touches near the same loop.
 
 ## 8. Wave 6 (polish)
 * **Input region** (RED→GREEN in the X11 verifier, Xephyr + Muffin): on the base, dragging 20 px outside the frame resized (width 1230→1250) and the window was under the pointer at 20 px; afterwards, dragging at 20 px does not resize, at 4 px it resizes, the window is under the pointer at 4 and 7 px and **not** at 20 px, `input_shape` = [16,16,frame+16]; maximized = whole area; restored = frame + band again. Without a compositor (metacity) everything is the same as before.

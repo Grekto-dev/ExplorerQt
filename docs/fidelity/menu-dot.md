@@ -1,6 +1,6 @@
 # Menu option mark: the dot (wave 45)
 
-Owner's decision: the **Classificar** (Sort by) menu marks the active column and the direction ("Crescente"/"Decrescente", Ascending/Descending) with a DOT, "as in the VM" (before: the check mark ✓, commit e23e00c7).
+Owner's decision: the **Classificar** (Sort by) menu marks the active column and the direction ("Crescente"/"Decrescente", Ascending/Descending) with a DOT, "as in the VM" (before: the check mark ✓, commit e19e4872).
 
 ## Measurement (VM, Recycle Bin Sort by menu, dark, 100%)
 

@@ -108,7 +108,7 @@ claim of parity with Windows Explorer.**
   default manager desktop and MIME equal **to the snapshot taken before the round**). This
   is not a comparison with the original baseline: see Known limitations. The
   earlier rounds (17/17) appear only in the coordinator's notes, with no persisted log.
-- Review status: backend (`85f4f5a`), evidence, UI and build passed
+- Review status: backend (`f588d10`), evidence, UI and build passed
   independent review after correction cycles (the build review left one
   documentation finding that was fixed without a new review); the integration delta
   was reviewed and rejected over this documentation, which was corrected afterwards. There is no

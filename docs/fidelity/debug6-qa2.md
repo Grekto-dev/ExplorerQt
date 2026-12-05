@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Debug round 6 — QA 2 findings (w41): what was fixed, what is by design, what is left for a decision
 
-Source: `.state/p8/w41-qa2/INDEX.md` (installed app 0.2.0-a261550). Each item was confirmed in the code of branch `phase8/w42-qa` before any change.
+Source: `.state/p8/w41-qa2/INDEX.md` (installed app 0.2.0-e02d82f). Each item was confirmed in the code of branch `phase8/w42-qa` before any change.
 
 ## Fixed (with a test that fails without the fix)
 

@@ -104,7 +104,7 @@ No colour/geometry difference inside `explorercontent*` was found, so there was 
 The only red of the last fluent gate was `explorer-about` due to a **30 s timeout under load** (3 fractions in parallel, slow `gvfsd` on activation); in isolation, with a private environment, it passes in 1.7 s. It has no relation to the hover.
 
 ## Wave 17: measurements from `.state/p8/w11-ref` applied, and what was not
-Source: `2-tooltips`, `3-caixas-selecao`, `4-hover-placa` (Windows 11 pt-BR VM, DPI 96, light and dark). F-01..F-04 of the wave 7 review were already closed (commits `9ae0602`, `b638732`, `03c2ca6`, `8af05b1`); here only sort/keyboard was added to the F-04 test.
+Source: `2-tooltips`, `3-caixas-selecao`, `4-hover-placa` (Windows 11 pt-BR VM, DPI 96, light and dark). F-01..F-04 of the wave 7 review were already closed (commits `0a7309a`, `abe626a`, `d4734e2`, `1757054`); here only sort/keyboard was added to the F-04 test.
 
 | Measurement | Windows | App now | Test |
 |---|---|---|---|

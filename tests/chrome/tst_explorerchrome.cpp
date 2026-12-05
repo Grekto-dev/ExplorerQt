@@ -2574,7 +2574,7 @@ private Q_SLOTS:
 int main(int argc, char** argv) {
     QTemporaryDir config;
     if(!config.isValid()) return 2;
-    // Own the environment (recipe of tests/icons/tst_fluentapp.cpp fc134f7): no desktop platform theme and NO session bus, so
+    // Own the environment (recipe of tests/icons/tst_fluentapp.cpp 812f8f4): no desktop platform theme and NO session bus, so
     // this Application is always the primary instance even if the installed app / another test holds the D-Bus name.
     qputenv("QT_QPA_PLATFORMTHEME", "");
     qunsetenv("GTK_THEME");

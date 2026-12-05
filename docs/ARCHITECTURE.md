@@ -2,7 +2,7 @@
 
 ## Scope
 
-ExplorerQt is a real fork of `lxqt/pcmanfm-qt`, based on tag **2.4.1** (`56312ce4a0c728155a9127372bc7b84651caad08`). It is neither a web interface nor a new file manager with `QFileSystemModel` replacing the existing engine: Qt 6 and `libfm-qt` keep the pages, history, models, clipboard and file operations, and the Explorer interface is built on top of them in `pcmanfm/`. How much of the original code survives, measured with `git blame`, is in [ORIGIN.md](ORIGIN.md).
+ExplorerQt is a real fork of `lxqt/pcmanfm-qt`, based on tag **2.4.1** (`39f315d3d375c73af92e2c5c855373ad142fb38e`). It is neither a web interface nor a new file manager with `QFileSystemModel` replacing the existing engine: Qt 6 and `libfm-qt` keep the pages, history, models, clipboard and file operations, and the Explorer interface is built on top of them in `pcmanfm/`. How much of the original code survives, measured with `git blame`, is in [ORIGIN.md](ORIGIN.md).
 
 The executable is `explorerqt` (package, desktop entry and D-Bus name `explorerqt` / `org.grekto.ExplorerQt`). The name does not imply any affiliation with Microsoft or LXQt. The interface code is the project's own; the default icons are the MIT glyphs of the open-source `microsoft/fluentui-system-icons` repository (third-party; see "Fluent icons" below). No Windows font, icon, library, brand image or other proprietary resource is extracted or distributed.
 

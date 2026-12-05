@@ -180,7 +180,7 @@ Captures (private Xephyr :93, see `docs/fidelity/address-bar-behavior/compare-*.
 RED→GREEN verification (`tests/chrome/tst_addressbar.cpp`, 24 tests, `EXPLORER_ICON_SET=fluent`, offscreen): before the implementation — 15 of 23 tests failed (hover, pressed, tint, cursor, flyout, glyph, last segment's chevron, Esc vs search filter); after — 24/24. The 6 editing tests that already passed (click on the empty area, Esc cancels, Enter navigates, focus loss) stay as a regression guard; Esc only passed because the global window shortcut cleared the search and moved the focus (test `escapeInTheEditorLeavesTheSearchFilterAlone` was red). CTest serial -j2 without the heavy ones on both builds: `clean` 57/57, `fluent` 39/39 (the base `fluent` had 38).
 
 ### 9.1 Independent review (phase 8, p8-fix-addr): I/O off the GUI thread, accessibility, keyboard
-Review findings, verified at HEAD `b11f64d` and fixed in `explorerbreadcrumb.{h,cpp}` (tests: `tests/chrome/tst_addressbar_flyout.cpp`, CTest `explorer-addressbar-flyout`; `tst_addressbar` keeps passing).
+Review findings, verified at HEAD `4a1d815` and fixed in `explorerbreadcrumb.{h,cpp}` (tests: `tests/chrome/tst_addressbar_flyout.cpp`, CTest `explorer-addressbar-flyout`; `tst_addressbar` keeps passing).
 
 | Finding | State | How / test |
 |---|---|---|

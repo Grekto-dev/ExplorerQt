@@ -1,6 +1,6 @@
 # Wave 12 integration (L2, L3, L4, L7, L5, L8, vmsum)
 
-Author: Grekto. Branch `phase8/w12-int` (base `phase8/w11-ui`), `--no-ff` merges in this order: L2 (again, `b3f4ec8`), L3, L4, L7, L5, L8, vmsum.
+Author: Grekto. Branch `phase8/w12-int` (base `phase8/w11-ui`), `--no-ff` merges in this order: L2 (again, `da79e60`), L3, L4, L7, L5, L8, vmsum.
 Index of the wave's documents: [message-boxes.md](message-boxes.md) §11 (L1/L2), [rename-inline.md](rename-inline.md) (L3), [net-errors.md](net-errors.md) (L4),
 [transient-menus.md](transient-menus.md) (L7), [dialog-skin.md](dialog-skin.md) (L5), [dialogs-l8.md](dialogs-l8.md) (L8), [vm-w11-summary.md](vm-w11-summary.md) (measurements),
 [i18n-l6.md](i18n-l6.md) (catalogs).
@@ -23,4 +23,4 @@ Index of the wave's documents: [message-boxes.md](message-boxes.md) §11 (L1/L2)
 ## Catalogs en / en_GB
 
 Messages: en 1499 (481 untranslated = source text already in English, inherited from upstream), en_GB 1499 (43 untranslated); finished: en 1018, en_GB 1456.
-Before the wave (4e0bcd8): en 1377 messages, 481 untranslated.
+Before the wave (16f0771): en 1377 messages, 481 untranslated.

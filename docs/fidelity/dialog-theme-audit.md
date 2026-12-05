@@ -10,7 +10,7 @@ Convention: **MEASURED** (Windows 11 26H2 VM, `.state/p8/w19-ref/2-opcoes-pasta/
 
 ## 2. Inventory (`grep QDialog|QMessageBox|QFileDialog|QInputDialog|QColorDialog|QFontDialog|Fm::*Dialog`)
 
-BEFORE = measured at base commit `1c45d4b` with the app in dark theme (DPR 1 captures seen; **DPR 2 BEFORE not captured**: the old binary was not rebuilt, the code was the same at both DPRs). AFTER = this batch, DPR 1 and 2 seen, light and dark. Dialog names are given in English; the app's pt-BR source strings are «Opções de Pasta» (Folder Options), «Preferências» (Preferences), «Conectar ao servidor» (Connect to server), «Criar lançador» (Create launcher), «Propriedades» (Properties), «Abrir com» (Open with).
+BEFORE = measured at base commit `6036bc8` with the app in dark theme (DPR 1 captures seen; **DPR 2 BEFORE not captured**: the old binary was not rebuilt, the code was the same at both DPRs). AFTER = this batch, DPR 1 and 2 seen, light and dark. Dialog names are given in English; the app's pt-BR source strings are «Opções de Pasta» (Folder Options), «Preferências» (Preferences), «Conectar ao servidor» (Connect to server), «Criar lançador» (Create launcher), «Propriedades» (Properties), «Abrir com» (Open with).
 
 | dialog (origin) | BEFORE: follows the app? | corners | frame / X | dropdowns / buttons | AFTER |
 |---|---|---|---|---|---|

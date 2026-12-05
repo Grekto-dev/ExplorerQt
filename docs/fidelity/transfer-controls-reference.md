@@ -4,8 +4,8 @@ Evidence (outside Git, on the developer's machine):
 `.state/fidelity/reference/phase2/controls-20261113T235224Z/` (manifest with
 the sha256 of 504 artifacts; `input_events.json` with the 18 input events;
 473 PNG frames) and the calibration `calib-20261113T225654Z/`. Operator scripts
-are on the local branch `reference-copy` (commit `1658b25`), not yet
-integrated.
+are on a local branch of the developer's machine that is not part of the
+published history.
 
 Environment: Windows VM (build 26300 reported), pt-BR, 1440×900, 96 DPI, dark
 theme, copy of a task-owned 3 GiB file, ~245 MiB/s. Input sent through

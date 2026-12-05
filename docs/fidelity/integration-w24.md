@@ -1,8 +1,8 @@
 # Wave 24 integration (`phase8/w24-int` = `phase8/w22-fix` + `phase8/w23-fix`)
 
 ## What was merged
-- **w22** (`7a43a564`): persistent per-folder view mode, Preferences > Theme dropdown (`[Appearance] Theme=system|light|dark`), Home > Filter.
-- **w23** (`f8a1820e`): the gear of the "Opções" (Options) item = the user's SVG (`icons/clean/source/icone-engrenagem.svg`) and the new start of the address bar (inert house, chevron with plate and list of places, name).
+- **w22** (`7c377c78`): persistent per-folder view mode, Preferences > Theme dropdown (`[Appearance] Theme=system|light|dark`), Home > Filter.
+- **w23** (`196e02ff`): the gear of the "Opções" (Options) item = the user's SVG (`icons/clean/source/icone-engrenagem.svg`) and the new start of the address bar (inert house, chevron with plate and list of places, name).
 - Single text conflict: `tools/i18n/en_catalog.py` (two adjacent `add(...)` blocks, both kept; `py_compile` ok). `pcmanfm-qt_en.ts` / `_en_GB.ts`: `ours` side + `lupdate` + `ts_merge_new.py` (+11) + `fill_en.py`; never by hand. The two "Opções de Pasta" (Folder Options) messages that w23 still had and w22 rewrote remain only in the w22 version.
 
 ## Semantic integration (test `tests/w24int/tst_w24int.cpp`, CTest `explorer-w24int`)
@@ -16,4 +16,4 @@ Lesson from the test: under the offscreen plugin a SECOND top-level window steal
 
 ## Verdict on the light line (247,247,247) in the dark theme (Phase 0)
 - **Status bar separators: intentional.** The VM has exactly that: a 1×12 `#f7f7f7` column on the `#1c1c1c` bar at x=233 (and 397 with a selection) in `.state/p5/visual-20261118/vm-dark-selected-full.png` and `.state/p5/annotated-20261119/guest-dark-closed-full.png` (rechecked in this wave, same pixels); `kDark.statusSeparator` = `#f7f7f7` is measured in both themes; see `status-info.md` ("Divisória quase branca no escuro", i.e. near-white divider in dark) and the test `statusDividerIsTheMeasuredF7F7F7InBothSchemes`. No color changed.
-- **Splitter between pane and list: must NOT be light in dark** (`kDark.splitter` = `#2b2b2b`). What w22 saw in the installed app was the status bar; the real bug was another one: after a live switch to dark the splitter and the status bar separators kept the light color of the previous scheme. Fixed in `7a43a564` (`theHairlinesFollowTheLiveChange`, RED on the splitter).
+- **Splitter between pane and list: must NOT be light in dark** (`kDark.splitter` = `#2b2b2b`). What w22 saw in the installed app was the status bar; the real bug was another one: after a live switch to dark the splitter and the status bar separators kept the light color of the previous scheme. Fixed in `7c377c78` (`theHairlinesFollowTheLiveChange`, RED on the splitter).

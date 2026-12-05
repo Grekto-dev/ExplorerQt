@@ -2,7 +2,7 @@
 
 ## Scope
 
-Fixes for findings S1/L1 of the review of `597b585`, restricted to the
+Fixes for findings S1/L1 of the review of `c5fc28b`, restricted to the
 selection harness. There is no change to the production application, painting,
 the style proxy, DND, icons or the backend.
 

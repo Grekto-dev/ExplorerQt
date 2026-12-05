@@ -2406,7 +2406,7 @@ private Q_SLOTS:
 int main(int argc, char** argv) {
     QTemporaryDir config;
     if(!config.isValid()) return 2;
-    // Hermetic like tests/icons/tst_fluentapp.cpp (fc134f7): no platform theme and NO session bus, so Application is the
+    // Hermetic like tests/icons/tst_fluentapp.cpp (812f8f4): no platform theme and NO session bus, so Application is the
     // primary instance whatever else runs (installed app, sibling worktree, parallel test).
     qputenv("QT_QPA_PLATFORMTHEME", "");
     qunsetenv("GTK_THEME");

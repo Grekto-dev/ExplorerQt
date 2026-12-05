@@ -33,10 +33,10 @@ Reading the table honestly: **one scenario improved a great deal** (switching vi
 
 ## Where the 9.41 s went and what fixed it
 
-`View::applyRubberBandStyle` switched on `QTreeView::setUniformRowHeights(true)` after `setStyle` and the content theme. The `QTreeView` that libfm-qt creates on a view-mode switch already has the model (50,000 rows), and each of those two steps re-laid it out, asking the delegate and the style for the height of every row (and the model for a thumbnail of every file). The flag is now set first. Evidence in the commit `ca7cea08` (profile: 65 % of the time in the style functions; an experiment that only turned the flag on earlier gave 8.5 s to 0.04 s and a pixel-identical screenshot) and its test (20,000 entries, Icons to Details under 400 ms of thread CPU, plus the geometry of the rows).
+`View::applyRubberBandStyle` switched on `QTreeView::setUniformRowHeights(true)` after `setStyle` and the content theme. The `QTreeView` that libfm-qt creates on a view-mode switch already has the model (50,000 rows), and each of those two steps re-laid it out, asking the delegate and the style for the height of every row (and the model for a thumbnail of every file). The flag is now set first. Evidence in the commit `d09c3a65` (profile: 65 % of the time in the style functions; an experiment that only turned the flag on earlier gave 8.5 s to 0.04 s and a pixel-identical screenshot) and its test (20,000 entries, Icons to Details under 400 ms of thread CPU, plus the geometry of the rows).
 
 ## Sources
 
-- Before: `before.md`, the bench of the development build of 0.2.0 (commit `d84541e`) installed at the time, 5 repetitions per row, 2026-12-03.
+- Before: `before.md`, the bench of the development build of 0.2.0 (commit `9b30bc8`) installed at the time, 5 repetitions per row, 2026-12-03.
 - After: `after39.md`, the bench of the 0.2.0 candidate Release build, 5 repetitions per row, 2026-12-04.
 - Earlier measurements (Debug and Release builds, before any of these changes): [baseline.md](baseline.md) and [findings.md](findings.md).

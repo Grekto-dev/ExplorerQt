@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Per-default-application icon: where the extra mallocs came from (w49)
 
-Request: the Release bench of `f5ee10ff` (the "the file's icon follows the type's default application" feature, `pcmanfm/explorerappicons.*`) showed,
+Request: the Release bench of `0a8fc97e` (the "the file's icon follows the type's default application" feature, `pcmanfm/explorerappicons.*`) showed,
 against the previous version, +13 % mallocs at startup (310.15 k → 351.63 k), +14 % in the Open/Save dialog, +11…+32 % when scrolling in Details and
 +2.5 MB of RSS. CPU had not gotten worse. Here: the cause of each malloc, what was changed, what was measured and what was discarded.
 
@@ -52,7 +52,7 @@ against the previous version, +13 % mallocs at startup (310.15 k → 351.63 k), 
 
 ## Before × after (Release, same libraries, median of 5; single core)
 
-| scenario | before (`f5ee10ff`) | after | |
+| scenario | before (`0a8fc97e`) | after | |
 |---|---|---|---|
 | startup: mallocs | 352.36 k | **337.53 k** | −4.2 % (−14.8 k; the whole feature cost +41 k: +26 k remain = GIO 15 k + SVG 7.5 k + rest, see above) |
 | startup: CPU | 0.21 s (0.19…0.24) | 0.18 s (0.14…0.22) | **within load noise** (load 7–9): I do not claim a CPU gain at startup; the reader's work was ~1 ms on the worker thread |

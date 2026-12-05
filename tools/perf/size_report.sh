@@ -17,7 +17,7 @@ rep() { # label binary overlay-lib
   local lf=$ov/lib/libfm-qt6.so.17.0.0
   echo "  libfm-qt6.so: $(stat -c %s "$lf") bytes; producer: $(readelf --debug-dump=info "$lf" 2>/dev/null | grep -m1 DW_AT_producer | sed 's/.*: //' | cut -c1-200)"
 }
-rep "Debug (installed, phase8/int 33cee270)" $P8/install/bin/explorerqt $WT/.state/libfm-overlay-prefix
+rep "Debug (installed, phase8/int d4b2130d)" $P8/install/bin/explorerqt $WT/.state/libfm-overlay-prefix
 [ -x .state/install-release/bin/explorerqt ] && rep "Release app (-O2 -DNDEBUG, gc-sections, as-needed)" .state/install-release/bin/explorerqt $WT/.state/libfm-overlay-release
 echo "=== shared libraries mapped by the app (ldd): $(ldd $P8/install/bin/explorerqt | awk '/=>/{print $3}' | wc -l) files, $(ldd $P8/install/bin/explorerqt | awk '/=>/{print $3}' | xargs -r stat -L -c %s | awk '{s+=$1} END {printf "%.1f MB", s/1e6}')"
 echo "   unused direct dependencies (ldd -u): $(ldd -u $P8/install/bin/explorerqt | grep -vc 'Unused direct')"

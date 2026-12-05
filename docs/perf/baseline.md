@@ -2,7 +2,7 @@
 
 > **w28:** section 8 below brings the "after" column (w28 Debug × installed Debug). Sections 0–7 are the original w26 measurement.
 
-A **measurement-only** phase: no production code was changed. Measured commit: `phase8/int 33cee270` (installed in `p8-int/.state/install`, sha256 `124f054b…`).
+A **measurement-only** phase: no production code was changed. Measured commit: `phase8/int d4b2130d` (installed in `p8-int/.state/install`, sha256 `124f054b…`).
 How to reproduce each measurement: `tools/perf/README.md`. Raw data (CSV/JSON/logs/profiles): `.state/p8/w26-perf/` (not versioned; the numbers below are copies).
 
 ## 0. How to read this
@@ -206,7 +206,7 @@ Per flow (Debug | Full Release): time until idle, CPU, total `execve`/`connect`/
 
 ## 8. After w28 (`phase8/w28-perf`) — same `tools/perf` scripts, same machine
 
-**How it was measured.** "Before" = the installed app (`phase8/int 79d8a4cc`, Debug, sha256 `446eda7d…`, libfm overlay 0001..0005, `937343cf…`). "After" = the Debug build of this tree (`.state/build-fluent`) with the local overlay rebuilt with patch `0006` (`libfm-qt6.so.17.0.0` `cf42ce06…`). Each binary ran the chain `startup.py` (5 repetitions, median), `workload.py`, `mem.py`, `idle.py` and `iotrace.py` in a private Xephyr/dbus.
+**How it was measured.** "Before" = the installed app (`phase8/int 599cb8a6`, Debug, sha256 `446eda7d…`, libfm overlay 0001..0005, `937343cf…`). "After" = the Debug build of this tree (`.state/build-fluent`) with the local overlay rebuilt with patch `0006` (`libfm-qt6.so.17.0.0` `cf42ce06…`). Each binary ran the chain `startup.py` (5 repetitions, median), `workload.py`, `mem.py`, `idle.py` and `iotrace.py` in a private Xephyr/dbus.
 
 **Load caveat (important).** The "before" ran with **load average 12–16** and the "after" with **load ≈ 5** (other agents on the machine). The CPU consumed (`cpu_s`) is less sensitive than wall-clock time, but **part of the difference in startup and in short scenarios comes from the load**; the order-of-magnitude gains (open 50,000, Compact, scroll, sort) are too large for that. In w26 the same "open 50,000" scenario gave 40.1 s in Debug (lower load); in the "before" of this round it gave 73.7 s (higher load). Both numbers appear below. The workload was run **once** per binary (not 5×); only B1's Release had 5 repetitions.
 

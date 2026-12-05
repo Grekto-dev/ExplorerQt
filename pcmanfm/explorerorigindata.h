@@ -4,8 +4,8 @@
 
 namespace ExplorerOriginData {
 inline constexpr const char* kBaseTag = "2.4.1";
-inline constexpr const char* kBaseCommit = "56312ce4a0";
-inline constexpr const char* kMeasuredAt = "f24c61c4f4";
+inline constexpr const char* kBaseCommit = "39f315d3d3";
+inline constexpr const char* kMeasuredAt = "4e3fb3ed2e";
 inline constexpr int kBaseFiles = 43;
 inline constexpr int kBaseLines = 17542;
 inline constexpr int kHeadFiles = 191;
