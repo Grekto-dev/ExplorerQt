@@ -19,6 +19,7 @@
 
 
 #include "application.h"
+#include "explorerappicon.h"
 #include "explorerlanguage.h"
 #include "explorerterminal.h"
 #include "mainwindow.h"
@@ -175,7 +176,7 @@ Application::Application(int& argc, char** argv):
     setOrganizationDomain(QStringLiteral("grekto.dev"));
     // Before anything reads a setting: copy (never move) the folders of the former name on the first run, see explorerlegacymigration.h.
     ExplorerLegacyMigration::logReport(ExplorerLegacyMigration::migrate(ExplorerLegacyMigration::currentRoots()));
-    setWindowIcon(QIcon::fromTheme(QStringLiteral("explorerqt")));
+    setWindowIcon(ExplorerAppIcon::icon());   // the app's own icon, compiled in (same file as the installed one)
 
     Launcher::installAppChooserGuard(this); // D-02: Properties -> Open with -> Customize
     // Every QMessageBox of the app (ours, libfm's, Qt's static helpers) is shown with the Windows 11 frame and content; opt-in switch:

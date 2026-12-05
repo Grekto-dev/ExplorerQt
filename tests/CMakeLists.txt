@@ -185,15 +185,17 @@ endif()
 add_executable(tst_about tst_about.cpp)
 target_include_directories(tst_about PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_compile_definitions(tst_about PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm"
-    EXPECTED_FORK_VERSION="${EXPLORERQT_VERSION}")
-target_link_libraries(tst_about PRIVATE pcmanfm-core Qt6::Test)
+    EXPECTED_FORK_VERSION="${EXPLORERQT_VERSION}"
+    EXPLORER_APP_ICON_SVG="${PROJECT_SOURCE_DIR}/packaging/icons/explorerqt.svg")   # the packaged icon: the reference of the app-icon slots
+target_link_libraries(tst_about PRIVATE pcmanfm-core Qt6::Test Qt6::Svg)
 add_test(NAME explorer-about COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_about>)
 set_tests_properties(explorer-about PROPERTIES TIMEOUT 120 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 # The same page at 1.5x and 2x (offscreen: the device screen is 800x600, so the mouse slot stays in the 1x entry).
 foreach(_dpr IN ITEMS 1.5 2)
     add_test(NAME explorer-about-dpr-${_dpr} COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_about>
         headerHasNameVersionAndDescription hasThePagesAboutOriginAndLicences originStatesTheMeasuredNumbers licencesAreExactlyTheOnesOfTheFiles
-        readableInBothSchemesAndFollowsTheSchemeLive nothingIsClippedAtThisScale englishComesFromTheTranslationFile runtimeIdentities)
+        readableInBothSchemesAndFollowsTheSchemeLive nothingIsClippedAtThisScale englishComesFromTheTranslationFile runtimeIdentities
+        theAppIconIsThePackagedArtwork theWindowsOfTheAppCarryTheAppIconNotAFolder theAboutPageShowsTheAppIcon)
     set_tests_properties(explorer-about-dpr-${_dpr} PROPERTIES TIMEOUT 120
         ENVIRONMENT "QT_SCALE_FACTOR=${_dpr};LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endforeach()

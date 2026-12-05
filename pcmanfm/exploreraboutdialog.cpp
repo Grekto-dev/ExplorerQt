@@ -3,6 +3,7 @@
 #include "exploreraboutdialog.h"
 #include "explorerdialogchrome.h"
 #include "explorerdialogskin.h"
+#include "explorerappicon.h"
 #include "explorericons.h"
 #include "explorerorigindata.h"
 
@@ -248,7 +249,7 @@ void ExplorerAboutDialog::refreshPages() {
     if(text == shownText_ && base == shownBase_) return;
     shownText_ = text;
     shownBase_ = base;
-    QIcon appIcon = QIcon::fromTheme(QStringLiteral("explorerqt"));   // the installed icon, else the scheme-aware folder of the app
+    QIcon appIcon = PCManFM::ExplorerAppIcon::icon();   // the app's own icon (compiled in), else the scheme-aware folder
     if(appIcon.isNull()) appIcon = PCManFM::ExplorerIcons::icon(QStringLiteral("folder"));
     icon_->setPixmap(appIcon.pixmap(icon_->size(), devicePixelRatioF()));
     const QColor linkColor = readableLink(QColor(base.lightness() < 128 ? 0x60 : 0x00, base.lightness() < 128 ? 0xcd : 0x67, base.lightness() < 128 ? 0xff : 0xc0), base);

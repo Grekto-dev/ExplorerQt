@@ -71,6 +71,14 @@ owner**: Tux sitting on a grey drive with a green LED (`icons/clean/source/tux-d
 Tux mascot was created by Larry Ewing (credit as a courtesy). It replaces the downloaded icon whose picture is the Windows logo: that file is no longer
 in the manifest and the application deletes a copy that an older version left in the user's cache.
 
+The **icon of the application** itself (`packaging/icons/explorerqt.svg`: a folder with a penguin; the launcher, menu entry, taskbar, window icon, the About
+page and the title of the file dialog) was also **supplied by the project owner**, as `explorer_tux.svg`. The penguin is a **Tux-style rendition**, not the original
+Tux image; the Tux mascot was created by Larry Ewing (credit as a courtesy; no legal opinion is given here). The drawing was taken unchanged (the rendered pixels are identical at
+16, 24, 32, 48, 128 and 512 px); the only edit is an XML declaration and two comments (licence and provenance) in front of `<svg`. sha256 of the shipped file
+`68516d5cd13e98f33bb0407c71aa72a268ab82b393d6b4ae81fa1681cf484b0b`; sha256 of the drawing alone (from `<svg` to the end) and of the file as supplied
+`a4a4419168dcbcdf1a4d9dc8ad4378d0c537d228787368f19d2365a92b6621c9` and `92e25e672556022aaf8db6c20261f13aed19a357729c488785238393a3193091`. It enters the repository under the
+project's licence (GPL-2.0-or-later). The earlier icon, a folder with a blue arrow, was the project's own artwork.
+
 ## Trademarks and independence
 
 ExplorerQt is an independent project. It is not affiliated with, sponsored by or endorsed by Microsoft Corporation. "Windows", "Explorer", "Segoe"

@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 
 - **The item tip starts with the complete file name when the label is cut with an ellipsis** (icon views and Details), wrapped to 399 px like the Windows File Explorer does; its other lines wrap at the same width. The label itself does not grow on selection or hover: the reference does not either ([icon-label-expand.md](docs/fidelity/icon-label-expand.md)).
+- **New application icon:** a folder with a penguin replaces the folder with a blue arrow in the menu, launcher, taskbar, window, About page and file dialog; the packages install the same SVG.
 
 ## [0.2.0] - 2026-12-04
 
