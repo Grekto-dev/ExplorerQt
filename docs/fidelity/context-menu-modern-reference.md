@@ -1,6 +1,6 @@
 # Windows 11 modern context menu (icon row) — reference measurements
 
-Status: **measured reference + implemented for file, folder, Recycle Bin item and folder-background menus.**
+Status: **measured reference + implemented for file, folder, Recycle Bin item, folder-background and drive (This Computer) menus.**
 This documents what the Windows 11 Explorer shows when you right-click without "Show more options" (the short menu with the icon row on
 top: cut / copy / rename / share / delete). The icon row is drawn by `IconRow` / `IconRowButton` in `pcmanfm/explorerchrome.cpp`
 (`explorerStyleFileMenu`, `explorerStyleFolderMenu`), with the geometry and colours of this document (`ExplorerTokens::kCtx*`,
@@ -229,8 +229,8 @@ VM restored: theme dark, classic-menu key back, fixture and task removed, VM shu
 
 ## 9. What the implementation does, decisions, and what is still different
 
-Where the row exists: single / multiple file and folder menus (`explorerStyleFileMenu`), items of the Recycle Bin, and the folder background
-(`explorerStyleFolderMenu`). Buttons by target (tested cell by cell against `icon_row_by_kind`): file(s) Recortar, Copiar, Renomear,
+Where the row exists: single / multiple file and folder menus (`explorerStyleFileMenu`), items of the Recycle Bin, the folder background
+(`explorerStyleFolderMenu`) and the drive menu of This Computer (Copiar only, below). Buttons by target (tested cell by cell against `icon_row_by_kind`): file(s) Recortar, Copiar, Renomear,
 Compartilhar, Excluir; folder without Compartilhar; one folder while the clipboard holds files adds Colar between Copiar and Renomear; a
 folder + file or several mixed items has four; a Recycle Bin item has Recortar + Excluir (libfm has no Cut there: the app's own action puts the
 item on the clipboard so that a paste moves it out of the bin); the background has no row, or only Colar when the clipboard holds files.
@@ -266,9 +266,17 @@ Windows' letters, and only the underline is drawn, not a badge.
 - The acrylic surface, the shadow profile (section 3.3) and the open/close animations are not modelled.
 - Placement: we flip the row to the bottom when the menu does not fit below, but do not model the slide-up band (overflow <= ~66 px) nor the
   "pointer on the divider above the bottom row" anchor; the upward menu mirrors the block exactly (3 px, divider, row).
-- Drives, pinned tiles, nav-pane entries and the Desktop icon: Windows gives them an icon row (Copiar, Renomear / Copiar / none). Those menus are
-  other classes (computer page, home page, navigation pane) and keep their list rows; only the file / folder / bin-item / background menus have
-  the row. A drive could not be renamed from here anyway.
+- Drives: the drive menu of This Computer has the icon row with **Copiar only** (the drive's folder goes to the clipboard; `explorerInstallMenuIconRow`);
+  Renomear does not exist because a volume cannot be renamed from here without privileges (removed, not greyed). Pinned tiles (Home), navigation-pane
+  entries and the Desktop icon of the Recycle Bin: Windows gives them a row (Copiar / none / Renomear); their menus are the Windows 10 style specs of the
+  home page and the navigation pane (`explorer-navmenu`, `explorer-home` pin their rows) and keep Copiar as a list row; not changed here.
 - Shortcut text colour and the submenu chevron geometry were not compared numerically; the row text uses the menu text colour.
 - Dark keyboard ring is a guess (the VM only gave the light ring).
 - DPR 1.5 / 2: logical geometry is asserted (`explorer-chrome-ctxrow-dpr-*`), pixels are measured at 1x only.
+
+**Cost of the popup.** The row is painted by hand and its sheet is a cached string, so opening a file menu does less work than before: with
+`CTXROW_BENCH=1 tst_ctxiconrow popupCost` (40 menus, icons in both variants, bookmarks held as the application does) build + style + show + close
+took 4.6 ms against 4.9 ms for the previous bar (per-popup toolbar-button sheet, four buttons); each glyph is rasterised once per popup.
+
+**Reproducing the "Ours (rendered)" column.** `CTXROW_SHOTS=/tmp/shots .state/w31-run.sh '^explorer-chrome-ctxrow$'` writes the grabs;
+`python3 tools/fidelity/ctx_modern_measure.py /tmp/shots` prints the table (numbers only; no Windows image is read).

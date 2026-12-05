@@ -1275,7 +1275,7 @@ QString labelWithAccessKey(const QString& label, const QString& actionText) {
     return i < 0 ? QString() : label.left(i) + QLatin1Char('&') + label.mid(i);
 }
 
-struct RowEntry { QAction* action; const char* id; const char* glyph; QString label; QString tip; bool accent; int cell; bool leaveList; };
+struct RowEntry { QAction* action; QByteArray id; QByteArray glyph; QString label; QString tip; bool accent; int cell; bool leaveList; };
 
 bool clipboardHasFiles() {
     const QClipboard* cb = QApplication::clipboard();
@@ -1299,7 +1299,7 @@ void installModernContextMenu(QMenu* menu, const QList<RowEntry>& entries, const
         auto* b = new IconRowButton(row, c);
         b->setObjectName(QString::fromLatin1(e.id)); b->setText(e.label); b->setAccessibleName(e.label); b->setToolTip(e.tip);
         b->setLabel(e.label, labelWithAccessKey(e.label, e.action->text()));   // the access key of the action underlined while Alt is held
-        b->setIcon(e.accent ? accentIcon(e.glyph, c.accent) : icon(e.glyph));
+        b->setIcon(e.accent ? accentIcon(e.glyph.constData(), c.accent) : icon(e.glyph.constData()));
         QAction* act = e.action;   // THE libfm action: the button only forwards to it (no duplicate behaviour)
         const auto sync = [b, act] { b->setEnabled(act->isEnabled()); };
         sync(); QObject::connect(act, &QAction::changed, b, sync);
@@ -1338,6 +1338,17 @@ void installModernContextMenu(QMenu* menu, const QList<RowEntry>& entries, const
 }  // namespace
 
 void explorerSetKeyboardContextMenu(bool keyboard) { g_keyboardContextMenu = keyboard; }
+
+void explorerInstallMenuIconRow(QMenu* menu, const QList<ExplorerMenuRowButton>& buttons) {
+    if(!menu || menu->property("explorerFileMenuStyled").toBool()) return;
+    menu->setProperty("explorerFileMenuStyled", true);
+    QList<RowEntry> entries;
+    for(const auto& b : buttons) {
+        if(!b.action) continue;
+        entries << RowEntry{b.action, b.id.toLatin1(), b.glyph.toLatin1(), b.label, b.tip, b.accent, ExplorerTokens::kCtxCellWidth, false};
+    }
+    installModernContextMenu(menu, entries, QPoint(INT_MIN, INT_MIN));
+}
 
 void explorerStyleFileMenu(Fm::FileMenu* menu) { explorerStyleFileMenu(menu, QPoint(INT_MIN, INT_MIN)); }
 

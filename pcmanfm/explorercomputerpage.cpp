@@ -5,6 +5,11 @@
 
 #include "exploreranimation.h"
 #include "explorercontextmenu.h"
+#include "explorerchrome.h"
+#include <libfm-qt6/utilities.h>
+#include <QClipboard>
+#include <QKeySequence>
+#include <QMimeData>
 #include "explorercontent.h"
 #include "explorericons.h"
 #include "explorerstyle_nav.h"
@@ -1184,6 +1189,16 @@ QMenu* ExplorerComputerPage::buildContextMenu(const QString& id) {
     ExplorerContextMenu::customizeComputerMenu(menu, isDrive ? driveEntry.name : QString(), isDrive ? driveEntry.uri : QString(), isDrive);
     ExplorerNavMenu::uniqueAccessKeys(menu);   // "Abrir em nova jan&ela"/"&Ejetar", "&Abrir"/"Fixar no &Acesso rápido"...: one key per row
     if(ExplorerContextMenu::classicEnabled()) ExplorerContextMenu::applyClassicStyle(menu);
+    else if(isDrive && driveEntry.mounted && driveEntry.native && !driveEntry.uri.isEmpty()) {
+        // The modern drive menu has an icon row (measured: Copiar + Renomear). A volume cannot be renamed from here (no filesystem-label operation
+        // without privileges), so only Copiar exists: it puts the drive's folder on the clipboard, as copying a folder does.
+        // "Copiar" already exists in the QObject context of every catalogue (the icon row of the file menu uses it): no new string
+        const QString label = QCoreApplication::translate("QObject", "Copiar");
+        auto* copy = new QAction(label, menu);
+        const QByteArray uri = driveEntry.uri.toUtf8();
+        connect(copy, &QAction::triggered, copy, [uri] { Fm::copyFilesToClipboard(Fm::FilePathList{Fm::FilePath::fromUri(uri.constData())}); });
+        explorerInstallMenuIconRow(menu, {ExplorerMenuRowButton{copy, QStringLiteral("menuCopy"), QStringLiteral("copy"), label, label + QStringLiteral(" (") + QKeySequence(QKeySequence::Copy).toString(QKeySequence::NativeText) + QLatin1Char(')'), true}});
+    }
     else ExplorerAnimation::styleMenu(menu);
     return menu;
 }

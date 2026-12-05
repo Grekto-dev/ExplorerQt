@@ -21,6 +21,10 @@
 #include <QAction>
 #include <QLineEdit>
 #include <QMenu>
+#include <QWidgetAction>
+#include <QToolButton>
+#include <QClipboard>
+#include <QMimeData>
 #include <QScrollBar>
 #include <QTemporaryDir>
 #include <cmath>
@@ -784,6 +788,35 @@ private Q_SLOTS:
             view.at(5)->trigger();                                              // Details
             QCOMPARE(page->mode(), ExplorerComputerPage::Mode::Details);
             delete m;
+        }
+    }
+    void aMountedDriveHasCopiarInTheIconRowOfTheModernMenuAndNoRename() {
+        // docs/fidelity/context-menu-modern-reference.md 2.1: a drive has Copiar + Renomear in the row; a volume cannot be renamed from here, so
+        // only Copiar exists (removed, not greyed). The classic layout has no row.
+        show(true);
+        page->togglePin = [](const QString&) {};
+        page->showProperties = [](const QString&) {};
+        page->isPinned = [](const QString&) { return false; };
+        QMenu* m = page->buildContextMenu(QStringLiteral("c"));
+        QMetaObject::invokeMethod(m, "aboutToShow");
+        QWidget* bar = nullptr;
+        for(auto* a : m->actions()) if(auto* wa = qobject_cast<QWidgetAction*>(a); wa && wa->defaultWidget() && wa->defaultWidget()->objectName() == QStringLiteral("explorerMenuActionBar")) bar = wa->defaultWidget();
+        if(ExplorerContextMenu::classicEnabled()) { QVERIFY(!bar); delete m; return; }
+        QVERIFY(bar);
+        QStringList names; for(auto* b : bar->findChildren<QToolButton*>()) names << b->objectName();
+        QCOMPARE(names, QStringList{QStringLiteral("menuCopy")});
+        QCOMPARE(bar->findChild<QToolButton*>()->toolTip(), QStringLiteral("Copiar (Ctrl+C)"));
+        QApplication::clipboard()->clear();
+        bar->findChild<QToolButton*>()->click();
+        QVERIFY(QApplication::clipboard()->mimeData() && QApplication::clipboard()->mimeData()->hasUrls());
+        QApplication::clipboard()->clear();
+        delete m;
+        // the menu of the empty area and of a drive that is not mounted have no row
+        for(const QString& id : {QString(), QStringLiteral("z")}) {
+            QMenu* other = page->buildContextMenu(id);
+            QMetaObject::invokeMethod(other, "aboutToShow");
+            for(auto* a : other->actions()) QVERIFY(!(qobject_cast<QWidgetAction*>(a)));
+            delete other;
         }
     }
     void theClassicMenuStyleIsApplied() {
