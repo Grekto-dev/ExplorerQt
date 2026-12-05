@@ -1442,21 +1442,23 @@ private Q_SLOTS:
             }
             qInfo("Windows → Fluent nas duas janelas: %s", regions[i]);
         }
-        QVERIFY(!iconPixels(&first).isNull() && iconPixels(&first) != cleanIcon);
-        QCOMPARE(iconPixels(&second), iconPixels(&first));
-        // The dynamic engine paints new pixels even with the old QIcon. It must also be republished to QWindow.
-        QCOMPARE(firstIconChanged.count(), 1);
-        QCOMPARE(secondIconChanged.count(), 1);
-        QVERIFY(first.windowHandle()->icon().cacheKey() != firstKey);
-        QVERIFY(second.windowHandle()->icon().cacheKey() != secondKey);
+        // 0.2.1: the window icon is the ICON OF THE APPLICATION (the folder with the penguin), not a folder of the icon theme, so changing
+        // the icon theme must leave it exactly as it was: same pixels, nothing republished to the QWindow, same cache key.
+        QVERIFY(!iconPixels(&first).isNull());
+        QCOMPARE(iconPixels(&first), cleanIcon);
+        QCOMPARE(iconPixels(&second), cleanIcon);
+        QCOMPARE(firstIconChanged.count(), 0);
+        QCOMPARE(secondIconChanged.count(), 0);
+        QCOMPARE(first.windowHandle()->icon().cacheKey(), firstKey);
+        QCOMPARE(second.windowHandle()->icon().cacheKey(), secondKey);
         QTRY_VERIFY(!paintedRegion(label, label->rect()).isNull() && paintedRegion(label, label->rect()) != cleanLabel);
         app->setWindowsIconTheme(true);
         QVERIFY(capture(surfaces[0]) == clean1);
         QVERIFY(capture(surfaces[1]) == clean2);
         QCOMPARE(iconPixels(&first), cleanIcon);
         QCOMPARE(iconPixels(&second), cleanIcon);
-        QCOMPARE(firstIconChanged.count(), 2);
-        QCOMPARE(secondIconChanged.count(), 2);
+        QCOMPARE(firstIconChanged.count(), 0);
+        QCOMPARE(secondIconChanged.count(), 0);
         QVERIFY(dialog && dialog->isVisible());
         QCOMPARE(name->text(), QStringLiteral("edição pendente"));
         QTRY_COMPARE(paintedRegion(label, label->rect()), cleanLabel);
