@@ -764,7 +764,7 @@ private Q_SLOTS:
         QCOMPARE(value(c, QStringLiteral("Tamanho total")), QStringLiteral("62,8 GB"));
         QCOMPARE(value(c, QStringLiteral("Sistema de arquivos")), QStringLiteral("NTFS"));
         QVERIFY(c.properties && !c.share);
-        // the CD: no "Espaço usado" (VM: Unidade de CD, Free space 0 bytes, Size total 836 MB, CDFS)
+        // the CD: no "Espaço usado" (VM: CD drive, Free space 0 bytes, Total size 836 MB, CDFS)
         c = describeId(QStringLiteral("d"));
         QCOMPARE(rowLabels(c), (QStringList{QStringLiteral("Tipo"), QStringLiteral("Espaço livre"), QStringLiteral("Tamanho total"), QStringLiteral("Sistema de arquivos")}));
         QCOMPARE(value(c, QStringLiteral("Espaço livre")), QStringLiteral("0 bytes"));
