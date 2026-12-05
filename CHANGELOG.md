@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [0.2.1] - 2026-12-05
 
-Maintenance release: a settings bug that undid the "Use classic context menus" choice, the item tip that shows the whole name of a cut label, and a new application icon (a folder with a penguin).
+Maintenance release: a settings bug that undid the "Use classic context menus" choice, the item tip that shows the whole name of a cut label, and a new application icon (a folder with a penguin). The [release notes](docs/RELEASE_NOTES_0.2.1.md) list what is known not to work.
 
 ### Added
 
@@ -22,6 +22,10 @@ Maintenance release: a settings bug that undid the "Use classic context menus" c
 
 - A second running instance of a profile no longer puts its old settings back when it saves, which undid choices such as unticking "Use classic context menus"; a save now writes only the keys the saving process changed ([context-menu-reference.md](docs/fidelity/context-menu-reference.md)).
 - The descriptions of `--daemon-mode` and `--quit` in `explorerqt --help` named PCManFM-Qt; they now name ExplorerQt, in every language that translates them (only the program name changed in the translations).
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.2.1.md](docs/RELEASE_NOTES_0.2.1.md#known-limitations).
 
 ## [0.2.0] - 2026-12-04
 
