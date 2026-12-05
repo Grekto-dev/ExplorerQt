@@ -138,6 +138,10 @@ class PublicDocs(unittest.TestCase):
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('README.md'))
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('docs/INSTALL.md'))
         self.assertIn(f'Version: 1:{current}', text('docs/PACKAGING.md'))
+        # every mention of the package in the install and packaging guides is the current one (a single stale line must not survive)
+        for rel in ('README.md', 'docs/INSTALL.md', 'docs/PACKAGING.md'):
+            self.assertEqual(set(re.findall(r'explorerqt_(\d+\.\d+\.\d+)_amd64\.deb', text(rel))) - {current}, set(), rel)
+        self.assertEqual(set(re.findall(r'`1:(\d+\.\d+\.\d+)`', text('docs/INSTALL.md'))), {current})
 
     def test_the_public_text_has_no_internal_wording(self):
         for rel in NO_LOCAL_PATHS + ['.github/PULL_REQUEST_TEMPLATE.md']:
