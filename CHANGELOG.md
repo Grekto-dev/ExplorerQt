@@ -19,6 +19,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 
+- **A hung thumbnailer no longer freezes the thumbnails of the file dialog:** libfm waits for an external thumbnailer (video, PDF) without a limit and has one worker, so one stuck decoder stopped every later picture. The dialog now gives up on a job after 15 seconds, remembers the file as failed, stops asking that type, and gives the pool one more thread for each abandoned worker (at most four, then no more external thumbnailers in that dialog); pictures keep coming. Tested with a real fake thumbnailer that sleeps.
+- **The Windows 11 context menu list is as wide as the reference** (the folder menu was 340 px against 307): the width follows the widest label and the widest shortcut, as Windows lays it out. In Arabic and Hebrew the shortcut column no longer touches the left edge of the menu.
 - **Rows of the context menus that did nothing:** Open, Cut, Copy, Paste, Restore, Extract all (files) and Paste, Select all, Show hidden files (folders) were taken out of libfm's menu and put back without the connection libfm had given them (Qt's `QMenu::removeAction()` cuts it). It showed in the new Windows 11 list (Open, Restore, Extract all) and in the classic layout, which "Show more options" opens; it was found by clicking every row of the real menu. With a customised menu order, Copy as path, the text editor and Pin did nothing for the same reason.
 
 ## [0.2.2] - 2026-12-05

@@ -192,6 +192,12 @@ The four new strings (Show more options, ZIP file, More optionsâ€¦, Compress toâ
 Not covered by a row test: Undo and Customize this folder (they are rows of the classic menu only; the bridge test opens that menu, but does not press them), the Home tiles and drive menu (other lots).
 Mutants of this test (all killed): Rotate a no-op (`pictureRows`), Set as background a no-op (`pictureRows`), Compress to ZIP a no-op (`fileRows`), Refresh a no-op (`classicBackgroundRows`), Show more options a no-op (`showMoreAndTheClassicRows`, `classicBackgroundRows`).
 
+### 7.2 Checks of the review (looked at, with the pictures next to each other)
+
+- **List against the VM, row by row** (txt, jpg, folder, 2 files, mixed, background, Recycle Bin item; light and dark): labels, order, icons, shortcuts, chevrons, separators and the 32 px pitch agree; every difference is a row listed as omitted in section 3 (Phone, Favorites, Copilot, AI actions, Clipchamp, Paint, Photos, Pin to Start, Group by) or one of the width notes of 4.1. The numbers "340 x 341" and "340 x 437" of the review were the heights of menus without those 3 and 7 rows: 437 - 96 = 341 and 662 - 224 = 438 (437 here, 1 px of the group gap).
+- **Mirrored layout** (ar at DPR 1, he at DPR 2, captured with `CTXLIST_QM=<qm> CTXLIST_RTL=1 CTXLIST_SHOTS=<dir>`): the icon row runs right to left, icons stand on the right of the labels, chevrons and shortcuts on the left. One defect found and fixed: the shortcut touched the left edge (test `mirroredShortcutKeepsItsAirOnTheLeft`). **DPR 1.5 and 2** (pt-BR light and dark): crisp, aligned, nothing clipped; the CTest entries `-dpr-1.5` / `-dpr-2` check the geometry.
+- **The classic menu is the one of 0.2.2, pixel for pixel**: the installed 0.2.2 (read only, private HOME / XDG / bus, private X server) and this build with "Use classic context menus" on, same window, same click: file, folder, background and two files, light and dark = 8 pairs; the menu area (including the 4 x 4 px corners) has **0 different pixels** in all 8.
+
 ## 8. Popup cost
 
 Measured with the CPU clock of the thread (`CLOCK_THREAD_CPUTIME_ID`), pinned to one core (`taskset -c 0`), Debug build, one menu = libfm menu + icon row + list + customisation,
