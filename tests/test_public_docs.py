@@ -314,6 +314,10 @@ class PublicDocs(unittest.TestCase):
         m = re.search(r"\((\d+) in a Release configuration", text('docs/RELEASE_NOTES_0.2.3.md'))
         self.assertTrue(m)
         self.assertLess(int(m.group(1)), s['ctest_entries'])
+        quoted = {rel: re.search(r'\((\d+) in a Release configuration', body) for rel, body in (('README.md', text('README.md')), ('CHANGELOG.md [0.2.3]', current),
+                                                                                              ('docs/RELEASE_NOTES_0.2.3.md', text('docs/RELEASE_NOTES_0.2.3.md')))}
+        self.assertTrue(all(quoted.values()), quoted)
+        self.assertEqual(len({v.group(1) for v in quoted.values()}), 1, 'README, changelog and release notes quote the same Release count')
 
     def test_the_publishing_audit_records_the_decisions(self):
         audit = text('docs/PUBLISHING_AUDIT.md')
