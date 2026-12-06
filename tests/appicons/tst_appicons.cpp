@@ -584,17 +584,25 @@ private Q_SLOTS:
         const QVariant decoration = view->model()->index(row, 0).data(Qt::DecorationRole);
         QVERIFY2(decoration.metaType() != QMetaType::fromType<QImage>(), "the frame is a plain picture: the application's stamp is gone");
         QVERIFY(!decoration.value<QIcon>().isNull());
-        // pixels: the frame (blue) and the player's icon (orange) both inside the cell of the row
-        QTest::qWait(200);
-        const QImage shot = view->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
-        const QRect cell = view->visualRect(view->model()->index(row, 0));
-        int blue = 0, orange = 0;
-        for(int y = qMax(0, cell.top()); y <= qMin(shot.height() - 1, cell.bottom()); ++y)
-            for(int x = qMax(0, cell.left()); x <= qMin(shot.width() - 1, cell.right()); ++x) {
-                const QRgb c = shot.pixel(x, y);
-                if(qAbs(qRed(c) - 20) < 8 && qAbs(qGreen(c) - 40) < 8 && qAbs(qBlue(c) - 160) < 8) ++blue;
-                if(qAbs(qRed(c) - 250) < 8 && qAbs(qGreen(c) - 120) < 8 && qAbs(qBlue(c) - 0) < 8) ++orange;
-            }
+        // pixels: the frame (blue) and the player's icon (orange) both inside the cell of the row. grab() is in DEVICE pixels and visualRect() in logical
+        // ones: at DPR 2 the unscaled cell was a different part of the picture (frame pixels 0 although the thumbnail was there). The other files of the
+        // folder are pictures too and load first, so the wait is for what is asserted (the frame on the screen), not for "one picture came back".
+        const qreal dpr = view->viewport()->devicePixelRatioF();
+        const auto count = [&] {
+            const QImage shot = view->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
+            const QRect logical = view->visualRect(view->model()->index(row, 0));
+            const QRect cell(QPoint(qRound(logical.left() * dpr), qRound(logical.top() * dpr)), QSize(qRound(logical.width() * dpr), qRound(logical.height() * dpr)));
+            int blue = 0, orange = 0;
+            for(int y = qMax(0, cell.top()); y <= qMin(shot.height() - 1, cell.bottom()); ++y)
+                for(int x = qMax(0, cell.left()); x <= qMin(shot.width() - 1, cell.right()); ++x) {
+                    const QRgb c = shot.pixel(x, y);
+                    if(qAbs(qRed(c) - 20) < 8 && qAbs(qGreen(c) - 40) < 8 && qAbs(qBlue(c) - 160) < 8) ++blue;
+                    if(qAbs(qRed(c) - 250) < 8 && qAbs(qGreen(c) - 120) < 8 && qAbs(qBlue(c) - 0) < 8) ++orange;
+                }
+            return QPair<int, int>(blue, orange);
+        };
+        QTRY_VERIFY_WITH_TIMEOUT(count().first > 200 && count().second > 20, 20000);
+        const auto [blue, orange] = count();
         QVERIFY2(blue > 200, qPrintable(u"frame pixels %1"_s.arg(blue)));
         QVERIFY2(orange > 20, qPrintable(u"stamp pixels %1"_s.arg(orange)));
     }
