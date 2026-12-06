@@ -2897,6 +2897,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>1 item</source>
         <translation>1 элемент</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Қосымша опцияларды көрсету</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP файлы</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Қосымша опциялар…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Сығу…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

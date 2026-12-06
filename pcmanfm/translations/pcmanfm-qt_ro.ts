@@ -2891,6 +2891,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Afișați mai multe opțiuni</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>Fișier ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Mai multe opțiuni…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Comprimare în…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

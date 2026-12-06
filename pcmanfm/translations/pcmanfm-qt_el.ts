@@ -2898,6 +2898,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Εμφάνιση περισσότερων επιλογών</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>Αρχείο ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Περισσότερες επιλογές…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Συμπίεση σε…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

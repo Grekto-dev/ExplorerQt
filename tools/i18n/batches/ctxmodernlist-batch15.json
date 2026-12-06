@@ -1,0 +1,572 @@
+{
+ "batch": 15,
+ "what": "w9: the Windows 11 list of the modern context menus (\"Show more options\", \"ZIP file\", \"More options…\", \"Compress to…\"); arn and lg kept in English on purpose",
+ "todo": [
+  {
+   "id": 1902,
+   "context": "QObject",
+   "source": "Mostrar mais opções",
+   "en": "Show more options",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 1903,
+   "context": "QObject",
+   "source": "Arquivo ZIP",
+   "en": "ZIP file",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 1904,
+   "context": "QObject",
+   "source": "Opções adicionais…",
+   "en": "More options…",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 1905,
+   "context": "QObject",
+   "source": "Compactar para…",
+   "en": "Compress to…",
+   "numerus": false,
+   "comment": null
+  }
+ ],
+ "out": {
+  "ar": {
+   "1902": "عرض المزيد من الخيارات",
+   "1903": "ملف ZIP",
+   "1904": "خيارات إضافية…",
+   "1905": "ضغط إلى…"
+  },
+  "arn": {
+   "1902": "Show more options",
+   "1903": "ZIP file",
+   "1904": "More options…",
+   "1905": "Compress to…"
+  },
+  "ast": {
+   "1902": "Amosar más opciones",
+   "1903": "Ficheru ZIP",
+   "1904": "Más opciones…",
+   "1905": "Comprimir en…"
+  },
+  "bg": {
+   "1902": "Показване на още опции",
+   "1903": "ZIP файл",
+   "1904": "Още опции…",
+   "1905": "Компресиране в…"
+  },
+  "ca": {
+   "1902": "Mostra més opcions",
+   "1903": "Fitxer ZIP",
+   "1904": "Més opcions…",
+   "1905": "Comprimeix a…"
+  },
+  "cs": {
+   "1902": "Zobrazit další možnosti",
+   "1903": "Soubor ZIP",
+   "1904": "Další možnosti…",
+   "1905": "Komprimovat do…"
+  },
+  "cy": {
+   "1902": "Dangos rhagor o ddewisiadau",
+   "1903": "Ffeil ZIP",
+   "1904": "Rhagor o ddewisiadau…",
+   "1905": "Cywasgu i…"
+  },
+  "da": {
+   "1902": "Vis flere indstillinger",
+   "1903": "ZIP-fil",
+   "1904": "Flere indstillinger…",
+   "1905": "Komprimer til…"
+  },
+  "de": {
+   "1902": "Weitere Optionen anzeigen",
+   "1903": "ZIP-Datei",
+   "1904": "Weitere Optionen…",
+   "1905": "Komprimieren in…"
+  },
+  "el": {
+   "1902": "Εμφάνιση περισσότερων επιλογών",
+   "1903": "Αρχείο ZIP",
+   "1904": "Περισσότερες επιλογές…",
+   "1905": "Συμπίεση σε…"
+  },
+  "eo": {
+   "1902": "Montri pliajn opciojn",
+   "1903": "ZIP-dosiero",
+   "1904": "Pliaj opcioj…",
+   "1905": "Densigi al…"
+  },
+  "es": {
+   "1902": "Mostrar más opciones",
+   "1903": "Archivo ZIP",
+   "1904": "Más opciones…",
+   "1905": "Comprimir en…"
+  },
+  "es_VE": {
+   "1902": "Mostrar más opciones",
+   "1903": "Archivo ZIP",
+   "1904": "Más opciones…",
+   "1905": "Comprimir en…"
+  },
+  "et": {
+   "1902": "Kuva rohkem valikuid",
+   "1903": "ZIP-fail",
+   "1904": "Rohkem valikuid…",
+   "1905": "Tihenda…"
+  },
+  "eu": {
+   "1902": "Erakutsi aukera gehiago",
+   "1903": "ZIP fitxategia",
+   "1904": "Aukera gehiago…",
+   "1905": "Konprimitu…"
+  },
+  "fi": {
+   "1902": "Näytä lisää asetuksia",
+   "1903": "ZIP-tiedosto",
+   "1904": "Lisää asetuksia…",
+   "1905": "Pakkaa…"
+  },
+  "fil": {
+   "1902": "Magpakita ng higit pang opsyon",
+   "1903": "ZIP file",
+   "1904": "Higit pang opsyon…",
+   "1905": "I-compress sa…"
+  },
+  "fr": {
+   "1902": "Afficher plus d’options",
+   "1903": "Fichier ZIP",
+   "1904": "Plus d’options…",
+   "1905": "Compresser vers…"
+  },
+  "ga": {
+   "1902": "Taispeáin tuilleadh roghanna",
+   "1903": "Comhad ZIP",
+   "1904": "Tuilleadh roghanna…",
+   "1905": "Comhbhrúigh go…"
+  },
+  "gl": {
+   "1902": "Amosar máis opcións",
+   "1903": "Ficheiro ZIP",
+   "1904": "Máis opcións…",
+   "1905": "Comprimir en…"
+  },
+  "he": {
+   "1902": "הצג אפשרויות נוספות",
+   "1903": "קובץ ZIP",
+   "1904": "אפשרויות נוספות…",
+   "1905": "דחוס אל…"
+  },
+  "hi": {
+   "1902": "और विकल्प दिखाएँ",
+   "1903": "ZIP फ़ाइल",
+   "1904": "और विकल्प…",
+   "1905": "इसमें संपीड़ित करें…"
+  },
+  "hr": {
+   "1902": "Prikaži više opcija",
+   "1903": "ZIP datoteka",
+   "1904": "Više opcija…",
+   "1905": "Sažmi u…"
+  },
+  "hu": {
+   "1902": "További beállítások megjelenítése",
+   "1903": "ZIP-fájl",
+   "1904": "További beállítások…",
+   "1905": "Tömörítés…"
+  },
+  "id": {
+   "1902": "Tampilkan opsi lainnya",
+   "1903": "Berkas ZIP",
+   "1904": "Opsi lainnya…",
+   "1905": "Kompres ke…"
+  },
+  "ie": {
+   "1902": "Monstrar plu optiones",
+   "1903": "File ZIP",
+   "1904": "Plu optiones…",
+   "1905": "Comprimer in…"
+  },
+  "is": {
+   "1902": "Sýna fleiri valkosti",
+   "1903": "ZIP-skrá",
+   "1904": "Fleiri valkostir…",
+   "1905": "Þjappa í…"
+  },
+  "it": {
+   "1902": "Mostra altre opzioni",
+   "1903": "File ZIP",
+   "1904": "Altre opzioni…",
+   "1905": "Comprimi in…"
+  },
+  "ja": {
+   "1902": "その他のオプションを表示",
+   "1903": "ZIP ファイル",
+   "1904": "その他のオプション…",
+   "1905": "圧縮先…"
+  },
+  "ka": {
+   "1902": "მეტი ვარიანტის ჩვენება",
+   "1903": "ZIP ფაილი",
+   "1904": "მეტი ვარიანტი…",
+   "1905": "შეკუმშვა…"
+  },
+  "kab": {
+   "1902": "Sken ugar n tinefrunin",
+   "1903": "Afaylu ZIP",
+   "1904": "Ugar n tinefrunin…",
+   "1905": "Sekkr ɣer…"
+  },
+  "kk": {
+   "1902": "Қосымша опцияларды көрсету",
+   "1903": "ZIP файлы",
+   "1904": "Қосымша опциялар…",
+   "1905": "Сығу…"
+  },
+  "ko": {
+   "1902": "추가 옵션 표시",
+   "1903": "ZIP 파일",
+   "1904": "추가 옵션…",
+   "1905": "압축 대상…"
+  },
+  "lg": {
+   "1902": "Show more options",
+   "1903": "ZIP file",
+   "1904": "More options…",
+   "1905": "Compress to…"
+  },
+  "lt": {
+   "1902": "Rodyti daugiau parinkčių",
+   "1903": "ZIP failas",
+   "1904": "Daugiau parinkčių…",
+   "1905": "Suglaudinti į…"
+  },
+  "lv": {
+   "1902": "Rādīt citas opcijas",
+   "1903": "ZIP fails",
+   "1904": "Citas opcijas…",
+   "1905": "Saspiest uz…"
+  },
+  "nb_NO": {
+   "1902": "Vis flere alternativer",
+   "1903": "ZIP-fil",
+   "1904": "Flere alternativer…",
+   "1905": "Komprimer til…"
+  },
+  "nl": {
+   "1902": "Meer opties weergeven",
+   "1903": "ZIP-bestand",
+   "1904": "Meer opties…",
+   "1905": "Comprimeren naar…"
+  },
+  "oc": {
+   "1902": "Mostrar mai d'opcions",
+   "1903": "Fichièr ZIP",
+   "1904": "Mai d'opcions…",
+   "1905": "Compressar en…"
+  },
+  "pl": {
+   "1902": "Pokaż więcej opcji",
+   "1903": "Plik ZIP",
+   "1904": "Więcej opcji…",
+   "1905": "Kompresuj do…"
+  },
+  "pt": {
+   "1902": "Mostrar mais opções",
+   "1903": "Ficheiro ZIP",
+   "1904": "Mais opções…",
+   "1905": "Comprimir para…"
+  },
+  "ro": {
+   "1902": "Afișați mai multe opțiuni",
+   "1903": "Fișier ZIP",
+   "1904": "Mai multe opțiuni…",
+   "1905": "Comprimare în…"
+  },
+  "ru": {
+   "1902": "Показать дополнительные параметры",
+   "1903": "ZIP-файл",
+   "1904": "Дополнительные параметры…",
+   "1905": "Сжать в…"
+  },
+  "si": {
+   "1902": "තවත් විකල්ප පෙන්වන්න",
+   "1903": "ZIP ගොනුව",
+   "1904": "තවත් විකල්ප…",
+   "1905": "සම්පීඩනය කරන්න…"
+  },
+  "sk_SK": {
+   "1902": "Zobraziť ďalšie možnosti",
+   "1903": "Súbor ZIP",
+   "1904": "Ďalšie možnosti…",
+   "1905": "Komprimovať do…"
+  },
+  "sl": {
+   "1902": "Pokaži več možnosti",
+   "1903": "Datoteka ZIP",
+   "1904": "Več možnosti…",
+   "1905": "Stisni v…"
+  },
+  "sv": {
+   "1902": "Visa fler alternativ",
+   "1903": "ZIP-fil",
+   "1904": "Fler alternativ…",
+   "1905": "Komprimera till…"
+  },
+  "tr": {
+   "1902": "Diğer seçenekleri göster",
+   "1903": "ZIP dosyası",
+   "1904": "Diğer seçenekler…",
+   "1905": "Şuraya sıkıştır…"
+  },
+  "ug": {
+   "1902": "تېخىمۇ كۆپ تاللانمىلارنى كۆرسەت",
+   "1903": "ZIP ھۆججىتى",
+   "1904": "تېخىمۇ كۆپ تاللانمىلار…",
+   "1905": "پىرىسلاش…"
+  },
+  "uk": {
+   "1902": "Показати додаткові параметри",
+   "1903": "Файл ZIP",
+   "1904": "Додаткові параметри…",
+   "1905": "Стиснути в…"
+  },
+  "vi": {
+   "1902": "Hiện thêm tùy chọn",
+   "1903": "Tệp ZIP",
+   "1904": "Tùy chọn khác…",
+   "1905": "Nén vào…"
+  },
+  "zh_CN": {
+   "1902": "显示更多选项",
+   "1903": "ZIP 文件",
+   "1904": "更多选项…",
+   "1905": "压缩到…"
+  },
+  "zh_TW": {
+   "1902": "顯示更多選項",
+   "1903": "ZIP 檔案",
+   "1904": "更多選項…",
+   "1905": "壓縮到…"
+  }
+ },
+ "meta": {
+  "ar": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "arn": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): kept in English (this language is not translated)"
+  },
+  "ast": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "bg": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "ca": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "cs": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "cy": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "da": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "de": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "el": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "eo": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "es": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "es_VE": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "et": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "eu": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "fi": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "fil": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "fr": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "ga": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "gl": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "he": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "hi": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "hr": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "hu": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "id": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "ie": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): low confidence: vocabulary of the earlier Interlingue messages"
+  },
+  "is": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "it": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "ja": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "ka": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "kab": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): low confidence: \"options\" = tinefrunin as in the earlier Kabyle messages"
+  },
+  "kk": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "ko": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "lg": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): kept in English: no safe Luganda word for \"options\"; the interface shows English"
+  },
+  "lt": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "lv": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "nb_NO": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "nl": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "oc": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "pl": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "pt": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "ro": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "ru": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "si": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "sk_SK": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "sl": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "sv": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "tr": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "ug": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "uk": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "vi": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "zh_CN": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  },
+  "zh_TW": {
+   "confidence": "machine",
+   "notes": "w9 modern context-menu list (4 messages): Windows 11 wording of the language where known"
+  }
+ }
+}

@@ -2871,6 +2871,22 @@ Yn y derfynell: %1   Aros am y diwedd: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Dangos rhagor o ddewisiadau</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>Ffeil ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Rhagor o ddewisiadau…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Cywasgu i…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

@@ -2861,6 +2861,22 @@ En terminalo: %1   Atendi finon: %2
         <source>1 item</source>
         <translation>1 elemento</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Montri pliajn opciojn</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP-dosiero</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Pliaj opcioj…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Densigi al…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

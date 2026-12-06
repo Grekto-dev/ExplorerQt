@@ -2897,6 +2897,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>1 item</source>
         <translation>1 ელემენტი</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>მეტი ვარიანტის ჩვენება</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP ფაილი</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>მეტი ვარიანტი…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>შეკუმშვა…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

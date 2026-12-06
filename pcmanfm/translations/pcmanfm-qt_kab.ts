@@ -2567,6 +2567,22 @@ lxsudo dbus-run-session -- %s</translation>
         <source>1 item</source>
         <translation>1 aferdis</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Sken ugar n tinefrunin</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>Afaylu ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Ugar n tinefrunin…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Sekkr ɣer…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

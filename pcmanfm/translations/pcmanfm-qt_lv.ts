@@ -2882,6 +2882,22 @@ Terminālī: %1   Gaidīt beigas: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Rādīt citas opcijas</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP fails</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Citas opcijas…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Saspiest uz…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

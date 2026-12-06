@@ -2894,6 +2894,22 @@ Dans le terminal : %1   Attendre la fin : %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Afficher plus d’options</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>Fichier ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Plus d’options…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Compresser vers…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

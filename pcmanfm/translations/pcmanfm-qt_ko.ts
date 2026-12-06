@@ -2891,6 +2891,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>1 item</source>
         <translation>1개 항목</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>추가 옵션 표시</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP 파일</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>추가 옵션…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>압축 대상…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

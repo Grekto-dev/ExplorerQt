@@ -2896,6 +2896,22 @@ In terminal: %1   Wachten tot het klaar is: %2
         <source>1 item</source>
         <translation>1 item</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Meer opties weergeven</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP-bestand</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Meer opties…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Comprimeren naar…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

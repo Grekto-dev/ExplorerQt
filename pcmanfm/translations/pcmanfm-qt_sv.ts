@@ -2897,6 +2897,22 @@ I terminal: %1   Vänta på slutet: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Visa fler alternativ</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP-fil</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Fler alternativ…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Komprimera till…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

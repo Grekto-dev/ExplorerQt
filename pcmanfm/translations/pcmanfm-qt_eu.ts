@@ -2868,6 +2868,22 @@ Terminalean: %1   Itxaron amaitu arte: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Erakutsi aukera gehiago</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP fitxategia</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Aukera gehiago…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Konprimitu…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

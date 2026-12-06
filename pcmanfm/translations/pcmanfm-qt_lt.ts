@@ -2902,6 +2902,22 @@ Terminale: %1   Laukti pabaigos: %2
         <source>1 item</source>
         <translation>1 elementas</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Rodyti daugiau parinkčių</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP failas</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Daugiau parinkčių…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Suglaudinti į…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

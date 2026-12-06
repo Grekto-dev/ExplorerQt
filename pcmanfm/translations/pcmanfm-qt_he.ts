@@ -2899,6 +2899,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>1 item</source>
         <translation>פריט אחד</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>הצג אפשרויות נוספות</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>קובץ ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>אפשרויות נוספות…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>דחוס אל…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

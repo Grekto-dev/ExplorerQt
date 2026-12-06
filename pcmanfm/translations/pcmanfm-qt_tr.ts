@@ -2894,6 +2894,22 @@ Terminalde: %1   Bitmesini bekle: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Diğer seçenekleri göster</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP dosyası</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Diğer seçenekler…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Şuraya sıkıştır…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

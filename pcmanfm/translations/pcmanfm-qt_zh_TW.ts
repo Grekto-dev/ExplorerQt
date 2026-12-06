@@ -2894,6 +2894,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>1 item</source>
         <translation>1 個項目</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>顯示更多選項</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP 檔案</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>更多選項…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>壓縮到…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

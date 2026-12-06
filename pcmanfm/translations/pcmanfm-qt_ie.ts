@@ -2793,6 +2793,22 @@ In terminal: %1   Atender li fine: %2
         <source>1 item</source>
         <translation>1 element</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Monstrar plu optiones</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>File ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Plu optiones…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Comprimer in…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

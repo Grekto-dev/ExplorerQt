@@ -2893,6 +2893,22 @@ Trong terminal: %1   Đợi kết thúc: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Hiện thêm tùy chọn</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>Tệp ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Tùy chọn khác…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Nén vào…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

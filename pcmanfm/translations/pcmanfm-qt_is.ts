@@ -2869,6 +2869,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>1 item</source>
         <translation>1 atriði</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Sýna fleiri valkosti</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP-skrá</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Fleiri valkostir…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Þjappa í…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

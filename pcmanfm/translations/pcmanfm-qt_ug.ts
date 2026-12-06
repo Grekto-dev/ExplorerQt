@@ -2855,6 +2855,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>تېخىمۇ كۆپ تاللانمىلارنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP ھۆججىتى</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>تېخىمۇ كۆپ تاللانمىلار…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>پىرىسلاش…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

@@ -2903,6 +2903,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>1 item</source>
         <translation>1 элемент</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Показать дополнительные параметры</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP-файл</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Дополнительные параметры…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Сжать в…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

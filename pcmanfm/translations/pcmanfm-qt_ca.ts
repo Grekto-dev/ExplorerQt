@@ -2900,6 +2900,22 @@ Al terminal: %1   Espera el final: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Mostra més opcions</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>Fitxer ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Més opcions…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Comprimeix a…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

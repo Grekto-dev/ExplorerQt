@@ -2877,6 +2877,22 @@ V terminalu: %1   Počakaj na konec: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Pokaži več možnosti</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>Datoteka ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Več možnosti…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Stisni v…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

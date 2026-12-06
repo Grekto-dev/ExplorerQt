@@ -2894,6 +2894,22 @@ Di terminal: %1   Tunggu hingga selesai: %2
         <source>1 item</source>
         <translation>1 item</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Tampilkan opsi lainnya</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>Berkas ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Opsi lainnya…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Kompres ke…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

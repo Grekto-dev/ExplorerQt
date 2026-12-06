@@ -2888,6 +2888,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>1 item</source>
         <translation>1 个项目</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>显示更多选项</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP 文件</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>更多选项…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>压缩到…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

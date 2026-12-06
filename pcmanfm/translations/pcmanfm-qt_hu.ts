@@ -2875,6 +2875,22 @@ Terminálban: %1   Várakozás a befejezésre: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>További beállítások megjelenítése</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP-fájl</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>További beállítások…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Tömörítés…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

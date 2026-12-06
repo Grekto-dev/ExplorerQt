@@ -2893,6 +2893,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>1 item</source>
         <translation>1 個の項目</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>その他のオプションを表示</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP ファイル</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>その他のオプション…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>圧縮先…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

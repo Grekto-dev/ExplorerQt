@@ -2878,6 +2878,22 @@ Sa terminal: %1   Hintaying matapos: %2
         <source>1 item</source>
         <translation>1 item</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Magpakita ng higit pang opsyon</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP file</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Higit pang opsyon…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>I-compress sa…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

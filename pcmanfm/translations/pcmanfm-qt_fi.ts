@@ -2897,6 +2897,22 @@ Päätteessä: %1   Odota valmistumista: %2
         <source>1 item</source>
         <translation>1 kohde</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Näytä lisää asetuksia</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP-tiedosto</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Lisää asetuksia…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Pakkaa…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

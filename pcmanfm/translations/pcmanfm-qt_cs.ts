@@ -2901,6 +2901,22 @@ V terminálu: %1   Počkat na dokončení: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Zobrazit další možnosti</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>Soubor ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Další možnosti…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Komprimovat do…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

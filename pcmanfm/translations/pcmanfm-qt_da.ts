@@ -2900,6 +2900,22 @@ I terminal: %1   Vent på afslutning: %2
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Vis flere indstillinger</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP-fil</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Flere indstillinger…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Komprimer til…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

@@ -2873,6 +2873,22 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
         <source>1 item</source>
         <translation>1 mhír</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Taispeáin tuilleadh roghanna</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>Comhad ZIP</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Tuilleadh roghanna…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Comhbhrúigh go…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

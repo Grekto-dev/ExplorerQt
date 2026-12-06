@@ -2896,6 +2896,22 @@ Terminalis: %1   Oota lõpuni: %2
         <source>1 item</source>
         <translation>1 üksus</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Kuva rohkem valikuid</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP-fail</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>Rohkem valikuid…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Tihenda…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>

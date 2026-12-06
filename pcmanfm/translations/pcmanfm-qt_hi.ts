@@ -2892,6 +2892,22 @@ Em terminal: %1   Esperar o fim: %2
         <source>1 item</source>
         <translation>1 आइटम</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>और विकल्प दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP फ़ाइल</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>और विकल्प…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>इसमें संपीड़ित करें…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
