@@ -515,6 +515,12 @@ Outcome runRealDialog(const Request& rq) {
         const QString png = QFile::decodeName(grab);
         dlg.grab().save(png, "PNG");
         QJsonObject state;
+        {   // W70: what the thumbnail loader of this dialog did (the test compares it with the pictures on the grab)
+            const auto st = dlg.parts()->thumbnailStatsForTests();
+            state.insert(QStringLiteral("thumbsActive"), st.active);
+            state.insert(QStringLiteral("thumbsStarted"), st.started);
+            state.insert(QStringLiteral("thumbsLoaded"), st.loaded);
+        }
         state.insert(QStringLiteral("windowsActive"), PCManFM::ExplorerIcons::windowsSetActive());
         state.insert(QStringLiteral("iconSet"), PCManFM::ExplorerIcons::iconSetName());
         state.insert(QStringLiteral("dark"), PCManFM::ExplorerAnimation::darkMode());

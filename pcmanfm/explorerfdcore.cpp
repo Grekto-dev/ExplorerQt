@@ -481,6 +481,15 @@ FileFacts remoteFacts(const QString& why) {
 void setEnvironment(const Environment& env) { mutableEnvironment() = env; }
 const Environment& environment() { return mutableEnvironment(); }
 
+namespace {
+std::function<bool()>& thumbnailsProvider() {
+    static std::function<bool()> provider;
+    return provider;
+}
+}  // namespace
+void setThumbnailsProvider(std::function<bool()> showThumbnails) { thumbnailsProvider() = std::move(showThumbnails); }
+bool thumbnailsEnabled() { return thumbnailsProvider() && thumbnailsProvider()(); }
+
 void setRealFsTimeoutMs(int ms) { realTimeoutMs() = ms > 0 ? ms : 1500; }
 void setRealFsProbeHookForTesting(std::function<void()> hook) {
     QMutexLocker lock(&hookMutex());

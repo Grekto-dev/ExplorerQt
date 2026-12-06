@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // W70 (thumbnails in the file dialog, any view mode, loaded only for the rows on screen).
-// This first batch is the BENCH that measured the dialog before the change (FDTHUMBS_BENCH=1): CPU time of the GUI thread, malloc calls (LD_PRELOAD
-// counter, optional) and resident memory for opening a 50 000-file folder and a 2 000-picture folder, and the worst frame of a scroll through it.
+// The BENCH (FDTHUMBS_BENCH=1) measured the dialog before and after the change: CPU time of the GUI thread, malloc calls (LD_PRELOAD counter, optional) and
+// resident memory for opening a 50 000-file folder and a 2 000-picture folder, and the worst frame of a scroll through it.
+// The slots: thumbnails in every view mode, sized by the mode's icon, asked for ONLY by the rows on (or next to) the screen, nothing at all when the
+// option is off, the work of rows that left the screen is cancelled, the cache is bounded, and the real `--file-dialog` process shows them.
 #include "explorerfdparts.h"
 
 #include "explorerfdcore.h"
@@ -11,12 +13,20 @@
 #include <QAction>
 #include <QApplication>
 #include <QDir>
+#include <QDirIterator>
 #include <QFile>
 #include <QImage>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QMenu>
+#include <QProcess>
 #include <QScrollBar>
+#include <QStandardPaths>
+#include <QTemporaryDir>
 #include <QTreeView>
 #include <QtTest>
+
+#include <gio/gio.h>
 
 #include <dlfcn.h>
 #include <sys/resource.h>
@@ -100,14 +110,283 @@ class TstFdThumbs : public QObject {
         report(name, threadCpuMs() - c0, m0, r0);
     }
 
+
+    // ---- fixtures for the behaviour slots ----
+    // `count` pictures of 400 x 300 (bigger than every thumbnail edge, so the edge is what limits them), each one flat colour of its own
+    static QColor colourOf(int i) { return QColor::fromHsv((i * 37) % 360, 200, 220); }
+    static void makePictures(const QString& dir, int count, int first = 0) {
+        QDir().mkpath(dir);
+        for(int i = first; i < first + count; ++i) {
+            QImage img(400, 300, QImage::Format_RGB32);
+            img.fill(colourOf(i));
+            QVERIFY(img.save(dir + u"/img-%1.png"_s.arg(i, 4, 10, QLatin1Char('0')), "PNG"));
+        }
+    }
+    static QAbstractItemView* list(const ExplorerFdParts& p) { return p.view()->childView(); }
+    static void openAt(ExplorerFdParts& parts, const QString& dir, int modeIndex, int h = 400) {
+        parts.resize(704, h);
+        parts.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&parts));
+        parts.viewMenu()->actions().value(modeIndex)->trigger();
+        parts.setDirectory(dir);
+        QTRY_VERIFY_WITH_TIMEOUT(!parts.isLoading() && parts.itemCount() > 0, 60000);
+    }
+    // rows whose cell touches the viewport
+    static QList<int> visibleRows(const ExplorerFdParts& p) {
+        QAbstractItemView* v = list(p);
+        QList<int> rows;
+        for(int r = 0; r < v->model()->rowCount() && rows.size() < 2000; ++r) {
+            const QRect rect = v->visualRect(v->model()->index(r, 0));
+            if(rect.isValid() && rect.intersects(v->viewport()->rect())) rows << r;
+            else if(!rows.isEmpty() && rows.size() > 0 && rect.isValid() && rect.top() > v->viewport()->height() + 400) break;
+        }
+        return rows;
+    }
+    // what the model hands the view as the decoration of a row: a QImage = a thumbnail, a QIcon = the icon of the type
+    static bool isThumbnail(const QAbstractItemView* v, int row) { return v->model()->index(row, 0).data(Qt::DecorationRole).metaType() == QMetaType::fromType<QImage>(); }
+    // pixels of the colour of picture `i` inside the cell of `row`, in the picture the view paints (device pixels)
+    static int paintedPixelsOf(const ExplorerFdParts& p, int row, int i) {
+        QAbstractItemView* v = list(p);
+        const QPixmap shot = v->viewport()->grab();
+        const QImage img = shot.toImage().convertToFormat(QImage::Format_RGB32);
+        const qreal dpr = shot.devicePixelRatio();
+        const QRect cell = v->visualRect(v->model()->index(row, 0));
+        const QRect dev(QPoint(qRound(cell.left() * dpr), qRound(cell.top() * dpr)), QSize(qRound(cell.width() * dpr), qRound(cell.height() * dpr)));
+        const QColor want = colourOf(i);
+        int n = 0;
+        for(int y = qMax(0, dev.top()); y <= qMin(img.height() - 1, dev.bottom()); ++y)
+            for(int x = qMax(0, dev.left()); x <= qMin(img.width() - 1, dev.right()); ++x) {
+                const QRgb c = img.pixel(x, y);
+                if(qAbs(qRed(c) - want.red()) < 10 && qAbs(qGreen(c) - want.green()) < 10 && qAbs(qBlue(c) - want.blue()) < 10) ++n;
+            }
+        return n;
+    }
+    static QString thumbnailCacheDir() { return QString::fromUtf8(g_get_user_cache_dir()) + u"/thumbnails"_s; }
+    static int filesIn(const QString& dir) { int n = 0; QDirIterator it(dir, QDir::Files, QDirIterator::Subdirectories); while(it.hasNext()) { it.next(); ++n; } return n; }
+
+    static inline bool g_on = true;
+
 private Q_SLOTS:
     void initTestCase() {
         ExplorerFd::Environment env;
         env.homeDir = QDir::homePath();
-#ifdef FDTHUMBS_API
-        env.thumbnails.enabled = qEnvironmentVariableIntValue("FDTHUMBS_ON") != 0;
-#endif
         ExplorerFd::setEnvironment(env);
+        g_on = qEnvironmentVariableIsEmpty("FDTHUMBS_ON") || qEnvironmentVariableIntValue("FDTHUMBS_ON") != 0;   // the bench runs both ways
+        ExplorerFd::setThumbnailsProvider([] { return g_on; });
+    }
+
+
+    void init() { g_on = true; ExplorerFdParts::setThumbnailDelayForTests(0); }
+
+    // ---- (a) every view mode: the rows on screen get their picture, the icon of the type comes first, and the size follows the mode ----
+    void everyModeShowsThumbnailsOfTheRowsOnScreen_data() {
+        QTest::addColumn<int>("modeIndex");
+        QTest::addColumn<int>("icon");
+        QTest::newRow("extra large") << 0 << 128;
+        QTest::newRow("large") << 1 << 96;
+        QTest::newRow("medium") << 2 << 48;
+        QTest::newRow("small") << 3 << 16;
+        QTest::newRow("list") << 4 << 16;
+        QTest::newRow("details") << 5 << 16;
+    }
+    void everyModeShowsThumbnailsOfTheRowsOnScreen() {
+        QFETCH(int, modeIndex);
+        QFETCH(int, icon);
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 60);
+        ExplorerFdParts parts;
+        ExplorerFdParts::setThumbnailDelayForTests(400);   // the first answer comes late: the icon of the type must be on screen meanwhile
+        openAt(parts, dir.path(), modeIndex);
+        const QList<int> shown = visibleRows(parts);
+        QVERIFY(shown.size() >= 3);
+        QAbstractItemView* v = list(parts);
+        QVERIFY2(!isThumbnail(v, shown.first()), "the icon of the type shows first");
+        QVERIFY(!v->model()->index(shown.first(), 0).data(Qt::DecorationRole).value<QIcon>().isNull());
+        QCOMPARE(parts.thumbnailStatsForTests().loaded, 0);
+        const qreal dpr = qApp->devicePixelRatio();
+        for(const int r : shown) {
+            QTRY_VERIFY2_WITH_TIMEOUT(isThumbnail(v, r), qPrintable(u"row %1 never got its thumbnail"_s.arg(r)), 20000);
+            const QImage image = v->model()->index(r, 0).data(Qt::DecorationRole).value<QImage>();
+            const int edge = qRound(icon * dpr);
+            QVERIFY2(qMax(image.width(), image.height()) == edge, qPrintable(u"row %1: thumbnail %2x%3, the mode's icon is %4 px"_s.arg(r).arg(image.width()).arg(image.height()).arg(edge)));
+            QCOMPARE(image.devicePixelRatio(), dpr);
+        }
+        for(const int r : shown) QTRY_VERIFY2_WITH_TIMEOUT(paintedPixelsOf(parts, r, r) >= qRound(40 * dpr * dpr), qPrintable(u"row %1: its colour is not painted"_s.arg(r)), 5000);
+        // and that is all it did: the rows far from the screen were never asked for (60 rows; the screen shows a few)
+        QVERIFY2(parts.thumbnailStatsForTests().started < 60, qPrintable(u"started %1"_s.arg(parts.thumbnailStatsForTests().started)));
+    }
+
+    // ---- (b)+(e) only the rows on screen (and one screen around) ask: a folder of 50 000 costs O(rows on screen) requests ----
+    void aFolderOfThousandsAsksOnlyForTheRowsOnScreen() {
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 3000);
+        ExplorerFdParts parts;
+        openAt(parts, dir.path(), 5);
+        const int onScreen = visibleRows(parts).size();
+        QVERIFY(onScreen >= 10);
+        QTest::qWait(600);
+        const auto st = parts.thumbnailStatsForTests();
+        QVERIFY(st.active);
+        QVERIFY2(st.started >= onScreen, qPrintable(u"started %1, on screen %2"_s.arg(st.started).arg(onScreen)));
+        QVERIFY2(st.started <= 3 * onScreen + 4, qPrintable(u"started %1, on screen %2 (one screen above and below at most)"_s.arg(st.started).arg(onScreen)));
+        QVERIFY(st.cacheEntries <= 3 * onScreen + 4);
+    }
+    void fiftyThousandFilesCostAHandfulOfRequests() {
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        for(int i = 0; i < 50000; ++i) { QFile f(dir.filePath(u"foto-%1.png"_s.arg(i, 5, 10, QLatin1Char('0')))); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }   // not pictures: the answer is "none", the question is what is asked
+        ExplorerFdParts parts;
+        parts.resize(704, 400);
+        parts.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&parts));
+        parts.setDirectory(dir.path());
+        QTRY_VERIFY_WITH_TIMEOUT(!parts.isLoading() && parts.itemCount() == 50000, 120000);
+        QTest::qWait(500);
+        const auto st = parts.thumbnailStatsForTests();
+        QVERIFY(st.started + st.pending + st.inflight > 0);
+        QVERIFY2(st.started + st.pending + st.inflight < 120, qPrintable(u"requests for 50 000 rows: %1"_s.arg(st.started + st.pending + st.inflight)));
+        QVERIFY(st.cacheEntries < 120);
+    }
+
+    // ---- (c) the option off: not one request, not one byte of the cache folder, the dialog has no loader at all ----
+    void withTheOptionOffNothingIsRequestedOrRead() {
+        g_on = false;
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 40);
+        const int before = filesIn(thumbnailCacheDir());
+        for(const int mode : {0, 5}) {
+            ExplorerFdParts parts;
+            openAt(parts, dir.path(), mode);
+            QTest::qWait(500);
+            const auto st = parts.thumbnailStatsForTests();
+            QVERIFY(!st.active);
+            QCOMPARE(st.started, 0);
+            QCOMPARE(st.cacheEntries, 0);
+            QVERIFY(!isThumbnail(list(parts), 0));
+        }
+        QCOMPARE(filesIn(thumbnailCacheDir()), before);   // ZERO work: nothing generated either
+    }
+
+    // ---- (d) a scroll that leaves rows behind cancels their work; the rows where it stops are the ones that get answered ----
+    void scrollingAwayCancelsTheRequestsOfTheRowsThatLeft() {
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 1500);
+        ExplorerFdParts parts;
+        openAt(parts, dir.path(), 5);
+        ExplorerFdParts::setThumbnailDelayForTests(120);   // one worker answers a row every 120 ms: pages jumped over cannot be served in time
+        QScrollBar* bar = list(parts)->verticalScrollBar();
+        const int pages = 8;
+        for(int i = 1; i <= pages; ++i) { bar->setValue(i * (bar->maximum() / (pages + 1))); QTest::qWait(90); }
+        const auto st = parts.thumbnailStatsForTests();
+        QVERIFY2(st.cancelled >= 10, qPrintable(u"cancelled %1"_s.arg(st.cancelled)));
+        QVERIFY2(st.pending + st.inflight <= 3 * visibleRows(parts).size() + 4, "the queue holds only what is around the screen now");
+        const QList<int> here = visibleRows(parts);
+        for(const int r : here) QTRY_VERIFY2_WITH_TIMEOUT(isThumbnail(list(parts), r), qPrintable(u"row %1 where the scroll stopped"_s.arg(r)), 20000);
+        QVERIFY2(parts.thumbnailStatsForTests().loaded < 120, "the pages jumped over were not all produced");
+    }
+
+    // ---- the cache is bounded in entries and in bytes ----
+    void theCacheStaysWithinItsLimitsWhileScrollingThroughEverything() {
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 1200);
+        ExplorerFdParts parts;
+        openAt(parts, dir.path(), 0);   // extra large: the biggest thumbnails
+        QScrollBar* bar = list(parts)->verticalScrollBar();
+        int maxEntries = 0; qint64 maxBytes = 0;
+        for(int pos = 0; pos <= bar->maximum(); pos += bar->pageStep()) {
+            bar->setValue(pos);
+            QTest::qWait(60);
+            const auto st = parts.thumbnailStatsForTests();
+            maxEntries = qMax(maxEntries, st.cacheEntries);
+            maxBytes = qMax<qint64>(maxBytes, st.cacheBytes);
+        }
+        QVERIFY2(maxEntries > 0 && maxEntries <= 512, qPrintable(u"entries %1"_s.arg(maxEntries)));
+        QVERIFY2(maxBytes <= qint64(48) * 1024 * 1024, qPrintable(u"bytes %1"_s.arg(maxBytes)));
+        QVERIFY2(parts.thumbnailStatsForTests().loaded > 20, "the scroll did produce thumbnails");
+    }
+
+    // ---- the folder opens, scrolls and takes keys while the worker is busy: the GUI thread never holds long ----
+    void theFolderLoadAndTheScrollDoNotWaitForThumbnails() {
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 400);
+        ExplorerFdParts::setThumbnailDelayForTests(300);
+        ExplorerFdParts parts;
+        parts.resize(704, 400);
+        parts.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&parts));
+        double last = threadCpuMs(), worst = 0;
+        QTimer beat; beat.setInterval(5);
+        QObject::connect(&beat, &QTimer::timeout, &beat, [&] { const double now = threadCpuMs(); worst = qMax(worst, now - last); last = now; });
+        beat.start();
+        QElapsedTimer wall; wall.start();
+        parts.setDirectory(dir.path());
+        QTRY_VERIFY_WITH_TIMEOUT(!parts.isLoading() && parts.itemCount() == 400, 60000);
+        QVERIFY2(wall.elapsed() < 3000, "the listing did not wait for a 300 ms thumbnail");
+        QVERIFY(parts.thumbnailStatsForTests().loaded == 0);   // the folder was on screen before the first thumbnail
+        QScrollBar* bar = list(parts)->verticalScrollBar();
+        for(int pos = 0; pos <= bar->maximum(); pos += bar->pageStep() / 2) { bar->setValue(pos); QCoreApplication::processEvents(); }
+        QTest::qWait(400);
+        QVERIFY2(worst < 300, qPrintable(u"longest GUI slice %1 ms"_s.arg(worst)));
+    }
+
+    // ---- (f) the REAL process: `explorerqt --file-dialog open` shows them, and shows none when the profile turns them off ----
+    void theRealFileDialogProcessShowsThumbnailsAndHonoursTheOption_data() {
+        QTest::addColumn<bool>("enabled");
+        QTest::newRow("on") << true;
+        QTest::newRow("off") << false;
+    }
+    void theRealFileDialogProcessShowsThumbnailsAndHonoursTheOption() {
+#ifdef EXPLORERQT_BINARY
+        QFETCH(bool, enabled);
+        QTemporaryDir home{u"/dev/shm/w70h-XXXXXX"_s};
+        QTemporaryDir pics{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(pics.path(), 12);
+        for(const char* d : {"c", "d", "k", "s"}) QDir().mkpath(home.filePath(QString::fromLatin1(d)));
+        QDir().mkpath(home.filePath(u"c/explorerqt/default"_s));
+        QFile conf(home.filePath(u"c/explorerqt/default/settings.conf"_s));
+        QVERIFY(conf.open(QIODevice::WriteOnly));
+        conf.write(QByteArray("[Thumbnail]\nShowThumbnails=") + (enabled ? "true" : "false") + "\n[UI]\nLanguage=en\n");
+        conf.close();
+        const QString png = home.filePath(u"shot.png"_s);
+        QProcess p;
+        QProcessEnvironment env;
+        env.insert(u"HOME"_s, home.path());
+        env.insert(u"XDG_CONFIG_HOME"_s, home.filePath(u"c"_s));
+        env.insert(u"XDG_DATA_HOME"_s, home.filePath(u"d"_s));
+        env.insert(u"XDG_CACHE_HOME"_s, home.filePath(u"k"_s));
+        env.insert(u"XDG_STATE_HOME"_s, home.filePath(u"s"_s));
+        env.insert(u"QT_QPA_PLATFORM"_s, u"offscreen"_s);
+        env.insert(u"LD_LIBRARY_PATH"_s, qEnvironmentVariable("LD_LIBRARY_PATH"));
+        env.insert(u"EXPLORERQT_FD_TEST_GRAB"_s, png);
+        env.insert(u"EXPLORERQT_FD_TEST_GRAB_MS"_s, u"3500"_s);
+        p.setProcessEnvironment(env);
+        p.start(QStringLiteral(EXPLORERQT_BINARY), {u"--file-dialog"_s, u"open"_s, u"--dir"_s, pics.path()});
+        QVERIFY2(p.waitForFinished(60000), "the dialog process did not finish");
+        QFile js(png + u".json"_s);
+        QVERIFY2(js.open(QIODevice::ReadOnly), qPrintable(QString::fromLocal8Bit(p.readAllStandardError())));
+        const QJsonObject state = QJsonDocument::fromJson(js.readAll()).object();
+        const QImage shot(png);
+        QVERIFY(!shot.isNull());
+        // how many of the 12 colours are on the picture of the dialog
+        int found = 0;
+        for(int i = 0; i < 12; ++i) {
+            const QColor want = colourOf(i);
+            int n = 0;
+            for(int y = 0; y < shot.height() && n < 20; ++y)
+                for(int x = 0; x < shot.width() && n < 20; ++x) { const QColor c = shot.pixelColor(x, y); if(qAbs(c.red() - want.red()) < 10 && qAbs(c.green() - want.green()) < 10 && qAbs(c.blue() - want.blue()) < 10) ++n; }
+            if(n >= 20) ++found;
+        }
+        if(enabled) {
+            QVERIFY2(found >= 5, qPrintable(u"%1 of the 12 colours painted"_s.arg(found)));
+            QVERIFY(state.value(u"thumbsLoaded"_s).toInt() >= 5);
+        }
+        else {
+            QCOMPARE(found, 0);
+            QCOMPARE(state.value(u"thumbsStarted"_s).toInt(-1), 0);
+            QCOMPARE(filesIn(home.filePath(u"k/thumbnails"_s)), 0);
+        }
+#else
+        QSKIP("needs the explorerqt binary");
+#endif
     }
 
     // FDTHUMBS_BENCH=1: the numbers of the table in docs/fidelity/file-dialog-parts.md (taskset -c 0, median of 5 interleaved runs)

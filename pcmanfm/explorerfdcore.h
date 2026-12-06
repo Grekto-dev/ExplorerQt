@@ -37,6 +37,12 @@ struct Environment {
 void setEnvironment(const Environment& env);
 const Environment& environment();
 
+// W70: the option "show thumbnails" of the app, as the dialog reads it. The provider is asked ONCE per dialog (when its parts are built): empty / false = the
+// dialog does no thumbnail work at all (no loader, no request, nothing read from the cache folder). The main app and the `--file-dialog` process
+// each install their own (Settings::showThumbnails() / the profile's settings.conf, read only); a process that installs none shows the icons of the types.
+void setThumbnailsProvider(std::function<bool()> showThumbnails);
+bool thumbnailsEnabled();
+
 // ---- file system seam: stat / lstat / list, so tests simulate a folder that hangs, a link, a hostile name, permissions -----------------
 enum class FileType { None, Regular, Directory, Symlink, Fifo, Socket, CharDevice, BlockDevice, Other };
 

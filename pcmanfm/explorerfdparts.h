@@ -162,6 +162,23 @@ public:
     QMenu* organizeMenu() const;
     QMenu* viewMenu() const;
 
+#ifdef EXPLORER_TEST_HOOKS
+    // W70, test builds only: the counters of the thumbnail loader of THIS dialog (all zero and `active` false when the option is off).
+    struct ThumbnailStats {
+        bool active = false;      // a loader exists (the option was on when the dialog was built)
+        int edge = 0;             // device pixels of the thumbnails asked for now (the mode's icon x the device pixel ratio)
+        int started = 0;          // jobs handed to a worker since the dialog opened
+        int cancelled = 0;        // requests dropped (still queued) or cancelled (running) because their row left the screen
+        int loaded = 0;           // pictures that came back
+        int pending = 0;          // asked, not yet handed to a worker
+        int inflight = 0;         // with a worker now
+        int cacheEntries = 0;     // pictures (and "no picture" answers) kept
+        qint64 cacheBytes = 0;
+    };
+    ThumbnailStats thumbnailStatsForTests() const;
+    static void setThumbnailDelayForTests(int ms);   // every thumbnail job sleeps this long first (a slow disk / a big picture)
+#endif
+
 Q_SIGNALS:
     void activated(const QString& path, bool isDir);        // double click / Enter on an item
     void currentPathEdited(const QString& text);            // the address bar was edited by hand

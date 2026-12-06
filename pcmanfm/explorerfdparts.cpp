@@ -1344,6 +1344,10 @@ void ExplorerFdParts::setViewMode(ViewMode mode) {
 }
 ExplorerFdParts::ViewMode ExplorerFdParts::viewMode() const { return d->mode; }
 ExplorerFdView* ExplorerFdParts::view() const { return d->view; }
+#ifdef EXPLORER_TEST_HOOKS
+ExplorerFdParts::ThumbnailStats ExplorerFdParts::thumbnailStatsForTests() const { return {}; }
+void ExplorerFdParts::setThumbnailDelayForTests(int) {}
+#endif
 
 // ---- command bar ----------------------------------------------------------------------------------------------------------------------------
 

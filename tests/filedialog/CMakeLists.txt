@@ -64,7 +64,6 @@ file(WRITE ${CMAKE_BINARY_DIR}/tests/filedialog/offscreen-small.json "{\"screens
 add_test(NAME filedialog-smallscreen COMMAND tst_fdlook aSmallScreenLimitsTheOpeningSize)
 set_tests_properties(filedialog-smallscreen PROPERTIES TIMEOUT 300
     ENVIRONMENT "${_fd_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/filedialog/offscreen-small.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=1")
-fd_add_test(tst_fdthumbs fd-thumbs)   # W70: thumbnails in the dialog (any mode, only the rows on screen) + the bench behind the numbers of file-dialog-parts.md
 fd_add_test(tst_fdcallers fd-callers)   # FD-3: every real caller opens ExplorerFileDialog (menu editor, shortcut dialog, "Abrir com" picker) + EXPLORER_FILE_DIALOG=qt
 
 # W31-icons: the dialog follows the icon theme chosen in the app, inside the app and through the real `explorerqt --file-dialog` process (private HOME, private
@@ -89,4 +88,15 @@ if(EXPLORER_TEST_HOOKS)
     target_compile_definitions(fd_synth_icons PRIVATE WINDOWS_ICONS_MANIFEST_JSON="${PROJECT_SOURCE_DIR}/pcmanfm/data/windows-icons-manifest.json")
     set_tests_properties(fd-icons PROPERTIES TIMEOUT 600
         ENVIRONMENT "QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr1.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=1")
+    # W70: thumbnails in the dialog (any mode, only the rows on screen, the option, the cache limits) + the bench behind the numbers of file-dialog-parts.md.
+    # The hooks give it the loader's counters; the real `--file-dialog` process is the one of the build.
+    fd_add_test(tst_fdthumbs fd-thumbs)
+    target_compile_definitions(tst_fdthumbs PRIVATE EXPLORERQT_BINARY="$<TARGET_FILE:explorerqt>")
+    add_dependencies(tst_fdthumbs explorerqt)
+    foreach(_fd_dpr 1.5 2)
+        string(REPLACE "." "" _fd_tag "${_fd_dpr}")
+        add_test(NAME fd-thumbs-dpr${_fd_tag} COMMAND tst_fdthumbs)
+        set_tests_properties(fd-thumbs-dpr${_fd_tag} PROPERTIES TIMEOUT 600
+            ENVIRONMENT "${_fd_env};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_fd_dpr}.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_fd_dpr}")
+    endforeach()
 endif()
