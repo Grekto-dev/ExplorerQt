@@ -238,10 +238,11 @@ QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files, bool* hasCompre
 // (GAppInfoMonitor), so it is kept until then. One count per process for the cost test.
 int g_editorLookups = 0;
 #ifdef EXPLORER_TEST_HOOKS
-// Test builds only: a mutation run switches a cache off to prove the budget test notices it. The shipped binary never reads these variables.
-static bool cacheOffForTests(const char* variable) { return qEnvironmentVariableIsSet(variable); }
+// Test builds only: a mutation run switches a cache off to prove the budget test notices it. The shipped binary never reads these variables: it is a
+// MACRO so that, without the hooks, the variable's name is not even a string literal of the object (a function with an ignored argument keeps it at -O0).
+#define EXPLORER_CACHE_OFF_FOR_TESTS(variable) qEnvironmentVariableIsSet(variable)
 #else
-static constexpr bool cacheOffForTests(const char*) { return false; }
+#define EXPLORER_CACHE_OFF_FOR_TESTS(variable) false
 #endif
 QString defaultTextEditorName() {
     static QString name;
@@ -251,7 +252,7 @@ QString defaultTextEditorName() {
         watching = true;
         g_signal_connect(g_app_info_monitor_get(), "changed", G_CALLBACK(+[](GAppInfoMonitor*, gpointer) { valid = false; }), nullptr);
     }
-    if(valid && !cacheOffForTests("EXPLORER_NO_EDITOR_CACHE")) return name;
+    if(valid && !EXPLORER_CACHE_OFF_FOR_TESTS("EXPLORER_NO_EDITOR_CACHE")) return name;
     ++g_editorLookups;
     GAppInfo* app = g_app_info_get_default_for_type("text/plain", FALSE);
     if(!app) name = QString();
@@ -980,7 +981,7 @@ QIcon modernRowIcon(const QString& name) {
         const QString path = ExplorerIcons::redrawnArtPath(name, dark);
         if(!path.isEmpty()) icon = QIcon(path);
     }
-    if(!icon.isNull() && !cacheOffForTests("EXPLORER_NO_ICON_CACHE")) cache.insert(key, icon);
+    if(!icon.isNull() && !EXPLORER_CACHE_OFF_FOR_TESTS("EXPLORER_NO_ICON_CACHE")) cache.insert(key, icon);
     return icon;
 }
 
