@@ -81,7 +81,7 @@ class TstFdThumbs : public QObject {
         if(!QFileInfo::exists(dir + u"/.done"_s)) {
             QDir().mkpath(dir);
             for(int i = 0; i < 2000; ++i) {
-                QImage img(64, 48, QImage::Format_RGB32);
+                QImage img(400, 300, QImage::Format_RGB32);
                 img.fill(QColor::fromHsv((i * 37) % 360, 200, 220));
                 img.save(dir + u"/img-%1.png"_s.arg(i, 4, 10, QLatin1Char('0')), "PNG");
             }
@@ -166,6 +166,37 @@ class TstFdThumbs : public QObject {
 
     static inline bool g_on = true;
 
+    // a scroll through the whole picture folder, one page per step: the worst frame is the longest CPU slice of one step on the GUI thread; the process CPU
+    // (every thread, the loader's workers included) is what a single core really pays
+    static void scrollCost(const QString& name, const QString& folder, int modeIndex) {
+        ExplorerFdParts parts;
+        parts.resize(704, 400);
+        parts.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&parts));
+        parts.viewMenu()->actions().value(modeIndex)->trigger();
+        parts.setDirectory(folder);
+        QTRY_VERIFY_WITH_TIMEOUT(!parts.isLoading() && parts.itemCount() >= 2000, 60000);
+        QTest::qWait(300);
+        QScrollBar* bar = parts.view()->childView()->verticalScrollBar();
+        const unsigned long m0 = mallocCalls();
+        const long r0 = rssKb();
+        const double p0 = processCpuMs();
+        double worst = 0, sum = 0;
+        for(int pos = 0; pos < bar->maximum(); pos += bar->pageStep()) {
+            const double a = threadCpuMs();
+            bar->setValue(pos);
+            QCoreApplication::processEvents();
+            QCoreApplication::processEvents();
+            const double slice = threadCpuMs() - a;
+            worst = qMax(worst, slice);
+            sum += slice;
+            QTest::qWait(35);   // a user (and the refresh timer) lets a frame go by between two jumps
+        }
+        QTest::qWait(500);
+        report(name + u" (extra=worst frame ms)"_s, sum, m0, r0, worst);
+        qInfo().noquote() << u"BENCH %1 process_cpu_ms=%2"_s.arg(name).arg(processCpuMs() - p0, 0, 'f', 1);
+    }
+
 private Q_SLOTS:
     void initTestCase() {
         ExplorerFd::Environment env;
@@ -239,7 +270,15 @@ private Q_SLOTS:
         parts.show();
         QVERIFY(QTest::qWaitForWindowExposed(&parts));
         parts.setDirectory(dir.path());
-        QTRY_VERIFY_WITH_TIMEOUT(!parts.isLoading() && parts.itemCount() == 50000, 120000);
+        int askedWhileLoading = 0;   // not one request before the listing is complete: opening costs what it always cost
+        QElapsedTimer limit; limit.start();
+        while(parts.isLoading() || parts.itemCount() < 50000) {
+            QTest::qWait(2);
+            const auto st = parts.thumbnailStatsForTests();
+            askedWhileLoading += st.started + st.pending + st.inflight;
+            QVERIFY2(limit.elapsed() < 120000, "50 000 items did not load");
+        }
+        QCOMPARE(askedWhileLoading, 0);
         QTest::qWait(500);
         const auto st = parts.thumbnailStatsForTests();
         QVERIFY(st.started + st.pending + st.inflight > 0);
@@ -295,13 +334,14 @@ private Q_SLOTS:
         for(int pos = 0; pos <= bar->maximum(); pos += bar->pageStep()) {
             bar->setValue(pos);
             QTest::qWait(60);
+            QTRY_VERIFY_WITH_TIMEOUT(parts.thumbnailStatsForTests().pending + parts.thumbnailStatsForTests().inflight == 0, 20000);   // this page and the screens around it are done
             const auto st = parts.thumbnailStatsForTests();
             maxEntries = qMax(maxEntries, st.cacheEntries);
             maxBytes = qMax<qint64>(maxBytes, st.cacheBytes);
         }
-        QVERIFY2(maxEntries > 0 && maxEntries <= 1536, qPrintable(u"entries %1"_s.arg(maxEntries)));
-        QVERIFY2(maxBytes <= qint64(32) * 1024 * 1024, qPrintable(u"bytes %1"_s.arg(maxBytes)));
-        QVERIFY2(parts.thumbnailStatsForTests().loaded > 20, "the scroll did produce thumbnails");
+        QVERIFY2(maxEntries > 0 && maxEntries <= 1024, qPrintable(u"entries %1"_s.arg(maxEntries)));
+        QVERIFY2(maxBytes <= qint64(16) * 1024 * 1024, qPrintable(u"bytes %1"_s.arg(maxBytes)));
+        QVERIFY2(parts.thumbnailStatsForTests().loaded > 600, "the scroll produced (about) every picture of the folder: more than the cache can hold");
     }
 
     // ---- the folder opens, scrolls and takes keys while the worker is busy: the GUI thread never holds long ----
@@ -392,40 +432,15 @@ private Q_SLOTS:
     // FDTHUMBS_BENCH=1: the numbers of the table in docs/fidelity/file-dialog-parts.md (taskset -c 0, median of 5 interleaved runs)
     void bench() {
         if(qEnvironmentVariableIsEmpty("FDTHUMBS_BENCH")) QSKIP("set FDTHUMBS_BENCH=1");
+        g_on = qEnvironmentVariableIsEmpty("FDTHUMBS_ON") || qEnvironmentVariableIntValue("FDTHUMBS_ON") != 0;   // init() switched it on: the bench runs both ways
         const QString big = bigFolder(), pics = picturesFolder();
         openCost(u"open50k-details"_s, big, 5, 50000);
         openCost(u"open50k-icons96"_s, big, 1, 50000);
         openCost(u"open2000pics-details"_s, pics, 5, 2000);
         openCost(u"open2000pics-icons96"_s, pics, 1, 2000);
         openCost(u"open2000pics-icons128"_s, pics, 0, 2000);
-        // a scroll through the whole picture folder, one page per step: the worst frame is the longest CPU slice of one step on the GUI thread
-        {
-            ExplorerFdParts parts;
-            parts.resize(704, 400);
-            parts.show();
-            QVERIFY(QTest::qWaitForWindowExposed(&parts));
-            parts.viewMenu()->actions().value(1)->trigger();
-            parts.setDirectory(pics);
-            QTRY_VERIFY_WITH_TIMEOUT(!parts.isLoading() && parts.itemCount() >= 2000, 60000);
-            QTest::qWait(300);
-            QScrollBar* bar = parts.view()->childView()->verticalScrollBar();
-            const unsigned long m0 = mallocCalls();
-            const long r0 = rssKb();
-            const double p0 = processCpuMs();
-            double worst = 0, sum = 0;
-            for(int pos = 0; pos < bar->maximum(); pos += bar->pageStep()) {
-                const double a = threadCpuMs();
-                bar->setValue(pos);
-                QCoreApplication::processEvents();
-                QCoreApplication::processEvents();
-                const double slice = threadCpuMs() - a;
-                worst = qMax(worst, slice);
-                sum += slice;
-            }
-            QTest::qWait(500);
-            report(u"scroll2000pics-icons96 (extra=worst frame ms)"_s, sum, m0, r0, worst);
-            qInfo().noquote() << u"BENCH scroll-process-cpu_ms=%1"_s.arg(processCpuMs() - p0, 0, 'f', 1);
-        }
+        scrollCost(u"scroll2000pics-icons96"_s, pics, 1);
+        scrollCost(u"scroll2000pics-details"_s, pics, 5);
     }
 };
 

@@ -7,6 +7,10 @@
 #include <QThread>
 #include <QThreadPool>
 
+#include <sys/resource.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+
 #include <algorithm>
 #include <atomic>
 #include <unordered_set>
@@ -23,6 +27,9 @@ public:
     using Fm::ThumbnailJob::ThumbnailJob;
 protected:
     void exec() override {
+        // The worker yields to the interface on a single core: it runs at a lower priority (nice 10 of this thread only; the GUI thread keeps its own)
+        thread_local bool niced = false;
+        if(!niced) { niced = true; (void)setpriority(PRIO_PROCESS, id_t(syscall(SYS_gettid)), 10); }
 #ifdef EXPLORER_TEST_HOOKS
         if(const int ms = g_delayMs.load()) QThread::msleep(ms);
 #endif

@@ -32,10 +32,10 @@ public:
     using Info = std::shared_ptr<const Fm::FileInfo>;
 
     // Bounds of the cache (bytes of pixels, and entries: a "no picture" answer counts as an entry, so a folder of unreadable files cannot grow it either).
-    static constexpr int kMaxEntries = 1536;
-    static constexpr qint64 kMaxBytes = qint64(32) * 1024 * 1024;
+    static constexpr int kMaxEntries = 1024;
+    static constexpr qint64 kMaxBytes = qint64(16) * 1024 * 1024;
     // Rows asked for at once (visible + a screen on each side) never exceed this, nor half the byte limit: the visible ones always fit in the cache.
-    static constexpr int kMaxWanted = 768;
+    static constexpr int kMaxWanted = 512;
 
     explicit ExplorerFdThumbs(QObject* parent = nullptr);
     ~ExplorerFdThumbs() override;
