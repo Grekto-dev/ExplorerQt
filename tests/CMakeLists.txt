@@ -338,6 +338,12 @@ foreach(_dpr IN ITEMS 1.5 2)
     add_test(NAME explorer-ctxmenu-modernlist-dpr-${_dpr} COMMAND tst_ctxmodernlist rowsMatchTheReference shortcutsSubmenusAndIconsOfEveryRow heightFollowsTheMeasuredFormula)
     set_tests_properties(explorer-ctxmenu-modernlist-dpr-${_dpr} PROPERTIES TIMEOUT 240 ENVIRONMENT "EXPLORER_ICON_SET=fluent;${_chrome_test_env};QT_SCALE_FACTOR=${_dpr}")
 endforeach()
+# Every row of the modern menu does what it says (real window, real clicks, fake programs that log their arguments): docs/fidelity/context-menu-modern-list.md 7.
+add_executable(tst_ctxmodernrows chrome/tst_ctxmodernrows.cpp)
+target_include_directories(tst_ctxmodernrows PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_ctxmodernrows PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME explorer-ctxmenu-rows COMMAND tst_ctxmodernrows)
+set_tests_properties(explorer-ctxmenu-rows PROPERTIES TIMEOUT 300 ENVIRONMENT "EXPLORER_ICON_SET=fluent;${_chrome_test_env};QT_SCALE_FACTOR=1")
 # Wave 21: the gear of the "Opcoes" item of the "..." menu against the Windows 11 glyph measured in the VM (both theme layers).
 add_executable(tst_optionsicon chrome/tst_optionsicon.cpp)
 target_include_directories(tst_optionsicon PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
