@@ -27,6 +27,8 @@
 #include <QScrollBar>
 #include <QStandardPaths>
 #include <QTemporaryDir>
+#include <QPainter>
+#include <QPen>
 #include <QTreeView>
 #include <QtTest>
 
@@ -755,13 +757,34 @@ private Q_SLOTS:
 #endif
     }
 
-    // A picture of the dialog for the reviewer (only when FDTHUMBS_SHOTS names a folder): thumbnails in every mode, with the icon of the type for the rows
-    // that have none yet (a text file and a folder sit among the pictures).
+    // Pictures of the dialog for the reviewer (only when FDTHUMBS_SHOTS names a folder; FDTHUMBS_DARK=1 for the dark scheme, QT_SCALE_FACTOR for the DPR): the
+    // six modes with pictures of three proportions (landscape, portrait, square: each a colour quadrant pattern with a diagonal, so a stretch or a wrong crop
+    // is visible), a folder and a text file (the icon of the type), a row selected and another one under the pointer.
+    static void makePatterned(const QString& dir, int count) {
+        QDir().mkpath(dir);
+        for(int i = 0; i < count; ++i) {
+            const QSize sizes[] = {QSize(400, 300), QSize(300, 400), QSize(400, 400)};
+            const QSize sz = sizes[i % 3];
+            QImage img(sz, QImage::Format_RGB32);
+            QPainter p(&img);
+            const QColor base = colourOf(i);
+            p.fillRect(QRect(0, 0, sz.width() / 2, sz.height() / 2), base);
+            p.fillRect(QRect(sz.width() / 2, 0, sz.width() / 2, sz.height() / 2), base.darker(160));
+            p.fillRect(QRect(0, sz.height() / 2, sz.width() / 2, sz.height() / 2), base.lighter(150));
+            p.fillRect(QRect(sz.width() / 2, sz.height() / 2, sz.width() / 2, sz.height() / 2), QColor(250, 250, 250));
+            p.setPen(QPen(Qt::black, 14));
+            p.drawLine(0, 0, sz.width(), sz.height());
+            p.end();
+            img.save(dir + u"/img-%1.png"_s.arg(i, 4, 10, QLatin1Char('0')), "PNG");
+        }
+    }
     void capturesForReview() {
         const QString out = qEnvironmentVariable("FDTHUMBS_SHOTS");
         if(out.isEmpty()) QSKIP("set FDTHUMBS_SHOTS=<dir> to write the pictures");
+        const bool dark = qEnvironmentVariableIntValue("FDTHUMBS_DARK") != 0;
+        if(dark) { QPalette d; d.setColor(QPalette::Window, QColor(0x20, 0x20, 0x20)); d.setColor(QPalette::WindowText, QColor(0xf0, 0xf0, 0xf0)); d.setColor(QPalette::Base, QColor(0x2b, 0x2b, 0x2b)); d.setColor(QPalette::Text, QColor(0xf0, 0xf0, 0xf0)); QApplication::setPalette(d); }
         QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
-        makePictures(dir.path(), 30);
+        makePatterned(dir.path(), 30);
         QDir().mkpath(dir.filePath(u"Pasta"_s));
         QFile note(dir.filePath(u"nota.txt"_s));
         QVERIFY(note.open(QIODevice::WriteOnly));
@@ -770,12 +793,19 @@ private Q_SLOTS:
         ExplorerFdParts parts;
         openAt(parts, dir.path(), 5, 420);
         const char* names[] = {"extra-large", "large", "medium", "small", "list", "details"};
-        for(const int mode : {5, 4, 2, 1, 0}) {
+        for(const int mode : {5, 4, 3, 2, 1, 0}) {
             parts.viewMenu()->actions().value(mode)->trigger();
             QTest::qWait(250);
             for(const int r : visibleRows(parts)) if(r < 12) QTRY_VERIFY_WITH_TIMEOUT(isThumbnail(list(parts), r) || r == 0, 10000);
             QTest::qWait(300);
-            QVERIFY(parts.grab().save(out + u"/thumbs-"_s + QString::fromLatin1(names[mode]) + u".png"_s));
+            const QList<int> shown = visibleRows(parts);
+            QAbstractItemView* v = list(parts);
+            if(shown.size() > 4) {   // the row at 2 selected, the row at 4 under the pointer
+                v->selectionModel()->setCurrentIndex(v->model()->index(shown.at(2), 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+                QTest::mouseMove(v->viewport(), v->visualRect(v->model()->index(shown.at(4), 0)).center());
+                QTest::qWait(200);
+            }
+            QVERIFY(parts.grab().save(out + u"/thumbs-"_s + QString::fromLatin1(names[mode]) + (dark ? u"-dark"_s : u"-light"_s) + u".png"_s));
         }
     }
 
