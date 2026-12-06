@@ -107,7 +107,7 @@ archives), *Enviar para* (a Desktop/Documents folder or a bookmark exists). The 
 | Option mark (Classificar/Exibir) | dot at x 16 of the submenu | dot (`QMenu::indicator`), not compared numerically |
 | Disabled icon | not measured (`Esvaziar Lixeira` text `#787878` / `#a1a1a1`) | text colour only |
 | Row hover | pill `#383838` / `#f2f2f2` | unchanged token |
-| Width | by COLUMNS: label at x 43 + the widest label of the menu + a gap + the widest shortcut + 17 px; the icon row (5 cells = 339) is the minimum | same rule (`ShortcutOverlay::neededWidth`, gap 41 px fitted on the folder menu: 307 measured, 307 here); txt 339 (icon row), background 281 against 277. The old rule ("the row that has a shortcut + 77 px") made the folder menu 340 wide |
+| Width | by COLUMNS: label at x 43 + the widest label of the menu + a gap + the widest shortcut + 17 px; the icon row (5 cells = 339) is the minimum | same rule (`ShortcutOverlay::neededWidth`, gap 41 px fitted on the folder menu: 307 measured, 307 here); txt 339 (icon row), background 281 against 277 (see 4.2). The old rule ("the row that has a shortcut + 77 px") made the folder menu 340 wide |
 | "Mostrar mais opções" | last row, own group, opens the classic menu at the click point | same; also Shift+F10 while the modern menu is open |
 
 ### 4.1 Outer box by target: measured x ours (light, DPR 1; read from the PNGs of both sides, see the images in the review notes)
@@ -122,7 +122,20 @@ Heights follow `1 + (62 or 3) + 32 n + 9 s + 3 + 1`; every height difference bel
 | multi-txt | 339 x 405 | 339 x 309 | height: 3 omitted rows = 96 px |
 | mixed | 317 x 373 | 303 x 373 | width: the reference shows the Ctrl+Shift+C shortcut with two items (the key does nothing there, so the row does not show it here: decided, tested); the 15 px are that shortcut column |
 | Recycle Bin item | 315 x 268 | 281 x 172 | height: Phone, Share with, Compress to (they have no meaning for an item of the bin) = 96 px; width: the widest label ("Enviar para o Meu Telefone") is omitted |
-| background | 277 x 259 | 281 x 227 | height: Group by (32). Width +4: the reference's gap between the columns is 4 px narrower on this menu than on the folder one; one constant cannot satisfy both (test tolerance 5) |
+| background | 277 x 259 | 281 x 227 | height: Group by (32). Width +4: not a row or a shortcut we have and Windows does not, see 4.2 (test tolerance 5) |
+
+### 4.2 Why the background menu is 281 here and 277 on the reference (looked at 2026-12-06, VM off: from the committed measurement, no new capture)
+
+Both menus have the same structure (label column at x 43, widest label, gap, widest shortcut, 17 px + 1 border) and the same rows apart from one: the reference's
+background list has **Agrupar por** (omitted here, section 3), but its label is shorter than the widest one (**Mostrar mais opções**) and it has no shortcut, so
+it does not decide the width and its omission is not the cause. Ours has no row or shortcut that the reference lacks (rows, labels and the `Alt+Enter` of
+**Propriedades** are the same). The difference is in the text widths: with our text (Selawik, which is metric-compatible with Segoe UI, not with Segoe UI Variable)
+the two measured menus need two different gaps. Folder: widest label + widest shortcut + gap = 246 px on the reference; background: 216 px. With our fonts the
+first pair (`Fixar no Acesso rápido` + `Ctrl+Shift+C`) is 205 px wide and the second (`Mostrar mais opções` + `Alt+Enter`) 179 px, i.e. gaps of 41 and 37 px. A single
+constant gap of 41 px (the fit of the folder menu, kept) gives folder 307 (measured 307) and background 281 (277); 39 px would give 305 / 279 (-2 / +2) and 38 px
+304 / 278 (-3 / +1), which only moves the error around. It is a font difference, not a padding or an omission, so it is **declared and left at +4 px**
+(the width of the Recycle Bin background, measured 276, is the same 5 px). A per-menu fudge factor would be a number fitted to one measurement; the next capture of
+the VM with the labels' ink extents (not only the box) can settle it. `tst_ctxmodernlist widthFollowsTheWidestLabelAndTheWidestShortcut` keeps its tolerance of 5 for the background.
 
 ## 5. Not captured / uncertain
 
