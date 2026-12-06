@@ -27,6 +27,24 @@ class CommandLineSafety(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.strip(), 'explorerqt 0.2.3')
 
+    def run_without_display(self, arguments):
+        # An SSH session or a container: no X server, no Wayland socket and no platform chosen by the caller.
+        with tempfile.TemporaryDirectory(prefix='explorer-cli-') as config:
+            env = {k: v for k, v in os.environ.items() if k not in ('DISPLAY', 'WAYLAND_DISPLAY', 'QT_QPA_PLATFORM')}
+            env.update(XDG_CONFIG_HOME=config, XDG_CACHE_HOME=str(Path(config)/'cache'), XDG_DATA_HOME=str(Path(config)/'data'),
+                       EXPLORERQT_LANG='en')
+            return subprocess.run([str(BINARY), *arguments], env=env, text=True, capture_output=True, timeout=10, check=False)
+
+    def test_version_and_help_work_without_a_display(self):
+        for arguments, expected in ((['--version'], 'explorerqt 0.2.3'), (['-v'], 'explorerqt 0.2.3'),
+                                    (['--help'], 'Run ExplorerQt as a daemon'), (['-h'], 'Run ExplorerQt as a daemon')):
+            with self.subTest(arguments=arguments):
+                result = self.run_without_display(arguments)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(expected, result.stdout)
+                self.assertNotIn('qt.qpa', result.stderr)
+                self.assertNotIn('Aborted', result.stderr)
+
     def test_help_names_this_application_in_the_option_descriptions(self):
         result = self.run_cli(['--help'], EXPLORERQT_LANG='en')
         self.assertEqual(result.returncode, 0, result.stderr)
