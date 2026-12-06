@@ -19,6 +19,7 @@ Feature release: the Windows 11 style context menu now has the Windows 11 list o
 
 ### Changed
 
+- **Tests and origin statistics:** 374 CTest entries (317 in a Release configuration); measured again for this release, 69.1 % of the original PCManFM-Qt lines are still present and 83.4 % of today's application code is new ([ORIGIN.md](docs/ORIGIN.md)).
 - **Cost of the new menu list.** The menu is built when the right-click happens, so its cost was measured (CPU time of one menu on one core, Debug build, [section 8 of the document](docs/fidelity/context-menu-modern-list.md#8-popup-cost)): the new list costs 1.05 to 1.35 times what the 0.2.2 menu (icon row + the classic list) cost to build, 1.8 ms against 1.5 ms for a file, 2.3 against 2.2 ms for a picture, 1.8 against 1.5 ms for a folder, and 1.11 to 1.18 times to show and close. To keep it there, Send to, Compress to and View list their rows when the submenu opens, and the default text editor, the wallpaper capability (kept for 20 seconds) and the icons are looked up once instead of at every right click. One consequence: a machine whose only Send to destination is a mounted volume (no Desktop, no Documents, no bookmark, no archiver) no longer gets the Send to row in the modern list.
 - **The new menu texts are translated in 51 languages** (Show more options, ZIP file, More options..., Compress to...); Luganda and Mapudungun show English.
 

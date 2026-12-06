@@ -36,8 +36,8 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 
 ### Tests and origin
 
-- **CTEST_PLACEHOLDER**
-- **Origin of the code, measured again:** ORIGIN_PLACEHOLDER [ORIGIN.md](ORIGIN.md).
+- **374 CTest entries** (317 in a Release configuration, which does not compile the test hooks), against 367 (313) in 0.2.2. The seven new entries are the test of the Windows 11 list against the reference (at three scales), the test that presses every row of the real menu with the mouse, and the thumbnails of the file dialog (at three scales); the test of the command line without a display is a new test inside the existing command-line entry. The Release figure is the number of entries a Release configuration lists; it was counted by configuring, not from a Release build of this exact commit.
+- **Origin of the code, measured again:** 69.1 % of the original PCManFM-Qt lines are still present and 83.4 % of today's application code (60,709 of 72,834 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
 
 ## Known limitations
 
