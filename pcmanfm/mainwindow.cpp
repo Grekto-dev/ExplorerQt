@@ -1173,6 +1173,9 @@ void MainWindow::on_actionFileProperties_triggered() {
         if(!files.empty()) {
             showExplorerProperties(files, this);
         }
+        else {
+            on_actionFolderProperties_triggered();   // nothing selected: the folder's own properties (the key the background menu shows)
+        }
     }
 }
 
@@ -1991,7 +1994,7 @@ void MainWindow::updateSelectedActions() {
                 break;
             }
         }
-        ui.actionFileProperties->setEnabled(files.size() > 0);
+        ui.actionFileProperties->setEnabled(true);   // Alt+Enter: the selection's properties, or the folder's when nothing is selected
         ui.actionCopyFullPath->setEnabled(files.size() == 1);
     }
     namespace CB = ExplorerCommandBarModel;

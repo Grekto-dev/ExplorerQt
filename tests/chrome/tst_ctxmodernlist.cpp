@@ -340,7 +340,10 @@ private Q_SLOTS:
         for(int i = 0; i < real.size(); ++i) {
             const Row& r = real[i]; const QJsonObject ref = kept.value(i);
             QVERIFY2(r.icon, qPrintable(u"%1 has no 16 px icon"_s.arg(r.label)));
-            QCOMPARE(r.shortcut, ref[u"shortcut"_s].toString().replace(u"Enter"_s, QKeySequence(Qt::Key_Enter).toString(QKeySequence::NativeText)));
+            QString wantKey = ref[u"shortcut"_s].toString().replace(u"Enter"_s, QKeySequence(Qt::Key_Enter).toString(QKeySequence::NativeText));
+            // A key is shown only where the application really has it (the reference shows it): Ctrl+Shift+C ("Copy full path") works for ONE selected item
+            if(r.label == u"Copiar como caminho"_s && (kind == u"multi-txt"_s || kind == u"mixed"_s)) wantKey.clear();
+            QCOMPARE(r.shortcut, wantKey);
             QCOMPARE(r.submenu, ref[u"submenu"_s].toBool());
             QVERIFY2(r.enabled || r.label == u"Esvaziar Lixeira"_s, qPrintable(r.label + u" is greyed"_s));
         }
@@ -697,6 +700,21 @@ private Q_SLOTS:
             QVERIFY(clickRow(u"Editar no editor de texto"_s));
             QTRY_VERIFY_WITH_TIMEOUT([&] { QFile l(qEnvironmentVariable("CTXLIST_LOG")); return l.open(QIODevice::ReadOnly) && l.readAll().contains("custom-alvo.txt"); }(), 5000);
         }
+    }
+
+    // The keys the menu shows are real: Alt+Enter with NOTHING selected (the background menu shows it) opens the properties of the folder; with several items, of the items
+    void altEnterOpensThePropertiesAlsoWithoutASelection() {
+        QApplication::setPalette(lightPalette());
+        PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+        w.resize(900, 600); w.show(); QVERIFY(QTest::qWaitForWindowExposed(&w)); QTest::qWait(250);
+        QTRY_VERIFY(w.currentPage() && w.currentPage()->folderView() && w.currentPage()->folderView()->folderInfo());
+        w.activateWindow(); QTRY_VERIFY(w.isActiveWindow());
+        w.currentPage()->folderView()->selectionModel()->clearSelection(); w.currentPage()->folderView()->childView()->setFocus(); QTest::qWait(400);
+        const auto before = QApplication::topLevelWidgets();
+        QTest::keyClick(&w, Qt::Key_Return, Qt::AltModifier);
+        const auto fresh = [&]() -> QWidget* { for(QWidget* t : QApplication::topLevelWidgets()) if(!before.contains(t) && t->isVisible() && !qobject_cast<QMenu*>(t)) return t; return nullptr; };
+        QTRY_VERIFY_WITH_TIMEOUT(fresh() != nullptr, 3000);
+        fresh()->close();
     }
 
 };

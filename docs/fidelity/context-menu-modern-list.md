@@ -128,8 +128,7 @@ archives), *Enviar para* (a Desktop/Documents folder or a bookmark exists). The 
 - Icons: `modernRowIcon(name)`: the active set's glyph when it has the role, otherwise the project's own redrawn art in the scheme in effect (`ExplorerIcons::redrawnArtPath`),
   cached per (set, scheme, name). `properties` always takes the redrawn wrench (Fluent draws an info circle).
 - Shortcut column: `ShortcutOverlay`; the action keeps its shortcut in the `explorerShortcut` property, the menu's minimum width is the widest row that has one.
-- Shortcuts shown are real: Enter (open), Ctrl+Shift+C (the window's existing "Copy full path": ONE selected item, unquoted; the row itself copies every selected path, quoted,
-  like the classic "Copiar como caminho"), Alt+Enter (properties). Known difference: with several items selected the key copies nothing.
+- Shortcuts shown are real, so a key is drawn only where the application has it: Enter (open), Ctrl+Shift+C (the window's existing "Copy full path": ONE selected item, unquoted; the row itself copies every selected path, quoted, like the classic "Copiar como caminho"), Alt+Enter (properties of the selection, or of the folder when nothing is selected, as the background menu promises). One difference from the reference, which shows it: with several items selected the row **Copiar como caminho** has no key (the window's action is disabled for more than one item).
 - Customised menus: the engine only knows the standard ids and lumps every other row into one slot, so `withForeignRowsKept` takes the modern-only rows out, lets the engine plan the standard
   entries and puts each row back after the entry it followed (with its separator); `keepShowMoreLast` keeps the bridge last.
 

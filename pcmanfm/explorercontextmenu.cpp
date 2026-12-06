@@ -942,7 +942,8 @@ void arrangeModernFile(Fm::FileMenu* menu, const FileMenuParts& parts, const Fil
         }
         if(f.pin) { decorate(f.pin, f.pin->text().contains(QLatin1String("safixar")) ? "unpin" : "pin-to-quick-access"); top << f.pin; }
         if(f.allNative && !f.files.empty()) if(QAction* c = compressRow(menu, f.files, hooks)) top << c;
-        decorate(f.copyPath, "copy-as-path", Key(Qt::CTRL | Qt::SHIFT | Qt::Key_C)); top << f.copyPath;
+        // Ctrl+Shift+C is the window's "Copy full path", which exists for ONE selected item: with several the key does nothing, so the row does not show it
+        decorate(f.copyPath, "copy-as-path", f.files.size() == 1 ? Key(Qt::CTRL | Qt::SHIFT | Qt::Key_C) : Key()); top << f.copyPath;
         decorate(menu->propertiesAction(), "properties", Key(Qt::ALT | Qt::Key_Enter)); top << menu->propertiesAction();
         if(f.editor) { f.editor->setIcon(modernRowIcon(QStringLiteral("text-document"))); second << f.editor; }
         decorate(f.terminal, "terminal"); second << f.terminal;
