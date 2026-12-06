@@ -17,6 +17,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - **The Windows 11 context menu list opens with about 40 % less CPU:** Send to, Compress to and View list their rows when the submenu opens, and the default text editor, the wallpaper capability and the icons are looked up once instead of at every right click (CPU time of one menu on one core, Debug build: 3.5 ms -> 1.8 ms for a file, 4.2 -> 2.3 ms for a picture, 3.0 -> 1.8 ms for a folder; the picture is the same pixel for pixel). The four new menu texts (Show more options, ZIP file, More options..., Compress to...) are translated in 51 languages; Luganda and Mapudungun show English ([context-menu-modern-list.md](docs/fidelity/context-menu-modern-list.md#8-popup-cost)).
 
+### Fixed
+
+- **Rows of the context menus that did nothing:** Open, Cut, Copy, Paste, Restore, Extract all (files) and Paste, Select all, Show hidden files (folders) were taken out of libfm's menu and put back without the connection libfm had given them (Qt's `QMenu::removeAction()` cuts it). It showed in the new Windows 11 list (Open, Restore, Extract all) and in the classic layout, which "Show more options" opens; it was found by clicking every row of the real menu. With a customised menu order, Copy as path, the text editor and Pin did nothing for the same reason.
+
 ## [0.2.2] - 2026-12-05
 
 Maintenance release: the Cut, Copy and Paste buttons in the icon row of the Windows 11 style context menu did nothing in 0.2.0 and 0.2.1 and work now; the icon row follows the menu measured on the Windows 11 reference machine; and a second running ExplorerQt picks up a change of "Use classic context menus" made in another. The [release notes](docs/RELEASE_NOTES_0.2.2.md) list what is known not to work.
