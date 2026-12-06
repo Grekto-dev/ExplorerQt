@@ -18,6 +18,7 @@
 
 #include <QImage>
 #include <QObject>
+#include <QStringList>
 
 #include <deque>
 #include <functional>
@@ -67,6 +68,14 @@ public:
     Stats stats() const;
 #ifdef EXPLORER_TEST_HOOKS
     static void setDelayForTests(int ms);   // every job sleeps this long before it reads (a slow disk, a big picture)
+    // What the workers did, for the tests that prove a rule instead of a number: the file names whose job STARTED / actually READ (a job withdrawn while it waited
+    // for a worker is started but never read), and the priority the workers took (count of workers that lowered theirs, the nice value one of them had after).
+    static QStringList startedNamesForTests();
+    static QStringList readNamesForTests();
+    static void resetLogsForTests();
+    struct WorkerNice { int lowered = 0; int nice = 0; };
+    static WorkerNice workerNiceForTests();
+    void insertForTests(const Info& info, const QImage& image) { insert(info, image); }   // the cache's own invariants (a second answer for one file)
 #endif
 
 private:

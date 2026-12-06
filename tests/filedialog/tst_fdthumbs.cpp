@@ -8,6 +8,7 @@
 #include "explorerfdparts.h"
 
 #include "explorerfdcore.h"
+#include "explorerfdthumbs.h"
 
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/proxyfoldermodel.h>
@@ -168,6 +169,55 @@ class TstFdThumbs : public QObject {
     static int filesIn(const QString& dir) { int n = 0; QDirIterator it(dir, QDir::Files, QDirIterator::Subdirectories); while(it.hasNext()) { it.next(); ++n; } return n; }
 
     static inline bool g_on = true;
+    static inline int g_providerCalls = 0;   // how many times the dialog asked for the option
+
+    // The real `explorerqt --file-dialog open` on a folder of pictures with the given [Thumbnail] settings: the state it wrote and the picture of the dialog.
+    // `colours` = how many of the first `count` test colours are on that picture (20 px each at least).
+    struct RealRun { QJsonObject state; int colours = 0; int cacheFiles = 0; QString error; };
+    static RealRun runRealDialog(const QByteArray& thumbnailGroup, const QString& picturesDir, int count) {
+        RealRun out;
+#ifdef EXPLORERQT_BINARY
+        QTemporaryDir home{u"/dev/shm/w70h-XXXXXX"_s};
+        if(!home.isValid()) { out.error = u"no scratch"_s; return out; }
+        for(const char* d : {"c", "d", "k", "s"}) QDir().mkpath(home.filePath(QString::fromLatin1(d)));
+        QDir().mkpath(home.filePath(u"c/explorerqt/default"_s));
+        QFile conf(home.filePath(u"c/explorerqt/default/settings.conf"_s));
+        if(!conf.open(QIODevice::WriteOnly)) { out.error = u"no settings"_s; return out; }
+        conf.write(QByteArray("[Thumbnail]\n") + thumbnailGroup + QByteArray("\n[UI]\nLanguage=en\n"));
+        conf.close();
+        const QString png = home.filePath(u"shot.png"_s);
+        QProcess p;
+        QProcessEnvironment env;
+        env.insert(u"HOME"_s, home.path());
+        env.insert(u"XDG_CONFIG_HOME"_s, home.filePath(u"c"_s));
+        env.insert(u"XDG_DATA_HOME"_s, home.filePath(u"d"_s));
+        env.insert(u"XDG_CACHE_HOME"_s, home.filePath(u"k"_s));
+        env.insert(u"XDG_STATE_HOME"_s, home.filePath(u"s"_s));
+        env.insert(u"QT_QPA_PLATFORM"_s, u"offscreen"_s);
+        env.insert(u"LD_LIBRARY_PATH"_s, qEnvironmentVariable("LD_LIBRARY_PATH"));
+        env.insert(u"EXPLORERQT_FD_TEST_GRAB"_s, png);
+        env.insert(u"EXPLORERQT_FD_TEST_GRAB_MS"_s, u"3500"_s);
+        p.setProcessEnvironment(env);
+        p.start(QStringLiteral(EXPLORERQT_BINARY), {u"--file-dialog"_s, u"open"_s, u"--dir"_s, picturesDir});
+        if(!p.waitForFinished(60000)) { out.error = u"the dialog process did not finish"_s; return out; }
+        QFile js(png + u".json"_s);
+        if(!js.open(QIODevice::ReadOnly)) { out.error = QString::fromLocal8Bit(p.readAllStandardError()); return out; }
+        out.state = QJsonDocument::fromJson(js.readAll()).object();
+        const QImage shot(png);
+        if(shot.isNull()) { out.error = u"no picture"_s; return out; }
+        for(int i = 0; i < count; ++i) {
+            const QColor want = colourOf(i);
+            int n = 0;
+            for(int y = 0; y < shot.height() && n < 20; ++y)
+                for(int x = 0; x < shot.width() && n < 20; ++x) { const QColor c = shot.pixelColor(x, y); if(qAbs(c.red() - want.red()) < 10 && qAbs(c.green() - want.green()) < 10 && qAbs(c.blue() - want.blue()) < 10) ++n; }
+            if(n >= 20) ++out.colours;
+        }
+        out.cacheFiles = filesIn(home.filePath(u"k/thumbnails"_s));
+#else
+        Q_UNUSED(thumbnailGroup) Q_UNUSED(picturesDir) Q_UNUSED(count)
+#endif
+        return out;
+    }
 
     // a scroll through the whole picture folder, one page per step: the worst frame is the longest CPU slice of one step on the GUI thread; the process CPU
     // (every thread, the loader's workers included) is what a single core really pays
@@ -206,7 +256,7 @@ private Q_SLOTS:
         env.homeDir = QDir::homePath();
         ExplorerFd::setEnvironment(env);
         g_on = qEnvironmentVariableIsEmpty("FDTHUMBS_ON") || qEnvironmentVariableIntValue("FDTHUMBS_ON") != 0;   // the bench runs both ways
-        ExplorerFd::setThumbnailsProvider([] { return g_on; });
+        ExplorerFd::setThumbnailsProvider([] { ++g_providerCalls; return g_on; });
     }
 
 
@@ -451,6 +501,206 @@ private Q_SLOTS:
             QCOMPARE(found, 0);
             QCOMPARE(state.value(u"thumbsStarted"_s).toInt(-1), 0);
             QCOMPARE(filesIn(home.filePath(u"k/thumbnails"_s)), 0);
+        }
+#else
+        QSKIP("needs the explorerqt binary");
+#endif
+    }
+
+    // =====================================================================================================================================================
+    // Rules the first round of tests did not pin (an independent review changed one line of the code for each and the suite stayed green). The table
+    // "mutant -> slot" is in docs/fidelity/file-dialog-parts.md section 11.
+    // =====================================================================================================================================================
+
+    // the workers yield to the interface: each lowers its own priority (nice 10) before it reads; the GUI thread keeps its own
+    void theWorkersRunAtALowerPriority() {
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 20);
+        ExplorerFdParts parts;
+        openAt(parts, dir.path(), 5);
+        QTRY_VERIFY_WITH_TIMEOUT(parts.thumbnailStatsForTests().loaded >= 3, 20000);
+        const auto worker = ExplorerFdThumbs::workerNiceForTests();
+        QVERIFY2(worker.lowered >= 1, "no worker lowered its priority");
+        QVERIFY2(worker.nice >= 10, qPrintable(u"a worker has nice %1"_s.arg(worker.nice)));
+    }
+
+    // a folder libfm already has loaded sends no `finishLoading` again: the dialog that opens it later must still start its thumbnails
+    void aFolderThatWasAlreadyLoadedStillGetsItsThumbnails() {
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 20);
+        ExplorerFdParts first;
+        openAt(first, dir.path(), 5);
+        QTRY_VERIFY_WITH_TIMEOUT(first.thumbnailStatsForTests().loaded >= 3, 20000);   // `first` keeps the folder alive and loaded
+        ExplorerFdParts second;
+        openAt(second, dir.path(), 5);
+        QTRY_VERIFY2_WITH_TIMEOUT(second.thumbnailStatsForTests().loaded >= 3, "the second dialog on an already loaded folder got no thumbnail", 20000);
+        // going back to it after another folder: the same
+        QTemporaryDir other{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(other.path(), 5, 200);
+        second.setDirectory(other.path());
+        QTRY_VERIFY_WITH_TIMEOUT(!second.isLoading() && second.itemCount() == 5, 20000);
+        const int before = second.thumbnailStatsForTests().loaded;
+        second.setDirectory(dir.path());
+        QTRY_VERIFY2_WITH_TIMEOUT(!second.isLoading() && second.itemCount() == 20 && second.thumbnailStatsForTests().loaded > before, "no thumbnail after going back to a loaded folder", 20000);
+    }
+
+    // the picture belongs to the NAME cell: no other column of the row carries it
+    void onlyTheNameColumnCarriesThePicture() {
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 12);
+        ExplorerFdParts parts;
+        openAt(parts, dir.path(), 5);
+        QAbstractItemView* v = list(parts);
+        QTRY_VERIFY_WITH_TIMEOUT(parts.thumbnailStatsForTests().loaded >= 5, 20000);
+        int thumbnails = 0;
+        for(const int r : visibleRows(parts)) {
+            if(!isThumbnail(v, r)) continue;
+            ++thumbnails;
+            const int columns = v->model()->columnCount();
+            QVERIFY(columns > 2);
+            for(int c = 1; c < columns; ++c)
+                QVERIFY2(v->model()->index(r, c).data(Qt::DecorationRole).metaType() != QMetaType::fromType<QImage>(), qPrintable(u"row %1 column %2 carries the picture"_s.arg(r).arg(c)));
+        }
+        QVERIFY(thumbnails >= 5);
+    }
+
+    // the picture follows its FILE, not its row: a new order, then the answer of a request made before it
+    void aPictureFollowsItsFileWhenTheOrderChanges() {
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 30);
+        ExplorerFdParts parts;
+        openAt(parts, dir.path(), 5);
+        QAbstractItemView* v = list(parts);
+        QTRY_VERIFY_WITH_TIMEOUT(parts.thumbnailStatsForTests().loaded >= 8, 20000);
+        Fm::ProxyFolderModel* proxy = parts.view()->model();
+        const auto info = proxy->fileInfoFromIndex(proxy->index(0, 0));   // img-0000: first row now, last row after the sort
+        QVERIFY(info);
+        QSignalSpy changed(proxy, &QAbstractItemModel::dataChanged);
+        proxy->sort(0, Qt::DescendingOrder);   // synchronous: the loader's rows (asked for before) are stale until the next refresh, which waits for an event loop turn
+        QCOMPARE(proxy->fileInfoFromIndex(proxy->index(proxy->rowCount() - 1, 0)), info);
+        changed.clear();
+        QVERIFY(parts.view()->thumbnails()->onReady);
+        parts.view()->thumbnails()->onReady(info);   // "the picture of img-0000 arrived"
+        for(const QList<QVariant>& args : std::as_const(changed)) {
+            const QModelIndex idx = args.at(0).toModelIndex();
+            QVERIFY2(proxy->fileInfoFromIndex(idx) == info, qPrintable(u"the arrival of a picture repainted row %1, which is another file now"_s.arg(idx.row())));
+        }
+        // and the pictures shown are the ones of the names (each flat colour is its file's)
+        QTest::qWait(400);
+        int checked = 0;
+        for(const int r : visibleRows(parts)) {
+            if(!isThumbnail(v, r)) continue;
+            const int number = v->model()->index(r, 0).data(Qt::DisplayRole).toString().mid(4, 4).toInt();   // "img-0007.png"
+            QTRY_VERIFY2_WITH_TIMEOUT(paintedPixelsOf(parts, r, number) >= 40, qPrintable(u"row %1 (img-%2) does not show its own colour"_s.arg(r).arg(number)), 5000);
+            ++checked;
+        }
+        QVERIFY(checked >= 5);
+    }
+
+    // the option is asked for ONCE per dialog, when it is built: painting, scrolling and changing the mode never ask again
+    void theOptionIsReadOnceNotAtEveryPaint() {
+        for(const bool on : {true, false}) {
+            g_on = on;
+            QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+            makePictures(dir.path(), 200);
+            g_providerCalls = 0;
+            ExplorerFdParts parts;
+            openAt(parts, dir.path(), 5);
+            const int atOpening = g_providerCalls;
+            QVERIFY2(atOpening >= 1 && atOpening <= 2, qPrintable(u"asked %1 times to build the dialog"_s.arg(atOpening)));
+            QScrollBar* bar = list(parts)->verticalScrollBar();
+            for(int i = 0; i < 6; ++i) { bar->setValue(i * bar->maximum() / 6); QTest::qWait(60); }
+            for(const int mode : {1, 0, 5}) { parts.viewMenu()->actions().value(mode)->trigger(); QTest::qWait(60); }
+            parts.resize(640, 360);
+            QTest::qWait(100);
+            QCOMPARE(g_providerCalls, atOpening);
+        }
+    }
+
+    // a job that is already running when its row leaves the screen is cancelled: it wakes up, sees it, and reads nothing
+    void aRunningJobIsCancelledWhenItsRowLeavesTheScreen() {
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 1500);
+        ExplorerFdThumbs::resetLogsForTests();
+        ExplorerFdParts::setThumbnailDelayForTests(700);   // every worker sleeps before it reads: its job is "running" for 700 ms
+        ExplorerFdParts parts;
+        openAt(parts, dir.path(), 5);
+        QTRY_VERIFY_WITH_TIMEOUT(parts.thumbnailStatsForTests().inflight >= 1, 20000);
+        const QStringList running = ExplorerFdThumbs::startedNamesForTests();
+        QVERIFY(!running.isEmpty());
+        const int cancelled0 = parts.thumbnailStatsForTests().cancelled;
+        QScrollBar* bar = list(parts)->verticalScrollBar();
+        bar->setValue(bar->maximum() / 2);   // far away: nothing of the first page is on or next to the screen
+        QTRY_VERIFY2_WITH_TIMEOUT(parts.thumbnailStatsForTests().cancelled >= cancelled0 + running.size(), "the running jobs were not withdrawn", 5000);
+        QTest::qWait(1800);   // the sleeping workers wake up
+        const QStringList read = ExplorerFdThumbs::readNamesForTests();
+        for(const QString& name : running) QVERIFY2(!read.contains(name), qPrintable(u"%1 was cancelled while it ran but was read anyway"_s.arg(name)));
+    }
+
+    // the cache: bounded in BYTES (a few big pictures fill it long before the entry count does) and one entry per file
+    void theCacheHoldsOnePictureAndRespectsItsByteLimit() {
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 12);
+        ExplorerFdParts parts;
+        openAt(parts, dir.path(), 5);
+        Fm::ProxyFolderModel* proxy = parts.view()->model();
+        std::vector<ExplorerFdThumbs::Info> files;
+        for(int r = 0; r < 12; ++r) files.push_back(proxy->fileInfoFromIndex(proxy->index(r, 0)));
+        ExplorerFdThumbs cache;
+        cache.setEdge(1000);
+        QImage big(1000, 1000, QImage::Format_ARGB32_Premultiplied);   // 4 MB: four of them are the 16 MiB limit, far fewer than the 1 024 entries
+        big.fill(Qt::red);
+        for(const auto& f : files) cache.insertForTests(f, big);
+        auto st = cache.stats();
+        QVERIFY2(st.cacheBytes <= ExplorerFdThumbs::kMaxBytes, qPrintable(u"%1 bytes cached"_s.arg(st.cacheBytes)));
+        QVERIFY2(st.cacheEntries <= int(ExplorerFdThumbs::kMaxBytes / big.sizeInBytes()), qPrintable(u"%1 entries of 4 MB"_s.arg(st.cacheEntries)));
+        QVERIFY(st.cacheEntries >= 2);
+        QVERIFY(cache.image(files.back()).size() == big.size());   // the newest is there
+        QVERIFY(cache.image(files.front()).isNull());              // the oldest went
+        // a second answer for the same file does not make a second entry nor count its bytes twice
+        ExplorerFdThumbs again;
+        again.setEdge(1000);
+        QImage small(100, 100, QImage::Format_ARGB32_Premultiplied);
+        small.fill(Qt::blue);
+        again.insertForTests(files.at(3), small);
+        again.insertForTests(files.at(3), small);
+        again.insertForTests(files.at(4), small);
+        st = again.stats();
+        QCOMPARE(st.cacheEntries, 2);
+        QCOMPARE(st.cacheBytes, qint64(2) * small.sizeInBytes());
+        // evicting the entries must not leave the lookup out of step with the list: fill past the limit and read every file
+        for(int i = 0; i < 6; ++i) again.insertForTests(files.at(5 + i), big);
+        for(const auto& f : files) { const QImage im = again.image(f); QVERIFY(im.isNull() || im.width() == 100 || im.width() == 1000); }
+        QVERIFY(again.stats().cacheBytes <= ExplorerFdThumbs::kMaxBytes);
+    }
+
+    // the profile's size limit reaches the `--file-dialog` process: a picture over the limit gets no thumbnail there, as in the main window
+    void theRealFileDialogProcessAppliesTheSizeLimitOfTheProfile_data() {
+        QTest::addColumn<int>("limitKiB");
+        QTest::addColumn<bool>("shown");
+        QTest::newRow("limit above the file size") << 4096 << true;
+        QTest::newRow("limit under the file size") << 1 << false;
+    }
+    void theRealFileDialogProcessAppliesTheSizeLimitOfTheProfile() {
+#ifdef EXPLORERQT_BINARY
+        QFETCH(int, limitKiB);
+        QFETCH(bool, shown);
+        QTemporaryDir pics{u"/dev/shm/w70-XXXXXX"_s};
+        QDir().mkpath(pics.path());
+        for(int i = 0; i < 12; ++i) {   // flat colours, padded with a text chunk to ~3 KiB: over a 1 KiB limit, under 4 MiB
+            QImage img(400, 300, QImage::Format_RGB32);
+            img.fill(colourOf(i));
+            img.setText(u"padding"_s, QString(3000, QLatin1Char('x')));
+            QVERIFY(img.save(pics.path() + u"/img-%1.png"_s.arg(i, 4, 10, QLatin1Char('0')), "PNG"));
+        }
+        QVERIFY(QFileInfo(pics.path() + u"/img-0000.png"_s).size() > 1024);
+        const RealRun run = runRealDialog(QByteArray("ShowThumbnails=true\nMaxThumbnailFileSize=") + QByteArray::number(limitKiB), pics.path(), 12);
+        QVERIFY2(run.error.isEmpty(), qPrintable(run.error));
+        QVERIFY2(run.state.value(u"thumbsStarted"_s).toInt() >= 5, "the loader did not ask for the pictures");   // the option is on in both rows
+        if(shown) QVERIFY2(run.colours >= 5 && run.state.value(u"thumbsLoaded"_s).toInt() >= 5, qPrintable(u"%1 colours"_s.arg(run.colours)));
+        else {
+            QCOMPARE(run.colours, 0);
+            QCOMPARE(run.state.value(u"thumbsLoaded"_s).toInt(-1), 0);
         }
 #else
         QSKIP("needs the explorerqt binary");

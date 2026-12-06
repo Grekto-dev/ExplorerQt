@@ -4,6 +4,8 @@
 
 #include <libfm-qt6/core/thumbnailjob.h>
 
+#include <QMutex>
+#include <QMutexLocker>
 #include <QThread>
 #include <QThreadPool>
 
@@ -19,22 +21,46 @@ namespace {
 
 #ifdef EXPLORER_TEST_HOOKS
 std::atomic<int> g_delayMs{0};
+std::atomic<int> g_niceLowered{0}, g_niceValue{0};
+QMutex g_logMutex;
+QStringList g_startedNames, g_readNames;
 #endif
+
+void lowerPriorityOfThisWorker() {
+    (void)setpriority(PRIO_PROCESS, id_t(syscall(SYS_gettid)), 10);
+#ifdef EXPLORER_TEST_HOOKS
+    g_niceValue = getpriority(PRIO_PROCESS, id_t(syscall(SYS_gettid)));
+    ++g_niceLowered;
+#endif
+}
 
 // The reader of the main window's thumbnails (cache folder, picture, external thumbnailer), one file per job: a job is the unit that can be withdrawn.
 class FdThumbJob final : public Fm::ThumbnailJob {
 public:
-    using Fm::ThumbnailJob::ThumbnailJob;
+    FdThumbJob(Fm::FileInfoList files, int size): Fm::ThumbnailJob(files, size, false) {   // local files only: the dialog never lists a remote folder (explorerfdparts navigate())
+#ifdef EXPLORER_TEST_HOOKS
+        if(!files.empty() && files.front()) name_ = files.front()->displayName();
+#endif
+    }
 protected:
     void exec() override {
         // The worker yields to the interface on a single core: it runs at a lower priority (nice 10 of this thread only; the GUI thread keeps its own)
         thread_local bool niced = false;
-        if(!niced) { niced = true; (void)setpriority(PRIO_PROCESS, id_t(syscall(SYS_gettid)), 10); }
+        if(!niced) { niced = true; lowerPriorityOfThisWorker(); }
 #ifdef EXPLORER_TEST_HOOKS
         if(const int ms = g_delayMs.load()) QThread::msleep(ms);
 #endif
-        if(!isCancelled()) Fm::ThumbnailJob::exec();   // withdrawn while it waited for a worker: nothing is read
+        if(!isCancelled()) {   // withdrawn while it waited for a worker: nothing is read
+#ifdef EXPLORER_TEST_HOOKS
+            { QMutexLocker lock(&g_logMutex); g_readNames << name_; }
+#endif
+            Fm::ThumbnailJob::exec();
+        }
     }
+#ifdef EXPLORER_TEST_HOOKS
+private:
+    QString name_;
+#endif
 };
 
 QThreadPool* pool() {
@@ -128,8 +154,11 @@ void ExplorerFdThumbs::pump() {
 void ExplorerFdThumbs::start(const Info& info) {
     Fm::FileInfoList list;
     list.push_back(info);
-    auto* job = new FdThumbJob(std::move(list), edge_, false);   // local files only: the dialog never lists a remote folder (explorerfdparts navigate())
+    auto* job = new FdThumbJob(std::move(list), edge_);
     job->setAutoDelete(true);
+#ifdef EXPLORER_TEST_HOOKS
+    { QMutexLocker lock(&g_logMutex); g_startedNames << info->displayName(); }
+#endif
     const quint64 id = ++nextId_;
     inflight_.push_back(Flight{info, job->cancellable(), id});
     ++started_;
@@ -183,4 +212,8 @@ ExplorerFdThumbs::Stats ExplorerFdThumbs::stats() const {
 
 #ifdef EXPLORER_TEST_HOOKS
 void ExplorerFdThumbs::setDelayForTests(int ms) { g_delayMs = ms; }
+QStringList ExplorerFdThumbs::startedNamesForTests() { QMutexLocker lock(&g_logMutex); return g_startedNames; }
+QStringList ExplorerFdThumbs::readNamesForTests() { QMutexLocker lock(&g_logMutex); return g_readNames; }
+void ExplorerFdThumbs::resetLogsForTests() { QMutexLocker lock(&g_logMutex); g_startedNames.clear(); g_readNames.clear(); }
+ExplorerFdThumbs::WorkerNice ExplorerFdThumbs::workerNiceForTests() { return WorkerNice{g_niceLowered.load(), g_niceValue.load()}; }
 #endif

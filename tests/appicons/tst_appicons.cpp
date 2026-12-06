@@ -7,6 +7,8 @@
 #include "explorerappicons.h"
 #include "explorercontent.h"
 #include "explorerdetailspane.h"
+#include "explorerfdcore.h"
+#include "explorerfdparts.h"
 #include "explorerfileicon.h"
 #include "explorericons.h"
 #include "mainwindow.h"
@@ -28,6 +30,9 @@
 #include <QListView>
 #include <QPainter>
 #include <QSaveFile>
+#include <QAbstractItemView>
+#include <QCryptographicHash>
+#include <QMenu>
 #include <QTemporaryDir>
 #include <QTreeView>
 #include <dirent.h>
@@ -544,6 +549,54 @@ private Q_SLOTS:
         QVERIFY(ExplorerAppIcons::stampThumbnail(*infoOf(proxy, u"c.png"_s), frame).isNull());    // a picture: its thumbnail stays clean
         QVERIFY(ExplorerAppIcons::stampThumbnail(*infoOf(proxy, u"a.txt"_s), frame).isNull());    // not a video
         QVERIFY(ExplorerAppIcons::stampThumbnail(*infoOf(proxy, u"d.zzz9"_s), frame).isNull());   // no application
+    }
+
+    // The thumbnails of the FILE DIALOG keep the stamp too (as the main window does, explorercontent.cpp): the frame of a video comes from the freedesktop
+    // cache (planted here, so no decoder runs), the application's icon sits on its corner. A plain picture would lose the player's icon.
+    void theFileDialogKeepsTheStampOnAVideoThumbnail() {
+        const QString video = dir_ + u"/b.mp4"_s;
+        QImage frame(128, 72, QImage::Format_ARGB32);
+        frame.fill(qRgb(20, 40, 160));
+        const QByteArray uri = QUrl::fromLocalFile(video).toEncoded();
+        frame.setText(u"Thumb::MTime"_s, QString::number(QFileInfo(video).lastModified().toSecsSinceEpoch()));
+        frame.setText(u"Thumb::URI"_s, QString::fromUtf8(uri));
+        const QString name = QString::fromLatin1(QCryptographicHash::hash(uri, QCryptographicHash::Md5).toHex());
+        for(const QString& size : {u"normal"_s, u"large"_s, u"x-large"_s}) {   // the folder depends on the device pixel ratio of the run
+            QVERIFY(QDir().mkpath(g_root + u"/cache/thumbnails/"_s + size));
+            QVERIFY(frame.save(g_root + u"/cache/thumbnails/"_s + size + u'/' + name + u".png"_s, "PNG"));
+        }
+        ExplorerFd::Environment env;
+        env.homeDir = QDir::homePath();
+        ExplorerFd::setEnvironment(env);
+        ExplorerFd::setThumbnailsProvider([] { return true; });
+        ExplorerFdParts parts;
+        parts.resize(704, 400);
+        parts.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&parts));
+        parts.viewMenu()->actions().value(1)->trigger();   // large icons: 96 px
+        parts.setDirectory(dir_);
+        QTRY_VERIFY_WITH_TIMEOUT(!parts.isLoading() && parts.itemCount() >= 5, 20000);
+        QAbstractItemView* view = parts.view()->childView();
+        int row = -1;
+        for(int r = 0; r < view->model()->rowCount(); ++r) if(view->model()->index(r, 0).data(Qt::DisplayRole).toString() == u"b.mp4"_s) row = r;
+        QVERIFY(row >= 0);
+        QTRY_VERIFY_WITH_TIMEOUT(parts.thumbnailStatsForTests().loaded >= 1, 20000);   // the only file with a frame in the cache
+        const QVariant decoration = view->model()->index(row, 0).data(Qt::DecorationRole);
+        QVERIFY2(decoration.metaType() != QMetaType::fromType<QImage>(), "the frame is a plain picture: the application's stamp is gone");
+        QVERIFY(!decoration.value<QIcon>().isNull());
+        // pixels: the frame (blue) and the player's icon (orange) both inside the cell of the row
+        QTest::qWait(200);
+        const QImage shot = view->viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const QRect cell = view->visualRect(view->model()->index(row, 0));
+        int blue = 0, orange = 0;
+        for(int y = qMax(0, cell.top()); y <= qMin(shot.height() - 1, cell.bottom()); ++y)
+            for(int x = qMax(0, cell.left()); x <= qMin(shot.width() - 1, cell.right()); ++x) {
+                const QRgb c = shot.pixel(x, y);
+                if(qAbs(qRed(c) - 20) < 8 && qAbs(qGreen(c) - 40) < 8 && qAbs(qBlue(c) - 160) < 8) ++blue;
+                if(qAbs(qRed(c) - 250) < 8 && qAbs(qGreen(c) - 120) < 8 && qAbs(qBlue(c) - 0) < 8) ++orange;
+            }
+        QVERIFY2(blue > 200, qPrintable(u"frame pixels %1"_s.arg(blue)));
+        QVERIFY2(orange > 20, qPrintable(u"stamp pixels %1"_s.arg(orange)));
     }
 
     // The details pane shows the same icon as the list.
