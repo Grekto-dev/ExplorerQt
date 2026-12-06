@@ -25,7 +25,7 @@ class CommandLineSafety(unittest.TestCase):
     def test_version_uses_the_fork_version_but_keeps_the_executable_name(self):
         result = self.run_cli(['--version'])
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.strip(), 'explorerqt 0.2.2')
+        self.assertEqual(result.stdout.strip(), 'explorerqt 0.2.3')
 
     def test_help_names_this_application_in_the_option_descriptions(self):
         result = self.run_cli(['--help'], EXPLORERQT_LANG='en')
