@@ -786,7 +786,7 @@ private Q_SLOTS:
         QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
         makePatterned(dir.path(), 30);
         QDir().mkpath(dir.filePath(u"Pasta"_s));
-        QFile note(dir.filePath(u"nota.txt"_s));
+        QFile note(dir.filePath(u"a-nota.txt"_s));   // sorts before the pictures: the icon of the type is on the first screen of every mode
         QVERIFY(note.open(QIODevice::WriteOnly));
         note.write("hello");
         note.close();
@@ -796,7 +796,7 @@ private Q_SLOTS:
         for(const int mode : {5, 4, 3, 2, 1, 0}) {
             parts.viewMenu()->actions().value(mode)->trigger();
             QTest::qWait(250);
-            for(const int r : visibleRows(parts)) if(r < 12) QTRY_VERIFY_WITH_TIMEOUT(isThumbnail(list(parts), r) || r == 0, 10000);
+            for(const int r : visibleRows(parts)) if(r < 12) QTRY_VERIFY_WITH_TIMEOUT(isThumbnail(list(parts), r) || r < 2, 10000);   // rows 0 and 1 are the folder and the text file: they keep the icon of the type
             QTest::qWait(300);
             const QList<int> shown = visibleRows(parts);
             QAbstractItemView* v = list(parts);
