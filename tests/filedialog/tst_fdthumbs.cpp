@@ -457,6 +457,30 @@ private Q_SLOTS:
 #endif
     }
 
+    // A picture of the dialog for the reviewer (only when FDTHUMBS_SHOTS names a folder): thumbnails in every mode, with the icon of the type for the rows
+    // that have none yet (a text file and a folder sit among the pictures).
+    void capturesForReview() {
+        const QString out = qEnvironmentVariable("FDTHUMBS_SHOTS");
+        if(out.isEmpty()) QSKIP("set FDTHUMBS_SHOTS=<dir> to write the pictures");
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 30);
+        QDir().mkpath(dir.filePath(u"Pasta"_s));
+        QFile note(dir.filePath(u"nota.txt"_s));
+        QVERIFY(note.open(QIODevice::WriteOnly));
+        note.write("hello");
+        note.close();
+        ExplorerFdParts parts;
+        openAt(parts, dir.path(), 5, 420);
+        const char* names[] = {"extra-large", "large", "medium", "small", "list", "details"};
+        for(const int mode : {5, 4, 2, 1, 0}) {
+            parts.viewMenu()->actions().value(mode)->trigger();
+            QTest::qWait(250);
+            for(const int r : visibleRows(parts)) if(r < 12) QTRY_VERIFY_WITH_TIMEOUT(isThumbnail(list(parts), r) || r == 0, 10000);
+            QTest::qWait(300);
+            QVERIFY(parts.grab().save(out + u"/thumbs-"_s + QString::fromLatin1(names[mode]) + u".png"_s));
+        }
+    }
+
     // FDTHUMBS_LIBFM=1: what libfm's OWN loader does in the same dialog (the reason the dialog has its own). Not a gate: it prints what was measured, for
     // docs/fidelity/file-dialog-parts.md section 11. It answers the rows that are painted, and a scroll that jumps over pages is answered page by page.
     void libfmOwnLoaderFollowsPaintsAndNeverWithdraws_data() {
