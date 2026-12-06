@@ -12,6 +12,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Show more options**, the last row (also Shift+F10 while the menu is open), opens the classic menu of the same target at the same point, so everything the short list does not name is one click away. The classic layout itself is unchanged.
 - The menu shows the keys the application really has (Enter, Ctrl+Shift+C = Copy full path for one selected item, Alt+Enter = Properties). For several selected items the row **Copy as path** copies every path, quoted; the key still copies one.
 
+### Changed
+
+- **The Windows 11 context menu list opens with about 40 % less CPU:** Send to, Compress to and View list their rows when the submenu opens, and the default text editor, the wallpaper capability and the icons are looked up once instead of at every right click (CPU time of one menu on one core, Debug build: 3.5 ms -> 1.8 ms for a file, 4.2 -> 2.3 ms for a picture, 3.0 -> 1.8 ms for a folder; the picture is the same pixel for pixel). The four new menu texts (Show more options, ZIP file, More options..., Compress to...) are translated in 51 languages; Luganda and Mapudungun show English ([context-menu-modern-list.md](docs/fidelity/context-menu-modern-list.md#8-popup-cost)).
+
 ## [0.2.2] - 2026-12-05
 
 Maintenance release: the Cut, Copy and Paste buttons in the icon row of the Windows 11 style context menu did nothing in 0.2.0 and 0.2.1 and work now; the icon row follows the menu measured on the Windows 11 reference machine; and a second running ExplorerQt picks up a change of "Use classic context menus" made in another. The [release notes](docs/RELEASE_NOTES_0.2.2.md) list what is known not to work.

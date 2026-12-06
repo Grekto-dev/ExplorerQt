@@ -143,11 +143,46 @@ Order of work: the code was written first and the test after it (not RED-first);
 Open with before Open (2), no separator before the editor (1), no bridge row (5), bridge at the wrong point (2), a dead "Adicionar aos Favoritos" row (2), Open with on folders (2),
 the bridge building the modern menu again (2), the shortcut in the label's colour (1).
 
-Cost of the popup on one core (`taskset -c 0`, 40 menus, Debug build): build + style **14.5 ms** against 2.3 ms for the previous modern list (icon row + libfm list), show + close 3.6 ms
-against 3.0 ms. **The new list is slower to build** (about 12 ms per right click, in a Debug build): it builds Send to (volumes, bookmarks), the archiver check, the default text editor
-and the wallpaper capability. Not optimised yet (candidates: build the Send to submenu lazily, cache the wallpaper capability).
-
 Gates run on the final code (68 CTest entries: explorer-chrome*, explorer-ctxmenu*, menu-config-*, explorer-ui, explorer-p8int*, explorer-navmenu*, explorer-computer*, explorer-home*, nav-ui,
-i18n-*, no-other-fm-names, license-headers, naming-contract, public-docs, explorer-properties, explorer-dnd, delpaths, rename, fileprompts): **68/68 passed**.
+i18n-*, no-other-fm-names, license-headers, naming-contract, public-docs, explorer-properties, explorer-dnd, delpaths, rename, fileprompts): **68/68 passed** again after the cost lot (two parallel sessions, then the whole set in one).
 Tests changed because the list changed on purpose: `explorer-ctxmenu` (the modern sheet now has a submenu arrow), `delpaths` (the Lixeira's Empty Trash is no longer the first row).
-Not run: the 52-language translation batch for the four new strings (they show English), the Release flavour.
+The four new strings (Show more options, ZIP file, More options…, Compress to…) are translated in 51 languages (batch 15, `tools/i18n/batches/ctxmodernlist-batch15.json`); Luganda and Mapudungun stay in English on purpose. Not run: the Release flavour.
+
+## 8. Popup cost
+
+Measured with the CPU clock of the thread (`CLOCK_THREAD_CPUTIME_ID`), pinned to one core (`taskset -c 0`), Debug build, one menu = libfm menu + icon row + list + customisation,
+60 menus per run, median of 5 interleaved runs (`CTXLIST_BENCH=60 tst_ctxmodernlist popupCost`, one data row per target; the allocations are the main thread's `malloc`/`calloc`/`realloc`
+calls). "Before" is the code of `ab845a82`, "after" this lot, "previous layout" the same binary with the list switched off (`CTXLIST_NOLIST=1`: icon row + libfm's own list, which is what the
+modern menu cost before the list was copied).
+
+| Target | Build + style, CPU us: before / **after** / previous layout | Allocations: before / **after** / previous | Show + close, CPU us: before / **after** / previous |
+|---|---|---|---|
+| file (`relatorio.txt`) | 3514 / **1833** / 1459 | 5023 / **3638** / 3186 | 4298 / **3552** / 3200 |
+| picture (`foto.jpg`) | 4204 / **2293** / 2194 | 7429 / **5909** / 5401 | 4871 / **4112** / 3646 |
+| folder | 3008 / **1789** / 1541 | 4056 / **3559** / 3094 | 4052 / **3809** / 3217 |
+| folder background | 868 / **770** / 568 | 1331 / **1262** / 993 | 6484 / **6477** / 5588 |
+| first popup of the process (file) | 4355 / **2861** / 2495 | 10065 / **8680** / 7944 | |
+
+The figure of the first version of this note (14.5 ms against 2.3 ms) could not be reproduced: it was a wall-clock time of a loaded machine; the CPU time of the same loop on `ab845a82` is
+3.5 ms, 2.4 times the previous layout. After this lot the build of a file menu costs 1.26 times the previous layout (1.05 for a picture, 1.16 for a folder, 1.35 for the background), under
+2.3 ms in every case, and the show + close 1.11 to 1.18 times.
+
+What cost: a sampling profile (SIGPROF at 1 kHz through `tools/perf/w26shim.c`, charged to the first application function) of the loop on `ab845a82` put the list at 18 % of all CPU samples:
+`buildSendTo` 9.3 % (the Send to submenu was filled at every right click: `QStorageInfo::mountedVolumes()` reads every mount, stats of the Desktop / Documents / bookmark folders, the archiver check),
+`arrangeModernFile` 3.9 %, `defaultTextEditorName` 3.5 % (GIO parses the editor's `.desktop` file at every call; it was asked twice). With the picture rows the wallpaper capability (a `PATH` search
+and a GSettings schema lookup) was another 1.2 %. What changed:
+
+- Send to, Compress to and View are filled in `QMenu::aboutToShow` (`LazyFill`); Send to is offered when the cheap check says there is a destination (an existing Desktop / Documents / bookmark, or an
+  archiver that can create archives). The classic layout and the navigation pane keep the eager builder. One difference: a machine whose only destination is a mounted volume (no Desktop, no Documents, no
+  bookmark, no archiver) no longer gets the entry in the modern list.
+- The default text editor is kept until `GAppInfoMonitor` reports a change of the application databases; the wallpaper capability is kept for 20 s while the session's desktop is the same and no test seam is armed
+  (`ExplorerWallpaper::capabilityCached`); the factory configuration returns before the customisation tables are made.
+- The icons were already cached per (set, scheme, name) (`modernRowIcon`): 8 icon files are read by the first popup and none by the next ones (a test counts them).
+
+What stays, and why: the remaining 0.35 ms of build and about 0.35 ms of show over the previous layout are the 13 rows with an icon, a shortcut and a chevron against the 9 rows of libfm's list (`popup()` sizes
+the menu through the style sheet, 0.36 ms of it), the Compress to submenu object and the shortcut layer; they are the content of the reference menu. The screens are unchanged: the 14 menus (7 targets, light and dark)
+are byte-identical in `before` and `after` at DPR 1, 1.5 and 2 (PNG hash of `CTXLIST_SHOTS`).
+
+The budget test (`popupBuildBudget`, in the CTest entries `explorer-ctxmenu-modernlist*`) counts operations, never milliseconds: no icon file read, no editor lookup and no wallpaper probe by four more popups; the submenus
+wait for their first opening (`calls_.view == 0` until the View submenu opens); the allocations of one build stay under 4160 (file), 6700 (picture), 4070 (folder), 1480 (background) (+14 % over the measure). Mutants:
+`EXPLORER_NO_ICON_CACHE=1` fails 4 rows, `EXPLORER_NO_EDITOR_CACHE=1` 2, `EXPLORER_NO_CAPABILITY_CACHE=1` 1, the lazy fill made eager 5 slots, Send to made eager 3 slots. The allocation counter is not active under a sanitizer.
