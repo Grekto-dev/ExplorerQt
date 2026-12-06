@@ -42,6 +42,10 @@ struct Capability {
 };
 // Does this machine have what that desktop needs (schema / tool)? No process is run: GSettings schemas are read through GIO, tools are looked up in PATH.
 Capability capability();
+// The same answer, remembered for a few seconds while the desktop of the session is the same and no test seam is armed: the context menu of a
+// picture asks at every right click, and the answer (a PATH search and a GSettings schema lookup) does not change between two clicks.
+Capability capabilityCached();
+int capabilityComputations();   // how many times capability() really ran (cost tests)
 
 // The types the desktops take as a picture (a still image).
 bool mimeSupported(const QByteArray& mime);

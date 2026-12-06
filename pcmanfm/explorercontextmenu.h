@@ -157,6 +157,15 @@ void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& part
 // The menus of the This Computer page (a drive row, or the empty area); the standard actions are found by their object names.
 void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive);
 
+// The submenus of the modern list (Send to, Compress to, View) make their rows when they are about to open. These run the pending ones by hand
+// (a test, or a caller that wants to read the rows) / count the ones still waiting.
+void fillLazyMenus(QMenu* menu);
+int lazyMenusPending(QMenu* menu);
+// What a popup has cost the process so far, in operations that must not repeat at every right click: icon files read, text-editor lookups, wallpaper
+// capability computations (the cost test counts these, not milliseconds).
+struct CostCounters { int iconFileReads; int editorLookups; int wallpaperProbes; };
+CostCounters costCounters();
+
 // "Enviar para ▸" of the file menu for the given local items (null when there is no real target). Used by the navigation pane menu.
 QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files);
 // "Compartilhar" of the modern menu's icon row. Linux has no share sheet to call (no cloud/contacts integration is invented): the button opens the

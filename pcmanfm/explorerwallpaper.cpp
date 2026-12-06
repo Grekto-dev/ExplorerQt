@@ -4,6 +4,7 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QFileInfo>
 #include <QRegularExpression>
 #include <QStandardPaths>
@@ -79,7 +80,25 @@ Desktop detect(const Environment& environment) {
     return Desktop::None;
 }
 
+namespace { int g_capabilityRuns = 0; }
+int capabilityComputations() { return g_capabilityRuns; }
+
+Capability capabilityCached() {
+    static Capability last;
+    static Environment lastEnvironment;
+    static QElapsedTimer age;
+    static bool have = false;
+    const bool armed = g_seams.environmentSet || g_seams.schemasSet || !g_seams.programDirectory.isEmpty();
+    const Environment now = environmentOfProcess();
+    if(!armed && have && age.isValid() && age.elapsed() < 20000 && now.currentDesktop == lastEnvironment.currentDesktop && now.session == lastEnvironment.session
+       && !qEnvironmentVariableIsSet("EXPLORER_NO_CAPABILITY_CACHE")) return last;
+    const Capability c = capability();
+    if(!armed) { last = c; lastEnvironment = now; age.start(); have = true; }
+    return c;
+}
+
 Capability capability() {
+    ++g_capabilityRuns;
     Capability c;
     const Environment env = g_seams.environmentSet ? g_seams.environment : environmentOfProcess();
     c.desktop = detect(env);

@@ -13,6 +13,7 @@
 #include <QElapsedTimer>
 #include <QCursor>
 #include <memory>
+#include <optional>
 #include <QMimeDatabase>
 #include <QUrl>
 #include <libfm-qt6/core/bookmarks.h>
@@ -135,9 +136,26 @@ bool archiverCanCreate() {
     return archiver && archiver->canCreateArchive();
 }
 
+// A submenu whose rows are made when it is about to open (QMenu::aboutToShow), not when the parent menu is built: a right click builds the menu,
+// a hover opens one submenu at most. `fillLazyMenus` runs the pending ones by hand (tests, and a caller that wants to read the rows).
+class LazyFill final : public QObject {
+public:
+    LazyFill(QMenu* menu, std::function<void(QMenu*)> fill) : QObject(menu), menu_(menu), fill_(std::move(fill)) {
+        setObjectName(QStringLiteral("explorerLazyFill"));
+        connect(menu, &QMenu::aboutToShow, this, [this] { run(); });
+    }
+    void run() { if(done_) return; done_ = true; fill_(menu_); }
+    static QList<LazyFill*> of(const QMenu* menu) { QList<LazyFill*> out; for(QObject* c : menu->children()) if(auto* f = dynamic_cast<LazyFill*>(c)) out << f; return out; }   // no Q_OBJECT: findChildren cannot be used
+    static int pending(const QMenu* menu) { int n = 0; for(const auto* f : of(menu)) if(!f->done_) ++n; return n; }
+private:
+    QMenu* menu_;
+    std::function<void(QMenu*)> fill_;
+    bool done_ = false;
+};
+
 // Order and labels of the Windows "Enviar para" submenu (measured: dark-folder-hover-sendto.png): Desktop (criar atalho),
 // [Mail recipient, Bluetooth device: omitted], Documents, Compressed folder, drives. Bookmarks (our addition) come last.
-QMenu* buildSendToImpl(QWidget* parent, const std::function<QWidget*()>& dialogParent, const Fm::FileInfoList& files, bool* hasCompress) {
+void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, const Fm::FileInfoList& files, bool compress) {
     struct Target { QString label; QString dir; bool shortcut = false; };
     QList<Target> targets;
     QSet<QString> seen;
@@ -149,10 +167,6 @@ QMenu* buildSendToImpl(QWidget* parent, const std::function<QWidget*()>& dialogP
     };
     add(QObject::tr("Área de Trabalho (criar atalho)"), QStandardPaths::writableLocation(QStandardPaths::DesktopLocation), true);
     add(QObject::tr("Documentos"), QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
-    const bool compress = archiverCanCreate();
-    if(hasCompress) *hasCompress = compress;
-    auto* sub = new QMenu(parent);
-    sub->setObjectName(QStringLiteral("explorerSendToMenu"));
     Fm::FilePathList sources;
     for(const auto& f : files) sources.push_back(f->path());
     const auto addTarget = [&](const Target& t) {
@@ -192,22 +206,53 @@ QMenu* buildSendToImpl(QWidget* parent, const std::function<QWidget*()>& dialogP
         const QString dir = nativePath(item->path());
         if(!dir.isEmpty() && !seen.contains(QDir::cleanPath(dir)) && QFileInfo(dir).isDir()) { seen.insert(QDir::cleanPath(dir)); addTarget(Target{item->name(), dir, false}); }
     }
+}
+
+// `lazy`: the rows are made when the submenu opens (the Windows 11 list builds one of these per right click and nobody opens it most of the time);
+// then the entry is offered when the cheap check says there is a destination (hasSendToTargets) or the archiver can create archives.
+QMenu* buildSendToImpl(QWidget* parent, const std::function<QWidget*()>& dialogParent, const Fm::FileInfoList& files, bool* hasCompress, bool lazy = false) {
+    const bool compress = archiverCanCreate();
+    if(hasCompress) *hasCompress = compress;
+    if(lazy && !compress && !hasSendToTargets()) return nullptr;
+    auto* sub = new QMenu(parent);
+    sub->setObjectName(QStringLiteral("explorerSendToMenu"));
+    if(lazy) {
+        new LazyFill(sub, [dialogParent, files, compress](QMenu* m) { fillSendToMenu(m, dialogParent, files, compress); });
+        return sub;
+    }
+    fillSendToMenu(sub, dialogParent, files, compress);
     if(sub->isEmpty()) { delete sub; return nullptr; }   // nothing real to send to: omit the entry instead of showing an empty submenu
     return sub;
 }
 // The classic layout and the navigation pane: the dialogs of a Send to action belong to the menu's parent, as long as that menu lives.
-QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files, bool* hasCompress) {
+QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files, bool* hasCompress, bool lazy = false) {
     QPointer<QMenu> guard(parent);
-    return buildSendToImpl(parent, [guard]() -> QWidget* { return guard ? guard->parentWidget() : nullptr; }, files, hasCompress);
+    return buildSendToImpl(parent, [guard]() -> QWidget* { return guard ? guard->parentWidget() : nullptr; }, files, hasCompress, lazy);
 }
 
 // Default text editor (g_app_info default for text/plain), for "Editar no editor de texto". Null when none is configured.
+// Asking GIO parses the editor's .desktop file every time; the answer only changes when the application databases or mimeapps.list change
+// (GAppInfoMonitor), so it is kept until then. One count per process for the cost test.
+int g_editorLookups = 0;
 QString defaultTextEditorName() {
+    static QString name;
+    static bool valid = false;
+    static bool watching = false;
+    if(!watching) {
+        watching = true;
+        g_signal_connect(g_app_info_monitor_get(), "changed", G_CALLBACK(+[](GAppInfoMonitor*, gpointer) { valid = false; }), nullptr);
+    }
+    if(valid && !qEnvironmentVariableIsSet("EXPLORER_NO_EDITOR_CACHE")) return name;
+    ++g_editorLookups;
     GAppInfo* app = g_app_info_get_default_for_type("text/plain", FALSE);
-    if(!app) return {};
-    const QString name = QString::fromUtf8(g_app_info_get_name(app));
-    g_object_unref(app);
-    return name.isEmpty() ? QStringLiteral("?") : name;
+    if(!app) name = QString();
+    else {
+        name = QString::fromUtf8(g_app_info_get_name(app));
+        g_object_unref(app);
+        if(name.isEmpty()) name = QStringLiteral("?");
+    }
+    valid = true;
+    return name;
 }
 
 bool launchInTextEditor(const QStringList& paths) {
@@ -720,14 +765,20 @@ public:
     }
     // the width the rows with a shortcut need: label at x 43, 77 px of air, the shortcut, 17 px to the edge (+ 1 border)
     static int neededWidth(const QMenu* menu) {
-        QFont label = menu->font(); label.setPixelSize(kLabelPx);
-        QFont key = menu->font(); key.setPixelSize(kShortcutPx);
         int need = 0;
-        for(const QAction* a : menu->actions()) {
+        const QList<QAction*> rows = menu->actions();
+        // the metrics are only built when a row has a shortcut at all (a menu of rows without one never asks the font engine)
+        std::optional<QFontMetrics> label, key;
+        for(const QAction* a : rows) {
             const QString sc = a->property("explorerShortcut").toString();
             if(sc.isEmpty() || !a->isVisible()) continue;
+            if(!label) {
+                QFont lf = menu->font(); lf.setPixelSize(kLabelPx);
+                QFont kf = menu->font(); kf.setPixelSize(kShortcutPx);
+                label.emplace(lf); key.emplace(kf);
+            }
             QString text = a->text(); text.remove(QLatin1Char('&'));
-            need = qMax(need, kLabelX + QFontMetrics(label).horizontalAdvance(text) + kShortcutGap + QFontMetrics(key).horizontalAdvance(sc) + kShortcutRight + 1);
+            need = qMax(need, kLabelX + label->horizontalAdvance(text) + kShortcutGap + key->horizontalAdvance(sc) + kShortcutRight + 1);
         }
         return need;
     }
@@ -803,21 +854,24 @@ QAction* showMoreRow(QMenu* menu, const ModernListHooks& hooks) {
 
 // "Compactar para ▸": Arquivo ZIP (the zip tool of the system, as the command bar does) and "Opções adicionais…" (the archiver's own dialog).
 QAction* compressRow(QMenu* menu, const Fm::FileInfoList& files, const ModernListHooks& hooks) {
+    const bool more = archiverCanCreate();
+    if(!hooks.compressToZip && !more) return nullptr;
     auto* sub = new QMenu(menu);
     sub->setObjectName(QStringLiteral("explorerCompressMenu"));
-    if(hooks.compressToZip) {
-        auto* zip = sub->addAction(QObject::tr("Arquivo ZIP"));
-        zip->setObjectName(QStringLiteral("explorerCompressZip"));
-        QObject::connect(zip, &QAction::triggered, zip, hooks.compressToZip);
-    }
-    if(archiverCanCreate()) {
-        Fm::FilePathList sources;
-        for(const auto& f : files) sources.push_back(f->path());
-        auto* more = sub->addAction(QObject::tr("Opções adicionais…"));
-        more->setObjectName(QStringLiteral("explorerCompressMore"));
-        QObject::connect(more, &QAction::triggered, more, [sources] { if(auto* archiver = Fm::Archiver::defaultArchiver()) archiver->createArchive(nullptr, sources); });
-    }
-    if(sub->isEmpty()) { delete sub; return nullptr; }
+    new LazyFill(sub, [files, hooks, more](QMenu* m) {   // the two rows are made when the submenu opens
+        if(hooks.compressToZip) {
+            auto* zip = m->addAction(QObject::tr("Arquivo ZIP"));
+            zip->setObjectName(QStringLiteral("explorerCompressZip"));
+            QObject::connect(zip, &QAction::triggered, zip, hooks.compressToZip);
+        }
+        if(more) {
+            Fm::FilePathList sources;
+            for(const auto& f : files) sources.push_back(f->path());
+            auto* extra = m->addAction(QObject::tr("Opções adicionais…"));
+            extra->setObjectName(QStringLiteral("explorerCompressMore"));
+            QObject::connect(extra, &QAction::triggered, extra, [sources] { if(auto* archiver = Fm::Archiver::defaultArchiver()) archiver->createArchive(nullptr, sources); });
+        }
+    });
     auto* a = new QAction(QObject::tr("Compactar para…"), menu);
     a->setObjectName(QStringLiteral("explorerCompressTo"));
     a->setMenu(sub);
@@ -847,7 +901,7 @@ void arrangeModernFile(Fm::FileMenu* menu, const FileMenuParts& parts, const Fil
             QList<QByteArray> mimes;
             for(const auto& file : f.files) if(file->mimeType() && !file->isSymlink()) mimes << QByteArray(file->mimeType()->name());
             rotatable = ExplorerImageRotate::anySupported(mimes);
-            const bool wallpaper = f.files.size() == 1 && f.allNative && f.files.front()->mimeType() && ExplorerWallpaper::mimeSupported(QByteArray(f.files.front()->mimeType()->name())) && ExplorerWallpaper::capability().available;
+            const bool wallpaper = f.files.size() == 1 && f.allNative && f.files.front()->mimeType() && ExplorerWallpaper::mimeSupported(QByteArray(f.files.front()->mimeType()->name())) && ExplorerWallpaper::capabilityCached().available;
             const auto row = [&](bool on, const std::function<void()>& fn, const QString& label, const char* icon, const char* name) {
                 if(!on || !fn) return;
                 auto* a = new QAction(label, menu); a->setObjectName(QString::fromLatin1(name)); a->setIcon(modernRowIcon(QString::fromLatin1(icon)));
@@ -870,6 +924,7 @@ void arrangeModernFile(Fm::FileMenu* menu, const FileMenuParts& parts, const Fil
 }
 }  // namespace
 
+static int g_iconMisses = 0;   // icon files read: one per (set, scheme, name) per process (the cost test)
 QIcon modernRowIcon(const QString& name) {
     // Where the active icon set has the role (Fluent, or the user's Windows set) its art; where it has none, the project's own redrawn art, in the
     // scheme in effect. One QIcon per (set, scheme, name): the menu is built at every right click, the file is parsed once.
@@ -877,6 +932,7 @@ QIcon modernRowIcon(const QString& name) {
     const bool dark = ExplorerAnimation::darkMode();
     const QString key = ExplorerIcons::iconSetName() + (dark ? QLatin1String("/d/") : QLatin1String("/l/")) + name;
     if(const auto it = cache.constFind(key); it != cache.constEnd()) return it.value();
+    ++g_iconMisses;
     // "properties": Windows draws a wrench where Fluent has an info circle, so the redrawn art (measured wrench) goes first
     QIcon icon = name == QLatin1String("properties") && !ExplorerIcons::redrawnArtPath(name, dark).isEmpty() ? QIcon() : ExplorerIcons::icon(name);
     if(icon.isNull() || icon.pixmap(16, 16).isNull()) {   // a role the active set has no art for (the theme answers with an empty icon): the project's own redrawing
@@ -930,12 +986,11 @@ void styleModernFolderList(Fm::FolderMenu* menu, const FolderMenuParts& parts, b
     relabel(menu->propertiesAction(), QObject::tr("Pro&priedades"), true);
     QAction* view = nullptr;
     const auto fillView = parts.fillViewMenu ? parts.fillViewMenu : hooks.fillViewMenu;
-    if(fillView) {
+    if(fillView) {   // the View modes are listed when the submenu opens
         auto* sub = new QMenu(menu);
         sub->setObjectName(QStringLiteral("explorerViewMenu"));
-        fillView(sub);
-        if(sub->isEmpty()) delete sub;
-        else { view = new QAction(QObject::tr("E&xibir"), menu); view->setObjectName(QStringLiteral("explorerModernView")); view->setMenu(sub); }
+        new LazyFill(sub, fillView);
+        view = new QAction(QObject::tr("E&xibir"), menu); view->setObjectName(QStringLiteral("explorerModernView")); view->setMenu(sub);
     }
     decorate(view, "view-small-icons"); decorate(menu->sortAction(), "sort"); decorate(menu->createAction(), "new");
     decorate(menu->propertiesAction(), "properties", QKeySequence(Qt::ALT | Qt::Key_Enter)); decorate(terminal, "terminal");
@@ -1077,7 +1132,7 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     QAction* sendTo = nullptr;
     bool compressMoved = false;
     if(!trash && allNative) {
-        if(QMenu* sub = buildSendTo(menu, files, &compressMoved)) {
+        if(QMenu* sub = buildSendTo(menu, files, &compressMoved, modern != nullptr)) {
             sendTo = new QAction(QObject::tr("En&viar para"), menu);
             sendTo->setObjectName(QStringLiteral("explorerClassicSendTo"));
             sendTo->setMenu(sub);
@@ -1309,37 +1364,45 @@ template<class Run> void withForeignRowsKept(QMenu* menu, const QHash<QString, Q
 void customizeModernFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts) {
     if(!menu || menu->property("explorerCustomized").toBool()) return;
     menu->setProperty("explorerCustomized", true);
+    if(!EMC::changesMenu(ExplorerMenuStore::current(), EMC::Surface::Item)) { ++stats().menusSkipped; return; }   // the factory configuration: the list stays as built (no tables to make)
     const QHash<QString, QAction*> modernIds{{QStringLiteral("open"), menu->openAction()}, {QStringLiteral("openNewTab"), parts.newTab}, {QStringLiteral("openNewWindow"), parts.newWindow},
                              {QStringLiteral("terminal"), parts.terminal}, {QStringLiteral("openWith"), menu->openWithMenuAction()},
                              {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("cut"), menu->cutAction()}, {QStringLiteral("copy"), menu->copyAction()},
                              {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("unTrash"), menu->unTrashAction()}, {QStringLiteral("delete"), menu->deleteAction()},
                              {QStringLiteral("rename"), menu->renameAction()}, {QStringLiteral("properties"), menu->propertiesAction()}};
-    withForeignRowsKept(menu, modernIds, EMC::Surface::Item, [&] {
-    customizeFileMenu(menu, {{QStringLiteral("open"), menu->openAction()}, {QStringLiteral("openNewTab"), parts.newTab}, {QStringLiteral("openNewWindow"), parts.newWindow},
-                             {QStringLiteral("terminal"), parts.terminal}, {QStringLiteral("openWith"), menu->openWithMenuAction()},
-                             {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("cut"), menu->cutAction()}, {QStringLiteral("copy"), menu->copyAction()},
-                             {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("unTrash"), menu->unTrashAction()}, {QStringLiteral("delete"), menu->deleteAction()},
-                             {QStringLiteral("rename"), menu->renameAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, false);
-    });
+    withForeignRowsKept(menu, modernIds, EMC::Surface::Item, [&] { customizeFileMenu(menu, modernIds, false); });   // one table of the standard entries, not two
     keepShowMoreLast(menu);
 }
 
 void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, const Fm::FilePath& folder) {
     if(!menu || menu->property("explorerCustomized").toBool()) return;
     menu->setProperty("explorerCustomized", true);
+    if(!EMC::changesMenu(ExplorerMenuStore::current(), EMC::Surface::Background)) { ++stats().menusSkipped; return; }
     const QHash<QString, QAction*> modernIds{{QStringLiteral("sort"), menu->sortAction()}, {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("terminal"), parts.terminal},
                                {QStringLiteral("selectAll"), menu->selectAllAction()}, {QStringLiteral("showHidden"), menu->showHiddenAction()},
                                {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}};
-    withForeignRowsKept(menu, modernIds, EMC::Surface::Background, [&] {
-    customizeFolderMenu(menu, {{QStringLiteral("sort"), menu->sortAction()}, {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("terminal"), parts.terminal},
-                               {QStringLiteral("selectAll"), menu->selectAllAction()}, {QStringLiteral("showHidden"), menu->showHiddenAction()},
-                               {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, folder, false);
-    });
+    withForeignRowsKept(menu, modernIds, EMC::Surface::Background, [&] { customizeFolderMenu(menu, modernIds, folder, false); });
     keepShowMoreLast(menu);
 }
 
 CustomizationStats customizationStats() { return stats(); }
 void resetCustomizationStats() { stats() = CustomizationStats(); }
+
+void fillLazyMenus(QMenu* menu) {
+    if(!menu) return;
+    for(auto* fill : LazyFill::of(menu)) fill->run();
+    for(QAction* a : menu->actions()) if(a->menu()) fillLazyMenus(a->menu());
+}
+
+int lazyMenusPending(QMenu* menu) {
+    int n = 0;
+    if(!menu) return n;
+    n += LazyFill::pending(menu);
+    for(QAction* a : menu->actions()) if(a->menu()) n += lazyMenusPending(a->menu());
+    return n;
+}
+
+CostCounters costCounters() { return {g_iconMisses, g_editorLookups, ExplorerWallpaper::capabilityComputations()}; }
 
 }  // namespace ExplorerContextMenu
 }  // namespace PCManFM

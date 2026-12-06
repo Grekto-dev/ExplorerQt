@@ -32,6 +32,24 @@
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/folderconfig.h>
 
+#include <cstdlib>
+#include <time.h>
+
+// ---- cost counters: the allocations of the main thread (glibc's own entry points, so the numbers are the same with any Qt build) -------------------
+// Defined here and exported (ENABLE_EXPORTS in tests/CMakeLists.txt) so that the libraries bind to them. Not active under a sanitizer.
+namespace { thread_local unsigned long t_mallocs = 0; thread_local bool t_counting = false; }
+#if defined(__SANITIZE_ADDRESS__) || defined(__SANITIZE_THREAD__)
+constexpr bool kCountsMallocs = false;   // the sanitizer owns malloc: no counter, the budget slot checks the structure only
+#else
+constexpr bool kCountsMallocs = true;
+extern "C" {
+void* __libc_malloc(size_t); void* __libc_calloc(size_t, size_t); void* __libc_realloc(void*, size_t);
+__attribute__((visibility("default"))) void* malloc(size_t n) { if(t_counting) ++t_mallocs; return __libc_malloc(n); }
+__attribute__((visibility("default"))) void* calloc(size_t a, size_t b) { if(t_counting) ++t_mallocs; return __libc_calloc(a, b); }
+__attribute__((visibility("default"))) void* realloc(void* p, size_t n) { if(t_counting) ++t_mallocs; return __libc_realloc(p, n); }
+}
+#endif
+
 using namespace Qt::StringLiterals;
 namespace ECM = PCManFM::ExplorerContextMenu;
 
@@ -123,29 +141,41 @@ class CtxModernListTest : public QObject {
     // A file menu exactly as View::prepareFileMenu builds it in the modern layout (icon row, then the list), with the actions View adds to folders.
     struct Case {
         Fm::FileInfoList infos; Fm::FilePath parent; std::unique_ptr<Fm::FileMenu> menu; std::unique_ptr<PCManFM::MainWindow> window; std::unique_ptr<Fm::FolderMenu> folderMenu;
+        PCManFM::MainWindow* sharedWindow = nullptr;   // the cost slots build many menus on one window / one set of infos
         QMenu* shown() { return menu ? static_cast<QMenu*>(menu.get()) : static_cast<QMenu*>(folderMenu.get()); }
     };
     void build(Case& c, const QString& kind, bool dark) {
-        QApplication::setPalette(dark ? darkPalette() : lightPalette());
+        const QPalette wanted = dark ? darkPalette() : lightPalette();
+        if(QApplication::palette() != wanted) QApplication::setPalette(wanted);   // a palette change repolishes every widget: not once per menu in the cost slots
         ECM::FileMenuParts parts;
         if(kind == u"background"_s || kind == u"trash-background"_s) {
-            c.window = std::make_unique<PCManFM::MainWindow>(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
-            c.window->resize(900, 600); c.window->show(); QVERIFY(QTest::qWaitForWindowExposed(c.window.get())); QTest::qWait(250);
-            QTRY_VERIFY(c.window->currentPage() && c.window->currentPage()->folderView() && c.window->currentPage()->folderView()->folderInfo());
-            c.folderMenu = std::make_unique<Fm::FolderMenu>(c.window->currentPage()->folderView());
+            if(!c.sharedWindow) {
+                c.window = std::make_unique<PCManFM::MainWindow>(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+                c.window->resize(900, 600); c.window->show(); QVERIFY(QTest::qWaitForWindowExposed(c.window.get())); QTest::qWait(250);
+                QTRY_VERIFY(c.window->currentPage() && c.window->currentPage()->folderView() && c.window->currentPage()->folderView()->folderInfo());
+            }
+            PCManFM::MainWindow* win = c.sharedWindow ? c.sharedWindow : c.window.get();
+            phase(-1);
+            c.folderMenu = std::make_unique<Fm::FolderMenu>(win->currentPage()->folderView());
             auto* terminal = new QAction(u"Abrir no &Terminal"_s, c.folderMenu.get());
             ECM::FolderMenuParts fp; fp.terminal = terminal;
+            phase(0);
             PCManFM::explorerStyleFolderMenu(c.folderMenu.get(), QPoint(20, 10));
-            ECM::styleModernFolderList(c.folderMenu.get(), fp, true, Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()), hooks());
+            phase(1);
+            if(!qEnvironmentVariableIsSet("CTXLIST_NOLIST")) ECM::styleModernFolderList(c.folderMenu.get(), fp, true, Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()), hooks());
+            phase(2);
             ECM::customizeModernFolderMenu(c.folderMenu.get(), fp, Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+            phase(3);
             return;
         }
-        if(kind == u"txt"_s) c.infos = infosFor({u"relatorio.txt"_s}, {false}, &c.parent);
+        if(!c.infos.empty()) {}
+        else if(kind == u"txt"_s) c.infos = infosFor({u"relatorio.txt"_s}, {false}, &c.parent);
         else if(kind == u"jpg"_s) c.infos = infosFor({u"foto.jpg"_s}, {false}, &c.parent);
         else if(kind == u"folder"_s) c.infos = infosFor({u"Pasta"_s}, {true}, &c.parent);
         else if(kind == u"multi-txt"_s) c.infos = infosFor({u"a.txt"_s, u"b.txt"_s}, {false, false}, &c.parent);
         else if(kind == u"mixed"_s) c.infos = infosFor({u"Pasta"_s, u"relatorio.txt"_s}, {true, false}, &c.parent);
         else if(kind == u"trash-item"_s) c.infos = trashInfos(&c.parent);
+        phase(-1);
         c.menu = std::make_unique<Fm::FileMenu>(c.infos, c.infos.front(), c.parent);
         const bool allDirs = std::all_of(c.infos.begin(), c.infos.end(), [](const auto& f) { return f->isDir(); });
         if(allDirs) {   // what View adds for folders
@@ -153,9 +183,13 @@ class CtxModernListTest : public QObject {
             parts.terminal = new QAction(u"Abrir no &Terminal"_s, c.menu.get());
             c.menu->insertAction(c.menu->separator1(), parts.newTab); c.menu->insertAction(c.menu->separator1(), parts.newWindow); c.menu->insertAction(c.menu->separator1(), parts.terminal);
         }
+        phase(0);
         PCManFM::explorerStyleFileMenu(c.menu.get(), QPoint(20, 10));
-        ECM::styleModernFileList(c.menu.get(), parts, true, hooks());
+        phase(1);
+        if(!qEnvironmentVariableIsSet("CTXLIST_NOLIST")) ECM::styleModernFileList(c.menu.get(), parts, true, hooks());   // CTXLIST_NOLIST: the previous layout (icon row + libfm's list), for the A/B of the cost
+        phase(2);
         ECM::customizeModernFileMenu(c.menu.get(), parts);
+        phase(3);
     }
     static void show(QMenu& menu, const QPoint& pos = QPoint(20, 10)) { menu.popup(pos); QTest::qWaitForWindowExposed(&menu); QTest::qWait(120); }
     static QImage grabOf(QMenu& menu) { return menu.grab().toImage().convertToFormat(QImage::Format_ARGB32); }
@@ -186,6 +220,24 @@ class CtxModernListTest : public QObject {
         return groups;
     }
 
+    // ---- cost of the popup (CPU time of this thread and allocations; the numbers go to docs/fidelity/context-menu-modern-list.md) ------------------
+    // phase accounting of build() (cost slots only): 0 = libfm menu, 1 = icon row, 2 = list, 3 = customisation
+    qint64 showPhaseNs_[3] = {};   // popup() | the events it queues (paint, polish) | close + delete
+    qint64 phaseNs_[5] = {}; unsigned long phaseMallocs_[5] = {}; qint64 phaseLast_ = 0; unsigned long phaseLastM_ = 0;
+    void phase(int i) { if(!t_counting) return; const qint64 t = cpuNs(); const unsigned long m = t_mallocs; if(i >= 0) { phaseNs_[i] += t - phaseLast_; phaseMallocs_[i] += m - phaseLastM_; } phaseLast_ = t; phaseLastM_ = m; }
+    static qint64 cpuNs() { timespec ts; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts); return qint64(ts.tv_sec) * 1000000000 + ts.tv_nsec; }
+    struct Cost { qint64 buildNs = 0, showNs = 0; unsigned long mallocs = 0; };
+    // one right click on `kind`: build (libfm menu + the app's styling + the list) and show + close + delete; the infos / window are shared
+    void popupOnce(Case& proto, const QString& kind, Cost* out) {
+        Case c; c.infos = proto.infos; c.parent = proto.parent; c.sharedWindow = proto.window.get();
+        const qint64 t0 = cpuNs(); t_mallocs = 0; t_counting = true; phaseLast_ = t0; phaseLastM_ = 0;
+        build(c, kind, false);
+        t_counting = false; const unsigned long mallocs = t_mallocs; const qint64 t1 = cpuNs();
+        QMenu* m = c.shown(); m->popup(QPoint(20, 10)); const qint64 ta = cpuNs(); QCoreApplication::processEvents(); const qint64 tb = cpuNs(); m->close(); c.menu.reset(); c.folderMenu.reset(); QCoreApplication::processEvents();
+        const qint64 t2 = cpuNs();
+        showPhaseNs_[0] += ta - t1; showPhaseNs_[1] += tb - ta; showPhaseNs_[2] += t2 - tb;
+        if(out) { out->buildNs = t1 - t0; out->showNs = t2 - t1; out->mallocs = mallocs; }
+    }
 private Q_SLOTS:
     void initTestCase() {
         QVERIFY(dir_.isValid());
@@ -198,6 +250,64 @@ private Q_SLOTS:
     }
     void init() { calls_ = Calls(); }
     void cleanup() { QApplication::clipboard()->clear(); QApplication::setPalette(lightPalette()); QDir().mkpath(qEnvironmentVariable("HOME") + u"/Documents"_s); }
+
+    // ---- cost of the popup (CPU time of this thread and allocations; the numbers go to docs/fidelity/context-menu-modern-list.md) ------------------
+    void popupCost_data() { QTest::addColumn<QString>("kind"); for(const char* k : {"txt", "jpg", "folder", "background"}) QTest::newRow(k) << QString::fromLatin1(k); }
+    void popupCost() {
+        if(qEnvironmentVariableIsEmpty("CTXLIST_BENCH")) QSKIP("set CTXLIST_BENCH=<runs> to time the popup (CPU time of the thread, one core)");
+        QFETCH(QString, kind);
+        const int runs = qMax(5, qEnvironmentVariableIntValue("CTXLIST_BENCH"));
+        const auto keepBookmarks = Fm::Bookmarks::globalInstance();   // a window holds it in the application; without an owner every call would re-read the file
+        Case proto; build(proto, kind, false); show(*proto.shown()); proto.shown()->close();
+        Cost first; popupOnce(proto, kind, &first);
+        std::fill(std::begin(phaseNs_), std::end(phaseNs_), 0); std::fill(std::begin(phaseMallocs_), std::end(phaseMallocs_), 0);   // the first popup of the process: nothing cached yet
+        for(int i = 0; i < 2; ++i) popupOnce(proto, kind, nullptr);
+        QList<qint64> b, sh; QList<unsigned long> mc; qint64 sum = 0;
+        std::fill(std::begin(phaseNs_), std::end(phaseNs_), 0); std::fill(std::begin(phaseMallocs_), std::end(phaseMallocs_), 0); std::fill(std::begin(showPhaseNs_), std::end(showPhaseNs_), 0);
+        for(int i = 0; i < runs; ++i) { Cost c; popupOnce(proto, kind, &c); b << c.buildNs; sh << c.showNs; mc << c.mallocs; sum += c.buildNs; }
+        std::sort(b.begin(), b.end()); std::sort(sh.begin(), sh.end()); std::sort(mc.begin(), mc.end());
+        qInfo().noquote() << u"POPUPCOST %1: build+style median %2 us (mean %6, min %3), show+close median %4 us, mallocs in build %5; first popup %7 us, %8 mallocs"_s
+            .arg(kind).arg(b[runs / 2] / 1000).arg(b[0] / 1000).arg(sh[runs / 2] / 1000).arg(mc[runs / 2]).arg(sum / runs / 1000).arg(first.buildNs / 1000).arg(first.mallocs);
+        qInfo().noquote() << u"POPUPSHOW %1 (mean us): popup() %2, events %3, close+delete %4"_s.arg(kind).arg(showPhaseNs_[0] / runs / 1000).arg(showPhaseNs_[1] / runs / 1000).arg(showPhaseNs_[2] / runs / 1000);
+        qInfo().noquote() << u"POPUPPHASES %1 (mean us | mallocs): libfm menu %2 | %3, icon row %4 | %5, list %6 | %7, customisation %8 | %9"_s.arg(kind)
+            .arg(phaseNs_[0] / runs / 1000).arg(phaseMallocs_[0] / runs).arg(phaseNs_[1] / runs / 1000).arg(phaseMallocs_[1] / runs)
+            .arg(phaseNs_[2] / runs / 1000).arg(phaseMallocs_[2] / runs).arg(phaseNs_[3] / runs / 1000).arg(phaseMallocs_[3] / runs);
+    }
+
+    // ---- the budget of the popup: operations that must not repeat at every right click (counted, never timed) ----------------------------------------
+    // Allocations of the main thread while one menu is built (libfm menu + icon row + list + customisation), after the first popup of the process has
+    // filled the caches. Measured on the shipped code: txt 3711, jpg 5982, folder 3632, background 1319 (eager Send to / Compress to / View, the editor
+    // looked up twice, the wallpaper probe at every click: 5023, 7429, 4056, 1331); the budget is the measure + 12 %.
+    void popupBuildBudget_data() {
+        QTest::addColumn<QString>("kind"); QTest::addColumn<int>("maxMallocs"); QTest::addColumn<int>("lazySubmenus");
+        QTest::newRow("txt") << u"txt"_s << 4160 << 2; QTest::newRow("jpg") << u"jpg"_s << 6700 << 2;
+        QTest::newRow("folder") << u"folder"_s << 4070 << 1; QTest::newRow("background") << u"background"_s << 1480 << 1;
+    }
+    void popupBuildBudget() {
+        QFETCH(QString, kind); QFETCH(int, maxMallocs); QFETCH(int, lazySubmenus);
+        const auto keepBookmarks = Fm::Bookmarks::globalInstance();
+        Case proto; build(proto, kind, false); show(*proto.shown()); proto.shown()->close();   // the first popup of the process fills the caches
+        for(int i = 0; i < 2; ++i) popupOnce(proto, kind, nullptr);
+        const ECM::CostCounters before = ECM::costCounters();
+        unsigned long worst = 0;
+        for(int i = 0; i < 4; ++i) { Cost c; popupOnce(proto, kind, &c); worst = qMax(worst, c.mallocs); }
+        const ECM::CostCounters after = ECM::costCounters();
+        QVERIFY2(after.iconFileReads == before.iconFileReads, qPrintable(u"%1 icon files read by 4 more popups: the icons are cached per (set, scheme, name)"_s.arg(after.iconFileReads - before.iconFileReads)));
+        QVERIFY2(after.editorLookups == before.editorLookups, qPrintable(u"%1 text-editor lookups by 4 more popups"_s.arg(after.editorLookups - before.editorLookups)));
+        QVERIFY2(after.wallpaperProbes == before.wallpaperProbes, qPrintable(u"%1 wallpaper capability probes by 4 more popups"_s.arg(after.wallpaperProbes - before.wallpaperProbes)));
+        {   // the submenus are made when they open
+            Case c; c.infos = proto.infos; c.parent = proto.parent; c.sharedWindow = proto.window.get(); calls_ = Calls();
+            build(c, kind, false);
+            QMenu& menu = *c.shown();
+            QVERIFY2(ECM::lazyMenusPending(&menu) >= lazySubmenus, qPrintable(u"%1 submenus wait for their first opening, expected %2"_s.arg(ECM::lazyMenusPending(&menu)).arg(lazySubmenus)));
+            QCOMPARE(calls_.view, 0);
+            ECM::fillLazyMenus(&menu);
+            QCOMPARE(ECM::lazyMenusPending(&menu), 0);
+            QCOMPARE(calls_.view, kind == u"background"_s ? 1 : 0);
+        }
+        if(!kCountsMallocs) QSKIP("the sanitizer owns malloc: structure checked, allocations not counted");
+        QVERIFY2(worst <= unsigned(maxMallocs), qPrintable(u"%1 allocations to build the %2 menu, budget %3"_s.arg(worst).arg(kind).arg(maxMallocs)));
+    }
 
     // ---- (a) the rows, their order and the separators of every target -------------------------------------------------------
     void rowsMatchTheReference_data() {
@@ -390,12 +500,16 @@ private Q_SLOTS:
         QCOMPARE(QApplication::clipboard()->text(), u"\"%1/relatorio.txt\""_s.arg(dir_.path()));
         // Compactar para > Arquivo ZIP
         const Row* zip = row(u"Compactar para…"_s); QVERIFY(zip && zip->submenu);
+        QVERIFY2(zip->action->menu()->actions().isEmpty(), "the submenu makes its rows when it opens");
+        zip->action->menu()->aboutToShow();   // what the menu does when the submenu is about to open
         QAction* zipAction = zip->action->menu()->findChild<QAction*>(u"explorerCompressZip"_s); QVERIFY(zipAction);
         zipAction->trigger(); QCOMPARE(calls_.zip, 1);
         QCOMPARE(bool(zip->action->menu()->findChild<QAction*>(u"explorerCompressMore"_s)), Fm::Archiver::defaultArchiver() && Fm::Archiver::defaultArchiver()->canCreateArchive());
         // Abrir com: a real submenu (libfm lists the applications); Enviar para: the real destinations
         const Row* with = row(u"Abrir com"_s); QVERIFY(with && with->submenu);
-        const Row* send = row(u"Enviar para"_s); QVERIFY(send && send->submenu && !send->action->menu()->actions().isEmpty());
+        const Row* send = row(u"Enviar para"_s); QVERIFY(send && send->submenu);
+        QVERIFY2(send->action->menu()->actions().isEmpty(), "Send to lists its destinations when it opens, not when the menu is built");
+        send->action->menu()->aboutToShow(); QVERIFY(!send->action->menu()->actions().isEmpty());
         // Propriedades: libfm's own action (the application intercepts it for its dialog): present, enabled, with the key
         const Row* props = row(u"Propriedades"_s); QVERIFY(props && props->enabled && props->shortcut == QKeySequence(Qt::ALT | Qt::Key_Enter).toString(QKeySequence::NativeText));
         // Abrir is libfm's action
@@ -439,30 +553,6 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(QApplication::clipboard()->text().endsWith(u"caminho.txt"_s), 2000);
     }
 
-    // ---- (e) cost ----------------------------------------------------------------------------------------------------------
-    void popupCost() {
-        if(qEnvironmentVariableIsEmpty("CTXLIST_BENCH")) QSKIP("set CTXLIST_BENCH=1 to time the popup");
-        QApplication::setPalette(lightPalette());
-        Fm::FilePath parent; const auto infos = infosFor({u"relatorio.txt"_s}, {false}, &parent);
-        const auto keep = Fm::Bookmarks::globalInstance(); Q_UNUSED(keep)
-        const auto timeIt = [&] {
-            QElapsedTimer t; qint64 total = 0, shown = 0;
-            for(int i = 0; i < 40; ++i) {
-                t.start();
-                Fm::FileMenu menu(infos, infos.front(), parent);
-                PCManFM::explorerStyleFileMenu(&menu, QPoint(20, 10));
-                ECM::styleModernFileList(&menu, ECM::FileMenuParts(), true, hooks());
-                ECM::customizeModernFileMenu(&menu, ECM::FileMenuParts());
-                total += t.nsecsElapsed();
-                t.start(); menu.popup(QPoint(20, 10)); QCoreApplication::processEvents(); menu.close(); shown += t.nsecsElapsed();
-            }
-            return QPair<qint64, qint64>(total / 40 / 1000, shown / 40 / 1000);
-        };
-        timeIt();
-        QPair<qint64, qint64> a{0, 0}; for(int r = 0; r < 3; ++r) { const auto x = timeIt(); a.first += x.first; a.second += x.second; }
-        qInfo().noquote() << u"per menu in us (build + style | show + close): %1 | %2"_s.arg(a.first / 3).arg(a.second / 3);
-        QVERIFY2(a.first / 3 < 60000 && a.second / 3 < 120000, "a popup must stay cheap");
-    }
 };
 
 int main(int argc, char** argv) {

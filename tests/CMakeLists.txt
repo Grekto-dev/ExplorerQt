@@ -331,6 +331,7 @@ add_executable(tst_ctxmodernlist chrome/tst_ctxmodernlist.cpp)
 target_include_directories(tst_ctxmodernlist PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_compile_definitions(tst_ctxmodernlist PRIVATE CTXLIST_REFERENCE="${PROJECT_SOURCE_DIR}/docs/fidelity/context-menu-modern-list.json")
 target_link_libraries(tst_ctxmodernlist PRIVATE pcmanfm-core Qt6::Test)
+set_target_properties(tst_ctxmodernlist PROPERTIES ENABLE_EXPORTS ON)   # the allocation counter of the cost slots binds the libraries' malloc to the test's
 add_test(NAME explorer-ctxmenu-modernlist COMMAND tst_ctxmodernlist)
 set_tests_properties(explorer-ctxmenu-modernlist PROPERTIES TIMEOUT 300 ENVIRONMENT "EXPLORER_ICON_SET=fluent;${_chrome_test_env};QT_SCALE_FACTOR=1")
 foreach(_dpr IN ITEMS 1.5 2)
