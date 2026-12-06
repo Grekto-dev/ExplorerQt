@@ -206,7 +206,7 @@ is smaller than ~66 px) nor the "pointer on the divider" anchor of the flipped c
 6. Dark tokens were own values -> **fixed** for the modern context menus (`kCtxDark`); light border `#ebebeb`, surface `#fbfbfb`.
 7. Tooltips were the action text -> **fixed**: `Recortar (Ctrl+X)`.
 8. Keyboard -> **fixed**: Menu key / Shift+F10 focuses Recortar, no wrap, Tab closes, Alt underlines (see 9).
-9. libfm's full list and the background menu without Colar -> list: **kept** (decision in 9); background: **fixed** (Colar button).
+9. libfm's full list and the background menu without Colar -> list: **replaced** by the Windows 11 list ([context-menu-modern-list.md](context-menu-modern-list.md)); background: **fixed** (Colar button).
 10. Placement: flip only -> **unchanged** (see 9).
 
 ## 7. Not captured / uncertain
@@ -247,11 +247,9 @@ compressed folder), anchored under the button (above it when the row is at the b
 freedesktop portals have no generic "share" interface (only OpenURI / Email / FileChooser), and the sheet of Windows (contacts, nearby sharing,
 apps) has no equivalent here. The tooltip is just `Compartilhar`, as measured.
 
-**Mostrar mais opções (decision: not added).** On Windows it is the bridge from the short menu to the full classic one. Here the modern list is
-already libfm's full list, and the classic layout is a persistent choice of Folder Options (and of the `...` menu), not a second level of the same
-menu; a last row that rebuilt the classic menu for the same item would need a second popup path (a second `Fm::FileMenu` for the same files at the
-same position) and a place in the customisable list, for no command that the modern list lacks. Up on the first button still goes to the last
-row of the list, as measured, which is simply the last list row here.
+**Mostrar mais opções (decision: added, supersedes "not added").** The list below the icon row is now a copy of the Windows 11 list, so the last row exists and opens
+the CLASSIC menu of the same target at the click point (`View::showClassicMenu`); everything the modern list does not name is there. See
+[context-menu-modern-list.md](context-menu-modern-list.md). Up on the first icon-row button still goes to the last row, which is now that row.
 
 **Keyboard.** Menu key / Shift+F10 (`View::event` marks the context-menu event: `explorerSetKeyboardContextMenu`) puts the focus on Recortar with the
 ring; with the mouse nothing is focused until Down/Up reaches the row. Left/Right do not wrap (a fifth Right stays on Excluir), Down/Up step one

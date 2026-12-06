@@ -111,7 +111,6 @@ public:
     // Classic context menu "Exibir": one exclusive entry per available View mode (same actions as the toolbar menu).
     void fillContextViewMenu(QMenu* menu);
     // Entries of the Windows 11 context-menu list that act on the current selection (the same code as the command bar / Ctrl+Shift+C).
-    void copySelectedPathsToClipboard();   // "Copiar como caminho" (Ctrl+Shift+C)
     void compressSelectedToZip();          // "Compactar para > Arquivo ZIP"
     void rotateSelectedImagesFromMenu(bool left) { rotateSelectedImages(left); }
     void setSelectedImageAsBackgroundFromMenu() { setSelectedImageAsBackground(); }

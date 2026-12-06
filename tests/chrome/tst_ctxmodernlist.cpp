@@ -424,21 +424,19 @@ private Q_SLOTS:
         QCOMPARE(calls_.view, 1);
         menu.close();
     }
+    // The key the menu shows beside "Copiar como caminho" is real: Ctrl+Shift+C is the window's "Copy full path" (one selected item)
     void ctrlShiftCCopiesThePathOfTheSelection() {
         QFile f(dir_.path() + u"/caminho.txt"_s); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); f.close();   // before the window lists the folder
         PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
         w.resize(900, 600); w.show(); QVERIFY(QTest::qWaitForWindowExposed(&w)); QTest::qWait(250);
         QTRY_VERIFY(w.currentPage() && w.currentPage()->folderView() && w.currentPage()->folderView()->folderInfo());
-        QTRY_VERIFY_WITH_TIMEOUT(w.currentPage()->folderView()->selectionModel() && w.currentPage()->folderView()->model() && w.currentPage()->folderView()->model()->rowCount() > 0, 4000);
-        w.currentPage()->selectAll(); QTest::qWait(500);
-        QApplication::clipboard()->clear();
-        w.copySelectedPathsToClipboard();   // the function itself first: a failure of the key alone is then a shortcut problem
-        QVERIFY2(QApplication::clipboard()->text().contains(u"caminho.txt"_s), qPrintable(u"selected: %1"_s.arg(w.currentPage()->selectedFiles().size())));
+        auto* view = w.currentPage()->folderView(); QModelIndex target;
+        QTRY_VERIFY_WITH_TIMEOUT([&] { auto* m = view->model(); for(int i = 0; m && i < m->rowCount(); ++i) if(m->index(i, 0).data().toString() == u"caminho.txt"_s) { target = m->index(i, 0); return true; } return false; }(), 4000);
+        view->selectionModel()->setCurrentIndex(target, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows); QTest::qWait(500);
         QApplication::clipboard()->clear();
         w.activateWindow(); QTRY_VERIFY(w.isActiveWindow());
         QTest::keyClick(&w, Qt::Key_C, Qt::ControlModifier | Qt::ShiftModifier);
-        QTRY_VERIFY_WITH_TIMEOUT(QApplication::clipboard()->text().contains(u"caminho.txt"_s), 2000);
-        QVERIFY(QApplication::clipboard()->text().startsWith(u'"'));
+        QTRY_VERIFY_WITH_TIMEOUT(QApplication::clipboard()->text().endsWith(u"caminho.txt"_s), 2000);
     }
 
     // ---- (e) cost ----------------------------------------------------------------------------------------------------------

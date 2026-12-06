@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- **The list of the Windows 11 context menu is a copy of the Windows 11 list** when "Use classic context menus" is off ([context-menu-modern-list.md](docs/fidelity/context-menu-modern-list.md)): Open, Open with, Open in new tab / window, Send to, Extract All, Pin to Quick access, Compress to > ZIP file / More options, Copy as path, Properties, the text editor and Open in Terminal for files and folders; View, Sort by, New, Properties and Open in Terminal on the folder background; Set as background and Rotate for pictures where the operation exists. Each row has its 16 px icon, the shortcut at the right (12 px, its own colour), the submenu chevron and the order, separators and heights measured on the reference. Windows entries without a Linux equivalent (Send to My Phone, AI actions, Favorites, Copilot, Pin to Start...) are left out instead of being drawn dead; the table is in the document.
+- **Show more options**, the last row (also Shift+F10 while the menu is open), opens the classic menu of the same target at the same point, so everything the short list does not name is one click away. The classic layout itself is unchanged.
+- **Ctrl+Shift+C copies the path of the selection** (Copy as path), the key the menu shows.
+
 ## [0.2.2] - 2026-12-05
 
 Maintenance release: the Cut, Copy and Paste buttons in the icon row of the Windows 11 style context menu did nothing in 0.2.0 and 0.2.1 and work now; the icon row follows the menu measured on the Windows 11 reference machine; and a second running ExplorerQt picks up a change of "Use classic context menus" made in another. The [release notes](docs/RELEASE_NOTES_0.2.2.md) list what is known not to work.

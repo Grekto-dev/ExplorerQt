@@ -604,7 +604,7 @@ private Q_SLOTS:
             QVERIFY2(!d.seen(), "\"Selecionar tudo\" opened the Esvaziar question"); QVERIFY(ops_.isEmpty());
             delete menu;
         }
-        // (3) the bin has items when the menu is built: the first entry IS libfm's Empty Trash (not Select All) and asks with the app's box
+        // (3) the bin has items when the menu is built: libfm's Empty Trash is in the list (not Select All) and asks with the app's box
         {
             MainWindow w(bin);
             w.show();
@@ -616,9 +616,11 @@ private Q_SLOTS:
             bool found = false;
             rightClick(w, QString(), [&](QMenu* m) {
                 auto* fm = qobject_cast<Fm::FolderMenu*>(m);
-                QAction* first = m->actions().value(0);
-                if(!fm || !first || first == fm->selectAllAction() || first->isSeparator()) return;
-                found = first->property("explorerEmptyIntercepted").toBool();
+                // the Windows 11 list puts View / Sort by first and "Esvaziar Lixeira" after them (as the reference does): find the entry, never Select All
+                QAction* first = nullptr;
+                if(fm) for(QAction* a : m->actions()) if(!a->isSeparator() && a != fm->selectAllAction() && a->property("explorerEmptyIntercepted").toBool()) { first = a; break; }
+                if(!fm || !first) return;
+                found = true;
                 first->trigger();
             });
             QVERIFY2(found, "the Empty Trash entry of a Lixeira with items was not taken over");

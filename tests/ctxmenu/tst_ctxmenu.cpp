@@ -241,7 +241,7 @@ private Q_SLOTS:
         rightClick(w, QStringLiteral("Documentos"), [](QMenu* m) {
             QVERIFY(m->objectName() != QLatin1String("explorerClassicMenu"));
             QVERIFY2(m->findChild<QWidget*>(QStringLiteral("explorerMenuActionBar")), "Windows 11 icon row must remain the default");
-            QVERIFY(!m->styleSheet().contains(QLatin1String("right-arrow")));
+            QVERIFY2(!m->styleSheet().contains(QLatin1String("height:24px")), "the modern menu has its own sheet (32 px rows), not the classic 24 px one");
         });
     }
 

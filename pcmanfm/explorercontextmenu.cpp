@@ -1275,23 +1275,66 @@ void keepShowMoreLast(QMenu* menu) {
 }
 }  // namespace
 
+namespace {
+// The engine knows the standard entries by id and puts everything else (the rows only the modern list has: Send to, Compress to, Copy as path, the
+// editor, the pictures' rows, the bridge) into ONE "other items" slot. The modern layout keeps those rows where Windows has them: the engine sees
+// the standard entries only, and each other row goes back right after the standard entry it followed (with the separator it had before it).
+template<class Run> void withForeignRowsKept(QMenu* menu, const QHash<QString, QAction*>& builtins, EMC::Surface surface, Run&& run) {
+    if(!EMC::changesMenu(ExplorerMenuStore::current(), surface)) { run(); return; }   // factory configuration: nothing to do, nothing to look at
+    QSet<QAction*> known;
+    for(QAction* a : builtins) if(a) known.insert(a);
+    struct Tok { QAction* row; bool sepBefore; QAction* anchor; };
+    QList<Tok> foreign;
+    QAction* last = nullptr; bool sep = false;
+    for(QAction* a : menu->actions()) {
+        if(a->isSeparator()) { sep = true; continue; }
+        if(known.contains(a)) { last = a; sep = false; continue; }
+        foreign << Tok{a, sep, last}; sep = false;
+    }
+    for(const Tok& t : std::as_const(foreign)) menu->removeAction(t.row);
+    run();
+    QHash<QAction*, QAction*> lastPut;   // anchor -> the row put after it last
+    for(const Tok& t : std::as_const(foreign)) {
+        const QList<QAction*> acts = menu->actions();
+        QAction* after = lastPut.contains(t.anchor) ? lastPut.value(t.anchor) : t.anchor;
+        const int i = after ? int(acts.indexOf(after)) : -1;
+        QAction* next = after ? (i >= 0 && i + 1 < acts.size() ? acts.at(i + 1) : nullptr) : (acts.isEmpty() ? nullptr : acts.first());
+        if(t.sepBefore) { auto* s = new QAction(menu); s->setSeparator(true); menu->insertAction(next, s); }
+        menu->insertAction(next, t.row);
+        lastPut.insert(t.anchor, t.row);
+    }
+}
+}  // namespace
+
 void customizeModernFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts) {
     if(!menu || menu->property("explorerCustomized").toBool()) return;
     menu->setProperty("explorerCustomized", true);
+    const QHash<QString, QAction*> modernIds{{QStringLiteral("open"), menu->openAction()}, {QStringLiteral("openNewTab"), parts.newTab}, {QStringLiteral("openNewWindow"), parts.newWindow},
+                             {QStringLiteral("terminal"), parts.terminal}, {QStringLiteral("openWith"), menu->openWithMenuAction()},
+                             {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("cut"), menu->cutAction()}, {QStringLiteral("copy"), menu->copyAction()},
+                             {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("unTrash"), menu->unTrashAction()}, {QStringLiteral("delete"), menu->deleteAction()},
+                             {QStringLiteral("rename"), menu->renameAction()}, {QStringLiteral("properties"), menu->propertiesAction()}};
+    withForeignRowsKept(menu, modernIds, EMC::Surface::Item, [&] {
     customizeFileMenu(menu, {{QStringLiteral("open"), menu->openAction()}, {QStringLiteral("openNewTab"), parts.newTab}, {QStringLiteral("openNewWindow"), parts.newWindow},
                              {QStringLiteral("terminal"), parts.terminal}, {QStringLiteral("openWith"), menu->openWithMenuAction()},
                              {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("cut"), menu->cutAction()}, {QStringLiteral("copy"), menu->copyAction()},
                              {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("unTrash"), menu->unTrashAction()}, {QStringLiteral("delete"), menu->deleteAction()},
                              {QStringLiteral("rename"), menu->renameAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, false);
+    });
     keepShowMoreLast(menu);
 }
 
 void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, const Fm::FilePath& folder) {
     if(!menu || menu->property("explorerCustomized").toBool()) return;
     menu->setProperty("explorerCustomized", true);
+    const QHash<QString, QAction*> modernIds{{QStringLiteral("sort"), menu->sortAction()}, {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("terminal"), parts.terminal},
+                               {QStringLiteral("selectAll"), menu->selectAllAction()}, {QStringLiteral("showHidden"), menu->showHiddenAction()},
+                               {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}};
+    withForeignRowsKept(menu, modernIds, EMC::Surface::Background, [&] {
     customizeFolderMenu(menu, {{QStringLiteral("sort"), menu->sortAction()}, {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("terminal"), parts.terminal},
                                {QStringLiteral("selectAll"), menu->selectAllAction()}, {QStringLiteral("showHidden"), menu->showHiddenAction()},
                                {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, folder, false);
+    });
     keepShowMoreLast(menu);
 }
 

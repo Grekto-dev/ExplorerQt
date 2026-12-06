@@ -8722,6 +8722,22 @@ In terminal: %1   Wait for the end: %2
         <source>Início</source>
         <translation>Home</translation>
     </message>
+    <message>
+        <source>Mostrar mais opções</source>
+        <translation>Show more options</translation>
+    </message>
+    <message>
+        <source>Arquivo ZIP</source>
+        <translation>ZIP file</translation>
+    </message>
+    <message>
+        <source>Opções adicionais…</source>
+        <translation>More options…</translation>
+    </message>
+    <message>
+        <source>Compactar para…</source>
+        <translation>Compress to…</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerDnd</name>

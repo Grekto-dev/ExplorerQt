@@ -1908,3 +1908,11 @@ add('PCManFM::ExplorerDefaultFmBox', [
     ('Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.', 'Could not write to %1: the file or its folder does not accept changes. Nothing was changed.'),
     ('Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.', 'Could not read or write the record of the previous default (%1). Nothing was changed.'),
 ])
+
+# Wave 9 (modern context-menu list copied from the Windows 11 reference, docs/fidelity/context-menu-modern-list.md)
+add('QObject', [
+    ('Mostrar mais opções', 'Show more options'),
+    ('Arquivo ZIP', 'ZIP file'),
+    ('Opções adicionais…', 'More options…'),
+    ('Compactar para…', 'Compress to…'),
+])

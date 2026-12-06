@@ -760,7 +760,7 @@ void View::prepareFolderMenu(Fm::FolderMenu* menu) {
         ExplorerContextMenu::FolderMenuParts parts;
         parts.terminal = terminalAction;
         explorerStyleFolderMenu(menu);   // no icon row, only Colar while the clipboard holds files; the libfm Paste row leaves the list
-        ExplorerContextMenu::styleModernFolderList(menu, parts, !static_cast<Application*>(qApp)->settings().terminal().isEmpty(), folder ? folder->path() : Fm::FilePath(),
+        ExplorerContextMenu::styleModernFolderList(menu, parts, !static_cast<Application*>(qApp)->settings().terminal().isEmpty(), path(),
                                                    modernListHooks(Fm::FileInfoList()));
         ExplorerContextMenu::customizeModernFolderMenu(menu, parts, folder ? folder->path() : Fm::FilePath());
     }
