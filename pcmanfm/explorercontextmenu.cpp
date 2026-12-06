@@ -30,6 +30,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QMenu>
+#include <QWidgetAction>
 #include <QMessageBox>
 #include <QPainter>
 #include <QPixmap>
@@ -788,7 +789,7 @@ public:
 // The shortcut column of the reference: 12 px text in its own colour (#cfcfcf / #5f5f5f dark / light), ink ends 17 px from the right edge,
 // 77 px after the label. A style sheet cannot give the accelerator its own size or colour (and the style sheet style never asks the base style to
 // draw a menu row), so the rows carry their shortcut in the "explorerShortcut" property and this transparent layer paints it over the menu.
-constexpr int kShortcutPx = 12, kShortcutGap = 77, kShortcutRight = 17, kLabelX = 43, kLabelPx = 14;
+constexpr int kShortcutPx = 12, kShortcutGap = 41, kShortcutRight = 17, kLabelX = 43, kLabelPx = 14;
 class ShortcutOverlay final : public QWidget {
 public:
     explicit ShortcutOverlay(QMenu* menu) : QWidget(menu), menu_(menu) {
@@ -798,24 +799,26 @@ public:
         menu->installEventFilter(this);
         setGeometry(menu->rect());
     }
-    // the width the rows with a shortcut need: label at x 43, 77 px of air, the shortcut, 17 px to the edge (+ 1 border)
+    // the width the list needs, by COLUMNS as Windows lays it out: label at x 43, the widest LABEL of the menu (a row without a shortcut counts too),
+    // an air gap, the widest SHORTCUT, 17 px to the edge (+ 1 border). Measured on the reference: folder 307, background 277, mixed 317, Recycle Bin item 315,
+    // jpg 409 (the widest label decides, not the row that has the shortcut).
     static int neededWidth(const QMenu* menu) {
-        int need = 0;
         const QList<QAction*> rows = menu->actions();
         // the metrics are only built when a row has a shortcut at all (a menu of rows without one never asks the font engine)
-        std::optional<QFontMetrics> label, key;
+        bool any = false;
+        for(const QAction* a : rows) if(a->isVisible() && !a->property("explorerShortcut").toString().isEmpty()) { any = true; break; }
+        if(!any) return 0;
+        QFont lf = menu->font(); lf.setPixelSize(kLabelPx);
+        QFont kf = menu->font(); kf.setPixelSize(kShortcutPx);
+        const QFontMetrics label(lf), key(kf);
+        int widestLabel = 0, widestKey = 0;
         for(const QAction* a : rows) {
-            const QString sc = a->property("explorerShortcut").toString();
-            if(sc.isEmpty() || !a->isVisible()) continue;
-            if(!label) {
-                QFont lf = menu->font(); lf.setPixelSize(kLabelPx);
-                QFont kf = menu->font(); kf.setPixelSize(kShortcutPx);
-                label.emplace(lf); key.emplace(kf);
-            }
+            if(!a->isVisible() || a->isSeparator() || qobject_cast<const QWidgetAction*>(a)) continue;
             QString text = a->text(); text.remove(QLatin1Char('&'));
-            need = qMax(need, kLabelX + label->horizontalAdvance(text) + kShortcutGap + key->horizontalAdvance(sc) + kShortcutRight + 1);
+            widestLabel = qMax(widestLabel, label.horizontalAdvance(text));
+            widestKey = qMax(widestKey, key.horizontalAdvance(a->property("explorerShortcut").toString()));
         }
-        return need;
+        return kLabelX + widestLabel + kShortcutGap + widestKey + kShortcutRight + 1;
     }
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override {

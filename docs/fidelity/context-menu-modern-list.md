@@ -107,8 +107,22 @@ archives), *Enviar para* (a Desktop/Documents folder or a bookmark exists). The 
 | Option mark (Classificar/Exibir) | dot at x 16 of the submenu | dot (`QMenu::indicator`), not compared numerically |
 | Disabled icon | not measured (`Esvaziar Lixeira` text `#787878` / `#a1a1a1`) | text colour only |
 | Row hover | pill `#383838` / `#f2f2f2` | unchanged token |
-| Width | by the widest row (txt 339, folder 307, background 277) | txt 340; menus with an icon row keep the 5-cell minimum (339), so folder / mixed / trash item are wider than the reference; background follows its content |
+| Width | by COLUMNS: label at x 43 + the widest label of the menu + a gap + the widest shortcut + 17 px; the icon row (5 cells = 339) is the minimum | same rule (`ShortcutOverlay::neededWidth`, gap 41 px fitted on the folder menu: 307 measured, 307 here); txt 339 (icon row), background 281 against 277. The old rule ("the row that has a shortcut + 77 px") made the folder menu 340 wide |
 | "Mostrar mais opções" | last row, own group, opens the classic menu at the click point | same; also Shift+F10 while the modern menu is open |
+
+### 4.1 Outer box by target: measured x ours (light, DPR 1; read from the PNGs of both sides, see the images in the review notes)
+
+Heights follow `1 + (62 or 3) + 32 n + 9 s + 3 + 1`; every height difference below is whole omitted rows (32 px each, listed in section 3), nothing else.
+
+| Target | Windows w x h | Ours w x h | Why they differ |
+|---|---|---|---|
+| txt | 339 x 437 | 339 x 341 | height: 3 omitted rows (Send to My Phone, Add to Favorites, Ask Copilot) = 96 px. Width: the icon row (5 cells) |
+| jpg | 408 x 654 | 339 x 437 | height: 7 omitted rows (My Phone, AI actions, Favorites, Copilot, Clipchamp, Paint, Photos) = 224 px, +1 px of the extra group gap; width: the widest Windows labels ("Definir como fundo da área de trabalho", "Editar com o Visualizador de Fotos") are omitted or shorter here |
+| folder | 307 x 405 | 307 x 373 | height: Pin to Start (32). Width: same |
+| multi-txt | 339 x 405 | 339 x 309 | height: 3 omitted rows = 96 px |
+| mixed | 317 x 373 | 303 x 373 | width: the reference shows the Ctrl+Shift+C shortcut with two items (the key does nothing there, so the row does not show it here: decided, tested); the 15 px are that shortcut column |
+| Recycle Bin item | 315 x 268 | 281 x 172 | height: Phone, Share with, Compress to (they have no meaning for an item of the bin) = 96 px; width: the widest label ("Enviar para o Meu Telefone") is omitted |
+| background | 277 x 259 | 281 x 227 | height: Group by (32). Width +4: the reference's gap between the columns is 4 px narrower on this menu than on the folder one; one constant cannot satisfy both (test tolerance 5) |
 
 ## 5. Not captured / uncertain
 
@@ -146,6 +160,37 @@ Gates run on the final code (68 CTest entries: explorer-chrome*, explorer-ctxmen
 i18n-*, no-other-fm-names, license-headers, naming-contract, public-docs, explorer-properties, explorer-dnd, delpaths, rename, fileprompts): **68/68 passed** again after the cost lot (two parallel sessions, then the whole set in one).
 Tests changed because the list changed on purpose: `explorer-ctxmenu` (the modern sheet now has a submenu arrow), `delpaths` (the Lixeira's Empty Trash is no longer the first row).
 The four new strings (Show more options, ZIP file, More options…, Compress to…) are translated in 51 languages (batch 15, `tools/i18n/batches/ctxmodernlist-batch15.json`); Luganda and Mapudungun stay in English on purpose. Not run: the Release flavour.
+
+### 7.1 Row -> test (every row that exists here is pressed with the mouse in a real window; fake programs write their arguments to a log)
+
+`tests/chrome/tst_ctxmodernrows.cpp`, CTest `explorer-ctxmenu-rows` (private HOME / XDG / PATH, no desktop bus, `/dev/shm` temp files). The effect is read where it happens.
+
+| Row | Slot | What is checked |
+|---|---|---|
+| Open (file) | `fileRows` | the default application is started with the file |
+| Open with ▸ (list + run) | `fileRows` | the app that is not the default is listed and started with the file |
+| Edit in the text editor | `fileRows` | the editor is started with the file |
+| Copy as path | `fileRows` | the quoted path is on the clipboard |
+| Properties (file) | `fileRows` | the properties dialog opens for that file |
+| Send to ▸ Documents | `fileRows` | the file is copied into Documents |
+| Compress to ▸ ZIP file | `fileRows` | `alvo.zip` exists and has content |
+| Rotate right / left | `pictureRows` | the EXIF orientation of the JPEG changes (no re-encode) |
+| Set as desktop background | `pictureRows` | the desktop tool is asked for `picture-uri` with that picture |
+| Extract All… | `archiveRow` | the system archiver (a fake `file-roller`) is started on the zip |
+| Open in new tab / new window | `folderRows` | a tab / a window shows that folder |
+| Open in Terminal (folder) | `folderRows`, `backgroundRows` | the terminal starts in that folder |
+| Open (folder) | `folderRows` | the tab navigates into it |
+| View ▸ List / Details | `backgroundRows` | the tab's view mode changes (compact, details) |
+| Sort by ▸ Size | `backgroundRows` | the tab's sort column becomes Size |
+| New ▸ Folder | `backgroundRows` | a folder is created |
+| Properties (background) | `backgroundRows` | the properties of the folder open |
+| Show more options (click) | `showMoreAndTheClassicRows` | the classic menu of the SAME target opens at the click point; its Open runs |
+| Show more options (Shift+F10) | `showMoreAndTheClassicRows` | the same |
+| Refresh / Copy / Paste (classic, through the bridge) | `classicBackgroundRows` | the folder reloads; a file is copied and pasted into another folder |
+| Restore / Empty Recycle Bin / Pin to Quick access / Open in new tab of a drive | `tst_ctxmodernlist` (`libfmRowsStayWired`, `libfmFolderRowsStayWired`, `customisedMenuKeepsTheRowsAlive`) | wiring of the libfm / app rows (earlier lot) |
+
+Not covered by a row test: Undo and Customize this folder (they are rows of the classic menu only; the bridge test opens that menu, but does not press them), the Home tiles and drive menu (other lots).
+Mutants of this test (all killed): Rotate a no-op (`pictureRows`), Set as background a no-op (`pictureRows`), Compress to ZIP a no-op (`fileRows`), Refresh a no-op (`classicBackgroundRows`), Show more options a no-op (`showMoreAndTheClassicRows`, `classicBackgroundRows`).
 
 ## 8. Popup cost
 

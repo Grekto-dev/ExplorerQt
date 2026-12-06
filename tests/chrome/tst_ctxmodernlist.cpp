@@ -26,6 +26,7 @@
 #include <QMimeData>
 #include <QProcess>
 #include <QTemporaryDir>
+#include <QTranslator>
 #include <QWidgetAction>
 #include <QContextMenuEvent>
 #include <QItemSelectionModel>
@@ -373,12 +374,28 @@ private Q_SLOTS:
         for(const Row& r : rows) if(!r.separator) QCOMPARE(menu.actionGeometry(r.action).height(), 32);
         menu.close();
     }
+    // Windows lays the list out by columns: the widest LABEL of the menu, an air gap, the widest SHORTCUT. (The old rule, "the row with a shortcut + 77 px", made
+    // the folder menu 340 wide against the measured 307.) The menus whose reference has rows that are omitted here (Phone, Favorites, Copilot, Clipchamp...) are
+    // narrower by their labels and are not compared: txt / multi-txt keep the icon row's 339.
+    void widthFollowsTheWidestLabelAndTheWidestShortcut_data() {
+        QTest::addColumn<QString>("kind"); QTest::addColumn<int>("tolerance");
+        QTest::newRow("folder") << u"folder"_s << 2;
+        QTest::newRow("background") << u"background"_s << 5;   // measured 277 / 276; the reference's gap between the columns is a little narrower here
+        QTest::newRow("txt") << u"txt"_s << 2;
+    }
+    void widthFollowsTheWidestLabelAndTheWidestShortcut() {
+        QFETCH(QString, kind); QFETCH(int, tolerance);
+        Case c; build(c, kind, false); QMenu& menu = *c.shown(); show(menu); park(menu);
+        const int want = targets_[kind].toObject()[u"size"_s].toArray()[0].toInt();
+        QVERIFY2(qAbs(menu.width() - want) <= tolerance, qPrintable(u"%1 menu is %2 wide, measured %3"_s.arg(kind).arg(menu.width()).arg(want)));
+        menu.close();
+    }
     void columnsOfTheTextAndTheShortcutAreWhereTheyAreMeasured_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
     void columnsOfTheTextAndTheShortcutAreWhereTheyAreMeasured() {
         QFETCH(bool, dark);
         Case c; build(c, u"txt"_s, dark); QMenu& menu = *c.shown(); show(menu); park(menu);
         const QImage im = grabOf(menu);
-        QVERIFY2(qAbs(menu.width() - targets_[u"txt"_s].toObject()[u"size"_s].toArray()[0].toInt()) <= 2, qPrintable(u"txt menu is %1 wide"_s.arg(menu.width())));   // 339: the widest row (label + 77 px + shortcut + 17 px) decides
+        QVERIFY2(qAbs(menu.width() - targets_[u"txt"_s].toObject()[u"size"_s].toArray()[0].toInt()) <= 2, qPrintable(u"txt menu is %1 wide"_s.arg(menu.width())));   // 339: the icon row (5 cells) decides
         const QColor surface = im.pixelColor(menu.width() - 12, 200);
         const QList<Row> rows = rowsOf(menu);
         const auto inkX = [&](const QRect& cell, int x0, int x1) { int lo = -1, hi = -1; for(int x = x0; x < x1; ++x) for(int y = cell.top() + 6; y < cell.bottom() - 4; ++y) if(!near(im.pixelColor(x, y), surface, 40)) { if(lo < 0) lo = x; hi = x; } return QPair<int, int>(lo, hi); };
@@ -748,6 +765,11 @@ int main(int argc, char** argv) {
     app.init();
     std::signal(SIGTERM, SIG_DFL);
     app.settings().load(QStringLiteral("ctxlist-test"));
+    if(const QByteArray qm = qgetenv("CTXLIST_QM"); !qm.isEmpty()) {   // a language for the captures (CTXLIST_SHOTS); CTXLIST_RTL=1 mirrors the layout (ar, he)
+        auto* translator = new QTranslator(&app);
+        if(translator->load(QFile::decodeName(qm))) app.installTranslator(translator);
+        if(qEnvironmentVariableIsSet("CTXLIST_RTL")) app.setLayoutDirection(Qt::RightToLeft);
+    }
     Fm::FolderConfig::init((config.path() + u"/folders.conf"_s).toUtf8().constData());
     app.setQuitOnLastWindowClosed(false);
     CtxModernListTest t;

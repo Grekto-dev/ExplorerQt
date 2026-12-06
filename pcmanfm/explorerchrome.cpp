@@ -1374,7 +1374,7 @@ void explorerStyleFileMenu(Fm::FileMenu* menu, const QPoint& popupPos) {
     // Idempotent: the bar widget is parentless until the menu first shows (QWidgetAction owns it), so findChild cannot guard.
     if(!menu || menu->property("explorerFileMenuStyled").toBool()) return;
     menu->setProperty("explorerFileMenuStyled", true);
-    menu->setMinimumWidth(ExplorerTokens::kMenuWidth);
+    // (no constant minimum width: the icon row's own width and the widest list row decide, as on the reference)
     namespace T = ExplorerTokens;
     const auto& files = menu->files();
     const bool allTrash = !files.empty() && std::all_of(files.begin(), files.end(), [](const auto& f) { return f->path().hasUriScheme("trash"); });
