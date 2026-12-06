@@ -11,15 +11,15 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PUBLIC_FILES = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md',
+PUBLIC_FILES = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md',
                 'LICENSE', 'AUTHORS', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.md',
                 '.github/ISSUE_TEMPLATE/feature_request.md', '.github/ISSUE_TEMPLATE/config.yml', '.gitattributes', '.editorconfig',
                 'docs/INSTALL.md', 'docs/ARCHITECTURE.md']
 # No local path or other machine detail in what a visitor reads first.
-NO_LOCAL_PATHS = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md',
+NO_LOCAL_PATHS = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md',
                   'docs/INSTALL.md', 'docs/ARCHITECTURE.md']
 # Documents that must be written in English (the repository is public and English is the default language of the application).
-ENGLISH_FILES = ['README.md', 'CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/ORIGIN.md', 'docs/PUBLISHING_AUDIT.md', 'docs/perf/release-0.2.0-bench.md']
+ENGLISH_FILES = ['README.md', 'CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/ORIGIN.md', 'docs/PUBLISHING_AUDIT.md', 'docs/perf/release-0.2.0-bench.md']
 PORTUGUESE_WORDS = re.compile(r'\b(para|uma|dos|das|você|não|são|também|arquivo|arquivos|pasta|janela|Lixeira|Início|Origem)\b')
 ALLOWED_ACCENTED = {'Luís'}   # a name in the list of upstream authors
 LINK = re.compile(r'(?<!\!)\[[^\]]*\]\(([^)\s]+)\)|!\[[^\]]*\]\(([^)\s]+)\)')
@@ -129,12 +129,13 @@ class PublicDocs(unittest.TestCase):
         self.assertRegex(changelog, r'(?m)^## \[0\.2\.0\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.2\.1\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.2\.2\] - \d{4}-\d{2}-\d{2}$')
-        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.2\.2\]')   # an Unreleased section (empty or with its entries) right above the current release
-        self.assertRegex(changelog, r'(?m)^## \[0\.2\.2\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.2\.1\]')   # and the current release right above the previous one
-        for version in ('0.1.0', '0.2.0', '0.2.1', '0.2.2'):
+        self.assertRegex(changelog, r'(?m)^## \[0\.2\.3\] - \d{4}-\d{2}-\d{2}$')
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.2\.3\]')   # an Unreleased section (empty or with its entries) right above the current release
+        self.assertRegex(changelog, r'(?m)^## \[0\.2\.3\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.2\.2\]')   # and the current release right above the previous one
+        for version in ('0.1.0', '0.2.0', '0.2.1', '0.2.2', '0.2.3'):
             self.assertTrue((ROOT / f'docs/RELEASE_NOTES_{version}.md').is_file(), version)
         current = re.search(r'set\(EXPLORERQT_VERSION "([^"]+)"\)', text('CMakeLists.txt')).group(1)
-        self.assertEqual(current, '0.2.2')
+        self.assertEqual(current, '0.2.3')
         self.assertIn(f'## [{current}]', changelog)
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('README.md'))
         self.assertIn(f'version **{current}**', text('README.md'))   # the status line
@@ -179,7 +180,7 @@ class PublicDocs(unittest.TestCase):
             return label.replace('&&{ ', '\0').replace('& } ;', '').replace('\0', '&').strip().rstrip('.…: ').strip()
         labels = {norm(pt) for pt, en in pairs.items() if len(norm(pt)) >= 8 and '%' not in pt and '\n' not in pt and norm(pt).lower() != norm(en).lower()}
         self.assertGreater(len(labels), 500)   # the parse really found the catalogue
-        user_docs = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/INSTALL.md',
+        user_docs = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/INSTALL.md',
                      'docs/PACKAGING.md', 'docs/BUILDING.md', 'docs/ARCHITECTURE.md', 'docs/TESTING_BY_HAND.md', 'packaging/THIRD_PARTY_NOTICES.md',
                      'explorerqt.1.in', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.md', '.github/ISSUE_TEMPLATE/feature_request.md']
         for rel in user_docs:
@@ -218,6 +219,33 @@ class PublicDocs(unittest.TestCase):
         self.assertLess(entry.index('### Changed'), entry.index('### Fixed'))
         self.assertLess(entry.index('### Fixed'), entry.index('### Known limitations'))
         self.assertIn('did nothing in 0.2.0 and 0.2.1', entry)   # the buttons that never worked are said to have been broken, not silently fixed
+
+    def test_the_0_2_3_changelog_entry_is_dated_and_organised_by_category(self):
+        changelog = text('CHANGELOG.md')
+        entry = changelog[changelog.index('## [0.2.3]'):changelog.index('## [0.2.2]')]
+        self.assertTrue(entry.startswith('## [0.2.3] - 2026-12-06\n\nFeature release: '))
+        for heading in ('### Added', '### Changed', '### Fixed', '### Known limitations'):
+            self.assertIn(heading, entry)
+        self.assertLess(entry.index('### Added'), entry.index('### Changed'))
+        self.assertLess(entry.index('### Changed'), entry.index('### Fixed'))
+        self.assertLess(entry.index('### Fixed'), entry.index('### Known limitations'))
+        self.assertIn('`--version` and `--help` work without a display', entry)   # the command line without a display: a fix of something that existed in 0.2.2
+        self.assertIn('Rows of the context menus that did nothing', entry)   # a bug of the released classic menu is said plainly
+        self.assertIn('Luganda and Mapudungun show English', entry)
+
+    def test_the_0_2_3_release_notes_have_their_sections_and_the_honest_limits(self):
+        notes = text('docs/RELEASE_NOTES_0.2.3.md')
+        for heading in ('## Download', '## What changed', '### Added', '### Changed', '### Fixed', '## Known limitations', '## Licenses and attribution'):
+            self.assertIn(heading, notes)
+        self.assertIn('Released 2026-12-06', notes)
+        self.assertIn('Linux Mint 22 is based on it but was not tested directly', notes)
+        self.assertIn('Ubuntu 22.04 does not install', notes)
+        self.assertNotIn('Ubuntu 24.04 / Linux Mint 22', notes)
+        self.assertIn('Larry Ewing', notes)
+        for needle in ('Wayland', 'Shift+F10', 'declared omissions', 'Portuguese (Brazil)', 'Share and Send to appear only', 'drives in This Computer',
+                       'external thumbnailers', '15 seconds', '20 seconds', 'needs a display', 'sensitive to the load', 'private sessions', 'machine-generated',
+                       'Luganda and Mapudungun'):
+            self.assertIn(needle, notes, needle)
 
     def test_the_0_2_1_release_notes_have_their_sections_and_the_honest_download_line(self):
         notes = text('docs/RELEASE_NOTES_0.2.1.md')
@@ -264,21 +292,26 @@ class PublicDocs(unittest.TestCase):
         self.assertIn('`SHA256SUMS` file attached to the release', notes)
         self.assertIn('sha256sum -c SHA256SUMS', notes)
         self.assertNotIn('@DEB_SHA256@', notes)
+        notes = text('docs/RELEASE_NOTES_0.2.3.md')
+        self.assertIn('explorerqt_0.2.3_amd64.deb', notes)
+        self.assertIn('`SHA256SUMS` file attached to the release', notes)
+        self.assertIn('sha256sum -c SHA256SUMS', notes)
+        self.assertNotIn('@DEB_SHA256@', notes)
 
     def test_the_counts_quoted_by_the_release_documents_are_the_measured_ones(self):
         import json
         s = json.loads(text('docs/origin-stats.json'))
         changelog = text('CHANGELOG.md')
-        current = changelog[changelog.index('## [0.2.2]'):changelog.index('## [0.2.1]')]   # the release the measurement belongs to
-        for rel, body in (('CHANGELOG.md [0.2.2]', current), ('docs/RELEASE_NOTES_0.2.2.md', text('docs/RELEASE_NOTES_0.2.2.md'))):
+        current = changelog[changelog.index('## [0.2.3]'):changelog.index('## [0.2.2]')]   # the release the measurement belongs to
+        for rel, body in (('CHANGELOG.md [0.2.3]', current), ('docs/RELEASE_NOTES_0.2.3.md', text('docs/RELEASE_NOTES_0.2.3.md'))):
             self.assertTrue(f"{s['ctest_entries']} CTest entries" in body, f'{rel} must quote the measured number of CTest entries')
             m = re.search(r'([\d.]+) % of the original PCManFM-Qt lines are still present', body)
             self.assertTrue(m, rel)
             self.assertEqual(m.group(1), f"{s['pct_base_surviving']:.1f}", rel)
-        m = re.search(r"([\d.]+) % of today's application code \(([\d,]+) of ([\d,]+) lines\) was written after the fork", text('docs/RELEASE_NOTES_0.2.2.md'))
+        m = re.search(r"([\d.]+) % of today's application code \(([\d,]+) of ([\d,]+) lines\) was written after the fork", text('docs/RELEASE_NOTES_0.2.3.md'))
         self.assertTrue(m)
         self.assertEqual(m.groups(), (f"{s['pct_new_lines']:.1f}", f"{s['new_lines']:,}", f"{s['head_lines']:,}"))
-        m = re.search(r"\((\d+) in a Release configuration", text('docs/RELEASE_NOTES_0.2.2.md'))
+        m = re.search(r"\((\d+) in a Release configuration", text('docs/RELEASE_NOTES_0.2.3.md'))
         self.assertTrue(m)
         self.assertLess(int(m.group(1)), s['ctest_entries'])
 
