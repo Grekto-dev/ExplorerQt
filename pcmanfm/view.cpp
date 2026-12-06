@@ -75,6 +75,8 @@ QIcon menuIcon(const QString& cleanName, const QString& themeName) {
     return QIcon::fromTheme(themeName);
 }
 
+bool g_forceClassicMenu = false;   // set while showClassicMenu() builds the classic menu of a target the modern menu was opened on
+
 } // namespace
 
 View::View(Fm::FolderView::ViewMode _mode, QWidget* parent):
@@ -674,13 +676,57 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
     }
     explorerInterceptProperties(menu, window());   // Properties opens the app's own dialog, not Fm::FilePropsDialog
     // Read at every popup, so toggling the option in Folder Options reaches all open windows immediately.
-    if(ExplorerContextMenu::classicEnabled()) {
+    if(ExplorerContextMenu::classicEnabled() || g_forceClassicMenu) {
         ExplorerContextMenu::styleClassicFileMenu(menu, classicParts, !app->settings().terminal().isEmpty());
     }
     else {
         explorerStyleFileMenu(menu);   // top front: Windows 11 action bar (cut/copy/rename/delete) reusing these actions
+        // the list of the Windows 11 menu: the same actions in the Windows order, with icons and shortcuts; "Mostrar mais opções" = the classic menu
+        ExplorerContextMenu::styleModernFileList(menu, classicParts, !app->settings().terminal().isEmpty(), modernListHooks(menu->files()));
         ExplorerContextMenu::customizeModernFileMenu(menu, classicParts);   // user order / custom entries (no-op with the factory configuration)
     }
+}
+
+ExplorerContextMenu::ModernListHooks View::modernListHooks(const Fm::FileInfoList& files) {
+    ExplorerContextMenu::ModernListHooks h;
+    const QPointer<MainWindow> win = qobject_cast<MainWindow*>(window());
+    if(win) {
+        h.rotateRight = [win] { if(win) win->rotateSelectedImagesFromMenu(false); };
+        h.rotateLeft = [win] { if(win) win->rotateSelectedImagesFromMenu(true); };
+        h.setAsBackground = [win] { if(win) win->setSelectedImageAsBackgroundFromMenu(); };
+        h.compressToZip = [win] { if(win) win->compressSelectedToZip(); };
+        h.refresh = [win] { if(win) if(auto* page = win->currentPage()) page->reload(); };
+        h.fillViewMenu = [win](QMenu* sub) { if(win) win->fillContextViewMenu(sub); };
+    }
+    const QPointer<View> self(this);
+    // after the modern menu is gone (it closes before an entry triggers, and libfm deletes it when its exec() returns)
+    h.showMore = [self, files](const QPoint& at) { QTimer::singleShot(0, qApp, [self, files, at] { if(self) self->showClassicMenu(files, at); }); };
+    return h;
+}
+
+void View::showClassicMenu(const Fm::FileInfoList& files, const QPoint& globalPos) {
+    QMenu* menu = nullptr;
+    g_forceClassicMenu = true;
+    if(!files.empty()) {   // what libfm's onFileClicked does for a context click on a selection
+        Fm::FilePath folderPath;
+        bool writable = true;
+        if(files.size() == 1 && files.front()->isDir()) { folderPath = files.front()->path(); writable = files.front()->isWritable(); }
+        if(!folderPath.isValid()) { folderPath = path(); if(auto info = folderInfo()) writable = info->isWritable(); }
+        auto* fileMenu = new Fm::FileMenu(files, files.front(), folderPath, writable, QString(), this);
+        fileMenu->setFileLauncher(fileLauncher());
+        fileMenu->addTrustAction();
+        prepareFileMenu(fileMenu);
+        menu = fileMenu;
+    }
+    else if(folderInfo()) {
+        auto* folderMenu = new Fm::FolderMenu(this, this);
+        prepareFolderMenu(folderMenu);
+        menu = folderMenu;
+    }
+    g_forceClassicMenu = false;
+    if(!menu) return;
+    menu->setAttribute(Qt::WA_DeleteOnClose);
+    menu->popup(globalPos);
 }
 
 void View::prepareFolderMenu(Fm::FolderMenu* menu) {
@@ -700,7 +746,7 @@ void View::prepareFolderMenu(Fm::FolderMenu* menu) {
         menu->insertSeparator(menu->createAction());
         terminalAction = action;
     }
-    if(ExplorerContextMenu::classicEnabled()) {
+    if(ExplorerContextMenu::classicEnabled() || g_forceClassicMenu) {
         Application* app = static_cast<Application*>(qApp);
         ExplorerContextMenu::FolderMenuParts parts;
         parts.terminal = terminalAction;
@@ -714,6 +760,8 @@ void View::prepareFolderMenu(Fm::FolderMenu* menu) {
         ExplorerContextMenu::FolderMenuParts parts;
         parts.terminal = terminalAction;
         explorerStyleFolderMenu(menu);   // no icon row, only Colar while the clipboard holds files; the libfm Paste row leaves the list
+        ExplorerContextMenu::styleModernFolderList(menu, parts, !static_cast<Application*>(qApp)->settings().terminal().isEmpty(), folder ? folder->path() : Fm::FilePath(),
+                                                   modernListHooks(Fm::FileInfoList()));
         ExplorerContextMenu::customizeModernFolderMenu(menu, parts, folder ? folder->path() : Fm::FilePath());
     }
 }

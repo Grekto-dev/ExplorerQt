@@ -23,6 +23,7 @@
 
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/core/filepath.h>
+#include "explorercontextmenu.h"
 #include <QUrl>
 #include <QPointer>
 
@@ -58,6 +59,8 @@ public:
     QSize nominalIconSize(Fm::FolderView::ViewMode mode) const { return nominalIcon_[mode - FirstViewMode]; }
     static int iconEdgeFor(Fm::FolderView::ViewMode mode, int nominalEdge);
 
+    // "Mostrar mais opções" of the Windows 11 context menu: the CLASSIC menu of the same target (files empty = the folder background) at `globalPos`.
+    void showClassicMenu(const Fm::FileInfoList& files, const QPoint& globalPos);
     QSize  getMargins() const {
         return Fm::FolderView::getMargins();
     }
@@ -82,6 +85,7 @@ private Q_SLOTS:
     void updateEmptyLabel();
 
 private:
+    ExplorerContextMenu::ModernListHooks modernListHooks(const Fm::FileInfoList& files);
     std::shared_ptr<Fm::Folder> safeFolder() const;
     void healUniformRows();
     void scheduleEmptyLabelUpdate();

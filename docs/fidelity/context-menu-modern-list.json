@@ -1,0 +1,2092 @@
+{
+ "meta": {
+  "source": "Windows 11 Pro 26H2 build 26300.9711, pt-BR, 96 dpi, dark and light; captures .state/p9/ctx-modern-20261205 + ctx-modern-list-20261205 (never in git)",
+  "note": "Text only. Labels in pt-BR as shown by the reference, with the English wording. \"ours\" = what ExplorerQt shows for the same row (kept / mapped to a real Linux action / omitted with the reason)."
+ },
+ "geometry": {
+  "row_step": 32,
+  "separator": 9,
+  "pill_height": 28,
+  "pill_margin": 5,
+  "icon_x": 16,
+  "icon_size": 16,
+  "text_x": 43,
+  "shortcut_right_x": 322,
+  "chevron_ink_x": [
+   314,
+   320
+  ],
+  "chevron_ink_h": 10,
+  "width_min": 0,
+  "head_with_row": 62,
+  "head_without_row": 4,
+  "tail": 4,
+  "formula": "1 + head + 32*rows + 9*separators + 3 + 1 (head: 58 icon row + divider + 3 = 62; 3 + 1 without row)",
+  "sub_overlap_px": 6,
+  "sub_note": "submenu opens over the right edge of the parent (6 px), flips left when it does not fit, rows 32 px, box padding 4"
+ },
+ "typography": {
+  "row_text": "Segoe UI Variable 14 px (cap height 10 px: ink rows 11..20 of the 32 px cell)",
+  "shortcut_text": "12 px (cap height 9: ink rows 12..20), right ink edge at x 322 (17 px from the right edge)",
+  "ours": "Selawik: the app-wide font (documented); sizes follow the same tokens"
+ },
+ "colours": {
+  "dark": {
+   "text": "#ffffff",
+   "shortcut": "#cfcfcf",
+   "chevron": "#bdbdbd",
+   "icon_ink": "#e0dfdf",
+   "disabled": "#787878",
+   "hover": "#383838"
+  },
+  "light": {
+   "text": "#1b1b1b",
+   "shortcut": "#5f5f5f",
+   "chevron": "#7f7f7f",
+   "icon_ink": "#555555",
+   "disabled": "#a1a1a1",
+   "hover": "#f2f2f2"
+  }
+ },
+ "submenus": {
+  "Exibir": [
+   [
+    "Ícones extra grandes",
+    "Ctrl+Shift+1"
+   ],
+   [
+    "Ícones grandes",
+    "Ctrl+Shift+2"
+   ],
+   [
+    "Ícones médios",
+    "Ctrl+Shift+3"
+   ],
+   [
+    "Ícones pequenos",
+    "Ctrl+Shift+4"
+   ],
+   [
+    "Lista",
+    "Ctrl+Shift+5"
+   ],
+   [
+    "Detalhes",
+    "Ctrl+Shift+6"
+   ],
+   [
+    "Blocos",
+    "Ctrl+Shift+7"
+   ],
+   [
+    "Conteúdo",
+    "Ctrl+Shift+8"
+   ]
+  ],
+  "Classificar por": [
+   [
+    "Nome",
+    ""
+   ],
+   [
+    "Data da modificação",
+    ""
+   ],
+   [
+    "Tipo",
+    ""
+   ],
+   [
+    "Tamanho",
+    ""
+   ],
+   "---",
+   [
+    "Ordem Crescente",
+    ""
+   ],
+   [
+    "Ordem Decrescente",
+    ""
+   ]
+  ],
+  "Agrupar por": [
+   [
+    "Nome",
+    ""
+   ],
+   [
+    "Data da modificação",
+    ""
+   ],
+   [
+    "Tipo",
+    ""
+   ],
+   [
+    "Tamanho",
+    ""
+   ],
+   "---",
+   [
+    "Ordem Crescente (disabled)",
+    ""
+   ],
+   [
+    "Ordem Decrescente (disabled)",
+    ""
+   ],
+   "---",
+   [
+    "Mais...",
+    ""
+   ]
+  ],
+  "Novo": [
+   [
+    "Pasta",
+    ""
+   ],
+   [
+    "Atalho",
+    ""
+   ],
+   [
+    "Imagem de bitmap",
+    ""
+   ],
+   [
+    "Documento de Texto",
+    ""
+   ],
+   [
+    "Pasta compactada",
+    ""
+   ]
+  ],
+  "Compactar para...": [
+   [
+    "Arquivo ZIP",
+    ""
+   ],
+   [
+    "Arquivo 7z",
+    ""
+   ],
+   [
+    "Arquivo TAR",
+    ""
+   ],
+   [
+    "Opções adicionais",
+    ""
+   ]
+  ],
+  "Abrir com (jpg)": [
+   [
+    "Ferramenta de Captura",
+    ""
+   ],
+   [
+    "Paint",
+    ""
+   ],
+   [
+    "Visualizador de Fotos",
+    ""
+   ],
+   [
+    "Procurar na Microsoft Store",
+    ""
+   ],
+   [
+    "Escolher outro aplicativo",
+    ""
+   ]
+  ],
+  "Compartilhar com": [
+   [
+    "Vincular ao Celular",
+    ""
+   ],
+   [
+    "Paint",
+    ""
+   ],
+   [
+    "Ferramenta de Captura",
+    ""
+   ],
+   [
+    "Copilot",
+    ""
+   ],
+   [
+    "Mais opções",
+    ""
+   ]
+  ],
+  "Ações de IA (jpg)": [
+   [
+    "Pesquisa visual com o Bing",
+    ""
+   ],
+   [
+    "Desfoque de fundo com o Visualizador de Fotos",
+    ""
+   ],
+   [
+    "Apagar objetos com o Visualizador de Fotos",
+    ""
+   ],
+   [
+    "Remover segundo plano com o Paint",
+    ""
+   ]
+  ]
+ },
+ "submenu_measured": {
+  "background_box": [
+   901,
+   333,
+   1175,
+   590
+  ],
+  "exibir_left_of_parent": true,
+  "note": "Exibir opened to the LEFT of the parent (the screen edge), the other three to the right; boxes measured with +-3 px (diff of the captures)"
+ },
+ "bridge": {
+  "row": "Mostrar mais opções",
+  "opens": "the classic menu of the same target",
+  "position": "top-left = the point of the click (measured: box x 400,y 235 for a click at 400,235)",
+  "key": "Shift+F10 while the modern menu is open"
+ },
+ "targets": {
+  "txt": {
+   "size": [
+    339,
+    437
+   ],
+   "icon_row": true,
+   "fixture": "one .txt file",
+   "rows": [
+    {
+     "label": "Abrir",
+     "en": "Open",
+     "shortcut": "Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir",
+      "reason": "",
+      "icon": "open",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir com",
+     "en": "Open with",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir com",
+      "reason": "",
+      "icon": "open-with",
+      "cond": "openWith"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Enviar para o Meu Telefone",
+     "en": "Send to My Phone",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Phone Link: no Linux equivalent",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compartilhar com",
+     "en": "Share with",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Enviar para",
+      "reason": "the real destinations of the classic \"Enviar para\" (Desktop shortcut, Documents, volumes, bookmarks, compressed folder); files only, as Windows",
+      "icon": "send-to",
+      "cond": "sendTo"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Adicionar aos Favoritos",
+     "en": "Add to Favorites",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compactar para...",
+     "en": "Compress to...",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Compactar para…",
+      "reason": "",
+      "icon": "compress-to-zip",
+      "cond": "compress"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Copiar como caminho",
+     "en": "Copy as path",
+     "shortcut": "Ctrl+Shift+C",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Copiar como caminho",
+      "reason": "",
+      "icon": "copy-as-path",
+      "cond": "copyPath"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Editar no Bloco de Notas",
+     "en": "Edit in Notepad",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "mapped",
+      "label": "Editar no editor de texto",
+      "reason": "the default text editor of the system (shown only when one is configured)",
+      "icon": "text-document",
+      "cond": "editor"
+     },
+     "sep_before": true
+    },
+    {
+     "label": "Perguntar ao Copilot",
+     "en": "Ask Copilot",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Copilot",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": ""
+  },
+  "jpg": {
+   "size": [
+    408,
+    654
+   ],
+   "icon_row": true,
+   "fixture": "one .jpg file",
+   "rows": [
+    {
+     "label": "Abrir",
+     "en": "Open",
+     "shortcut": "Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir",
+      "reason": "",
+      "icon": "open",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir com",
+     "en": "Open with",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir com",
+      "reason": "",
+      "icon": "open-with",
+      "cond": "openWith"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Ações de IA",
+     "en": "AI actions",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows AI actions",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Enviar para o Meu Telefone",
+     "en": "Send to My Phone",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Phone Link: no Linux equivalent",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compartilhar com",
+     "en": "Share with",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Enviar para",
+      "reason": "the real destinations of the classic \"Enviar para\" (Desktop shortcut, Documents, volumes, bookmarks, compressed folder); files only, as Windows",
+      "icon": "send-to",
+      "cond": "sendTo"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Definir como fundo da área de trabalho",
+     "en": "Set as desktop background",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "mapped",
+      "label": "Definir como fundo de tela",
+      "reason": "the app's own wallpaper job (gsettings / Plasma / Xfce), only where the desktop has a way to set it",
+      "icon": "set-as-wallpaper",
+      "cond": "wallpaper"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Girar para a direita",
+     "en": "Rotate right",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Girar para a direita",
+      "reason": "EXIF orientation, lossless (the command-bar action)",
+      "icon": "rotate-right",
+      "cond": "rotate"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Girar para a esquerda",
+     "en": "Rotate left",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Girar para a esquerda",
+      "reason": "",
+      "icon": "rotate-left",
+      "cond": "rotate"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Adicionar aos Favoritos",
+     "en": "Add to Favorites",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compactar para...",
+     "en": "Compress to...",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Compactar para…",
+      "reason": "",
+      "icon": "compress-to-zip",
+      "cond": "compress"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Copiar como caminho",
+     "en": "Copy as path",
+     "shortcut": "Ctrl+Shift+C",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Copiar como caminho",
+      "reason": "",
+      "icon": "copy-as-path",
+      "cond": "copyPath"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Editar no Bloco de Notas",
+     "en": "Edit in Notepad",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "mapped",
+      "label": "Editar no editor de texto",
+      "reason": "the default text editor of the system (shown only when one is configured)",
+      "icon": "text-document",
+      "cond": "editor"
+     },
+     "sep_before": true
+    },
+    {
+     "label": "Perguntar ao Copilot",
+     "en": "Ask Copilot",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Copilot",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Edite com o Clipchamp",
+     "en": "Edit with Clipchamp",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows app (real apps are under Abrir com)",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Editar com o Paint",
+     "en": "Edit with Paint",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows app (real apps are under Abrir com)",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Editar com o Visualizador de Fotos",
+     "en": "Edit with Photos",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows app (real apps are under Abrir com)",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": ""
+  },
+  "zip": {
+   "size": [
+    339,
+    492
+   ],
+   "icon_row": true,
+   "fixture": "one .zip file (Windows treats it as a folder: new tab / window rows)",
+   "rows": [
+    {
+     "label": "Abrir",
+     "en": "Open",
+     "shortcut": "Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir",
+      "reason": "",
+      "icon": "open",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir com",
+     "en": "Open with",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir com",
+      "reason": "",
+      "icon": "open-with",
+      "cond": "openWith"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir em nova guia",
+     "en": "Open in new tab",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir em nova guia",
+      "reason": "",
+      "icon": "open-in-new-tab",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir em nova janela",
+     "en": "Open in new window",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir em nova janela",
+      "reason": "",
+      "icon": "open-in-new-window",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Enviar para o Meu Telefone",
+     "en": "Send to My Phone",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Phone Link: no Linux equivalent",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compartilhar com",
+     "en": "Share with",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Enviar para",
+      "reason": "the real destinations of the classic \"Enviar para\" (Desktop shortcut, Documents, volumes, bookmarks, compressed folder); files only, as Windows",
+      "icon": "send-to",
+      "cond": "sendTo"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Extrair Tudo...",
+     "en": "Extract All...",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "mapped",
+      "label": "Extrair Tudo…",
+      "reason": "",
+      "icon": "extract-all",
+      "cond": "extractTo"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Fixar em Iniciar",
+     "en": "Pin to Start",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Start menu",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Adicionar aos Favoritos",
+     "en": "Add to Favorites",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compactar para...",
+     "en": "Compress to...",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Compactar para…",
+      "reason": "",
+      "icon": "compress-to-zip",
+      "cond": "compress"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Copiar como caminho",
+     "en": "Copy as path",
+     "shortcut": "Ctrl+Shift+C",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Copiar como caminho",
+      "reason": "",
+      "icon": "copy-as-path",
+      "cond": "copyPath"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": ""
+  },
+  "exe": {
+   "size": [
+    344,
+    437
+   ],
+   "icon_row": true,
+   "fixture": "one .exe file",
+   "rows": [
+    {
+     "label": "Abrir",
+     "en": "Open",
+     "shortcut": "Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir",
+      "reason": "",
+      "icon": "open",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Enviar para o Meu Telefone",
+     "en": "Send to My Phone",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Phone Link: no Linux equivalent",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compartilhar com",
+     "en": "Share with",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Enviar para",
+      "reason": "the real destinations of the classic \"Enviar para\" (Desktop shortcut, Documents, volumes, bookmarks, compressed folder); files only, as Windows",
+      "icon": "send-to",
+      "cond": "sendTo"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Executar como administrador",
+     "en": "Run as administrator",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "no safe Linux equivalent (pkexec would run an arbitrary file as root)",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Fixar em Iniciar",
+     "en": "Pin to Start",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Start menu",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Adicionar aos Favoritos",
+     "en": "Add to Favorites",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compactar para...",
+     "en": "Compress to...",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Compactar para…",
+      "reason": "",
+      "icon": "compress-to-zip",
+      "cond": "compress"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Copiar como caminho",
+     "en": "Copy as path",
+     "shortcut": "Ctrl+Shift+C",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Copiar como caminho",
+      "reason": "",
+      "icon": "copy-as-path",
+      "cond": "copyPath"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Editar no Bloco de Notas",
+     "en": "Edit in Notepad",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "mapped",
+      "label": "Editar no editor de texto",
+      "reason": "the default text editor of the system (shown only when one is configured)",
+      "icon": "text-document",
+      "cond": "editor"
+     },
+     "sep_before": true
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": ""
+  },
+  "lnk": {
+   "size": [
+    339,
+    437
+   ],
+   "icon_row": true,
+   "fixture": "one shortcut",
+   "rows": [
+    {
+     "label": "Abrir",
+     "en": "Open",
+     "shortcut": "Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir",
+      "reason": "",
+      "icon": "open",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir com",
+     "en": "Open with",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir com",
+      "reason": "",
+      "icon": "open-with",
+      "cond": "openWith"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Enviar para o Meu Telefone",
+     "en": "Send to My Phone",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Phone Link: no Linux equivalent",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compartilhar com",
+     "en": "Share with",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Enviar para",
+      "reason": "the real destinations of the classic \"Enviar para\" (Desktop shortcut, Documents, volumes, bookmarks, compressed folder); files only, as Windows",
+      "icon": "send-to",
+      "cond": "sendTo"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir local do arquivo",
+     "en": "Open file location",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Linux shortcuts (symlinks / .desktop) have no resolved target to reveal here",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Adicionar aos Favoritos",
+     "en": "Add to Favorites",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compactar para...",
+     "en": "Compress to...",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Compactar para…",
+      "reason": "",
+      "icon": "compress-to-zip",
+      "cond": "compress"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Copiar como caminho",
+     "en": "Copy as path",
+     "shortcut": "Ctrl+Shift+C",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Copiar como caminho",
+      "reason": "",
+      "icon": "copy-as-path",
+      "cond": "copyPath"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Editar no Bloco de Notas",
+     "en": "Edit in Notepad",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "mapped",
+      "label": "Editar no editor de texto",
+      "reason": "the default text editor of the system (shown only when one is configured)",
+      "icon": "text-document",
+      "cond": "editor"
+     },
+     "sep_before": true
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": ""
+  },
+  "folder": {
+   "size": [
+    307,
+    405
+   ],
+   "icon_row": true,
+   "fixture": "one folder",
+   "rows": [
+    {
+     "label": "Abrir",
+     "en": "Open",
+     "shortcut": "Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir",
+      "reason": "",
+      "icon": "open",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir em nova guia",
+     "en": "Open in new tab",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir em nova guia",
+      "reason": "",
+      "icon": "open-in-new-tab",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir em nova janela",
+     "en": "Open in new window",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir em nova janela",
+      "reason": "",
+      "icon": "open-in-new-window",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Fixar no Acesso rápido",
+     "en": "Pin to Quick access",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Fixar no Acesso rápido",
+      "reason": "",
+      "icon": "pin-to-quick-access",
+      "cond": "pin"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Fixar em Iniciar",
+     "en": "Pin to Start",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Start menu",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compactar para...",
+     "en": "Compress to...",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Compactar para…",
+      "reason": "",
+      "icon": "compress-to-zip",
+      "cond": "compress"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Copiar como caminho",
+     "en": "Copy as path",
+     "shortcut": "Ctrl+Shift+C",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Copiar como caminho",
+      "reason": "",
+      "icon": "copy-as-path",
+      "cond": "copyPath"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir no Terminal",
+     "en": "Open in Terminal",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir no Terminal",
+      "reason": "",
+      "icon": "terminal",
+      "cond": "terminal"
+     },
+     "sep_before": true
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": ""
+  },
+  "multi-txt": {
+   "size": [
+    339,
+    405
+   ],
+   "icon_row": true,
+   "fixture": "two .txt files",
+   "rows": [
+    {
+     "label": "Abrir",
+     "en": "Open",
+     "shortcut": "Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir",
+      "reason": "",
+      "icon": "open",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Enviar para o Meu Telefone",
+     "en": "Send to My Phone",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Phone Link: no Linux equivalent",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compartilhar com",
+     "en": "Share with",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Enviar para",
+      "reason": "the real destinations of the classic \"Enviar para\" (Desktop shortcut, Documents, volumes, bookmarks, compressed folder); files only, as Windows",
+      "icon": "send-to",
+      "cond": "sendTo"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Adicionar aos Favoritos",
+     "en": "Add to Favorites",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compactar para...",
+     "en": "Compress to...",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Compactar para…",
+      "reason": "",
+      "icon": "compress-to-zip",
+      "cond": "compress"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Copiar como caminho",
+     "en": "Copy as path",
+     "shortcut": "Ctrl+Shift+C",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Copiar como caminho",
+      "reason": "",
+      "icon": "copy-as-path",
+      "cond": "copyPath"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Editar no Bloco de Notas",
+     "en": "Edit in Notepad",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "mapped",
+      "label": "Editar no editor de texto",
+      "reason": "the default text editor of the system (shown only when one is configured)",
+      "icon": "text-document",
+      "cond": "editor"
+     },
+     "sep_before": true
+    },
+    {
+     "label": "Perguntar ao Copilot",
+     "en": "Ask Copilot",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Copilot",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": ""
+  },
+  "mixed": {
+   "size": [
+    317,
+    373
+   ],
+   "icon_row": true,
+   "fixture": "a folder and a file",
+   "rows": [
+    {
+     "label": "Abrir",
+     "en": "Open",
+     "shortcut": "Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir",
+      "reason": "",
+      "icon": "open",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir em nova janela",
+     "en": "Open in new window",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir em nova janela",
+      "reason": "",
+      "icon": "open-in-new-window",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Fixar no Acesso rápido",
+     "en": "Pin to Quick access",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Fixar no Acesso rápido",
+      "reason": "",
+      "icon": "pin-to-quick-access",
+      "cond": "pin"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compactar para...",
+     "en": "Compress to...",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Compactar para…",
+      "reason": "",
+      "icon": "compress-to-zip",
+      "cond": "compress"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Copiar como caminho",
+     "en": "Copy as path",
+     "shortcut": "Ctrl+Shift+C",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Copiar como caminho",
+      "reason": "",
+      "icon": "copy-as-path",
+      "cond": "copyPath"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Editar no Bloco de Notas",
+     "en": "Edit in Notepad",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "mapped",
+      "label": "Editar no editor de texto",
+      "reason": "the default text editor of the system (shown only when one is configured)",
+      "icon": "text-document",
+      "cond": "editor"
+     },
+     "sep_before": true
+    },
+    {
+     "label": "Abrir no Terminal",
+     "en": "Open in Terminal",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir no Terminal",
+      "reason": "",
+      "icon": "terminal",
+      "cond": "terminal"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": ""
+  },
+  "background": {
+   "size": [
+    277,
+    259
+   ],
+   "icon_row": false,
+   "fixture": "empty area of a folder",
+   "rows": [
+    {
+     "label": "Exibir",
+     "en": "View",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "kept",
+      "label": "Exibir",
+      "reason": "",
+      "icon": "view",
+      "cond": "view"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Classificar por",
+     "en": "Sort by",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "kept",
+      "label": "Classificar por",
+      "reason": "",
+      "icon": "sort",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Agrupar por",
+     "en": "Group by",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "the folder model does not group",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Novo",
+     "en": "New",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "kept",
+      "label": "Novo",
+      "reason": "",
+      "icon": "new",
+      "cond": "create"
+     },
+     "sep_before": true
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir no Terminal",
+     "en": "Open in Terminal",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir no Terminal",
+      "reason": "",
+      "icon": "terminal",
+      "cond": "terminal"
+     },
+     "sep_before": true
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": ""
+  },
+  "trash-item": {
+   "size": [
+    315,
+    268
+   ],
+   "icon_row": true,
+   "fixture": "an item inside the Lixeira",
+   "rows": [
+    {
+     "label": "Enviar para o Meu Telefone",
+     "en": "Send to My Phone",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Phone Link: no Linux equivalent",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compartilhar com",
+     "en": "Share with",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Enviar para",
+      "reason": "the real destinations of the classic \"Enviar para\" (Desktop shortcut, Documents, volumes, bookmarks, compressed folder); files only, as Windows",
+      "icon": "send-to",
+      "cond": "sendTo"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Restaurar",
+     "en": "Restore",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Restaurar",
+      "reason": "",
+      "icon": "recycle-restore-selected",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Compactar para...",
+     "en": "Compress to...",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "mapped",
+      "label": "Compactar para…",
+      "reason": "",
+      "icon": "compress-to-zip",
+      "cond": "compress"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": ""
+  },
+  "trash-background": {
+   "size": [
+    276,
+    211
+   ],
+   "icon_row": false,
+   "fixture": "empty area of the Lixeira",
+   "rows": [
+    {
+     "label": "Exibir",
+     "en": "View",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "kept",
+      "label": "Exibir",
+      "reason": "",
+      "icon": "view",
+      "cond": "view"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Classificar por",
+     "en": "Sort by",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "kept",
+      "label": "Classificar por",
+      "reason": "",
+      "icon": "sort",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Agrupar por",
+     "en": "Group by",
+     "shortcut": "",
+     "submenu": true,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "the folder model does not group",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Esvaziar Lixeira",
+     "en": "Empty Recycle Bin",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Esvaziar Lixeira",
+      "reason": "",
+      "icon": "recycle-empty",
+      "cond": "emptyTrash"
+     },
+     "sep_before": true
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": ""
+  },
+  "drive-c": {
+   "size": [
+    287,
+    364
+   ],
+   "icon_row": true,
+   "fixture": "drive C: (This Computer page; not changed in this lot)",
+   "rows": [
+    {
+     "label": "Abrir",
+     "en": "Open",
+     "shortcut": "Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir",
+      "reason": "",
+      "icon": "open",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir em nova guia",
+     "en": "Open in new tab",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir em nova guia",
+      "reason": "",
+      "icon": "open-in-new-tab",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Abrir em nova janela",
+     "en": "Open in new window",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Abrir em nova janela",
+      "reason": "",
+      "icon": "open-in-new-window",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Ligar BitLocker",
+     "en": "Turn on BitLocker",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows disk encryption",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Formatar...",
+     "en": "Format...",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "destructive; the drive pages of this app do not format",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Fixar no Acesso rápido",
+     "en": "Pin to Quick access",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Fixar no Acesso rápido",
+      "reason": "",
+      "icon": "pin-to-quick-access",
+      "cond": "pin"
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Fixar em Iniciar",
+     "en": "Pin to Start",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "omitted",
+      "label": "",
+      "reason": "Windows Start menu",
+      "icon": "",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Propriedades",
+     "en": "Properties",
+     "shortcut": "Alt+Enter",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Propriedades",
+      "reason": "",
+      "icon": "properties",
+      "cond": ""
+     },
+     "sep_before": false
+    },
+    {
+     "label": "Mostrar mais opções",
+     "en": "Show more options",
+     "shortcut": "",
+     "submenu": false,
+     "ours": {
+      "status": "kept",
+      "label": "Mostrar mais opções",
+      "reason": "",
+      "icon": "show-more-options",
+      "cond": ""
+     },
+     "sep_before": true
+    }
+   ],
+   "note": "the This Computer page keeps its own menu (explorercomputerpage.cpp); not part of the list copy"
+  }
+ }
+}

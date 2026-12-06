@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #pragma once
+#include <QIcon>
+#include <QKeySequence>
 #include <QPoint>
 #include <functional>
 #include <QString>
@@ -94,6 +96,16 @@ struct FolderMenuParts {
     std::function<void()> refresh;                        // "Atualizar"
 };
 
+// What the Windows 11 (modern) list needs from the window: real operations on the current selection. An empty hook = the entry is omitted
+// (never a dead row). `showMore` opens the CLASSIC menu of the same target at the same point ("Mostrar mais opções").
+struct ModernListHooks {
+    std::function<void()> rotateRight, rotateLeft, setAsBackground;   // images (explorerimageactions.cpp)
+    std::function<void()> compressToZip;                              // "Compactar para ▸ Arquivo ZIP"
+    std::function<void(const QPoint& globalPos)> showMore;            // "Mostrar mais opções" (Shift+F10)
+    std::function<void()> refresh;
+    std::function<void(QMenu*)> fillViewMenu;                         // "Exibir ▸" (the real View modes)
+};
+
 // True when the running Application's settings ask for the classic menus (false without an Application).
 bool classicEnabled();
 
@@ -116,6 +128,20 @@ Palette palette(bool dark);
 void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured);
 // Same for the empty-area menu (no measured reference; same aesthetics).
 void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured, const Fm::FilePath& folder = Fm::FilePath());
+
+// The LIST of the Windows 11 (modern) menus, copied from the reference (docs/fidelity/context-menu-modern-list.md): the same real QActions the
+// classic layout builds, re-labelled and re-ordered like Windows 11 with 16 px icons and the shortcut shown at the right. Windows entries without
+// a Linux equivalent are omitted (table in the doc); everything the modern list does not name is one click away in the classic menu of the same
+// target ("Mostrar mais opções", the last row). Idempotent; called after explorerStyleFileMenu / explorerStyleFolderMenu (the icon row).
+void styleModernFileList(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks& hooks);
+void styleModernFolderList(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured, const Fm::FilePath& folder, const ModernListHooks& hooks);
+// The 16 px icon of a row of the modern list (the clean set's art when it has the name, otherwise the active set's glyph; never empty for a name of the list).
+QIcon modernRowIcon(const QString& name);
+// "Enter", "Ctrl+Shift+C", "Alt+Enter": what a row shows at the right (native text of the key sequence, as the icon row's tooltips do).
+QString modernShortcutText(const QKeySequence& keys);
+// Submenu chevron (6 x 10 ink) and option mark of the modern list, drawn once per colour into the cache directory (a style sheet needs a file).
+QString modernChevronImage(const QColor& ink);
+QString modernBulletImage(const QColor& ink);
 
 // Gives the entries libfm adds to the background menu of a folder the Windows wording of the language (libfm builds them in English:
 // "Create New", "Sorting", "Show Hidden", ...). The entries it exposes are found by pointer; the items of its sort submenu, which it does not

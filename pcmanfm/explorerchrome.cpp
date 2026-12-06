@@ -1085,14 +1085,22 @@ QString modernContextMenuSheet(bool dark) {
     if(sheet.isEmpty()) {
         const CtxColors& c = ExplorerTokens::contextMenu(dark);
         sheet = QStringLiteral(
-            "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:8px; padding:0px; }"
-            "QMenu::item { min-height:%8px; padding:4px 28px 4px 17px; border-radius:4px; margin:2px %9px; }"   // 17 = the label column: text ink at x 43 with the icon box at 16..31
+            "QMenu { background:%1; color:%2; border:1px solid %3; border-radius:8px; padding:0px; font-size:14px; }"
+            "QMenu::item { min-height:%8px; padding:4px 10px 4px 17px; border-radius:4px; margin:2px %9px; }"   // 17 = the label column: text ink at x 43 with the icon box at 16..31
             "QMenu::icon { margin-left:%10px; }"
             "QMenu::item:selected { background:%4; color:%2; }"
             "QMenu::item:disabled { color:%5; }"
             "QMenu::separator { height:1px; background:%6; margin:4px %7px; }")
             .arg(QLatin1String(c.surface), QLatin1String(c.text), QLatin1String(c.border), QLatin1String(c.rowHover), QLatin1String(c.disabled), QLatin1String(c.divider))
             .arg(ExplorerTokens::kCtxDividerInset).arg(20).arg(ExplorerTokens::kCtxPillMargin).arg(2 * ExplorerTokens::kCtxIconShift);
+        // submenu chevron (6 x 10 ink, 19 px from the right edge) and the option mark of the sort / view submenus
+        const QString chevron = ExplorerContextMenu::modernChevronImage(QColor(dark ? QLatin1String("#bdbdbd") : QLatin1String("#7f7f7f")));
+        const QString bullet = ExplorerContextMenu::modernBulletImage(QColor(QLatin1String(c.text)));
+        if(!chevron.isEmpty()) sheet += QStringLiteral("QMenu::right-arrow { image:url(%1); width:8px; height:10px; margin-right:11px; }").arg(chevron);
+        if(!bullet.isEmpty())
+            sheet += QStringLiteral("QMenu::indicator { width:8px; height:8px; left:5px; }"
+                                    "QMenu::indicator:non-exclusive:checked, QMenu::indicator:exclusive:checked { image:url(%1); }"
+                                    "QMenu::indicator:exclusive:unchecked { image:none; }").arg(bullet);
     }
     return sheet;
 }
@@ -1928,6 +1936,10 @@ ViewFrame* MainWindow::viewFrameForTabBar(TabBar* tabBar) {
         if(frame && frame->getTabBar() == tabBar) return frame;
     }
     return nullptr;
+}
+
+void MainWindow::compressSelectedToZip() {
+    if(auto* page = currentPage()) compressSelectionToZip(this, page->path(), page->selectedFiles());
 }
 
 void MainWindow::updateExplorerSearch() {

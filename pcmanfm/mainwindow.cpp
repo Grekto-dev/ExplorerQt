@@ -19,6 +19,7 @@
 
 #include "explorerfileicon.h"
 #include "mainwindow.h"
+#include "explorercontextmenu.h"
 #include "explorermenudot.h"
 #include "explorerlivewatch.h"
 #include "explorerbreadcrumb.h"
@@ -425,6 +426,10 @@ MainWindow::MainWindow(Fm::FilePath path):
     // in addition to Alt+Return, for convenience
     shortcut = new QShortcut(Qt::ALT | Qt::Key_Enter, this);
     connect(shortcut, &QShortcut::activated, this, &MainWindow::on_actionFileProperties_triggered);
+
+    // "Copiar como caminho" (Windows: Ctrl+Shift+C; the context menu shows the key)
+    shortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_C), this);
+    connect(shortcut, &QShortcut::activated, this, &MainWindow::copySelectedPathsToClipboard);
 
     addViewFrame(path);
     if(splitView_) {
@@ -3022,4 +3027,15 @@ void MainWindow::openFolderAndSelectFiles(const Fm::FilePathList& files, bool in
     }
 }
 
+
+void MainWindow::copySelectedPathsToClipboard() {
+    TabPage* page = currentPage();
+    if(!page) return;
+    QStringList paths;
+    for(const auto& file : page->selectedFiles()) {
+        const Fm::FilePath path = file->path();
+        if(path && path.isNative()) paths << QString::fromUtf8(path.localPath().get());
+    }
+    if(!paths.isEmpty()) QApplication::clipboard()->setText(ExplorerContextMenu::windowsQuotedPaths(paths), QClipboard::Clipboard);
+}
 }
