@@ -9,6 +9,9 @@
 
 #include "explorerfdcore.h"
 
+#include <libfm-qt6/foldermodel.h>
+#include <libfm-qt6/proxyfoldermodel.h>
+
 #include <QAbstractItemView>
 #include <QAction>
 #include <QApplication>
@@ -286,6 +289,31 @@ private Q_SLOTS:
         QVERIFY(st.cacheEntries < 120);
     }
 
+    // ---- another folder: the pictures of the old one go at once, and nothing is asked while the new listing arrives ----
+    void leavingAFolderForgetsItsPicturesAndAsksNothingUntilTheListingIsComplete() {
+        QTemporaryDir one{u"/dev/shm/w70-XXXXXX"_s}, two{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(one.path(), 40);
+        makePictures(two.path(), 40, 100);
+        ExplorerFdParts parts;
+        openAt(parts, one.path(), 5);
+        QTRY_VERIFY_WITH_TIMEOUT(parts.thumbnailStatsForTests().loaded >= 5, 20000);
+        QVERIFY(parts.thumbnailStatsForTests().cacheEntries > 0);
+        parts.setDirectory(two.path());   // synchronously, before the new folder has listed anything
+        const auto st = parts.thumbnailStatsForTests();
+        QCOMPARE(st.cacheEntries, 0);
+        QCOMPARE(st.pending + st.inflight, 0);
+        QTRY_VERIFY_WITH_TIMEOUT(!parts.isLoading() && parts.itemCount() == 40, 20000);
+        QTRY_VERIFY_WITH_TIMEOUT(parts.thumbnailStatsForTests().loaded > st.loaded, 20000);   // and then the new folder's rows get theirs
+        // a view that is paused (the folder is loading) asks for nothing, whatever is painted
+        parts.view()->pauseThumbnails();
+        const int started = parts.thumbnailStatsForTests().started;
+        list(parts)->verticalScrollBar()->setValue(list(parts)->verticalScrollBar()->maximum() / 2);
+        QTest::qWait(300);
+        QCOMPARE(parts.thumbnailStatsForTests().started, started);
+        parts.view()->resumeThumbnails();
+        QTRY_VERIFY_WITH_TIMEOUT(parts.thumbnailStatsForTests().started > started, 20000);
+    }
+
     // ---- (c) the option off: not one request, not one byte of the cache folder, the dialog has no loader at all ----
     void withTheOptionOffNothingIsRequestedOrRead() {
         g_on = false;
@@ -427,6 +455,35 @@ private Q_SLOTS:
 #else
         QSKIP("needs the explorerqt binary");
 #endif
+    }
+
+    // FDTHUMBS_LIBFM=1: what libfm's OWN loader does in the same dialog (the reason the dialog has its own). Not a gate: it prints what was measured, for
+    // docs/fidelity/file-dialog-parts.md section 11. It answers the rows that are painted, and a scroll that jumps over pages is answered page by page.
+    void libfmOwnLoaderFollowsPaintsAndNeverWithdraws_data() {
+        QTest::addColumn<int>("modeIndex");
+        QTest::newRow("details") << 5;
+        QTest::newRow("large icons") << 1;
+    }
+    void libfmOwnLoaderFollowsPaintsAndNeverWithdraws() {
+        if(qEnvironmentVariableIsEmpty("FDTHUMBS_LIBFM")) QSKIP("set FDTHUMBS_LIBFM=1");
+        QFETCH(int, modeIndex);
+        g_on = false;   // no loader of ours
+        QTemporaryDir dir{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(dir.path(), 1500);
+        ExplorerFdParts parts;
+        openAt(parts, dir.path(), modeIndex);
+        Fm::ProxyFolderModel* proxy = parts.view()->model();
+        auto* source = qobject_cast<Fm::FolderModel*>(proxy->sourceModel());
+        QVERIFY(source);
+        QSignalSpy answered(source, &Fm::FolderModel::thumbnailLoaded);
+        proxy->setShowThumbnails(true);
+        QTest::qWait(1500);
+        const int standing = answered.count();
+        const int onScreen = visibleRows(parts).size();
+        QScrollBar* bar = list(parts)->verticalScrollBar();
+        for(int i = 1; i <= 8; ++i) { bar->setValue(i * (bar->maximum() / 9)); QTest::qWait(60); }
+        QTest::qWait(8000);
+        qInfo().noquote() << u"LIBFM mode=%1 rows on screen=%2 answered while standing=%3 answered after a jump scroll of 8 pages=%4 (every page that was painted)"_s.arg(modeIndex).arg(onScreen).arg(standing).arg(answered.count());
     }
 
     // FDTHUMBS_BENCH=1: the numbers of the table in docs/fidelity/file-dialog-parts.md (taskset -c 0, median of 5 interleaved runs)
