@@ -21,6 +21,8 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMenu>
+#include <QMimeData>
+#include <QProcess>
 #include <QTemporaryDir>
 #include <QWidgetAction>
 #include <QContextMenuEvent>
@@ -553,6 +555,105 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(QApplication::clipboard()->text().endsWith(u"caminho.txt"_s), 2000);
     }
 
+    // ---- (e) the rows libfm wired to ITS menu still do their thing ----------------------------------------------------------------
+    // QMenu::removeAction() (what arrange() and the customisation engine do to every row) runs action->disconnect(menu), and libfm's FileMenu /
+    // FolderMenu wire their own rows (Open, Cut, Copy, Paste, Restore, Extract, Select all, Show hidden) to slots of the MENU: a row that was moved
+    // came back with nothing behind it. An action that is a row must still be connected to the slot libfm gave it.
+    static bool wired(QAction* a, QObject* menu, const char* slot) {
+        const QByteArray sig = QByteArray("1") + slot;
+        const QMetaObject::Connection c = QObject::connect(a, SIGNAL(triggered(bool)), menu, sig.constData(), Qt::UniqueConnection);   // invalid exactly when it already exists
+        const bool existed = !c;   // (disconnect() below invalidates the handle)
+        if(c) QObject::disconnect(c);
+        return existed;
+    }
+    void libfmRowsStayWired_data() { QTest::addColumn<QString>("kind"); QTest::addColumn<bool>("classic"); for(const char* k : {"txt", "folder", "multi-txt", "mixed", "zip", "trash-item"}) { QTest::newRow(qPrintable(QString::fromLatin1(k) + u" modern"_s)) << QString::fromLatin1(k) << false; QTest::newRow(qPrintable(QString::fromLatin1(k) + u" classic"_s)) << QString::fromLatin1(k) << true; } }
+    void libfmRowsStayWired() {
+        QFETCH(QString, kind); QFETCH(bool, classic);
+        QApplication::setPalette(lightPalette());
+        if(kind == u"zip"_s && !QFileInfo::exists(dir_.path() + u"/ml-arq.zip"_s)) {
+            QProcess p; QFile f(dir_.path() + u"/ml-arq.txt"_s); f.open(QIODevice::WriteOnly); f.write("x"); f.close();
+            p.setWorkingDirectory(dir_.path()); p.start(u"zip"_s, {u"-q"_s, u"ml-arq.zip"_s, u"ml-arq.txt"_s});
+            if(!p.waitForFinished() || p.exitCode() != 0) QSKIP("no zip tool");
+        }
+        Case c; ECM::FileMenuParts parts;
+        if(kind == u"zip"_s) c.infos = infosFor({u"ml-arq.zip"_s}, {false}, &c.parent);
+        else if(kind == u"txt"_s) c.infos = infosFor({u"relatorio.txt"_s}, {false}, &c.parent);
+        else if(kind == u"folder"_s) c.infos = infosFor({u"Pasta"_s}, {true}, &c.parent);
+        else if(kind == u"multi-txt"_s) c.infos = infosFor({u"a.txt"_s, u"b.txt"_s}, {false, false}, &c.parent);
+        else if(kind == u"mixed"_s) c.infos = infosFor({u"Pasta"_s, u"relatorio.txt"_s}, {true, false}, &c.parent);
+        else c.infos = trashInfos(&c.parent);
+        c.menu = std::make_unique<Fm::FileMenu>(c.infos, c.infos.front(), c.parent);
+        if(std::all_of(c.infos.begin(), c.infos.end(), [](const auto& f) { return f->isDir(); })) {
+            parts.newTab = new QAction(u"Abrir em nova &guia"_s, c.menu.get()); parts.newWindow = new QAction(u"Abrir em nova &janela"_s, c.menu.get());
+            parts.terminal = new QAction(u"Abrir no &Terminal"_s, c.menu.get());
+            c.menu->insertAction(c.menu->separator1(), parts.newTab); c.menu->insertAction(c.menu->separator1(), parts.newWindow); c.menu->insertAction(c.menu->separator1(), parts.terminal);
+        }
+        if(classic) ECM::styleClassicFileMenu(c.menu.get(), parts, true);
+        else { PCManFM::explorerStyleFileMenu(c.menu.get(), QPoint(20, 10)); ECM::styleModernFileList(c.menu.get(), parts, true, hooks()); ECM::customizeModernFileMenu(c.menu.get(), parts); }
+        Fm::FileMenu* m = c.menu.get(); const QList<QAction*> rows = m->actions();
+        const struct { QAction* a; const char* slot; const char* what; } table[] = {
+            {m->openAction(), "onOpenTriggered()", "Open"}, {m->cutAction(), "onCutTriggered()", "Cut"}, {m->copyAction(), "onCopyTriggered()", "Copy"},
+            {m->pasteAction(), "onPasteTriggered()", "Paste"}, {m->unTrashAction(), "onUnTrashTriggered()", "Restore"}};
+        int checked = 0;
+        for(const auto& t : table) {
+            if(!t.a || !rows.contains(t.a)) continue;   // not a row of this menu (in the icon row, or not offered)
+            ++checked;
+            QVERIFY2(wired(t.a, m, t.slot), t.what);
+        }
+        QVERIFY2(checked >= 1, "no libfm row to check");
+        if(const auto* archiver = Fm::Archiver::defaultArchiver(); archiver && kind == u"zip"_s && !classic) {   // the archive rows (found by their object names)
+            QAction* ex = m->findChild<QAction*>(u"explorerLibfmExtractTo"_s, Qt::FindDirectChildrenOnly);
+            QVERIFY2(ex && rows.contains(ex), "Extract all is a row of the archive menu");
+            QVERIFY2(wired(ex, m, "onExtract()"), "Extract all");
+        }
+        m->close();
+    }
+    void libfmFolderRowsStayWired_data() { QTest::addColumn<bool>("classic"); QTest::newRow("modern") << false; QTest::newRow("classic") << true; }
+    void libfmFolderRowsStayWired() {
+        QFETCH(bool, classic);
+        QApplication::setPalette(lightPalette());
+        PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+        w.resize(900, 600); w.show(); QVERIFY(QTest::qWaitForWindowExposed(&w)); QTest::qWait(250);
+        QTRY_VERIFY(w.currentPage() && w.currentPage()->folderView() && w.currentPage()->folderView()->folderInfo());
+        auto* menu = new Fm::FolderMenu(w.currentPage()->folderView()); std::unique_ptr<Fm::FolderMenu> own(menu);
+        QApplication::clipboard()->setMimeData([&] { auto* md = new QMimeData; md->setUrls({QUrl::fromLocalFile(dir_.path() + u"/relatorio.txt"_s)}); return md; }());
+        ECM::FolderMenuParts fp; fp.terminal = new QAction(u"Abrir no &Terminal"_s, menu);
+        const Fm::FilePath here = Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData());
+        if(classic) ECM::styleClassicFolderMenu(menu, fp, true, here);
+        else { PCManFM::explorerStyleFolderMenu(menu, QPoint(20, 10)); ECM::styleModernFolderList(menu, fp, true, here, hooks()); ECM::customizeModernFolderMenu(menu, fp, here); }
+        const QList<QAction*> rows = menu->actions();
+        const struct { QAction* a; const char* slot; const char* what; } table[] = {
+            {menu->pasteAction(), "onPasteActionTriggered()", "Paste"}, {menu->selectAllAction(), "onSelectAllActionTriggered()", "Select all"},
+            {menu->showHiddenAction(), "onShowHiddenActionTriggered(bool)", "Show hidden files"}};
+        int checked = 0;
+        for(const auto& t : table) { if(!t.a || !rows.contains(t.a)) continue; ++checked; QVERIFY2(wired(t.a, menu, t.slot), t.what); }
+        if(classic) QVERIFY2(checked == 3, "the classic list has Paste, Select all and Show hidden files as rows");
+    }
+    // The default application really starts: the click on \"Abrir\" in the real menu of a real window (the fake application of main() logs its arguments)
+    void openRowStartsTheDefaultApplication() {
+        QFile f(dir_.path() + u"/abrir-alvo.txt"_s); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); f.close();
+        QFile::remove(qEnvironmentVariable("CTXLIST_LOG"));
+        QApplication::setPalette(lightPalette());
+        PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+        w.resize(900, 600); w.show(); QVERIFY(QTest::qWaitForWindowExposed(&w)); QTest::qWait(250);
+        QTRY_VERIFY(w.currentPage() && w.currentPage()->folderView() && w.currentPage()->folderView()->folderInfo());
+        auto* view = qobject_cast<PCManFM::View*>(w.currentPage()->folderView()); QVERIFY(view);
+        QModelIndex target;
+        QTRY_VERIFY_WITH_TIMEOUT([&] { auto* m = view->model(); for(int i = 0; m && i < m->rowCount(); ++i) if(m->index(i, 0).data().toString() == u"abrir-alvo.txt"_s) { target = m->index(i, 0); return true; } return false; }(), 4000);
+        view->selectionModel()->setCurrentIndex(target, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        QTest::qWait(300);
+        QTimer::singleShot(700, qApp, [&] {
+            for(QWidget* t : QApplication::topLevelWidgets()) {
+                auto* m = qobject_cast<QMenu*>(t); if(!m || !m->isVisible() || !m->findChild<QAction*>(u"explorerShowMoreOptions"_s)) continue;
+                for(QAction* a : m->actions()) if(!a->isSeparator() && plain(a->text()) == u"Abrir"_s) { QTest::mouseClick(m, Qt::LeftButton, Qt::NoModifier, m->actionGeometry(a).center()); return; }
+            }
+        });
+        const QPoint at = view->childView()->viewport()->mapToGlobal(view->childView()->visualRect(target).center());
+        QContextMenuEvent ev(QContextMenuEvent::Keyboard, view->mapFromGlobal(at), at);
+        QApplication::sendEvent(view, &ev);
+        QTRY_VERIFY_WITH_TIMEOUT([&] { QFile l(qEnvironmentVariable("CTXLIST_LOG")); return l.open(QIODevice::ReadOnly) && l.readAll().contains("abrir-alvo.txt"); }(), 5000);
+    }
+
 };
 
 int main(int argc, char** argv) {
@@ -568,6 +669,18 @@ int main(int argc, char** argv) {
     qputenv("XDG_DATA_HOME", (config.path() + u"/data"_s).toUtf8());
     qputenv("XDG_CACHE_HOME", (config.path() + u"/cache"_s).toUtf8());
     qputenv("XDG_STATE_HOME", (config.path() + u"/state"_s).toUtf8());
+    {   // a fake default application for text/plain: it only writes its arguments to a log (the test of the \"Abrir\" row)
+        const QString cfg = config.path();
+        QDir().mkpath(cfg + u"/data/applications"_s);
+        const QString log = cfg + u"/opened.log"_s;
+        qputenv("CTXLIST_LOG", log.toUtf8());
+        QFile script(cfg + u"/fake-open.sh"_s);
+        if(script.open(QIODevice::WriteOnly)) { script.write(QStringLiteral("#!/bin/sh\necho \"$@\" >> %1\n").arg(log).toUtf8()); script.close(); script.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner); }
+        QFile desktop(cfg + u"/data/applications/ctxlistopen.desktop"_s);
+        if(desktop.open(QIODevice::WriteOnly)) { desktop.write(QStringLiteral("[Desktop Entry]\nType=Application\nName=Ctxlist open\nExec=%1 %F\nMimeType=text/plain;\nTerminal=false\n").arg(cfg + u"/fake-open.sh"_s).toUtf8()); desktop.close(); }
+        QFile mime(cfg + u"/mimeapps.list"_s);
+        if(mime.open(QIODevice::WriteOnly)) { mime.write("[Default Applications]\ntext/plain=ctxlistopen.desktop;\n"); mime.close(); }
+    }
     PCManFM::Application app(argc, argv);
     app.init();
     std::signal(SIGTERM, SIG_DFL);

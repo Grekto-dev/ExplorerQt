@@ -382,6 +382,33 @@ void arrange(QMenu* menu, const QList<QList<QAction*>>& groups) {
     for(QAction* a : old) if(a->isSeparator()) a->deleteLater();
 }
 
+// QMenu::removeAction() runs action->disconnect(menu): libfm's FileMenu / FolderMenu wire their own rows to slots of the MENU, so a row that was
+// taken out and put back (arrange(), the customisation engine) comes back with nothing behind it (Open, Cut, Copy, Paste, Restore, Extract,
+// Select all, Show hidden files did nothing). This gives each of those rows its slot again. Only rows that ARE in the list are touched, and the
+// connection is unique, so a row that kept (or got elsewhere) its connection is not triggered twice. Rename, Delete and Properties are wired to
+// the application's own receivers by View, not to the menu: they are not here.
+void rewireLibfmRows(QMenu* menu) {
+    const auto give = [menu](QAction* a, const char* slot) {
+        if(a && menu->actions().contains(a)) QObject::connect(a, SIGNAL(triggered(bool)), menu, slot, Qt::UniqueConnection);
+    };
+    const auto named = [menu](const char* name) { return menu->findChild<QAction*>(QString::fromLatin1(name), Qt::FindDirectChildrenOnly); };
+    if(auto* files = qobject_cast<Fm::FileMenu*>(menu)) {
+        give(files->openAction(), SLOT(onOpenTriggered()));
+        give(files->cutAction(), SLOT(onCutTriggered()));
+        give(files->copyAction(), SLOT(onCopyTriggered()));
+        give(files->pasteAction(), SLOT(onPasteTriggered()));
+        give(files->unTrashAction(), SLOT(onUnTrashTriggered()));
+        give(named("explorerLibfmExtractTo"), SLOT(onExtract()));
+        give(named("explorerLibfmExtractHere"), SLOT(onExtractHere()));
+        give(named("explorerLibfmCompress"), SLOT(onCompress()));
+    }
+    else if(auto* folder = qobject_cast<Fm::FolderMenu*>(menu)) {
+        give(folder->pasteAction(), SLOT(onPasteActionTriggered()));
+        give(folder->selectAllAction(), SLOT(onSelectAllActionTriggered()));
+        give(folder->showHiddenAction(), SLOT(onShowHiddenActionTriggered(bool)));
+    }
+}
+
 // Windows draws access-key underlines only once the keyboard drives the menu (the reference has none); until then the
 // underline hint is off. Keyboard use (any key press in the menu or its submenus) turns it on; mnemonics always work.
 class MnemonicStyle final : public QProxyStyle {
@@ -1001,6 +1028,7 @@ void styleModernFolderList(Fm::FolderMenu* menu, const FolderMenuParts& parts, b
     QAction* more = showMoreRow(menu, hooks);
     useModernStyle(menu);
     arrange(menu, {{view, menu->sortAction()}, trash ? trashRows + QList<QAction*>{menu->propertiesAction()} : QList<QAction*>{menu->createAction(), menu->propertiesAction()}, {terminal}, {more}});
+    rewireLibfmRows(menu);
 }
 
 void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks* modern) {
@@ -1034,6 +1062,10 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
         else if(!extractHere && extractHereTexts.contains(a->text())) extractHere = a;
         else if(!compress && compressTexts.contains(a->text())) compress = a;
     }
+
+    if(extractTo) extractTo->setObjectName(QStringLiteral("explorerLibfmExtractTo"));   // rewireLibfmRows() finds them by name (their text is changed below)
+    if(extractHere) extractHere->setObjectName(QStringLiteral("explorerLibfmExtractHere"));
+    if(compress) compress->setObjectName(QStringLiteral("explorerLibfmCompress"));
 
     // Everything libfm/View put in the menu that the classic layout does not name goes to the "extras" group.
     const QSet<QAction*> named{menu->openAction(), menu->openWithMenuAction(), menu->createAction(), menu->cutAction(), menu->copyAction(),
@@ -1158,6 +1190,7 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
         fa.openWith = sameMime ? menu->openWithMenuAction() : nullptr;
         if(!sameMime && menu->openWithMenuAction()) menu->openWithMenuAction()->setVisible(false);
         arrangeModernFile(menu, parts, fa, *modern);
+        rewireLibfmRows(menu);
         return;
     }
     // Reference order per type (docs/fidelity/context-menu-reference.md): [Open, new tab, new window, Pin, Edit, Terminal, (Open with)]
@@ -1186,6 +1219,7 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
                              {QStringLiteral("delete"), menu->deleteAction()}, {QStringLiteral("rename"), menu->renameAction()},
                              {QStringLiteral("properties"), menu->propertiesAction()}}, true);
     applyStyle(menu);   // last: the submenus (Open with, Send to, New) exist now and get the same style
+    rewireLibfmRows(menu);
 }
 
 void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured) { styleFileMenuImpl(menu, parts, terminalConfigured, nullptr); }
@@ -1242,6 +1276,7 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
                                {QStringLiteral("selectAll"), menu->selectAllAction()}, {QStringLiteral("showHidden"), menu->showHiddenAction()},
                                {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, folder, true);
     applyStyle(menu);
+    rewireLibfmRows(menu);
 }
 
 void relabelFolderMenu(Fm::FolderMenu* menu) {
@@ -1372,6 +1407,7 @@ void customizeModernFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts) {
                              {QStringLiteral("rename"), menu->renameAction()}, {QStringLiteral("properties"), menu->propertiesAction()}};
     withForeignRowsKept(menu, modernIds, EMC::Surface::Item, [&] { customizeFileMenu(menu, modernIds, false); });   // one table of the standard entries, not two
     keepShowMoreLast(menu);
+    rewireLibfmRows(menu);   // the engine took the rows out and put them back
 }
 
 void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, const Fm::FilePath& folder) {
@@ -1383,6 +1419,7 @@ void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& part
                                {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}};
     withForeignRowsKept(menu, modernIds, EMC::Surface::Background, [&] { customizeFolderMenu(menu, modernIds, folder, false); });
     keepShowMoreLast(menu);
+    rewireLibfmRows(menu);
 }
 
 CustomizationStats customizationStats() { return stats(); }
