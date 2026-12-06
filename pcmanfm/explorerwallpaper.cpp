@@ -83,6 +83,13 @@ Desktop detect(const Environment& environment) {
 namespace { int g_capabilityRuns = 0; }
 int capabilityComputations() { return g_capabilityRuns; }
 
+#ifdef EXPLORER_TEST_HOOKS
+// Test builds only: a mutation run switches the cache off to prove the budget test notices it. The shipped binary never reads this variable.
+bool capabilityCacheOffForTests() { return qEnvironmentVariableIsSet("EXPLORER_NO_CAPABILITY_CACHE"); }
+#else
+constexpr bool capabilityCacheOffForTests() { return false; }
+#endif
+
 Capability capabilityCached() {
     static Capability last;
     static Environment lastEnvironment;
@@ -91,7 +98,7 @@ Capability capabilityCached() {
     const bool armed = g_seams.environmentSet || g_seams.schemasSet || !g_seams.programDirectory.isEmpty();
     const Environment now = environmentOfProcess();
     if(!armed && have && age.isValid() && age.elapsed() < 20000 && now.currentDesktop == lastEnvironment.currentDesktop && now.session == lastEnvironment.session
-       && !qEnvironmentVariableIsSet("EXPLORER_NO_CAPABILITY_CACHE")) return last;
+       && !capabilityCacheOffForTests()) return last;
     const Capability c = capability();
     if(!armed) { last = c; lastEnvironment = now; age.start(); have = true; }
     return c;

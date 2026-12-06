@@ -236,6 +236,12 @@ QMenu* buildSendTo(QMenu* parent, const Fm::FileInfoList& files, bool* hasCompre
 // Asking GIO parses the editor's .desktop file every time; the answer only changes when the application databases or mimeapps.list change
 // (GAppInfoMonitor), so it is kept until then. One count per process for the cost test.
 int g_editorLookups = 0;
+#ifdef EXPLORER_TEST_HOOKS
+// Test builds only: a mutation run switches a cache off to prove the budget test notices it. The shipped binary never reads these variables.
+static bool cacheOffForTests(const char* variable) { return qEnvironmentVariableIsSet(variable); }
+#else
+static constexpr bool cacheOffForTests(const char*) { return false; }
+#endif
 QString defaultTextEditorName() {
     static QString name;
     static bool valid = false;
@@ -244,7 +250,7 @@ QString defaultTextEditorName() {
         watching = true;
         g_signal_connect(g_app_info_monitor_get(), "changed", G_CALLBACK(+[](GAppInfoMonitor*, gpointer) { valid = false; }), nullptr);
     }
-    if(valid && !qEnvironmentVariableIsSet("EXPLORER_NO_EDITOR_CACHE")) return name;
+    if(valid && !cacheOffForTests("EXPLORER_NO_EDITOR_CACHE")) return name;
     ++g_editorLookups;
     GAppInfo* app = g_app_info_get_default_for_type("text/plain", FALSE);
     if(!app) name = QString();
@@ -969,7 +975,7 @@ QIcon modernRowIcon(const QString& name) {
         const QString path = ExplorerIcons::redrawnArtPath(name, dark);
         if(!path.isEmpty()) icon = QIcon(path);
     }
-    if(!icon.isNull() && !qEnvironmentVariableIsSet("EXPLORER_NO_ICON_CACHE")) cache.insert(key, icon);
+    if(!icon.isNull() && !cacheOffForTests("EXPLORER_NO_ICON_CACHE")) cache.insert(key, icon);
     return icon;
 }
 
