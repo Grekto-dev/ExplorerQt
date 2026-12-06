@@ -11,6 +11,8 @@
 #include "explorercontextmenu.h"
 #include "exploreranimation.h"
 #include "explorerimagerotate.h"
+#include "explorermenuconfig.h"
+#include "explorermenustore.h"
 #include "explorerwallpaper.h"
 #include <QtTest>
 #include <csignal>
@@ -652,6 +654,49 @@ private Q_SLOTS:
         QContextMenuEvent ev(QContextMenuEvent::Keyboard, view->mapFromGlobal(at), at);
         QApplication::sendEvent(view, &ev);
         QTRY_VERIFY_WITH_TIMEOUT([&] { QFile l(qEnvironmentVariable("CTXLIST_LOG")); return l.open(QIODevice::ReadOnly) && l.readAll().contains("abrir-alvo.txt"); }(), 5000);
+    }
+
+    // The rows the application made itself (Copy as path, the editor, Pin...) are connected to the ACTION, not to the menu: the customisation engine
+    // takes every row out and puts it back, and QMenu::removeAction() would cut a connection whose receiver is the menu. Real menu, customised order.
+    void customisedMenuKeepsTheRowsAlive() {
+        namespace EMC = PCManFM::ExplorerMenuConfig;
+        EMC::Config cfg = EMC::defaultConfig();
+        QVERIFY(cfg.item.size() > 3);
+        cfg.item.move(0, 2); cfg.item.move(cfg.item.size() - 1, 0);   // another order: the engine rebuilds the list
+        QString error; QVERIFY2(PCManFM::ExplorerMenuStore::setCurrent(cfg, &error), qPrintable(error));
+        const auto restore = qScopeGuard([] { PCManFM::ExplorerMenuStore::setCurrent(EMC::defaultConfig()); });
+        QFile f(dir_.path() + u"/custom-alvo.txt"_s); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); f.close();
+        QFile::remove(qEnvironmentVariable("CTXLIST_LOG"));
+        QApplication::setPalette(lightPalette());
+        PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+        w.resize(900, 600); w.show(); QVERIFY(QTest::qWaitForWindowExposed(&w)); QTest::qWait(250);
+        QTRY_VERIFY(w.currentPage() && w.currentPage()->folderView() && w.currentPage()->folderView()->folderInfo());
+        auto* view = qobject_cast<PCManFM::View*>(w.currentPage()->folderView()); QVERIFY(view);
+        QModelIndex target;
+        QTRY_VERIFY_WITH_TIMEOUT([&] { auto* m = view->model(); for(int i = 0; m && i < m->rowCount(); ++i) if(m->index(i, 0).data().toString() == u"custom-alvo.txt"_s) { target = m->index(i, 0); return true; } return false; }(), 4000);
+        const QPoint at = view->childView()->viewport()->mapToGlobal(view->childView()->visualRect(target).center());
+        const auto clickRow = [&](const QString& label) {
+            view->selectionModel()->setCurrentIndex(target, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+            QTest::qWait(300);
+            bool found = false;
+            QTimer::singleShot(700, qApp, [&] {
+                for(QWidget* t : QApplication::topLevelWidgets()) {
+                    auto* m = qobject_cast<QMenu*>(t); if(!m || !m->isVisible() || !m->findChild<QAction*>(u"explorerShowMoreOptions"_s)) continue;
+                    for(QAction* a : m->actions()) if(!a->isSeparator() && plain(a->text()) == label) { found = true; QTest::mouseClick(m, Qt::LeftButton, Qt::NoModifier, m->actionGeometry(a).center()); return; }
+                    m->close();
+                }
+            });
+            QContextMenuEvent ev(QContextMenuEvent::Keyboard, view->mapFromGlobal(at), at);
+            QApplication::sendEvent(view, &ev);
+            return found;
+        };
+        QApplication::clipboard()->clear();
+        QVERIFY(clickRow(u"Copiar como caminho"_s));
+        QCOMPARE(QApplication::clipboard()->text(), u"\"%1/custom-alvo.txt\""_s.arg(dir_.path()));
+        if(textEditorConfigured()) {
+            QVERIFY(clickRow(u"Editar no editor de texto"_s));
+            QTRY_VERIFY_WITH_TIMEOUT([&] { QFile l(qEnvironmentVariable("CTXLIST_LOG")); return l.open(QIODevice::ReadOnly) && l.readAll().contains("custom-alvo.txt"); }(), 5000);
+        }
     }
 
 };

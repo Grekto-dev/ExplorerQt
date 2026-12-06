@@ -106,9 +106,11 @@ void relabel(QAction* a, const QString& text, bool keepIcon = false) {
     if(!keepIcon) a->setIcon(QIcon());   // the reference only shows icons on Terminal (and Defender, which does not exist here)
 }
 
-QAction* makeAction(QMenu* parent, const QString& text, QObject* context, std::function<void()> fn) {
+// The connection's context is the ACTION, never the menu: QMenu::removeAction() (the arrangement of the list, the customisation engine) runs
+// action->disconnect(menu), which would take away every connection whose receiver is the menu and leave the row dead.
+QAction* makeAction(QMenu* parent, const QString& text, std::function<void()> fn) {
     auto* a = new QAction(text, parent);
-    QObject::connect(a, &QAction::triggered, context ? context : parent, std::move(fn));
+    QObject::connect(a, &QAction::triggered, a, std::move(fn));
     return a;
 }
 
@@ -172,16 +174,16 @@ void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, c
     const auto addTarget = [&](const Target& t) {
         const QString label = QString(t.label).replace(QLatin1Char('&'), QStringLiteral("&&"));
         if(t.shortcut)
-            sub->addAction(makeAction(sub, label, sub, [files, dir = t.dir, dialogParent] { createShortcuts(dialogParent(), files, dir); }));
+            sub->addAction(makeAction(sub, label, [files, dir = t.dir, dialogParent] { createShortcuts(dialogParent(), files, dir); }));
         else
-            sub->addAction(makeAction(sub, label, sub, [sources, dir = t.dir, dialogParent] {
+            sub->addAction(makeAction(sub, label, [sources, dir = t.dir, dialogParent] {
                 Fm::FileOperation::copyFiles(sources, Fm::FilePath::fromLocalPath(dir.toUtf8().constData()), dialogParent());
             }));
     };
     for(const auto& t : targets) addTarget(t);
     // "Pasta compactada": the system archiver's own create-archive command (libfm Archiver), same as the libfm "Compress" entry.
     if(compress) {
-        auto* a = makeAction(sub, QObject::tr("Pasta compactada"), sub, [sources] {
+        auto* a = makeAction(sub, QObject::tr("Pasta compactada"), [sources] {
             if(auto* archiver = Fm::Archiver::defaultArchiver()) archiver->createArchive(nullptr, sources);
         });
         a->setObjectName(QStringLiteral("explorerSendToCompress"));
@@ -1105,12 +1107,12 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     QAction* newWindow = parts.newWindow;
     QAction* terminal = parts.terminal;
     if(mixed && !trash) {
-        newWindow = makeAction(menu, QObject::tr("Abrir em nova &janela"), menu, [dirs] {
+        newWindow = makeAction(menu, QObject::tr("Abrir em nova &janela"), [dirs] {
             if(auto* app = qobject_cast<Application*>(QCoreApplication::instance())) app->openFolders(dirs);
         });
         newWindow->setObjectName(QStringLiteral("explorerClassicNewWindow"));
         if(terminalConfigured) {
-            terminal = makeAction(menu, QObject::tr("Abrir no &Terminal"), menu, [dirs] {
+            terminal = makeAction(menu, QObject::tr("Abrir no &Terminal"), [dirs] {
                 if(auto* app = qobject_cast<Application*>(QCoreApplication::instance()))
                     for(const auto& d : dirs) app->openFolderInTerminal(d->path());
             });
@@ -1126,7 +1128,7 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     if(!dirs.empty() && !trash && (allDirs || mixed)) {
         const Fm::FilePath first = dirs.front()->path();
         const bool pinned = pinnedIn(*Fm::Bookmarks::globalInstance(), first);
-        pin = makeAction(menu, pinned && dirs.size() == 1 ? QObject::tr("De&safixar do Acesso rápido") : QObject::tr("&Fixar no Acesso rápido"), menu, [dirs] {
+        pin = makeAction(menu, pinned && dirs.size() == 1 ? QObject::tr("De&safixar do Acesso rápido") : QObject::tr("&Fixar no Acesso rápido"), [dirs] {
             auto bookmarks = Fm::Bookmarks::globalInstance();
             for(const auto& f : dirs) {
                 const auto& path = f->path();
@@ -1147,14 +1149,14 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     if(!trash && !plainFiles.empty() && !defaultTextEditorName().isEmpty()) {
         QStringList paths;
         for(const auto& f : plainFiles) paths << nativePath(f->path());
-        editor = makeAction(menu, QObject::tr("Editar no e&ditor de texto"), menu, [paths] { launchInTextEditor(paths); });
+        editor = makeAction(menu, QObject::tr("Editar no e&ditor de texto"), [paths] { launchInTextEditor(paths); });
         editor->setIcon(QIcon::fromTheme(QStringLiteral("accessories-text-editor")));
         editor->setObjectName(QStringLiteral("explorerClassicEditor"));
         editor->setToolTip(QObject::tr("Abre no editor de texto padrão: %1").arg(defaultTextEditorName()));
     }
     QAction* copyPath = nullptr;
     if(!trash && allNative) {
-        copyPath = makeAction(menu, QObject::tr("Copiar como &caminho"), menu, [files] {
+        copyPath = makeAction(menu, QObject::tr("Copiar como &caminho"), [files] {
             QStringList paths;
             for(const auto& f : files) paths << nativePath(f->path());
             QApplication::clipboard()->setText(windowsQuotedPaths(paths), QClipboard::Clipboard);
@@ -1174,7 +1176,7 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     else if(compress) compress->setVisible(false);       // lives in Send to > Compressed folder now
     QAction* shortcut = nullptr;
     if(!trash && allNative) {
-        shortcut = makeAction(menu, QObject::tr("Criar atal&ho"), menu, [files, menu] { createShortcuts(menu->parentWidget(), files); });
+        shortcut = makeAction(menu, QObject::tr("Criar atal&ho"), [files, menu] { createShortcuts(menu->parentWidget(), files); });
         shortcut->setObjectName(QStringLiteral("explorerClassicShortcut"));
         bool writable = true;
         for(const auto& f : files) writable = writable && QFileInfo(QFileInfo(nativePath(f->path())).absolutePath()).isWritable();
@@ -1258,7 +1260,7 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
     }
     QAction* refresh = nullptr;
     if(parts.refresh) {
-        refresh = makeAction(menu, QObject::tr("&Atualizar"), menu, parts.refresh);
+        refresh = makeAction(menu, QObject::tr("&Atualizar"), parts.refresh);
         refresh->setObjectName(QStringLiteral("explorerClassicRefresh"));
     }
     // Reference order: View, Sort by, [Group by*], Refresh | [Customize*] | Paste, Open in Terminal | [Give access to*] |
