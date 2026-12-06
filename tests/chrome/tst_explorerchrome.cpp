@@ -1497,7 +1497,11 @@ private Q_SLOTS:
             Fm::FileMenu menu(infos, infos.front(), parent);
             PCManFM::explorerStyleFileMenu(&menu, QPoint(50, 50));
             menu.popup(w->mapToGlobal(QPoint(100, 150))); QTest::qWaitForWindowExposed(&menu); QTest::qWait(150);
-            QVERIFY(menu.minimumWidth() >= 300);
+            // The menu has no constant minimum width any more (09551ef1: the width follows the widest label like on the reference); what it must never be is
+            // narrower than its own icon row. This fixture has 4 cells (no Share), the 5-cell txt menu is pinned to 339 by tst_ctxiconrow (VM: txt 339, folder 307).
+            auto* row = menu.findChild<QWidget*>(QStringLiteral("explorerMenuActionBar")); QVERIFY(row);
+            QVERIFY2(menu.minimumWidth() >= row->sizeHint().width() + 2 && menu.width() >= row->sizeHint().width() + 2 && row->width() >= row->sizeHint().width(),
+                     qPrintable(QStringLiteral("menu %1 (min %2), row %3 (wants %4)").arg(menu.width()).arg(menu.minimumWidth()).arg(row->width()).arg(row->sizeHint().width())));
             auto* copy = menu.findChild<QToolButton*>(QStringLiteral("menuCopy")); QVERIFY(copy);
             menu.copyAction()->setEnabled(true);
             QTest::mouseMove(&menu, QPoint(menu.width() - 3, menu.height() - 3)); QTest::qWait(60);   // pointer away from the buttons (no stale hover)

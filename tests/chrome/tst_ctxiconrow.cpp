@@ -640,6 +640,80 @@ private Q_SLOTS:
         menu.close();
     }
 
+    // 09551ef1 removed the constant 339 minimum width: the menu is as wide as its widest label, but never narrower than its own icon row. Measured on the
+    // VM (context-menu-modern-list.md 4): txt 339 (5 cells = 65+65+65+76+66 + borders), folder 307 (4 cells), background 277. For 5, 4, 2 and 1 cells, and for
+    // long German-like labels, the row must fit entirely (no clipped cell) and the menu's minimum width must cover it.
+    void theMenuIsNeverNarrowerThanItsIconRow_data() {
+        QTest::addColumn<QString>("kind"); QTest::addColumn<bool>("longLabels"); QTest::addColumn<int>("cells");
+        QTest::newRow("file, 5 cells") << u"file"_s << false << 5;
+        QTest::newRow("file, 5 cells, long labels") << u"file"_s << true << 5;
+        QTest::newRow("folder, 4 cells") << u"folder"_s << false << 4;
+        QTest::newRow("folder, 4 cells, long labels") << u"folder"_s << true << 4;
+        QTest::newRow("two files, 5 cells") << u"files"_s << false << 5;
+        QTest::newRow("item of the Lixeira, 2 cells") << u"trash"_s << false << 2;
+        QTest::newRow("background with files on the clipboard, 1 cell") << u"background"_s << false << 1;
+        QTest::newRow("read-only folder, 1 cell") << u"readonly-folder"_s << false << 1;
+        QTest::newRow("read-only file, 2 cells") << u"readonly-file"_s << false << 2;
+    }
+    void theMenuIsNeverNarrowerThanItsIconRow() {
+        QFETCH(QString, kind); QFETCH(bool, longLabels); QFETCH(int, cells);
+        if(kind.startsWith(u"readonly") && geteuid() == 0) QSKIP("root can write everywhere");
+        struct Longer : QTranslator {
+            QString translate(const char* context, const char* source, const char*, int) const override {
+                if(qstrcmp(context, "QObject") != 0) return QString();
+                static const QHash<QByteArray, QString> m{{"Recortar", u"Ausschneiden"_s}, {"Copiar", u"Kopieren und einfügen"_s}, {"Renomear", u"Umbenennen"_s}, {"Compartilhar", u"Поделиться ссылкой"_s}, {"Excluir", u"Eliminar archivo"_s}};
+                return m.value(QByteArray(source));
+            }
+            bool isEmpty() const override { return false; }
+        } longer;
+        if(longLabels) QApplication::installTranslator(&longer);
+        const auto remove = qScopeGuard([&] { QApplication::removeTranslator(&longer); });
+        QApplication::setPalette(lightPalette());
+        std::unique_ptr<PCManFM::MainWindow> w;
+        const QString ro = dir_.path() + u"/ro-width"_s;
+        const auto restore = qScopeGuard([&] { QFile::setPermissions(ro, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner); });
+        Fm::FilePath parent; Fm::FileInfoList infos;
+        if(kind == u"background"_s) {
+            setClipboardFiles(true);
+            w = std::make_unique<PCManFM::MainWindow>(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+            Fm::FolderMenu m(w->currentPage()->folderView());
+            PCManFM::explorerStyleFolderMenu(&m, QPoint(20, 10)); show(m, QPoint(20, 10));
+            QWidget* row = barOf(m); QVERIFY(row);
+            QCOMPARE(barNames(m).size(), cells);
+            QVERIFY2(m.minimumWidth() >= row->sizeHint().width() + 2 && m.width() >= row->sizeHint().width() + 2 && row->width() >= row->sizeHint().width(), qPrintable(u"menu %1 (min %2), row %3 (wants %4)"_s.arg(m.width()).arg(m.minimumWidth()).arg(row->width()).arg(row->sizeHint().width())));
+            m.close(); return;
+        }
+        if(kind.startsWith(u"readonly")) {
+            QDir().mkpath(ro + u"/Pasta"_s); { QFile f(ro + u"/arquivo.txt"_s); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
+            QFile::setPermissions(ro, QFileDevice::ReadOwner | QFileDevice::ExeOwner);
+            const Fm::FilePath path = Fm::FilePath::fromLocalPath((ro + (kind == u"readonly-folder"_s ? u"/Pasta"_s : u"/arquivo.txt"_s)).toUtf8().constData());
+            GFileInfo* gi = g_file_query_info(path.gfile().get(), "*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+            infos.push_back(std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path, path.parent())); parent = path.parent();
+        } else if(kind == u"trash"_s) infos = trashInfos(&parent);
+        else if(kind == u"folder"_s) infos = infosFor({u"Pasta"_s}, {true}, &parent);
+        else if(kind == u"files"_s) infos = infosFor({u"a.txt"_s, u"b.txt"_s}, {false, false}, &parent);
+        else infos = infosFor({u"relatorio.txt"_s}, {false}, &parent);
+        Fm::FileMenu fm(infos, infos.front(), parent);
+        PCManFM::explorerStyleFileMenu(&fm, QPoint(20, 10));
+        show(fm, QPoint(20, 10));
+        QWidget* row = barOf(fm); QVERIFY(row);
+        const QStringList names = barNames(fm);
+        QCOMPARE(names.size(), cells);
+        const int want = row->sizeHint().width();
+        QVERIFY2(fm.minimumWidth() >= want + 2, qPrintable(u"minimum width %1 < row %2 + 2"_s.arg(fm.minimumWidth()).arg(want)));
+        QVERIFY2(fm.width() >= want + 2 && row->width() >= want, qPrintable(u"menu %1, row %2 (wants %3)"_s.arg(fm.width()).arg(row->width()).arg(want)));
+        // no cell is cut by the menu's right border, and every label fits its cell
+        for(const QString& n : names) {
+            QToolButton* b = button(fm, n); QVERIFY(b);
+            QVERIFY2(b->mapTo(&fm, QPoint(b->width() - 1, 0)).x() < fm.width() - 1, qPrintable(n + u" reaches the right border"_s));
+            QFont f = b->font(); f.setPixelSize(PCManFM::ExplorerTokens::kCtxLabelPx);
+            QVERIFY2(QFontMetrics(f).horizontalAdvance(b->text()) <= b->width() - 2, qPrintable(n + u" label does not fit its cell"_s));
+        }
+        // the measured menus: the 5-cell file menu is 339 wide whatever the list says (VM txt 339); pt-BR labels only
+        if(cells == 5 && !longLabels) QVERIFY2(qAbs(fm.width() - 339) <= 2, qPrintable(u"5-cell menu is %1 wide (VM 339)"_s.arg(fm.width())));
+        fm.close();
+    }
+
     // Colar of the row really pastes: into the folder under the pointer (file menu of one folder) and into the folder itself (background menu).
     void colarPastesIntoTheFolderAndTheBackground_data() { QTest::addColumn<bool>("cut"); QTest::addColumn<bool>("background"); QTest::newRow("copy-folder") << false << false; QTest::newRow("cut-folder") << true << false; QTest::newRow("copy-background") << false << true; }
     void colarPastesIntoTheFolderAndTheBackground() {
