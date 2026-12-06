@@ -390,6 +390,23 @@ private Q_SLOTS:
         QVERIFY2(qAbs(menu.width() - want) <= tolerance, qPrintable(u"%1 menu is %2 wide, measured %3"_s.arg(kind).arg(menu.width()).arg(want)));
         menu.close();
     }
+    // Mirrored layout (Arabic, Hebrew): the shortcut column is on the LEFT with the same 17 px of air (it touched the edge: x 0) and the chevron too.
+    void mirroredShortcutKeepsItsAirOnTheLeft() {
+        QApplication::setLayoutDirection(Qt::RightToLeft);
+        struct Restore { ~Restore() { QApplication::setLayoutDirection(Qt::LeftToRight); } } restore;
+        Case c; build(c, u"txt"_s, false); QMenu& menu = *c.shown(); show(menu); park(menu);
+        QCOMPARE(menu.layoutDirection(), Qt::RightToLeft);
+        const QImage im = grabOf(menu);
+        const QColor surface = im.pixelColor(menu.width() - 12, 200);
+        const QList<Row> rows = rowsOf(menu);
+        const Row* copyPath = nullptr; for(const Row& r : rows) if(r.label == u"Copiar como caminho"_s) copyPath = &r;
+        QVERIFY(copyPath);
+        const QRect cell = menu.actionGeometry(copyPath->action);
+        int first = -1;
+        for(int x = 2; x < menu.width() / 2 - 20 && first < 0; ++x) for(int y = cell.top() + 6; y < cell.bottom() - 4; ++y) if(!near(im.pixelColor(x, y), surface, 40)) { first = x; break; }
+        QVERIFY2(first >= 0 && qAbs(first - 17) <= 3, qPrintable(u"the shortcut's ink starts at x %1 (want 17 +-3)"_s.arg(first)));
+        menu.close();
+    }
     void columnsOfTheTextAndTheShortcutAreWhereTheyAreMeasured_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
     void columnsOfTheTextAndTheShortcutAreWhereTheyAreMeasured() {
         QFETCH(bool, dark);

@@ -835,7 +835,9 @@ protected:
             if(sc.isEmpty() || !a->isVisible() || a->isSeparator()) continue;
             const QRect cell = menu_->actionGeometry(a);
             p.setPen(QColor(QLatin1String(a->isEnabled() ? c.shortcut : c.disabled)));
-            p.drawText(QRect(0, cell.top(), width() - kShortcutRight, cell.height()), Qt::AlignRight | Qt::AlignVCenter | Qt::TextSingleLine, sc);
+            // mirrored (Arabic, Hebrew): the shortcut sits at the LEFT edge, with the same 17 px of air (AlignRight is the trailing side: the left one there)
+            const bool rtl = layoutDirection() == Qt::RightToLeft;
+            p.drawText(QRect(rtl ? kShortcutRight : 0, cell.top(), width() - kShortcutRight, cell.height()), Qt::AlignRight | Qt::AlignVCenter | Qt::TextSingleLine, sc);
         }
     }
 private:
