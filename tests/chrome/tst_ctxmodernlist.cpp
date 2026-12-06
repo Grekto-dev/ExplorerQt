@@ -23,6 +23,8 @@
 #include <QMenu>
 #include <QTemporaryDir>
 #include <QWidgetAction>
+#include <QContextMenuEvent>
+#include <QItemSelectionModel>
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermenu.h>
 #include <libfm-qt6/core/archiver.h>
@@ -59,7 +61,7 @@ QList<Row> rowsOf(QMenu& menu) {
         if(!a->isVisible() || qobject_cast<QWidgetAction*>(a)) continue;
         Row r; r.action = a; r.separator = a->isSeparator();
         if(!r.separator) {
-            r.label = plain(a->text()); r.shortcut = a->text().section(QLatin1Char('\t'), 1);
+            r.label = plain(a->text()); r.shortcut = a->property("explorerShortcut").toString();
             r.submenu = a->menu() != nullptr; r.enabled = a->isEnabled();
             if(!a->icon().isNull()) {
                 const QImage im = a->icon().pixmap(16, 16).toImage().convertToFormat(QImage::Format_ARGB32);
@@ -206,6 +208,7 @@ private Q_SLOTS:
         QFETCH(QString, kind); QFETCH(bool, dark);
         Case c; build(c, kind, dark); QMenu& menu = *c.shown(); show(menu);
         const QList<Row> rows = rowsOf(menu);
+        if(const QString shots = qEnvironmentVariable("CTXLIST_SHOTS"); !shots.isEmpty()) { QDir().mkpath(shots); park(menu); grabOf(menu).save(shots + u"/%1-%2.png"_s.arg(kind, dark ? u"dark"_s : u"light"_s)); }
         QCOMPARE(groupsOf(rows), expectedGroups(kind));
         QVERIFY2(!rows.isEmpty() && !rows.last().separator && rows.last().label == u"Mostrar mais opções"_s, "the last row is the bridge to the classic menu");
         for(int i = 1; i < rows.size(); ++i) QVERIFY2(!(rows[i].separator && rows[i - 1].separator), "no empty group");
@@ -247,6 +250,8 @@ private Q_SLOTS:
         const bool iconRow = targets_[kind].toObject()[u"icon_row"_s].toBool() && menu.findChild<QWidget*>(u"explorerMenuActionBar"_s) != nullptr;
         // 1 border + (58 icon row + 1 divider + 3 air | 3 air) + 32 per row + 9 per separator + 3 air + 1 border
         const int want = 1 + (iconRow ? 62 : 3) + 32 * n + 9 * seps + 3 + 1;
+        const int room = QGuiApplication::primaryScreen()->availableGeometry().height();
+        if(want > room) { QVERIFY2(menu.height() <= room, "a menu taller than the screen is clamped to it"); menu.close(); return; }   // the small offscreen screens of the DPR entries
         QCOMPARE(menu.height(), want);
         for(const Row& r : rows) if(!r.separator) QCOMPARE(menu.actionGeometry(r.action).height(), 32);
         menu.close();
@@ -256,6 +261,7 @@ private Q_SLOTS:
         QFETCH(bool, dark);
         Case c; build(c, u"txt"_s, dark); QMenu& menu = *c.shown(); show(menu); park(menu);
         const QImage im = grabOf(menu);
+        QVERIFY2(qAbs(menu.width() - targets_[u"txt"_s].toObject()[u"size"_s].toArray()[0].toInt()) <= 2, qPrintable(u"txt menu is %1 wide"_s.arg(menu.width())));   // 339: the widest row (label + 77 px + shortcut + 17 px) decides
         const QColor surface = im.pixelColor(menu.width() - 12, 200);
         const QList<Row> rows = rowsOf(menu);
         const auto inkX = [&](const QRect& cell, int x0, int x1) { int lo = -1, hi = -1; for(int x = x0; x < x1; ++x) for(int y = cell.top() + 6; y < cell.bottom() - 4; ++y) if(!near(im.pixelColor(x, y), surface, 40)) { if(lo < 0) lo = x; hi = x; } return QPair<int, int>(lo, hi); };
@@ -268,6 +274,11 @@ private Q_SLOTS:
         const auto text = inkX(cell, 38, 200); QVERIFY2(qAbs(text.first - 43) <= 2, qPrintable(u"text ink starts at %1"_s.arg(text.first)));
         // the shortcut: right ink edge 17 px from the box's right edge (x 322 of 339), colour = the measured shortcut colour
         const auto sc = inkX(cell, menu.width() / 2 + 20, menu.width() - 2);
+        {   // the shortcut is its own colour (#cfcfcf / #5f5f5f), not the label's
+            const QColor want(dark ? u"#cfcfcf"_s : u"#5f5f5f"_s); int best = 255 * 3 + 1;
+            for(int y = cell.top() + 6; y < cell.bottom() - 4; ++y) for(int x = sc.first; x <= sc.second; ++x) { const QColor c = im.pixelColor(x, y); best = qMin(best, qAbs(c.red() - want.red()) + qAbs(c.green() - want.green()) + qAbs(c.blue() - want.blue())); }
+            QVERIFY2(best <= 12, qPrintable(u"closest shortcut pixel is %1 away from %2"_s.arg(best).arg(want.name())));
+        }
         QVERIFY2(qAbs((menu.width() - 1 - sc.second) - 17) <= 3, qPrintable(u"shortcut ink ends at %1 of %2"_s.arg(sc.second).arg(menu.width())));
         // the chevron of a submenu row: ink 6 x 10 at about 19 px from the right edge
         const Row* with = nullptr; for(const Row& r : rows) if(r.submenu) { with = &r; break; }
@@ -319,6 +330,53 @@ private Q_SLOTS:
             classic->close();
             QTRY_VERIFY(!classic->isVisible());
         }
+    }
+
+    // The whole path of a right click on a file in a real window: View::prepareFileMenu -> the modern list -> "Mostrar mais opções" -> the classic menu.
+    // The key event enters libfm's blocking exec(); a timer reads the open menu, presses the bridge row and the menu closes by itself.
+    void theRealViewShowsTheModernListThenTheClassicMenuAtThePoint_data() { QTest::addColumn<bool>("classicSetting"); QTest::newRow("modern (default)") << false; QTest::newRow("classic setting on") << true; }
+    void theRealViewShowsTheModernListThenTheClassicMenuAtThePoint() {
+        QFETCH(bool, classicSetting);
+        auto* app = qobject_cast<PCManFM::Application*>(QCoreApplication::instance());
+        const bool before = app->settings().classicContextMenu();
+        const auto restore = qScopeGuard([&] { app->settings().setClassicContextMenu(before); });
+        app->settings().setClassicContextMenu(classicSetting);
+        QApplication::setPalette(lightPalette());
+        QFile f(dir_.path() + u"/e2e-alvo.txt"_s); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); f.close();
+        PCManFM::MainWindow w(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+        w.resize(900, 600); w.show(); QVERIFY(QTest::qWaitForWindowExposed(&w)); QTest::qWait(250);
+        QTRY_VERIFY(w.currentPage() && w.currentPage()->folderView() && w.currentPage()->folderView()->folderInfo());
+        auto* view = qobject_cast<PCManFM::View*>(w.currentPage()->folderView()); QVERIFY(view);
+        QModelIndex target;
+        QTRY_VERIFY_WITH_TIMEOUT([&] { auto* m = view->model(); for(int i = 0; m && i < m->rowCount(); ++i) if(m->index(i, 0).data().toString() == u"e2e-alvo.txt"_s) { target = m->index(i, 0); return true; } return false; }(), 4000);
+        view->selectionModel()->setCurrentIndex(target, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        QTest::qWait(300);
+        QStringList opened; QPoint cursor; bool viaBridge = false;
+        QTimer::singleShot(700, qApp, [&] {
+            for(QWidget* t : QApplication::topLevelWidgets()) {
+                auto* m = qobject_cast<QMenu*>(t); if(!m || !m->isVisible() || m->objectName() == u"explorerSendToMenu"_s) continue;
+                for(const Row& r : rowsOf(*m)) if(!r.separator) opened << r.label;
+                cursor = QCursor::pos();
+                if(QAction* more = m->findChild<QAction*>(u"explorerShowMoreOptions"_s)) { viaBridge = true; more->trigger(); }
+                m->close();
+                return;
+            }
+        });
+        QContextMenuEvent ev(QContextMenuEvent::Keyboard, view->mapFromGlobal(view->childView()->viewport()->mapToGlobal(view->childView()->visualRect(target).center())), view->childView()->viewport()->mapToGlobal(view->childView()->visualRect(target).center()));
+        QApplication::sendEvent(view, &ev);   // returns once the (modern or classic) menu is closed
+        QVERIFY2(!opened.isEmpty(), "a context menu must have been open");
+        if(classicSetting) {   // the setting still wins: the classic list at once, no bridge
+            QVERIFY(!viaBridge); QVERIFY2(opened.contains(u"Recortar"_s) && opened.contains(u"Abrir"_s), qPrintable(opened.join(u'|')));
+            return;
+        }
+        QVERIFY2(viaBridge, qPrintable(opened.join(u'|')));
+        QVERIFY2(opened.contains(u"Mostrar mais opções"_s) && opened.contains(u"Copiar como caminho"_s) && opened.contains(u"Propriedades"_s) && !opened.contains(u"Recortar"_s), qPrintable(opened.join(u'|')));
+        QMenu* classic = nullptr;
+        QTRY_VERIFY_WITH_TIMEOUT((classic = [] { for(QWidget* t : QApplication::topLevelWidgets()) if(t->isVisible() && t->objectName() == u"explorerClassicMenu"_s) return qobject_cast<QMenu*>(t); return static_cast<QMenu*>(nullptr); }()) != nullptr, 3000);
+        QStringList labels; for(const Row& r : rowsOf(*classic)) if(!r.separator) labels << r.label;
+        QVERIFY2(labels.contains(u"Recortar"_s) && labels.contains(u"Abrir"_s) && labels.contains(u"Excluir"_s) && !labels.contains(u"Mostrar mais opções"_s), qPrintable(labels.join(u'|')));
+        QCOMPARE(classic->pos(), cursor);
+        classic->close();
     }
 
     // ---- (d) the rows do what they say --------------------------------------------------------------------------------------

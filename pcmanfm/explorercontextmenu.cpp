@@ -34,6 +34,7 @@
 #include <QPixmap>
 #include <QPointer>
 #include <QProxyStyle>
+#include <QStyleOption>
 #include <QKeyEvent>
 #include <QSet>
 #include <QStandardPaths>
@@ -695,6 +696,63 @@ struct FileActions {
     Fm::FileInfoList files, dirs, plainFiles;
 };
 
+// Base style of the modern list menus: no access-key underline until the keyboard drives the menu (as MnemonicStyle).
+class ModernMenuStyle final : public QProxyStyle {
+public:
+    int styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget, QStyleHintReturn* result) const override {
+        if(hint == SH_UnderlineShortcut && !(widget && widget->property("explorerShowMnemonics").toBool())) return 0;
+        return QProxyStyle::styleHint(hint, option, widget, result);
+    }
+};
+
+// The shortcut column of the reference: 12 px text in its own colour (#cfcfcf / #5f5f5f dark / light), ink ends 17 px from the right edge,
+// 77 px after the label. A style sheet cannot give the accelerator its own size or colour (and the style sheet style never asks the base style to
+// draw a menu row), so the rows carry their shortcut in the "explorerShortcut" property and this transparent layer paints it over the menu.
+constexpr int kShortcutPx = 12, kShortcutGap = 77, kShortcutRight = 17, kLabelX = 43, kLabelPx = 14;
+class ShortcutOverlay final : public QWidget {
+public:
+    explicit ShortcutOverlay(QMenu* menu) : QWidget(menu), menu_(menu) {
+        setObjectName(QStringLiteral("explorerShortcutOverlay"));
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setAttribute(Qt::WA_NoSystemBackground);
+        menu->installEventFilter(this);
+        setGeometry(menu->rect());
+    }
+    // the width the rows with a shortcut need: label at x 43, 77 px of air, the shortcut, 17 px to the edge (+ 1 border)
+    static int neededWidth(const QMenu* menu) {
+        QFont label = menu->font(); label.setPixelSize(kLabelPx);
+        QFont key = menu->font(); key.setPixelSize(kShortcutPx);
+        int need = 0;
+        for(const QAction* a : menu->actions()) {
+            const QString sc = a->property("explorerShortcut").toString();
+            if(sc.isEmpty() || !a->isVisible()) continue;
+            QString text = a->text(); text.remove(QLatin1Char('&'));
+            need = qMax(need, kLabelX + QFontMetrics(label).horizontalAdvance(text) + kShortcutGap + QFontMetrics(key).horizontalAdvance(sc) + kShortcutRight + 1);
+        }
+        return need;
+    }
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if(watched == menu_ && (event->type() == QEvent::Resize || event->type() == QEvent::Show)) { setGeometry(menu_->rect()); raise(); show(); }
+        return false;
+    }
+    void paintEvent(QPaintEvent*) override {
+        const ExplorerTokens::ContextMenu& c = ExplorerTokens::contextMenu(ExplorerAnimation::darkMode());
+        QPainter p(this);
+        QFont f = menu_->font(); f.setPixelSize(kShortcutPx);
+        p.setFont(f);
+        for(QAction* a : menu_->actions()) {
+            const QString sc = a->property("explorerShortcut").toString();
+            if(sc.isEmpty() || !a->isVisible() || a->isSeparator()) continue;
+            const QRect cell = menu_->actionGeometry(a);
+            p.setPen(QColor(QLatin1String(a->isEnabled() ? c.shortcut : c.disabled)));
+            p.drawText(QRect(0, cell.top(), width() - kShortcutRight, cell.height()), Qt::AlignRight | Qt::AlignVCenter | Qt::TextSingleLine, sc);
+        }
+    }
+private:
+    QPointer<QMenu> menu_;
+};
+
 // "Mostrar mais opções" also answers to Shift+F10 while the modern menu is open (Windows: the key opens the classic menu of the same target).
 class ShowMoreKeys final : public QObject {
 public:
@@ -717,8 +775,18 @@ private:
 void decorate(QAction* a, const char* icon, const QKeySequence& keys = QKeySequence()) {
     if(!a) return;
     const QString text = a->text().section(QLatin1Char('\t'), 0, 0);
-    a->setText(keys.isEmpty() ? text : text + QLatin1Char('\t') + modernShortcutText(keys));
+    a->setText(text);
+    a->setProperty("explorerShortcut", keys.isEmpty() ? QString() : modernShortcutText(keys));
     a->setIcon(modernRowIcon(QString::fromLatin1(icon)));
+}
+
+void useModernStyle(QMenu* menu) {
+    auto* style = new ModernMenuStyle;
+    style->setParent(menu);   // QMenu does not own a style: it lives and dies with the menu
+    menu->setStyle(style);
+    auto* overlay = new ShortcutOverlay(menu);
+    // the menu is as wide as its widest row with a shortcut needs (never narrower than what the rest asks for)
+    QObject::connect(menu, &QMenu::aboutToShow, overlay, [menu] { menu->setMinimumWidth(qMax(menu->minimumWidth(), ShortcutOverlay::neededWidth(menu))); });
 }
 
 QAction* showMoreRow(QMenu* menu, const ModernListHooks& hooks) {
@@ -798,6 +866,7 @@ void arrangeModernFile(Fm::FileMenu* menu, const FileMenuParts& parts, const Fil
     }
     QAction* more = showMoreRow(menu, hooks);
     arrange(menu, {top, second, {more}});
+    useModernStyle(menu);
 }
 }  // namespace
 
@@ -808,7 +877,8 @@ QIcon modernRowIcon(const QString& name) {
     const bool dark = ExplorerAnimation::darkMode();
     const QString key = ExplorerIcons::iconSetName() + (dark ? QLatin1String("/d/") : QLatin1String("/l/")) + name;
     if(const auto it = cache.constFind(key); it != cache.constEnd()) return it.value();
-    QIcon icon = ExplorerIcons::icon(name);
+    // "properties": Windows draws a wrench where Fluent has an info circle, so the redrawn art (measured wrench) goes first
+    QIcon icon = name == QLatin1String("properties") && !ExplorerIcons::redrawnArtPath(name, dark).isEmpty() ? QIcon() : ExplorerIcons::icon(name);
     if(icon.isNull() || icon.pixmap(16, 16).isNull()) {   // a role the active set has no art for (the theme answers with an empty icon): the project's own redrawing
         const QString path = ExplorerIcons::redrawnArtPath(name, dark);
         if(!path.isEmpty()) icon = QIcon(path);
@@ -867,13 +937,14 @@ void styleModernFolderList(Fm::FolderMenu* menu, const FolderMenuParts& parts, b
         if(sub->isEmpty()) delete sub;
         else { view = new QAction(QObject::tr("E&xibir"), menu); view->setObjectName(QStringLiteral("explorerModernView")); view->setMenu(sub); }
     }
-    decorate(view, "view"); decorate(menu->sortAction(), "sort"); decorate(menu->createAction(), "new");
+    decorate(view, "view-small-icons"); decorate(menu->sortAction(), "sort"); decorate(menu->createAction(), "new");
     decorate(menu->propertiesAction(), "properties", QKeySequence(Qt::ALT | Qt::Key_Enter)); decorate(terminal, "terminal");
     // the Lixeira keeps its own entry (libfm's "Esvaziar Lixeira", rewired by the app); the other libfm extras are behind "Mostrar mais opções"
     const bool trash = folder && folder.hasUriScheme("trash");
     QList<QAction*> trashRows;
     if(trash) for(QAction* a : extras) { a->setIcon(modernRowIcon(QStringLiteral("recycle-empty"))); trashRows << a; }
     QAction* more = showMoreRow(menu, hooks);
+    useModernStyle(menu);
     arrange(menu, {{view, menu->sortAction()}, trash ? trashRows + QList<QAction*>{menu->propertiesAction()} : QList<QAction*>{menu->createAction(), menu->propertiesAction()}, {terminal}, {more}});
 }
 
