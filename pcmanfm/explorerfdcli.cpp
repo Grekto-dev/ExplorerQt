@@ -529,6 +529,7 @@ Outcome runRealDialog(const Request& rq) {
     // Test builds only: EXPLORERQT_FD_TEST_GRAB=<file.png> shows the REAL dialog, waits EXPLORERQT_FD_TEST_GRAB_MS (default 1500) for the lists to fill,
     // writes a picture of it plus <file.png>.json (icon theme state in this process) and exits as if cancelled: the icon tests look at the pixels.
     if(const QByteArray grab = qgetenv("EXPLORERQT_FD_TEST_GRAB"); !grab.isEmpty()) {
+        if(const int ms = qEnvironmentVariableIntValue("EXPLORERQT_FD_TEST_STUCK_MS")) ExplorerFdParts::setThumbnailStuckMsForTests(ms);   // the hung-thumbnailer test cannot wait 15 s
         dlg.show();
         QEventLoop wait;
         QTimer::singleShot(qMax(100, qEnvironmentVariableIntValue("EXPLORERQT_FD_TEST_GRAB_MS") ? qEnvironmentVariableIntValue("EXPLORERQT_FD_TEST_GRAB_MS") : 1500), &wait, &QEventLoop::quit);
@@ -541,6 +542,7 @@ Outcome runRealDialog(const Request& rq) {
             state.insert(QStringLiteral("thumbsActive"), st.active);
             state.insert(QStringLiteral("thumbsStarted"), st.started);
             state.insert(QStringLiteral("thumbsLoaded"), st.loaded);
+            state.insert(QStringLiteral("thumbsAbandoned"), st.abandoned);
         }
         state.insert(QStringLiteral("windowsActive"), PCManFM::ExplorerIcons::windowsSetActive());
         state.insert(QStringLiteral("iconSet"), PCManFM::ExplorerIcons::iconSetName());

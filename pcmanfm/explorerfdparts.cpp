@@ -1464,11 +1464,12 @@ ExplorerFdParts::ThumbnailStats ExplorerFdParts::thumbnailStatsForTests() const 
         const auto s = t->stats();
         out.active = true; out.edge = t->edge();
         out.started = s.started; out.cancelled = s.cancelled; out.loaded = s.loaded;
-        out.pending = s.pending; out.inflight = s.inflight; out.cacheEntries = s.cacheEntries; out.cacheBytes = s.cacheBytes;
+        out.pending = s.pending; out.inflight = s.inflight; out.abandoned = s.abandoned; out.cacheEntries = s.cacheEntries; out.cacheBytes = s.cacheBytes;
     }
     return out;
 }
 void ExplorerFdParts::setThumbnailDelayForTests(int ms) { ExplorerFdThumbs::setDelayForTests(ms); }
+void ExplorerFdParts::setThumbnailStuckMsForTests(int ms) { ExplorerFdThumbs::setStuckMsForTests(ms); }
 #endif
 
 // ---- command bar ----------------------------------------------------------------------------------------------------------------------------

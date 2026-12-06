@@ -33,6 +33,7 @@
 #include <gio/gio.h>
 
 #include <dlfcn.h>
+#include <csignal>
 #include <sys/resource.h>
 
 #include <ctime>
@@ -174,7 +175,7 @@ class TstFdThumbs : public QObject {
     // The real `explorerqt --file-dialog open` on a folder of pictures with the given [Thumbnail] settings: the state it wrote and the picture of the dialog.
     // `colours` = how many of the first `count` test colours are on that picture (20 px each at least).
     struct RealRun { QJsonObject state; int colours = 0; int cacheFiles = 0; QString error; };
-    static RealRun runRealDialog(const QByteArray& thumbnailGroup, const QString& picturesDir, int count) {
+    static RealRun runRealDialog(const QByteArray& thumbnailGroup, const QString& picturesDir, int count, const QProcessEnvironment& extra = QProcessEnvironment()) {
         RealRun out;
 #ifdef EXPLORERQT_BINARY
         QTemporaryDir home{u"/dev/shm/w70h-XXXXXX"_s};
@@ -197,6 +198,7 @@ class TstFdThumbs : public QObject {
         env.insert(u"LD_LIBRARY_PATH"_s, qEnvironmentVariable("LD_LIBRARY_PATH"));
         env.insert(u"EXPLORERQT_FD_TEST_GRAB"_s, png);
         env.insert(u"EXPLORERQT_FD_TEST_GRAB_MS"_s, u"3500"_s);
+        env.insert(extra);
         p.setProcessEnvironment(env);
         p.start(QStringLiteral(EXPLORERQT_BINARY), {u"--file-dialog"_s, u"open"_s, u"--dir"_s, picturesDir});
         if(!p.waitForFinished(60000)) { out.error = u"the dialog process did not finish"_s; return out; }
@@ -702,6 +704,52 @@ private Q_SLOTS:
             QCOMPARE(run.colours, 0);
             QCOMPARE(run.state.value(u"thumbsLoaded"_s).toInt(-1), 0);
         }
+#else
+        QSKIP("needs the explorerqt binary");
+#endif
+    }
+
+    // A thumbnailer that never answers (a hung external decoder) must not take the workers of the dialog: libfm runs it without a time limit and keeps the
+    // lock of the file type meanwhile. REAL process (the thumbnailer is found through XDG_DATA_HOME at start): six files of a test type whose thumbnailer
+    // sleeps, then twelve pictures. After the (shortened) limit the stuck jobs are abandoned, the pictures load, and the type is not asked again.
+    void aHungExternalThumbnailerDoesNotHoldTheWorkers() {
+#ifdef EXPLORERQT_BINARY
+        if(QStandardPaths::findExecutable(u"update-mime-database"_s).isEmpty()) QSKIP("needs update-mime-database");
+        QTemporaryDir scratch{u"/dev/shm/w70b2-XXXXXX"_s};
+        QVERIFY(scratch.isValid());
+        const QString data = scratch.filePath(u"data"_s), bin = scratch.filePath(u"bin"_s), invoked = scratch.filePath(u"invoked.log"_s);
+        QDir().mkpath(data + u"/mime/packages"_s); QDir().mkpath(data + u"/thumbnailers"_s); QDir().mkpath(bin);
+        {   // a MIME type of its own (glob *.hangtest) and a thumbnailer for it that records its pid and then sleeps
+            QFile x(data + u"/mime/packages/x-hangtest.xml"_s); QVERIFY(x.open(QIODevice::WriteOnly));
+            x.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<mime-info xmlns=\"http://www.freedesktop.org/standards/shared-mime-info\"><mime-type type=\"application/x-hangtest\"><comment>hang test</comment><glob pattern=\"*.hangtest\"/></mime-type></mime-info>\n");
+            x.close();   // update-mime-database reads it next
+            QFile s(bin + u"/fake-hang.sh"_s); QVERIFY(s.open(QIODevice::WriteOnly));
+            s.write(QByteArray("#!/bin/sh\necho \"$$ $1\" >> ") + invoked.toUtf8() + QByteArray("\nexec sleep 25\n"));
+            s.close(); s.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+            QFile t(data + u"/thumbnailers/fake-hang.thumbnailer"_s); QVERIFY(t.open(QIODevice::WriteOnly));
+            t.write(QByteArray("[Thumbnailer Entry]\nTryExec=") + bin.toUtf8() + QByteArray("/fake-hang.sh\nExec=") + bin.toUtf8() + QByteArray("/fake-hang.sh %i %o %s\nMimeType=application/x-hangtest;\n"));
+            t.close();
+            QProcess db; db.start(u"update-mime-database"_s, {data + u"/mime"_s}); QVERIFY(db.waitForFinished(20000) && db.exitCode() == 0);
+        }
+        QTemporaryDir files{u"/dev/shm/w70b2f-XXXXXX"_s};
+        for(int i = 0; i < 6; ++i) { QFile f(files.filePath(u"a%1.hangtest"_s.arg(i))); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("hello"); }   // these sort first
+        makePictures(files.path(), 12);
+        QProcessEnvironment extra;
+        extra.insert(u"XDG_DATA_HOME"_s, data);
+        extra.insert(u"EXPLORERQT_FD_TEST_STUCK_MS"_s, u"600"_s);
+        const RealRun run = runRealDialog("ShowThumbnails=true", files.path(), 12, extra);
+        // whatever happened, the stuck fake programs go (they were exec'd sleepers: the pid is the sleeper's)
+        QFile log(invoked);
+        QList<int> pids;
+        if(log.open(QIODevice::ReadOnly)) for(const QByteArray& line : log.readAll().split('\n')) if(!line.isEmpty()) pids << line.split(' ').value(0).toInt();
+        const auto reap = qScopeGuard([&] { for(const int pid : pids) if(pid > 1) ::kill(pid, SIGKILL); });
+        QVERIFY2(run.error.isEmpty(), qPrintable(run.error));
+        QVERIFY2(!pids.isEmpty(), qPrintable(u"the fake thumbnailer was never invoked: the test proves nothing (started %1, loaded %2, abandoned %3, colours %4)"_s.arg(run.state.value(u"thumbsStarted"_s).toInt(-1)).arg(run.state.value(u"thumbsLoaded"_s).toInt(-1)).arg(run.state.value(u"thumbsAbandoned"_s).toInt(-1)).arg(run.colours)));
+        QVERIFY2(run.colours >= 5, qPrintable(u"%1 of 12 colours painted: the hung thumbnailer held the workers"_s.arg(run.colours)));
+        QVERIFY2(run.state.value(u"thumbsAbandoned"_s).toInt() >= 1, "no job was abandoned");
+        QVERIFY2(pids.size() <= 4, qPrintable(u"the hung type was asked %1 times"_s.arg(pids.size())));   // a worker each, once: never one program per file
+        // the six files of the hung type: only the ones the workers had in hand were started; the type is not asked again (the twelve pictures are)
+        QVERIFY2(run.state.value(u"thumbsStarted"_s).toInt() <= ExplorerFdThumbs::workerCount() + 12, qPrintable(u"%1 jobs started"_s.arg(run.state.value(u"thumbsStarted"_s).toInt())));
 #else
         QSKIP("needs the explorerqt binary");
 #endif

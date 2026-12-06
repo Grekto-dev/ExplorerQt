@@ -4,6 +4,7 @@
 
 #include <libfm-qt6/core/thumbnailjob.h>
 
+#include <QImageReader>
 #include <QMutex>
 #include <QMutexLocker>
 #include <QThread>
@@ -15,16 +16,34 @@
 
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <unordered_set>
 
 namespace {
 
 #ifdef EXPLORER_TEST_HOOKS
 std::atomic<int> g_delayMs{0};
+std::atomic<int> g_stuckMsForTests{0};
 std::atomic<int> g_niceLowered{0}, g_niceValue{0};
 QMutex g_logMutex;
 QStringList g_startedNames, g_readNames;
 #endif
+
+// Workers the owners stopped waiting for (a decoder that hangs, a folder that was left): each one costs the pool a thread until it ends, so the pool is
+// allowed that many more (at most kMaxAbandoned) and the queue behind them keeps moving.
+std::atomic<int> g_orphans{0};
+QThreadPool* pool();
+void adjustPool() {
+    QThreadPool* p = pool();
+    p->setMaxThreadCount(ExplorerFdThumbs::workerCount() + std::min(g_orphans.load(), ExplorerFdThumbs::kMaxAbandoned));
+}
+qint64 nowMs() { return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+// Is the picture of this file made by an external program (a video, a PDF) and not by the application's own decoders? Same test as Fm::ThumbnailJob.
+bool usesExternalThumbnailer(const Fm::FileInfo& info) {
+    static const QList<QByteArray> supported = QImageReader::supportedMimeTypes();
+    const auto& mime = info.mimeType();
+    return !(mime && mime->isImage() && supported.contains(QByteArray(mime->name())));
+}
 
 void lowerPriorityOfThisWorker() {
     (void)setpriority(PRIO_PROCESS, id_t(syscall(SYS_gettid)), 10);
@@ -37,7 +56,7 @@ void lowerPriorityOfThisWorker() {
 // The reader of the main window's thumbnails (cache folder, picture, external thumbnailer), one file per job: a job is the unit that can be withdrawn.
 class FdThumbJob final : public Fm::ThumbnailJob {
 public:
-    FdThumbJob(Fm::FileInfoList files, int size): Fm::ThumbnailJob(files, size, false) {   // local files only: the dialog never lists a remote folder (explorerfdparts navigate())
+    FdThumbJob(Fm::FileInfoList files, int size, std::shared_ptr<std::atomic<int>> state): Fm::ThumbnailJob(files, size, false), state_(std::move(state)) {   // local files only: the dialog never lists a remote folder (explorerfdparts navigate())
 #ifdef EXPLORER_TEST_HOOKS
         if(!files.empty() && files.front()) name_ = files.front()->displayName();
 #endif
@@ -56,7 +75,9 @@ protected:
 #endif
             Fm::ThumbnailJob::exec();
         }
+        if(state_->exchange(2) == 1) { --g_orphans; adjustPool(); }   // the owner had given this worker up: the pool gets its slot back
     }
+    std::shared_ptr<std::atomic<int>> state_;
 #ifdef EXPLORER_TEST_HOOKS
 private:
     QString name_;
@@ -75,7 +96,10 @@ QThreadPool* pool() {
 
 }  // namespace
 
-ExplorerFdThumbs::ExplorerFdThumbs(QObject* parent): QObject(parent) {}
+ExplorerFdThumbs::ExplorerFdThumbs(QObject* parent): QObject(parent) {
+    watchdog_.setSingleShot(false);
+    connect(&watchdog_, &QTimer::timeout, this, [this] { checkStuck(); });
+}
 
 ExplorerFdThumbs::~ExplorerFdThumbs() {
     reset();
@@ -92,8 +116,17 @@ void ExplorerFdThumbs::setEdge(int devicePixels) {
     edge_ = devicePixels;
 }
 
+void ExplorerFdThumbs::giveUp(const Flight& f) {
+    int running = 0;
+    if(f.state->compare_exchange_strong(running, 1)) { ++g_orphans; adjustPool(); }   // (a job that already ended has nothing to release)
+}
+
 void ExplorerFdThumbs::reset() {
-    for(const Flight& f : inflight_) g_cancellable_cancel(f.cancel.get());
+    watchdog_.stop();
+    for(const Flight& f : inflight_) { g_cancellable_cancel(f.cancel.get()); giveUp(f); }
+    failedFiles_.clear();
+    poisoned_.clear();
+    abandoned_ = 0;
     cancelled_ += int(inflight_.size() + pending_.size());
     inflight_.clear();
     pending_.clear();
@@ -136,11 +169,47 @@ void ExplorerFdThumbs::setWanted(const std::vector<Info>& rows) {
     std::deque<Info> next;
     for(size_t i = 0; i < n; ++i) {
         const Fm::FileInfo* key = rows[i].get();
-        if(cache_.count(key) || busy.count(key)) continue;
+        if(cache_.count(key) || busy.count(key) || !wantedFor(rows[i])) continue;
         next.push_back(rows[i]);
     }
     pending_ = std::move(next);   // the order of THIS call: a request made earlier for a row farther from the screen now waits behind the nearer ones
     pump();
+}
+
+bool ExplorerFdThumbs::wantedFor(const Info& info) const {
+    if(failedFiles_.count(info.get())) return false;
+    if(abandoned_ == 0 && poisoned_.empty()) return true;
+    if(!usesExternalThumbnailer(*info)) return true;   // a picture the application decodes itself never waits for a program
+    if(abandoned_ >= kMaxAbandoned) return false;      // too many workers lost to external programs: none is started any more
+    const auto& mime = info->mimeType();
+    return !(mime && poisoned_.count(mime->name()));
+}
+
+void ExplorerFdThumbs::checkStuck() {
+    const int limit = [] {
+#ifdef EXPLORER_TEST_HOOKS
+        if(const int ms = g_stuckMsForTests.load()) return ms;
+#endif
+        return int(kStuckMs);
+    }();
+    const qint64 now = nowMs();
+    bool any = false;
+    for(auto it = inflight_.begin(); it != inflight_.end();) {
+        if(now - it->startedMs < limit) { ++it; continue; }
+        any = true;
+        g_cancellable_cancel(it->cancel.get());
+        giveUp(*it);
+        failedFiles_.insert(it->info.get());
+        if(usesExternalThumbnailer(*it->info)) if(const auto& mime = it->info->mimeType()) poisoned_.insert(mime->name());
+        ++abandoned_; ++abandonedTotal_; ++cancelled_;
+        it = inflight_.erase(it);
+    }
+    if(inflight_.empty()) watchdog_.stop();
+    if(any) {
+        // what is still queued for a type that hung is not asked for either
+        for(auto it = pending_.begin(); it != pending_.end();) { if(wantedFor(*it)) ++it; else { it = pending_.erase(it); ++cancelled_; } }
+        pump();
+    }
 }
 
 void ExplorerFdThumbs::pump() {
@@ -154,13 +223,23 @@ void ExplorerFdThumbs::pump() {
 void ExplorerFdThumbs::start(const Info& info) {
     Fm::FileInfoList list;
     list.push_back(info);
-    auto* job = new FdThumbJob(std::move(list), edge_);
+    const auto state = std::make_shared<std::atomic<int>>(0);
+    auto* job = new FdThumbJob(std::move(list), edge_, state);
     job->setAutoDelete(true);
 #ifdef EXPLORER_TEST_HOOKS
     { QMutexLocker lock(&g_logMutex); g_startedNames << info->displayName(); }
 #endif
     const quint64 id = ++nextId_;
-    inflight_.push_back(Flight{info, job->cancellable(), id});
+    inflight_.push_back(Flight{info, job->cancellable(), id, nowMs(), state});
+    {   // the watchdog looks every third of the limit while something is in flight, and only then
+        int limit = kStuckMs;
+#ifdef EXPLORER_TEST_HOOKS
+        if(const int ms = g_stuckMsForTests.load()) limit = ms;
+#endif
+        const int interval = std::clamp(limit / 3, 50, 1000);
+        if(watchdog_.interval() != interval) watchdog_.setInterval(interval);
+        if(!watchdog_.isActive()) watchdog_.start();
+    }
     ++started_;
     connect(job, &Fm::ThumbnailJob::thumbnailLoaded, this, [this, id](const std::shared_ptr<const Fm::FileInfo>& file, int size, QImage image) {
         onLoaded(id, file, size, image);
@@ -172,6 +251,7 @@ void ExplorerFdThumbs::onLoaded(quint64 id, const Info& info, int size, const QI
     const auto it = std::find_if(inflight_.begin(), inflight_.end(), [id](const Flight& f) { return f.id == id; });
     if(it == inflight_.end()) return;   // cancelled meanwhile: nobody is waiting for it
     inflight_.erase(it);
+    if(inflight_.empty()) watchdog_.stop();
     if(size == edge_) {
         insert(info, image);
         if(image.isNull()) ++failed_; else ++loaded_;
@@ -203,6 +283,7 @@ ExplorerFdThumbs::Stats ExplorerFdThumbs::stats() const {
     s.cancelled = cancelled_;
     s.loaded = loaded_;
     s.failed = failed_;
+    s.abandoned = abandonedTotal_;
     s.pending = int(pending_.size());
     s.inflight = int(inflight_.size());
     s.cacheEntries = int(lru_.size());
@@ -212,6 +293,7 @@ ExplorerFdThumbs::Stats ExplorerFdThumbs::stats() const {
 
 #ifdef EXPLORER_TEST_HOOKS
 void ExplorerFdThumbs::setDelayForTests(int ms) { g_delayMs = ms; }
+void ExplorerFdThumbs::setStuckMsForTests(int ms) { g_stuckMsForTests = ms; }
 QStringList ExplorerFdThumbs::startedNamesForTests() { QMutexLocker lock(&g_logMutex); return g_startedNames; }
 QStringList ExplorerFdThumbs::readNamesForTests() { QMutexLocker lock(&g_logMutex); return g_readNames; }
 void ExplorerFdThumbs::resetLogsForTests() { QMutexLocker lock(&g_logMutex); g_startedNames.clear(); g_readNames.clear(); }

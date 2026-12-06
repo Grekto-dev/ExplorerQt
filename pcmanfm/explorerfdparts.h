@@ -182,11 +182,13 @@ public:
         int loaded = 0;           // pictures that came back
         int pending = 0;          // asked, not yet handed to a worker
         int inflight = 0;         // with a worker now
+        int abandoned = 0;        // jobs given up because the thumbnailer did not answer in time (a hung external decoder)
         int cacheEntries = 0;     // pictures (and "no picture" answers) kept
         qint64 cacheBytes = 0;
     };
     ThumbnailStats thumbnailStatsForTests() const;
     static void setThumbnailDelayForTests(int ms);   // every thumbnail job sleeps this long first (a slow disk / a big picture)
+    static void setThumbnailStuckMsForTests(int ms); // the time after which a thumbnail job counts as stuck (0 = the default)
 #endif
 
 Q_SIGNALS:
