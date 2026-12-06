@@ -10,7 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - **The list of the Windows 11 context menu is a copy of the Windows 11 list** when "Use classic context menus" is off ([context-menu-modern-list.md](docs/fidelity/context-menu-modern-list.md)): Open, Open with, Open in new tab / window, Send to, Extract All, Pin to Quick access, Compress to > ZIP file / More options, Copy as path, Properties, the text editor and Open in Terminal for files and folders; View, Sort by, New, Properties and Open in Terminal on the folder background; Set as background and Rotate for pictures where the operation exists. Each row has its 16 px icon, the shortcut at the right (12 px, its own colour), the submenu chevron and the order, separators and heights measured on the reference. Windows entries without a Linux equivalent (Send to My Phone, AI actions, Favorites, Copilot, Pin to Start...) are left out instead of being drawn dead; the table is in the document.
 - **Show more options**, the last row (also Shift+F10 while the menu is open), opens the classic menu of the same target at the same point, so everything the short list does not name is one click away. The classic layout itself is unchanged.
-- **Ctrl+Shift+C copies the path of the selection** (Copy as path), the key the menu shows.
+- The menu shows the keys the application really has (Enter, Ctrl+Shift+C = Copy full path for one selected item, Alt+Enter = Properties). For several selected items the row **Copy as path** copies every path, quoted; the key still copies one.
 
 ## [0.2.2] - 2026-12-05
 

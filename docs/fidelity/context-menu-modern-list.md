@@ -128,4 +128,26 @@ archives), *Enviar para* (a Desktop/Documents folder or a bookmark exists). The 
 - Icons: `modernRowIcon(name)`: the active set's glyph when it has the role, otherwise the project's own redrawn art in the scheme in effect (`ExplorerIcons::redrawnArtPath`),
   cached per (set, scheme, name). `properties` always takes the redrawn wrench (Fluent draws an info circle).
 - Shortcut column: `ShortcutOverlay`; the action keeps its shortcut in the `explorerShortcut` property, the menu's minimum width is the widest row that has one.
-- New real shortcut: **Ctrl+Shift+C** = "Copiar como caminho" of the selection (`MainWindow::copySelectedPathsToClipboard`), so that the key shown in the menu is true.
+- Shortcuts shown are real: Enter (open), Ctrl+Shift+C (the window's existing "Copy full path": ONE selected item, unquoted; the row itself copies every selected path, quoted,
+  like the classic "Copiar como caminho"), Alt+Enter (properties). Known difference: with several items selected the key copies nothing.
+- Customised menus: the engine only knows the standard ids and lumps every other row into one slot, so `withForeignRowsKept` takes the modern-only rows out, lets the engine plan the standard
+  entries and puts each row back after the entry it followed (with its separator); `keepShowMoreLast` keeps the bridge last.
+
+## 7. Tests, mutation, gates
+
+`tests/chrome/tst_ctxmodernlist.cpp` (CTest `explorer-ctxmenu-modernlist`, `-dpr-1.5`, `-dpr-2`) reads the JSON and checks, per target and theme (light and dark, DPR 1 / 1.5 / 2): rows, order and
+separators; shortcuts, submenu flags and a non-empty 16 px icon on every row; no Windows-only row drawn dead; heights (exact formula); the txt menu width (339 +-2), the label
+column (x 43), the shortcut (17 px from the edge, its own colour) and the chevron; the bridge (point handed over, Shift+F10, the real `View` path with a key event, and with the classic
+setting on); every row's effect (Copy as path puts the quoted path on the clipboard, Compress ▸ ZIP, Rotate, Open with / Send to are real submenus, View / Sort / New fill their submenus).
+Order of work: the code was written first and the test after it (not RED-first); the test was then proved able to fail by 9 mutants, all killed: no shortcut on Copy as path (2 slots),
+Open with before Open (2), no separator before the editor (1), no bridge row (5), bridge at the wrong point (2), a dead "Adicionar aos Favoritos" row (2), Open with on folders (2),
+the bridge building the modern menu again (2), the shortcut in the label's colour (1).
+
+Cost of the popup on one core (`taskset -c 0`, 40 menus, Debug build): build + style **14.5 ms** against 2.3 ms for the previous modern list (icon row + libfm list), show + close 3.6 ms
+against 3.0 ms. **The new list is slower to build** (about 12 ms per right click, in a Debug build): it builds Send to (volumes, bookmarks), the archiver check, the default text editor
+and the wallpaper capability. Not optimised yet (candidates: build the Send to submenu lazily, cache the wallpaper capability).
+
+Gates run on the final code (68 CTest entries: explorer-chrome*, explorer-ctxmenu*, menu-config-*, explorer-ui, explorer-p8int*, explorer-navmenu*, explorer-computer*, explorer-home*, nav-ui,
+i18n-*, no-other-fm-names, license-headers, naming-contract, public-docs, explorer-properties, explorer-dnd, delpaths, rename, fileprompts): **68/68 passed**.
+Tests changed because the list changed on purpose: `explorer-ctxmenu` (the modern sheet now has a submenu arrow), `delpaths` (the Lixeira's Empty Trash is no longer the first row).
+Not run: the 52-language translation batch for the four new strings (they show English), the Release flavour.
