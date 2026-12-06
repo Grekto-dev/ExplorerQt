@@ -8,6 +8,8 @@
 #include "exploreranimation.h"
 #include "explorercontent.h"
 #include "explorertextfit.h"
+#include "explorerappicons.h"
+#include "explorerfdthumbs.h"
 #include "explorerfileprompts.h"
 #include "explorericons.h"
 #include "explorerproperties.h"
@@ -61,6 +63,7 @@
 #include <QStyleOptionViewItem>
 #include <QTimer>
 #include <algorithm>
+#include <unordered_map>
 #include <iterator>
 #include <QToolButton>
 #include <QToolTip>
@@ -296,7 +299,19 @@ class FdProxy final : public PCManFM::ExplorerFolderProxy {
 public:
     using PCManFM::ExplorerFolderProxy::ExplorerFolderProxy;
     std::function<bool(const QModelIndex&, const QString&)> isCut;
+    // W70: the picture of a row when the dialog's own loader has it (ExplorerFdThumbs: a cache lookup, nothing is started here). Without one, the icon of the type.
+    std::function<QImage(const std::shared_ptr<const Fm::FileInfo>&)> thumbnail;
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override {
+        if(thumbnail && role == Qt::DecorationRole && index.column() == 0) {
+            if(const auto info = fileInfoFromIndex(index)) {
+                QImage image = thumbnail(info);
+                if(!image.isNull()) {
+                    image.setDevicePixelRatio(qApp->devicePixelRatio());   // the edge asked for is in device pixels (libfm sets it the same way)
+                    const QIcon stamped = PCManFM::ExplorerAppIcons::stampThumbnail(*info, image);   // a video frame keeps the application's stamp, as in the main window
+                    return stamped.isNull() ? QVariant::fromValue(image) : QVariant::fromValue(stamped);
+                }
+            }
+        }
         if(index.isValid() && (index.column() == Fm::FolderModel::ColumnFileName || index.column() == Fm::FolderModel::ColumnFileType)) {
             if(role == PCManFM::kTextFitElidableRole) return true;
             // what a name SHOWS is cleaned (a direction override or a line break must not spoof it: "x<RLO>exe.txt"); the real name is what the file has
@@ -320,6 +335,11 @@ public:
     int user[4] = {0, 0, 0, 0};             // what the user gave each column (0 = automatic): wins over the calculated width
     QList<int> applied;                     // what fitColumns last asked for (to tell a drag from our own layout)
     QTimer changedTimer;                    // debounce of userColumnsChanged
+    // W70 thumbnails (null = the option is off: no loader, no timer, no work)
+    std::unique_ptr<ExplorerFdThumbs> thumbs;
+    QTimer thumbTimer;                      // coalesces the refresh of the wanted rows (armed by a paint, never idle)
+    bool thumbsPaused = true;               // the folder is loading: nothing is asked for (the listing is never made slower)
+    std::unordered_map<const Fm::FileInfo*, int> thumbRows;   // the rows asked for at the last refresh (proxy row), to repaint one when its picture arrives
 };
 
 ExplorerFdView::ExplorerFdView(QWidget* parent): Fm::FolderView(Fm::FolderView::DetailedListMode, parent), d(new Private) {
@@ -330,6 +350,9 @@ ExplorerFdView::ExplorerFdView(QWidget* parent): Fm::FolderView(Fm::FolderView::
     setIconSize(Fm::FolderView::IconMode, QSize(48, 48));
     setIconSize(Fm::FolderView::ThumbnailMode, QSize(48, 48));
     setHiddenColumns({int(Fm::FolderModel::ColumnFileCrTime), int(Fm::FolderModel::ColumnFileDTime), int(Fm::FolderModel::ColumnFileOwner), int(Fm::FolderModel::ColumnFileGroup)});
+    d->thumbTimer.setSingleShot(true);
+    d->thumbTimer.setInterval(30);
+    connect(&d->thumbTimer, &QTimer::timeout, this, [this] { refreshThumbnails(); });
     d->changedTimer.setSingleShot(true);
     d->changedTimer.setInterval(400);
     connect(&d->changedTimer, &QTimer::timeout, this, [this] { Q_EMIT userColumnsChanged(); });
@@ -367,7 +390,93 @@ void ExplorerFdView::setMode(Fm::FolderView::ViewMode mode) {
 
 void ExplorerFdView::useModel(Fm::ProxyFolderModel* model) {
     setModel(model);
+    // W70: asked once, when the dialog is built; off = nothing below exists
+    if(!d->thumbs && ExplorerFd::thumbnailsEnabled()) {
+        if(auto* proxy = dynamic_cast<FdProxy*>(model)) {
+            d->thumbs = std::make_unique<ExplorerFdThumbs>();
+            ExplorerFdThumbs* loader = d->thumbs.get();
+            proxy->thumbnail = [loader](const std::shared_ptr<const Fm::FileInfo>& info) { return loader->image(info); };
+            loader->onReady = [this](const std::shared_ptr<const Fm::FileInfo>& info) { onThumbnailReady(info); };
+        }
+    }
     dress();
+}
+
+// ---- thumbnails (W70) ---------------------------------------------------------------------------------------------------------------------------
+// Which rows are on the screen is read from the view, not guessed: the first row whose cell ends below the top of the viewport and the last one that
+// starts above its bottom (two binary searches over visualRect: the rows follow the flow of the view, top to bottom, or left to right in the compact
+// mode), plus one screen on each side. Rows come in order of nearness to the screen. Called from a coalescing timer that only a PAINT arms: a view
+// that is not painted (hidden, loading, idle) costs nothing, and no model signal runs this while a 50 000 row folder is arriving.
+void ExplorerFdView::scheduleThumbnails() {
+    if(d->thumbs && !d->thumbTimer.isActive()) d->thumbTimer.start();
+}
+
+void ExplorerFdView::syncThumbnailEdge() {
+    if(!d->thumbs) return;
+    const int icon = iconSize(viewMode()).width();
+    d->thumbs->setEdge(qRound(icon * qApp->devicePixelRatio()));
+    d->thumbRows.clear();
+    scheduleThumbnails();
+}
+
+void ExplorerFdView::pauseThumbnails() {
+    d->thumbsPaused = true;
+    if(d->thumbs) { d->thumbs->reset(); d->thumbRows.clear(); d->thumbTimer.stop(); }
+}
+
+void ExplorerFdView::resumeThumbnails() {
+    d->thumbsPaused = false;
+    scheduleThumbnails();
+}
+
+ExplorerFdThumbs* ExplorerFdView::thumbnails() const { return d->thumbs.get(); }
+
+void ExplorerFdView::onThumbnailReady(const std::shared_ptr<const Fm::FileInfo>& info) {
+    QAbstractItemView* c = childView();
+    Fm::ProxyFolderModel* proxy = model();
+    if(!c || !proxy) return;
+    const auto it = d->thumbRows.find(info.get());
+    if(it != d->thumbRows.end()) {
+        const QModelIndex idx = proxy->index(it->second, 0);
+        if(idx.isValid() && proxy->fileInfoFromIndex(idx) == info) { proxy->dataChanged(idx, idx, {Qt::DecorationRole}); return; }   // that row only
+    }
+    c->viewport()->update();   // the rows moved since the request: repaint what is shown
+}
+
+void ExplorerFdView::refreshThumbnails() {
+    if(!d->thumbs || d->thumbsPaused) return;
+    QAbstractItemView* c = childView();
+    Fm::ProxyFolderModel* proxy = model();
+    if(!c || !proxy || d->thumbs->edge() <= 0) return;
+    std::vector<std::shared_ptr<const Fm::FileInfo>> rows;
+    d->thumbRows.clear();
+    const int n = proxy->rowCount();
+    if(n > 0 && c->viewport()->isVisible()) {
+        const auto* list = qobject_cast<QListView*>(c);
+        const bool vertical = !(list && list->flow() == QListView::TopToBottom && list->isWrapping());   // Details and the icon modes scroll down, the compact mode sideways
+        const QRect vp = c->viewport()->rect();
+        const int lo = vertical ? vp.top() : vp.left(), hi = vertical ? vp.bottom() : vp.right(), span = hi - lo + 1;
+        const auto rectOf = [&](int r) { return c->visualRect(proxy->index(r, 0)); };
+        const auto startOf = [&](const QRect& q) { return vertical ? q.top() : q.left(); };
+        const auto endOf = [&](const QRect& q) { return vertical ? q.bottom() : q.right(); };
+        // a cell that is not laid out yet has no rectangle: it counts as "after", so the (laid out) prefix is what the searches see
+        const auto firstEndAtLeast = [&](int x) { int a = 0, b = n; while(a < b) { const int m = (a + b) / 2; const QRect q = rectOf(m); if(q.isValid() && endOf(q) < x) a = m + 1; else b = m; } return a; };
+        const auto firstStartAfter = [&](int x) { int a = 0, b = n; while(a < b) { const int m = (a + b) / 2; const QRect q = rectOf(m); if(!q.isValid() || startOf(q) > x) b = m; else a = m + 1; } return a; };
+        const int v0 = firstEndAtLeast(lo), v1 = firstStartAfter(hi) - 1;
+        if(v0 <= v1 && v0 < n) {
+            const int m0 = firstEndAtLeast(lo - span), m1 = std::min(n - 1, firstStartAfter(hi + span) - 1);
+            const int budget = 2 * ExplorerFdThumbs::kMaxWanted;   // rows looked at, thumbnailable or not
+            int looked = 0;
+            const auto take = [&](int r) {
+                ++looked;
+                if(const auto info = proxy->fileInfoFromIndex(proxy->index(r, 0)); info && info->canThumbnail()) { rows.push_back(info); d->thumbRows[info.get()] = r; }
+            };
+            for(int r = v0; r <= v1 && looked < budget; ++r) take(r);            // on the screen
+            for(int r = v1 + 1; r <= m1 && looked < budget; ++r) take(r);        // the screen below / to the right
+            for(int r = v0 - 1; r >= m0 && looked < budget; --r) take(r);        // the screen above / to the left
+        }
+    }
+    d->thumbs->setWanted(rows);
 }
 
 void ExplorerFdView::setMultiSelection(bool on) {
@@ -439,6 +548,7 @@ void ExplorerFdView::dress() {
         d->dateW = dateW; d->typeW = typeW; d->sizeW = sizeW;
         fitColumns();
     }
+    syncThumbnailEdge();   // W70: the thumbnails are as big as this mode's icon
 }
 
 // Windows, resized (round2/H): the columns already measured keep their widths and Name is the one that grows. At the measured width (and under it)
@@ -511,6 +621,7 @@ bool ExplorerFdView::eventFilter(QObject* watched, QEvent* e) {
             if(d->hover != -1) { d->hover = -1; child->setProperty("fdHoverRow", 0); child->viewport()->update(); }
             break;
         case QEvent::Paint:
+            scheduleThumbnails();   // what is painted is what the screen shows now: the loader follows it (30 ms coalescing, no timer when nothing is painted)
             if(auto* list = qobject_cast<QListView*>(child)) {
                 if(list->viewMode() == QListView::IconMode) {   // the icon modes light the whole item: plates under the delegate's icon and label
                     child->setProperty("explorerHoverRow", d->hover + 1);
@@ -1048,7 +1159,7 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
     auto* fdProxy = new FdProxy(this);
     d->proxy = fdProxy;
     d->proxy->setShowHidden(false);
-    d->proxy->setShowThumbnails(false);   // no thumbnails: nothing is read from a file to draw its icon
+    d->proxy->setShowThumbnails(false);   // libfm's own loader stays OFF (it asks for every painted row and never withdraws): the dialog's loader is ExplorerFdThumbs
     d->proxy->setFolderFirst(true);
     d->proxy->addFilter(&d->filter);
     d->view = new ExplorerFdView(this);
@@ -1189,11 +1300,12 @@ bool ExplorerFdParts::Private::navigate(const QString& raw, bool record) {
     if(isRemote(path)) return false;   // phase 1: no remote places, and never a stat / open on a mount that may not answer
     errored = false; errorCode = 0;
     leaveFolder();
+    view->pauseThumbnails();   // W70: nothing is asked for while the listing arrives, and the pictures of the old folder go
     const quint64 gen = generation;
     const QByteArray local = path.toLocal8Bit();
     folder = Fm::Folder::fromPath(Fm::FilePath::fromLocalPath(local.constData()));
     const QPointer<ExplorerFdParts> self(q);
-    QObject::connect(folder.get(), &Fm::Folder::finishLoading, q, [this, gen] { if(gen == generation) { updateEmpty(); tryPendingEdit(); } });
+    QObject::connect(folder.get(), &Fm::Folder::finishLoading, q, [this, gen] { if(gen == generation) { updateEmpty(); tryPendingEdit(); view->resumeThumbnails(); } });
     QObject::connect(folder.get(), &Fm::Folder::error, q, [self, this, gen](const Fm::GErrorPtr& err, Fm::Job::ErrorSeverity, Fm::Job::ErrorAction&) {
         const int code = err.domain() == G_IO_ERROR ? err.code() : -1;   // the default answer of the job stays: no box of libfm opens from here
         QMetaObject::invokeMethod(self.data(), [self, this, gen, code] { if(self && gen == generation) { errored = true; errorCode = code; updateEmpty(); } }, Qt::QueuedConnection);
@@ -1201,6 +1313,7 @@ bool ExplorerFdParts::Private::navigate(const QString& raw, bool record) {
     model = Fm::CachedFolderModel::modelFromFolder(folder);
     model->setShowFullName(true);
     proxy->setSourceModel(model);
+    if(folder->isLoaded()) view->resumeThumbnails();   // a folder libfm already had: no finishLoading will come
     if(record && !current.isEmpty() && current != path) {
         backList << current;
         while(backList.size() > 200) backList.removeFirst();
@@ -1345,8 +1458,17 @@ void ExplorerFdParts::setViewMode(ViewMode mode) {
 ExplorerFdParts::ViewMode ExplorerFdParts::viewMode() const { return d->mode; }
 ExplorerFdView* ExplorerFdParts::view() const { return d->view; }
 #ifdef EXPLORER_TEST_HOOKS
-ExplorerFdParts::ThumbnailStats ExplorerFdParts::thumbnailStatsForTests() const { return {}; }
-void ExplorerFdParts::setThumbnailDelayForTests(int) {}
+ExplorerFdParts::ThumbnailStats ExplorerFdParts::thumbnailStatsForTests() const {
+    ThumbnailStats out;
+    if(const ExplorerFdThumbs* t = d->view->thumbnails()) {
+        const auto s = t->stats();
+        out.active = true; out.edge = t->edge();
+        out.started = s.started; out.cancelled = s.cancelled; out.loaded = s.loaded;
+        out.pending = s.pending; out.inflight = s.inflight; out.cacheEntries = s.cacheEntries; out.cacheBytes = s.cacheBytes;
+    }
+    return out;
+}
+void ExplorerFdParts::setThumbnailDelayForTests(int ms) { ExplorerFdThumbs::setDelayForTests(ms); }
 #endif
 
 // ---- command bar ----------------------------------------------------------------------------------------------------------------------------

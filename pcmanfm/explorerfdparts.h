@@ -21,6 +21,7 @@
 class QLineEdit;
 class QMenu;
 class QToolButton;
+class ExplorerFdThumbs;
 class QTreeView;
 namespace Fm { class PathBar; }
 
@@ -48,7 +49,12 @@ public:
     // Switches the mode and re-dresses the (new) child view: style, theme, no drag, uniform rows, the measured columns.
     void setMode(Fm::FolderView::ViewMode mode);
     bool dark() const;
-    int hoverRow() const;              // 0-based, -1 = none (follows the pointer over the list)
+    int hoverRow() const;
+    // W70 thumbnails: the dialog's own loader (explorerfdthumbs.h), null while the option is off. The owner pauses it while a folder is loading (nothing is
+    // asked for before the listing is complete: opening costs what it always cost) and resumes it when the listing is done.
+    ExplorerFdThumbs* thumbnails() const;
+    void pauseThumbnails();    // also forgets the rows and the pictures of the folder that was shown
+    void resumeThumbnails();              // 0-based, -1 = none (follows the pointer over the list)
 
     enum class Key { Back, Forward, Up, Rename, Delete, Refresh };
 
@@ -69,6 +75,10 @@ protected:
 private:
     void dress();
     void healRows();
+    void refreshThumbnails();
+    void scheduleThumbnails();
+    void syncThumbnailEdge();
+    void onThumbnailReady(const std::shared_ptr<const Fm::FileInfo>& info);
     void fitColumns();   // Name keeps its measured 272 px and takes the room the other columns leave (a window wider than the measured one)
     class Private;
     std::unique_ptr<Private> d;

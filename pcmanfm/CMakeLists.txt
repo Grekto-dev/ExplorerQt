@@ -82,6 +82,8 @@ set(pcmanfm_CORE_SRCS
     explorerfiledialog.h
     explorerfdparts.cpp
     explorerfdparts.h
+    explorerfdthumbs.cpp
+    explorerfdthumbs.h
     explorerfdfooter.cpp
     explorerfdfooter.h
     explorerfdcli.cpp

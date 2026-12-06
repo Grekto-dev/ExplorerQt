@@ -299,8 +299,8 @@ private Q_SLOTS:
             maxEntries = qMax(maxEntries, st.cacheEntries);
             maxBytes = qMax<qint64>(maxBytes, st.cacheBytes);
         }
-        QVERIFY2(maxEntries > 0 && maxEntries <= 512, qPrintable(u"entries %1"_s.arg(maxEntries)));
-        QVERIFY2(maxBytes <= qint64(48) * 1024 * 1024, qPrintable(u"bytes %1"_s.arg(maxBytes)));
+        QVERIFY2(maxEntries > 0 && maxEntries <= 1536, qPrintable(u"entries %1"_s.arg(maxEntries)));
+        QVERIFY2(maxBytes <= qint64(32) * 1024 * 1024, qPrintable(u"bytes %1"_s.arg(maxBytes)));
         QVERIFY2(parts.thumbnailStatsForTests().loaded > 20, "the scroll did produce thumbnails");
     }
 

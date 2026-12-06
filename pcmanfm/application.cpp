@@ -68,6 +68,7 @@
 #include "startupguard.h"
 #include "explorerbreadcrumb.h"
 #include "explorerdialogskin.h"
+#include "explorerfdcore.h"
 #include "explorerfiledialog.h"
 #include "explorerlegacymigration.h"
 #include "explorermessagebox.h"
@@ -350,6 +351,8 @@ bool Application::parseCommandLineArgs() {
 
         // load app config
         settings_.load(profileName_);
+        // the file dialogs of this process (ExplorerFileDialog) read the "show thumbnails" option of the live settings, once per dialog
+        ExplorerFd::setThumbnailsProvider([this] { return settings_.showThumbnails(); });
 
         // init per-folder config
         QString perFolderConfigFile = settings_.profileDir(profileName_) + QStringLiteral("/dir-settings.conf");

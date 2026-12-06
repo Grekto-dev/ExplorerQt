@@ -25,6 +25,7 @@
 #include "explorersafetext.h"
 #include "explorertheme.h"
 
+#include <libfm-qt6/core/thumbnailjob.h>
 #include <libfm-qt6/libfmqt.h>
 
 #include <QApplication>
@@ -34,6 +35,7 @@
 #include <QDir>
 #include <QEventLoop>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -41,6 +43,7 @@
 #include <QHeaderView>
 #include <QLocale>
 #include <QMouseEvent>
+#include <QSettings>
 #include <QTreeView>
 #include <QTimer>
 #include <QTranslator>
@@ -386,6 +389,24 @@ namespace {
 
 // The environment of the core, filled by the process (no Application here): section 3.2 of the design.
 // `memoryDir`: where the window memory of --remember-key goes (the profile's folder; empty = nothing is remembered).
+// W70: the thumbnail options of the profile, like the main window has them ([Thumbnail] of the same settings.conf: ShowThumbnails, MaxThumbnailFileSize,
+// MaxExternalThumbnailFileSize, ThumbnailLocalFilesOnly). Read only (nothing is created; a fifo / a folder is never opened). ShowThumbnails is true when the
+// file or the key is missing, as in the app. The size limits and "local files only" are the ones Fm::ThumbnailJob applies, so this process and the main
+// window read the same pictures under the same rules.
+void installFdThumbnails(const QStringList& profileArgs) {
+    bool show = true;
+    const QString file = PCManFM::Settings::profileDir(PCManFM::ExplorerLanguage::profileFromArguments(profileArgs), true) + QStringLiteral("/settings.conf");
+    if(QFileInfo(file).isFile()) {
+        QSettings settings(file, QSettings::IniFormat);
+        settings.beginGroup(QStringLiteral("Thumbnail"));
+        show = settings.value(QStringLiteral("ShowThumbnails"), true).toBool();
+        Fm::ThumbnailJob::setMaxThumbnailFileSize(settings.value(QStringLiteral("MaxThumbnailFileSize"), 4096).toInt());
+        Fm::ThumbnailJob::setMaxExternalThumbnailFileSize(settings.value(QStringLiteral("MaxExternalThumbnailFileSize"), -1).toInt());
+        Fm::ThumbnailJob::setLocalFilesOnly(settings.value(QStringLiteral("ThumbnailLocalFilesOnly"), true).toBool());
+    }
+    ExplorerFd::setThumbnailsProvider([show] { return show; });
+}
+
 void installFdEnvironment(const QString& memoryDir = QString()) {
     ExplorerFd::Environment env;
     env.homeDir = QDir::homePath();
@@ -771,6 +792,7 @@ int runFileDialogCli(int& argc, char** argv) {
     std::unique_ptr<Fm::LibFmQt> libFmQt;
     if(!runnerHook()) {
         libFmQt = std::make_unique<Fm::LibFmQt>();
+        installFdThumbnails(profileArgs);   // after libfm is up: the limits go into its config too
     }
     Outcome o;
     if(runnerHook()) {
