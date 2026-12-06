@@ -39,7 +39,7 @@ jobs:
           EXPLORERQT_JOBS: '4'
         run: |
           scripts/build.sh Debug --no-heavy-tests \
-            --targets "explorerqt tst_libfmdata tst_legacymigration tst_about tst_cosmdates tst_themepref tst_menuconfig"
+            --targets "explorerqt explorerqt-portal tst_libfmdata tst_legacymigration tst_about tst_cosmdates tst_themepref tst_menuconfig"
 
       - name: Quick tests (offscreen)
         run: |
