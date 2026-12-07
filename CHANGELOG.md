@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
-- **Folder Options:** the status-bar checkbox, the icon theme row and the classic context menu row (with "Personalizar…") moved from the "Geral" tab to "Modo de Exibição". Same controls, same behaviour; "Restaurar Padrões" of that tab now resets them.
+- **Folder Options:** the status bar checkbox ("Show item count and free space in the status bar"), the icon theme row and the classic context menu row (with "Customize…") moved from the "General" tab to the "View" tab. Same controls, same behaviour; "Restore Defaults" of the View tab now resets them.
 
 
 ## [0.2.3] - 2026-12-06
