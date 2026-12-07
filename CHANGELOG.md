@@ -12,6 +12,7 @@ Small release: three rows of Folder Options moved to another tab, and the `.deb`
 
 ### Changed
 
+- **Tests and origin statistics:** 374 CTest entries (317 in a Release configuration); measured again for this release, 69.1 % of the original PCManFM-Qt lines are still present and 83.3 % of today's application code is new ([ORIGIN.md](docs/ORIGIN.md)).
 - **Folder Options:** the status bar checkbox ("Show item count and free space in the status bar"), the icon theme row and the classic context menu row (with "Customize…") moved from the "General" tab to the "View" tab. Same controls, same behaviour; "Restore Defaults" of the View tab now resets them.
 - **The `.deb` recommends the `zip` package.** Compress to > ZIP file runs the external `zip` program, and a machine without it showed "The zip program was not found." and created nothing. `zip` is now in `Recommends` of the package: `sudo apt install ./explorerqt_0.2.4_amd64.deb` installs it too (unless recommended packages are turned off in apt), and `dpkg -i` does not. It is a recommended package, not a dependency: without `zip` everything else works and only that one row shows the message above. The message itself did not change.
 

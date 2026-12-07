@@ -22,6 +22,11 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 - **Folder Options: three rows moved from the General tab to the View tab.** They are the status bar checkbox ("Show item count and free space in the status bar"), the icon theme row and the classic context menu row (with "Customize…"). The controls and what they do are the same; "Restore Defaults" of the View tab now resets them.
 - **The `.deb` recommends the `zip` package.** Compress to > ZIP file runs the external `zip` program; without it the row shows "The zip program was not found." and creates nothing. `zip` is a recommended package, not a dependency: `apt install ./explorerqt_0.2.4_amd64.deb` installs it unless recommended packages are turned off in apt, `dpkg -i` does not, and a machine without it works as before, with that one row reporting the missing program.
 
+### Tests and origin
+
+- **374 CTest entries** (317 in a Release configuration, which does not compile the test hooks), the same numbers as 0.2.3: no entry was added or removed. The test that requires `zip` in `Recommends` and not in `Depends` is a new test inside the existing packaging entry, and the checks of this release's changelog entry and notes are new tests inside the public-docs entry. The Release figure is the number of entries 0.2.3 had in a Release configuration, carried over because no entry changed; it was not counted again from a Release build of this commit.
+- **Origin of the code, measured again:** 69.1 % of the original PCManFM-Qt lines are still present and 83.3 % of today's application code (60,689 of 72,814 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+
 ## What to check
 
 - Open Folder Options and look for the three rows above on the View tab (and not on the General tab); change them, press Restore Defaults on the View tab and see them go back to their defaults.
