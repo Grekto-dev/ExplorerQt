@@ -6,10 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-07
+
+Small release: three rows of Folder Options moved to another tab, and the `.deb` now recommends the `zip` package that Compress to > ZIP file needs. Nothing else changed; the [release notes](docs/RELEASE_NOTES_0.2.4.md) list what is known not to work.
+
 ### Changed
 
 - **Folder Options:** the status bar checkbox ("Show item count and free space in the status bar"), the icon theme row and the classic context menu row (with "Customize…") moved from the "General" tab to the "View" tab. Same controls, same behaviour; "Restore Defaults" of the View tab now resets them.
+- **The `.deb` recommends the `zip` package.** Compress to > ZIP file runs the external `zip` program, and a machine without it showed "The zip program was not found." and created nothing. `zip` is now in `Recommends` of the package: `sudo apt install ./explorerqt_0.2.4_amd64.deb` installs it too (unless recommended packages are turned off in apt), and `dpkg -i` does not. It is a recommended package, not a dependency: without `zip` everything else works and only that one row shows the message above. The message itself did not change.
 
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.2.4.md](docs/RELEASE_NOTES_0.2.4.md#known-limitations).
 
 ## [0.2.3] - 2026-12-06
 

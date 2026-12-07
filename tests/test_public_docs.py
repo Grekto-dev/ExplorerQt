@@ -11,15 +11,15 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PUBLIC_FILES = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md',
+PUBLIC_FILES = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md',
                 'LICENSE', 'AUTHORS', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.md',
                 '.github/ISSUE_TEMPLATE/feature_request.md', '.github/ISSUE_TEMPLATE/config.yml', '.gitattributes', '.editorconfig',
                 'docs/INSTALL.md', 'docs/ARCHITECTURE.md']
 # No local path or other machine detail in what a visitor reads first.
-NO_LOCAL_PATHS = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md',
+NO_LOCAL_PATHS = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md',
                   'docs/INSTALL.md', 'docs/ARCHITECTURE.md']
 # Documents that must be written in English (the repository is public and English is the default language of the application).
-ENGLISH_FILES = ['README.md', 'CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/ORIGIN.md', 'docs/PUBLISHING_AUDIT.md', 'docs/perf/release-0.2.0-bench.md']
+ENGLISH_FILES = ['README.md', 'CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/ORIGIN.md', 'docs/PUBLISHING_AUDIT.md', 'docs/perf/release-0.2.0-bench.md']
 PORTUGUESE_WORDS = re.compile(r'\b(para|uma|dos|das|você|não|são|também|arquivo|arquivos|pasta|janela|Lixeira|Início|Origem)\b')
 ALLOWED_ACCENTED = {'Luís'}   # a name in the list of upstream authors
 LINK = re.compile(r'(?<!\!)\[[^\]]*\]\(([^)\s]+)\)|!\[[^\]]*\]\(([^)\s]+)\)')
@@ -130,12 +130,13 @@ class PublicDocs(unittest.TestCase):
         self.assertRegex(changelog, r'(?m)^## \[0\.2\.1\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.2\.2\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.2\.3\] - \d{4}-\d{2}-\d{2}$')
-        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.2\.3\]')   # an Unreleased section (empty or with its entries) right above the current release
-        self.assertRegex(changelog, r'(?m)^## \[0\.2\.3\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.2\.2\]')   # and the current release right above the previous one
-        for version in ('0.1.0', '0.2.0', '0.2.1', '0.2.2', '0.2.3'):
+        self.assertRegex(changelog, r'(?m)^## \[0\.2\.4\] - \d{4}-\d{2}-\d{2}$')
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.2\.4\]')   # an Unreleased section (empty or with its entries) right above the current release
+        self.assertRegex(changelog, r'(?m)^## \[0\.2\.4\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.2\.3\]')   # and the current release right above the previous one
+        for version in ('0.1.0', '0.2.0', '0.2.1', '0.2.2', '0.2.3', '0.2.4'):
             self.assertTrue((ROOT / f'docs/RELEASE_NOTES_{version}.md').is_file(), version)
         current = re.search(r'set\(EXPLORERQT_VERSION "([^"]+)"\)', text('CMakeLists.txt')).group(1)
-        self.assertEqual(current, '0.2.3')
+        self.assertEqual(current, '0.2.4')
         self.assertIn(f'## [{current}]', changelog)
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('README.md'))
         self.assertIn(f'version **{current}**', text('README.md'))   # the status line
@@ -180,7 +181,7 @@ class PublicDocs(unittest.TestCase):
             return label.replace('&&{ ', '\0').replace('& } ;', '').replace('\0', '&').strip().rstrip('.…: ').strip()
         labels = {norm(pt) for pt, en in pairs.items() if len(norm(pt)) >= 8 and '%' not in pt and '\n' not in pt and norm(pt).lower() != norm(en).lower()}
         self.assertGreater(len(labels), 500)   # the parse really found the catalogue
-        user_docs = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/INSTALL.md',
+        user_docs = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/INSTALL.md',
                      'docs/PACKAGING.md', 'docs/BUILDING.md', 'docs/ARCHITECTURE.md', 'docs/TESTING_BY_HAND.md', 'packaging/THIRD_PARTY_NOTICES.md',
                      'explorerqt.1.in', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.md', '.github/ISSUE_TEMPLATE/feature_request.md']
         for rel in user_docs:
@@ -246,6 +247,46 @@ class PublicDocs(unittest.TestCase):
                        'external thumbnailers', '15 seconds', '20 seconds', 'needs a display', 'sensitive to the load', 'private sessions', 'machine-generated',
                        'Luganda and Mapudungun'):
             self.assertIn(needle, notes, needle)
+
+    def test_the_0_2_4_changelog_entry_is_dated_and_says_what_moved_and_what_is_recommended(self):
+        changelog = text('CHANGELOG.md')
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n## \[0\.2\.4\]')   # everything that was waiting is in the release: Unreleased is empty
+        entry = changelog[changelog.index('## [0.2.4]'):changelog.index('## [0.2.3]')]
+        self.assertTrue(entry.startswith('## [0.2.4] - 2026-12-07\n\nSmall release: '))
+        for heading in ('### Changed', '### Known limitations'):
+            self.assertIn(heading, entry)
+        self.assertLess(entry.index('### Changed'), entry.index('### Known limitations'))
+        self.assertIn('**Folder Options:**', entry)
+        self.assertIn('moved from the "General" tab to the "View" tab', entry)
+        self.assertIn('**The `.deb` recommends the `zip` package.**', entry)
+        self.assertIn('"The zip program was not found."', entry)   # the message of the app, in its English catalogue form
+        self.assertIn('recommended package, not a dependency', entry)
+
+    def test_the_0_2_4_release_notes_have_their_sections_and_the_honest_limits(self):
+        notes = text('docs/RELEASE_NOTES_0.2.4.md')
+        for heading in ('## Download', '## What changed', '### Changed', '## What to check', '## Known limitations', '## Licenses and attribution'):
+            self.assertIn(heading, notes)
+        self.assertIn('Released 2026-12-07', notes)
+        self.assertIn('explorerqt_0.2.4_amd64.deb', notes)
+        self.assertIn('`SHA256SUMS` file attached to the release', notes)
+        self.assertIn('sha256sum -c SHA256SUMS', notes)
+        self.assertIn('Linux Mint 22 is based on it but was not tested directly', notes)
+        self.assertIn('Ubuntu 22.04 does not install', notes)
+        self.assertNotIn('Ubuntu 24.04 / Linux Mint 22', notes)
+        self.assertIn('Larry Ewing', notes)
+        self.assertIn('a recommended package, not a dependency', notes)
+        self.assertIn('"The zip program was not found."', notes)
+        self.assertIn('Recommends', notes)
+        for needle in ('Wayland', 'Shift+F10', 'X11 only', 'machine-generated', 'Restore Defaults'):
+            self.assertIn(needle, notes, needle)
+        readme = text('README.md')
+        self.assertIn('docs/RELEASE_NOTES_0.2.4.md#known-limitations', readme)   # the README points at the notes of the current release
+        self.assertIn('[Release notes 0.2.4](docs/RELEASE_NOTES_0.2.4.md)', readme)
+
+    def test_the_package_recommends_zip_and_the_docs_say_so(self):
+        self.assertRegex(text('scripts/make-deb.sh'), r'(?m)^Recommends: [^\n]*\bzip\b')
+        self.assertNotRegex(text('scripts/make-deb.sh'), r'(?m)^Depends: [^\n]*\bzip\b')
+        self.assertIn('gvfs, zip`', text('docs/PACKAGING.md'))
 
     def test_the_0_2_1_release_notes_have_their_sections_and_the_honest_download_line(self):
         notes = text('docs/RELEASE_NOTES_0.2.1.md')
