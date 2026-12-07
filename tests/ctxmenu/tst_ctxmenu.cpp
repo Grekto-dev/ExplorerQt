@@ -1126,14 +1126,14 @@ private Q_SLOTS:
         auto* dialog = open();
         QVERIFY(dialog);
         auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-        QVERIFY2(box, "Geral must carry the context-menu style checkbox");
+        QVERIFY2(box, "Modo de Exibição must carry the context-menu style checkbox");   // moved from Geral in 0.2.4
         QCOMPARE(QString(box->text()).replace(QLatin1Char('\n'), QLatin1Char(' ')), QStringLiteral("Usar menus de contexto clássicos (sem a barra de ações)"));   // wrapped on two lines to share the restore button's row
         QVERIFY(!box->isChecked());
         QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
         auto* tabs = dialog->findChild<QTabWidget*>();
-        QCOMPARE(tabs->currentIndex(), 0);
+        tabs->setCurrentIndex(1);   // "Modo de Exibição"
         QVERIFY(box->isVisibleTo(tabs->currentWidget()));
-        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
+        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreViewDefaults"));
         QVERIFY(restore);
         QVERIFY2(box->geometry().right() < restore->geometry().left(), "the new row must not overlap the restore button");
         QVERIFY(restore->geometry().bottom() < tabs->currentWidget()->height());
@@ -1147,7 +1147,8 @@ private Q_SLOTS:
         dialog = open();
         box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
         QVERIFY(!box->isChecked());
-        restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
+        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
+        restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreViewDefaults"));
         box->setChecked(true);
         QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);   // Apply: live, dialog stays
         QVERIFY(settings().classicContextMenu());

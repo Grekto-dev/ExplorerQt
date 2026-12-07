@@ -37,6 +37,7 @@
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
+#include <QTabWidget>
 #include <QTest>
 #include <QTimer>
 #include <QTranslator>
@@ -572,6 +573,11 @@ private Q_SLOTS:
         auto* options = window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
         QVERIFY(options);
         QTest::qWait(100);
+        auto* optionTabs = options->findChild<QTabWidget*>();
+        QVERIFY(optionTabs);
+        for(int pageIndex : {0, 1}) {   // Geral and, since 0.2.4, Modo de Exibição (it holds the icon theme and classic menu rows)
+        optionTabs->setCurrentIndex(pageIndex);
+        QTest::qWait(50);
         for(auto* w : options->findChildren<QWidget*>()) {
             if(!w->isVisibleTo(options) || w->objectName().startsWith(QLatin1String("qt_"))) continue;
             if(auto* label = qobject_cast<QLabel*>(w)) {
@@ -580,7 +586,8 @@ private Q_SLOTS:
             }
             if(auto* button = qobject_cast<QPushButton*>(w)) QVERIFY2(button->width() >= button->fontMetrics().horizontalAdvance(button->text()), qPrintable(button->text() + QStringLiteral(" is cut")));
         }
-        for(const char* name : {"iconTheme", "removeDownloadedIcons", "classicContextMenu", "customizeContextMenu", "restoreGeneralDefaults"}) {
+        }
+        for(const char* name : {"iconTheme", "removeDownloadedIcons", "classicContextMenu", "customizeContextMenu", "restoreViewDefaults"}) {
             auto* c = options->findChild<QWidget*>(QString::fromLatin1(name));
             QVERIFY2(c && c->isVisibleTo(options), name);
             QVERIFY2(options->rect().contains(c->mapTo(options, QPoint(0, 0))) && options->rect().contains(c->mapTo(options, c->rect().bottomRight())), name);

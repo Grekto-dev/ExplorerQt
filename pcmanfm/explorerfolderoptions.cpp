@@ -356,7 +356,7 @@ private:
     // "Menus de contexto" row (context-menu style). Self-contained: own control, own saved value, own apply step.
     // On the "Modo de Exibição" page, next to the status info and icon theme rows (they were on the Geral page until 0.2.4).
     void buildContextMenuStyleRow(QVBoxLayout* layout) {
-        savedClassicMenu_ = settings_.classicContextMenu();
+        savedClassicMenu_ = settings_.refreshClassicContextMenu();   // what the file says now, also when another process saved it
         auto* row = new QHBoxLayout;
         row->setSpacing(8);
         classicMenu_ = option<QCheckBox>(row, tr("Usar menus de contexto clássicos\n(sem a barra de ações)"), QStringLiteral("classicContextMenu"));
