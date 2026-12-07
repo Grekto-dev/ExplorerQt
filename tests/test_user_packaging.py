@@ -1313,6 +1313,23 @@ class DebPackage(unittest.TestCase):
                 if shutil.which('apt-cache'):
                     self.assertTrue(apt_known(n), f'apt-cache does not know package {n}')
 
+    def test_zip_is_recommended_and_not_required(self):
+        # Compress to > ZIP file runs the external `zip` program and shows "The zip program was not found." without it:
+        # the package suggests it (Recommends: installed by default by apt, removable) but must not depend on it.
+        with tempfile.TemporaryDirectory() as tmp:
+            res, out = self.build(tmp)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            ctl = self.control(self.deb(out))
+            names = lambda field: [re.split(r'[ (]', d.strip())[0] for d in re.search(rf'(?m)^{field}: (.*)$', ctl).group(1).split(',')]
+            recommends, depends = names('Recommends'), names('Depends')
+            self.assertIn('zip', recommends)
+            self.assertNotIn('zip', depends)
+            self.assertEqual(sorted(recommends), sorted(['libgtk-3-0t64', 'libjpeg-turbo8', 'gvfs', 'zip']))
+            for n in recommends:
+                self.assertIn(n, self.ALLOWED | {'zip'}, f'{n} is not in the verified allow-list')
+                if shutil.which('apt-cache'):
+                    self.assertTrue(apt_known(n), f'apt-cache does not know package {n}')
+
     def test_depends_cover_every_system_library_the_shipped_elfs_need(self):
         """Completeness, derived from the real prefix: NEEDED sonames the .deb does not carry ->
         ldconfig -> dpkg -S -> package, which must be in Depends or reachable from it
