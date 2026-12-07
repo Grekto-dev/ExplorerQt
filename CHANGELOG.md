@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- **Folder Options:** the status-bar checkbox, the icon theme row and the classic context menu row (with "Personalizar…") moved from the "Geral" tab to "Modo de Exibição". Same controls, same behaviour; "Restaurar Padrões" of that tab now resets them.
+
+
 ## [0.2.3] - 2026-12-06
 
 Feature release: the Windows 11 style context menu now has the Windows 11 list of rows, not only the icon row, and the Open / Save dialog shows thumbnails. It also fixes rows of the context menus that did nothing and makes `--version` and `--help` work on a machine without a display. The [release notes](docs/RELEASE_NOTES_0.2.3.md) list what is known not to work.

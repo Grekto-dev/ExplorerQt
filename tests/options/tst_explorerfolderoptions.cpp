@@ -784,9 +784,10 @@ private Q_SLOTS:
         QVERIFY(dialog);
         verifyRoomy(dialog);
         auto* tabs = dialog->findChild<QTabWidget*>();
+        tabs->setCurrentIndex(1);   // 0.2.4: the status-bar checkbox lives on \"Modo de Exibição\", no longer on Geral
         QWidget* page = tabs->currentWidget();
         auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("centeredStatusInfo"));
-        QVERIFY2(box, "Geral must carry the status-bar checkbox");
+        QVERIFY2(box, "Modo de Exibição must carry the status-bar checkbox");
         QCOMPARE(box->text(), QStringLiteral("Mostrar número de itens e espaço livre na barra de status"));
         QVERIFY(box->isEnabled());
         QVERIFY(!box->isChecked());                                   // default: off
@@ -828,7 +829,7 @@ private Q_SLOTS:
         MainWindow second(path(root.path()));
         QVERIFY(second.findChild<StatusBar*>()->centeredInfo());
 
-        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
+        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreViewDefaults"));
         QTest::mouseClick(restore, Qt::LeftButton);                   // Restore Defaults: off, applied only on Apply/OK
         QVERIFY(!box->isChecked());
         QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
@@ -858,14 +859,15 @@ private Q_SLOTS:
         QVERIFY(QTest::qWaitForWindowExposed(dialog));
         verifyRoomy(dialog);                                          // w19: taller than the old 487 px, nothing squeezed
         auto* tabs = dialog->findChild<QTabWidget*>();
+        tabs->setCurrentIndex(1);   // 0.2.4: the status-bar, icon-theme and classic-menu rows moved from Geral to \"Modo de Exibição\"
         QWidget* page = tabs->currentWidget();
         auto* custom = dialog->findChild<QPushButton*>(QStringLiteral("customizeContextMenu"));
         auto* statusBox = dialog->findChild<QCheckBox*>(QStringLiteral("centeredStatusInfo"));
         auto* classic = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults"));
-        auto* clear = dialog->findChild<QPushButton*>(QStringLiteral("clearAppHistory"));
-        QVERIFY(custom && statusBox && classic && restore && clear);
-        for(QAbstractButton* b : {static_cast<QAbstractButton*>(custom), static_cast<QAbstractButton*>(statusBox), static_cast<QAbstractButton*>(classic), static_cast<QAbstractButton*>(restore), static_cast<QAbstractButton*>(clear)}) {
+        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreViewDefaults"));
+        auto* removeIcons = dialog->findChild<QPushButton*>(QStringLiteral("removeDownloadedIcons"));
+        QVERIFY(custom && statusBox && classic && restore && removeIcons);
+        for(QAbstractButton* b : {static_cast<QAbstractButton*>(custom), static_cast<QAbstractButton*>(statusBox), static_cast<QAbstractButton*>(classic), static_cast<QAbstractButton*>(restore), static_cast<QAbstractButton*>(removeIcons)}) {
             QVERIFY2(b->isVisibleTo(page), qPrintable(b->objectName()));
             QVERIFY2(page->rect().contains(QRect(b->mapTo(page, QPoint(0, 0)), b->size())), qPrintable(b->objectName() + QStringLiteral(" sticks out of the page")));
             QVERIFY2(b->width() >= b->sizeHint().width() && b->height() >= b->sizeHint().height(), qPrintable(b->objectName() + QStringLiteral(" is smaller than its own size hint")));

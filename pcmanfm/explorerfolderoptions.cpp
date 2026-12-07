@@ -261,26 +261,17 @@ private:
             (defaults.singleClick ? singleClick_ : doubleClick_)->setChecked(true);
             showRecent_->setChecked(defaults.showRecent);
             showFrequent_->setChecked(defaults.showFrequent);
-            restoreContextMenuStyle();
-            restoreStatusInfo();
             restoreNewTab();
         });
-        buildContextMenuStyleRow(layout);   // shares the restore button's row: the fixed 487 px page has no spare height for another row
-        buildIconSetRow(layout);            // must run right after it: stacks above that row (takes the row just added)
-        buildStatusInfoRow(layout);         // stacks above the icon set row (takes the layout just added)
-        buildNewTabRow(layout);             // the same, one more: stacks above the status info row
+        buildNewTabRow(layout);             // stacks above the restore button (takes the item just added)
         return page;
     }
 
     // Icon theme row (Appearance/IconTheme): "Tema de ícones: [Fluent (padrão) | Windows]  [Remover ícones baixados]"; the note is a tooltip here.
     // Self-contained like the rows around it, but IMMEDIATE (it does not wait for Apply / OK, nor does Restore Defaults touch it): selecting
     // Windows opens the disclaimer popup and downloads, so it cannot be a deferred change. Same control, same state as Preferences (they
-    // follow ExplorerIconTheme::changed). The page is a fixed 487 px tall with ~22 px spare: one row, stacked 1 px apart right
-    // above the classic-menu row (it takes the row just added by buildContextMenuStyleRow()).
+    // follow ExplorerIconTheme::changed).
     void buildIconSetRow(QVBoxLayout* layout) {
-        auto* classicRow = layout->takeAt(layout->count() - 1);
-        auto* bottom = new QVBoxLayout;
-        bottom->setSpacing(4);
         auto* row = new QHBoxLayout;
         row->setSpacing(8);
         auto* label = note(tr("Tema de ícones:"));
@@ -295,14 +286,11 @@ private:
         row->addWidget(label);
         row->addWidget(iconTheme_, 1);
         row->addWidget(removeIcons_);
-        bottom->addLayout(row);
-        // The fixed 487 px page has no room for a note line (a second line makes the Privacidade note wrap and clips Restore Defaults at
-        // 120 % / 150 % text): the note "Os ícones do Windows são baixados após sua confirmação." is the tooltip and the accessible
-        // description of the combo and of the button; Preferences shows it as a visible line.
+        // The note "Os ícones do Windows são baixados após sua confirmação." is the tooltip and the accessible description of the combo and of
+        // the button; Preferences shows it as a visible line.
         iconTheme_->setAccessibleDescription(ExplorerIconTheme::windowsNote());
         removeIcons_->setAccessibleDescription(ExplorerIconTheme::windowsNote());
-        bottom->addItem(classicRow);
-        layout->addLayout(bottom);
+        layout->addLayout(row);
         syncIconTheme();
         connect(iconTheme_, &QComboBox::activated, this, [this](int index) {
             if(index == 1) ExplorerIconTheme::requestWindows(this);
@@ -323,13 +311,8 @@ private:
     // above: own control, own saved value, own apply step (live: every window's status bar follows through MainWindow::updateFromSettings).
     void buildStatusInfoRow(QVBoxLayout* layout) {
         savedStatusInfo_ = settings_.centeredStatusInfo();
-        auto* below = layout->takeAt(layout->count() - 1);
-        auto* stack = new QVBoxLayout;
-        stack->setSpacing(4);
-        statusInfo_ = option<QCheckBox>(stack, tr("Mostrar número de itens e espaço livre na barra de status"), QStringLiteral("centeredStatusInfo"));
+        statusInfo_ = option<QCheckBox>(layout, tr("Mostrar número de itens e espaço livre na barra de status"), QStringLiteral("centeredStatusInfo"));
         statusInfo_->setToolTip(tr("Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre."));
-        stack->addItem(below);
-        layout->addLayout(stack);
         statusInfo_->setChecked(savedStatusInfo_);
     }
     // w20 (H6) "Abrir novas abas em: [Início | Esta pasta]" (Behavior/NewTabOpensHome, default Home as measured on Windows 11): what "+", Ctrl+T and the
@@ -371,25 +354,17 @@ private:
     }
 
     // "Menus de contexto" row (context-menu style). Self-contained: own control, own saved value, own apply step.
-    // Must run right after the page's restoreButton(): that last widget moves into one row with the checkbox (two text lines).
+    // On the "Modo de Exibição" page, next to the status info and icon theme rows (they were on the Geral page until 0.2.4).
     void buildContextMenuStyleRow(QVBoxLayout* layout) {
-        savedClassicMenu_ = settings_.refreshClassicContextMenu();   // what the file says now, also when another process saved it
-        auto* restoreItem = layout->takeAt(layout->count() - 1);
-        QWidget* restore = restoreItem->widget();
-        delete restoreItem;
+        savedClassicMenu_ = settings_.classicContextMenu();
         auto* row = new QHBoxLayout;
         row->setSpacing(8);
         classicMenu_ = option<QCheckBox>(row, tr("Usar menus de contexto clássicos\n(sem a barra de ações)"), QStringLiteral("classicContextMenu"));
-        // "Personalizar…" (context-menu editor window) stacks above the restore button: the fixed page has no room for another row.
-        auto* buttons = new QVBoxLayout;
-        buttons->setSpacing(4);
         customizeMenu_ = action(tr("Personalizar…"), QStringLiteral("customizeContextMenu"));
         customizeMenu_->setToolTip(tr("Personalizar menu de contexto…\nReordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar."));
         customizeMenu_->setAccessibleName(tr("Personalizar menu de contexto"));
         connect(customizeMenu_, &QPushButton::clicked, this, [this] { showExplorerMenuEditor(this); });
-        buttons->addWidget(customizeMenu_);
-        buttons->addWidget(restore);
-        row->addLayout(buttons);
+        row->addWidget(customizeMenu_, 0, Qt::AlignVCenter);
         layout->addLayout(row);
         classicMenu_->setToolTip(tr("Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas."));
         classicMenu_->setChecked(savedClassicMenu_);
@@ -465,8 +440,13 @@ private:
         list->addStretch();
         scroll->setWidget(items);
         layout->addWidget(scroll);
+        buildStatusInfoRow(layout);         // the rows that used to sit at the bottom of the Geral page (moved here, same controls and names)
+        buildIconSetRow(layout);
+        buildContextMenuStyleRow(layout);
         restoreButton(layout, QStringLiteral("restoreViewDefaults"), [this] {
             const auto defaults = Options::defaults();
+            restoreContextMenuStyle();
+            restoreStatusInfo();
             (defaults.hidden ? showHidden_ : hideHidden_)->setChecked(true);
             alwaysIcons_->setChecked(defaults.iconsOnly);
             rememberViews_->setChecked(defaults.rememberViews);
