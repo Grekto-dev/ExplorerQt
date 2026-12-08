@@ -250,7 +250,7 @@ class PublicDocs(unittest.TestCase):
 
     def test_the_0_2_4_changelog_entry_is_dated_and_says_what_moved_and_what_is_recommended(self):
         changelog = text('CHANGELOG.md')
-        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n## \[0\.2\.4\]')   # everything that was waiting is in the release: Unreleased is empty
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.2\.4\]')   # the 0.2.4 section sits right below Unreleased (which may list later fixes)
         entry = changelog[changelog.index('## [0.2.4]'):changelog.index('## [0.2.3]')]
         self.assertTrue(entry.startswith('## [0.2.4] - 2026-12-07\n\nSmall release: '))
         for heading in ('### Changed', '### Known limitations'):

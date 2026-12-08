@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- **Address bar after going back:** after entering a sub-folder and coming back (Back button, Alt+Left, Up, or a click on an earlier crumb), the list and the tab showed the folder you came back to but the breadcrumb still ended at the sub-folder you had left. The crumbs that follow the current folder are now dropped, in the main window and in the Open / Save dialog. Found in 0.2.4; not checked in earlier versions.
+
 ## [0.2.4] - 2026-12-07
 
 Small release: three rows of Folder Options moved to another tab, and the `.deb` now recommends the `zip` package that Compress to > ZIP file needs. Nothing else changed; the [release notes](docs/RELEASE_NOTES_0.2.4.md) list what is known not to work.
