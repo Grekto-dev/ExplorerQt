@@ -1740,6 +1740,24 @@ private:
         });
     }
 
+    // libfm's PathBar keeps the crumbs that were ahead of the current one when the path goes to an ancestor (Back, Up, a click on an earlier
+    // crumb): the bar went on showing the sub-folder that had just been left (found in 0.2.4). The address bar names the folder the view
+    // shows, so whatever follows the checked crumb goes (hidden now, deleted once the layout is done with it).
+    static void dropCrumbsAfterTheCurrentOne(QLayout* layout) {
+        int checked = -1;
+        for(int i = 0; i < layout->count(); ++i) {
+            auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
+            if(segment && segment->isChecked() && !segment->isHidden()) checked = i;
+        }
+        if(checked < 0) return;
+        for(int i = checked + 1; i < layout->count(); ++i) {
+            auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
+            if(!segment || segment->isHidden()) continue;
+            segment->hide();
+            segment->deleteLater();
+        }
+    }
+
     void sync() {
         auto* scroll = area_->horizontalScrollBar();
         // The wrapper owns presentation only: libfm still enables the actual
@@ -1748,6 +1766,7 @@ private:
         setGeometry(parentWidget()->rect());
 
         auto* layout = area_->widget()->layout();
+        dropCrumbsAfterTheCurrentOne(layout);
         QToolButton* first = nullptr;
         for(int i = 0; i < layout->count(); ++i) {
             auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());

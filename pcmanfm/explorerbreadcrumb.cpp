@@ -1117,7 +1117,8 @@ QList<QToolButton*> BreadcrumbBehavior::segments() const {
     QList<QToolButton*> out;
     if(auto* layout = content_->layout()) {
         for(int i = 0; i < layout->count(); ++i) {
-            if(auto* button = qobject_cast<QToolButton*>(layout->itemAt(i)->widget())) out << button;
+            auto* button = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
+            if(button && !button->isHidden()) out << button;   // a crumb dropped after Back/Up is hidden until its deletion
         }
     }
     return out;
