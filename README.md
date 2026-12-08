@@ -84,7 +84,7 @@ English is the default language: the app opens in English whatever the system lo
 
 ## Known limitations
 
-The full list, with the reasons, is in the [0.2.4 release notes](docs/RELEASE_NOTES_0.2.4.md#known-limitations). The ones that matter most:
+The full list, with the reasons, is in the [0.2.5 release notes](docs/RELEASE_NOTES_0.2.5.md#known-limitations). The ones that matter most:
 
 - X11 only; Wayland is untested.
 - The translations are machine-generated and unreviewed.
@@ -96,7 +96,7 @@ The full list, with the reasons, is in the [0.2.4 release notes](docs/RELEASE_NO
 
 ## Origin and credits
 
-ExplorerQt is a **fork of [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt) 2.4.1** (LXQt project; authors: Hong Jen Yee (PCMan), the LXQt team, tsujan and many others, see [AUTHORS](AUTHORS)) and uses [libfm-qt](https://github.com/lxqt/libfm-qt) 2.4.0 as its library, with 10 local patches (`patches/libfm-qt/`). This repository keeps the complete upstream git history, so every upstream author keeps their attribution. The upstream README is preserved in [README.upstream.md](README.upstream.md) and the upstream change log in [CHANGELOG](CHANGELOG).
+ExplorerQt is a **fork of [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt) 2.4.1** (LXQt project; authors: Hong Jen Yee (PCMan), the LXQt team, tsujan and many others, see [AUTHORS](AUTHORS)) and uses [libfm-qt](https://github.com/lxqt/libfm-qt) 2.4.0 as its library, with 11 local patches (`patches/libfm-qt/`). This repository keeps the complete upstream git history, so every upstream author keeps their attribution. The upstream README is preserved in [README.upstream.md](README.upstream.md) and the upstream change log in [CHANGELOG](CHANGELOG).
 
 How much of the original code is left was **measured** with `git blame -w -M -C` over the application sources (`pcmanfm/*.cpp|h|ui`); method and full numbers are in [docs/ORIGIN.md](docs/ORIGIN.md) and [docs/origin-stats.json](docs/origin-stats.json), and in the app under *About > Origin and credits* (figures measured at commit `5da04bf9ae`):
 
@@ -111,4 +111,4 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 ## More documentation
 
-[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.2.4](docs/RELEASE_NOTES_0.2.4.md) ([0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
+[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.2.5](docs/RELEASE_NOTES_0.2.5.md) ([0.2.4](docs/RELEASE_NOTES_0.2.4.md), [0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
