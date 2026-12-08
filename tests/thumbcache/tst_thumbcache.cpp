@@ -292,8 +292,8 @@ private Q_SLOTS:
         QProcess probe;
         probe.start(u"unshare"_s, {u"-Urm"_s, u"true"_s});
         if(!probe.waitForFinished(5000) || probe.exitCode() != 0) QSKIP("unshare -Urm is not available here");
-        // another filesystem than /dev/shm: the scratch folder of the tests
-        QTemporaryDir other{QDir::homePath() + u"/.hermes/cache/scratch/w78tc-other-XXXXXX"_s};
+        // another filesystem than /dev/shm: TMPDIR (the scratch folder of the test session)
+        QTemporaryDir other{QDir::tempPath() + u"/w78tc-other-XXXXXX"_s};   // TMPDIR of the test session: not /dev/shm
         if(!other.isValid()) QSKIP("no folder on another filesystem");
         struct stat a, b;
         QVERIFY(::stat("/dev/shm", &a) == 0 && ::stat(QFile::encodeName(other.path()).constData(), &b) == 0);
@@ -313,7 +313,8 @@ private Q_SLOTS:
         QVERIFY2(out.contains(u"RESULT refused=0"_s), qPrintable(out));
         QCOMPARE(snapshot(other.path()), otherBefore);                                   // the mounted folder / file kept everything
         // the mount over `large` hid its three files; they were never deleted by this purge, and `normal` (same filesystem) was swept
-        QVERIFY(!QFileInfo::exists(f.root() + u"/normal/"_s + hexName(0)));
+        QVERIFY(!QFileInfo::exists(f.root() + u"/normal/"_s + hexName(1)));              // the others of `normal` (same filesystem) were swept
+        QVERIFY(QFileInfo::exists(f.root() + u"/normal/"_s + hexName(0)));               // the one with a file of another filesystem mounted over it was skipped
         QVERIFY(QFileInfo::exists(f.root() + u"/large/"_s + hexName(0)));
         QVERIFY2(out.contains(u"MOUNTEDFILE kept"_s), qPrintable(out));
     }
@@ -435,7 +436,7 @@ private Q_SLOTS:
         setrlimit(RLIMIT_NPROC, &old);
         QTRY_VERIFY_WITH_TIMEOUT(done, 10000);
         QVERIFY(!result.threaded);
-        QCOMPARE(result.deleted, 4 * 3);
+        QCOMPARE(result.deleted, 5 * 3);
     }
 
     void noCallbackWithoutContext() {

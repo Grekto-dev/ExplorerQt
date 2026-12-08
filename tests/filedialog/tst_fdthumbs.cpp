@@ -14,6 +14,9 @@
 #include <libfm-qt6/proxyfoldermodel.h>
 
 #include <QAbstractItemView>
+#include <QCryptographicHash>
+#include <QUrl>
+#include <functional>
 #include <QAction>
 #include <QApplication>
 #include <QDir>
@@ -176,8 +179,9 @@ class TstFdThumbs : public QObject {
 
     // The real `explorerqt --file-dialog open` on a folder of pictures with the given [Thumbnail] settings: the state it wrote and the picture of the dialog.
     // `colours` = how many of the first `count` test colours are on that picture (20 px each at least).
-    struct RealRun { QJsonObject state; int colours = 0; int cacheFiles = 0; QString error; };
-    static RealRun runRealDialog(const QByteArray& thumbnailGroup, const QString& picturesDir, int count, const QProcessEnvironment& extra = QProcessEnvironment()) {
+    struct RealRun { QJsonObject state; int colours = 0; int cacheFiles = 0; QString error; QImage shot; };
+    static RealRun runRealDialog(const QByteArray& thumbnailGroup, const QString& picturesDir, int count, const QProcessEnvironment& extra = QProcessEnvironment(),
+                                 const std::function<void(const QString& cacheHome)>& prepare = {}) {
         RealRun out;
 #ifdef EXPLORERQT_BINARY
         QTemporaryDir home{u"/dev/shm/w70h-XXXXXX"_s};
@@ -202,6 +206,7 @@ class TstFdThumbs : public QObject {
         env.insert(u"EXPLORERQT_FD_TEST_GRAB_MS"_s, u"3500"_s);
         env.insert(extra);
         p.setProcessEnvironment(env);
+        if(prepare) prepare(home.filePath(u"k"_s));
         p.start(QStringLiteral(EXPLORERQT_BINARY), {u"--file-dialog"_s, u"open"_s, u"--dir"_s, picturesDir});
         if(!p.waitForFinished(60000)) { out.error = u"the dialog process did not finish"_s; return out; }
         QFile js(png + u".json"_s);
@@ -209,6 +214,7 @@ class TstFdThumbs : public QObject {
         out.state = QJsonDocument::fromJson(js.readAll()).object();
         const QImage shot(png);
         if(shot.isNull()) { out.error = u"no picture"_s; return out; }
+        out.shot = shot;
         for(int i = 0; i < count; ++i) {
             const QColor want = colourOf(i);
             int n = 0;
@@ -505,6 +511,59 @@ private Q_SLOTS:
             QCOMPARE(found, 0);
             QCOMPARE(state.value(u"thumbsStarted"_s).toInt(-1), 0);
             QCOMPARE(filesIn(home.filePath(u"k/thumbnails"_s)), 0);
+        }
+#else
+        QSKIP("needs the explorerqt binary");
+#endif
+    }
+
+    // w78: [Thumbnail] CacheEnabled of the profile reaches the separate `--file-dialog` process (installFdThumbnails). With the key absent / true the dialog
+    // reads a valid PNG of the freedesktop cache (a planted one of another colour for the first picture is what is painted) and writes the others; with
+    // false the pictures still show, in their own colours, and nothing is read from or written to $XDG_CACHE_HOME/thumbnails.
+    void theRealFileDialogProcessHonoursCacheEnabled_data() {
+        QTest::addColumn<QByteArray>("group");
+        QTest::addColumn<bool>("cacheOn");
+        QTest::newRow("key absent") << QByteArray("ShowThumbnails=true") << true;
+        QTest::newRow("true") << QByteArray("ShowThumbnails=true\nCacheEnabled=true") << true;
+        QTest::newRow("false") << QByteArray("ShowThumbnails=true\nCacheEnabled=false") << false;
+    }
+    void theRealFileDialogProcessHonoursCacheEnabled() {
+#ifdef EXPLORERQT_BINARY
+        QFETCH(QByteArray, group);
+        QFETCH(bool, cacheOn);
+        QTemporaryDir pics{u"/dev/shm/w70-XXXXXX"_s};
+        makePictures(pics.path(), 12);
+        const QString first = pics.path() + u"/img-0000.png"_s;
+        const QString plantedFile = [&] {
+            const QByteArray uri = QUrl::fromLocalFile(first).toEncoded();
+            return QString::fromLatin1(QCryptographicHash::hash(uri, QCryptographicHash::Md5).toHex());
+        }() + u".png"_s;
+        const QColor planted(255, 0, 255);
+        QString plantedPath;
+        const RealRun run = runRealDialog(group, pics.path(), 12, QProcessEnvironment(), [&](const QString& cacheHome) {
+            QDir().mkpath(cacheHome + u"/thumbnails/normal"_s);
+            plantedPath = cacheHome + u"/thumbnails/normal/"_s + plantedFile;
+            QImage img(128, 96, QImage::Format_RGB32);
+            img.fill(planted);
+            img.setText(u"Thumb::MTime"_s, QString::number(QFileInfo(first).lastModified().toSecsSinceEpoch()));
+            img.setText(u"Thumb::URI"_s, QString::fromLatin1(QUrl::fromLocalFile(first).toEncoded()));
+            QVERIFY(img.save(plantedPath, "PNG"));
+        });
+        QVERIFY2(run.error.isEmpty(), qPrintable(run.error));
+        QVERIFY2(run.colours >= 5, qPrintable(u"%1 of the 12 colours painted"_s.arg(run.colours)));   // pictures show either way
+        int magenta = 0;
+        for(int y = 0; y < run.shot.height(); ++y)
+            for(int x = 0; x < run.shot.width(); ++x) {
+                const QColor c = run.shot.pixelColor(x, y);
+                if(qAbs(c.red() - planted.red()) < 10 && qAbs(c.green() - planted.green()) < 10 && qAbs(c.blue() - planted.blue()) < 10) ++magenta;
+            }
+        if(cacheOn) {
+            QVERIFY2(magenta >= 20, "the cached PNG must be what the dialog shows");
+            QVERIFY2(run.cacheFiles > 1, "the other pictures must be written to the cache");
+        }
+        else {
+            QCOMPARE(magenta, 0);              // the planted PNG was not read
+            QCOMPARE(run.cacheFiles, 1);       // and nothing was written: only the planted file is there
         }
 #else
         QSKIP("needs the explorerqt binary");

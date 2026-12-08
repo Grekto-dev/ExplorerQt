@@ -137,6 +137,68 @@ static QPointF subPixelPhase(QWidget* widget, const QRect& logical) {
     static QColor surroundOf(QCheckBox* box) {   // real background next to the box, read from the already painted window
         return grabRect(box, QRect(-2, box->height() / 2, 1, 1)).pixelColor(0, 0);
     }
+    // ---- w78: "Guardar miniaturas em cache" (Keep a cache of thumbnails) ----
+    // Answers the confirmation box of the purge (ExplorerMessageBox "thumbnailCachePurgeBox", opened from apply()) by clicking the button whose text
+    // contains `answer`, or by sending Esc when `answer` is "Esc". `seen` counts the boxes met; `focusText` is the text of the button that had the focus.
+    struct PurgeBoxDriver {
+        QTimer timer;
+        QPointer<ExplorerMessageBox> current;
+        QString answer;
+        int seen = 0;
+        QString focusText;
+        PurgeBoxDriver(const QString& what) : answer(what) {
+            timer.setInterval(15);
+            QObject::connect(&timer, &QTimer::timeout, &timer, [this] {
+                auto* box = qobject_cast<ExplorerMessageBox*>(QApplication::activeModalWidget());
+                if(!box || box->objectName() != QStringLiteral("thumbnailCachePurgeBox") || box == current.data()) return;
+                current = box;
+                ++seen;
+                if(auto* focused = qobject_cast<QAbstractButton*>(box->focusWidget())) focusText = focused->text();
+                if(answer == QLatin1String("Esc")) {
+                    QTest::keyClick(box, Qt::Key_Escape);
+                    return;
+                }
+                for(auto* b : box->findChildren<QAbstractButton*>()) {
+                    if(b->isVisible() && b->text().contains(answer)) { b->click(); return; }
+                }
+                box->reject();
+            });
+            timer.start();
+        }
+    };
+
+    static QString cacheRoot() { return ExplorerThumbCache::defaultRoot(); }
+    static QString hexFile(int i) { return QString::fromLatin1(QCryptographicHash::hash(QByteArray::number(i), QCryptographicHash::Md5).toHex()) + QStringLiteral(".png"); }
+    static void plantFile(const QString& path) {
+        QDir().mkpath(QFileInfo(path).absolutePath());
+        QFile f(path);
+        f.open(QIODevice::WriteOnly);
+        f.write("png");
+    }
+    // 3 thumbnails in each of the four size folders + 3 failure markers of ours, and the things around that are NOT ours
+    static void plantCache() {
+        QDir(cacheRoot()).removeRecursively();
+        for(const char* d : {"normal", "large", "x-large", "xx-large", "fail/explorerqt"})
+            for(int i = 0; i < 3; ++i) plantFile(cacheRoot() + QLatin1Char('/') + QLatin1String(d) + QLatin1Char('/') + hexFile(i));
+        plantFile(cacheRoot() + QStringLiteral("/fail/gnome-thumbnail-factory/") + hexFile(1));
+        plantFile(cacheRoot() + QStringLiteral("/readme.txt"));
+        plantFile(cacheRoot() + QStringLiteral("/normal/not-a-thumbnail.png"));
+    }
+    static int ourFiles() {
+        int n = 0;
+        for(const char* d : {"normal", "large", "x-large", "xx-large", "fail/explorerqt"})
+            n += QDir(cacheRoot() + QLatin1Char('/') + QLatin1String(d)).entryList({QStringLiteral("????????????????????????????????.png")}, QDir::Files).size();
+        return n;
+    }
+    static bool othersIntact() {
+        return QFileInfo::exists(cacheRoot() + QStringLiteral("/fail/gnome-thumbnail-factory/") + hexFile(1)) && QFileInfo::exists(cacheRoot() + QStringLiteral("/readme.txt"))
+            && QFileInfo::exists(cacheRoot() + QStringLiteral("/normal/not-a-thumbnail.png"));
+    }
+    static QVariant diskKey(const QString& key) {
+        const QString file = app()->settings().profileDir(QStringLiteral("folder-options-test")) + QStringLiteral("/settings.conf");
+        return QSettings(file, QSettings::IniFormat).value(key);
+    }
+
 private Q_SLOTS:
     void initTestCase() {
         QVERIFY(!qEnvironmentVariableIsSet("EXPLORER_ICON_SET"));
@@ -844,68 +906,6 @@ private Q_SLOTS:
         QVERIFY(!window.findChild<StatusBar*>()->centeredInfo());
         QVERIFY(!second.findChild<StatusBar*>()->centeredInfo());     // every window follows
         QVERIFY(!QSettings(file, QSettings::IniFormat).value(QStringLiteral("Behavior/CenteredStatusInfo")).toBool());
-    }
-
-    // ---- w78: "Guardar miniaturas em cache" (Keep a cache of thumbnails) ----
-    // Answers the confirmation box of the purge (ExplorerMessageBox "thumbnailCachePurgeBox", opened from apply()) by clicking the button whose text
-    // contains `answer`, or by sending Esc when `answer` is "Esc". `seen` counts the boxes met; `focusText` is the text of the button that had the focus.
-    struct PurgeBoxDriver {
-        QTimer timer;
-        QPointer<ExplorerMessageBox> current;
-        QString answer;
-        int seen = 0;
-        QString focusText;
-        PurgeBoxDriver(const QString& what) : answer(what) {
-            timer.setInterval(15);
-            QObject::connect(&timer, &QTimer::timeout, &timer, [this] {
-                auto* box = qobject_cast<ExplorerMessageBox*>(QApplication::activeModalWidget());
-                if(!box || box->objectName() != QStringLiteral("thumbnailCachePurgeBox") || box == current.data()) return;
-                current = box;
-                ++seen;
-                if(auto* focused = qobject_cast<QAbstractButton*>(box->focusWidget())) focusText = focused->text();
-                if(answer == QLatin1String("Esc")) {
-                    QTest::keyClick(box, Qt::Key_Escape);
-                    return;
-                }
-                for(auto* b : box->findChildren<QAbstractButton*>()) {
-                    if(b->isVisible() && b->text().contains(answer)) { b->click(); return; }
-                }
-                box->reject();
-            });
-            timer.start();
-        }
-    };
-
-    static QString cacheRoot() { return ExplorerThumbCache::defaultRoot(); }
-    static QString hexFile(int i) { return QString::fromLatin1(QCryptographicHash::hash(QByteArray::number(i), QCryptographicHash::Md5).toHex()) + QStringLiteral(".png"); }
-    static void plantFile(const QString& path) {
-        QDir().mkpath(QFileInfo(path).absolutePath());
-        QFile f(path);
-        f.open(QIODevice::WriteOnly);
-        f.write("png");
-    }
-    // 3 thumbnails in each of the four size folders + 3 failure markers of ours, and the things around that are NOT ours
-    static void plantCache() {
-        QDir(cacheRoot()).removeRecursively();
-        for(const char* d : {"normal", "large", "x-large", "xx-large", "fail/explorerqt"})
-            for(int i = 0; i < 3; ++i) plantFile(cacheRoot() + QLatin1Char('/') + QLatin1String(d) + QLatin1Char('/') + hexFile(i));
-        plantFile(cacheRoot() + QStringLiteral("/fail/gnome-thumbnail-factory/") + hexFile(1));
-        plantFile(cacheRoot() + QStringLiteral("/readme.txt"));
-        plantFile(cacheRoot() + QStringLiteral("/normal/not-a-thumbnail.png"));
-    }
-    static int ourFiles() {
-        int n = 0;
-        for(const char* d : {"normal", "large", "x-large", "xx-large", "fail/explorerqt"})
-            n += QDir(cacheRoot() + QLatin1Char('/') + QLatin1String(d)).entryList({QStringLiteral("????????????????????????????????.png")}, QDir::Files).size();
-        return n;
-    }
-    static bool othersIntact() {
-        return QFileInfo::exists(cacheRoot() + QStringLiteral("/fail/gnome-thumbnail-factory/") + hexFile(1)) && QFileInfo::exists(cacheRoot() + QStringLiteral("/readme.txt"))
-            && QFileInfo::exists(cacheRoot() + QStringLiteral("/normal/not-a-thumbnail.png"));
-    }
-    static QVariant diskKey(const QString& key) {
-        const QString file = app()->settings().profileDir(QStringLiteral("folder-options-test")) + QStringLiteral("/settings.conf");
-        return QSettings(file, QSettings::IniFormat).value(key);
     }
 
     void thumbnailCacheCheckboxIsTickedByDefaultSitsBelowAlwaysIconsAndRestoreReticksIt() {
