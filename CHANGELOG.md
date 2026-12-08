@@ -12,7 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 
-- **Address bar after going back:** after entering a sub-folder and coming back (Back button, Alt+Left, Up, or a click on an earlier crumb), the list and the tab showed the folder you came back to but the breadcrumb still ended at the sub-folder you had left. The crumbs that follow the current folder are now dropped, in the main window and in the Open / Save dialog. Found in 0.2.4; not checked in earlier versions.
+- **Address bar after going back:** after entering a sub-folder and coming back (Back button, Alt+Left, Up, Forward, a typed path, the navigation pane...), the list and the tab showed the folder you came back to but the breadcrumb still ended at the sub-folder you had left. Back, Forward, Up and any navigation other than clicking a crumb now leave the bar naming the current folder, in the main window and in the Open / Save dialog; clicking an earlier crumb still keeps the crumbs ahead, as Windows does. Found in 0.2.4; not checked in earlier versions.
 
 ## [0.2.4] - 2026-12-07
 

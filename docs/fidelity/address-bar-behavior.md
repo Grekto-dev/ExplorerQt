@@ -111,7 +111,7 @@ Conclusions (measured): the pressed → flyout interval varies from 2 to 10 fram
 | D8 | After the flyout closes, **hover only returns when the mouse moves** (8–9 frames without a fill with the cursor still) | (no flyout) | W f107–f115, f254–f263 |
 | D9 | The **last** segment has no chevron when the folder is empty (empty Downloads, f1) — hypothesis: the chevron only appears if there are subfolders | Chevron always after the last segment | W f1; A f1 |
 | D10 | Geometry: group 26 px high (4 px slack above/below), label with ≈ 10 px of slack, chevron 25 px | Box 28 px with 2 px margin, 8 px on the left and 20 px on the right (16 px chevron inside the padding) | W f60; A f88 |
-| D11 | — | The bar **retains the segments ahead** when going up ("pedro > Downloads >" after clicking "home"/"pedro", f57–f84). **Windows NOT MEASURED** (no click on a label) | A f57–f84 |
+| D11 | A click on an earlier crumb navigates and **keeps the segments ahead** ("pedro > Downloads >" after clicking "pedro", f57–f84; "pedro" becomes the active one). Every other way of getting to an ancestor shows only the current path | libfm kept the segments ahead for **every** navigation to an ancestor (Back, Up, a typed path), so the bar went on naming the folder that had been left | W f57–f84; A f57–f84 |
 | = | Hover turns on and off in ≤ 1 frame, no fade | same — **no difference** | W f50, f291; A f23, f174 |
 | = | No tooltip on the segments | no tooltip in the video — **no measured difference** | W f1–f350 |
 
@@ -171,7 +171,7 @@ Dark theme: measured values; light theme: **NOT MEASURED** ⇒ the same roles wi
 | D8 hover only returns after the mouse moves | **closed** | `secondChevronClickClosesAndHoverReturnsOnlyAfterMouseMoves` |
 | D9 last segment without a chevron if the folder has no subfolders | **closed as a hypothesis** (local only; remote ones keep the separator without a flyout) | `lastCrumbHasAChevronOnlyWhenTheFolderHasSubfolders` |
 | D10 geometry: group 24 of 32 px, label 9 px of slack, chevron 24 px | **closed** (video→guest scale NOT MEASURED) | QSS `#explorerAddress QToolButton` |
-| D11 segments ahead retained when going up | **open**: it is libfm behavior; Windows NOT MEASURED | — |
+| D11 segments ahead after a click on an earlier crumb | **closed: measured on Windows** (click on an earlier crumb keeps the crumbs ahead, f84); every other navigation (Back, Forward, Up, typed path, ...) shows only the current path | `clickingAnEarlierCrumbKeepsTheLaterCrumbs` (mouse and Space, then Up), `backAndForthKeepsTheAddressBarCurrent` (Enter/double click x Alt+Left/Back/Alt+Up/Up button, then Alt+Right/Forward), `backTwoLevelsLeavesOnlyTheCurrentPath`, `typedAncestorPathLeavesNoLaterCrumbs`, `aProgrammaticChdirToAnAncestorLeavesNoLaterCrumbs`, `clickingACrumbThenBackLeavesOnlyTheCurrentPath`; `breadcrumbEndScrollerOnlyAppearsWhenItCanScroll`, `breadcrumbTabRevealsClippedTarget` |
 | Click on the empty area → text field with the full path selected; Esc cancels (without clearing the search filter); Enter navigates; focus loss restores | **closed as expected from Explorer** (NOT MEASURED in the video) — `PathBar::openEditor` already did it; Esc was what was missing | `emptyAreaOpensTheEditor…`, `escapeCancelsEditing…`, `escapeInTheEditorLeavesTheSearchFilterAlone`, `enterNavigates…`, `losingFocusRestores…` |
 | Right button, hover on the icon/icon's chevron, hover/keyboard in the flyout, light theme, curves | **open** — §6/§7 | — |
 
