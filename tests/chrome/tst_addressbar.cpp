@@ -57,7 +57,7 @@ class AddressBarTest : public QObject {
     static QList<QToolButton*> segmentsOf(Fm::PathBar* bar) {
         QList<QToolButton*> out;
         auto* layout = areaOf(bar)->widget()->layout();
-        for(int i = 0; i < layout->count(); ++i) if(auto* b = qobject_cast<QToolButton*>(layout->itemAt(i)->widget())) out << b;
+        for(int i = 0; i < layout->count(); ++i) if(auto* b = qobject_cast<QToolButton*>(layout->itemAt(i)->widget())) if(!b->isHidden()) out << b;   // a crumb dropped for the current path is hidden until deleted
         return out;
     }
     static QToolButton* checkedOf(Fm::PathBar* bar) {
@@ -454,27 +454,48 @@ private Q_SLOTS:
             QTest::keyClick(view, Qt::Key_Return);
         }
     }
+    // The crumbs that ARE on the bar, as "a > b > c", and the one that is checked.
+    QString crumbs(PCManFM::MainWindow* w) {
+        QStringList texts; for(auto* b : segmentsOf(barOf(w))) texts << b->text();
+        return texts.join(QStringLiteral(" > "));
+    }
+    QString tail(const QString& path, int n) { const QStringList parts = path.split(QLatin1Char('/'), Qt::SkipEmptyParts); return parts.mid(parts.size() - n).join(QStringLiteral(" > ")); }
+    void goUp(PCManFM::MainWindow* w, const QString& how) {
+        if(how == QLatin1String("altLeft")) QTest::keyClick(w, Qt::Key_Left, Qt::AltModifier);
+        else if(how == QLatin1String("button")) QTest::mouseClick(w->findChild<QToolButton*>(QStringLiteral("explorerBack")), Qt::LeftButton);
+        else if(how == QLatin1String("upButton")) {
+            auto* up = w->findChild<QToolButton*>(QStringLiteral("explorerUp"));
+            QVERIFY(up && up->isEnabled());
+            QTest::mouseClick(up, Qt::LeftButton);
+        }
+        else QTest::keyClick(w, Qt::Key_Up, Qt::AltModifier);   // altUp
+    }
     void backAndForthKeepsTheAddressBarCurrent_data() {
         QTest::addColumn<QString>("enterBy");
         QTest::addColumn<QString>("backBy");
+        QTest::addColumn<QString>("forwardBy");
         for(const char* enterBy : {"doubleClick", "enter"})
-            for(const char* backBy : {"altLeft", "button", "up"})
-                QTest::newRow(qPrintable(QStringLiteral("%1 then %2").arg(QLatin1String(enterBy), QLatin1String(backBy)))) << QString::fromLatin1(enterBy) << QString::fromLatin1(backBy);
+            for(const char* backBy : {"altLeft", "button", "altUp", "upButton"})
+                for(const char* forwardBy : {"altRight", "button"}) {
+                    const bool isUp = QByteArray(backBy) == "altUp" || QByteArray(backBy) == "upButton";   // altUp, upButton: no history entry to go forward to
+                    if(isUp && QByteArray(forwardBy) == "button") continue;
+                    QTest::newRow(qPrintable(QStringLiteral("%1 then %2 then %3").arg(QLatin1String(enterBy), QLatin1String(backBy), isUp ? QStringLiteral("-") : QLatin1String(forwardBy))))
+                        << QString::fromLatin1(enterBy) << QString::fromLatin1(backBy) << QString::fromLatin1(forwardBy);
+                }
     }
     void backAndForthKeepsTheAddressBarCurrent() {
-        QFETCH(QString, enterBy); QFETCH(QString, backBy);
+        QFETCH(QString, enterBy); QFETCH(QString, backBy); QFETCH(QString, forwardBy);
         auto w = openAt(lightPalette(), dir(QStringLiteral("Alfa")));
         w->activateWindow();
         const QString outer = dir(QStringLiteral("Alfa")), inner = dir(QStringLiteral("Alfa/sub1"));
         QCOMPARE(shows(w.get(), outer), QString());
         enter(w.get(), QStringLiteral("sub1"), enterBy);
         QTRY_COMPARE(shows(w.get(), inner), QString());
-        if(backBy == QLatin1String("altLeft")) QTest::keyClick(w.get(), Qt::Key_Left, Qt::AltModifier);
-        else if(backBy == QLatin1String("button")) w->findChild<QToolButton*>(QStringLiteral("explorerBack"))->click();
-        else QTest::keyClick(w.get(), Qt::Key_Up, Qt::AltModifier);
+        goUp(w.get(), backBy);
         QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), outer), QString(), 3000);
         QTest::qWait(300);   // what a late signal would still change
         QCOMPARE(shows(w.get(), outer), QString());
+        QVERIFY2(crumbs(w.get()).endsWith(tail(outer, 1)), qPrintable(crumbs(w.get())));   // "... > Alfa", nothing after it
         // the editor (text mode) starts from the folder we are in
         auto* bar = barOf(w.get());
         QTest::mouseClick(bar, Qt::LeftButton, {}, emptyPoint(bar));
@@ -483,27 +504,137 @@ private Q_SLOTS:
         QCOMPARE(edit->text(), outer);
         QTest::keyClick(edit, Qt::Key_Escape);
         QTRY_VERIFY(bar->findChild<QLineEdit*>() == nullptr);
-        // forward (Alt+Right) goes back in and the bar follows; a second back leaves it again
-        if(backBy != QLatin1String("up")) {
-            QTest::keyClick(w.get(), Qt::Key_Right, Qt::AltModifier);
+        // forward goes back in and the bar follows (only the sub-folder's path); a second back leaves it again
+        if(backBy != QLatin1String("altUp") && backBy != QLatin1String("upButton")) {
+            if(forwardBy == QLatin1String("button")) QTest::mouseClick(w->findChild<QToolButton*>(QStringLiteral("explorerForward")), Qt::LeftButton);
+            else QTest::keyClick(w.get(), Qt::Key_Right, Qt::AltModifier);
             QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), inner), QString(), 3000);
-            QTest::keyClick(w.get(), Qt::Key_Left, Qt::AltModifier);
+            QTest::qWait(200);
+            QCOMPARE(shows(w.get(), inner), QString());
+            QVERIFY2(crumbs(w.get()).endsWith(tail(inner, 2)), qPrintable(crumbs(w.get())));
+            goUp(w.get(), backBy);
             QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), outer), QString(), 3000);
         }
     }
-    // Clicking an earlier crumb is a way back too: the crumbs after it must not stay.
-    void clickingAnEarlierCrumbLeavesNoLaterCrumbs() {
+    // Two levels in, two Backs out: the bar names the folder the view shows after each step, never the ones that were left.
+    void backTwoLevelsLeavesOnlyTheCurrentPath_data() {
+        QTest::addColumn<QString>("backBy");
+        QTest::newRow("altLeft") << QStringLiteral("altLeft");
+        QTest::newRow("button") << QStringLiteral("button");
+        QTest::newRow("upButton") << QStringLiteral("upButton");
+    }
+    void backTwoLevelsLeavesOnlyTheCurrentPath() {
+        QFETCH(QString, backBy);
+        QVERIFY(QDir().mkpath(dir(QStringLiteral("Alfa/sub1/neto"))));
+        auto w = openAt(lightPalette(), dir(QStringLiteral("Alfa")));
+        w->activateWindow();
+        const QString a = dir(QStringLiteral("Alfa")), b = dir(QStringLiteral("Alfa/sub1")), c = dir(QStringLiteral("Alfa/sub1/neto"));
+        enter(w.get(), QStringLiteral("sub1"), QStringLiteral("enter"));
+        QTRY_COMPARE(shows(w.get(), b), QString());
+        enter(w.get(), QStringLiteral("neto"), QStringLiteral("enter"));
+        QTRY_COMPARE(shows(w.get(), c), QString());
+        goUp(w.get(), backBy);
+        QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), b), QString(), 3000);
+        QTest::qWait(200);
+        QCOMPARE(shows(w.get(), b), QString());
+        goUp(w.get(), backBy);
+        QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), a), QString(), 3000);
+        QTest::qWait(200);
+        QCOMPARE(shows(w.get(), a), QString());
+        QVERIFY2(crumbs(w.get()).endsWith(tail(a, 1)), qPrintable(crumbs(w.get())));
+    }
+    // A path typed (or pasted) in the editor that names an ancestor, and a program-made chdir to one (what the navigation pane, a bookmark or
+    // a shortcut do): the bar shows exactly that path, the crumbs of the folder that was left do not stay.
+    void typedAncestorPathLeavesNoLaterCrumbs() {
+        auto w = openAt(lightPalette(), dir(QStringLiteral("Alfa")));
+        w->activateWindow();
+        const QString outer = dir(QStringLiteral("Alfa")), inner = dir(QStringLiteral("Alfa/sub1"));
+        enter(w.get(), QStringLiteral("sub1"), QStringLiteral("enter"));
+        QTRY_COMPARE(shows(w.get(), inner), QString());
+        auto* bar = barOf(w.get());
+        QTest::mouseClick(bar, Qt::LeftButton, {}, emptyPoint(bar));
+        QLineEdit* edit = nullptr;
+        QTRY_VERIFY((edit = bar->findChild<QLineEdit*>()) != nullptr && edit->hasFocus());
+        edit->setText(outer);
+        QTest::keyClick(edit, Qt::Key_Return);
+        QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), outer), QString(), 3000);
+        QTest::qWait(300);
+        QCOMPARE(shows(w.get(), outer), QString());
+        QVERIFY2(crumbs(w.get()).endsWith(tail(outer, 1)), qPrintable(crumbs(w.get())));
+    }
+    void aProgrammaticChdirToAnAncestorLeavesNoLaterCrumbs() {
+        auto w = openAt(lightPalette(), dir(QStringLiteral("Alfa")));
+        w->activateWindow();
+        const QString outer = dir(QStringLiteral("Alfa")), inner = dir(QStringLiteral("Alfa/sub1"));
+        enter(w.get(), QStringLiteral("sub1"), QStringLiteral("enter"));
+        QTRY_COMPARE(shows(w.get(), inner), QString());
+        w->chdir(Fm::FilePath::fromLocalPath(outer.toUtf8().constData()));
+        QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), outer), QString(), 3000);
+        QTest::qWait(300);
+        QCOMPARE(shows(w.get(), outer), QString());
+        QVERIFY2(crumbs(w.get()).endsWith(tail(outer, 1)), qPrintable(crumbs(w.get())));
+    }
+    // Clicking (or activating by the keyboard) an earlier crumb of the bar itself is the one way that KEEPS the crumbs ahead: Windows leaves
+    // "pedro > Downloads >" on the bar with pedro the active crumb (docs/fidelity/address-bar-behavior.md, f84). Whatever navigates afterwards
+    // (Up, Back) shows only the path it reaches.
+    void clickingAnEarlierCrumbKeepsTheLaterCrumbs_data() {
+        QTest::addColumn<QString>("activateBy");
+        QTest::newRow("mouse") << QStringLiteral("mouse");
+        QTest::newRow("space") << QStringLiteral("space");
+    }
+    void clickingAnEarlierCrumbKeepsTheLaterCrumbs() {
+        QFETCH(QString, activateBy);
+        auto w = openAt(lightPalette(), dir(QStringLiteral("Alfa")));
+        w->activateWindow();
+        const QString outer = dir(QStringLiteral("Alfa")), inner = dir(QStringLiteral("Alfa/sub1"));
+        enter(w.get(), QStringLiteral("sub1"), QStringLiteral("enter"));
+        QTRY_COMPARE(shows(w.get(), inner), QString());
+        auto* bar = barOf(w.get());
+        const auto activate = [&](QToolButton* crumb) {
+            if(activateBy == QLatin1String("mouse")) QTest::mouseClick(crumb, Qt::LeftButton, {}, labelPoint(crumb));
+            else { crumb->setFocus(Qt::TabFocusReason); QVERIFY(crumb->hasFocus()); QTest::keyClick(crumb, Qt::Key_Space); }
+        };
+        auto segs = segmentsOf(bar);
+        QVERIFY(segs.size() >= 3);
+        QToolButton* alfa = segs[segs.size() - 2];
+        QCOMPARE(alfa->text(), QStringLiteral("Alfa"));
+        activate(alfa);
+        QTRY_VERIFY(w->currentPage()->path() == Fm::FilePath::fromLocalPath(outer.toUtf8().constData()));
+        QTest::qWait(300);
+        segs = segmentsOf(bar);
+        QVERIFY2(segs.size() >= 3 && segs.last()->text() == QStringLiteral("sub1") && segs[segs.size() - 2] == alfa, qPrintable(crumbs(w.get())));   // sub1 stays after Alfa
+        QVERIFY(alfa->isChecked() && !segs.last()->isChecked());
+        QVERIFY(bar->path() == Fm::FilePath::fromLocalPath(outer.toUtf8().constData()));
+        QCOMPARE(w->currentPage()->title(), QStringLiteral("Alfa"));
+        // ... and a second click on the crumb that is already the active one does not make the next navigation keep them either
+        activate(alfa);
+        QTest::qWait(100);
+        // Up (a navigation that did not come from a crumb) shows only the folder it reaches
+        QTest::keyClick(w.get(), Qt::Key_Up, Qt::AltModifier);
+        const QString root = root_.path();
+        QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), root), QString(), 3000);
+        QTest::qWait(300);
+        QCOMPARE(shows(w.get(), root), QString());
+    }
+    // Clicking a crumb and then Back: Back goes to where the view was (the sub-folder) and the bar names exactly that, then back again.
+    void clickingACrumbThenBackLeavesOnlyTheCurrentPath() {
         auto w = openAt(lightPalette(), dir(QStringLiteral("Alfa")));
         w->activateWindow();
         const QString outer = dir(QStringLiteral("Alfa")), inner = dir(QStringLiteral("Alfa/sub1"));
         enter(w.get(), QStringLiteral("sub1"), QStringLiteral("enter"));
         QTRY_COMPARE(shows(w.get(), inner), QString());
         auto segs = segmentsOf(barOf(w.get()));
-        QVERIFY(segs.size() >= 3);
-        QTest::mouseClick(segs[segs.size() - 2], Qt::LeftButton, {}, labelPoint(segs[segs.size() - 2]));
+        QToolButton* alfa = segs[segs.size() - 2];
+        QTest::mouseClick(alfa, Qt::LeftButton, {}, labelPoint(alfa));
+        QTRY_VERIFY(w->currentPage()->path() == Fm::FilePath::fromLocalPath(outer.toUtf8().constData()));
+        QTest::qWait(200);
+        QTest::mouseClick(w->findChild<QToolButton*>(QStringLiteral("explorerBack")), Qt::LeftButton);
+        QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), inner), QString(), 3000);
+        QTest::mouseClick(w->findChild<QToolButton*>(QStringLiteral("explorerBack")), Qt::LeftButton);
         QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), outer), QString(), 3000);
         QTest::qWait(300);
         QCOMPARE(shows(w.get(), outer), QString());
+        QVERIFY2(crumbs(w.get()).endsWith(tail(outer, 1)), qPrintable(crumbs(w.get())));
     }
     void losingFocusRestoresTheBreadcrumb() {
         auto w = openAt(darkPalette(), dir(QStringLiteral("Alfa")));
