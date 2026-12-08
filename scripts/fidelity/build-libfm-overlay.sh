@@ -56,6 +56,8 @@ check_hash foldermodel.cpp 561ae4dba62b09271f14e017e582b40449810ae876762ff7e2598
 check_hash core/folder.h 2150bf36510de4fc43ff5315ada701201c8ff21874931c58a67c7fe809581e06
 check_hash core/folder.cpp 271b55799b99cc5f0ae97e425f3578a2caba0d267370d271af1e2fa77ceda370
 check_hash core/fileinfojob.cpp 0128f22ebed485871f59970b6f2601b8188cb619e084981fad22ca973ce0ba76
+check_hash core/thumbnailjob.h 2cfe12100481c5b2061104ec81c059d058e95ff088a0ac72414ea25b3d267f63
+check_hash core/thumbnailjob.cpp 920e4a786f3550605efc7bd08d271f8d0a3fb5ad54e3185e35a07455602b0635
 license_hash="$(git -C "$SDK_SOURCE" show "$EXPECTED_REV:LICENSE" | sha256sum | cut -d' ' -f1)"
 if [[ "$license_hash" != "b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d" ]]; then
     echo "Unexpected upstream license text hash: $license_hash" >&2
