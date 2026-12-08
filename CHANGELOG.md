@@ -23,7 +23,6 @@ Release with a new option for the thumbnail cache, a change in what typing a let
 ### Fixed
 
 - **Address bar after going back.** After entering a sub-folder and coming back (Back button, Alt+Left, Forward, Up, a typed path, the navigation pane), the list and the tab showed the folder you came back to but the address bar still ended at the sub-folder you had left. Now the bar shows the current folder after all of these, in the main window and in the Open / Save dialog. Clicking an earlier crumb of the bar still keeps the crumbs ahead of it, as Windows does. Found in 0.2.4; not checked in earlier versions.
-- **Folder Options, classic context menu row.** In 0.2.4 the row "Use classic context menus" moved to the View tab and, there, showed the value this process had read at start-up instead of what the settings file says now; when another running ExplorerQt had changed the choice, the dialog showed the old one. It reads the file again when the dialog opens, as it did before the move.
 
 ### Known limitations
 

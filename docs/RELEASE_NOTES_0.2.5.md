@@ -29,7 +29,6 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 ### Fixed
 
 - **Address bar after Back, Forward, Up or a typed path.** The bar went on naming the sub-folder you had just left; it now shows the current folder, in the main window and in the Open / Save dialog. Clicking an earlier crumb still keeps the crumbs ahead of it, as Windows does. Found in 0.2.4; not checked in earlier versions.
-- **Folder Options, "Use classic context menus".** Since 0.2.4 moved this row to the View tab, the dialog showed the value read when the application started, so a change made by another running ExplorerQt did not appear in it. It reads the settings file when the dialog opens again.
 
 ### Tests and origin
 
