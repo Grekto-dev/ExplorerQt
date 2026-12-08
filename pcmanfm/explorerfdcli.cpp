@@ -390,7 +390,7 @@ namespace {
 // The environment of the core, filled by the process (no Application here): section 3.2 of the design.
 // `memoryDir`: where the window memory of --remember-key goes (the profile's folder; empty = nothing is remembered).
 // W70: the thumbnail options of the profile, like the main window has them ([Thumbnail] of the same settings.conf: ShowThumbnails, MaxThumbnailFileSize,
-// MaxExternalThumbnailFileSize, ThumbnailLocalFilesOnly). Read only (nothing is created; a fifo / a folder is never opened). ShowThumbnails is true when the
+// MaxExternalThumbnailFileSize, ThumbnailLocalFilesOnly, CacheEnabled). Read only (nothing is created; a fifo / a folder is never opened). ShowThumbnails is true when the
 // file or the key is missing, as in the app. The size limits and "local files only" are the ones Fm::ThumbnailJob applies, so this process and the main
 // window read the same pictures under the same rules.
 void installFdThumbnails(const QStringList& profileArgs) {
@@ -403,6 +403,8 @@ void installFdThumbnails(const QStringList& profileArgs) {
         Fm::ThumbnailJob::setMaxThumbnailFileSize(settings.value(QStringLiteral("MaxThumbnailFileSize"), 4096).toInt());
         Fm::ThumbnailJob::setMaxExternalThumbnailFileSize(settings.value(QStringLiteral("MaxExternalThumbnailFileSize"), -1).toInt());
         Fm::ThumbnailJob::setLocalFilesOnly(settings.value(QStringLiteral("ThumbnailLocalFilesOnly"), true).toBool());
+        // w78: CacheEnabled=false = this process neither reads nor writes ~/.cache/thumbnails (thumbnails for the session only)
+        Fm::ThumbnailJob::setDiskCacheEnabled(settings.value(QStringLiteral("CacheEnabled"), true).toBool());
     }
     ExplorerFd::setThumbnailsProvider([show] { return show; });
 }

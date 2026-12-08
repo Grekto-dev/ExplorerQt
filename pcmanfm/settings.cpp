@@ -558,6 +558,7 @@ bool Settings::loadFile(QString filePath) {
     setMaxThumbnailFileSize(settings.value(QStringLiteral("MaxThumbnailFileSize"), 4096).toInt());
     setMaxExternalThumbnailFileSize(settings.value(QStringLiteral("MaxExternalThumbnailFileSize"), -1).toInt());
     setThumbnailLocalFilesOnly(settings.value(QStringLiteral("ThumbnailLocalFilesOnly"), true).toBool());
+    setThumbnailCacheEnabled(settings.value(QStringLiteral("CacheEnabled"), true).toBool());
     settings.endGroup();
 
     settings.beginGroup(QStringLiteral("FolderView"));
@@ -781,6 +782,7 @@ void Settings::writeValues(Writer& settings) {
     settings.setValue(QStringLiteral("MaxThumbnailFileSize"), maxThumbnailFileSize());
     settings.setValue(QStringLiteral("MaxExternalThumbnailFileSize"), maxExternalThumbnailFileSize());
     settings.setValue(QStringLiteral("ThumbnailLocalFilesOnly"), thumbnailLocalFilesOnly());
+    settings.setValue(QStringLiteral("CacheEnabled"), thumbnailCacheEnabled());
     settings.endGroup();
 
     settings.beginGroup(QStringLiteral("FolderView"));

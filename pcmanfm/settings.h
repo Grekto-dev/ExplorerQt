@@ -714,6 +714,16 @@ public:
         showThumbnails_ = show;
     }
 
+    // [Thumbnail] CacheEnabled (default true): the freedesktop thumbnail cache on disk is read and written. False = thumbnails are
+    // generated for the session only (patches/libfm-qt/0011); the process-wide switch lives in Fm::ThumbnailJob.
+    bool thumbnailCacheEnabled() const {
+        return Fm::ThumbnailJob::diskCacheEnabled();
+    }
+
+    void setThumbnailCacheEnabled(bool value) {
+        Fm::ThumbnailJob::setDiskCacheEnabled(value);
+    }
+
     void setThumbnailLocalFilesOnly(bool value) {
         Fm::ThumbnailJob::setLocalFilesOnly(value);
     }

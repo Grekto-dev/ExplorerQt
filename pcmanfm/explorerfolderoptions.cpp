@@ -9,11 +9,14 @@
 #include "explorericons.h"
 #include "explorericontheme.h"
 #include "explorermenueditor.h"
+#include "explorermessagebox.h"
+#include "explorerthumbcache.h"
 #include "mainwindow.h"
 #include "preferencesdialog.h"
 #include "tabpage.h"
 
 #include <QCheckBox>
+#include <QDir>
 #include <QComboBox>
 #include <QDialogButtonBox>
 #include <QGroupBox>
@@ -432,6 +435,13 @@ private:
         showHidden_->setToolTip(tr("Define o padrão das pastas sem exibição personalizada."));
         list->addWidget(hiddenGroup);
         alwaysIcons_ = option<QCheckBox>(list, tr("Sempre mostrar ícones, nunca miniaturas"), QStringLiteral("alwaysIcons"));
+        // w78: the thumbnail cache of the freedesktop spec (~/.cache/thumbnails, shared with other programs). Its own row like the status-info one
+        // (not part of `Options`): unticked = the cache is neither read nor written and, on Apply / OK, deleted after a confirmation.
+        savedThumbCache_ = settings_.thumbnailCacheEnabled();
+        thumbCache_ = option<QCheckBox>(list, tr("Guardar miniaturas em cache"), QStringLiteral("thumbnailCache"));
+        thumbCache_->setToolTip(tr("As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado."));
+        thumbCache_->setChecked(savedThumbCache_);
+        connect(thumbCache_, &QCheckBox::toggled, this, [this] { purgeConfirmed_ = false; });
         rememberViews_ = option<QCheckBox>(list, tr("Lembrar as configurações de exibição de cada pasta"), QStringLiteral("rememberFolderViews"));
         rememberViews_->setToolTip(tr("Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo."));
         option<QCheckBox>(list, tr("Restaurar janelas de pastas anteriores no logon"), {},
@@ -449,6 +459,7 @@ private:
             restoreStatusInfo();
             (defaults.hidden ? showHidden_ : hideHidden_)->setChecked(true);
             alwaysIcons_->setChecked(defaults.iconsOnly);
+            if(thumbCache_) thumbCache_->setChecked(true);   // default: the cache is kept (re-ticking never deletes or restores anything)
             rememberViews_->setChecked(defaults.rememberViews);
             pendingMode_.reset();
             updateDirty();
@@ -522,6 +533,8 @@ private:
             if(newTab_) newTab_->setCurrentIndex(savedNewTabHome_ ? 0 : 1);
             if(classicMenu_) classicMenu_->setChecked(savedClassicMenu_);
             if(statusInfo_) statusInfo_->setChecked(savedStatusInfo_);
+            savedThumbCache_ = settings_.thumbnailCacheEnabled();
+            if(thumbCache_) thumbCache_->setChecked(savedThumbCache_);
             updateDirty();
         }
     }
@@ -548,14 +561,47 @@ private:
     void updateDirty() {
         if(!apply_) return;
         apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty()
-                               || statusInfoDirty() || newTabDirty());
+                               || statusInfoDirty() || newTabDirty() || thumbCacheDirty());
         clear_->setText(clearPending_ ? tr("Pendente") : tr("Limpar"));
         // Like Windows' Limpar it is always available (the system's own recent list is not countable here): it only waits for Apply / OK.
         clear_->setEnabled(!clearPending_);
     }
 
+    bool thumbCacheDirty() const { return thumbCache_ && thumbCache_->isChecked() != savedThumbCache_; }
+
+    // Unticking the cache deletes it, and the folder is shared with other programs: ask first. Cancel = nothing is applied (the box goes back to
+    // ticked, the other pending choices stay pending), so the cache, the key and the live switch keep their values.
+    bool confirmThumbCachePurge() {
+        QString where = ExplorerThumbCache::defaultRoot();
+        const QString home = QDir::homePath();
+        if(!home.isEmpty() && home != QLatin1String("/") && where.startsWith(home + QLatin1Char('/'))) {
+            where = QLatin1Char('~') + where.mid(home.size());
+        }
+        ExplorerMessageBox box(this);
+        box.setObjectName(QStringLiteral("thumbnailCachePurgeBox"));
+        box.setProfile(ExplorerMessageBox::Profile::Shell);
+        box.setSeverity(ExplorerMessageBox::Severity::Warning);
+        box.setTitle(tr("Opções de Pasta"));
+        box.setTextFormat(Qt::PlainText);
+        box.setText(tr("Apagar as miniaturas guardadas em cache?"));
+        box.setInformativeText(tr("Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.").arg(where));
+        const int erase = box.addButton(tr("Apagar miniaturas"), ExplorerMessageBox::Role::Destructive);
+        const int cancel = box.addButton(tr("Cancelar"), ExplorerMessageBox::Role::Reject);
+        box.setDefaultButton(cancel);
+        box.setEscapeButton(cancel);
+        return box.exec() == erase;
+    }
+
     bool apply() {
         if(!apply_->isEnabled()) return true;
+        const bool purgeCache = thumbCacheDirty() && savedThumbCache_ && !thumbCache_->isChecked();
+        if(purgeCache && !purgeConfirmed_) {
+            if(!confirmThumbCachePurge()) {
+                thumbCache_->setChecked(true);
+                return false;
+            }
+            purgeConfirmed_ = true;
+        }
         const auto chosen = controls();
         const bool hiddenChanged = chosen.hidden != saved_.hidden;
         const bool liveSettingsChanged = chosen.singleClick != saved_.singleClick || chosen.iconsOnly != saved_.iconsOnly || statusInfoDirty();
@@ -574,6 +620,7 @@ private:
         applyContextMenuStyle();
         applyStatusInfo();
         applyNewTab();
+        if(thumbCacheDirty()) settings_.setThumbnailCacheEnabled(thumbCache_->isChecked());   // live at once (this process' windows and dialogs)
         if(chosen.recursive != saved_.recursive) settings_.setSearchRecursive(chosen.recursive);
         if(chosen.searchHidden != saved_.searchHidden) settings_.setSearchhHidden(chosen.searchHidden);
         // The Home page's own state (ExplorerHomeStore, its own file): the page, when open, follows the store's signals.
@@ -608,6 +655,19 @@ private:
             box->open();
             return false;
         }
+        // Only now, with the choice on disk: delete the cache (a failed save left the box dirty, so a retry deletes then)
+        if(purgeCache) {
+            purgeConfirmed_ = false;
+            ExplorerThumbCache::purgeAsync(ExplorerThumbCache::defaultRoot(), qApp, [](const ExplorerThumbCache::Result& r) {
+                if(r.refused) {
+                    qWarning("thumbnail cache not deleted: %s", qPrintable(r.error));
+                }
+                else {
+                    qInfo("thumbnail cache deleted: %d files (%d entries left alone, %d errors)", r.deleted, r.ignored, r.errors);
+                }
+            });
+        }
+        savedThumbCache_ = settings_.thumbnailCacheEnabled();
         pendingMode_.reset();
         clearPending_ = false;
         saved_ = Options::read(settings_);
@@ -633,6 +693,9 @@ private:
     QPushButton* removeIcons_ = nullptr;
     QCheckBox* statusInfo_ = nullptr;
     bool savedStatusInfo_ = false;
+    QCheckBox* thumbCache_ = nullptr;
+    bool savedThumbCache_ = true;
+    bool purgeConfirmed_ = false;
     QComboBox* newTab_ = nullptr;
     bool savedNewTabHome_ = true;
     QTabWidget* tabs_ = nullptr;
