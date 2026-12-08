@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- **Typing a letter in a folder:** typing a letter in a folder no longer opens the filter bar; it selects the first item whose name starts with it, and the same letter again cycles through the items that start with it (back to the first after the last). Different letters typed less than 1 s apart form a prefix; after 1 s without typing the search starts over. Case and accents are ignored, and it works in every view of the main window. The filter is still there: the "Show/Focus Filter Bar" menu item, the search box of the toolbar (Ctrl+E) and the "Permanent filter bar" menu item (Ctrl+B). Backspace still goes up one folder. The Open / Save dialog was not changed.
+
 ### Fixed
 
 - **Address bar after going back:** after entering a sub-folder and coming back (Back button, Alt+Left, Up, or a click on an earlier crumb), the list and the tab showed the folder you came back to but the breadcrumb still ended at the sub-folder you had left. The crumbs that follow the current folder are now dropped, in the main window and in the Open / Save dialog. Found in 0.2.4; not checked in earlier versions.
