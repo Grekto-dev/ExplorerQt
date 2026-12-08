@@ -3812,6 +3812,26 @@ Riordina, aggiungi voci e sottovoci con i tuoi comandi, esporta e importa.</tran
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Mantieni una cache delle miniature</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Le miniature sono salvate in ~/.cache/thumbnails e sono usate anche da altri programmi. Se deselezioni questa opzione e applichi, la cache viene eliminata.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Eliminare le miniature nella cache?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>I file delle miniature in %1 verranno eliminati. Altri programmi usano la stessa cartella: anche le loro miniature verranno eliminate e dovranno essere generate di nuovo, rendendo più lenta la prima apertura di ogni cartella.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Elimina miniature</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

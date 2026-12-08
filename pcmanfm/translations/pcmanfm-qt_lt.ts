@@ -3818,6 +3818,26 @@ Pakeiskite tvarką, pridėkite įrašų ir poįrašių su savo komandomis, ekspo
         <source>OK</source>
         <translation>Gerai</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Laikyti miniatiūrų talpyklą</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Miniatiūros saugomos ~/.cache/thumbnails ir jas naudoja ir kitos programos. Panaikinus žymėjimą ir pritaikius, ši talpykla ištrinama.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Ištrinti talpykloje esančias miniatiūras?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Miniatiūrų failai aplanke %1 bus ištrinti. Kitos programos naudoja tą patį aplanką: jų miniatiūros taip pat bus ištrintos ir jas reikės sukurti iš naujo, todėl pirmasis kiekvieno aplanko atidarymas bus lėtesnis.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Ištrinti miniatiūras</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

@@ -3813,6 +3813,26 @@ Järjestä uudelleen, lisää kohtia ja alikohtia omilla komennoillasi, vie ja t
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Säilytä pikkukuvien välimuisti</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Pikkukuvat tallennetaan kansioon ~/.cache/thumbnails, ja myös muut ohjelmat käyttävät niitä. Kun poistat valinnan ja otat muutoksen käyttöön, tämä välimuisti poistetaan.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Poistetaanko välimuistiin tallennetut pikkukuvat?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Kansion %1 pikkukuvatiedostot poistetaan. Muut ohjelmat käyttävät samaa kansiota: myös niiden pikkukuvat poistetaan ja ne on luotava uudelleen, mikä hidastaa jokaisen kansion ensimmäistä avaamista.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Poista pikkukuvat</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

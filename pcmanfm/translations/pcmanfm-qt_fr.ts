@@ -3810,6 +3810,26 @@ Réorganisez, ajoutez des entrées et sous-entrées avec vos propres commandes, 
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Conserver un cache des miniatures</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Les miniatures sont conservées dans ~/.cache/thumbnails et sont aussi utilisées par d’autres programmes. Si vous décochez cette case et appliquez, ce cache est supprimé.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Supprimer les miniatures en cache ?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Les fichiers de miniatures de %1 seront supprimés. D’autres programmes utilisent le même dossier : leurs miniatures seront aussi supprimées et devront être régénérées, ce qui ralentit la première ouverture de chaque dossier.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Supprimer les miniatures</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

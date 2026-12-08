@@ -3808,6 +3808,26 @@ Endre rekkefølge, legg til oppføringer og underoppføringer med dine egne komm
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Behold en hurtigbuffer for miniatyrbilder</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Miniatyrbilder lagres i ~/.cache/thumbnails og brukes også av andre programmer. Når du fjerner haken og bruker endringen, slettes denne hurtigbufferen.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Slette miniatyrbildene i hurtigbufferen?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Miniatyrbildefilene i %1 blir slettet. Andre programmer bruker den samme mappen: miniatyrbildene deres slettes også og må lages på nytt, noe som gjør den første åpningen av hver mappe tregere.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Slett miniatyrbilder</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

@@ -3812,6 +3812,26 @@ Järjesta kirjeid ümber, lisa kirjeid ja alamkirjeid oma käskudega, ekspordi j
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Hoia pisipiltide vahemälu</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Pisipildid salvestatakse kausta ~/.cache/thumbnails ja neid kasutavad ka teised programmid. Kui eemaldad märke ja rakendad, see vahemälu kustutatakse.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Kas kustutada vahemällu salvestatud pisipildid?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Kausta %1 pisipiltide failid kustutatakse. Teised programmid kasutavad sama kausta: nende pisipildid kustutatakse samuti ja need tuleb uuesti luua, mistõttu iga kausta esmakordne avamine on aeglasem.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Kustuta pisipildid</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

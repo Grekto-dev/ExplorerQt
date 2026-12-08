@@ -3817,6 +3817,26 @@ Zmieniaj kolejność, dodawaj pozycje i podpozycje z własnymi poleceniami, eksp
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Zachowuj pamięć podręczną miniatur</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Miniatury są przechowywane w ~/.cache/thumbnails i używają ich także inne programy. Po odznaczeniu i zastosowaniu ta pamięć podręczna zostanie usunięta.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Usunąć miniatury z pamięci podręcznej?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Pliki miniatur w %1 zostaną usunięte. Inne programy używają tego samego folderu: ich miniatury również zostaną usunięte i trzeba będzie je utworzyć ponownie, co spowalnia pierwsze otwarcie każdego folderu.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Usuń miniatury</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

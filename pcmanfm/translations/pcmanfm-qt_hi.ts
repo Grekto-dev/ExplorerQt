@@ -3808,6 +3808,26 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>थंबनेल का कैश रखें</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>थंबनेल ~/.cache/thumbnails में रखे जाते हैं और अन्य प्रोग्राम भी उनका उपयोग करते हैं। इसे अनचेक करके लागू करने पर वह कैश हटा दिया जाता है।</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>कैश किए गए थंबनेल हटाएँ?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>%1 में थंबनेल फ़ाइलें हटा दी जाएँगी। अन्य प्रोग्राम भी यही फ़ोल्डर उपयोग करते हैं: उनके थंबनेल भी हट जाएँगे और उन्हें दोबारा बनाना होगा, जिससे हर फ़ोल्डर का पहला खुलना धीमा हो जाता है।</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>थंबनेल हटाएँ</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

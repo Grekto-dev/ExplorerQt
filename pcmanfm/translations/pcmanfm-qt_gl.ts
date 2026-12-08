@@ -3800,6 +3800,26 @@ Reordena, engade entradas e subentradas cos teus propios comandos, exporta e imp
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Gardar unha caché de miniaturas</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>As miniaturas gárdanse en ~/.cache/thumbnails e tamén as usan outros programas. Ao desmarcar e aplicar, esa caché elimínase.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Eliminar as miniaturas gardadas na caché?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Eliminaranse os ficheiros de miniaturas de %1. Outros programas usan o mesmo cartafol: as súas miniaturas tamén se eliminarán e terán que xerarse de novo, o que fai máis lenta a primeira apertura de cada cartafol.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Eliminar miniaturas</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

@@ -3798,6 +3798,26 @@ Pārkārtojiet, pievienojiet ierakstus un apakšierakstus ar savām komandām, e
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Glabāt sīktēlu kešatmiņu</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Sīktēli tiek glabāti mapē ~/.cache/thumbnails, un tos izmanto arī citas programmas. Noņemot atzīmi un lietojot, šī kešatmiņa tiek dzēsta.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Vai dzēst kešatmiņā glabātos sīktēlus?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Sīktēlu faili mapē %1 tiks dzēsti. Citas programmas izmanto to pašu mapi: arī to sīktēli tiks dzēsti un tie būs jāizveido no jauna, tāpēc katras mapes pirmā atvēršana būs lēnāka.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Dzēst sīktēlus</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

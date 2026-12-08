@@ -3817,6 +3817,26 @@ Zmeňte poradie, pridajte položky a podpoložky s vlastnými príkazmi, exportu
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Uchovávať vyrovnávaciu pamäť miniatúr</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Miniatúry sa ukladajú do ~/.cache/thumbnails a používajú ich aj iné programy. Po zrušení začiarknutia a použití sa táto vyrovnávacia pamäť odstráni.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Odstrániť miniatúry z vyrovnávacej pamäte?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Súbory miniatúr v %1 budú odstránené. Rovnaký priečinok používajú aj iné programy: ich miniatúry sa tiež odstránia a bude ich treba vytvoriť znova, takže prvé otvorenie každého priečinka bude pomalšie.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Odstrániť miniatúry</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

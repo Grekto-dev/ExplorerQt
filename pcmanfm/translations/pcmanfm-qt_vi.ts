@@ -3809,6 +3809,26 @@ Sắp xếp lại, thêm mục và mục con với lệnh của riêng bạn, xu
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Giữ bộ nhớ đệm ảnh thu nhỏ</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Ảnh thu nhỏ được lưu trong ~/.cache/thumbnails và các chương trình khác cũng dùng chúng. Khi bạn bỏ chọn mục này và áp dụng, bộ nhớ đệm đó sẽ bị xóa.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Xóa các ảnh thu nhỏ trong bộ nhớ đệm?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Các tệp ảnh thu nhỏ trong %1 sẽ bị xóa. Các chương trình khác dùng cùng thư mục này: ảnh thu nhỏ của chúng cũng sẽ bị xóa và phải được tạo lại, khiến lần mở đầu tiên của mỗi thư mục chậm hơn.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Xóa ảnh thu nhỏ</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

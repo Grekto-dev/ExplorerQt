@@ -3807,6 +3807,26 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>OK</source>
         <translation>확인</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>미리 보기 캐시 유지</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>미리 보기 이미지는 ~/.cache/thumbnails에 저장되며 다른 프로그램에서도 사용합니다. 선택을 해제하고 적용하면 이 캐시가 삭제됩니다.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>캐시된 미리 보기를 삭제할까요?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>%1의 미리 보기 파일이 삭제됩니다. 다른 프로그램도 같은 폴더를 사용하므로 해당 미리 보기도 삭제되어 다시 만들어야 하며, 각 폴더를 처음 열 때 더 느려집니다.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>미리 보기 삭제</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

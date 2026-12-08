@@ -3807,6 +3807,26 @@ Reordonați, adăugați intrări și subintrări cu propriile comenzi, exportaț
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Păstrează o memorie cache a miniaturilor</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Miniaturile sunt păstrate în ~/.cache/thumbnails și sunt folosite și de alte programe. Dacă debifați și aplicați, această memorie cache este ștearsă.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Ștergeți miniaturile din memoria cache?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Fișierele de miniaturi din %1 vor fi șterse. Alte programe folosesc același dosar: miniaturile lor vor fi șterse și ele și vor trebui generate din nou, ceea ce face mai lentă prima deschidere a fiecărui dosar.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Șterge miniaturile</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

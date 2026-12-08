@@ -3814,6 +3814,26 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Διατήρηση προσωρινής μνήμης μικρογραφιών</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Οι μικρογραφίες αποθηκεύονται στο ~/.cache/thumbnails και χρησιμοποιούνται και από άλλα προγράμματα. Όταν καταργήσετε την επιλογή και εφαρμόσετε, η προσωρινή αυτή μνήμη διαγράφεται.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Διαγραφή των μικρογραφιών της προσωρινής μνήμης;</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Τα αρχεία μικρογραφιών στο %1 θα διαγραφούν. Άλλα προγράμματα χρησιμοποιούν τον ίδιο φάκελο: οι μικρογραφίες τους θα διαγραφούν επίσης και θα πρέπει να δημιουργηθούν ξανά, κάτι που κάνει πιο αργό το πρώτο άνοιγμα κάθε φακέλου.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Διαγραφή μικρογραφιών</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

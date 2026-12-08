@@ -3816,6 +3816,26 @@ Reordena, afegeix entrades i subentrades amb les teves pròpies ordres, exporta 
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Conserva una memòria cau de miniatures</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Les miniatures es desen a ~/.cache/thumbnails i també les fan servir altres programes. En desmarcar-ho i aplicar, aquesta memòria cau se suprimeix.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Voleu suprimir les miniatures desades a la memòria cau?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Se suprimiran els fitxers de miniatures de %1. Altres programes fan servir la mateixa carpeta: també se'n suprimiran les miniatures i s'hauran de generar de nou, cosa que fa més lenta la primera obertura de cada carpeta.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Suprimeix les miniatures</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

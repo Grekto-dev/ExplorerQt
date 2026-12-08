@@ -3817,6 +3817,26 @@ Einträge und Untereinträge mit eigenen Befehlen neu anordnen und hinzufügen, 
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Cache für Miniaturansichten verwenden</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Miniaturansichten werden in ~/.cache/thumbnails gespeichert und auch von anderen Programmen verwendet. Wenn Sie das Häkchen entfernen und übernehmen, wird dieser Cache gelöscht.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Zwischengespeicherte Miniaturansichten löschen?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Die Miniaturansichten in %1 werden gelöscht. Andere Programme verwenden denselben Ordner: Deren Miniaturansichten werden ebenfalls gelöscht und müssen neu erzeugt werden, wodurch das erste Öffnen jedes Ordners langsamer ist.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Miniaturansichten löschen</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

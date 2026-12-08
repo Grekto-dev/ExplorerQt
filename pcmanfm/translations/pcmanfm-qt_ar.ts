@@ -3825,6 +3825,26 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>الاحتفاظ بذاكرة تخزين مؤقت للصور المصغّرة</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>تُحفظ الصور المصغّرة في ‎~/.cache/thumbnails‎ وتستخدمها برامج أخرى أيضًا. عند إلغاء تحديد هذا الخيار والتطبيق يُحذف هذا المخزّن المؤقت.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>هل تريد حذف الصور المصغّرة المخزّنة مؤقتًا؟</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>سيتم حذف ملفات الصور المصغّرة في %1. تستخدم برامج أخرى المجلد نفسه: ستُحذف صورها المصغّرة أيضًا وسيلزم إنشاؤها من جديد، مما يجعل أول فتح لكل مجلد أبطأ.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>حذف الصور المصغّرة</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

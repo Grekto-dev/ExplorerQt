@@ -3810,6 +3810,26 @@ Urutkan ulang, tambahkan entri dan subentri dengan perintah Anda sendiri, ekspor
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Simpan cache gambar mini</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Gambar mini disimpan di ~/.cache/thumbnails dan juga digunakan oleh program lain. Jika Anda menghapus centang ini lalu menerapkan, cache tersebut dihapus.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Hapus gambar mini yang tersimpan di cache?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>File gambar mini di %1 akan dihapus. Program lain memakai folder yang sama: gambar mini mereka juga akan dihapus dan harus dibuat ulang, sehingga pembukaan pertama setiap folder menjadi lebih lambat.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Hapus gambar mini</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

@@ -3812,6 +3812,26 @@ Items opnieuw ordenen, items en subitems met eigen opdrachten toevoegen, exporte
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Cache van miniaturen bewaren</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Miniaturen worden bewaard in ~/.cache/thumbnails en worden ook door andere programma’s gebruikt. Als u dit uitschakelt en toepast, wordt die cache verwijderd.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>De gecachte miniaturen verwijderen?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>De miniatuurbestanden in %1 worden verwijderd. Andere programma’s gebruiken dezelfde map: hun miniaturen worden ook verwijderd en moeten opnieuw worden gemaakt, waardoor het eerste openen van elke map trager is.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Miniaturen verwijderen</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

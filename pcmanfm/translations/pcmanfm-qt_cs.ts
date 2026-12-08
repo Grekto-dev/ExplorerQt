@@ -3817,6 +3817,26 @@ Změna pořadí, přidání položek a podpoložek s vlastními příkazy, expor
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Uchovávat mezipaměť miniatur</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Miniatury se ukládají do ~/.cache/thumbnails a používají je i jiné programy. Po zrušení zaškrtnutí a použití se tato mezipaměť odstraní.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Odstranit miniatury z mezipaměti?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Soubory miniatur v %1 budou odstraněny. Stejnou složku používají i jiné programy: jejich miniatury se také odstraní a budou se muset vytvořit znovu, takže první otevření každé složky bude pomalejší.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Odstranit miniatury</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

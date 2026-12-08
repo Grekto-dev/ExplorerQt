@@ -1,0 +1,633 @@
+{
+ "batch": 16,
+ "what": "w78: the thumbnail cache option of Folder Options > View and its confirmation box (5 messages); arn, lg, ie and kab kept in English on purpose",
+ "todo": [
+  {
+   "id": 1906,
+   "context": "ExplorerFolderOptions",
+   "source": "Guardar miniaturas em cache",
+   "en": "Keep a cache of thumbnails",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 1907,
+   "context": "ExplorerFolderOptions",
+   "source": "As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.",
+   "en": "Thumbnails are kept in ~/.cache/thumbnails and are also used by other programs. When you untick this and apply, that cache is deleted.",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 1908,
+   "context": "ExplorerFolderOptions",
+   "source": "Apagar as miniaturas guardadas em cache?",
+   "en": "Delete the cached thumbnails?",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 1909,
+   "context": "ExplorerFolderOptions",
+   "source": "Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.",
+   "en": "The thumbnail files in %1 will be deleted. Other programs use the same folder: their thumbnails will be deleted too and have to be generated again, which makes the first opening of each folder slower.",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 1910,
+   "context": "ExplorerFolderOptions",
+   "source": "Apagar miniaturas",
+   "en": "Delete thumbnails",
+   "numerus": false,
+   "comment": null
+  }
+ ],
+ "out": {
+  "ar": {
+   "1906": "الاحتفاظ بذاكرة تخزين مؤقت للصور المصغّرة",
+   "1907": "تُحفظ الصور المصغّرة في ‎~/.cache/thumbnails‎ وتستخدمها برامج أخرى أيضًا. عند إلغاء تحديد هذا الخيار والتطبيق يُحذف هذا المخزّن المؤقت.",
+   "1908": "هل تريد حذف الصور المصغّرة المخزّنة مؤقتًا؟",
+   "1909": "سيتم حذف ملفات الصور المصغّرة في %1. تستخدم برامج أخرى المجلد نفسه: ستُحذف صورها المصغّرة أيضًا وسيلزم إنشاؤها من جديد، مما يجعل أول فتح لكل مجلد أبطأ.",
+   "1910": "حذف الصور المصغّرة"
+  },
+  "arn": {
+   "1906": "Keep a cache of thumbnails",
+   "1907": "Thumbnails are kept in ~/.cache/thumbnails and are also used by other programs. When you untick this and apply, that cache is deleted.",
+   "1908": "Delete the cached thumbnails?",
+   "1909": "The thumbnail files in %1 will be deleted. Other programs use the same folder: their thumbnails will be deleted too and have to be generated again, which makes the first opening of each folder slower.",
+   "1910": "Delete thumbnails"
+  },
+  "ast": {
+   "1906": "Guardar una caché de miniatures",
+   "1907": "Les miniatures guárdense en ~/.cache/thumbnails y úsenles tamién otros programes. Al desmarcar y aplicar, esa caché desaníciase.",
+   "1908": "¿Desaniciar les miniatures guardaes na caché?",
+   "1909": "Los ficheros de miniatures de %1 van desaniciase. Otros programes usen la mesma carpeta: les sos miniatures tamién se desaniciarán y habrá xenerales de nuevu, lo que fai más lenta la primer apertura de cada carpeta.",
+   "1910": "Desaniciar miniatures"
+  },
+  "bg": {
+   "1906": "Запазване на кеш за миниатюри",
+   "1907": "Миниатюрите се пазят в ~/.cache/thumbnails и се използват и от други програми. Когато махнете отметката и приложите, този кеш се изтрива.",
+   "1908": "Да се изтрият ли кешираните миниатюри?",
+   "1909": "Файловете с миниатюри в %1 ще бъдат изтрити. Други програми ползват същата папка: техните миниатюри също ще бъдат изтрити и ще трябва да се създадат отново, което забавя първото отваряне на всяка папка.",
+   "1910": "Изтриване на миниатюрите"
+  },
+  "ca": {
+   "1906": "Conserva una memòria cau de miniatures",
+   "1907": "Les miniatures es desen a ~/.cache/thumbnails i també les fan servir altres programes. En desmarcar-ho i aplicar, aquesta memòria cau se suprimeix.",
+   "1908": "Voleu suprimir les miniatures desades a la memòria cau?",
+   "1909": "Se suprimiran els fitxers de miniatures de %1. Altres programes fan servir la mateixa carpeta: també se'n suprimiran les miniatures i s'hauran de generar de nou, cosa que fa més lenta la primera obertura de cada carpeta.",
+   "1910": "Suprimeix les miniatures"
+  },
+  "cs": {
+   "1906": "Uchovávat mezipaměť miniatur",
+   "1907": "Miniatury se ukládají do ~/.cache/thumbnails a používají je i jiné programy. Po zrušení zaškrtnutí a použití se tato mezipaměť odstraní.",
+   "1908": "Odstranit miniatury z mezipaměti?",
+   "1909": "Soubory miniatur v %1 budou odstraněny. Stejnou složku používají i jiné programy: jejich miniatury se také odstraní a budou se muset vytvořit znovu, takže první otevření každé složky bude pomalejší.",
+   "1910": "Odstranit miniatury"
+  },
+  "cy": {
+   "1906": "Cadw storfa dymor o fân-luniau",
+   "1907": "Mae mân-luniau'n cael eu cadw yn ~/.cache/thumbnails ac mae rhaglenni eraill yn eu defnyddio hefyd. Pan fyddwch yn dad-dicio hwn ac yn gosod, caiff y storfa honno ei dileu.",
+   "1908": "Dileu'r mân-luniau sydd wedi'u storio?",
+   "1909": "Caiff y ffeiliau mân-luniau yn %1 eu dileu. Mae rhaglenni eraill yn defnyddio'r un ffolder: caiff eu mân-luniau nhw eu dileu hefyd a bydd rhaid eu creu eto, sy'n arafu agoriad cyntaf pob ffolder.",
+   "1910": "Dileu mân-luniau"
+  },
+  "da": {
+   "1906": "Gem en cache med miniaturer",
+   "1907": "Miniaturer gemmes i ~/.cache/thumbnails og bruges også af andre programmer. Når du fjerner markeringen og anvender, slettes denne cache.",
+   "1908": "Slet de cachede miniaturer?",
+   "1909": "Miniaturefilerne i %1 bliver slettet. Andre programmer bruger den samme mappe: deres miniaturer slettes også og skal oprettes igen, hvilket gør den første åbning af hver mappe langsommere.",
+   "1910": "Slet miniaturer"
+  },
+  "de": {
+   "1906": "Cache für Miniaturansichten verwenden",
+   "1907": "Miniaturansichten werden in ~/.cache/thumbnails gespeichert und auch von anderen Programmen verwendet. Wenn Sie das Häkchen entfernen und übernehmen, wird dieser Cache gelöscht.",
+   "1908": "Zwischengespeicherte Miniaturansichten löschen?",
+   "1909": "Die Miniaturansichten in %1 werden gelöscht. Andere Programme verwenden denselben Ordner: Deren Miniaturansichten werden ebenfalls gelöscht und müssen neu erzeugt werden, wodurch das erste Öffnen jedes Ordners langsamer ist.",
+   "1910": "Miniaturansichten löschen"
+  },
+  "el": {
+   "1906": "Διατήρηση προσωρινής μνήμης μικρογραφιών",
+   "1907": "Οι μικρογραφίες αποθηκεύονται στο ~/.cache/thumbnails και χρησιμοποιούνται και από άλλα προγράμματα. Όταν καταργήσετε την επιλογή και εφαρμόσετε, η προσωρινή αυτή μνήμη διαγράφεται.",
+   "1908": "Διαγραφή των μικρογραφιών της προσωρινής μνήμης;",
+   "1909": "Τα αρχεία μικρογραφιών στο %1 θα διαγραφούν. Άλλα προγράμματα χρησιμοποιούν τον ίδιο φάκελο: οι μικρογραφίες τους θα διαγραφούν επίσης και θα πρέπει να δημιουργηθούν ξανά, κάτι που κάνει πιο αργό το πρώτο άνοιγμα κάθε φακέλου.",
+   "1910": "Διαγραφή μικρογραφιών"
+  },
+  "eo": {
+   "1906": "Konservi kaŝmemoron de bildetoj",
+   "1907": "La bildetoj estas konservataj en ~/.cache/thumbnails kaj uzataj ankaŭ de aliaj programoj. Kiam vi malmarkas tion kaj aplikas, tiu kaŝmemoro estas forigata.",
+   "1908": "Ĉu forigi la kaŝmemorigitajn bildetojn?",
+   "1909": "La bildetaj dosieroj en %1 estos forigitaj. Aliaj programoj uzas la saman dosierujon: ankaŭ iliaj bildetoj estos forigitaj kaj devos esti kreitaj denove, kio malrapidigas la unuan malfermon de ĉiu dosierujo.",
+   "1910": "Forigi bildetojn"
+  },
+  "es": {
+   "1906": "Guardar una caché de miniaturas",
+   "1907": "Las miniaturas se guardan en ~/.cache/thumbnails y también las usan otros programas. Al desmarcar la casilla y aplicar, esa caché se elimina.",
+   "1908": "¿Eliminar las miniaturas guardadas en la caché?",
+   "1909": "Se eliminarán los archivos de miniaturas de %1. Otros programas usan la misma carpeta: sus miniaturas también se eliminarán y tendrán que generarse de nuevo, lo que hace más lenta la primera apertura de cada carpeta.",
+   "1910": "Eliminar miniaturas"
+  },
+  "es_VE": {
+   "1906": "Guardar una caché de miniaturas",
+   "1907": "Las miniaturas se guardan en ~/.cache/thumbnails y también las usan otros programas. Al desmarcar la casilla y aplicar, esa caché se elimina.",
+   "1908": "¿Eliminar las miniaturas guardadas en la caché?",
+   "1909": "Se eliminarán los archivos de miniaturas de %1. Otros programas usan la misma carpeta: sus miniaturas también se eliminarán y tendrán que generarse de nuevo, lo que hace más lenta la primera apertura de cada carpeta.",
+   "1910": "Eliminar miniaturas"
+  },
+  "et": {
+   "1906": "Hoia pisipiltide vahemälu",
+   "1907": "Pisipildid salvestatakse kausta ~/.cache/thumbnails ja neid kasutavad ka teised programmid. Kui eemaldad märke ja rakendad, see vahemälu kustutatakse.",
+   "1908": "Kas kustutada vahemällu salvestatud pisipildid?",
+   "1909": "Kausta %1 pisipiltide failid kustutatakse. Teised programmid kasutavad sama kausta: nende pisipildid kustutatakse samuti ja need tuleb uuesti luua, mistõttu iga kausta esmakordne avamine on aeglasem.",
+   "1910": "Kustuta pisipildid"
+  },
+  "eu": {
+   "1906": "Gorde koadro txikien cache bat",
+   "1907": "Koadro txikiak ~/.cache/thumbnails karpetan gordetzen dira eta beste programa batzuek ere erabiltzen dituzte. Hautapena kendu eta aplikatzean, cache hori ezabatu egiten da.",
+   "1908": "Cachean gordetako koadro txikiak ezabatu nahi dituzu?",
+   "1909": "%1 karpetako koadro txikien fitxategiak ezabatuko dira. Beste programa batzuek karpeta bera erabiltzen dute: haien koadro txikiak ere ezabatuko dira eta berriro sortu beharko dira, eta horrek karpeta bakoitzaren lehen irekiera motelagoa egiten du.",
+   "1910": "Ezabatu koadro txikiak"
+  },
+  "fi": {
+   "1906": "Säilytä pikkukuvien välimuisti",
+   "1907": "Pikkukuvat tallennetaan kansioon ~/.cache/thumbnails, ja myös muut ohjelmat käyttävät niitä. Kun poistat valinnan ja otat muutoksen käyttöön, tämä välimuisti poistetaan.",
+   "1908": "Poistetaanko välimuistiin tallennetut pikkukuvat?",
+   "1909": "Kansion %1 pikkukuvatiedostot poistetaan. Muut ohjelmat käyttävät samaa kansiota: myös niiden pikkukuvat poistetaan ja ne on luotava uudelleen, mikä hidastaa jokaisen kansion ensimmäistä avaamista.",
+   "1910": "Poista pikkukuvat"
+  },
+  "fil": {
+   "1906": "Magtago ng cache ng mga thumbnail",
+   "1907": "Ang mga thumbnail ay nakatago sa ~/.cache/thumbnails at ginagamit din ng ibang programa. Kapag inalis mo ang tsek at nag-apply, buburahin ang cache na iyon.",
+   "1908": "Burahin ang mga naka-cache na thumbnail?",
+   "1909": "Buburahin ang mga file ng thumbnail sa %1. Ginagamit din ng ibang programa ang parehong folder: buburahin din ang kanilang mga thumbnail at kailangang gawin muli, kaya mas babagal ang unang pagbukas ng bawat folder.",
+   "1910": "Burahin ang mga thumbnail"
+  },
+  "fr": {
+   "1906": "Conserver un cache des miniatures",
+   "1907": "Les miniatures sont conservées dans ~/.cache/thumbnails et sont aussi utilisées par d’autres programmes. Si vous décochez cette case et appliquez, ce cache est supprimé.",
+   "1908": "Supprimer les miniatures en cache ?",
+   "1909": "Les fichiers de miniatures de %1 seront supprimés. D’autres programmes utilisent le même dossier : leurs miniatures seront aussi supprimées et devront être régénérées, ce qui ralentit la première ouverture de chaque dossier.",
+   "1910": "Supprimer les miniatures"
+  },
+  "ga": {
+   "1906": "Coinnigh taisce mionsamhlacha",
+   "1907": "Stóráiltear na mionsamhlacha i ~/.cache/thumbnails agus úsáideann cláir eile iad freisin. Nuair a dhíthiceálann tú seo agus a chuireann tú i bhfeidhm é, scriostar an taisce sin.",
+   "1908": "An bhfuil fonn ort na mionsamhlacha taiscthe a scriosadh?",
+   "1909": "Scriosfar na comhaid mionsamhlacha i %1. Úsáideann cláir eile an fillteán céanna: scriosfar a gcuid mionsamhlacha freisin agus beidh orthu a bheith ginte arís, rud a fhágann go mbíonn an chéad oscailt de gach fillteán níos moille.",
+   "1910": "Scrios mionsamhlacha"
+  },
+  "gl": {
+   "1906": "Gardar unha caché de miniaturas",
+   "1907": "As miniaturas gárdanse en ~/.cache/thumbnails e tamén as usan outros programas. Ao desmarcar e aplicar, esa caché elimínase.",
+   "1908": "Eliminar as miniaturas gardadas na caché?",
+   "1909": "Eliminaranse os ficheiros de miniaturas de %1. Outros programas usan o mesmo cartafol: as súas miniaturas tamén se eliminarán e terán que xerarse de novo, o que fai máis lenta a primeira apertura de cada cartafol.",
+   "1910": "Eliminar miniaturas"
+  },
+  "he": {
+   "1906": "שמירת מטמון של תמונות ממוזערות",
+   "1907": "תמונות ממוזערות נשמרות ב-~/.cache/thumbnails ומשמשות גם תוכנות אחרות. כשמבטלים את הסימון ומחילים, המטמון הזה נמחק.",
+   "1908": "למחוק את התמונות הממוזערות השמורות במטמון?",
+   "1909": "קובצי התמונות הממוזערות ב-%1 יימחקו. תוכנות אחרות משתמשות באותה תיקייה: גם התמונות הממוזערות שלהן יימחקו וייווצרו מחדש, מה שמאט את הפתיחה הראשונה של כל תיקייה.",
+   "1910": "מחיקת תמונות ממוזערות"
+  },
+  "hi": {
+   "1906": "थंबनेल का कैश रखें",
+   "1907": "थंबनेल ~/.cache/thumbnails में रखे जाते हैं और अन्य प्रोग्राम भी उनका उपयोग करते हैं। इसे अनचेक करके लागू करने पर वह कैश हटा दिया जाता है।",
+   "1908": "कैश किए गए थंबनेल हटाएँ?",
+   "1909": "%1 में थंबनेल फ़ाइलें हटा दी जाएँगी। अन्य प्रोग्राम भी यही फ़ोल्डर उपयोग करते हैं: उनके थंबनेल भी हट जाएँगे और उन्हें दोबारा बनाना होगा, जिससे हर फ़ोल्डर का पहला खुलना धीमा हो जाता है।",
+   "1910": "थंबनेल हटाएँ"
+  },
+  "hr": {
+   "1906": "Čuvaj predmemoriju sličica",
+   "1907": "Sličice se spremaju u ~/.cache/thumbnails i koriste ih i drugi programi. Kad uklonite kvačicu i primijenite, ta se predmemorija briše.",
+   "1908": "Izbrisati sličice iz predmemorije?",
+   "1909": "Datoteke sličica u %1 bit će izbrisane. Drugi programi koriste istu mapu: i njihove će sličice biti izbrisane i morat će se ponovno izraditi, zbog čega je prvo otvaranje svake mape sporije.",
+   "1910": "Izbriši sličice"
+  },
+  "hu": {
+   "1906": "Bélyegképek gyorsítótárának megtartása",
+   "1907": "A bélyegképek a ~/.cache/thumbnails mappában vannak, és más programok is használják őket. Ha törli a jelölést és alkalmazza, a gyorsítótár törlődik.",
+   "1908": "Törli a gyorsítótárazott bélyegképeket?",
+   "1909": "A(z) %1 mappában lévő bélyegképfájlok törlődnek. Más programok is ugyanezt a mappát használják: azok bélyegképei is törlődnek, és újra létre kell hozni őket, ezért minden mappa első megnyitása lassabb lesz.",
+   "1910": "Bélyegképek törlése"
+  },
+  "id": {
+   "1906": "Simpan cache gambar mini",
+   "1907": "Gambar mini disimpan di ~/.cache/thumbnails dan juga digunakan oleh program lain. Jika Anda menghapus centang ini lalu menerapkan, cache tersebut dihapus.",
+   "1908": "Hapus gambar mini yang tersimpan di cache?",
+   "1909": "File gambar mini di %1 akan dihapus. Program lain memakai folder yang sama: gambar mini mereka juga akan dihapus dan harus dibuat ulang, sehingga pembukaan pertama setiap folder menjadi lebih lambat.",
+   "1910": "Hapus gambar mini"
+  },
+  "ie": {
+   "1906": "Keep a cache of thumbnails",
+   "1907": "Thumbnails are kept in ~/.cache/thumbnails and are also used by other programs. When you untick this and apply, that cache is deleted.",
+   "1908": "Delete the cached thumbnails?",
+   "1909": "The thumbnail files in %1 will be deleted. Other programs use the same folder: their thumbnails will be deleted too and have to be generated again, which makes the first opening of each folder slower.",
+   "1910": "Delete thumbnails"
+  },
+  "is": {
+   "1906": "Halda skyndiminni smámynda",
+   "1907": "Smámyndir eru vistaðar í ~/.cache/thumbnails og önnur forrit nota þær líka. Þegar þú tekur hakið úr og beitir er þetta skyndiminni eytt.",
+   "1908": "Eyða smámyndum í skyndiminni?",
+   "1909": "Smámyndaskrám í %1 verður eytt. Önnur forrit nota sömu möppu: smámyndum þeirra verður líka eytt og þarf að búa þær til aftur, sem hægir á fyrstu opnun hverrar möppu.",
+   "1910": "Eyða smámyndum"
+  },
+  "it": {
+   "1906": "Mantieni una cache delle miniature",
+   "1907": "Le miniature sono salvate in ~/.cache/thumbnails e sono usate anche da altri programmi. Se deselezioni questa opzione e applichi, la cache viene eliminata.",
+   "1908": "Eliminare le miniature nella cache?",
+   "1909": "I file delle miniature in %1 verranno eliminati. Altri programmi usano la stessa cartella: anche le loro miniature verranno eliminate e dovranno essere generate di nuovo, rendendo più lenta la prima apertura di ogni cartella.",
+   "1910": "Elimina miniature"
+  },
+  "ja": {
+   "1906": "サムネイルのキャッシュを保持する",
+   "1907": "サムネイルは ~/.cache/thumbnails に保存され、ほかのプログラムでも使われます。チェックを外して適用すると、このキャッシュは削除されます。",
+   "1908": "キャッシュされたサムネイルを削除しますか?",
+   "1909": "%1 のサムネイルファイルを削除します。ほかのプログラムも同じフォルダーを使用しています。それらのサムネイルも削除され、再作成が必要になるため、各フォルダーを最初に開くときの動作が遅くなります。",
+   "1910": "サムネイルを削除"
+  },
+  "ka": {
+   "1906": "მინიატურების ქეშის შენახვა",
+   "1907": "მინიატურები ინახება საქაღალდეში ~/.cache/thumbnails და მათ სხვა პროგრამებიც იყენებენ. მონიშვნის მოხსნისა და გამოყენების შემდეგ ეს ქეში წაიშლება.",
+   "1908": "წაიშალოს ქეშირებული მინიატურები?",
+   "1909": "%1-ში მინიატურების ფაილები წაიშლება. სხვა პროგრამებიც იმავე საქაღალდეს იყენებენ: მათი მინიატურებიც წაიშლება და თავიდან უნდა შეიქმნას, რაც თითოეული საქაღალდის პირველ გახსნას ანელებს.",
+   "1910": "მინიატურების წაშლა"
+  },
+  "kab": {
+   "1906": "Keep a cache of thumbnails",
+   "1907": "Thumbnails are kept in ~/.cache/thumbnails and are also used by other programs. When you untick this and apply, that cache is deleted.",
+   "1908": "Delete the cached thumbnails?",
+   "1909": "The thumbnail files in %1 will be deleted. Other programs use the same folder: their thumbnails will be deleted too and have to be generated again, which makes the first opening of each folder slower.",
+   "1910": "Delete thumbnails"
+  },
+  "kk": {
+   "1906": "Нобайлар кэшін сақтау",
+   "1907": "Нобайлар ~/.cache/thumbnails қалтасында сақталады және оларды басқа бағдарламалар да пайдаланады. Құсбелгіні алып тастап, қолдансаңыз, бұл кэш жойылады.",
+   "1908": "Кэштегі нобайларды жою керек пе?",
+   "1909": "%1 ішіндегі нобай файлдары жойылады. Басқа бағдарламалар да осы қалтаны пайдаланады: олардың нобайлары да жойылып, қайта жасалуы керек болады, бұл әр қалтаны алғаш ашуды баяулатады.",
+   "1910": "Нобайларды жою"
+  },
+  "ko": {
+   "1906": "미리 보기 캐시 유지",
+   "1907": "미리 보기 이미지는 ~/.cache/thumbnails에 저장되며 다른 프로그램에서도 사용합니다. 선택을 해제하고 적용하면 이 캐시가 삭제됩니다.",
+   "1908": "캐시된 미리 보기를 삭제할까요?",
+   "1909": "%1의 미리 보기 파일이 삭제됩니다. 다른 프로그램도 같은 폴더를 사용하므로 해당 미리 보기도 삭제되어 다시 만들어야 하며, 각 폴더를 처음 열 때 더 느려집니다.",
+   "1910": "미리 보기 삭제"
+  },
+  "lg": {
+   "1906": "Keep a cache of thumbnails",
+   "1907": "Thumbnails are kept in ~/.cache/thumbnails and are also used by other programs. When you untick this and apply, that cache is deleted.",
+   "1908": "Delete the cached thumbnails?",
+   "1909": "The thumbnail files in %1 will be deleted. Other programs use the same folder: their thumbnails will be deleted too and have to be generated again, which makes the first opening of each folder slower.",
+   "1910": "Delete thumbnails"
+  },
+  "lt": {
+   "1906": "Laikyti miniatiūrų talpyklą",
+   "1907": "Miniatiūros saugomos ~/.cache/thumbnails ir jas naudoja ir kitos programos. Panaikinus žymėjimą ir pritaikius, ši talpykla ištrinama.",
+   "1908": "Ištrinti talpykloje esančias miniatiūras?",
+   "1909": "Miniatiūrų failai aplanke %1 bus ištrinti. Kitos programos naudoja tą patį aplanką: jų miniatiūros taip pat bus ištrintos ir jas reikės sukurti iš naujo, todėl pirmasis kiekvieno aplanko atidarymas bus lėtesnis.",
+   "1910": "Ištrinti miniatiūras"
+  },
+  "lv": {
+   "1906": "Glabāt sīktēlu kešatmiņu",
+   "1907": "Sīktēli tiek glabāti mapē ~/.cache/thumbnails, un tos izmanto arī citas programmas. Noņemot atzīmi un lietojot, šī kešatmiņa tiek dzēsta.",
+   "1908": "Vai dzēst kešatmiņā glabātos sīktēlus?",
+   "1909": "Sīktēlu faili mapē %1 tiks dzēsti. Citas programmas izmanto to pašu mapi: arī to sīktēli tiks dzēsti un tie būs jāizveido no jauna, tāpēc katras mapes pirmā atvēršana būs lēnāka.",
+   "1910": "Dzēst sīktēlus"
+  },
+  "nb_NO": {
+   "1906": "Behold en hurtigbuffer for miniatyrbilder",
+   "1907": "Miniatyrbilder lagres i ~/.cache/thumbnails og brukes også av andre programmer. Når du fjerner haken og bruker endringen, slettes denne hurtigbufferen.",
+   "1908": "Slette miniatyrbildene i hurtigbufferen?",
+   "1909": "Miniatyrbildefilene i %1 blir slettet. Andre programmer bruker den samme mappen: miniatyrbildene deres slettes også og må lages på nytt, noe som gjør den første åpningen av hver mappe tregere.",
+   "1910": "Slett miniatyrbilder"
+  },
+  "nl": {
+   "1906": "Cache van miniaturen bewaren",
+   "1907": "Miniaturen worden bewaard in ~/.cache/thumbnails en worden ook door andere programma’s gebruikt. Als u dit uitschakelt en toepast, wordt die cache verwijderd.",
+   "1908": "De gecachte miniaturen verwijderen?",
+   "1909": "De miniatuurbestanden in %1 worden verwijderd. Andere programma’s gebruiken dezelfde map: hun miniaturen worden ook verwijderd en moeten opnieuw worden gemaakt, waardoor het eerste openen van elke map trager is.",
+   "1910": "Miniaturen verwijderen"
+  },
+  "oc": {
+   "1906": "Gardar un escondedor de vinhetas",
+   "1907": "Las vinhetas son gardadas dins ~/.cache/thumbnails e son utilizadas tanben per d’autres programas. Quand desmarcatz aquesta opcion e aplicatz, aqueste escondedor es suprimit.",
+   "1908": "Suprimir las vinhetas en escondedor ?",
+   "1909": "Los fichièrs de vinhetas de %1 seràn suprimits. D’autres programas utilizan lo meteis dorsièr : lors vinhetas seràn tanben suprimidas e caldrà tornar generar, çò que alentís la primièra dobertura de cada dorsièr.",
+   "1910": "Suprimir las vinhetas"
+  },
+  "pl": {
+   "1906": "Zachowuj pamięć podręczną miniatur",
+   "1907": "Miniatury są przechowywane w ~/.cache/thumbnails i używają ich także inne programy. Po odznaczeniu i zastosowaniu ta pamięć podręczna zostanie usunięta.",
+   "1908": "Usunąć miniatury z pamięci podręcznej?",
+   "1909": "Pliki miniatur w %1 zostaną usunięte. Inne programy używają tego samego folderu: ich miniatury również zostaną usunięte i trzeba będzie je utworzyć ponownie, co spowalnia pierwsze otwarcie każdego folderu.",
+   "1910": "Usuń miniatury"
+  },
+  "pt": {
+   "1906": "Guardar miniaturas em cache",
+   "1907": "As miniaturas ficam em ~/.cache/thumbnails e também são usadas por outros programas. Ao desmarcar e aplicar, essa cache é eliminada.",
+   "1908": "Eliminar as miniaturas guardadas em cache?",
+   "1909": "Os ficheiros de miniaturas em %1 serão eliminados. Outros programas usam a mesma pasta: as miniaturas deles também serão eliminadas e terão de ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.",
+   "1910": "Eliminar miniaturas"
+  },
+  "ro": {
+   "1906": "Păstrează o memorie cache a miniaturilor",
+   "1907": "Miniaturile sunt păstrate în ~/.cache/thumbnails și sunt folosite și de alte programe. Dacă debifați și aplicați, această memorie cache este ștearsă.",
+   "1908": "Ștergeți miniaturile din memoria cache?",
+   "1909": "Fișierele de miniaturi din %1 vor fi șterse. Alte programe folosesc același dosar: miniaturile lor vor fi șterse și ele și vor trebui generate din nou, ceea ce face mai lentă prima deschidere a fiecărui dosar.",
+   "1910": "Șterge miniaturile"
+  },
+  "ru": {
+   "1906": "Хранить кэш миниатюр",
+   "1907": "Миниатюры хранятся в ~/.cache/thumbnails и используются также другими программами. Если снять этот флажок и применить, кэш будет удалён.",
+   "1908": "Удалить кэшированные миниатюры?",
+   "1909": "Файлы миниатюр в %1 будут удалены. Эту же папку используют другие программы: их миниатюры тоже будут удалены и их придётся создавать заново, из-за чего первое открытие каждой папки станет медленнее.",
+   "1910": "Удалить миниатюры"
+  },
+  "si": {
+   "1906": "සිඟිති රූ හැඹිලියක් තබා ගන්න",
+   "1907": "සිඟිති රූ ~/.cache/thumbnails හි තබා ඇති අතර වෙනත් වැඩසටහන් ද ඒවා භාවිතා කරයි. මෙය ඉවත් කර යෙදූ විට එම හැඹිලිය මකා දැමේ.",
+   "1908": "හැඹිලියේ ඇති සිඟිති රූ මකන්නද?",
+   "1909": "%1 හි සිඟිති රූ ගොනු මකා දමනු ඇත. වෙනත් වැඩසටහන් ද එම ෆෝල්ඩරයම භාවිතා කරයි: ඒවායේ සිඟිති රූ ද මැකී නැවත සෑදිය යුතු වන අතර, එය එක් එක් ෆෝල්ඩරයේ පළමු විවෘත කිරීම මන්දගාමී කරයි.",
+   "1910": "සිඟිති රූ මකන්න"
+  },
+  "sk_SK": {
+   "1906": "Uchovávať vyrovnávaciu pamäť miniatúr",
+   "1907": "Miniatúry sa ukladajú do ~/.cache/thumbnails a používajú ich aj iné programy. Po zrušení začiarknutia a použití sa táto vyrovnávacia pamäť odstráni.",
+   "1908": "Odstrániť miniatúry z vyrovnávacej pamäte?",
+   "1909": "Súbory miniatúr v %1 budú odstránené. Rovnaký priečinok používajú aj iné programy: ich miniatúry sa tiež odstránia a bude ich treba vytvoriť znova, takže prvé otvorenie každého priečinka bude pomalšie.",
+   "1910": "Odstrániť miniatúry"
+  },
+  "sl": {
+   "1906": "Ohrani predpomnilnik sličic",
+   "1907": "Sličice so shranjene v ~/.cache/thumbnails in jih uporabljajo tudi drugi programi. Ko odstranite kljukico in uveljavite, se ta predpomnilnik izbriše.",
+   "1908": "Izbrišem sličice iz predpomnilnika?",
+   "1909": "Datoteke sličic v %1 bodo izbrisane. Drugi programi uporabljajo isto mapo: izbrisane bodo tudi njihove sličice in jih bo treba znova ustvariti, zaradi česar je prvo odpiranje vsake mape počasnejše.",
+   "1910": "Izbriši sličice"
+  },
+  "sv": {
+   "1906": "Behåll ett cacheminne för miniatyrer",
+   "1907": "Miniatyrer sparas i ~/.cache/thumbnails och används även av andra program. När du avmarkerar detta och tillämpar raderas cachen.",
+   "1908": "Radera de cachade miniatyrerna?",
+   "1909": "Miniatyrfilerna i %1 raderas. Andra program använder samma mapp: deras miniatyrer raderas också och måste skapas igen, vilket gör att den första öppningen av varje mapp går långsammare.",
+   "1910": "Radera miniatyrer"
+  },
+  "tr": {
+   "1906": "Küçük resim önbelleğini tut",
+   "1907": "Küçük resimler ~/.cache/thumbnails içinde tutulur ve diğer programlar tarafından da kullanılır. Bu seçeneğin işaretini kaldırıp uyguladığınızda bu önbellek silinir.",
+   "1908": "Önbellekteki küçük resimler silinsin mi?",
+   "1909": "%1 içindeki küçük resim dosyaları silinecek. Diğer programlar da aynı klasörü kullanır: onların küçük resimleri de silinir ve yeniden oluşturulmaları gerekir; bu da her klasörün ilk açılışını yavaşlatır.",
+   "1910": "Küçük resimleri sil"
+  },
+  "ug": {
+   "1906": "كىچىك رەسىم غەملىكىنى ساقلاش",
+   "1907": "كىچىك رەسىملەر ~/.cache/thumbnails ئىچىدە ساقلىنىدۇ، باشقا پروگراممىلارمۇ ئۇنى ئىشلىتىدۇ. بەلگىنى ئېلىۋېتىپ قوللانسىڭىز، بۇ غەملەك ئۆچۈرۈلىدۇ.",
+   "1908": "غەملەكتىكى كىچىك رەسىملەر ئۆچۈرۈلسۇنمۇ؟",
+   "1909": "%1 ئىچىدىكى كىچىك رەسىم ھۆججەتلىرى ئۆچۈرۈلىدۇ. باشقا پروگراممىلارمۇ شۇ قىسقۇچنى ئىشلىتىدۇ: ئۇلارنىڭ كىچىك رەسىملىرىمۇ ئۆچۈرۈلىدۇ ھەمدە قايتا ھاسىل قىلىنىشى كېرەك، بۇ ھەر بىر قىسقۇچنى تۇنجى ئېچىشنى ئاستىلىتىدۇ.",
+   "1910": "كىچىك رەسىملەرنى ئۆچۈرۈش"
+  },
+  "uk": {
+   "1906": "Зберігати кеш мініатюр",
+   "1907": "Мініатюри зберігаються в ~/.cache/thumbnails і використовуються також іншими програмами. Якщо зняти цей прапорець і застосувати, цей кеш буде видалено.",
+   "1908": "Видалити кешовані мініатюри?",
+   "1909": "Файли мініатюр у %1 буде видалено. Цю саму теку використовують й інші програми: їхні мініатюри також буде видалено, і їх доведеться створювати знову, через що перше відкриття кожної теки стане повільнішим.",
+   "1910": "Видалити мініатюри"
+  },
+  "vi": {
+   "1906": "Giữ bộ nhớ đệm ảnh thu nhỏ",
+   "1907": "Ảnh thu nhỏ được lưu trong ~/.cache/thumbnails và các chương trình khác cũng dùng chúng. Khi bạn bỏ chọn mục này và áp dụng, bộ nhớ đệm đó sẽ bị xóa.",
+   "1908": "Xóa các ảnh thu nhỏ trong bộ nhớ đệm?",
+   "1909": "Các tệp ảnh thu nhỏ trong %1 sẽ bị xóa. Các chương trình khác dùng cùng thư mục này: ảnh thu nhỏ của chúng cũng sẽ bị xóa và phải được tạo lại, khiến lần mở đầu tiên của mỗi thư mục chậm hơn.",
+   "1910": "Xóa ảnh thu nhỏ"
+  },
+  "zh_CN": {
+   "1906": "保留缩略图缓存",
+   "1907": "缩略图保存在 ~/.cache/thumbnails 中，其他程序也会使用它们。取消勾选并应用后，该缓存将被删除。",
+   "1908": "要删除缓存的缩略图吗？",
+   "1909": "%1 中的缩略图文件将被删除。其他程序使用同一个文件夹：它们的缩略图也会被删除并需要重新生成，这会使每个文件夹首次打开变慢。",
+   "1910": "删除缩略图"
+  },
+  "zh_TW": {
+   "1906": "保留縮圖快取",
+   "1907": "縮圖會儲存在 ~/.cache/thumbnails，其他程式也會使用。取消勾選並套用後，該快取會被刪除。",
+   "1908": "要刪除快取的縮圖嗎?",
+   "1909": "%1 中的縮圖檔案將被刪除。其他程式使用同一個資料夾:它們的縮圖也會被刪除並需要重新產生，這會使每個資料夾第一次開啟變慢。",
+   "1910": "刪除縮圖"
+  }
+ },
+ "meta": {
+  "ar": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "arn": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): not translated (this language is not translated)"
+  },
+  "ast": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): low confidence: short UI sentences, check with a native speaker"
+  },
+  "bg": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "ca": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "cs": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "cy": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): low confidence: short UI sentences, check with a native speaker"
+  },
+  "da": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "de": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "el": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "eo": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): low confidence: short UI sentences, check with a native speaker"
+  },
+  "es": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "es_VE": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "et": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "eu": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): low confidence: short UI sentences, check with a native speaker"
+  },
+  "fi": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "fil": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): low confidence: short UI sentences, check with a native speaker"
+  },
+  "fr": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "ga": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): low confidence: short UI sentences, check with a native speaker"
+  },
+  "gl": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "he": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "hi": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "hr": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "hu": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "id": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "ie": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): kept in English: low confidence in Interlingue wording"
+  },
+  "is": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "it": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "ja": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "ka": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): low confidence: short UI sentences, check with a native speaker"
+  },
+  "kab": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): kept in English: low confidence in Kabyle wording"
+  },
+  "kk": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): low confidence: short UI sentences, check with a native speaker"
+  },
+  "ko": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "lg": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): kept in English: no safe Luganda wording"
+  },
+  "lt": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "lv": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "nb_NO": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "nl": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "oc": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): low confidence: short UI sentences, check with a native speaker"
+  },
+  "pl": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "pt": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "ro": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "ru": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "si": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): low confidence: short UI sentences, check with a native speaker"
+  },
+  "sk_SK": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "sl": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "sv": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "tr": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "ug": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): low confidence: short UI sentences, check with a native speaker"
+  },
+  "uk": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "vi": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "zh_CN": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  },
+  "zh_TW": {
+   "confidence": "machine",
+   "notes": "w78 thumbnail cache option (5 messages): Windows 11 wording of the language where known"
+  }
+ }
+}

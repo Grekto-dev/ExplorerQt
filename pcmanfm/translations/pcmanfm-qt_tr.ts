@@ -3810,6 +3810,26 @@ Girdileri yeniden sıralayın, kendi komutlarınızla girdi ve alt girdi ekleyin
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Küçük resim önbelleğini tut</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Küçük resimler ~/.cache/thumbnails içinde tutulur ve diğer programlar tarafından da kullanılır. Bu seçeneğin işaretini kaldırıp uyguladığınızda bu önbellek silinir.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Önbellekteki küçük resimler silinsin mi?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>%1 içindeki küçük resim dosyaları silinecek. Diğer programlar da aynı klasörü kullanır: onların küçük resimleri de silinir ve yeniden oluşturulmaları gerekir; bu da her klasörün ilk açılışını yavaşlatır.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Küçük resimleri sil</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

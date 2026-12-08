@@ -3793,6 +3793,26 @@ Preuredite, dodajte vnose in podvnose z lastnimi ukazi, izvozite in uvozite.</tr
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Ohrani predpomnilnik sličic</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Sličice so shranjene v ~/.cache/thumbnails in jih uporabljajo tudi drugi programi. Ko odstranite kljukico in uveljavite, se ta predpomnilnik izbriše.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Izbrišem sličice iz predpomnilnika?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Datoteke sličic v %1 bodo izbrisane. Drugi programi uporabljajo isto mapo: izbrisane bodo tudi njihove sličice in jih bo treba znova ustvariti, zaradi česar je prvo odpiranje vsake mape počasnejše.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Izbriši sličice</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

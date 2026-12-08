@@ -3815,6 +3815,26 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>OK</source>
         <translation>אישור</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>שמירת מטמון של תמונות ממוזערות</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>תמונות ממוזערות נשמרות ב-~/.cache/thumbnails ומשמשות גם תוכנות אחרות. כשמבטלים את הסימון ומחילים, המטמון הזה נמחק.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>למחוק את התמונות הממוזערות השמורות במטמון?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>קובצי התמונות הממוזערות ב-%1 יימחקו. תוכנות אחרות משתמשות באותה תיקייה: גם התמונות הממוזערות שלהן יימחקו וייווצרו מחדש, מה שמאט את הפתיחה הראשונה של כל תיקייה.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>מחיקת תמונות ממוזערות</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

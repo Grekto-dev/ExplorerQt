@@ -3797,6 +3797,26 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>සිඟිති රූ හැඹිලියක් තබා ගන්න</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>සිඟිති රූ ~/.cache/thumbnails හි තබා ඇති අතර වෙනත් වැඩසටහන් ද ඒවා භාවිතා කරයි. මෙය ඉවත් කර යෙදූ විට එම හැඹිලිය මකා දැමේ.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>හැඹිලියේ ඇති සිඟිති රූ මකන්නද?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>%1 හි සිඟිති රූ ගොනු මකා දමනු ඇත. වෙනත් වැඩසටහන් ද එම ෆෝල්ඩරයම භාවිතා කරයි: ඒවායේ සිඟිති රූ ද මැකී නැවත සෑදිය යුතු වන අතර, එය එක් එක් ෆෝල්ඩරයේ පළමු විවෘත කිරීම මන්දගාමී කරයි.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>සිඟිති රූ මකන්න</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

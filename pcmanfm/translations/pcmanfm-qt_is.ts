@@ -3785,6 +3785,26 @@ Endurraða, bæta við færslum og undirfærslum með eigin skipunum, flytja út
         <source>OK</source>
         <translation>Í lagi</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Halda skyndiminni smámynda</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Smámyndir eru vistaðar í ~/.cache/thumbnails og önnur forrit nota þær líka. Þegar þú tekur hakið úr og beitir er þetta skyndiminni eytt.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Eyða smámyndum í skyndiminni?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Smámyndaskrám í %1 verður eytt. Önnur forrit nota sömu möppu: smámyndum þeirra verður líka eytt og þarf að búa þær til aftur, sem hægir á fyrstu opnun hverrar möppu.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Eyða smámyndum</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

@@ -3817,6 +3817,26 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Зберігати кеш мініатюр</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Мініатюри зберігаються в ~/.cache/thumbnails і використовуються також іншими програмами. Якщо зняти цей прапорець і застосувати, цей кеш буде видалено.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Видалити кешовані мініатюри?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Файли мініатюр у %1 буде видалено. Цю саму теку використовують й інші програми: їхні мініатюри також буде видалено, і їх доведеться створювати знову, через що перше відкриття кожної теки стане повільнішим.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Видалити мініатюри</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

@@ -3794,6 +3794,26 @@ Muling ayusin, magdagdag ng mga entry at subentry gamit ang sarili mong mga comm
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Magtago ng cache ng mga thumbnail</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Ang mga thumbnail ay nakatago sa ~/.cache/thumbnails at ginagamit din ng ibang programa. Kapag inalis mo ang tsek at nag-apply, buburahin ang cache na iyon.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Burahin ang mga naka-cache na thumbnail?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Buburahin ang mga file ng thumbnail sa %1. Ginagamit din ng ibang programa ang parehong folder: buburahin din ang kanilang mga thumbnail at kailangang gawin muli, kaya mas babagal ang unang pagbukas ng bawat folder.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Burahin ang mga thumbnail</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

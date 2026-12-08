@@ -3791,6 +3791,26 @@ Bejegyzések átrendezése, bejegyzések és albejegyzések hozzáadása saját 
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Bélyegképek gyorsítótárának megtartása</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>A bélyegképek a ~/.cache/thumbnails mappában vannak, és más programok is használják őket. Ha törli a jelölést és alkalmazza, a gyorsítótár törlődik.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Törli a gyorsítótárazott bélyegképeket?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>A(z) %1 mappában lévő bélyegképfájlok törlődnek. Más programok is ugyanezt a mappát használják: azok bélyegképei is törlődnek, és újra létre kell hozni őket, ezért minden mappa első megnyitása lassabb lesz.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Bélyegképek törlése</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

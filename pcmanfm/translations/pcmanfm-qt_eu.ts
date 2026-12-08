@@ -3784,6 +3784,26 @@ Berrantolatu, gehitu sarrerak eta azpisarrerak zure komandoekin, esportatu eta i
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Gorde koadro txikien cache bat</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Koadro txikiak ~/.cache/thumbnails karpetan gordetzen dira eta beste programa batzuek ere erabiltzen dituzte. Hautapena kendu eta aplikatzean, cache hori ezabatu egiten da.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Cachean gordetako koadro txikiak ezabatu nahi dituzu?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>%1 karpetako koadro txikien fitxategiak ezabatuko dira. Beste programa batzuek karpeta bera erabiltzen dute: haien koadro txikiak ere ezabatuko dira eta berriro sortu beharko dira, eta horrek karpeta bakoitzaren lehen irekiera motelagoa egiten du.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Ezabatu koadro txikiak</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

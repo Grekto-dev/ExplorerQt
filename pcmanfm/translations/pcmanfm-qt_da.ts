@@ -3816,6 +3816,26 @@ Omarranger, tilføj poster og underposter med dine egne kommandoer, eksporter og
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Gem en cache med miniaturer</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Miniaturer gemmes i ~/.cache/thumbnails og bruges også af andre programmer. Når du fjerner markeringen og anvender, slettes denne cache.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Slet de cachede miniaturer?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Miniaturefilerne i %1 bliver slettet. Andre programmer bruger den samme mappe: deres miniaturer slettes også og skal oprettes igen, hvilket gør den første åbning af hver mappe langsommere.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Slet miniaturer</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

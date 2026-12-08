@@ -3809,6 +3809,26 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>サムネイルのキャッシュを保持する</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>サムネイルは ~/.cache/thumbnails に保存され、ほかのプログラムでも使われます。チェックを外して適用すると、このキャッシュは削除されます。</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>キャッシュされたサムネイルを削除しますか?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>%1 のサムネイルファイルを削除します。ほかのプログラムも同じフォルダーを使用しています。それらのサムネイルも削除され、再作成が必要になるため、各フォルダーを最初に開くときの動作が遅くなります。</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>サムネイルを削除</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

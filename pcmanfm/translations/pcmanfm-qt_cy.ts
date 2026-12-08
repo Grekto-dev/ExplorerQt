@@ -3787,6 +3787,26 @@ Aildrefnu, ychwanegu cofnodion ac is-gofnodion gyda'ch gorchmynion eich hun, all
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Cadw storfa dymor o fân-luniau</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Mae mân-luniau'n cael eu cadw yn ~/.cache/thumbnails ac mae rhaglenni eraill yn eu defnyddio hefyd. Pan fyddwch yn dad-dicio hwn ac yn gosod, caiff y storfa honno ei dileu.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Dileu'r mân-luniau sydd wedi'u storio?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Caiff y ffeiliau mân-luniau yn %1 eu dileu. Mae rhaglenni eraill yn defnyddio'r un ffolder: caiff eu mân-luniau nhw eu dileu hefyd a bydd rhaid eu creu eto, sy'n arafu agoriad cyntaf pob ffolder.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Dileu mân-luniau</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

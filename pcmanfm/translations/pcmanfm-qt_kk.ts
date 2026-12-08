@@ -3813,6 +3813,26 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>OK</source>
         <translation>ОК</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Нобайлар кэшін сақтау</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Нобайлар ~/.cache/thumbnails қалтасында сақталады және оларды басқа бағдарламалар да пайдаланады. Құсбелгіні алып тастап, қолдансаңыз, бұл кэш жойылады.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Кэштегі нобайларды жою керек пе?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>%1 ішіндегі нобай файлдары жойылады. Басқа бағдарламалар да осы қалтаны пайдаланады: олардың нобайлары да жойылып, қайта жасалуы керек болады, бұл әр қалтаны алғаш ашуды баяулатады.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Нобайларды жою</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

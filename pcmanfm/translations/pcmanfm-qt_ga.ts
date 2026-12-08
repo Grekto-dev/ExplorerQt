@@ -3789,6 +3789,26 @@ Athordaigh, cuir iontrálacha agus fo-iontrálacha le d’orduithe féin, easpó
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Coinnigh taisce mionsamhlacha</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Stóráiltear na mionsamhlacha i ~/.cache/thumbnails agus úsáideann cláir eile iad freisin. Nuair a dhíthiceálann tú seo agus a chuireann tú i bhfeidhm é, scriostar an taisce sin.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>An bhfuil fonn ort na mionsamhlacha taiscthe a scriosadh?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>Scriosfar na comhaid mionsamhlacha i %1. Úsáideann cláir eile an fillteán céanna: scriosfar a gcuid mionsamhlacha freisin agus beidh orthu a bheith ginte arís, rud a fhágann go mbíonn an chéad oscailt de gach fillteán níos moille.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Scrios mionsamhlacha</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

@@ -3777,6 +3777,26 @@ Rearanĝi, aldoni erojn kaj subĉerojn per viaj propraj komandoj, eksporti kaj i
         <source>OK</source>
         <translation>Bone</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Konservi kaŝmemoron de bildetoj</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>La bildetoj estas konservataj en ~/.cache/thumbnails kaj uzataj ankaŭ de aliaj programoj. Kiam vi malmarkas tion kaj aplikas, tiu kaŝmemoro estas forigata.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Ĉu forigi la kaŝmemorigitajn bildetojn?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>La bildetaj dosieroj en %1 estos forigitaj. Aliaj programoj uzas la saman dosierujon: ankaŭ iliaj bildetoj estos forigitaj kaj devos esti kreitaj denove, kio malrapidigas la unuan malfermon de ĉiu dosierujo.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Forigi bildetojn</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>

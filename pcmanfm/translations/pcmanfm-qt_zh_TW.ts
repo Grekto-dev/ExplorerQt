@@ -3810,6 +3810,26 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
         <source>OK</source>
         <translation>確定</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>保留縮圖快取</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>縮圖會儲存在 ~/.cache/thumbnails，其他程式也會使用。取消勾選並套用後，該快取會被刪除。</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>要刪除快取的縮圖嗎?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>%1 中的縮圖檔案將被刪除。其他程式使用同一個資料夾:它們的縮圖也會被刪除並需要重新產生，這會使每個資料夾第一次開啟變慢。</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>刪除縮圖</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
