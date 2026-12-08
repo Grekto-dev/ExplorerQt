@@ -444,6 +444,8 @@ private Q_SLOTS:
         if(how == QLatin1String("doubleClick")) {
             view->scrollTo(idx);
             const QPoint at = view->visualRect(idx).center();
+            QTest::mouseMove(view->viewport(), at);
+            QTest::mouseClick(view->viewport(), Qt::LeftButton, {}, at);   // offscreen: the view ignores a double click on a row it has not seen pressed
             QTest::mouseDClick(view->viewport(), Qt::LeftButton, {}, at);
         }
         else {
@@ -488,6 +490,20 @@ private Q_SLOTS:
             QTest::keyClick(w.get(), Qt::Key_Left, Qt::AltModifier);
             QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), outer), QString(), 3000);
         }
+    }
+    // Clicking an earlier crumb is a way back too: the crumbs after it must not stay.
+    void clickingAnEarlierCrumbLeavesNoLaterCrumbs() {
+        auto w = openAt(lightPalette(), dir(QStringLiteral("Alfa")));
+        w->activateWindow();
+        const QString outer = dir(QStringLiteral("Alfa")), inner = dir(QStringLiteral("Alfa/sub1"));
+        enter(w.get(), QStringLiteral("sub1"), QStringLiteral("enter"));
+        QTRY_COMPARE(shows(w.get(), inner), QString());
+        auto segs = segmentsOf(barOf(w.get()));
+        QVERIFY(segs.size() >= 3);
+        QTest::mouseClick(segs[segs.size() - 2], Qt::LeftButton, {}, labelPoint(segs[segs.size() - 2]));
+        QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), outer), QString(), 3000);
+        QTest::qWait(300);
+        QCOMPARE(shows(w.get(), outer), QString());
     }
     void losingFocusRestoresTheBreadcrumb() {
         auto w = openAt(darkPalette(), dir(QStringLiteral("Alfa")));
