@@ -9,7 +9,9 @@
 #include "explorerchrome.h"
 #include "explorertokens.h"
 #include "exploreranimation.h"
+#include "view.h"
 #include <QtTest>
+#include <QAbstractItemView>
 #include <QDir>
 #include <QLineEdit>
 #include <QScrollArea>
@@ -409,6 +411,83 @@ private Q_SLOTS:
         QTRY_VERIFY(bar->findChild<QLineEdit*>() == nullptr);
         QTRY_VERIFY(areaOf(bar)->isVisible());
         QCOMPARE(checkedOf(bar)->text(), QStringLiteral("beta"));
+    }
+    // Navigation history x address bar: after going INTO a sub-folder and coming back (Alt+Left, the Back button, Up, Alt+Right) the breadcrumb, the
+    // editor text, the window title and the tab text must all name the folder the view shows now, not the sub-folder that was left.
+    QString shows(PCManFM::MainWindow* w, const QString& expected) {
+        const Fm::FilePath want = Fm::FilePath::fromLocalPath(expected.toUtf8().constData());
+        PCManFM::TabPage* page = w->currentPage();
+        const QString name = QFileInfo(expected).fileName();
+        Fm::PathBar* bar = barOf(w);
+        if(!page || !bar) return QStringLiteral("no page/bar");
+        if(!(page->path() == want)) return QStringLiteral("the tab is not in %1 but in %2").arg(expected, QString::fromUtf8(page->path().toString().get()));
+        if(!(bar->path() == want)) return QStringLiteral("breadcrumb path is %1, the tab is in %2").arg(QString::fromUtf8(bar->path().toString().get()), expected);
+        const auto segs = segmentsOf(bar);
+        QStringList texts; for(auto* b : segs) texts << b->text();
+        if(segs.isEmpty() || segs.last()->text() != name) return QStringLiteral("last crumb reads '%1', the folder is '%2' (crumbs: %3)").arg(segs.isEmpty() ? QString() : segs.last()->text(), name, texts.join(QStringLiteral(" > ")));
+        if(checkedOf(bar) != segs.last()) return QStringLiteral("the checked crumb is '%1' not the last one '%2' (crumbs: %3)").arg(checkedOf(bar) ? checkedOf(bar)->text() : QString(), name, texts.join(QStringLiteral(" > ")));
+        if(w->windowTitle() != page->title()) return QStringLiteral("window title '%1' != tab title '%2'").arg(w->windowTitle(), page->title());
+        if(page->title() != name) return QStringLiteral("tab title '%1', the folder is '%2'").arg(page->title(), name);
+        return QString();
+    }
+    QModelIndex rowOf(PCManFM::TabPage* page, const QString& name) {
+        auto* model = page->folderView()->childView()->model();
+        for(int r = 0; r < model->rowCount(); ++r) if(model->index(r, 0).data().toString() == name) return model->index(r, 0);
+        return QModelIndex();
+    }
+    // How the user gets into `name` (a sub-folder of the current folder): double click, Enter, or the Up/Forward pair.
+    void enter(PCManFM::MainWindow* w, const QString& name, const QString& how) {
+        PCManFM::TabPage* page = w->currentPage();
+        QAbstractItemView* view = page->folderView()->childView();
+        QTRY_VERIFY(rowOf(page, name).isValid());
+        const QModelIndex idx = rowOf(page, name);
+        if(how == QLatin1String("doubleClick")) {
+            view->scrollTo(idx);
+            const QPoint at = view->visualRect(idx).center();
+            QTest::mouseDClick(view->viewport(), Qt::LeftButton, {}, at);
+        }
+        else {
+            view->setFocus();
+            view->setCurrentIndex(idx);
+            QTest::keyClick(view, Qt::Key_Return);
+        }
+    }
+    void backAndForthKeepsTheAddressBarCurrent_data() {
+        QTest::addColumn<QString>("enterBy");
+        QTest::addColumn<QString>("backBy");
+        for(const char* enterBy : {"doubleClick", "enter"})
+            for(const char* backBy : {"altLeft", "button", "up"})
+                QTest::newRow(qPrintable(QStringLiteral("%1 then %2").arg(QLatin1String(enterBy), QLatin1String(backBy)))) << QString::fromLatin1(enterBy) << QString::fromLatin1(backBy);
+    }
+    void backAndForthKeepsTheAddressBarCurrent() {
+        QFETCH(QString, enterBy); QFETCH(QString, backBy);
+        auto w = openAt(lightPalette(), dir(QStringLiteral("Alfa")));
+        w->activateWindow();
+        const QString outer = dir(QStringLiteral("Alfa")), inner = dir(QStringLiteral("Alfa/sub1"));
+        QCOMPARE(shows(w.get(), outer), QString());
+        enter(w.get(), QStringLiteral("sub1"), enterBy);
+        QTRY_COMPARE(shows(w.get(), inner), QString());
+        if(backBy == QLatin1String("altLeft")) QTest::keyClick(w.get(), Qt::Key_Left, Qt::AltModifier);
+        else if(backBy == QLatin1String("button")) w->findChild<QToolButton*>(QStringLiteral("explorerBack"))->click();
+        else QTest::keyClick(w.get(), Qt::Key_Up, Qt::AltModifier);
+        QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), outer), QString(), 3000);
+        QTest::qWait(300);   // what a late signal would still change
+        QCOMPARE(shows(w.get(), outer), QString());
+        // the editor (text mode) starts from the folder we are in
+        auto* bar = barOf(w.get());
+        QTest::mouseClick(bar, Qt::LeftButton, {}, emptyPoint(bar));
+        QLineEdit* edit = nullptr;
+        QTRY_VERIFY((edit = bar->findChild<QLineEdit*>()) != nullptr && edit->hasFocus());
+        QCOMPARE(edit->text(), outer);
+        QTest::keyClick(edit, Qt::Key_Escape);
+        QTRY_VERIFY(bar->findChild<QLineEdit*>() == nullptr);
+        // forward (Alt+Right) goes back in and the bar follows; a second back leaves it again
+        if(backBy != QLatin1String("up")) {
+            QTest::keyClick(w.get(), Qt::Key_Right, Qt::AltModifier);
+            QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), inner), QString(), 3000);
+            QTest::keyClick(w.get(), Qt::Key_Left, Qt::AltModifier);
+            QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), outer), QString(), 3000);
+        }
     }
     void losingFocusRestoresTheBreadcrumb() {
         auto w = openAt(darkPalette(), dir(QStringLiteral("Alfa")));
