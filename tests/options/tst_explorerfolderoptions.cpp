@@ -32,6 +32,10 @@
 #include <QUuid>
 
 #include "explorerfolderoptions.h"
+#include "explorermessagebox.h"
+#include "explorerthumbcache.h"
+#include <QCryptographicHash>
+#include <QTimer>
 #include "explorericons.h"
 
 #include "explorercontent.h"
@@ -840,6 +844,255 @@ private Q_SLOTS:
         QVERIFY(!window.findChild<StatusBar*>()->centeredInfo());
         QVERIFY(!second.findChild<StatusBar*>()->centeredInfo());     // every window follows
         QVERIFY(!QSettings(file, QSettings::IniFormat).value(QStringLiteral("Behavior/CenteredStatusInfo")).toBool());
+    }
+
+    // ---- w78: "Guardar miniaturas em cache" (Keep a cache of thumbnails) ----
+    // Answers the confirmation box of the purge (ExplorerMessageBox "thumbnailCachePurgeBox", opened from apply()) by clicking the button whose text
+    // contains `answer`, or by sending Esc when `answer` is "Esc". `seen` counts the boxes met; `focusText` is the text of the button that had the focus.
+    struct PurgeBoxDriver {
+        QTimer timer;
+        QPointer<ExplorerMessageBox> current;
+        QString answer;
+        int seen = 0;
+        QString focusText;
+        PurgeBoxDriver(const QString& what) : answer(what) {
+            timer.setInterval(15);
+            QObject::connect(&timer, &QTimer::timeout, &timer, [this] {
+                auto* box = qobject_cast<ExplorerMessageBox*>(QApplication::activeModalWidget());
+                if(!box || box->objectName() != QStringLiteral("thumbnailCachePurgeBox") || box == current.data()) return;
+                current = box;
+                ++seen;
+                if(auto* focused = qobject_cast<QAbstractButton*>(box->focusWidget())) focusText = focused->text();
+                if(answer == QLatin1String("Esc")) {
+                    QTest::keyClick(box, Qt::Key_Escape);
+                    return;
+                }
+                for(auto* b : box->findChildren<QAbstractButton*>()) {
+                    if(b->isVisible() && b->text().contains(answer)) { b->click(); return; }
+                }
+                box->reject();
+            });
+            timer.start();
+        }
+    };
+
+    static QString cacheRoot() { return ExplorerThumbCache::defaultRoot(); }
+    static QString hexFile(int i) { return QString::fromLatin1(QCryptographicHash::hash(QByteArray::number(i), QCryptographicHash::Md5).toHex()) + QStringLiteral(".png"); }
+    static void plantFile(const QString& path) {
+        QDir().mkpath(QFileInfo(path).absolutePath());
+        QFile f(path);
+        f.open(QIODevice::WriteOnly);
+        f.write("png");
+    }
+    // 3 thumbnails in each of the four size folders + 3 failure markers of ours, and the things around that are NOT ours
+    static void plantCache() {
+        QDir(cacheRoot()).removeRecursively();
+        for(const char* d : {"normal", "large", "x-large", "xx-large", "fail/explorerqt"})
+            for(int i = 0; i < 3; ++i) plantFile(cacheRoot() + QLatin1Char('/') + QLatin1String(d) + QLatin1Char('/') + hexFile(i));
+        plantFile(cacheRoot() + QStringLiteral("/fail/gnome-thumbnail-factory/") + hexFile(1));
+        plantFile(cacheRoot() + QStringLiteral("/readme.txt"));
+        plantFile(cacheRoot() + QStringLiteral("/normal/not-a-thumbnail.png"));
+    }
+    static int ourFiles() {
+        int n = 0;
+        for(const char* d : {"normal", "large", "x-large", "xx-large", "fail/explorerqt"})
+            n += QDir(cacheRoot() + QLatin1Char('/') + QLatin1String(d)).entryList({QStringLiteral("????????????????????????????????.png")}, QDir::Files).size();
+        return n;
+    }
+    static bool othersIntact() {
+        return QFileInfo::exists(cacheRoot() + QStringLiteral("/fail/gnome-thumbnail-factory/") + hexFile(1)) && QFileInfo::exists(cacheRoot() + QStringLiteral("/readme.txt"))
+            && QFileInfo::exists(cacheRoot() + QStringLiteral("/normal/not-a-thumbnail.png"));
+    }
+    static QVariant diskKey(const QString& key) {
+        const QString file = app()->settings().profileDir(QStringLiteral("folder-options-test")) + QStringLiteral("/settings.conf");
+        return QSettings(file, QSettings::IniFormat).value(key);
+    }
+
+    void thumbnailCacheCheckboxIsTickedByDefaultSitsBelowAlwaysIconsAndRestoreReticksIt() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        auto& settings = app()->settings();
+        QVERIFY(settings.thumbnailCacheEnabled());
+        MainWindow window(path(root.path()));
+        window.show();
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        auto* tabs = dialog->findChild<QTabWidget*>();
+        tabs->setCurrentIndex(1);
+        QWidget* page = tabs->currentWidget();
+        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("thumbnailCache"));
+        auto* always = dialog->findChild<QCheckBox*>(QStringLiteral("alwaysIcons"));
+        auto* remember = dialog->findChild<QCheckBox*>(QStringLiteral("rememberFolderViews"));
+        QVERIFY2(box, "the View tab must carry the thumbnail cache checkbox");
+        QVERIFY(always && remember);
+        QVERIFY(box->isVisibleTo(page));
+        QCOMPARE(box->text(), QStringLiteral("Guardar miniaturas em cache"));
+        QVERIFY(box->isEnabled() && box->isChecked());
+        QVERIFY(box->toolTip().contains(QStringLiteral("~/.cache/thumbnails")));
+        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        const int yBox = box->mapTo(dialog, QPoint(0, 0)).y(), yAlways = always->mapTo(dialog, QPoint(0, 0)).y(), yRemember = remember->mapTo(dialog, QPoint(0, 0)).y();
+        QVERIFY2(yAlways < yBox && yBox < yRemember, "the row goes right below \"Sempre mostrar ícones, nunca miniaturas\"");
+        QVERIFY(box->width() >= box->sizeHint().width() && box->height() >= box->sizeHint().height());
+        box->setChecked(false);
+        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        QTest::mouseClick(dialog->findChild<QPushButton*>(QStringLiteral("restoreViewDefaults")), Qt::LeftButton);
+        QVERIFY2(box->isChecked(), "Restore Defaults re-ticks the box");
+        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());   // it equals what is saved: nothing pending
+        if(!qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS").isEmpty()) QVERIFY(dialog->grab().save(QDir(qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS")).filePath(QStringLiteral("options-view-thumbcache.png"))));
+        dialog->reject();
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+    }
+
+    void untickingAsksThenApplyDeletesOnlyOurCacheAndTheKeyIsSaved() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        auto& settings = app()->settings();
+        MainWindow window(path(root.path()));
+        window.show();
+        plantCache();
+        QCOMPARE(ourFiles(), 15);
+
+        // Apply / OK without changing the box: no question, nothing deleted
+        auto* dialog = open(window);
+        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
+        dialog->findChild<QCheckBox*>(QStringLiteral("alwaysIcons"))->setChecked(true);
+        {
+            PurgeBoxDriver driver(QStringLiteral("Apagar"));
+            QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);
+            QTest::qWait(150);
+            QCOMPARE(driver.seen, 0);
+        }
+        QCOMPARE(ourFiles(), 15);
+        dialog->findChild<QCheckBox*>(QStringLiteral("alwaysIcons"))->setChecked(false);
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);
+
+        // unticked + Apply, answer Cancelar: the box is ticked again, nothing is applied (the other pending choice stays pending), nothing deleted
+        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("thumbnailCache"));
+        box->setChecked(false);
+        dialog->findChild<QRadioButton*>(QStringLiteral("openSingleClick"))->setChecked(true);
+        {
+            PurgeBoxDriver driver(QStringLiteral("Cancelar"));
+            QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);
+            QCOMPARE(driver.seen, 1);
+            QCOMPARE(driver.focusText, QStringLiteral("Cancelar"));   // the safe button holds the focus when the box opens
+        }
+        QVERIFY(box->isChecked());
+        QVERIFY(dialog->isVisible());
+        QVERIFY(settings.thumbnailCacheEnabled());
+        QVERIFY(!settings.singleClick());                            // the whole Apply was abandoned
+        QVERIFY(dialog->findChild<QRadioButton*>(QStringLiteral("openSingleClick"))->isChecked());
+        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());   // ... and still pending
+        QVERIFY(diskKey(QStringLiteral("Thumbnail/CacheEnabled")).toString() != QStringLiteral("false"));
+        QCOMPARE(ourFiles(), 15);
+
+        // Esc on the box = Cancelar too
+        box->setChecked(false);
+        {
+            PurgeBoxDriver driver(QStringLiteral("Esc"));
+            QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);
+            QCOMPARE(driver.seen, 1);
+        }
+        QVERIFY(box->isChecked());
+        QVERIFY(settings.thumbnailCacheEnabled());
+        QCOMPARE(ourFiles(), 15);
+
+        // OK, answer "Apagar miniaturas": the key is saved false, the switch is live, the cache is gone, the rest stays
+        box->setChecked(false);
+        {
+            PurgeBoxDriver driver(QStringLiteral("Apagar"));
+            QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+            QCOMPARE(driver.seen, 1);
+        }
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY(!settings.thumbnailCacheEnabled());
+        QVERIFY(!Fm::ThumbnailJob::diskCacheEnabled());
+        QVERIFY(settings.singleClick());
+        QCOMPARE(diskKey(QStringLiteral("Thumbnail/CacheEnabled")).toString(), QStringLiteral("false"));
+        QTRY_COMPARE_WITH_TIMEOUT(ourFiles(), 0, 8000);
+        QVERIFY(othersIntact());
+        for(const char* d : {"normal", "large", "x-large", "xx-large", "fail"}) QVERIFY(QFileInfo(cacheRoot() + QLatin1Char('/') + QLatin1String(d)).isDir());
+
+        // read back by a new process: still off
+        settings.load(QStringLiteral("folder-options-test"));
+        QVERIFY(!settings.thumbnailCacheEnabled());
+
+        // re-ticking: no question, nothing deleted, nothing restored; the key goes back to true
+        plantCache();
+        dialog = open(window);
+        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
+        box = dialog->findChild<QCheckBox*>(QStringLiteral("thumbnailCache"));
+        QVERIFY(!box->isChecked());
+        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        box->setChecked(true);
+        {
+            PurgeBoxDriver driver(QStringLiteral("Apagar"));
+            QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);
+            QTest::qWait(200);
+            QCOMPARE(driver.seen, 0);
+        }
+        QVERIFY(settings.thumbnailCacheEnabled() && Fm::ThumbnailJob::diskCacheEnabled());
+        QVERIFY(diskKey(QStringLiteral("Thumbnail/CacheEnabled")).toString() != QStringLiteral("false"));
+        QCOMPARE(ourFiles(), 15);
+        dialog->reject();
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+
+        // Restore Defaults while it is off: ticks it again and Apply turns it on without a question
+        settings.setThumbnailCacheEnabled(false);
+        QVERIFY(settings.save(QStringLiteral("folder-options-test")));
+        dialog = open(window);
+        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
+        QVERIFY(!dialog->findChild<QCheckBox*>(QStringLiteral("thumbnailCache"))->isChecked());
+        QTest::mouseClick(dialog->findChild<QPushButton*>(QStringLiteral("restoreViewDefaults")), Qt::LeftButton);
+        QVERIFY(dialog->findChild<QCheckBox*>(QStringLiteral("thumbnailCache"))->isChecked());
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY(settings.thumbnailCacheEnabled());
+        QCOMPARE(ourFiles(), 15);
+    }
+
+    void aFailedSaveDeletesNothingAndTheRetryDoes() {
+        if(::geteuid() == 0) QSKIP("permissions are not enforced for root");
+        const QString profile = QStringLiteral("folder-options-test");
+        auto& settings = app()->settings();
+        QVERIFY(settings.save(profile));
+        const QString dir = settings.profileDir(profile);
+        const QString file = dir + QStringLiteral("/settings.conf");
+        QVERIFY(QFileInfo::exists(file));
+        const auto makeWritable = [&] {
+            QFile::setPermissions(dir, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+            QFile::setPermissions(file, QFile::ReadOwner | QFile::WriteOwner);
+        };
+        const auto restore = qScopeGuard(makeWritable);
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        MainWindow window(path(root.path()));
+        window.show();
+        plantCache();
+        auto* dialog = open(window);
+        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
+        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("thumbnailCache"));
+        QVERIFY(QFile::setPermissions(file, QFile::ReadOwner));
+        QVERIFY(QFile::setPermissions(dir, QFile::ReadOwner | QFile::ExeOwner));
+        box->setChecked(false);
+        const auto errorBox = [&] { return dialog->findChild<QMessageBox*>(QStringLiteral("folderOptionsSaveError")); };
+        {
+            PurgeBoxDriver driver(QStringLiteral("Apagar"));
+            QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);
+            QCOMPARE(driver.seen, 1);
+            QTRY_VERIFY(errorBox() && errorBox()->isVisible());
+            errorBox()->close();
+            QTest::qWait(400);
+            QCOMPARE(ourFiles(), 15);                                      // the choice never reached the disk: nothing is deleted
+            QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());  // still pending
+            makeWritable();
+            QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);
+            QVERIFY(driver.seen <= 2);                                      // (the answer to the first question may be asked again)
+        }
+        QTRY_COMPARE_WITH_TIMEOUT(ourFiles(), 0, 8000);
+        QVERIFY(othersIntact());
+        QCOMPARE(diskKey(QStringLiteral("Thumbnail/CacheEnabled")).toString(), QStringLiteral("false"));
+        dialog->reject();
+        QTRY_VERIFY(window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")) == nullptr);
     }
 
     // Integration (wave 5 A+B+C on the same fixed 380x487 page): the real Geral page carries, at once, the new "status bar" check box and the

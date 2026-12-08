@@ -45,3 +45,13 @@ target_link_libraries(tst_fileinfojob PRIVATE pcmanfm-core Qt6::Test Qt6::Widget
 add_test(NAME libfm-fileinfo-job COMMAND tst_fileinfojob)
 set_tests_properties(libfm-fileinfo-job PROPERTIES TIMEOUT 120
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+# w78 (patches/libfm-qt/0011): the disk cache switch of Fm::ThumbnailJob (off = no read, no write, temporary output for a thumbnailer) and the
+# failure markers in thumbnails/fail/explorerqt/ (a failed file is not retried until its mtime changes); a fake .thumbnailer counts its calls
+add_executable(tst_thumbcache_libfm tst_thumbcache_libfm.cpp)
+target_compile_options(tst_thumbcache_libfm PRIVATE -fexceptions)
+set_target_properties(tst_thumbcache_libfm PROPERTIES AUTOUIC OFF)
+target_link_libraries(tst_thumbcache_libfm PRIVATE pcmanfm-core Qt6::Test Qt6::Widgets)
+add_test(NAME libfm-thumb-cache COMMAND tst_thumbcache_libfm)
+set_tests_properties(libfm-thumb-cache PROPERTIES TIMEOUT 120
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")

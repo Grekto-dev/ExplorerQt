@@ -462,6 +462,7 @@ add_subdirectory(w27int)
 if(EXPLORER_TEST_HOOKS)
     add_subdirectory(w28perf)
     add_subdirectory(boot)   # w39: start-up reads (zoneinfo walk, catalogue opens)
+    add_subdirectory(thumbcache)   # w78: purge of the freedesktop thumbnail cache
 endif()
 
 add_subdirectory(legacy)

@@ -1916,3 +1916,12 @@ add('QObject', [
     ('Opções adicionais…', 'More options…'),
     ('Compactar para…', 'Compress to…'),
 ])
+
+# w78 (thumbnail cache option of Folder Options > View and its confirmation)
+add('ExplorerFolderOptions', [
+    ('Guardar miniaturas em cache', 'Keep a cache of thumbnails'),
+    ('As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.', 'Thumbnails are kept in ~/.cache/thumbnails and are also used by other programs. When you untick this and apply, that cache is deleted.'),
+    ('Apagar as miniaturas guardadas em cache?', 'Delete the cached thumbnails?'),
+    ('Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.', 'The thumbnail files in %1 will be deleted. Other programs use the same folder: their thumbnails will be deleted too and have to be generated again, which makes the first opening of each folder slower.'),
+    ('Apagar miniaturas', 'Delete thumbnails'),
+])

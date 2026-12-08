@@ -1316,6 +1316,26 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>On: the view (Icons, List, Details…) and the sorting chosen in each folder come back when it is opened again.</translation>
     </message>
+    <message>
+        <source>Guardar miniaturas em cache</source>
+        <translation>Keep a cache of thumbnails</translation>
+    </message>
+    <message>
+        <source>As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Thumbnails are kept in ~/.cache/thumbnails and are also used by other programs. When you untick this and apply, that cache is deleted.</translation>
+    </message>
+    <message>
+        <source>Apagar as miniaturas guardadas em cache?</source>
+        <translation>Delete the cached thumbnails?</translation>
+    </message>
+    <message>
+        <source>Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.</source>
+        <translation>The thumbnail files in %1 will be deleted. Other programs use the same folder: their thumbnails will be deleted too and have to be generated again, which makes the first opening of each folder slower.</translation>
+    </message>
+    <message>
+        <source>Apagar miniaturas</source>
+        <translation>Delete thumbnails</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerRenamePrompts</name>
