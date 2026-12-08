@@ -55,3 +55,9 @@ target_link_libraries(tst_thumbcache_libfm PRIVATE pcmanfm-core Qt6::Test Qt6::W
 add_test(NAME libfm-thumb-cache COMMAND tst_thumbcache_libfm)
 set_tests_properties(libfm-thumb-cache PROPERTIES TIMEOUT 120
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+# w78: the CPU bench of Fm::ThumbnailJob (not a test; build it with `ninja w78_thumbbench`). The same binary runs against the libfm-qt before and after patch 0011.
+add_executable(w78_thumbbench EXCLUDE_FROM_ALL w78_thumbbench.cpp)
+target_compile_options(w78_thumbbench PRIVATE -fexceptions)
+set_target_properties(w78_thumbbench PROPERTIES AUTOUIC OFF)
+target_link_libraries(w78_thumbbench PRIVATE pcmanfm-core Qt6::Widgets ${CMAKE_DL_LIBS})

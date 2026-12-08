@@ -48,6 +48,7 @@ Audit (every Yes/No box without Cancel in the app and in the libfm overlay; none
 | file dialog, overwrite | libfm `filedialog.cpp` (`warning`, default No) | Esc = No | Esc = No (policy) |
 | Properties confirmation (named Yes/No) | `explorerproperties.cpp` | Esc = No (Qt) | `setEscapeButton(No)` declared |
 | menu editor confirmation (Yes/No, default No) | `explorermenueditor.cpp` | Esc = No | Esc = No (policy; file not touched) |
+| "Delete the cached thumbnails?" (unticking "Keep a cache of thumbnails") | `explorerfolderoptions.cpp`, `ExplorerMessageBox` Shell profile, named buttons "Delete thumbnails" / "Cancel" | (new, w78) | default and Esc button = Cancel; Cancel abandons the whole Apply / OK (the box goes back to ticked, nothing saved or deleted) |
 
 The app's other boxes have one button (OK), OK/Cancel (`Hide menu bar`), a named Cancel (Properties, menu editor, export) or
 OK/Ignore: Esc does not change. Tests: `escOnAYesNoDeleteQuestionClosesWithNoAndDeletesNothing` (a `QMessageBox::warning(Yes|No, No)` like libfm's,
