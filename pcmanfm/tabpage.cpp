@@ -25,6 +25,7 @@
 #include <QTreeView>
 #include "launcher.h"
 #include "explorercomputerpage.h"
+#include "explorertypeahead.h"
 #include "explorerhomepage.h"
 #include "explorerhomestore.h"
 #include "explorerfolderviews.h"
@@ -90,19 +91,6 @@ void FilterEdit::keyPressEvent(QKeyEvent* event) {
         clear();
     }
     QLineEdit::keyPressEvent(event);
-}
-
-void FilterEdit::keyPressed(QKeyEvent* event) {
-    // NOTE: Movement and delete keys should be left to the view.
-    // Copy/paste shortcuts are taken by the view but they aren't needed here
-    // (Shift+Insert works for pasting but, since most users may not be familiar
-    // with it, an action is added to the main window for focusing an empty bar).
-    if(!hasFocus()
-       && event->key() != Qt::Key_Left && event->key() != Qt::Key_Right
-       && event->key() != Qt::Key_Home && event->key() != Qt::Key_End
-       && event->key() != Qt::Key_Delete) {
-        keyPressEvent(event);
-    }
 }
 
 FilterBar::FilterBar(QWidget* parent) : QWidget(parent) {
@@ -246,22 +234,14 @@ bool TabPage::eventFilter(QObject* watched, QEvent* event) {
     if(watched == folderView_->childView() && event->type() == QEvent::KeyPress) {
         QToolTip::showText(QPoint(), QString()); // remove the tooltip, if any
         if(QKeyEvent* ke = static_cast<QKeyEvent*>(event)) {
-            if(filterBar_ && !static_cast<Application*>(qApp)->settings().showFilter()) {
-                // With a transient filter-bar, transfer the pressed keys to the bar, but only
-                // emit a signal on pressing a non-autorepeated Backspace if the bar is hidden.
-                // That signal will be used in MainWindow for going up.
-                if(ke->key() == Qt::Key_Backspace && ke->modifiers() == Qt::NoModifier
-                   && !filterBar_->isVisible()) {
-                    if(!ke->isAutoRepeat()) {
-                        Q_EMIT backspacePressed();
-                    }
-                }
-                else {
-                    filterBar_->keyPressed(ke);
+            // Backspace goes up one folder (the signal is used in MainWindow); non-autorepeated only
+            if(ke->key() == Qt::Key_Backspace && ke->modifiers() == Qt::NoModifier) {
+                if(!ke->isAutoRepeat() || static_cast<Application*>(qApp)->settings().showFilter()) {
+                    Q_EMIT backspacePressed();
                 }
             }
-            else if(ke->key() == Qt::Key_Backspace && ke->modifiers() == Qt::NoModifier) {
-                Q_EMIT backspacePressed();
+            else if(typeAheadKey(ke)) {
+                return true;   // Qt's own keyboardSearch must not run as well
             }
         }
     }
@@ -271,24 +251,49 @@ bool TabPage::eventFilter(QObject* watched, QEvent* event) {
     return QWidget::eventFilter(watched, event);
 }
 
+// Typing a character in the file list moves to the item whose name starts with it (explorertypeahead.h); it no longer opens the filter bar,
+// which the "Show/Focus Filter Bar" menu item and the permanent filter bar still provide. Returns true when the key was taken.
+bool TabPage::typeAheadKey(QKeyEvent* ke) {
+    QAbstractItemView* view = folderView_->childView();
+    if(!view || !view->model()) {
+        return false;
+    }
+    if(ke->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) {
+        return false;   // shortcuts
+    }
+    const QString text = ke->text();
+    if(text.isEmpty() || !text.at(0).isPrint()) {
+        return false;   // arrows, Enter, Delete, F-keys...
+    }
+    // an open inline rename editor (a child of the viewport) keeps its keys: nothing is searched, and Qt's own keyboardSearch must not run either
+    if(view->viewport()->findChild<QLineEdit*>() || view->viewport()->findChild<QAbstractScrollArea*>()) {
+        return true;
+    }
+    if(!typeAheadClock_.isValid()) {
+        typeAheadClock_.start();
+    }
+    const qint64 now = typeAheadClock_.elapsed();
+    if(text == QLatin1String(" ") && !typeAhead_.active(now)) {
+        return false;   // Space alone keeps its job in the view (select the current item); inside a search it is a character of the prefix
+    }
+    QAbstractItemModel* model = view->model();
+    const QModelIndex current = view->currentIndex();
+    const int row = typeAhead_.type(text, now, model->rowCount(), [model](int r) {
+        return model->index(r, 0).data(Qt::DisplayRole).toString();
+    }, current.isValid() ? current.row() : -1);
+    if(row >= 0) {
+        const QModelIndex idx = model->index(row, 0);
+        view->setCurrentIndex(idx);   // clears the old selection and selects the item
+        view->scrollTo(idx, QAbstractItemView::EnsureVisible);
+    }
+    return true;
+}
+
 void TabPage::onFilterStringChanged(QString str) {
     if(filterBar_ && str != getFilterStr()) {
         QToolTip::showText(QPoint(), QString()); // remove the tooltip, if any
 
         bool transientFilterBar = !static_cast<Application*>(qApp)->settings().showFilter();
-
-        // with a transient filter-bar, let the current index be selected by Qt
-        // if the first pressed key is a space
-        if(transientFilterBar && !filterBar_->isVisibleTo(this)
-           && folderView()->childView()->hasFocus()
-           && str == QString(QChar(QChar::Space))) {
-            QModelIndex index = folderView_->selectionModel()->currentIndex();
-            if (index.isValid() && !folderView_->selectionModel()->isSelected(index)) {
-                filterBar_->clear();
-                folderView_->childView()->scrollTo(index, QAbstractItemView::EnsureVisible);
-                return;
-            }
-        }
 
         setFilterStr(str);
 

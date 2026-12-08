@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // Typing a letter in a folder: select the first item that starts with it, the same letter again goes to the next, different letters typed less than
-// 1 s apart make a prefix, and the filter bar is not opened by typing (Ctrl+F still opens it). Real MainWindow, real lists.
+// 1 s apart make a prefix, and the filter bar is not opened by typing (the "Show/Focus Filter Bar" item and Ctrl+E still filter). Real MainWindow, real lists.
 #include "application.h"
 #include "mainwindow.h"
 #include "tabpage.h"
@@ -82,7 +82,14 @@ class TypeAheadTest : public QObject {
         for(const QString& n : order(w)) if(n.startsWith(prefix, Qt::CaseInsensitive)) out << n;
         return out;
     }
-    static void typeText(const Win& w, const QString& text) { QTest::keyClicks(w.cv, text); }
+    static void typeText(const Win& w, const QString& text) {
+        for(const QChar c : text) {
+            if(c.unicode() < 0x80) { QTest::keyClicks(w.cv, QString(c)); continue; }
+            QKeyEvent press(QEvent::KeyPress, 0, Qt::NoModifier, QString(c));   // keyClick() cannot send non-ASCII text
+            QKeyEvent release(QEvent::KeyRelease, 0, Qt::NoModifier, QString(c));
+            QApplication::sendEvent(w.cv, &press); QApplication::sendEvent(w.cv, &release);
+        }
+    }
     static void waitSearchOver() { QTest::qWait(1100); }
 
 private Q_SLOTS:
@@ -198,6 +205,7 @@ private Q_SLOTS:
         Win w = open(fx.dir.path(), 10);
         QVERIFY(w.cv);
         typeText(w, u"b"_s);
+        QTest::qWait(150);   // the list applies its own selection from queued timers
         const QString before = currentName(w);
         const QStringList sel = selectedNames(w);
         QVERIFY(!sel.isEmpty());
@@ -220,19 +228,33 @@ private Q_SLOTS:
         QVERIFY(!w.page->isFilterBarVisible());
     }
 
-    void ctrlFStillOpensTheFilter() {
+    void theFilterMenuItemStillOpensAndFocusesTheFilterBar() {
         Fixture fx; QVERIFY(fx.make());
         Win w = open(fx.dir.path(), 10);
         QVERIFY(w.cv);
-        w.window->activateWindow();
-        QTRY_VERIFY(w.window->isActiveWindow());
-        QTest::keyClick(w.window.get(), Qt::Key_F, Qt::ControlModifier);
+        auto* act = w.window->findChild<QAction*>(u"actionShowFilter"_s);
+        QVERIFY(act);
+        QVERIFY(!w.page->isFilterBarVisible());
+        act->trigger();   // "Show/Focus Filter Bar"
         QTRY_VERIFY(w.page->isFilterBarVisible());
         auto* edit = qobject_cast<QLineEdit*>(QApplication::focusWidget());
         QVERIFY(edit);
         QTest::keyClicks(edit, u"ban"_s);
         QTRY_COMPARE(w.cv->model()->rowCount(), 1);
         QCOMPARE(w.page->getFilterStr(), u"ban"_s);
+    }
+
+    void ctrlEStillFiltersByNameInTheToolbarBox() {
+        Fixture fx; QVERIFY(fx.make());
+        Win w = open(fx.dir.path(), 10);
+        QVERIFY(w.cv);
+        auto* search = w.window->findChild<QLineEdit*>(u"explorerSearch"_s);
+        QVERIFY(search);
+        QTest::keyClick(w.window.get(), Qt::Key_E, Qt::ControlModifier);
+        QTRY_VERIFY(search->hasFocus());
+        QTest::keyClicks(search, u"ban"_s);
+        QTRY_COMPARE(w.cv->model()->rowCount(), 1);
+        QVERIFY(!w.page->isFilterBarVisible());
     }
 
     void thePermanentFilterBarStillFiltersAndTheViewStillSearches() {
@@ -246,7 +268,7 @@ private Q_SLOTS:
         QTRY_VERIFY(w.page->isFilterBarVisible());
         w.window->activateWindow();
         QTRY_VERIFY(w.window->isActiveWindow());
-        QTest::keyClick(w.window.get(), Qt::Key_F, Qt::ControlModifier);
+        w.window->findChild<QAction*>(u"actionShowFilter"_s)->trigger();
         auto* edit = qobject_cast<QLineEdit*>(QApplication::focusWidget());
         QVERIFY(edit);
         QTest::keyClicks(edit, u"ban"_s);
@@ -283,8 +305,10 @@ private Q_SLOTS:
         Win w = open(fx.dir.path(), 10);
         QVERIFY(w.cv);
         const QModelIndex idx = w.cv->model()->index(order(w).indexOf(u"banana.txt"_s), 0);
+        w.cv->clearSelection();
         w.cv->setCurrentIndex(idx);
-        QTest::keyClick(w.cv, Qt::Key_F2);
+        QTest::qWait(150);
+        w.window->findChild<QAction*>(u"actionRename"_s)->trigger();
         QWidget* editor = nullptr;
         for(int i = 0; i < 100 && !editor; ++i) {
             for(QObject* o : w.cv->viewport()->children()) if(qobject_cast<QLineEdit*>(o) || qobject_cast<QTextEdit*>(o)) editor = static_cast<QWidget*>(o);

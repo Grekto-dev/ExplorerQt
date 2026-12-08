@@ -26,6 +26,8 @@
 #include <QLineEdit>
 class QMenu;
 #include <optional>
+#include <QElapsedTimer>
+#include "explorertypeahead.h"
 #include <libfm-qt6/browsehistory.h>
 #include "view.h"
 #include "settings.h"
@@ -77,7 +79,6 @@ class FilterEdit : public QLineEdit {
 public:
     FilterEdit(QWidget *parent = nullptr);
     ~FilterEdit() {};
-    void keyPressed(QKeyEvent* event);
 
 protected:
     virtual void focusOutEvent(QFocusEvent* event) override {
@@ -101,9 +102,6 @@ public:
     }
     void clear() {
         filterEdit_->clear();
-    }
-    void keyPressed(QKeyEvent* event) {
-        filterEdit_->keyPressed(event);
     }
 
 Q_SIGNALS:
@@ -352,6 +350,7 @@ Q_SIGNALS:
 
 protected:
     virtual bool eventFilter(QObject* watched, QEvent* event);
+    bool typeAheadKey(QKeyEvent* ke);   // a typed character jumps to the item that starts with it (never opens the filter bar)
 
 protected Q_SLOTS:
     void onSelChanged();
@@ -443,6 +442,8 @@ private:
     int lastSortOrder_ = 0;
     QTimer* selectionTimer_;
     FilterBar* filterBar_;
+    ExplorerTypeAhead::Search typeAhead_;
+    QElapsedTimer typeAheadClock_;
     QStringList filesToTrust_;
     Fm::FilePathList filesToSelect_; // files to select
     bool changingDir_; // chdir is in progress

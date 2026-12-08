@@ -35,6 +35,8 @@ set(pcmanfm_CORE_SRCS
     explorertransient.cpp
     explorertransient.h
     explorercomputerpage.cpp
+    explorertypeahead.cpp
+    explorertypeahead.h
     explorerhomehost.cpp
     explorerhomepage.cpp
     explorerhomesource.cpp

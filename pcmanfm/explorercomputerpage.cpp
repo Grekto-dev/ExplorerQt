@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "explorercomputerpage.h"
 #include "explorernavmenu.h"
+#include "explorertypeahead.h"
 
 #include "exploreranimation.h"
 #include "explorercontextmenu.h"
@@ -66,12 +67,7 @@ QString explorerComputerSpaceText(qint64 freeBytes, qint64 totalBytes) {
 }
 
 namespace {
-QString fold(const QString& s) {
-    QString out;
-    for(const QChar c : s.normalized(QString::NormalizationForm_D))
-        if(c.category() != QChar::Mark_NonSpacing) out.append(c);
-    return out.toCaseFolded();
-}
+using ExplorerTypeAhead::fold;   // shared with the file lists (explorertypeahead.h)
 bool hasCapacity(const ExplorerDriveEntry& e) { return e.hasCapacity(); }
 bool hasBar(const ExplorerDriveEntry& e) { return hasCapacity(e) && e.kind != ExplorerDriveEntry::Optical; }
 }
