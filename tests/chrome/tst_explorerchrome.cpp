@@ -1616,10 +1616,15 @@ private Q_SLOTS:
         QCOMPARE(scroll->value(), start);
         QVERIFY(w.currentPage()->path() == path);
 
-        // Going up can leave forward segments in PathBar, not just the current path.
+        // Activating an earlier crumb of the bar itself (what Space/Enter on it or a click does: `clicked`) leaves the forward segments after it, as
+        // Windows does (docs/fidelity/address-bar-behavior.md, f84). A program-made chdir to the same ancestor would drop them (tst_addressbar
+        // aProgrammaticChdirToAnAncestorLeavesNoLaterCrumbs), so this test has to go through the crumb.
         auto parent = path;
         for(int i = 0; i < 5; ++i) parent = parent.parent();
-        w.chdir(parent);
+        auto* crumbs = area->widget()->layout();
+        auto* ancestorCrumb = qobject_cast<QToolButton*>(crumbs->itemAt(crumbs->count() - 2 - 5)->widget());   // the last item is libfm's stretch
+        QVERIFY(ancestorCrumb && !ancestorCrumb->isChecked());
+        ancestorCrumb->click();
         QTRY_VERIFY(w.currentPage()->path() == parent && bar->path() == parent);
         QTRY_VERIFY(end->isVisible() && end->isEnabled());
         shot(&w, QStringLiteral("breadcrumb-history-scroller"));
