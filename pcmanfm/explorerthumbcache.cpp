@@ -75,6 +75,9 @@ int openSubdir(int parentFd, const char* name, dev_t rootDev, int* ignored) {
 
 // Removes the thumbnails of the folder `fd` (taken over: closed here); `label` names it for the hook.
 void purgeFolder(int fd, const QString& label, dev_t rootDev, Result& r) {
+#ifndef EXPLORER_TEST_HOOKS
+    Q_UNUSED(label)
+#endif
     DIR* dir = fdopendir(fd);
     if(!dir) {
         close(fd);

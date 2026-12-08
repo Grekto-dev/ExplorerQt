@@ -83,3 +83,5 @@ Patch 0011 (thumbnail cache switch and failure markers, w78; regression: `tests/
 2cfe12100481c5b2061104ec81c059d058e95ff088a0ac72414ea25b3d267f63  src/core/thumbnailjob.h
 920e4a786f3550605efc7bd08d271f8d0a3fb5ad54e3185e35a07455602b0635  src/core/thumbnailjob.cpp
 ```
+
+Measured for patch 0011 (Debug library, one core, CPU time of the thread, medians of 5 interleaved runs of `tests/libfmdata/w78_thumbbench` against the library with and without the patch): reading the cache of 400 pictures 55-58 ms before and after; failing files, second visit 60 ms + 112 ms of thumbnailer processes -> 10 ms + none; first visit +25 ms for 150 markers.
