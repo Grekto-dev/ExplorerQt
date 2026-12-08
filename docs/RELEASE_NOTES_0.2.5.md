@@ -31,6 +31,11 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 - **Address bar after Back, Forward, Up or a typed path.** The bar went on naming the sub-folder you had just left; it now shows the current folder, in the main window and in the Open / Save dialog. Clicking an earlier crumb still keeps the crumbs ahead of it, as Windows does. Found in 0.2.4; not checked in earlier versions.
 - **Folder Options, "Use classic context menus".** Since 0.2.4 moved this row to the View tab, the dialog showed the value read when the application started, so a change made by another running ExplorerQt did not appear in it. It reads the settings file when the dialog opens again.
 
+### Tests and origin
+
+- **377 CTest entries** (319 in a Release configuration, which does not compile the test hooks), three more than 0.2.4 (374 and 317): `typeahead-ui` (typing a letter in a folder), `libfm-thumb-cache` (the cache switch and the failure markers of libfm-qt patch 0011) and, in the Debug configuration only, `thumbcache-purge` (the deletion of the cache, which uses test hooks). The Release figure was counted with `ctest -N` in a Release configuration (no test hooks) configured from this source; that tree was configured only, not built. The other new tests are inside existing entries (Folder Options, the file dialog thumbnails, the address bar, public docs).
+- **Origin of the code, measured again:** 68.9 % of the original PCManFM-Qt lines are still present (it was 69.1 %: the type-ahead replaced the code that sent typed keys to the filter bar, 43 lines) and 83.5 % of today's application code (61,243 of 73,325 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+
 ## What to check
 
 - Folder Options > View: untick "Keep a cache of thumbnails", press Apply, and see the question that starts on "Cancel"; Cancel leaves the box ticked and deletes nothing. Confirm, and `~/.cache/thumbnails/normal` has no `.png` files left; open a folder with pictures and see that the thumbnails are made again (slower than with the cache on).

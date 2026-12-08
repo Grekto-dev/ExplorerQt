@@ -17,6 +17,7 @@ Release with a new option for the thumbnail cache, a change in what typing a let
 
 ### Changed
 
+- **Tests and origin statistics:** 377 CTest entries (319 in a Release configuration); measured again for this release, 68.9 % of the original PCManFM-Qt lines are still present and 83.5 % of today's application code is new ([ORIGIN.md](docs/ORIGIN.md)).
 - **Typing a letter in a folder** no longer opens the filter bar. It selects the first item whose name starts with that letter; the same letter again goes to the next item that starts with it (back to the first after the last); different letters typed within 1 s of each other form a prefix, and after 1 s without typing the search starts over. Case and accents are ignored. The filter is still there: the "Show/Focus Filter Bar" menu item, the search box of the toolbar (Ctrl+E) and the "Permanent filter bar" menu item (Ctrl+B). Backspace still goes up one folder. The Open / Save dialog was not changed.
 
 ### Fixed
