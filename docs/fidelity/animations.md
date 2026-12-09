@@ -1,28 +1,81 @@
-# Menus and interaction states — Phase 2 evidence
+# Open/close animations (menus, flyouts, tool tips, windows)
 
-Reference: `.state/fidelity/reference/phase2/20261031T0022-0300/`. All 152 frames and the three cycles were checked. The ROI is 640×400 at `(480,240)` on screen (client window 1123×592, origin `(194,162)`, DPI 96). Capture reached a median of 65.228 ms/frame (15.331 fps), with intervals of 43.082–187.571 ms.
+Reference: Windows 11 26H2 VM, dark theme, frame-by-frame capture with DXGI Desktop Duplication (December 2026). The fixture with every
+frame and fit is `tests/popupanim/anim-measure.json` (sha256 pinned by `tests/popupanim/tst_animpolicy.cpp`); no VM image is in the repository.
 
-## What the sequence shows
+## What Windows does (measured)
 
-The informative events are the input targets, not the labels inferred by the operator: a click at `(650,274)` lands on the **Classificar** (Sort) button, and that action's popup includes Nome (Name), Data de modificação (Date modified), Tipo (Type), Tamanho (Size) and sort/group options. Movement/click at `(856,274)` lands on **Mais** (More); the observed popup includes Inverter seleção (Invert selection), Propriedades (Properties) and Opções (Options). Both are repeated over three cycles, with Escape closing the popup. The `menu-1` label in the analysis file does not by itself identify which menu opened.
+The VM's DWM only composed a new frame every ~13-70 ms during an animation (~17-25 fps, software rendering), so every duration below is
+"settled N ms after the first changed frame": a lower bound, with an uncertainty of about one frame interval (~30-60 ms). Curve shapes are
+only reliable where the fit rms is <= 0.05 (dialogs, minimize/restore, maximize); the menu curves were NOT resolved.
 
-In the reference image, the popups are nearly white light surfaces, with dark text, a thin gray outline, rounded corners, compact items and subtle separators. The item under hover is a very light gray. The CSS colors here are calibratable approximations of the visual observation; the data set does not allow claiming exact RGB values or an easing curve.
+| Surface | Open | Close | What moves |
+|---|---|---|---|
+| Context menu (modern list, classic, background) | fade, median 155 ms (77-229) | instant (Esc, click outside, item chosen) | opacity only, shadow with it; no slide, no scale |
+| Submenu (View, New) | reveal top-to-bottom + fade, 180-270 ms | instant | after 400 ms of hover (MenuShowDelay; measured 420 ms incl. VM latency) |
+| Command-bar drop-downs (New, Sort, View, "...") | reveal + fade, median 216 ms | **fade, median 204 ms** | the only menus with an exit animation |
+| Address-bar flyout | inconclusive (3 of 5 in one frame) | ~instant (33 ms, one frame) | |
+| Tool tip (item infotip) | fade, median 188 ms | ~60 ms (mixed with the next tip) | opacity only |
+| New window / close | grows from ~97-98 % + fade, 110-190 ms / fade 140-225 ms | | drawn by the window manager |
+| Minimize / restore / maximize | 153 / 148 / 172 ms | | drawn by the window manager |
+| Properties / Delete box / Folder Options | 160 / 284 / 198 ms open, 137 / 151 / 123 ms close | | fade (scale not measured) |
 
-## Implementation
+## What the app does
 
-`pcmanfm/exploreranimation.{h,cpp}` holds the reusable helper for QMenu and QToolButton. The menu uses background `#f9f9f9`, text `#202020`, border `#d7d7d7`, radius 8 px, padding 4 px; items with compact padding, hover `#f0f0f0`, disabled `#a0a0a0` and separator `#e2e2e2`. Controls have hover `#f3f3f3`, pressed `#e5e5e5`, checked and a visible blue focus. These are native Qt state selectors; QAction, QMenu, focus, keyboard navigation and Escape remain responsible for the interaction.
+`pcmanfm/exploreranimationpolicy.{h,cpp}` holds the widget-free rules (durations, curve, when to animate) and is tested against the JSON;
+`pcmanfm/explorerpopupmotion.{h,cpp}` applies them.
 
-No timed animation was introduced: the frames do not support a duration/curve for hover, press, open or close below the capture resolution, and part of the deltas happen in a single frame. The states change immediately and cancel hover/pressed through the normal Qt event mechanism on leave/release.
+- **Popups fade in by window opacity only** (`setWindowOpacity` -> `_NET_WM_WINDOW_OPACITY`, blended by the compositor): no repaint of the
+  menu per frame, no geometry change. The opacity is set in the Show event, before the window is mapped, so the first composited frame is
+  already transparent. Durations = the measured medians: context menu 155 ms, submenu 225 ms (centre of 180-270), command-bar drop-down
+  216 ms, address-bar overflow flyout 216 ms (treated as a command-bar flyout), tool tip 188 ms. Curve: cubic ease-out `1 - (1 - t)^3`
+  (the menu fits are not reliable; the reliable fits of the same captures are ease-out; on the context-menu frames it is closer than a linear
+  ramp). The classic menu's shadow window fades with the menu.
+- **Closing is instant** for context menus, submenus, flyouts and tool tips, as on Windows. **Command-bar drop-downs fade out in 204 ms**
+  through a separate input-transparent picture of the menu (`explorerPopupGhost`: `Qt::ToolTip`, `WindowTransparentForInput`,
+  `WA_TransparentForMouseEvents`): the menu itself hides at once, so the chosen action runs immediately, the popup grab is released, and the
+  next click or key goes to the window below. Re-opening the menu during its exit fade removes the picture and fades in from the opacity that
+  was on screen (no flash).
+- **Submenus open after 400 ms** (`SH_Menu_SubMenuPopupDelay` in the application style and in the two menu styles; Qt's default was used
+  before).
+- **Not implemented: the vertical reveal** of submenus and command-bar drop-downs. A per-frame `setMask` changes the X window shape and makes
+  Qt repaint the menu on every frame, which is the cost the fade avoids; it was not measured in this round, so only the fade is done.
+- **Libfm's own address-bar chevron menus** (child folders of a crumb) are created inside libfm-qt and are not reached; only the app's hidden
+  ancestors flyout fades.
+- One `QVariantAnimation` per visible popup, created at show and deleted when it ends or the popup hides (or re-opens); no timer or object
+  is alive at rest. Qt's own menu/tool-tip effects (`UI_FadeMenu`, `UI_AnimateMenu`, `UI_FadeTooltip`, `UI_AnimateTooltip`, which grab the
+  screen and blend on a 1 ms timer) are switched off.
+- Qt's xcb plugin queues a property change until something else flushes the connection; during a fade nothing else does, so the change is
+  flushed explicitly (`xcb_flush`, one write per frame). Without it a private Xephyr showed the compositor 0 and then 1 after 155 ms.
 
-## Integration and verification
+### When nothing animates
 
-`pcmanfm/exploreranimation.cpp` is already integrated into `pcmanfm-core`; the application was rebuilt and run on an isolated XCB. The standalone suite below was repeated on 2026-10-31: four QtTest cases passed, counting init/cleanup. It does not prove timing parity. Standalone test:
+- No compositor (no owner of `_NET_WM_CM_S<screen>`, read from Qt's xcb plugin, which follows it through XFixes events: no round trip):
+  opacity has no effect, popups show and hide at once.
+- Not X11 (Wayland ignores a popup's opacity; offscreen/minimal): at once.
+- System animations off: GSettings `enable-animations` of `org.cinnamon.desktop.interface` and `org.gnome.desktop.interface` (each only if the
+  schema exists, looked up with `g_settings_schema_source_lookup`), read once and followed by the `changed` signal (no polling).
+- `EXPLORER_ANIMATIONS=0` forces everything off, `=1` forces the fades on (tests, users).
 
-```sh
-source /home/pedro/win11-explorer-qt/.deps/env.sh
-cmake -S tests/animation -B .state/animation-test -G Ninja -DCMAKE_MAKE_PROGRAM="$NINJA_BIN"
-cmake --build .state/animation-test --parallel 1
-QT_QPA_PLATFORM=offscreen .state/animation-test/tst_exploreranimation
-```
+### Windows and dialogs: left to the window manager
 
-This suite validates the style and the preservation of QToolButton actions/toggle, but it does not replace a visual timeline of the full app. A Linux xcb capture of the popup in the same ROI/state/size is needed after the integrator's wiring so that per-frame deltas can be compared; do not claim timing parity from global averages.
+On Linux the window manager animates mapping, closing, minimizing and maximizing top-level windows. Cinnamon 6.6 (`js/ui/windowManager.js`,
+`_shouldAnimate`): NORMAL windows when `org.cinnamon desktop-effects` is on, DIALOG/MODAL_DIALOG when `desktop-effects-on-dialogs` is on,
+MENU/DROPDOWN_MENU/POPUP_MENU/tool tips never (so the app's popup fades are not doubled); the "traditional" map effect is scale 0.94 -> 1 +
+fade, 120 ms x `window-effect-speed`, ease-out quad; minimize goes to the panel icon. The owner's settings: desktop-effects true,
+effects-on-dialogs true, map/close/minimize 'traditional'. The app therefore never animates a top-level window
+(`appAnimatesTopLevelWindows() == false`): no double animation, and a user who turned the WM effects off gets no motion from the app either.
+The transfer window's own 120 ms fade was removed for the same reason.
+
+## Verification
+
+- `popupanim-policy`: durations = medians of the JSON within one frame interval, instant closes where the JSON says 0, 400 ms = SPI
+  MenuShowDelay, monotonic ease-out, the when-to-animate matrix.
+- `popupanim-widgets` (offscreen, fades forced, the animation clock stepped by `setCurrentTime`): monotonic 0 -> 1 along the curve in the
+  configured time (context menu, command menu, submenu, tool tip), Esc mid-fade closes at once, arrows/Enter work during the fade, the command
+  menu's action runs before any exit frame and the picture is input-transparent, re-opening mid-exit continues from the on-screen opacity,
+  the shadow follows, no animation alive afterwards, off/no compositor -> opacity 1 at once, identical pixels of the open menu with and
+  without the fade.
+- Private Xephyr with a stand-in compositor (a client owning `_NET_WM_CM_S0`, no blending): the `_NET_WM_WINDOW_OPACITY` of the menu and its
+  shadow goes 0 -> 0.34 -> 0.59 -> 0.69 -> 0.84 -> 0.89 -> 0.96 -> 0.99 -> 1 in ~155 ms, the command menu's picture 1 -> 0 in ~204 ms;
+  without the selection owner the property is never set. The visual blending itself was NOT seen (no compositor is installed on this machine).

@@ -14,6 +14,7 @@
 #include <QVariantAnimation>
 #include <QWidget>
 #include <qpa/qplatformnativeinterface.h>
+#include <xcb/xcb.h>
 #undef signals   // gio.h names a struct member "signals"
 #include <gio/gio.h>
 
@@ -66,10 +67,19 @@ bool compositorRunning(const QWidget* popup) {
     return native && screen && native->nativeResourceForScreen(QByteArrayLiteral("compositingenabled"), screen) != nullptr;
 }
 
+// Qt's xcb plugin queues the property change and writes it out only when something else flushes the connection (a repaint, the
+// event loop going idle): during a fade nothing else happens, so without this the compositor saw 0 and then 1 (measured in Xephyr).
+void flushX() {
+    if(auto* x11 = qApp->nativeInterface<QNativeInterface::QX11Application>())
+        if(xcb_connection_t* connection = x11->connection()) xcb_flush(connection);
+}
+
 void setOpacity(QWidget* popup, double opacity) {
-    if(popup->windowOpacity() != opacity) popup->setWindowOpacity(opacity);
+    bool changed = false;
+    if(popup->windowOpacity() != opacity) { popup->setWindowOpacity(opacity); changed = true; }
     if(auto* companion = qobject_cast<QWidget*>(popup->property(kCompanionProperty).value<QObject*>()))
-        if(companion->windowOpacity() != opacity) companion->setWindowOpacity(opacity);
+        if(companion->windowOpacity() != opacity) { companion->setWindowOpacity(opacity); changed = true; }
+    if(changed) flushX();
 }
 
 // The picture of a command-bar menu that fades out after the menu itself has closed: the menu hides at once (its action has already run,
@@ -186,7 +196,7 @@ private:
         fade->setEndValue(0.0);
         fade->setDuration(int(motion.closeMs * from + 0.5));   // a menu closed half-way through its opening fades out from there
         fade->setEasingCurve(QEasingCurve::OutCubic);
-        connect(fade, &QVariantAnimation::valueChanged, ghost, [ghost](const QVariant& v) { ghost->setWindowOpacity(v.toDouble()); });
+        connect(fade, &QVariantAnimation::valueChanged, ghost, [ghost](const QVariant& v) { ghost->setWindowOpacity(v.toDouble()); flushX(); });
         QObject* key = menu;   // only compared, never dereferenced (the menu may be gone by then)
         connect(fade, &QAbstractAnimation::finished, ghost, [this, ghost, key] {
             if(ghosts_.value(key) == ghost) ghosts_.remove(key);
