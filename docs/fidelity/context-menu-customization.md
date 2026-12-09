@@ -111,9 +111,18 @@ next menu of **all** windows, without restarting. The editor's geometry is kept 
 * **Placeholders**: `%f` path of the first item · `%F` paths of all · `%n` name · `%N` names · `%d` shown folder · `%p` folder of the
   first item · `%u` URL · `%U` URLs · `%%` a `%`. `%F/%N/%U` must be an argument on their own (they become several arguments); the others
   may be inside an argument (`--out=%d/x`), but still make a single `argv`. **The program can never have a placeholder** (a path never becomes
-  the executable). Working folder: absolute path, `%d` or `%p`; empty = the shown folder.
+  the executable). Working folder: absolute path, `%d` or `%p`; empty = the shown folder, or the **home folder** when the shown folder is not
+  local (Trash, `sftp://`, This PC), never the folder the application itself was started from.
+* **Non-local items** (Trash, `sftp://`, a drive or the background of This PC): `%u`/`%U` give the item's URI (`trash:///…`, `computer:///`),
+  `%n`/`%N` its base name (for a drive: the name shown in This PC, not a file name), `%f`/`%F`/`%p`/`%d` are refused with a message (no local path).
+  A symbolic link is passed as the link's own path, never its target.
+* **Environment and input**: the command inherits the application's environment unchanged (nothing added or removed). Its standard input is
+  `/dev/null` with and without "wait"; without "wait" its output goes where the application's goes.
+* **Selection size**: above 5000 items the custom entries are not offered (see threat 6); a selection whose argument list exceeds the
+  system limit (about 2 MB, or 128 KiB for one argument) fails with the start error (`Argument list too long`), nothing runs.
 * **Non-UTF-8 names**: Qt cannot pass arbitrary bytes in a `QString`; the conversion would lose the name. The engine **refuses**
-  (visible message) instead of acting on another file (`lossy`/`U+FFFD`).
+  (visible message) instead of acting on another file (`lossy`/`U+FFFD`); the same for a shown folder with such a name used as the default
+  working folder.
 * **Shell** (`shell: true`, off by default, marked "dangerous" in the editor with a red warning and `[SHELL]` on import): the text of the
   "Programa" (Program) field becomes a script of `/bin/sh -c '<script>' sh <args…>`; the files arrive in `$1`, `$@`… as **positional parameters**,
   never inside the text. The script text does **not** receive placeholders.
@@ -137,7 +146,8 @@ next menu of **all** windows, without restarting. The editor's geometry is kept 
   rule, so mouse and buttons obey the same rules); **Move up/Move down/Outdent/Indent**, **Add entry/submenu/sub-entry/
   separator**, **Duplicate**, **Remove** (disabled and without effect for a default), **Undo/Redo** (up to 200 steps, each field edit is
   a step), **Restore defaults…** (confirms), **Import…**, **Export…**, **OK/Cancel/Apply** (Cancel asks if there are changes).
-* Properties panel: label, icon, enabled, program, arguments (one per line; `\n` and `\\` escape), working folder, terminal,
+* Properties panel (a field is read back only when the user changed it, so an imported trailing empty argument or a folder name ending in a
+  space survives an edit of the label): label, icon, enabled, program, arguments (one per line; `\n` and `\\` escape), working folder, terminal,
   wait, shell, types, "only for", "never for", minimum/maximum, classic/modern; **live validation** (tree row in red
   with ⚠, message in the panel; **Apply/OK stay disabled** while there is a problem).
 * **Preview** tab: File/Folder/Drive/Background × one/several × classic/modern × sample name (the MIME comes from the extension),
@@ -193,7 +203,11 @@ application never executes anything on load/import; whoever triggers an imported
 
 ## Tests
 
-`tests/ctxmenucfg/` (CTest `menu-config-model`, `menu-config-security`, `menu-config-engine`, `menu-config-editor`, `menu-config-editor-dpr15/dpr2`) and the case
+`tests/ctxmenucfg/` (CTest `menu-config-model`, `menu-config-security`, `menu-config-engine`, `menu-config-editor`, `menu-config-editor-dpr15/dpr2`,
+`menu-config-commands`: a battery of real processes whose recorder compares argv byte for byte, the working folder and the environment — hostile
+names through the real right click, 1/2/1000/5000/20 000 items, non-local items, filters with a three-level submenu, program problems, waiting,
+output floods, standard input, terminal, shell, the editor's commands run by a second process of the same profile, export/import and hostile
+imports) and the case
 `menuEditor` of `tests/textfit` (matrix DPR 1/1.5/2 × font 100/120/150 %, light/dark, 7 languages; includes the editor with command/shell/background
 and the import dialog).
 

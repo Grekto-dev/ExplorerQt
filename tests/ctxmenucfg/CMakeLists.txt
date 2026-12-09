@@ -45,3 +45,12 @@ target_include_directories(tst_menuintegration PRIVATE ${PROJECT_SOURCE_DIR}/pcm
 target_link_libraries(tst_menuintegration PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME menu-config-integration COMMAND tst_menuintegration)
 set_tests_properties(menu-config-integration PROPERTIES TIMEOUT 120 ENVIRONMENT "${_ctxcfg_env}")
+
+# Custom commands under a battery of hostile inputs, run for real (recorder script: argv byte for byte, working folder, environment):
+# names, selection sizes, argument limits, non-local items, filters, program problems, waiting, output, stdin, terminal, shell.
+add_executable(tst_menucmd tst_menucmd.cpp)
+target_compile_options(tst_menucmd PRIVATE -fexceptions)
+target_include_directories(tst_menucmd PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_menucmd PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME menu-config-commands COMMAND tst_menucmd)
+set_tests_properties(menu-config-commands PROPERTIES TIMEOUT 240 ENVIRONMENT "${_ctxcfg_env}")

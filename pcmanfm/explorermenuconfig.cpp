@@ -3,6 +3,7 @@
 #include "explorermenuconfig.h"
 #include <QCoreApplication>
 #include <functional>
+#include <QDir>
 #include <QFileInfo>
 #include <QHash>
 #include <QJsonArray>
@@ -1395,7 +1396,14 @@ Invocation buildInvocation(const Command& c, const Context& ctx) {
             args << (a.startsWith(QLatin1String("%n")) ? (first.name.contains(QLatin1Char('/')) ? v : QStringLiteral("./") + v) : (a.startsWith(QLatin1Char('-')) ? v : guarded(v)));
         }
     }
-    QString wd = workDirTemplate.isEmpty() ? ctx.folder : expandSingle(workDirTemplate, first.path, first.name, ctx.folder, parent, first.url);
+    QString wd;
+    if(workDirTemplate.isEmpty()) {
+        // The default working folder is the shown one. Its name may not survive a QString (then it would name another folder or none):
+        // refused like %d. A shown folder that is not local (trash:///, sftp://, computer:///) has no folder to run in: the home folder is
+        // used, never whatever folder the application itself happened to be started from.
+        if(ctx.folder.contains(QChar::ReplacementCharacter)) return fail(tr("O nome da pasta não é UTF-8 válido e não pode ser passado ao comando com segurança."));
+        wd = ctx.folder.isEmpty() ? QDir::homePath() : ctx.folder;
+    } else wd = expandSingle(workDirTemplate, first.path, first.name, ctx.folder, parent, first.url);
     inv.workDir = wd;
     if(c.useShell) {
         inv.program = QStringLiteral("/bin/sh");

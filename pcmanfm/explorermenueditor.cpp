@@ -1527,8 +1527,10 @@ void ExplorerMenuEditor::commitPanel() {
     e.enabled = P.enabled->isChecked();
     if(e.kind == Kind::Custom) {
         e.command.program = P.program->text();
-        e.command.args = textToArgs(P.args->toPlainText());
-        e.command.workDir = P.workDir->text().trimmed();
+        // Only a field the user changed is read back: the text forms are not exact for every value (a trailing empty argument, a folder
+        // name ending in a space), so editing the label must not rewrite the arguments of an imported command behind the user's back.
+        if(P.args->toPlainText() != argsToText(cur.command.args)) e.command.args = textToArgs(P.args->toPlainText());
+        if(P.workDir->text() != cur.command.workDir) e.command.workDir = P.workDir->text().trimmed();
         e.command.inTerminal = P.terminal->isChecked();
         e.command.wait = P.wait->isChecked();
         e.command.useShell = P.shell->isChecked();
