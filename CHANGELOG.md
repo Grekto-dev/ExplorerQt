@@ -6,6 +6,44 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
+Feature release: the Windows 11 "New" submenu, fades of menus and tool tips with the durations measured on Windows 11, a new application icon, and fixes of the icon-view selection plate, the file types of the Open / Save dialog and the custom context-menu commands. The [release notes](docs/RELEASE_NOTES_0.3.0.md) list what is known not to work.
+
+### Added
+
+- **The Windows 11 "New" submenu.** Folder and Shortcut, a separator, then Bitmap image, Text Document and Compressed (zipped) Folder, each with its icon; the user's templates (the `XDG_TEMPLATES_DIR` folder) follow after another separator when there are any. One builder makes it for the modern and the classic background menu, the classic menu of a selected folder (which creates inside that folder) and the New button of the command bar. Each row creates the item at once and opens the name editor. Creation is exclusive: an existing name (a symbolic link too, dangling or not) is never followed nor overwritten, and a taken name gets " (2)", " (3)". In a folder the user cannot write to, the rows are disabled. Default names: `New folder`, `New Bitmap image.bmp`, `New Text Document.txt` (empty), `New Compressed (zipped) Folder.zip`, and `New <template name>` for a template.
+  - **Bitmap image** is a valid 1 x 1 white BMP (24 bits, 58 bytes), not an empty file: Windows writes 0 bytes, but image viewers on Linux and Qt's own reader refuse an empty `.bmp`.
+  - **Compressed (zipped) Folder** is an empty ZIP archive: only the 22-byte end-of-central-directory record, as Windows writes it (Python's `zipfile` and `unzip -l` open it).
+  - **Shortcut** opens a one-page **Create Shortcut** dialog (Windows has a two-page wizard): the location of the item, with **Browse...**, and the name of the shortcut. It makes the same kind of shortcut as **Create shortcut** of the classic menu: a symbolic link to the absolute target (`~/` and a path relative to the folder are resolved, `file://` is accepted). A target that does not exist is refused with a warning and nothing is created. An internet address (`https://`, `sftp://`, any `scheme:`) is refused too: nothing is fetched, launched or written for it.
+- **Fades of menus and tool tips, as measured on Windows 11.** Context menus (155 ms), submenus (225 ms), the command-bar drop-downs (216 ms), the address bar's flyout of hidden folders (216 ms) and tool tips (188 ms) fade in; the durations are the medians of a frame-by-frame capture of a Windows 11 virtual machine. Only the window opacity changes (the compositor blends it; the menu is not repainted at each frame). The command-bar drop-downs also fade out (204 ms) through an input-transparent picture of the menu, so the chosen command runs at once and the next click goes to the window below; the other popups close at once, as on Windows. Submenus open after 400 ms of hover (the Windows `MenuShowDelay`).
+  - Nothing animates without a compositor, outside X11, or when the desktop's `enable-animations` setting (`org.cinnamon.desktop.interface` or `org.gnome.desktop.interface`, when the schema exists) is off; a change of that setting is followed without restarting. `EXPLORER_ANIMATIONS=0` turns the fades off and `EXPLORER_ANIMATIONS=1` forces them on.
+  - Windows and dialogs are left to the window manager (the app animates no top-level window).
+  - Cost, measured in CPU time on one core (Debug build, private X server): 100 context menus took 202-231 ms with the fades off and 288-293 ms with them on, about 0.6-0.9 ms more per menu. No timer and no animation object is alive while nothing is shown.
+
+### Changed
+
+- **New application icon:** a yellow folder whose blue handle, with two eyes and a beak, forms a penguin's face, in the menu entry, launcher, taskbar, window, About page, the file dialog (`explorerqt --file-dialog` and the portal) and at the top of the README. The packages install the owner's file byte for byte, including its C2PA content credentials (they record that the file was produced with Claude, by Anthropic, at the owner's request). QtSvg 6.8 does not draw clip paths, so the program compiles in a copy whose clip is flattened into plain shapes (`tools/icons/derive_app_icon_qt.py`, checked by the `app-icon-derived` test); librsvg draws both files alike. `install-user.sh` recognises the new icon by its sha256 on reinstall and `--uninstall`, as well as the two earlier icons.
+- **The New menu of libfm-qt is no longer shown;** its "Blank File" row is replaced by Text Document.
+- **The file-transfer window no longer fades in by itself:** windows are animated by the window manager only.
+- **Translations:** 83 more messages in 49 languages: the 22 texts of the New submenu and the Create Shortcut dialog, and 61 older texts that no translation batch had covered and that showed in English until now (command-bar buttons such as Collection, Rotate left, Rotate right, Eject, Optimize, Format, Set as background, Extract all and Restore, with their tooltips; the messages of picture rotation and of the desktop background; the texts of the portal profile; the tooltip of the Up button). Machine-generated; see the release notes for the languages with low confidence. Mapudungun, Luganda, Interlingue and Kabyle keep these texts in English.
+
+### Fixed
+
+- **Icon views (Extra large, Large and Medium icons): the selection, hover and focus plate covers the whole label.** The plate was sized with a different line wrap from the one libfm-qt uses to draw the label, so a name that wraps at its spaces onto three lines ran below the plate, and in Medium icons a long word could stick out of the 74 px plate at its sides. The plate now lays the label out exactly as it is drawn; in Medium icons it is wider than 74 px only when a word of the name does not fit. The size of each laid-out label is kept in a cache of at most 2,048 labels, so painting the plates costs less than before the fix (CPU time on one core, Debug build, repeated labels: a repaint with every plate visible 1.7 -> 0.8 ms, following the pointer over 7,700 positions 14 -> 1.5 ms; a label seen for the first time costs one layout). Found in 0.2.5; not checked in earlier versions.
+- **Open / Save dialog: file types of GTK applications and browsers.** A filter sent as a case-insensitive pattern (through the portal or `--file-dialog`) was shown as `*.svg (*.[sS][vV][gG])`; the type box now shows `*.svg`, a named filter shows `<name> (*.svg)`, and details that only repeat the name are not shown twice. Only the shown text changed: the filter returned to the application and the case-insensitive matching are the same. Found in 0.2.5.
+- **Custom context-menu commands** (found by a new test battery that runs real processes and compares their arguments, working folder and environment byte for byte):
+  - A command started from a folder that is not local (the Recycle Bin, `sftp://` locations, This PC) ran in the folder the application itself had been started from; it now runs in the home folder.
+  - A command started in a folder whose name is not valid UTF-8 reported that the working folder does not exist; it now says "The folder name is not valid UTF-8 and cannot be passed to the command safely."
+  - A command started without "Wait for it to finish and show failures" could read the file manager's own standard input; it now gets `/dev/null`, like a waited command.
+  - In the context-menu editor, editing any field of an imported command dropped a trailing empty argument and trimmed a working folder whose name ends with a space; only the fields that were changed are read back now.
+  These defects were in the 0.2.5 code; earlier versions were not checked.
+- **New from a template gave the extension twice:** a template `Note.txt` made `New Note.txt.txt`; it now makes `New Note.txt`. Found in 0.2.5.
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.3.0.md](docs/RELEASE_NOTES_0.3.0.md#known-limitations).
+
 ## [0.2.5] - 2026-12-08
 
 Release with a new option for the thumbnail cache, a change in what typing a letter does in a folder, and a fix of the address bar. The [release notes](docs/RELEASE_NOTES_0.2.5.md) list what is known not to work.
