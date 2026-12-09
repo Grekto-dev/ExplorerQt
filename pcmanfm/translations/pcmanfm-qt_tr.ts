@@ -1693,6 +1693,78 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Kullanılamıyor: libmenu-cache yardımcısı &quot;menu-cached&quot; bulunamadı</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (devam ediyor)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (bu dosya türü için desteklenmiyor)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot; konumuna yukarı çık (Alt + Yukarı Ok)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Arka plan olarak ayarla</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Arka plan olarak ayarla (devam ediyor)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Arka plan olarak ayarla (bu dosya türü için desteklenmiyor)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Arka plan olarak ayarla (yalnızca bir resim seçin)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Arka plan olarak ayarla (yalnızca yerel dosyalar)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Seçili sürücüyü veya cihazı çıkarın ya da kaldırın.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Tümünü Ayıkla (yüklü arşiv programı yok)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Biçimlendir</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Biçimlendir (bu sürümde kullanılamıyor)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Resimler döndürülüyor… %1 / %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Resimleri döndür</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>İşlem başlatılamadı.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>En iyi duruma getir</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>En iyi duruma getir (bu sürümde kullanılamıyor)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… ve %1 tane daha.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8319,6 +8391,26 @@ Bunu değiştirmek istiyor musunuz?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>İstek hâlâ çalışıyor olabilir: parola penceresini zaten geçti ve buradan artık durdurulamaz. Kendiliğinden bitecek; dosyaların durumunu görmek için sayfayı yeniden açın.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Bu ExplorerQt'nin profilini diğer uygulamaların iletişim kutusu için kaydeder; portal yapılandırması değişmez</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Bu profil kullanılamadı (kod: %1). Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Diğer uygulamaların iletişim kutusu bir sonraki açılıştan itibaren %1 profilini kullanır; portalı yeniden başlatmaya gerek yok.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>İletişim kutusunun kullandığı profil:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Geçerli profili kullan (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8405,6 +8497,14 @@ Bunu değiştirmek istiyor musunuz?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Yedek kopya kayıtla eşleşmiyor; portals.conf'a dokunulmadı.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Geçersiz profil adı (yalnızca harf, rakam, _ ve - kullanın).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Diğer uygulamaların iletişim kutusu artık belirtilen profili kullanıyor; portals.conf dosyasına dokunulmadı.</translation>
     </message>
 </context>
 <context>
@@ -8619,6 +8719,159 @@ Bazı uygulamalardaki “Klasörde göster”, ExplorerQt'un henüz sunmadığı
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Kısayol oluşturulamadı: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Telefon fotoğrafları ekle</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Koleksiyon</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Arka plan olarak ayarla</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Çıkar</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Geri Dönüşüm Kutusu'nu Boşalt</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Tümünü Ayıkla</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Sağa döndür</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Sola döndür</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Diğer seçenekler</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Seçili öğeleri geri yükle</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Tüm öğeleri geri yükle</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Resim hasarlı veya güvenli bir şekilde okunamıyor.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Döndürülen resim denetimden geçemedi; özgün dosya değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Fotoğrafta kayıtlı yönlendirme geçersiz; dosya değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Hareketli veya çok sayfalı resimler desteklenmiyor.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Döndürülen resim kodlanamadı.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Döndürülen resim kaydedilemedi (disk dolu veya izin yok); özgün dosya değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Döndürülen resim kaydedilemedi; özgün dosya değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Dosya okunamadı.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Dosya değiştirilemedi; özgün dosya değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Bu normal bir dosya değil.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>İşlem sırasında dosya başka bir program tarafından değiştirildi; hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Dosya döndürmek için çok büyük.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Dosya salt okunur.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Fotoğrafın EXIF verileri hasarlı; dosya değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Fotoğrafın EXIF verilerinde yönlendirme için yer yok; dosya değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Bu klasöre yazma izniniz yok.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Bu dosya türü döndürülemez.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Bu bir sembolik bağlantı; dosya değiştirilmedi.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Bu masaüstü ortamında masaüstü arka planı ayarlanamaz.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Resmi alacak bir Xfce ekranı bulunamadı.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Masaüstü arka planı ayarlanamadı.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Masaüstü arka planı ayarlanamadı: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Masaüstü arka planını ayarlayan program başlatılamadı.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Resim dosyası bulunamadı.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Masaüstü arka planını ayarlayan program zamanında yanıt vermedi.</translation>
     </message>
 </context>
 </TS>

@@ -1692,6 +1692,78 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Indisponibil: asistentul libmenu-cache „menu-cached” nu a fost găsit</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (în curs)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (neacceptat pentru acest tip de fișier)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Sus la „%1” (Alt + Săgeată sus)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Setare ca fundal</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Setare ca fundal (în curs)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Setare ca fundal (neacceptat pentru acest tip de fișier)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Setare ca fundal (selectați o singură imagine)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Setare ca fundal (doar fișiere locale)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Scoateți sau eliminați unitatea sau dispozitivul selectat.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Extragere totală (niciun program de arhivare instalat)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Formatare</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Formatare (indisponibilă în această versiune)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Se rotesc imaginile… %1 din %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Rotire imagini</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Operațiunea nu a putut fi pornită.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optimizare</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optimizare (indisponibilă în această versiune)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… și încă %1.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8316,6 +8388,26 @@ Doriți să-l înlocuiți?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Cererea poate încă rula: a trecut deja de fereastra de parolă și nu mai poate fi oprită de aici. Se va termina singură; redeschideți pagina pentru a vedea starea fișierelor.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Salvează profilul acestui ExplorerQt pentru caseta de dialog a celorlalte aplicații; configurația portalului nu se schimbă</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Acest profil nu a putut fi folosit (cod: %1). Nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Caseta de dialog a celorlalte aplicații folosește profilul %1 începând cu următoarea deschidere; nu este nevoie să reporniți portalul.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Profil folosit de caseta de dialog:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Folosește profilul curent (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8402,6 +8494,14 @@ Doriți să-l înlocuiți?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Copia de rezervă nu se potrivește cu înregistrarea; portals.conf nu a fost atins.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Nume de profil nevalid (folosiți doar litere, cifre, _ și -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Caseta de dialog a celorlalte aplicații folosește acum profilul indicat; portals.conf nu a fost atins.</translation>
     </message>
 </context>
 <context>
@@ -8616,6 +8716,159 @@ Doriți să-l înlocuiți?</translation>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Comanda rapidă nu a putut fi creată: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Adăugare fotografii de pe telefon</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Colecție</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Setare ca fundal</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Scoatere</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Golire Coș de reciclare</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Extragere totală</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Rotire la dreapta</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Rotire la stânga</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Mai multe opțiuni</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Restaurare elemente selectate</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Restaurare toate elementele</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Imaginea este deteriorată sau nu poate fi citită în siguranță.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Imaginea rotită nu a trecut verificarea; originalul nu a fost modificat.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Orientarea salvată în fotografie nu este validă; fișierul nu a fost modificat.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Imaginile animate sau cu mai multe pagini nu sunt acceptate.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Imaginea rotită nu a putut fi codificată.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Imaginea rotită nu a putut fi salvată (disc plin sau fără permisiune); originalul nu a fost modificat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Imaginea rotită nu a putut fi salvată; originalul nu a fost modificat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Fișierul nu a putut fi citit.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Fișierul nu a putut fi înlocuit; originalul nu a fost modificat.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Nu este un fișier obișnuit.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Fișierul a fost modificat de alt program în timpul operațiunii; nu s-a modificat nimic.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Fișierul este prea mare pentru a fi rotit.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Fișierul este doar în citire.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Datele EXIF ale fotografiei sunt deteriorate; fișierul nu a fost modificat.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Datele EXIF ale fotografiei nu au loc pentru orientare; fișierul nu a fost modificat.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Nu aveți permisiunea de a scrie în acest folder.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Acest tip de fișier nu poate fi rotit.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Este o legătură simbolică; fișierul nu a fost modificat.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Setarea fundalului desktopului nu este posibilă în acest mediu desktop.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Nu a fost găsit niciun ecran Xfce care să primească imaginea.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Fundalul desktopului nu a putut fi setat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Fundalul desktopului nu a putut fi setat: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Programul care setează fundalul desktopului nu a putut fi pornit.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Fișierul imagine nu a fost găsit.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Programul care setează fundalul desktopului nu a răspuns la timp.</translation>
     </message>
 </context>
 </TS>

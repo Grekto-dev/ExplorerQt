@@ -1690,6 +1690,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>غير متوفر: لم يتم العثور على أداة libmenu-cache المساعدة &quot;menu-cached&quot;</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (قيد التنفيذ)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (غير مدعوم لهذا النوع من الملفات)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>أعلى إلى &quot;%1&quot; (Alt + السهم لأعلى)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>تعيين كخلفية</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>تعيين كخلفية (قيد التنفيذ)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>تعيين كخلفية (غير مدعوم لهذا النوع من الملفات)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>تعيين كخلفية (حدد صورة واحدة فقط)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>تعيين كخلفية (الملفات المحلية فقط)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>إخراج محرك الأقراص أو الجهاز المحدد أو إزالته.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>استخراج الكل (لا يوجد برنامج أرشفة مثبّت)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>تهيئة</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>تهيئة (غير متاحة في هذا الإصدار)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>جارٍ تدوير الصور… %1 من %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>تدوير الصور</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>تعذر بدء العملية.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>تحسين</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>تحسين (غير متاحة في هذا الإصدار)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… و%1 أخرى.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8334,6 +8406,26 @@ Deseja substituí-lo?</source>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>قد يكون الطلب ما زال قيد التنفيذ: فقد تجاوز نافذة كلمة المرور ولم يعد ممكنًا إيقافه من هنا. سينتهي من تلقاء نفسه؛ أعد فتح الصفحة لترى حالة الملفات.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>يحفظ ملف تعريف ExplorerQt هذا للمربع الحواري للتطبيقات الأخرى؛ لا يتغير تكوين البوابة</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>تعذر استخدام ملف التعريف هذا (الرمز: %1). لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>يستخدم المربع الحواري للتطبيقات الأخرى ملف التعريف %1 بدءًا من المربع الحواري التالي؛ لا حاجة لإعادة تشغيل البوابة.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>ملف التعريف الذي يستخدمه المربع الحواري:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>استخدام ملف التعريف الحالي (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8420,6 +8512,14 @@ Deseja substituí-lo?</source>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>النسخة الاحتياطية لا تطابق السجل؛ لم يُلمس portals.conf.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>اسم ملف تعريف غير صالح (استخدم الأحرف والأرقام و_ و- فقط).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>يستخدم المربع الحواري للتطبيقات الأخرى الآن ملف التعريف المحدد؛ لم يتم المساس بـ portals.conf.</translation>
     </message>
 </context>
 <context>
@@ -8634,6 +8734,159 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>تعذر إنشاء الاختصار: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>إضافة صور الهاتف</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>مجموعة</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>تعيين كخلفية</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>إخراج</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>إفراغ سلة المحذوفات</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>استخراج الكل</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>تدوير لليمين</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>تدوير لليسار</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>مزيد من الخيارات</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>استعادة العناصر المحددة</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>استعادة كل العناصر</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>الصورة تالفة أو لا يمكن قراءتها بأمان.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>لم تجتز الصورة المدوّرة التحقق؛ لم يتم تغيير الأصل.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>الاتجاه المحفوظ في الصورة غير صالح؛ لم يتم تغيير الملف.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>الصور المتحركة أو متعددة الصفحات غير مدعومة.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>تعذر ترميز الصورة المدوّرة.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>تعذر حفظ الصورة المدوّرة (القرص ممتلئ أو لا يوجد إذن)؛ لم يتم تغيير الأصل.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>تعذر حفظ الصورة المدوّرة؛ لم يتم تغيير الأصل.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>تعذرت قراءة الملف.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>تعذر استبدال الملف؛ لم يتم تغيير الأصل.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>ليس ملفًا عاديًا.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>قام برنامج آخر بتغيير الملف أثناء العملية؛ لم يتم تغيير أي شيء.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>الملف كبير جدًا بحيث لا يمكن تدويره.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>الملف للقراءة فقط.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>بيانات EXIF للصورة تالفة؛ لم يتم تغيير الملف.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>لا تحتوي بيانات EXIF للصورة على مساحة للاتجاه؛ لم يتم تغيير الملف.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>ليس لديك إذن بالكتابة في هذا المجلد.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>لا يمكن تدوير هذا النوع من الملفات.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>إنه ارتباط رمزي؛ لم يتم تغيير الملف.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>لا يمكن تعيين خلفية سطح المكتب في بيئة سطح المكتب هذه.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>لم يتم العثور على شاشة Xfce لاستقبال الصورة.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>تعذر تعيين خلفية سطح المكتب.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>تعذر تعيين خلفية سطح المكتب: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>تعذر تشغيل البرنامج الذي يعيّن خلفية سطح المكتب.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>لم يتم العثور على ملف الصورة.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>لم يستجب البرنامج الذي يعيّن خلفية سطح المكتب في الوقت المناسب.</translation>
     </message>
 </context>
 </TS>

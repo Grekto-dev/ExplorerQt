@@ -1684,6 +1684,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Nem érhető el: a libmenu-cache &quot;menu-cached&quot; segédprogramja nem található</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (folyamatban)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (ennél a fájltípusnál nem támogatott)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Fel ide: „%1” (Alt + felfelé nyíl)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Beállítás háttérként</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Beállítás háttérként (folyamatban)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Beállítás háttérként (ennél a fájltípusnál nem támogatott)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Beállítás háttérként (csak egy képet jelöljön ki)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Beállítás háttérként (csak helyi fájlok)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>A kijelölt meghajtó vagy eszköz kiadása vagy eltávolítása.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Összes kibontása (nincs telepítve archiváló program)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Formázás</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Formázás (ebben a verzióban nem érhető el)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Képek forgatása… %1/%2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Képek forgatása</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>A művelet nem indítható el.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optimalizálás</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optimalizálás (ebben a verzióban nem érhető el)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… és még %1.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8300,6 +8372,26 @@ Szeretné lecserélni?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>A kérés még futhat: már túljutott a jelszóablakon, és innen nem állítható le. Magától befejeződik; nyissa meg újra az oldalt a fájlok állapotának megtekintéséhez.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Menti ennek az ExplorerQt-nak a profilját a többi alkalmazás párbeszédpaneléhez; a portál beállításai nem változnak</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Ez a profil nem használható (kód: %1). Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>A többi alkalmazás párbeszédpanele a következő megnyitástól a(z) %1 profilt használja; a portált nem kell újraindítani.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>A párbeszédpanel által használt profil:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Az aktuális profil használata (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8386,6 +8478,14 @@ Szeretné lecserélni?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>A biztonsági másolat nem egyezik a nyilvántartással; a portals.conf-hoz nem nyúltunk.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Érvénytelen profilnév (csak betűket, számjegyeket, _ és - karaktert használjon).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>A többi alkalmazás párbeszédpanele mostantól a megadott profilt használja; a portals.conf fájlhoz nem nyúlt.</translation>
     </message>
 </context>
 <context>
@@ -8600,6 +8700,159 @@ A „Megjelenítés a mappában” egyes alkalmazásokban másik rendszerszolgá
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>A parancsikont nem sikerült létrehozni: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Telefonos fényképek hozzáadása</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Gyűjtemény</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Beállítás háttérként</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Kiadás</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Lomtár ürítése</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Összes kibontása</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Forgatás jobbra</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Forgatás balra</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>További beállítások</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Kijelölt elemek visszaállítása</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Minden elem visszaállítása</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>A kép sérült, vagy nem olvasható be biztonságosan.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Az elforgatott kép nem ment át az ellenőrzésen; az eredeti nem változott.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>A fényképben tárolt tájolás érvénytelen; a fájl nem változott.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Az animált vagy többoldalas képek nem támogatottak.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Az elforgatott kép nem kódolható.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Az elforgatott kép nem menthető (megtelt a lemez, vagy nincs engedély); az eredeti nem változott.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Az elforgatott kép nem menthető; az eredeti nem változott.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>A fájl nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>A fájl nem cserélhető le; az eredeti nem változott.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Ez nem normál fájl.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Egy másik program módosította a fájlt a művelet közben; semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>A fájl túl nagy az elforgatáshoz.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>A fájl írásvédett.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>A fénykép EXIF-adatai sérültek; a fájl nem változott.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>A fénykép EXIF-adataiban nincs hely a tájolásnak; a fájl nem változott.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Nincs engedélye írni ebbe a mappába.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Ez a fájltípus nem forgatható.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Ez szimbolikus hivatkozás; a fájl nem változott.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Ebben az asztali környezetben nem állítható be az asztal háttere.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Nem található Xfce-képernyő, amely fogadná a képet.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Az asztal háttere nem állítható be.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Az asztal háttere nem állítható be: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Az asztal hátterét beállító program nem indítható el.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>A képfájl nem található.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Az asztal hátterét beállító program nem válaszolt időben.</translation>
     </message>
 </context>
 </TS>

@@ -1665,6 +1665,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Ddim ar gael: ni chanfuwyd cynorthwyydd libmenu-cache &quot;menu-cached&quot;</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (ar y gweill)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (dim cefnogaeth i'r math hwn o ffeil)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>I fyny i &quot;%1&quot; (Alt + Saeth i Fyny)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Gosod fel cefndir</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Gosod fel cefndir (ar y gweill)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Gosod fel cefndir (dim cefnogaeth i'r math hwn o ffeil)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Gosod fel cefndir (dewiswch un llun yn unig)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Gosod fel cefndir (ffeiliau lleol yn unig)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Alldaflu neu dynnu'r gyriant neu'r ddyfais a ddewiswyd.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Echdynnu'r Cyfan (dim rhaglen archifau wedi'i gosod)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Fformatio</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Fformatio (ddim ar gael yn y fersiwn hon)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Wrthi'n cylchdroi lluniau… %1 o %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Cylchdroi lluniau</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Doedd dim modd dechrau'r weithred.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optimeiddio</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optimeiddio (ddim ar gael yn y fersiwn hon)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… a %1 arall.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8296,6 +8368,26 @@ Hoffech chi ei ddisodli?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Efallai bod y cais yn dal i redeg: mae eisoes wedi pasio'r ffenestr cyfrinair ac ni ellir ei stopio o'r fan hon mwyach. Bydd yn gorffen ar ei ben ei hun; ailagorwch y dudalen i weld cyflwr y ffeiliau.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Yn cadw proffil yr ExplorerQt hwn ar gyfer deialog y rhaglenni eraill; nid yw ffurfweddiad y porth yn newid</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Doedd dim modd defnyddio'r proffil hwn (cod: %1). Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Mae deialog y rhaglenni eraill yn defnyddio'r proffil %1 o'r deialog nesaf ymlaen; does dim angen ailgychwyn y porth.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Proffil a ddefnyddir gan y deialog:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Defnyddio'r proffil presennol (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8382,6 +8474,14 @@ Hoffech chi ei ddisodli?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Nid yw'r copi wrth gefn yn cyfateb i'r cofnod; ni chyffyrddwyd â portals.conf.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Enw proffil annilys (defnyddiwch lythrennau, digidau, _ a - yn unig).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Mae deialog y rhaglenni eraill nawr yn defnyddio'r proffil a nodwyd; ni chyffyrddwyd â portals.conf.</translation>
     </message>
 </context>
 <context>
@@ -8596,6 +8696,159 @@ Mae “Dangos yn y ffolder” mewn rhai cymwysiadau yn defnyddio gwasanaeth syst
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Methu creu'r llwybr byr: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Ychwanegu lluniau ffôn</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Casgliad</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Gosod fel cefndir</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Alldaflu</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Gwagu'r Bin Ailgylchu</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Echdynnu'r Cyfan</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Cylchdroi i'r dde</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Cylchdroi i'r chwith</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Rhagor o ddewisiadau</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Adfer yr eitemau a ddewiswyd</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Adfer pob eitem</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Mae'r llun wedi'i ddifrodi neu does dim modd ei ddarllen yn ddiogel.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Methodd y llun wedi'i gylchdroi y gwiriad; ni newidiwyd y gwreiddiol.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Mae'r cyfeiriadedd sydd wedi'i gadw yn y llun yn annilys; ni newidiwyd y ffeil.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Does dim cefnogaeth i luniau wedi'u hanimeiddio na lluniau aml-dudalen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Doedd dim modd amgodio'r llun wedi'i gylchdroi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Doedd dim modd cadw'r llun wedi'i gylchdroi (disg yn llawn neu dim caniatâd); ni newidiwyd y gwreiddiol.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Doedd dim modd cadw'r llun wedi'i gylchdroi; ni newidiwyd y gwreiddiol.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Doedd dim modd darllen y ffeil.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Doedd dim modd disodli'r ffeil; ni newidiwyd y gwreiddiol.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Nid yw'n ffeil arferol.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Newidiwyd y ffeil gan raglen arall yn ystod y weithred; ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Mae'r ffeil yn rhy fawr i'w chylchdroi.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Mae'r ffeil yn un darllen-yn-unig.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Mae data EXIF y llun wedi'i ddifrodi; ni newidiwyd y ffeil.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Does dim lle yn nata EXIF y llun i'r cyfeiriadedd; ni newidiwyd y ffeil.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Does gennych chi ddim caniatâd i ysgrifennu yn y ffolder hon.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Does dim modd cylchdroi'r math hwn o ffeil.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Mae'n ddolen symbolaidd; ni newidiwyd y ffeil.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Does dim modd gosod cefndir y bwrdd gwaith yn yr amgylchedd bwrdd gwaith hwn.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Ni chafwyd hyd i sgrin Xfce i dderbyn y llun.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Doedd dim modd gosod cefndir y bwrdd gwaith.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Doedd dim modd gosod cefndir y bwrdd gwaith: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Doedd dim modd cychwyn y rhaglen sy'n gosod cefndir y bwrdd gwaith.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Ni chafwyd hyd i ffeil y llun.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Wnaeth y rhaglen sy'n gosod cefndir y bwrdd gwaith ddim ateb mewn pryd.</translation>
     </message>
 </context>
 </TS>

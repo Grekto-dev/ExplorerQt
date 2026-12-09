@@ -1694,6 +1694,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Μη διαθέσιμο: δεν βρέθηκε το βοηθητικό πρόγραμμα libmenu-cache «menu-cached»</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (σε εξέλιξη)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (δεν υποστηρίζεται για αυτόν τον τύπο αρχείου)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Πάνω στο «%1» (Alt + επάνω βέλος)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Ορισμός ως φόντου</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Ορισμός ως φόντου (σε εξέλιξη)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Ορισμός ως φόντου (δεν υποστηρίζεται για αυτόν τον τύπο αρχείου)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Ορισμός ως φόντου (επιλέξτε μία μόνο εικόνα)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Ορισμός ως φόντου (μόνο τοπικά αρχεία)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Εξαγωγή ή αφαίρεση της επιλεγμένης μονάδας ή συσκευής.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Εξαγωγή όλων (δεν υπάρχει εγκατεστημένο πρόγραμμα αρχειοθέτησης)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Διαμόρφωση</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Διαμόρφωση (μη διαθέσιμη σε αυτή την έκδοση)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Περιστροφή εικόνων… %1 από %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Περιστροφή εικόνων</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Δεν ήταν δυνατή η έναρξη της λειτουργίας.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Βελτιστοποίηση</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Βελτιστοποίηση (μη διαθέσιμη σε αυτή την έκδοση)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… και %1 ακόμη.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8323,6 +8395,26 @@ Deseja substituí-lo?</source>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Το αίτημα μπορεί να εκτελείται ακόμα: έχει ήδη περάσει το παράθυρο κωδικού και δεν μπορεί πια να διακοπεί από εδώ. Θα τελειώσει μόνο του· ανοίξτε ξανά τη σελίδα για να δείτε την κατάσταση των αρχείων.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Αποθηκεύει το προφίλ αυτού του ExplorerQt για το παράθυρο διαλόγου των άλλων εφαρμογών· η ρύθμιση της πύλης δεν αλλάζει</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η χρήση αυτού του προφίλ (κωδικός: %1). Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Το παράθυρο διαλόγου των άλλων εφαρμογών χρησιμοποιεί το προφίλ %1 από το επόμενο άνοιγμα· δεν χρειάζεται επανεκκίνηση της πύλης.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Προφίλ που χρησιμοποιεί το παράθυρο διαλόγου:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Χρήση του τρέχοντος προφίλ (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8409,6 +8501,14 @@ Deseja substituí-lo?</source>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Το αντίγραφο ασφαλείας δεν ταιριάζει με την εγγραφή· το portals.conf δεν αγγίχθηκε.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Μη έγκυρο όνομα προφίλ (χρησιμοποιήστε μόνο γράμματα, ψηφία, _ και -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Το παράθυρο διαλόγου των άλλων εφαρμογών χρησιμοποιεί πλέον το καθορισμένο προφίλ· το portals.conf δεν αγγίχτηκε.</translation>
     </message>
 </context>
 <context>
@@ -8623,6 +8723,159 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Δεν ήταν δυνατή η δημιουργία της συντόμευσης: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Προσθήκη φωτογραφιών τηλεφώνου</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Συλλογή</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Ορισμός ως φόντου</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Εξαγωγή</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Άδειασμα Κάδου ανακύκλωσης</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Εξαγωγή όλων</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Περιστροφή δεξιά</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Περιστροφή αριστερά</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Περισσότερες επιλογές</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Επαναφορά των επιλεγμένων στοιχείων</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Επαναφορά όλων των στοιχείων</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Η εικόνα είναι κατεστραμμένη ή δεν μπορεί να διαβαστεί με ασφάλεια.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Η περιστραμμένη εικόνα δεν πέρασε τον έλεγχο· το πρωτότυπο δεν άλλαξε.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Ο προσανατολισμός που είναι αποθηκευμένος στη φωτογραφία δεν είναι έγκυρος· το αρχείο δεν άλλαξε.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Οι κινούμενες εικόνες ή οι εικόνες πολλών σελίδων δεν υποστηρίζονται.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Δεν ήταν δυνατή η κωδικοποίηση της περιστραμμένης εικόνας.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η αποθήκευση της περιστραμμένης εικόνας (ο δίσκος είναι πλήρης ή δεν υπάρχει άδεια)· το πρωτότυπο δεν άλλαξε.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η αποθήκευση της περιστραμμένης εικόνας· το πρωτότυπο δεν άλλαξε.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Δεν ήταν δυνατή η ανάγνωση του αρχείου.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Δεν ήταν δυνατή η αντικατάσταση του αρχείου· το πρωτότυπο δεν άλλαξε.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Δεν είναι κανονικό αρχείο.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Το αρχείο άλλαξε από άλλο πρόγραμμα κατά τη διάρκεια της λειτουργίας· δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Το αρχείο είναι πολύ μεγάλο για περιστροφή.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Το αρχείο είναι μόνο για ανάγνωση.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Τα δεδομένα EXIF της φωτογραφίας είναι κατεστραμμένα· το αρχείο δεν άλλαξε.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Τα δεδομένα EXIF της φωτογραφίας δεν έχουν χώρο για τον προσανατολισμό· το αρχείο δεν άλλαξε.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Δεν έχετε άδεια εγγραφής σε αυτόν τον φάκελο.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Αυτός ο τύπος αρχείου δεν μπορεί να περιστραφεί.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Είναι συμβολική σύνδεση· το αρχείο δεν άλλαξε.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Ο ορισμός του φόντου της επιφάνειας εργασίας δεν είναι δυνατός σε αυτό το περιβάλλον επιφάνειας εργασίας.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Δεν βρέθηκε οθόνη Xfce για να δεχτεί την εικόνα.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Δεν ήταν δυνατός ο ορισμός του φόντου της επιφάνειας εργασίας.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Δεν ήταν δυνατός ο ορισμός του φόντου της επιφάνειας εργασίας: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Δεν ήταν δυνατή η εκκίνηση του προγράμματος που ορίζει το φόντο της επιφάνειας εργασίας.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Το αρχείο εικόνας δεν βρέθηκε.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Το πρόγραμμα που ορίζει το φόντο της επιφάνειας εργασίας δεν απάντησε εγκαίρως.</translation>
     </message>
 </context>
 </TS>

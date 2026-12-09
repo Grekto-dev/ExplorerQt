@@ -1692,6 +1692,78 @@ Mogą się one przydać, jeśli te katalogi zostaną stworzone ponownie.</transl
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Niedostępne: nie znaleziono programu pomocniczego libmenu-cache „menu-cached”</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (w toku)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (nieobsługiwane dla tego typu pliku)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>W górę do „%1” (Alt + Strzałka w górę)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Ustaw jako tło</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Ustaw jako tło (w toku)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Ustaw jako tło (nieobsługiwane dla tego typu pliku)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Ustaw jako tło (zaznacz tylko jeden obraz)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Ustaw jako tło (tylko pliki lokalne)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Wysuń lub usuń zaznaczony dysk lub urządzenie.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Wyodrębnij wszystko (nie zainstalowano programu do archiwów)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Formatuj</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Formatuj (niedostępne w tej wersji)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Obracanie obrazów… %1 z %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Obróć obrazy</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Nie można rozpocząć operacji.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optymalizuj</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optymalizuj (niedostępne w tej wersji)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… i %1 więcej.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8326,6 +8398,26 @@ Czy chcesz go zamienić?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Żądanie może nadal trwać: minęło już okno z hasłem i nie można go stąd zatrzymać. Zakończy się samo; otwórz stronę ponownie, aby zobaczyć stan plików.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Zapisuje profil tego ExplorerQt dla okna dialogowego innych aplikacji; konfiguracja portalu się nie zmienia</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Nie udało się użyć tego profilu (kod: %1). Nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Okno dialogowe innych aplikacji używa profilu %1 od następnego otwarcia; nie trzeba ponownie uruchamiać portalu.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Profil używany przez okno dialogowe:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Użyj bieżącego profilu (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8412,6 +8504,14 @@ Czy chcesz go zamienić?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Kopia zapasowa nie zgadza się z rekordem; portals.conf nie został ruszony.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Nieprawidłowa nazwa profilu (używaj tylko liter, cyfr, _ i -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Okno dialogowe innych aplikacji używa teraz podanego profilu; plik portals.conf nie został zmieniony.</translation>
     </message>
 </context>
 <context>
@@ -8626,6 +8726,159 @@ Czy chcesz go zamienić?</translation>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Nie można utworzyć skrótu: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Dodaj zdjęcia z telefonu</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Kolekcja</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Ustaw jako tło</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Wysuń</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Opróżnij Kosz</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Wyodrębnij wszystko</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Obróć w prawo</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Obróć w lewo</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Więcej opcji</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Przywróć zaznaczone elementy</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Przywróć wszystkie elementy</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Obraz jest uszkodzony lub nie można go bezpiecznie odczytać.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Obrócony obraz nie przeszedł weryfikacji; oryginał nie został zmieniony.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Orientacja zapisana w zdjęciu jest nieprawidłowa; plik nie został zmieniony.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Obrazy animowane lub wielostronicowe nie są obsługiwane.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Nie można zakodować obróconego obrazu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Nie można zapisać obróconego obrazu (dysk pełny lub brak uprawnień); oryginał nie został zmieniony.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Nie można zapisać obróconego obrazu; oryginał nie został zmieniony.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Nie można odczytać pliku.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Nie można zastąpić pliku; oryginał nie został zmieniony.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>To nie jest zwykły plik.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Plik został zmieniony przez inny program w trakcie operacji; nic nie zostało zmienione.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Plik jest za duży, aby go obrócić.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Plik jest tylko do odczytu.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Dane EXIF zdjęcia są uszkodzone; plik nie został zmieniony.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>W danych EXIF zdjęcia nie ma miejsca na orientację; plik nie został zmieniony.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Nie masz uprawnień do zapisu w tym folderze.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Tego typu pliku nie można obrócić.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>To jest link symboliczny; plik nie został zmieniony.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Ustawienie tła pulpitu nie jest możliwe w tym środowisku pulpitu.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Nie znaleziono ekranu Xfce, który mógłby przyjąć obraz.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Nie można ustawić tła pulpitu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Nie można ustawić tła pulpitu: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Nie można uruchomić programu, który ustawia tło pulpitu.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Nie znaleziono pliku obrazu.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Program ustawiający tło pulpitu nie odpowiedział na czas.</translation>
     </message>
 </context>
 </TS>

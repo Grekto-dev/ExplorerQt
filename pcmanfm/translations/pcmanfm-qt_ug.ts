@@ -1665,6 +1665,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>ئىشلەتكىلى بولمايدۇ: libmenu-cache ياردەمچىسى &quot;menu-cached&quot; تېپىلمىدى</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (ئېلىپ بېرىلىۋاتىدۇ)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (بۇ خىل ھۆججەتنى قوللىمايدۇ)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot; غا چىقىش (Alt + يۇقىرى يا ئوق)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>تەگلىك قىلىپ بەلگىلە</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>تەگلىك قىلىپ بەلگىلە (ئېلىپ بېرىلىۋاتىدۇ)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>تەگلىك قىلىپ بەلگىلە (بۇ خىل ھۆججەتنى قوللىمايدۇ)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>تەگلىك قىلىپ بەلگىلە (پەقەت بىر رەسىم تاللاڭ)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>تەگلىك قىلىپ بەلگىلە (پەقەت يەرلىك ھۆججەتلەر)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>تاللانغان قوزغاتقۇچ ياكى ئۈسكۈنىنى چىقار ياكى ئۆچۈر.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>ھەممىنى يېيىش (ئارخىپ پروگراممىسى ئورنىتىلمىغان)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>فورماتلا</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>فورماتلا (بۇ نەشرىدە ئىشلەتكىلى بولمايدۇ)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>رەسىملەر ئايلاندۇرۇلۇۋاتىدۇ… %1 / %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>رەسىملەرنى ئايلاندۇر</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>مەشغۇلاتنى باشلىغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>ئەلالاشتۇر</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>ئەلالاشتۇر (بۇ نەشرىدە ئىشلەتكىلى بولمايدۇ)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… يەنە %1.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8280,6 +8352,26 @@ Deseja substituí-lo?</source>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>تەلەپ يەنىلا ئىجرا بولۇۋاتقان بولۇشى مۇمكىن: ئۇ ئاللىقاچان پارول كۆزنىكىدىن ئۆتۈپ بولغان، بۇ يەردىن ئەمدى توختاتقىلى بولمايدۇ. ئۇ ئۆزلۈكىدىن ئاخىرلىشىدۇ؛ ھۆججەتلەرنىڭ ھالىتىنى كۆرۈش ئۈچۈن بەتنى قايتا ئېچىڭ.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>بۇ ExplorerQt نىڭ سەپلىمىسىنى باشقا ئەپلەرنىڭ سۆزلەشكۈسى ئۈچۈن ساقلايدۇ؛ پورتال سەپلىمىسى ئۆزگەرمەيدۇ</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>بۇ سەپلىمىنى ئىشلەتكىلى بولمىدى (كود: %1). ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>باشقا ئەپلەرنىڭ سۆزلەشكۈسى كېيىنكى سۆزلەشكۈدىن باشلاپ %1 سەپلىمىسىنى ئىشلىتىدۇ؛ پورتالنى قايتا قوزغىتىشنىڭ ھاجىتى يوق.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>سۆزلەشكۈ ئىشلىتىدىغان سەپلىمە:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>نۆۋەتتىكى سەپلىمىنى ئىشلەت (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8366,6 +8458,14 @@ Deseja substituí-lo?</source>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>زاپاس نۇسخا خاتىرىگە ماس كەلمەيدۇ؛ portals.conf غا تېگىشىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>سەپلىمە ھۆججەت ئىسمى ئىناۋەتسىز (پەقەت ھەرپ، سان، _ ۋە - ئىشلىتىڭ).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>باشقا ئەپلەرنىڭ سۆزلەشكۈسى ئەمدى كۆرسىتىلگەن سەپلىمىنى ئىشلىتىدۇ؛ portals.conf غا تېگىلمىدى.</translation>
     </message>
 </context>
 <context>
@@ -8580,6 +8680,159 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>تېزلەتمىنى قۇرغىلى بولمىدى: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>تېلېفون سۈرەتلىرىنى قوش</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>توپلام</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>تەگلىك قىلىپ بەلگىلە</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>چىقار</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>ئەخلەت ساندۇقىنى بوشات</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>ھەممىنى يېيىش</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>ئوڭغا ئايلاندۇر</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>سولغا ئايلاندۇر</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>تېخىمۇ كۆپ تاللانما</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>تاللانغان تۈرلەرنى ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>بارلىق تۈرلەرنى ئەسلىگە كەلتۈر</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>رەسىم بۇزۇلغان ياكى ئۇنى بىخەتەر ئوقۇغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>ئايلاندۇرۇلغان رەسىم تەكشۈرۈشتىن ئۆتمىدى؛ ئەسلى ھۆججەت ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>سۈرەتكە ساقلانغان يۆنىلىش ئىناۋەتسىز؛ ھۆججەت ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>ھەرىكەتلىك ياكى كۆپ بەتلىك رەسىملەرنى قوللىمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>ئايلاندۇرۇلغان رەسىمنى كودلىغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>ئايلاندۇرۇلغان رەسىمنى ساقلىغىلى بولمىدى (دىسكا تولغان ياكى ئىجازەت يوق)؛ ئەسلى ھۆججەت ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>ئايلاندۇرۇلغان رەسىمنى ساقلىغىلى بولمىدى؛ ئەسلى ھۆججەت ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>ھۆججەتنى ئوقۇغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>ھۆججەتنى ئالماشتۇرغىلى بولمىدى؛ ئەسلى ھۆججەت ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>بۇ ئادەتتىكى ھۆججەت ئەمەس.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>مەشغۇلات جەريانىدا ھۆججەتنى باشقا پروگرامما ئۆزگەرتتى؛ ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>ھۆججەت ئايلاندۇرۇشقا بەك چوڭ.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>ھۆججەت پەقەت ئوقۇشقىلا بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>سۈرەتنىڭ EXIF سانلىق مەلۇماتى بۇزۇلغان؛ ھۆججەت ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>سۈرەتنىڭ EXIF سانلىق مەلۇماتىدا يۆنىلىش ئۈچۈن ئورۇن يوق؛ ھۆججەت ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>بۇ قىسقۇچقا يېزىش ئىجازىتىڭىز يوق.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>بۇ خىل ھۆججەتنى ئايلاندۇرغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>بۇ سىمۋوللۇق ئۇلانما؛ ھۆججەت ئۆزگەرتىلمىدى.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>بۇ ئۈستەلئۈستى مۇھىتىدا ئۈستەلئۈستى تەگلىكىنى بەلگىلىگىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>رەسىمنى قوبۇل قىلىدىغان Xfce ئېكرانى تېپىلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>ئۈستەلئۈستى تەگلىكىنى بەلگىلىگىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>ئۈستەلئۈستى تەگلىكىنى بەلگىلىگىلى بولمىدى: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>ئۈستەلئۈستى تەگلىكىنى بەلگىلەيدىغان پروگراممىنى قوزغاتقىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>رەسىم ھۆججىتى تېپىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>ئۈستەلئۈستى تەگلىكىنى بەلگىلەيدىغان پروگرامما ۋاقتىدا جاۋاب قايتۇرمىدى.</translation>
     </message>
 </context>
 </TS>
