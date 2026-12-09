@@ -6,6 +6,7 @@
 #include "explorericons.h"
 #include "explorerasyncsave.h"
 #include "explorerfolderoptions.h"
+#include "explorernewmenu.h"
 #include "explorertokens.h"
 #include "mainwindow.h"
 #include "settings.h"
@@ -644,7 +645,9 @@ private Q_SLOTS:
             refresh->trigger();
             QAction* novo = find(m, QStringLiteral("Novo"));
             QVERIFY(novo && novo->menu());
-            QVERIFY(!novo->menu()->actions().isEmpty());   // libfm "Create New": Pasta + templates
+            QVERIFY(novo->menu()->actions().isEmpty());     // the Windows rows are made when the submenu opens (explorernewmenu.cpp)
+            ExplorerNewMenu::fillNow(novo->menu());
+            QVERIFY(!novo->menu()->actions().isEmpty());
         });
         QVERIFY(!QTest::currentTestFailed());
         QTRY_VERIFY(childIndex(w.currentPage(), QStringLiteral("depois-do-menu.txt")).isValid());
