@@ -250,17 +250,35 @@ protected:
         p.setCompositionMode(QPainter::CompositionMode_SourceOver);
         p.setRenderHint(QPainter::Antialiasing);
         const QRectF frame(ctl_->frame());
-        const QPainterPath shape = ExplorerWindowShape::roundedPath(frame, ctl_->radius());
-        p.fillPath(shape, fillColor());
-        // The title strip's colour under the strip: at a fractional scale (150 %) the 1 logical px band left for the border is 1.5 device
-        // px and the ring takes 1, so one pixel of this backdrop shows between the ring and the strip: the strip's own colour, not a light line.
-        QPainterPath strip;
-        strip.addRect(QRectF(frame.left(), frame.top(), frame.width(), ExplorerTokens::kStripHeight + 1));
-        p.fillPath(shape.intersected(strip), stripColor());
+        const qreal radius = ctl_->radius();
+        // Every repaint under a see-through child (a hovered cell, the menu closing over the list) lands here: the two paths depend only on the
+        // frame and the radius, and the boolean intersection of a rounded path costs more than the fill, so they are kept until those change.
+        if(frame != pathFrame_ || radius != pathRadius_ || shape_.isEmpty()) {
+            pathFrame_ = frame;
+            pathRadius_ = radius;
+            shape_ = ExplorerWindowShape::roundedPath(frame, radius);
+            // The title strip's colour under the strip: at a fractional scale (150 %) the 1 logical px band left for the border is 1.5 device
+            // px and the ring takes 1, so one pixel of this backdrop shows between the ring and the strip: the strip's own colour, not a light line.
+            QPainterPath strip;
+            strip.addRect(QRectF(frame.left(), frame.top(), frame.width(), ExplorerTokens::kStripHeight + 1));
+            stripShape_ = shape_.intersected(strip);
+            ++pathBuilds_;
+        }
+        p.fillPath(shape_, fillColor());
+        p.fillPath(stripShape_, stripColor());
     }
+public:
+    int pathBuilds() const { return pathBuilds_; }
 private:
     ExplorerWindowShapeController* ctl_;
+    QRectF pathFrame_;
+    qreal pathRadius_ = -1;
+    QPainterPath shape_;
+    QPainterPath stripShape_;
+    int pathBuilds_ = 0;
 };
+
+int ExplorerWindowShapeController::backdropPathBuildsForTests() const { return backdrop_ ? static_cast<const WindowBackdrop*>(backdrop_.data())->pathBuilds() : 0; }
 
 // Highest child, covering only the 1 px border and the four corner squares: what the content painted outside the arc is replaced by the
 // shadow (Translucent), then the border is stroked along the arc, one DEVICE pixel wide.

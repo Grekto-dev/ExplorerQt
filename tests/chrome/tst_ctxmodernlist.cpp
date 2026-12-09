@@ -647,6 +647,33 @@ private Q_SLOTS:
         }
         m->close();
     }
+    // The classic menu built "Enviar para" at every right click: QStorageInfo::mountedVolumes() = a statfs() of EVERY mount on the GUI thread, a
+    // network share (CIFS/NFS) included, i.e. a round trip to the server per right click. Its rows are made when the submenu opens, as in the modern list.
+    void classicSendToReadsTheMountsOnlyWhenItOpens() {
+        QApplication::setPalette(lightPalette());
+        const auto keepBookmarks = Fm::Bookmarks::globalInstance();
+        for(const bool folder : {false, true, false}) {
+            const int before = ECM::costCounters().mountScans;
+            Case c; ECM::FileMenuParts parts;
+            c.infos = folder ? infosFor({u"Pasta"_s}, {true}, &c.parent) : infosFor({u"relatorio.txt"_s}, {false}, &c.parent);
+            c.menu = std::make_unique<Fm::FileMenu>(c.infos, c.infos.front(), c.parent);
+            ECM::styleClassicFileMenu(c.menu.get(), parts, true);
+            QAction* sendTo = c.menu->findChild<QAction*>(u"explorerClassicSendTo"_s);
+            QVERIFY2(sendTo && sendTo->menu(), "the classic menu offers Send to");
+            QVERIFY2(ECM::costCounters().mountScans == before, qPrintable(u"%1 mount-table scans while BUILDING the classic menu (expected none: the submenu reads them when it opens)"_s.arg(ECM::costCounters().mountScans - before)));
+            QVERIFY(ECM::lazyMenusPending(sendTo->menu()) >= 1);
+            if(!folder) {
+                Q_EMIT sendTo->menu()->aboutToShow();   // what QMenu does when the submenu opens
+                QCOMPARE(ECM::costCounters().mountScans, before + 1);
+                QVERIFY2(!sendTo->menu()->actions().isEmpty(), "the rows are there once the submenu opens");
+                QVERIFY(sendTo->menu()->findChild<QAction*>(u"explorerSendToCompress"_s) || sendTo->menu()->actions().size() >= 1);
+                ECM::fillLazyMenus(c.menu.get());
+                QCOMPARE(ECM::costCounters().mountScans, before + 1);   // filled once
+            }
+            c.menu->close();
+            if(!folder) QCOMPARE(ECM::costCounters().mountScans, before + 1);
+        }
+    }
     void libfmFolderRowsStayWired_data() { QTest::addColumn<bool>("classic"); QTest::newRow("modern") << false; QTest::newRow("classic") << true; }
     void libfmFolderRowsStayWired() {
         QFETCH(bool, classic);

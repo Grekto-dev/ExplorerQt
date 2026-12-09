@@ -465,6 +465,7 @@ private Q_SLOTS:
         rightClick(w, QStringLiteral("a.txt"), [&](QMenu* m) {
             QMenu* sub = find(m, QStringLiteral("Enviar para"))->menu();
             QVERIFY(sub);
+            Q_EMIT sub->aboutToShow();   // the rows are made when the submenu opens (no mount scan per right click)
             QStringList labels;
             for(QAction* a : sub->actions()) labels << plain(a->text());
             // reference order: Desktop (create shortcut), [mail, bluetooth: omitted], Documents, Compressed folder, volumes
@@ -494,6 +495,7 @@ private Q_SLOTS:
         rightClick(w, QStringLiteral("a.txt"), [](QMenu* m) {
             auto* sub = find(m, QStringLiteral("Enviar para"))->menu();
             QVERIFY(sub);
+            Q_EMIT sub->aboutToShow();   // the rows are made when the submenu opens
             QStringList labels;
             for(QAction* a : sub->actions()) labels << a->text();
             QVERIFY(labels.contains(QStringLiteral("Documentos")));

@@ -157,6 +157,8 @@ private:
     bool done_ = false;
 };
 
+int g_mountScans = 0;   // mount tables read by Send to (the cost test: none per right click, one per opening of the submenu)
+
 // Order and labels of the Windows "Enviar para" submenu (measured: dark-folder-hover-sendto.png): Desktop (criar atalho),
 // [Mail recipient, Bluetooth device: omitted], Documents, Compressed folder, drives. Bookmarks (our addition) come last.
 void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, const Fm::FileInfoList& files, bool compress) {
@@ -196,6 +198,8 @@ void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, c
         sub->insertAction(before, a);
     }
     // Mounted removable/network volumes (reference: "unidade de rede"/CD): real mount points under /media, /run/media, /mnt.
+    // QStorageInfo::mountedVolumes() calls statfs() on EVERY mount, network shares included: done only when the submenu opens (see buildSendTo).
+    ++g_mountScans;
     for(const QStorageInfo& v : QStorageInfo::mountedVolumes()) {
         const QString root = v.rootPath();
         if(!v.isValid() || !v.isReady() || v.isReadOnly()) continue;
@@ -1187,7 +1191,11 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     QAction* sendTo = nullptr;
     bool compressMoved = false;
     if(!trash && allNative) {
-        if(QMenu* sub = buildSendTo(menu, files, &compressMoved, modern != nullptr)) {
+        // Lazy in both layouts: the rows (a statfs() of every mount, a network share is a round trip on the GUI thread) are made when the
+        // submenu opens. The classic menu keeps its rule (entry only with a destination): when the cheap check finds none, build it now.
+        QMenu* sub = buildSendTo(menu, files, &compressMoved, true);
+        if(!sub && !modern) sub = buildSendTo(menu, files, &compressMoved, false);
+        if(sub) {
             sendTo = new QAction(QObject::tr("En&viar para"), menu);
             sendTo->setObjectName(QStringLiteral("explorerClassicSendTo"));
             sendTo->setMenu(sub);
@@ -1462,7 +1470,7 @@ int lazyMenusPending(QMenu* menu) {
     return n;
 }
 
-CostCounters costCounters() { return {g_iconMisses, g_editorLookups, ExplorerWallpaper::capabilityComputations()}; }
+CostCounters costCounters() { return {g_iconMisses, g_editorLookups, ExplorerWallpaper::capabilityComputations(), g_mountScans}; }
 
 }  // namespace ExplorerContextMenu
 }  // namespace PCManFM
