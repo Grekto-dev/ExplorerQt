@@ -18,6 +18,7 @@
 */
 
 
+#include "explorerpopupmotion.h"
 #include "application.h"
 #include "explorerappicon.h"
 #include "explorerlanguage.h"
@@ -122,6 +123,12 @@ protected:
 };
 }   // namespace
 
+void ProxyStyle::polish(QWidget* widget) {
+    QProxyStyle::polish(widget);
+    // QToolTip's label (QTipLabel, private) is polished once when Qt creates it: the cheapest place to find it without a global filter.
+    if(widget && widget->windowType() == Qt::ToolTip && widget->inherits("QTipLabel")) ExplorerPopupMotion::attach(widget, ExplorerPopupMotion::Kind::ToolTip);
+}
+
 int ProxyStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget, QStyleHintReturn* returnData) const {
     // w28 (UBSan F4): the style is also used under a plain QApplication (tests): qApp is not always an Application
     Application* app = qobject_cast<Application*>(qApp);
@@ -134,6 +141,9 @@ int ProxyStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWid
         }
         // follow the style
         return QCommonStyle::styleHint(hint,option,widget,returnData);
+    }
+    if(hint == QStyle::SH_Menu_SubMenuPopupDelay) {
+        return ExplorerAnimationPolicy::kSubmenuDelayMs;   // MenuShowDelay of the reference VM (400 ms)
     }
     if(hint == QStyle::SH_ToolTip_WakeUpDelay) {
         return ExplorerTransient::kTipWakeUpDelayMs; // M-F/2-tooltips: tips appear after ~0.8-1.05 s (was 0.5 s, partB)

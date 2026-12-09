@@ -31,6 +31,8 @@ set(pcmanfm_CORE_SRCS
     explorerwindowsicondownload.cpp
     explorerwindowsicondownload.h
     exploreranimation.cpp
+    exploreranimationpolicy.cpp
+    explorerpopupmotion.cpp
     explorerstyle_nav.cpp
     explorertransient.cpp
     explorertransient.h

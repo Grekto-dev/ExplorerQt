@@ -10,6 +10,7 @@
 #include "explorermenustore.h"
 #include "explorerimagerotate.h"
 #include "explorerwallpaper.h"
+#include "explorerpopupmotion.h"
 #include <QElapsedTimer>
 #include <QCursor>
 #include <memory>
@@ -425,6 +426,7 @@ class MnemonicStyle final : public QProxyStyle {
 public:
     int styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget, QStyleHintReturn* result) const override {
         if(hint == SH_UnderlineShortcut && !(widget && widget->property("explorerShowMnemonics").toBool())) return 0;
+        if(hint == SH_Menu_SubMenuPopupDelay) return ExplorerAnimationPolicy::kSubmenuDelayMs;   // MenuShowDelay of the reference
         return QProxyStyle::styleHint(hint, option, widget, result);
     }
 };
@@ -557,7 +559,10 @@ public:
         menu->installEventFilter(this);
         // aboutToShow runs inside popup(), before the popup window is mapped: mapping the shadow first stacks it underneath.
         connect(menu, &QMenu::aboutToShow, this, [this] {
-            if(!shadow_) shadow_ = new MenuShadow(menu_);
+            if(!shadow_) {
+                shadow_ = new MenuShadow(menu_);
+                menu_->setProperty("explorerPopupCompanion", QVariant::fromValue<QObject*>(shadow_.data()));   // the shadow fades with the menu
+            }
             shadow_->setGeometry(QRect(menu_->pos(), QSize(1, 1)));
             shadow_->show();
         });
@@ -645,6 +650,7 @@ void adoptMenu(QMenu* root, QMenu* m) {
         });
         if(auto* style = sharedChild<MnemonicStyle>(root)) m->setStyle(style);
         if(auto* reveal = sharedChild<MnemonicReveal>(root)) m->installEventFilter(reveal);
+        ExplorerPopupMotion::attach(m, ExplorerPopupMotion::Kind::ContextMenu);   // the root fades in; its cascades fade as submenus
     }
     adoptSubmenus(root, m);
 }
@@ -783,6 +789,7 @@ class ModernMenuStyle final : public QProxyStyle {
 public:
     int styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget, QStyleHintReturn* result) const override {
         if(hint == SH_UnderlineShortcut && !(widget && widget->property("explorerShowMnemonics").toBool())) return 0;
+        if(hint == SH_Menu_SubMenuPopupDelay) return ExplorerAnimationPolicy::kSubmenuDelayMs;   // MenuShowDelay of the reference
         return QProxyStyle::styleHint(hint, option, widget, result);
     }
 };
@@ -876,6 +883,7 @@ void useModernStyle(QMenu* menu) {
     auto* style = new ModernMenuStyle;
     style->setParent(menu);   // QMenu does not own a style: it lives and dies with the menu
     menu->setStyle(style);
+    ExplorerPopupMotion::attach(menu, ExplorerPopupMotion::Kind::ContextMenu);
     auto* overlay = new ShortcutOverlay(menu);
     // the menu is as wide as its widest row with a shortcut needs (never narrower than what the rest asks for)
     QObject::connect(menu, &QMenu::aboutToShow, overlay, [menu] { menu->setMinimumWidth(qMax(menu->minimumWidth(), ShortcutOverlay::neededWidth(menu))); });
