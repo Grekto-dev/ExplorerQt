@@ -23,6 +23,7 @@ Feature release: the Windows 11 "New" submenu, fades of menus and tool tips with
 
 ### Changed
 
+- **Tests and origin statistics:** 383 CTest entries (324 in a Release configuration); measured again for this release, 68.9 % of the original PCManFM-Qt lines are still present and 83.8 % of today's application code is new ([ORIGIN.md](docs/ORIGIN.md)).
 - **New application icon:** a yellow folder whose blue handle, with two eyes and a beak, forms a penguin's face, in the menu entry, launcher, taskbar, window, About page, the file dialog (`explorerqt --file-dialog` and the portal) and at the top of the README. The packages install the owner's file byte for byte, including its C2PA content credentials (they record that the file was produced with Claude, by Anthropic, at the owner's request). QtSvg 6.8 does not draw clip paths, so the program compiles in a copy whose clip is flattened into plain shapes (`tools/icons/derive_app_icon_qt.py`, checked by the `app-icon-derived` test); librsvg draws both files alike. `install-user.sh` recognises the new icon by its sha256 on reinstall and `--uninstall`, as well as the two earlier icons.
 - **The New menu of libfm-qt is no longer shown;** its "Blank File" row is replaced by Text Document.
 - **The file-transfer window no longer fades in by itself:** windows are animated by the window manager only.

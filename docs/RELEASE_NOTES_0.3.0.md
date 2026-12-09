@@ -39,6 +39,11 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 - **Custom context-menu commands:** a command started from a folder that is not local (Recycle Bin, `sftp://`, This PC) now runs in the home folder, not in the folder the application was started from; a folder whose name is not valid UTF-8 gets the right message ("The folder name is not valid UTF-8 and cannot be passed to the command safely.") instead of "does not exist"; a command started without "Wait for it to finish and show failures" gets `/dev/null` as its input instead of the file manager's own; and the context-menu editor no longer drops a trailing empty argument or the trailing space of a working folder of an imported command when another field is edited. These were in the 0.2.5 code; earlier versions were not checked.
 - **New from a template** no longer gives the file its extension twice (`New Note.txt`, not `New Note.txt.txt`, for a template `Note.txt`). Found in 0.2.5.
 
+### Tests and origin
+
+- **383 CTest entries** (324 in a Release configuration, which does not compile the test hooks), six more than 0.2.5 (377 and 319): `popupanim-policy` and `popupanim-widgets` (the fades), `fd-filter-label` (the file types of the Open / Save dialog), `menu-config-commands` (custom commands run as real processes), `app-icon-derived` (the copy of the icon that QtSvg draws) and, in the Debug configuration only, `newmenu` (the New submenu and the Create Shortcut dialog, which uses a test hook). The Release figure was counted with `ctest -N` in a Release configuration (no test hooks) configured from this source; that tree was configured only, not built. The other new tests are inside existing entries (the icon-view plate in `explorer-hover`, the About page, packaging, public docs).
+- **Origin of the code, measured again:** 68.9 % of the original PCManFM-Qt lines are still present (as at 0.2.5: no original line was removed) and 83.8 % of today's application code (62,291 of 74,373 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+
 ## What to check
 
 - Right-click the background of a folder > New: Folder, Shortcut, Bitmap image, Text Document, Compressed (zipped) Folder. Make a Bitmap image and open it in an image viewer; make a Compressed (zipped) Folder and list it with `unzip -l`; put a file in your templates folder and see it after the separator.
