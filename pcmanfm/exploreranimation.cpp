@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "exploreranimation.h"
 #include "explorertokens.h"
+#include "explorerpopupmotion.h"
 #include <QMenu>
 #include <QWidget>
 #include <QApplication>
@@ -83,6 +84,7 @@ void ExplorerAnimation::styleCommandMenu(QMenu* menu) {
     if(!menu) return;
     menu->setProperty("explorerCommandMenu", true);
     menu->setStyleSheet(commandMenuStyleSheet());
+    ExplorerPopupMotion::attach(menu, ExplorerPopupMotion::Kind::CommandMenu);   // opens and closes with a fade (VM: ~216 / ~204 ms)
 }
 QString ExplorerAnimation::buttonStyleSheet() {
     const auto& c = ExplorerTokens::chrome(darkMode());
@@ -100,7 +102,9 @@ QString ExplorerAnimation::buttonStyleSheet() {
         .arg(QLatin1String(c.cmdHover), QLatin1String(c.cmdPressed), QLatin1String(c.accent), QLatin1String(c.textDisabled));
 }
 void ExplorerAnimation::styleMenu(QMenu* menu) {
-    if(menu) menu->setStyleSheet(menuStyleSheet());
+    if(!menu) return;
+    menu->setStyleSheet(menuStyleSheet());
+    ExplorerPopupMotion::attach(menu, ExplorerPopupMotion::Kind::ContextMenu);   // fades in, closes at once (a cascade fades as a submenu)
 }
 namespace {
 // Address-row button plates, measured on the Windows 11 VM (.state/p8/w32-ref/hover-plates.md, 96 dpi): Back/Forward/Up/Refresh have a 32 x 32

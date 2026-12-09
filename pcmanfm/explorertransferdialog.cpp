@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+#include "exploreranimationpolicy.h"
 #include "explorertransferdialog.h"
 #include "explorerconflictdialog.h"
 #include "explorerspeedgraph.h"
@@ -355,8 +356,10 @@ void ExplorerTransferDialog::showEvent(QShowEvent* e) {
             if(other && other->isVisible()) ++index;
         }
         if(!testAttribute(Qt::WA_Moved)) chrome_->placeInitially(index);
-        // Opening: a short fade (own choice, the cadence of the capture could not resolve the Windows one).
-        const bool still = QGuiApplication::platformName() == QLatin1String("offscreen") || qEnvironmentVariable("EXPLORER_TRANSFER_ANIMATION") == QLatin1String("0");
+        // Opening: the window manager animates the mapping of a top-level window (Cinnamon: map effect on normal windows and dialogs), so the
+        // app adds no fade of its own (docs/fidelity/animations.md: no double animation; with the WM effects off nothing moves).
+        const bool still = !PCManFM::ExplorerAnimationPolicy::appAnimatesTopLevelWindows() || QGuiApplication::platformName() == QLatin1String("offscreen")
+                           || qEnvironmentVariable("EXPLORER_TRANSFER_ANIMATION") == QLatin1String("0");
         if(!still) {
             setWindowOpacity(0.0);
             auto* fade = new QPropertyAnimation(this, "windowOpacity", this);

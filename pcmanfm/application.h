@@ -58,6 +58,8 @@ public:
     explicit ProxyStyle(QStyle* base) : QProxyStyle(base) {}   // tests: a base style that asks for button icons
     virtual ~ProxyStyle() {}
     virtual int styleHint(StyleHint hint, const QStyleOption* option = nullptr, const QWidget* widget = nullptr, QStyleHintReturn* returnData = nullptr) const;
+    using QProxyStyle::polish;
+    void polish(QWidget* widget) override;   // Qt's tool tip label joins the popup fades (explorerpopupmotion.h)
 };
 
 class Application : public QApplication {

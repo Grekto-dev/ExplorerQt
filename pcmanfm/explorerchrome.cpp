@@ -7,6 +7,7 @@
 #include "explorerappicon.h"
 #include "explorericons.h"
 #include "explorerfolderoptions.h"
+#include "explorerpopupmotion.h"
 #include "exploreranimation.h"
 #include "explorerchrome.h"
 #include "explorercontextmenu.h"
@@ -698,6 +699,7 @@ public:
         setObjectName(QStringLiteral("explorerMoreMenu"));
         setMinimumWidth(190);
         applyStyle();
+        ExplorerPopupMotion::attach(this, ExplorerPopupMotion::Kind::CommandMenu);   // the "..." drop-down is a command-bar flyout too
     }
     void setAnchor(QToolButton* button) { anchor_ = button; }
 
@@ -1552,6 +1554,7 @@ void setupBreadcrumbOverflow(Fm::PathBar* bar, QScrollArea* area, QToolButton* m
     more->setAccessibleName(QObject::tr("Pastas ancestrais ocultas"));
     more->setToolTip(more->accessibleName());
     auto* menu = new QMenu(more);
+    ExplorerPopupMotion::attach(menu, ExplorerPopupMotion::Kind::Flyout);   // the hidden-ancestors flyout of the address bar
     // Each opening snapshots which ancestors are clipped. Dismiss that
     // snapshot if the viewport changes or the anchor is hidden (e.g. editing).
     auto* popup = new BreadcrumbPopupInvalidator(menu, area, more);
@@ -2143,6 +2146,7 @@ void MainWindow::setupExplorerChrome() {
     };
     auto menuButton = [this](QMenu* menu, const char* name, const QIcon& glyph, const QString& label, int width, bool standardStyle = true, bool iconColumn = true, bool inCommands = true) {
         if(standardStyle) { if(iconColumn) ExplorerAnimation::styleCommandMenu(menu); else ExplorerAnimation::styleMenu(menu); }
+        ExplorerPopupMotion::attach(menu, ExplorerPopupMotion::Kind::CommandMenu);   // every drop-down of the bar fades in and out (VM)
         auto* b = new QToolButton(explorerCommands_); b->setObjectName(QString::fromLatin1(name)); b->setIcon(commandGlyph(glyph));   // wave 19: -15 % glyph
         b->setIconSize(QSize(20,20)); ExplorerAnimation::styleButton(b);
         b->setText(label); b->setAccessibleName(label); b->setToolTip(label); b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon); b->setPopupMode(QToolButton::InstantPopup);
