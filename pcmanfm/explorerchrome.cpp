@@ -17,6 +17,8 @@
 #include "explorerwindowshape.h"
 #include "explorercomputerpage.h"
 #include "explorerejecttarget.h"
+#include "explorernewmenu.h"
+#include <QPointer>
 #include <memory>
 #include <algorithm>
 #include <QFontDatabase>
@@ -2152,6 +2154,13 @@ void MainWindow::setupExplorerChrome() {
     const auto regMenu = [&](CB::Id id, QToolButton* b) { reg(id, b, static_cast<QAction*>(b->property("explorerBarAction").value<QObject*>())); };
     const auto regAction = [&](CB::Id id, QAction* a) { reg(id, qobject_cast<QToolButton*>(explorerCommands_->widgetForAction(a)), a); };
     regMenu(CB::Id::New, menuButton(ui.menuCreateNew,"explorerNew",QIcon(new CommandIcon(CommandGlyph::New)),tr("Novo"),90)); explorerCommandDividers_ << divider();
+    {   // the Windows "Novo" rows (shared with the context menus); "Pasta" / "Documento de Texto" stay the window's actions (shortcuts, slots)
+        QPointer<MainWindow> self(this);
+        const auto view = [self]() -> Fm::FolderView* { TabPage* page = self ? self->currentPage() : nullptr; return page ? page->folderView() : nullptr; };
+        ExplorerNewMenu::install(ui.menuCreateNew, ExplorerNewMenu::Target{view, [view] { Fm::FolderView* v = view(); return v ? v->path() : Fm::FilePath(); },
+                                                                           [self]() -> QWidget* { return self.data(); }},
+                                 ui.actionNewFolder, ui.actionNewBlankFile);
+    }
     command(ui.actionCut,"explorerCut","cut",tr("Recortar")); command(ui.actionCopy,"explorerCopy","copy",tr("Copiar")); command(ui.actionPaste,"explorerPaste","paste",tr("Colar"));
     command(ui.actionRename,"explorerRename","rename",tr("Renomear"));
     regAction(CB::Id::Cut, ui.actionCut); regAction(CB::Id::Copy, ui.actionCopy); regAction(CB::Id::Paste, ui.actionPaste); regAction(CB::Id::Rename, ui.actionRename);

@@ -105,6 +105,29 @@ QString defaultFolderName(int n) { return numberedName(Tx::tr("Nova pasta"), QSt
 
 QString defaultTextFileName(int n) { return numberedName(Tx::tr("Novo(a) Documento de Texto"), QStringLiteral(".txt"), n); }
 
+QString defaultBitmapFileName(int n) { return numberedName(Tx::tr("Novo(a) Imagem de bitmap"), QStringLiteral(".bmp"), n); }
+
+QString defaultZipFileName(int n) { return numberedName(Tx::tr("Novo(a) Pasta compactada"), QStringLiteral(".zip"), n); }
+
+QString templateBaseName(const QString& displayName) { return Tx::tr("Novo(a) %1").arg(displayName); }   // INFERRED: Windows names every template "Novo(a) <tipo>"
+
+QByteArray newBitmapBytes() {
+    // 1 x 1 white pixel, 24 bits, BI_RGB: 14-byte file header + 40-byte BITMAPINFOHEADER + one row padded to 4 bytes = 58 bytes.
+    // Windows writes 0 bytes here; image viewers on Linux refuse an empty .bmp, so the new file is the smallest valid one.
+    static const unsigned char bytes[] = {
+        'B', 'M', 58, 0, 0, 0, 0, 0, 0, 0, 54, 0, 0, 0,
+        40, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0x13, 0x0b, 0, 0, 0x13, 0x0b, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0xff, 0xff, 0xff, 0};
+    return QByteArray(reinterpret_cast<const char*>(bytes), int(sizeof bytes));
+}
+
+QByteArray newZipBytes() {
+    // An empty ZIP archive: only the 22-byte End Of Central Directory record (what Windows writes for a new compressed folder).
+    QByteArray out("PK\x05\x06", 4);
+    out.append(18, '\0');
+    return out;
+}
+
 QString extensionOf(const QString& name) {
     const int i = name.lastIndexOf(QLatin1Char('.'));
     if(i <= 0 || i == name.size() - 1) return QString();   // none, a dotfile, or a trailing dot
@@ -198,6 +221,14 @@ OpResult createEntry(CreateKind kind, const Fm::FilePath& dir, QString baseName,
         if(baseName.isEmpty()) baseName = Tx::tr("Novo(a) Documento de Texto");
         if(extension.isEmpty()) extension = QStringLiteral(".txt");
     }
+    if(kind == CreateKind::Bitmap) {
+        if(baseName.isEmpty()) baseName = Tx::tr("Novo(a) Imagem de bitmap");
+        if(extension.isEmpty()) extension = QStringLiteral(".bmp");
+    }
+    if(kind == CreateKind::ZipFolder) {
+        if(baseName.isEmpty()) baseName = Tx::tr("Novo(a) Pasta compactada");
+        if(extension.isEmpty()) extension = QStringLiteral(".zip");
+    }
     if(!dir) { r.outcome = Outcome::Other; return r; }
     for(int n = 1; n < 10000; ++n) {
         const QByteArray name = numberedName(baseName, extension, n).toUtf8();
@@ -214,10 +245,21 @@ OpResult createEntry(CreateKind kind, const Fm::FilePath& dir, QString baseName,
             ok = g_file_make_directory(child.gfile().get(), nullptr, &err);
             break;
         case CreateKind::TextFile:
+        case CreateKind::Bitmap:
+        case CreateKind::ZipFolder:
+            // g_file_create = open(O_CREAT | O_EXCL) on a local file: an existing name (a symbolic link too, even a dangling one) fails with
+            // G_IO_ERROR_EXISTS and is never followed nor overwritten; the mode is 0666 minus the umask.
             if(GFileOutputStream* stream = g_file_create(child.gfile().get(), G_FILE_CREATE_NONE, nullptr, &err)) {
-                g_output_stream_close(G_OUTPUT_STREAM(stream), nullptr, nullptr);
+                const QByteArray bytes = kind == CreateKind::Bitmap ? newBitmapBytes() : kind == CreateKind::ZipFolder ? newZipBytes() : QByteArray();
+                gsize written = 0;
+                ok = bytes.isEmpty() || g_output_stream_write_all(G_OUTPUT_STREAM(stream), bytes.constData(), gsize(bytes.size()), &written, nullptr, &err);
+                if(!g_output_stream_close(G_OUTPUT_STREAM(stream), nullptr, ok ? &err : nullptr)) ok = false;
                 g_object_unref(stream);
-                ok = true;
+                if(!ok) {   // a half-written file of ours (disk full...): take it away, report the error
+                    g_file_delete(child.gfile().get(), nullptr, nullptr);
+                    if(!err) { r.outcome = Outcome::Other; return r; }
+                    return fromGError(err);
+                }
             }
             break;
         case CreateKind::FromTemplate:
@@ -1237,41 +1279,6 @@ bool createAndEdit(Fm::FolderView* view, CreateKind kind, const Fm::FilePath& di
         }
         if(view && view->path() == dir) editWhenListed(view, r.path);
         return true;
-    }
-}
-
-void rewireCreateNewMenu(Fm::FolderMenu* menu, Fm::FolderView* view) {
-    if(!menu || !view || !menu->createAction()) return;
-    auto* cnm = qobject_cast<Fm::CreateNewMenu*>(menu->createAction()->menu());
-    if(!cnm) return;
-    QPointer<Fm::FolderView> v(view);
-    const Fm::FilePath dir = view->path();
-    const QList<QAction*> actions = cnm->actions();
-    int index = 0;
-    for(QAction* action : actions) {
-        if(action->isSeparator()) continue;
-        QObject::disconnect(action, &QAction::triggered, cnm, nullptr);   // libfm's: a modal name dialog
-        if(index == 0) {
-            QObject::connect(action, &QAction::triggered, cnm, [v, dir] { createAndEdit(v, CreateKind::Folder, dir); });
-        }
-        else if(index == 1) {
-            QObject::connect(action, &QAction::triggered, cnm, [v, dir] { createAndEdit(v, CreateKind::TextFile, dir); });
-        }
-        else {
-            const QString text = action->text();
-            std::shared_ptr<const Fm::TemplateItem> found;
-            Fm::Templates::globalInstance()->forEachItem([&](const std::shared_ptr<const Fm::TemplateItem>& item) {
-                if(!found && QStringLiteral("%1 (%2)").arg(item->displayName(), QString::fromUtf8(item->mimeType()->desc())) == text) found = item;
-            });
-            if(found) {
-                const QString fileName = QString::fromStdString(found->name());
-                const QString ext = extensionOf(fileName);
-                const QString base = Tx::tr("Novo(a) %1").arg(found->displayName());   // INFERRED: Windows names every template "Novo(a) <tipo>"
-                const Fm::FilePath src = found->filePath();
-                QObject::connect(action, &QAction::triggered, cnm, [v, dir, base, ext, src] { createAndEdit(v, CreateKind::FromTemplate, dir, base, ext, src); });
-            }
-        }
-        ++index;
     }
 }
 

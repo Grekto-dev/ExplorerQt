@@ -73,6 +73,8 @@ set(pcmanfm_CORE_SRCS
     explorerdragdrop.cpp
     explorerdragdrop.h
     explorerrenameprompts.cpp
+    explorernewmenu.cpp
+    explorernewmenu.h
     explorerneterrors.cpp
     explorerneterrors.h
     explorerconflictdialog.cpp

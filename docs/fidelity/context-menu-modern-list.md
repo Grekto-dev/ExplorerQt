@@ -37,7 +37,7 @@ Mostrar mais opções`.
 | Exibir | Ícones extra grandes (Ctrl+Shift+1), Ícones grandes (+2), Ícones médios (+3), Ícones pequenos (+4), Lista (+5), Detalhes (+6) ●, Blocos (+7), Conteúdo (+8); icons on every row, ● in the column left of the icon |
 | Classificar por | Nome ●, Data da modificação, Tipo, Tamanho --- Ordem Crescente ●, Ordem Decrescente (no icons) |
 | Agrupar por | Nome, Data da modificação, Tipo, Tamanho --- Ordem Crescente / Decrescente (**disabled** while not grouped) --- Mais... |
-| Novo | Pasta, Atalho, Imagem de bitmap, Documento de Texto, Pasta compactada (icon each) |
+| Novo | Pasta, Atalho, Imagem de bitmap, Documento de Texto, Pasta compactada (icon each); ExplorerQt: [new-menu.md](new-menu.md) |
 | Compactar para... | Arquivo ZIP, Arquivo 7z, Arquivo TAR, Opções adicionais |
 | Abrir com (.jpg) | Ferramenta de Captura, Paint, Visualizador de Fotos, Procurar na Microsoft Store, Escolher outro aplicativo (no icon on the last row) |
 | Compartilhar com | Vincular ao Celular, Paint, Ferramenta de Captura, Copilot, Mais opções |

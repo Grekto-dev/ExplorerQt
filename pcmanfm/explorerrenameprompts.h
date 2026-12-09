@@ -49,6 +49,11 @@ enum class NameProblem { None, Empty, Dots, Separator, Nul, TooLong };
 NameProblem nameProblem(const QByteArray& name);
 
 QString defaultFolderName(int n = 1);              // "Nova pasta", "Nova pasta (2)" ... (translated)
+QString defaultBitmapFileName(int n = 1);          // "Novo(a) Imagem de bitmap.bmp" ... (translated)
+QString defaultZipFileName(int n = 1);             // "Novo(a) Pasta compactada.zip" ... (translated)
+QString templateBaseName(const QString& displayName);   // "Novo(a) <template name>" (translated)
+QByteArray newBitmapBytes();                       // content of a new bitmap image: the smallest valid BMP (1x1 white, 24 bits, 58 bytes)
+QByteArray newZipBytes();                          // content of a new compressed folder: an empty ZIP (End Of Central Directory, 22 bytes)
 QString defaultTextFileName(int n = 1);            // "Novo(a) Documento de Texto.txt", "Novo(a) Documento de Texto (2).txt"
 QString numberedName(const QString& base, const QString& extension, int n);   // n < 2: base+ext; else "base (n)ext"
 QString extensionOf(const QString& name);          // ".txt"; empty when there is none or the name is a dotfile (".bashrc")
@@ -75,7 +80,7 @@ struct OpResult {
     bool ok() const { return outcome == Outcome::Ok; }
 };
 
-enum class CreateKind { Folder, TextFile, FromTemplate };
+enum class CreateKind { Folder, TextFile, FromTemplate, Bitmap, ZipFolder };   // Bitmap: 1x1 white BMP; ZipFolder: empty ZIP (22 bytes)
 // Creates `dir/<default name>` for the first free number (atomically: mkdir / O_EXCL / copy without overwrite).
 // For FromTemplate `templ` is the template file and `baseName`/`extension` the default name; for the other kinds they are filled in.
 OpResult createEntry(CreateKind kind, const Fm::FilePath& dir, QString baseName = QString(), QString extension = QString(),
@@ -217,7 +222,5 @@ bool createAndEdit(Fm::FolderView* view, CreateKind kind, const Fm::FilePath& di
                    const QString& extension = QString(), const Fm::FilePath& templ = Fm::FilePath());
 // Selects `path` in the list and opens its editor as soon as the model has it (immediately when it already does; gives up after 4 s).
 void editWhenListed(Fm::FolderView* view, const Fm::FilePath& path);
-// The "Novo" submenu libfm builds in the folder context menu: its actions create inline too.
-void rewireCreateNewMenu(Fm::FolderMenu* menu, Fm::FolderView* view);
 
 }  // namespace ExplorerRename
