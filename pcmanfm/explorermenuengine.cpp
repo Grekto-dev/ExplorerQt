@@ -221,6 +221,7 @@ void run(const EMC::Command& command, const EMC::Context& ctx, const QString& la
     proc.setProgram(program);
     proc.setArguments(inv.args);
     if(!inv.workDir.isEmpty()) proc.setWorkingDirectory(inv.workDir);
+    proc.setStandardInputFile(QProcess::nullDevice());   // like a waited command: never the application's own input (a terminal or a pipe)
     qint64 pid = 0;
     if(!proc.startDetached(&pid)) report(parent, title, tr("Não foi possível iniciar: %1").arg(proc.errorString()));
 }
