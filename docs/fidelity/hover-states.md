@@ -108,7 +108,7 @@ Source: `2-tooltips`, `3-caixas-selecao`, `4-hover-placa` (Windows 11 pt-BR VM, 
 
 | Measurement | Windows | App now | Test |
 |---|---|---|---|
-| Medium icons plate, width | 74 px | **74 px**, centred on the icon (libfm's cell is 88 px; before, the plate was the whole cell) | `mediumPlateIsTheMeasuredSize` (width, pixels of the plate's border, no label ink below it) |
+| Medium icons plate, width | 74 px | **74 px**, centred on the icon (libfm's cell is 88 px; before, the plate was the whole cell). It is wider than 74 px **only when a word of the name does not fit in 74 px** (libfm wraps the label at its 88 px cell, Explorer at the plate): then the plate is the label's selection rectangle (line + 2 px each side), so that it covers the whole label (accepted divergence, see "The plate covers the whole label" below) | `mediumPlateIsTheMeasuredSize` (width, pixels of the plate's border, no label ink below it; `zzarquivogrande.txt`, one 75 px word, widens it) |
 | Medium icons plate, height | 68 (1 line) / 83 (2 lines), +15 px per line | **71 / 87: DIVERGENCE accepted.** libfm's `FolderItemDelegate` puts the label 3–4 px lower (ink of the 1st line from +57 to +68; in Windows from +53 to +64) and 68 px would clip the descenders. Only a patch in libfm or a delegate of our own aligns it | same (pins 71/87) |
 | Plate without fade | no intermediate step (< 30 ms) | no fade | — |
 | Tip: lines and order | full folder: Data da criação / Tamanho / Pastas / Arquivos (Date created / Size / Folders / Files); empty folder: Data da criação / Pasta vazia; file: Tipo / Tamanho / Data de modificação; image: Tipo de item / Dimensões / Tamanho | equal (the full folder is new) | `infoTipListsTheFolderContents`, `infoTipTextMatchesTheVm`, `infoTipIsTranslated` |
@@ -120,6 +120,21 @@ Source: `2-tooltips`, `3-caixas-selecao`, `4-hover-placa` (Windows 11 pt-BR VM, 
 | Tip: delay | 0.80–1.05 s | Qt's 700 ms, **not changed** (decided by the viewport's `style()`, outside the content's local style) | — |
 | Preference "no item tip" | — | still applies | `noItemTooltipSettingSuppressesTheTip` |
 | **Checkboxes** | 13×13, border `#626262`, radius 3, fill `#F3F3F3` (hover `#EAEAEA`), checked `#005FB8` (hover `#196EBF`) with a white tick; Details: (+4, +6) from the plate, icon at +19; Medium icons: (+4, +2) from the plate; only on hover or checked; "select all" box 13×13 always visible in the header | **NOT IMPLEMENTED.** The app does not have the option "Itens com caixas de seleção" (neither in View > Show nor in Folder Options). Without the option, the checkbox-free hover, the Windows default, already matches. Implementing it requires deciding to offer the option and wiring it in `mainwindow.cpp` / Folder Options (outside this wave) | — |
+
+### The plate covers the whole label (0.3.0 cycle)
+The plate of an icon-mode item (hover, selection, focus) is as tall as the label libfm's `FolderItemDelegate::drawText` really draws: `explorerCellPlateRect` lays the label out the same way (item font, italic for hidden files, word-boundary-or-anywhere wrap, the delegate's line width, leading, the lines that fit under the icon, the elided last line). Before, a wrap-anywhere box capped at 3 lines left the third line of `Gravando 2026-12-09 085902.mp4` below the plate. In **Medium icons** the plate keeps the measured 74 px and only grows wider when a word of the name does not fit in 74 px (libfm wraps at its 88 px cell, Explorer at the plate); it then takes the width of the label's selection rectangle (decision accepted by the coordinator: the plate must cover all of the text).
+
+Cost: that layout doubled the CPU of plates. The laid-out label size is cached (`explorercontent.cpp`, a 2048-entry LRU keyed by the label text and the layout context: view font, item font, line width, room under the icon, logical DPI, device pixel ratio), so a font, DPR, mode or icon-size change and a rename look up other keys; nothing runs on a timer and the cache never holds more than 2048 labels (50 000 names: 2048 entries, about 0.27 MB of heap). `benchPlates2000` (manual, `P10_PLATE_BENCH=1`, `taskset -c 0`, Debug, 2 000 selected items, CPU time of the thread, best of 5, three runs):
+
+| Build | Repaint with every visible plate | 7 700 pointer positions |
+|---|---|---|
+| before the exact layout (`ec5333cc^`) | 1.68–1.72 ms | 13.6–14.3 ms |
+| exact layout, no cache (`ec5333cc`) | 2.60–2.80 ms | 28.5–29.1 ms |
+| exact layout + cache | 0.78–0.80 ms | 1.46–1.51 ms |
+
+The bench repeats the same labels, so it measures cache hits; a label seen for the first time (scrolling, a new folder) costs one layout, as before.
+
+Tests: `plateCoversTheWholeLabel` (label ink inside the painted plate, xl/l/m, light/dark, thumbnails on/off, DPR 1/1.5/2), `mediumPlateIsTheMeasuredSize`, and `plateCacheNeverServesAStaleLabel` (cached plate = freshly laid-out plate after a view-font change, a rename, an item font, Medium icons and the font back, at DPR 1/1.5/2; cache bounded with 50 000 names). Mutations that leave the fonts, the text or the line width/height out of the key each fail it.
 
 ### Hover/selection checked by eye (offscreen captures, light/dark, DPR 1 and 2)
 `W17H_CAPTURE_DIR=<dir> tst_hover captureStates` saves, per mode and theme, "hover on an unselected item with two selected" and "hover on a selected one" (and the tips in Details). Checked by eye: Extra large, large, medium, small icons, List and Details, light and dark, DPR 1 and 2: plate over icon + label (whole row in Details), the three selection looks (current, non-current, under the pointer) with the measured border and colour, no clipped label, no ghost plate. DPR 1.5 only by the pixel tests. **Tiles and Content do not exist in the app** (libfm-qt without those layouts): not covered.
