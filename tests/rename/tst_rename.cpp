@@ -5,6 +5,7 @@
 #include "application.h"
 #include "explorermessagebox.h"
 #include "explorerrenameprompts.h"
+#include "explorernewmenu.h"
 #include "mainwindow.h"
 #include "tabpage.h"
 #include "view.h"
@@ -538,18 +539,19 @@ private Q_SLOTS:
         QTemporaryDir d;
         auto w = open(d.path());
         Fm::FolderMenu menu(w.view);
-        R::rewireCreateNewMenu(&menu, w.view);
+        PCManFM::ExplorerNewMenu::replaceLibfmMenu(menu.createAction(), w.view, w.view->path());
         QVERIFY(menu.createAction() && menu.createAction()->menu());
-        const auto acts = menu.createAction()->menu()->actions();
-        QVERIFY(acts.size() >= 2);
-        acts.at(0)->trigger();      // libfm's "Folder"
+        PCManFM::ExplorerNewMenu::fillNow(menu.createAction()->menu());
+        const auto row = [&](const char* name) { return menu.createAction()->menu()->findChild<QAction*>(QString::fromLatin1(name)); };
+        QVERIFY(row("explorerNewFolder") && row("explorerNewText"));
+        row("explorerNewFolder")->trigger();      // "Pasta"
         QVERIFY(!anyDialogVisible());
         QVERIFY(QFileInfo(d.filePath(QStringLiteral("Nova pasta"))).isDir());
         QWidget* e = nullptr;
         QTRY_VERIFY_WITH_TIMEOUT((e = editorOf(w)) != nullptr, 5000);
         QTest::keyClick(e, Qt::Key_Escape);
         QTRY_VERIFY(!editorOf(w));
-        acts.at(1)->trigger();      // libfm's "Blank File"
+        row("explorerNewText")->trigger();      // "Documento de Texto"
         QVERIFY(QFileInfo(d.filePath(QStringLiteral("Novo(a) Documento de Texto.txt"))).isFile());
         QVERIFY(!anyDialogVisible());
         QTRY_VERIFY_WITH_TIMEOUT((e = editorOf(w)) != nullptr, 5000);

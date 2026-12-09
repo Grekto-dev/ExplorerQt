@@ -1925,3 +1925,31 @@ add('ExplorerFolderOptions', [
     ('Os arquivos de miniaturas em %1 serão apagados. Outros programas usam a mesma pasta: as miniaturas deles também serão apagadas e precisarão ser geradas de novo, o que torna a primeira abertura de cada pasta mais lenta.', 'The thumbnail files in %1 will be deleted. Other programs use the same folder: their thumbnails will be deleted too and have to be generated again, which makes the first opening of each folder slower.'),
     ('Apagar miniaturas', 'Delete thumbnails'),
 ])
+
+# p10 (the Windows 11 "New" submenu: rows, default names, "Create Shortcut" dialog)
+add('ExplorerRenamePrompts', [
+    ('Novo(a) Imagem de bitmap', 'New Bitmap image'),
+    ('Novo(a) Pasta compactada', 'New Compressed (zipped) Folder'),
+])
+add('ExplorerNewMenu', [
+    ('&Pasta', '&Folder'),
+    ('&Atalho', '&Shortcut'),
+    ('Imagem de bitmap', 'Bitmap image'),
+    ('Documento de Texto', 'Text Document'),
+    ('Pasta compactada', 'Compressed (zipped) Folder'),
+    ('Criar Atalho', 'Create Shortcut'),
+    ('Atalhos só podem ser criados em pastas deste computador.', 'Shortcuts can only be created in folders on this computer.'),
+    ('Para qual item você deseja criar um atalho?', 'What item would you like to create a shortcut for?'),
+    ('Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.', 'This wizard helps you to create shortcuts to local or network files or folders.'),
+    ('&Digite o local do item:', '&Type the location of the item:'),
+    ('P&rocurar...', 'B&rowse...'),
+    ('Digite um &nome para este atalho:', 'Type a &name for this shortcut:'),
+    ('&Concluir', '&Finish'),
+    ('Cancelar', 'Cancel'),
+    ('Procurar', 'Browse'),
+    ('Digite o local do item para o qual o atalho vai apontar.', 'Type the location of the item the shortcut will point to.'),
+    ('Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.', 'Internet addresses cannot be used as the target of a shortcut. Type the location of a file or folder on this computer.'),
+    ('Não foi possível encontrar o arquivo "%1". Verifique se o local foi digitado corretamente.', 'The file "%1" could not be found. Make sure the location was typed correctly.'),
+    ('O nome do atalho não é válido. Digite um nome sem "/".', 'The name of the shortcut is not valid. Type a name without "/".'),
+    ('Não foi possível criar o atalho: %1', 'The shortcut could not be created: %1'),
+])

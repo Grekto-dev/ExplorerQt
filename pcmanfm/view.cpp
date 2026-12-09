@@ -30,6 +30,7 @@
 #include "launcher.h"
 #include "explorerchrome.h"
 #include "explorerrenameprompts.h"
+#include "explorernewmenu.h"
 #include "explorerproperties.h"
 #include "explorerfileprompts.h"
 #include "explorericons.h"
@@ -620,6 +621,13 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
         connect(rename, &QAction::triggered, this, [win] { if(win) QMetaObject::invokeMethod(win, "on_actionRename_triggered", Qt::QueuedConnection); });
     }
 
+    // "Novo" of a selection: libfm creates in the selected folder (one folder) or in the current one -- the Windows rows, same rule
+    if(QAction* create = menu->createAction()) {
+        const auto& files = menu->files();
+        const Fm::FilePath dir = files.size() == 1 && files.front()->isDir() ? files.front()->path() : path();
+        ExplorerNewMenu::replaceLibfmMenu(create, this, dir);
+    }
+
     // add some more menu items for dirs
     bool all_native = true;
     bool all_directory = true;
@@ -732,7 +740,7 @@ void View::showClassicMenu(const Fm::FileInfoList& files, const QPoint& globalPo
 void View::prepareFolderMenu(Fm::FolderMenu* menu) {
     ExplorerFilePrompts::interceptFolderMenu(menu, path(), window());   // the "Empty Trash" entry of the Recycle Bin asks with the app's box
     ExplorerContextMenu::relabelFolderMenu(menu);   // libfm's English / own-catalogue labels -> the Windows wording of the language
-    ExplorerRename::rewireCreateNewMenu(menu, this);   // L3: "Novo" creates at once and edits the name in the list
+    ExplorerNewMenu::replaceLibfmMenu(menu->createAction(), this, path());   // the Windows "Novo" rows; each creates at once and edits the name in the list
     auto folder = folderInfo();
     explorerInterceptProperties(menu, folder, window());
     QAction* terminalAction = nullptr;

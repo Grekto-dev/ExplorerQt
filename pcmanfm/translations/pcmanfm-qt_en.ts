@@ -1596,6 +1596,14 @@ Do you still want to merge this folder</translation>
         <source>Os itens já renomeados continuam com o novo nome.</source>
         <translation>Items that were already renamed keep their new names.</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>New Bitmap image</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>New Compressed (zipped) Folder</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -9919,6 +9927,89 @@ Do you want to replace it?</translation>
     <message>
         <source>Não foi possível gravar %1.</source>
         <translation>Could not write %1.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Folder</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Text Document</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Shortcut</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitmap image</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Compressed (zipped) Folder</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Create Shortcut</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Shortcuts can only be created in folders on this computer.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>What item would you like to create a shortcut for?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>This wizard helps you to create shortcuts to local or network files or folders.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Type the location of the item:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>B&amp;rowse...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Type a &amp;name for this shortcut:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Finish</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Browse</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Type the location of the item the shortcut will point to.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internet addresses cannot be used as the target of a shortcut. Type the location of a file or folder on this computer.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>The file &quot;%1&quot; could not be found. Make sure the location was typed correctly.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>The name of the shortcut is not valid. Type a name without &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>The shortcut could not be created: %1</translation>
     </message>
 </context>
 </TS>

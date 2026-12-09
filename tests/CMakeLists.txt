@@ -209,6 +209,7 @@ add_test(NAME public-docs COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_D
 add_subdirectory(options)
 add_subdirectory(dnd)
 add_subdirectory(ctxmenu)
+add_subdirectory(newmenu)
 add_subdirectory(ctxmenucfg)
 add_subdirectory(bars)
 add_subdirectory(statusinfo)
