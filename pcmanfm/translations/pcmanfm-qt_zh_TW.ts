@@ -4033,6 +4033,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>確定</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>新增點陣圖影像</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>新增壓縮的 (zipped) 資料夾</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8528,6 +8536,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>無法讀取或寫入先前預設值的記錄（%1）。未變更任何項目。</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>資料夾(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>捷徑(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>點陣圖影像</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>文字文件</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>壓縮的 (zipped) 資料夾</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>建立捷徑</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>只能在這部電腦的資料夾中建立捷徑。</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>您要為哪個項目建立捷徑?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>這個精靈可協助您建立本機或網路檔案、資料夾的捷徑。</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>輸入項目的位置(&amp;T):</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>瀏覽(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>輸入這個捷徑的名稱(&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>完成(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>瀏覽</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>輸入捷徑要指向的項目位置。</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>網際網路位址不能當做捷徑的目標。請輸入這部電腦上檔案或資料夾的位置。</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>找不到檔案 &quot;%1&quot;。請確認位置是否輸入正確。</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>捷徑名稱無效。請輸入不含 &quot;/&quot; 的名稱。</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>無法建立捷徑: %1</translation>
     </message>
 </context>
 </TS>

@@ -4037,6 +4037,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Νέα εικόνα bitmap</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Νέος συμπιεσμένος (zipped) φάκελος</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8532,6 +8540,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Δεν ήταν δυνατή η ανάγνωση ή εγγραφή της εγγραφής για την προηγούμενη προεπιλογή (%1). Δεν άλλαξε τίποτα.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Φάκελος</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Συντόμευση</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Εικόνα bitmap</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Έγγραφο κειμένου</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Συμπιεσμένος (zipped) φάκελος</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Δημιουργία συντόμευσης</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Συντομεύσεις μπορούν να δημιουργηθούν μόνο σε φακέλους αυτού του υπολογιστή.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Για ποιο στοιχείο θέλετε να δημιουργήσετε συντόμευση;</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Αυτός ο οδηγός σάς βοηθά να δημιουργήσετε συντομεύσεις σε τοπικά ή δικτυακά αρχεία ή φακέλους.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Πληκτρολογήστε τη θέση του στοιχείου:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>Ανα&amp;ζήτηση...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Πληκτρολογήστε ένα ό&amp;νομα για αυτήν τη συντόμευση:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Τέλος</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Άκυρο</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Αναζήτηση</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Πληκτρολογήστε τη θέση του στοιχείου στο οποίο θα παραπέμπει η συντόμευση.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Οι διευθύνσεις Internet δεν μπορούν να χρησιμοποιηθούν ως προορισμός συντόμευσης. Πληκτρολογήστε τη θέση ενός αρχείου ή φακέλου αυτού του υπολογιστή.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Δεν ήταν δυνατή η εύρεση του αρχείου &quot;%1&quot;. Βεβαιωθείτε ότι η θέση πληκτρολογήθηκε σωστά.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Το όνομα της συντόμευσης δεν είναι έγκυρο. Πληκτρολογήστε ένα όνομα χωρίς &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Δεν ήταν δυνατή η δημιουργία της συντόμευσης: %1</translation>
     </message>
 </context>
 </TS>

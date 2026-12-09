@@ -4016,6 +4016,14 @@ Ali želite vseeno združiti to mapo</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Nova bitna slika</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Nova stisnjena (zip) mapa</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8511,6 +8519,89 @@ Ali ga želite zamenjati?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Zapisa prejšnjega privzetega (%1) ni bilo mogoče prebrati ali zapisati. Nič ni bilo spremenjeno.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mapa</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Bližnjica</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitna slika</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Besedilni dokument</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Stisnjena (zip) mapa</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Ustvari bližnjico</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Bližnjice je mogoče ustvariti samo v mapah tega računalnika.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Za kateri element želite ustvariti bližnjico?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Ta čarovnik vam pomaga ustvariti bližnjice do lokalnih ali omrežnih datotek ali map.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Vnesite mesto elementa:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Prebrskaj...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Vnesite &amp;ime te bližnjice:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Dokončaj</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Prebrskaj</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Vnesite mesto elementa, na katerega bo kazala bližnjica.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internetnih naslovov ni mogoče uporabiti kot cilj bližnjice. Vnesite mesto datoteke ali mape v tem računalniku.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Datoteke &quot;%1&quot; ni mogoče najti. Preverite, ali ste mesto pravilno vnesli.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Ime bližnjice ni veljavno. Vnesite ime brez &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Bližnjice ni bilo mogoče ustvariti: %1</translation>
     </message>
 </context>
 </TS>

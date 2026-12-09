@@ -4048,6 +4048,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>صورة نقطية جديدة</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>مجلد مضغوط جديد</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8543,6 +8551,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>تعذرت قراءة أو كتابة سجل الافتراضي السابق (%1). لم يتغير شيء.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;مجلد</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>ا&amp;ختصار</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>صورة نقطية</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>مستند نصي</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>مجلد مضغوط</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>إنشاء اختصار</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>لا يمكن إنشاء الاختصارات إلا في مجلدات هذا الكمبيوتر.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>ما العنصر الذي تريد إنشاء اختصار له؟</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>يساعدك هذا المعالج على إنشاء اختصارات لملفات أو مجلدات محلية أو على الشبكة.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>ا&amp;كتب موقع العنصر:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;استعراض...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>اكتب ا&amp;سماً لهذا الاختصار:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>إ&amp;نهاء</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>إلغاء الأمر</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>استعراض</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>اكتب موقع العنصر الذي سيشير إليه الاختصار.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>لا يمكن استخدام عناوين الإنترنت كهدف لاختصار. اكتب موقع ملف أو مجلد على هذا الكمبيوتر.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>تعذر العثور على الملف &quot;%1&quot;. تأكد من كتابة الموقع بشكل صحيح.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>اسم الاختصار غير صالح. اكتب اسماً لا يحتوي على &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>تعذر إنشاء الاختصار: %1</translation>
     </message>
 </context>
 </TS>

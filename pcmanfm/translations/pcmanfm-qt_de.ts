@@ -4040,6 +4040,14 @@ Möchten Sie diesen Ordner trotzdem zusammenführen</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Neues Bitmapbild</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Neuer ZIP-komprimierter Ordner</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8535,6 +8543,89 @@ Möchten Sie die Datei ersetzen?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Die Aufzeichnung des vorherigen Standards konnte nicht gelesen oder geschrieben werden (%1). Es wurde nichts geändert.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Ordner</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Verknüpfung</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitmapbild</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Textdokument</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>ZIP-komprimierter Ordner</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Verknüpfung erstellen</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Verknüpfungen können nur in Ordnern auf diesem Computer erstellt werden.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Für welches Element möchten Sie eine Verknüpfung erstellen?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Mit diesem Assistenten können Sie Verknüpfungen mit lokalen oder Netzwerkdateien und -ordnern erstellen.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Geben Sie den Speicherort des Elements ein:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Durchsuchen...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Geben Sie den &amp;Namen für die Verknüpfung ein:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Fertig stellen</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Durchsuchen</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Geben Sie den Speicherort des Elements ein, auf das die Verknüpfung verweisen soll.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internetadressen können nicht als Ziel einer Verknüpfung verwendet werden. Geben Sie den Speicherort einer Datei oder eines Ordners auf diesem Computer ein.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Die Datei &quot;%1&quot; wurde nicht gefunden. Stellen Sie sicher, dass der Speicherort richtig eingegeben wurde.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Der Name der Verknüpfung ist ungültig. Geben Sie einen Namen ohne &quot;/&quot; ein.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Die Verknüpfung konnte nicht erstellt werden: %1</translation>
     </message>
 </context>
 </TS>

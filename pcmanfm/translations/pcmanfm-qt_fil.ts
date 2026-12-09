@@ -4017,6 +4017,14 @@ Gusto mo pa rin bang pagsamahin ang folder na ito</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Bagong Bitmap na larawan</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Bagong Naka-compress (zipped) na Folder</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8512,6 +8520,89 @@ Ang “Ipakita sa folder” sa ilang app ay gumagamit ng ibang serbisyo ng syste
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Hindi mabasa o maisulat ang tala ng dating default (%1). Walang binago.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Folder</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Shortcut</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitmap na larawan</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Text Document</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Naka-compress (zipped) na Folder</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Gumawa ng Shortcut</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Makakagawa lang ng mga shortcut sa mga folder ng computer na ito.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Para sa aling item mo gustong gumawa ng shortcut?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Tinutulungan ka ng wizard na ito na gumawa ng mga shortcut sa mga lokal o network na file o folder.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;I-type ang lokasyon ng item:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Mag-browse...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Mag-type ng &amp;pangalan para sa shortcut na ito:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Tapusin</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Mag-browse</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>I-type ang lokasyon ng item na ituturo ng shortcut.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Hindi magagamit ang mga address sa internet bilang target ng shortcut. I-type ang lokasyon ng isang file o folder sa computer na ito.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Hindi mahanap ang file na &quot;%1&quot;. Tiyaking tama ang pagkaka-type ng lokasyon.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Hindi wasto ang pangalan ng shortcut. Mag-type ng pangalang walang &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Hindi magawa ang shortcut: %1</translation>
     </message>
 </context>
 </TS>

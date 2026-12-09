@@ -4038,6 +4038,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>אישור</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>תמונת מפת סיביות חדשה</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>תיקיה דחוסה (zipped) חדשה</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8533,6 +8541,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>לא ניתן לקרוא או לכתוב את הרשומה של ברירת המחדל הקודמת (%1). דבר לא שונה.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;תיקיה</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;קיצור דרך</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>תמונת מפת סיביות</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>מסמך טקסט</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>תיקיה דחוסה (zipped)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>צור קיצור דרך</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>ניתן ליצור קיצורי דרך רק בתיקיות של מחשב זה.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>עבור איזה פריט ברצונך ליצור קיצור דרך?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>אשף זה מסייע ביצירת קיצורי דרך לקבצים או לתיקיות מקומיים או ברשת.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;הקלד את מיקום הפריט:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;עיון...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>הקלד &amp;שם עבור קיצור דרך זה:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;סיום</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>ביטול</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>עיון</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>הקלד את מיקום הפריט שאליו יצביע קיצור הדרך.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>לא ניתן להשתמש בכתובות אינטרנט כיעד של קיצור דרך. הקלד מיקום של קובץ או תיקיה במחשב זה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>הקובץ &quot;%1&quot; לא נמצא. ודא שהמיקום הוקלד כהלכה.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>שם קיצור הדרך אינו חוקי. הקלד שם ללא &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>לא ניתן ליצור את קיצור הדרך: %1</translation>
     </message>
 </context>
 </TS>

@@ -4032,6 +4032,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>新しいビットマップ イメージ</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>新しい圧縮 (zip 形式) フォルダー</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8527,6 +8535,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>前の既定の記録 (%1) を読み取れないか書き込めませんでした。何も変更されていません。</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>フォルダー(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>ショートカット(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>ビットマップ イメージ</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>テキスト ドキュメント</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>圧縮 (zip 形式) フォルダー</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>ショートカットの作成</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>ショートカットはこのコンピューターのフォルダーにのみ作成できます。</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>どの項目のショートカットを作成しますか?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>このウィザードでは、ローカルまたはネットワーク上のファイルやフォルダーへのショートカットを作成できます。</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>項目の場所を入力してください(&amp;T):</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>参照(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>このショートカットの名前を入力してください(&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>完了(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>参照</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>ショートカットのリンク先となる項目の場所を入力してください。</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>インターネット アドレスはショートカットのリンク先として使用できません。このコンピューター上のファイルまたはフォルダーの場所を入力してください。</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>ファイル &quot;%1&quot; が見つかりません。場所が正しく入力されているか確認してください。</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>ショートカットの名前が無効です。&quot;/&quot; を含まない名前を入力してください。</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>ショートカットを作成できませんでした: %1</translation>
     </message>
 </context>
 </TS>

@@ -4027,6 +4027,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>新建 BMP 图像</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>新建压缩(zipped)文件夹</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8522,6 +8530,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>无法读取或写入之前默认值的记录（%1）。未更改任何内容。</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>文件夹(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>快捷方式(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>BMP 图像</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>文本文档</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>压缩(zipped)文件夹</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>创建快捷方式</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>只能在此电脑上的文件夹中创建快捷方式。</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>想为哪个对象创建快捷方式?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>该向导帮你创建本地或网络文件、文件夹的快捷方式。</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>请键入对象的位置(&amp;T):</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>浏览(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>键入该快捷方式的名称(&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>完成(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>浏览</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>请键入快捷方式指向的对象的位置。</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internet 地址不能用作快捷方式的目标。请键入此电脑上某个文件或文件夹的位置。</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>找不到文件“%1”。请确认位置键入正确。</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>快捷方式名称无效。请键入不含“/”的名称。</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>无法创建快捷方式: %1</translation>
     </message>
 </context>
 </TS>

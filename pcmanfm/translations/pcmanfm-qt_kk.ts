@@ -4036,6 +4036,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>ОК</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Жаңа нүктелік сурет</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Жаңа сығылған ZIP-қалта</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8531,6 +8539,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Алдыңғы әдепкінің жазбасын (%1) оқу не жазу мүмкін болмады. Ешнәрсе өзгертілмеді.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Қалта</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Таңбаша</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Нүктелік сурет</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Мәтіндік құжат</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Сығылған ZIP-қалта</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Таңбаша жасау</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Таңбашаларды тек осы компьютердегі қалталарда жасауға болады.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Қай элемент үшін таңбаша жасағыңыз келеді?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Бұл шебер жергілікті немесе желідегі файлдар мен қалталарға таңбаша жасауға көмектеседі.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>Элементтің &amp;орнын енгізіңіз:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Шолу...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Бұл таңбашаның &amp;атын енгізіңіз:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Дайын</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Бас тарту</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Шолу</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Таңбаша сілтейтін элементтің орнын енгізіңіз.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Интернет мекенжайларын таңбашаның нысаны ретінде пайдалану мүмкін емес. Осы компьютердегі файлдың немесе қалтаның орнын енгізіңіз.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>&quot;%1&quot; файлы табылмады. Орынның дұрыс енгізілгенін тексеріңіз.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Таңбаша атауы жарамсыз. &quot;/&quot; таңбасы жоқ атау енгізіңіз.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Таңбашаны жасау мүмкін болмады: %1</translation>
     </message>
 </context>
 </TS>

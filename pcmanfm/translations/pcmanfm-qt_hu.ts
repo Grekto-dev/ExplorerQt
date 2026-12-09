@@ -4014,6 +4014,14 @@ Még mindig egyesíteni szeretné ezt a mappát</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Új bitkép</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Új tömörített mappa</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8509,6 +8517,89 @@ A „Megjelenítés a mappában” egyes alkalmazásokban másik rendszerszolgá
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nem sikerült olvasni vagy írni az előző alapértelmezés feljegyzését (%1). Semmi sem változott.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mappa</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Parancsikon</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitkép</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Szöveges dokumentum</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Tömörített mappa</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Parancsikon létrehozása</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Parancsikon csak a számítógép mappáiban hozható létre.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Melyik elemhez szeretne parancsikont létrehozni?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Ez a varázsló segít parancsikonokat létrehozni helyi vagy hálózati fájlokhoz és mappákhoz.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>Írja be az &amp;elem helyét:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Tallózás...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Írja be a parancsikon &amp;nevét:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Befejezés</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Tallózás</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Írja be annak az elemnek a helyét, amelyre a parancsikon mutatni fog.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internetcím nem lehet parancsikon célja. Írja be egy fájl vagy mappa helyét ezen a számítógépen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>A(z) &quot;%1&quot; fájl nem található. Ellenőrizze, hogy helyesen írta-e be a helyet.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>A parancsikon neve érvénytelen. Írjon be egy &quot;/&quot; nélküli nevet.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>A parancsikont nem sikerült létrehozni: %1</translation>
     </message>
 </context>
 </TS>

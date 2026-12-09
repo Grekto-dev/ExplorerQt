@@ -4000,6 +4000,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>Bone</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Nova bitmapa bildo</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Nova densigita (zip) dosierujo</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8495,6 +8503,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Ne eblis legi aŭ skribi la noton pri la antaŭa implicito (%1). Nenio estis ŝanĝita.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Dosierujo</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>Ŝ&amp;parvojo</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitmapa bildo</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Tekstdokumento</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Densigita (zip) dosierujo</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Krei ŝparvojon</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Ŝparvojoj kreeblas nur en dosierujoj de ĉi tiu komputilo.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Por kiu ero vi volas krei ŝparvojon?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Ĉi tiu asistanto helpas vin krei ŝparvojojn al lokaj aŭ retaj dosieroj aŭ dosierujoj.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Tajpu la lokon de la ero:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Foliumi...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Tajpu &amp;nomon por ĉi tiu ŝparvojo:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>F&amp;ini</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Foliumi</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Tajpu la lokon de la ero, al kiu la ŝparvojo montros.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Interretaj adresoj ne povas esti celo de ŝparvojo. Tajpu la lokon de dosiero aŭ dosierujo en ĉi tiu komputilo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>La dosiero &quot;%1&quot; ne troviĝis. Certigu, ke la loko estas ĝuste tajpita.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>La nomo de la ŝparvojo ne validas. Tajpu nomon sen &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Ne eblis krei la ŝparvojon: %1</translation>
     </message>
 </context>
 </TS>

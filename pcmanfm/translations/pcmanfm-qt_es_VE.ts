@@ -3998,6 +3998,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>1 byte</source>
         <translation>1 byte</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Nueva imagen de mapa de bits</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Nueva carpeta comprimida (en zip)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8493,6 +8501,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>No se pudo leer ni escribir el registro del valor anterior (%1). No se cambió nada.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Carpeta</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Acceso directo</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Imagen de mapa de bits</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Documento de texto</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Carpeta comprimida (en zip)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Crear acceso directo</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Solo se pueden crear accesos directos en carpetas de este equipo.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>¿Para qué elemento desea crear un acceso directo?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Este asistente le ayuda a crear accesos directos a archivos o carpetas locales o de red.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Escriba la ubicación del elemento:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>E&amp;xaminar...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Escriba un &amp;nombre para este acceso directo:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Finalizar</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Examinar</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Escriba la ubicación del elemento al que apuntará el acceso directo.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Las direcciones de Internet no se pueden usar como destino de un acceso directo. Escriba la ubicación de un archivo o carpeta de este equipo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>No se encuentra el archivo &quot;%1&quot;. Compruebe que la ubicación se escribió correctamente.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>El nombre del acceso directo no es válido. Escriba un nombre sin &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>No se pudo crear el acceso directo: %1</translation>
     </message>
 </context>
 </TS>

@@ -4030,6 +4030,14 @@ Doriți totuși să îmbinați acest folder</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Imagine bitmap nouă</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Folder comprimat (arhivat) nou</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8525,6 +8533,89 @@ Doriți să-l înlocuiți?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nu s-a putut citi sau scrie înregistrarea valorii implicite anterioare (%1). Nu s-a schimbat nimic.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Folder</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Comandă rapidă</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Imagine bitmap</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Document text</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Folder comprimat (arhivat)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Creare comandă rapidă</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Comenzile rapide pot fi create doar în folderele de pe acest computer.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Pentru ce element doriți să creați o comandă rapidă?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Acest expert vă ajută să creați comenzi rapide către fișiere sau foldere locale ori din rețea.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Tastați locația elementului:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Răsfoire...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Tastați un &amp;nume pentru această comandă rapidă:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>Ter&amp;minare</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Răsfoire</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Tastați locația elementului către care va indica comanda rapidă.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Adresele de internet nu pot fi folosite ca destinație a unei comenzi rapide. Tastați locația unui fișier sau folder de pe acest computer.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Fișierul &quot;%1&quot; nu a fost găsit. Verificați dacă locația a fost tastată corect.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Numele comenzii rapide nu este valid. Tastați un nume fără &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Comanda rapidă nu a putut fi creată: %1</translation>
     </message>
 </context>
 </TS>

@@ -4041,6 +4041,14 @@ Ar vis tiek norite sujungti šį aplanką</translation>
         <source>OK</source>
         <translation>Gerai</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Naujas rastrinis vaizdas</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Naujas suglaudintas (zip) aplankas</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8536,6 +8544,89 @@ Ar norite jį pakeisti?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nepavyko perskaityti ar įrašyti ankstesnės numatytosios įrašo (%1). Niekas nepakeista.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Aplankas</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Nuoroda</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Rastrinis vaizdas</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Teksto dokumentas</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Suglaudintas (zip) aplankas</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Sukurti nuorodą</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Nuorodas galima kurti tik šio kompiuterio aplankuose.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Kuriam elementui norite sukurti nuorodą?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Šis vediklis padeda kurti nuorodas į vietinius arba tinklo failus ar aplankus.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>Į&amp;veskite elemento vietą:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Naršyti...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Įveskite šios nuorodos &amp;pavadinimą:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Baigti</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Naršyti</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Įveskite elemento, į kurį rodys nuoroda, vietą.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Interneto adresų negalima naudoti kaip nuorodos paskirties vietos. Įveskite šio kompiuterio failo ar aplanko vietą.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Failas &quot;%1&quot; nerastas. Įsitikinkite, kad vieta įvesta teisingai.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Nuorodos pavadinimas netinkamas. Įveskite pavadinimą be &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Nepavyko sukurti nuorodos: %1</translation>
     </message>
 </context>
 </TS>

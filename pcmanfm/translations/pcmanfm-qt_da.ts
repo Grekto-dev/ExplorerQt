@@ -4039,6 +4039,14 @@ Vil du stadig flette denne mappe</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Nyt bitmapbillede</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Ny komprimeret (zippet) mappe</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8534,6 +8542,89 @@ Vil du erstatte den?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Kunne ikke læse eller skrive posten for den tidligere standard (%1). Intet blev ændret.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mappe</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Genvej</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitmapbillede</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Tekstdokument</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Komprimeret (zippet) mappe</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Opret genvej</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Genveje kan kun oprettes i mapper på denne computer.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Hvilket element vil du oprette en genvej til?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Denne guide hjælper dig med at oprette genveje til lokale filer eller mapper eller filer og mapper på netværket.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Angiv elementets placering:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Gennemse...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Angiv et &amp;navn til denne genvej:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Udfør</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Annuller</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Gennemse</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Angiv placeringen af det element, som genvejen skal pege på.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internetadresser kan ikke bruges som destination for en genvej. Angiv placeringen af en fil eller mappe på denne computer.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Filen &quot;%1&quot; blev ikke fundet. Kontroller, at placeringen er angivet korrekt.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Genvejens navn er ugyldigt. Angiv et navn uden &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Genvejen kunne ikke oprettes: %1</translation>
     </message>
 </context>
 </TS>

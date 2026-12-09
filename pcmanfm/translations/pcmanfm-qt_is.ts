@@ -4008,6 +4008,14 @@ Viltu samt sameina þessa möppu</translation>
         <source>OK</source>
         <translation>Í lagi</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Ný bitamyndarmynd</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Ný þjöppuð (zip) mappa</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8503,6 +8511,89 @@ Viltu skipta því út?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Ekki tókst að lesa eða skrifa færslu fyrra sjálfgefna gildisins (%1). Engu var breytt.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mappa</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Flýtivísun</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitamyndarmynd</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Textaskjal</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Þjöppuð (zip) mappa</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Búa til flýtivísun</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Aðeins er hægt að búa til flýtivísanir í möppum á þessari tölvu.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Fyrir hvaða atriði viltu búa til flýtivísun?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Þessi álfur hjálpar þér að búa til flýtivísanir í staðbundnar skrár eða möppur eða skrár og möppur á netinu.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Sláðu inn staðsetningu atriðisins:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Fletta...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Sláðu inn &amp;heiti fyrir þessa flýtivísun:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Ljúka</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Hætta við</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Fletta</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Sláðu inn staðsetningu atriðisins sem flýtivísunin á að vísa á.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Ekki er hægt að nota netföng sem markmið flýtivísunar. Sláðu inn staðsetningu skráar eða möppu á þessari tölvu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Skráin &quot;%1&quot; fannst ekki. Gakktu úr skugga um að staðsetningin sé rétt slegin inn.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Heiti flýtivísunarinnar er ógilt. Sláðu inn heiti án &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Ekki tókst að búa til flýtivísunina: %1</translation>
     </message>
 </context>
 </TS>

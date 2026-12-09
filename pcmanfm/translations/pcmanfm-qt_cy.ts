@@ -4010,6 +4010,14 @@ Ydych chi dal eisiau cyfuno'r ffolder hon</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Delwedd didfap newydd</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Ffolder cywasgedig (zip) newydd</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8505,6 +8513,89 @@ Mae “Dangos yn y ffolder” mewn rhai cymwysiadau yn defnyddio gwasanaeth syst
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Methwyd darllen nac ysgrifennu cofnod y rhagosodiad blaenorol (%1). Ni newidiwyd dim.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Ffolder</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Llwybr byr</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Delwedd didfap</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Dogfen Destun</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Ffolder cywasgedig (zip)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Creu llwybr byr</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Dim ond mewn ffolderi ar y cyfrifiadur hwn y gellir creu llwybrau byr.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Ar gyfer pa eitem hoffech chi greu llwybr byr?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Mae'r dewin hwn yn eich helpu i greu llwybrau byr i ffeiliau neu ffolderi lleol neu ar y rhwydwaith.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Teipiwch leoliad yr eitem:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Pori...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Teipiwch &amp;enw ar gyfer y llwybr byr hwn:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Gorffen</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Pori</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Teipiwch leoliad yr eitem y bydd y llwybr byr yn pwyntio ati.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Nid oes modd defnyddio cyfeiriadau rhyngrwyd fel targed llwybr byr. Teipiwch leoliad ffeil neu ffolder ar y cyfrifiadur hwn.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Methu dod o hyd i'r ffeil &quot;%1&quot;. Gwnewch yn siŵr bod y lleoliad wedi'i deipio'n gywir.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Nid yw enw'r llwybr byr yn ddilys. Teipiwch enw heb &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Methu creu'r llwybr byr: %1</translation>
     </message>
 </context>
 </TS>

@@ -4033,6 +4033,14 @@ Bu klasörü yine de birleştirmek istiyor musunuz</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Yeni Bit Eşlem Resmi</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Yeni Sıkıştırılmış (zip) Klasör</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8528,6 +8536,89 @@ Bazı uygulamalardaki “Klasörde göster”, ExplorerQt'un henüz sunmadığı
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Önceki varsayılanın kaydı (%1) okunamadı veya yazılamadı. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Klasör</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>Kı&amp;sayol</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bit Eşlem Resmi</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Metin Belgesi</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Sıkıştırılmış (zip) Klasör</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Kısayol Oluştur</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Kısayollar yalnızca bu bilgisayardaki klasörlerde oluşturulabilir.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Hangi öğe için kısayol oluşturmak istiyorsunuz?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Bu sihirbaz, yerel veya ağdaki dosya ya da klasörlere kısayol oluşturmanıza yardımcı olur.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>Öğenin &amp;konumunu yazın:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Gözat...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Bu kısayol için bir &amp;ad yazın:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Son</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Gözat</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Kısayolun işaret edeceği öğenin konumunu yazın.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>İnternet adresleri bir kısayolun hedefi olarak kullanılamaz. Bu bilgisayardaki bir dosyanın veya klasörün konumunu yazın.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>&quot;%1&quot; dosyası bulunamadı. Konumun doğru yazıldığından emin olun.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Kısayol adı geçerli değil. &quot;/&quot; içermeyen bir ad yazın.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Kısayol oluşturulamadı: %1</translation>
     </message>
 </context>
 </TS>

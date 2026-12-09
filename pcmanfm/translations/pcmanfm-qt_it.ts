@@ -4035,6 +4035,14 @@ Vuoi comunque unire questa cartella</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Nuova immagine bitmap</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Nuova cartella compressa</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8530,6 +8538,89 @@ Sostituirlo?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Impossibile leggere o scrivere la registrazione del predefinito precedente (%1). Non è stato cambiato nulla.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Cartella</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>Co&amp;llegamento</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Immagine bitmap</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Documento di testo</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Cartella compressa</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Crea collegamento</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>È possibile creare collegamenti solo nelle cartelle di questo computer.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Per quale elemento si desidera creare un collegamento?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Questa procedura guidata consente di creare collegamenti a file o cartelle locali o di rete.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Digitare il percorso dell'elemento:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Sfoglia...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Digitare un &amp;nome per il collegamento:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Fine</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Sfoglia</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Digitare il percorso dell'elemento a cui punterà il collegamento.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Gli indirizzi Internet non possono essere usati come destinazione di un collegamento. Digitare il percorso di un file o di una cartella di questo computer.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Impossibile trovare il file &quot;%1&quot;. Verificare che il percorso sia stato digitato correttamente.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Il nome del collegamento non è valido. Digitare un nome senza &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Impossibile creare il collegamento: %1</translation>
     </message>
 </context>
 </TS>
