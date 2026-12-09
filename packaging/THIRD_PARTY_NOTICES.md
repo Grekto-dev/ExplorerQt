@@ -71,13 +71,17 @@ owner**: Tux sitting on a grey drive with a green LED (`icons/clean/source/tux-d
 Tux mascot was created by Larry Ewing (credit as a courtesy). It replaces the downloaded icon whose picture is the Windows logo: that file is no longer
 in the manifest and the application deletes a copy that an older version left in the user's cache.
 
-The **icon of the application** itself (`packaging/icons/explorerqt.svg`: a folder with a penguin; the launcher, menu entry, taskbar, window icon, the About
-page and the title of the file dialog) was also **supplied by the project owner**, as `explorer_tux.svg`. The penguin is a **Tux-style rendition**, not the original
-Tux image; the Tux mascot was created by Larry Ewing (credit as a courtesy; no legal opinion is given here). The drawing was taken unchanged (the rendered pixels are identical at
-16, 24, 32, 48, 128 and 512 px); the only edit is an XML declaration and two comments (licence and provenance) in front of `<svg`. sha256 of the shipped file
-`68516d5cd13e98f33bb0407c71aa72a268ab82b393d6b4ae81fa1681cf484b0b`; sha256 of the drawing alone (from `<svg` to the end) and of the file as supplied
-`a4a4419168dcbcdf1a4d9dc8ad4378d0c537d228787368f19d2365a92b6621c9` and `92e25e672556022aaf8db6c20261f13aed19a357729c488785238393a3193091`. It enters the repository under the
-project's licence (GPL-2.0-or-later). The earlier icon, a folder with a blue arrow, was the project's own artwork.
+The **icon of the application** itself (`packaging/icons/explorerqt.svg`: a yellow folder whose blue handle, with two eyes and a beak, forms a
+penguin's face; the launcher, menu entry, taskbar, window icon, the About page and the title of the file dialog) was **supplied by the project owner**,
+as `explorer_tux_novo.svg`, and is shipped **byte for byte** (sha256 `4c281222b4f32cbb91c22a91a5dd81da4749007f67ed194937e04efeb4be4424`). The file
+carries C2PA content credentials in its `<metadata>` block (a manifest signed by "Anthropic Claude Content Signing"): they record that the file was
+produced with Claude, by Anthropic, at the owner's request. They are kept as supplied and they still verify, because nothing was added to the file (the data
+hash of the manifest covers every byte except the manifest itself). A comment in the drawing says its eyes and beak follow the Tux SVG; the
+Tux mascot was created by Larry Ewing (credit as a courtesy; no legal opinion is given here). QtSvg does not draw clip paths, so the program
+compiles in `packaging/icons/qt/explorerqt.svg`, the same file with the clip of the blue handle flattened into plain shapes by
+`tools/icons/derive_app_icon_qt.py` (same picture: librsvg draws both files alike). Both enter the repository under the project's licence
+(GPL-2.0-or-later). The earlier icons were a folder with a Tux-style penguin (0.2.1 to 0.2.5, also supplied by the owner) and a folder with a
+blue arrow (0.2.0, the project's own artwork).
 
 ## Trademarks and independence
 

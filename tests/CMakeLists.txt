@@ -159,6 +159,8 @@ endforeach()
 add_test(NAME isolation-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_isolation.py)
 add_test(NAME packaging-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_packaging.py)
 add_test(NAME user-packaging-contract COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_user_packaging.py)
+# the copy of the application icon compiled into the program is what tools/icons/derive_app_icon_qt.py writes from the packaged file
+add_test(NAME app-icon-derived COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/icons/derive_app_icon_qt.py --check)
 set_tests_properties(user-packaging-contract PROPERTIES ENVIRONMENT "EXPLORER_BINARY=$<TARGET_FILE:explorerqt>;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 find_program(DBUS_RUN_SESSION dbus-run-session REQUIRED)
 add_test(NAME cli-boundary COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E env
@@ -186,7 +188,8 @@ add_executable(tst_about tst_about.cpp)
 target_include_directories(tst_about PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_compile_definitions(tst_about PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm"
     EXPECTED_FORK_VERSION="${EXPLORERQT_VERSION}"
-    EXPLORER_APP_ICON_SVG="${PROJECT_SOURCE_DIR}/packaging/icons/explorerqt.svg")   # the packaged icon: the reference of the app-icon slots
+    EXPLORER_APP_ICON_SVG="${PROJECT_SOURCE_DIR}/packaging/icons/qt/explorerqt.svg"     # the icon QtSvg draws (derived from the packaged one): the reference of the app-icon slots
+    EXPLORER_APP_ICON_PACKAGED_SVG="${PROJECT_SOURCE_DIR}/packaging/icons/explorerqt.svg")   # the owner's file (negative control: QtSvg skips its clip path)
 target_link_libraries(tst_about PRIVATE pcmanfm-core Qt6::Test Qt6::Svg)
 add_test(NAME explorer-about COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_about>)
 set_tests_properties(explorer-about PROPERTIES TIMEOUT 120 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")

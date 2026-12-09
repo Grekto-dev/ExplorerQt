@@ -1,3 +1,5 @@
+<p align="center"><img src="packaging/icons/explorerqt.svg" width="96" height="96" alt="ExplorerQt icon"></p>
+
 # ExplorerQt
 
 **ExplorerQt** is a native Linux file manager that looks and behaves like the Windows 11 File Explorer. It is written in C++ with Qt 6 Widgets and is a fork of [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt) (LXQt), built on [libfm-qt](https://github.com/lxqt/libfm-qt).

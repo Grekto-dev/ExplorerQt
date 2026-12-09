@@ -28,7 +28,7 @@ endforeach()
 fd_add_test(tst_filedialog filedialog-api)
 target_compile_definitions(tst_filedialog PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")   # FD-10: the measured geometry is the English dialog
 target_link_libraries(tst_filedialog PRIVATE Qt6::Svg)   # the reference of the window / title icon slots: the packaged SVG rendered by QtSvg
-target_compile_definitions(tst_filedialog PRIVATE EXPLORER_APP_ICON_SVG="${PROJECT_SOURCE_DIR}/packaging/icons/explorerqt.svg")
+target_compile_definitions(tst_filedialog PRIVATE EXPLORER_APP_ICON_SVG="${PROJECT_SOURCE_DIR}/packaging/icons/qt/explorerqt.svg")
 # FD-2a: the same binary at DPR 2 (QT_SCALE_FACTOR; the 3840x2160 device screen of the textfit offscreen config is 1920x1080 logical)
 add_test(NAME filedialog-api-dpr2 COMMAND tst_filedialog)
 set_tests_properties(filedialog-api-dpr2 PROPERTIES TIMEOUT 600
@@ -74,7 +74,7 @@ if(EXPLORER_TEST_HOOKS)
     set_target_properties(tst_fdicons PROPERTIES AUTOUIC OFF)
     target_include_directories(tst_fdicons PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm ${PROJECT_SOURCE_DIR}/tests/common)
     target_link_libraries(tst_fdicons PRIVATE pcmanfm-core Qt6::Test Qt6::Network Qt6::Svg)
-    target_compile_definitions(tst_fdicons PRIVATE EXPLORER_APP_ICON_SVG="${PROJECT_SOURCE_DIR}/packaging/icons/explorerqt.svg")
+    target_compile_definitions(tst_fdicons PRIVATE EXPLORER_APP_ICON_SVG="${PROJECT_SOURCE_DIR}/packaging/icons/qt/explorerqt.svg")
     target_compile_definitions(tst_fdicons PRIVATE EXPLORERQT_BINARY="$<TARGET_FILE:explorerqt>"
         WINDOWS_ICONS_MANIFEST_JSON="${PROJECT_SOURCE_DIR}/pcmanfm/data/windows-icons-manifest.json")
     add_dependencies(tst_fdicons explorerqt)
