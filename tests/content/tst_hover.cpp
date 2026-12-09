@@ -10,6 +10,7 @@
 #include "explorercontent.h"
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/folderitemdelegate.h>
 #include <QtTest>
 #include <QRegularExpression>
 #include <QTemporaryDir>
@@ -31,6 +32,8 @@
 #include <QLabel>
 #include <QWheelEvent>
 #include <QElapsedTimer>
+#include <QScopeGuard>
+#include <ctime>
 #include <atomic>
 #include <thread>
 #include <cmath>
@@ -526,6 +529,41 @@ private Q_SLOTS:
         QVERIFY2(!tip.isEmpty() && !tip.contains(QStringLiteral("Dimensões")), qPrintable(tip));
     }
 
+    // ---- p10 bench (manual: P10_PLATE_BENCH=1, pin with taskset): CPU of the plate geometry on repaint/hover with 2 000 selected items ------
+    void benchPlates2000() {
+        if(qEnvironmentVariableIsEmpty("P10_PLATE_BENCH")) QSKIP("manual bench");
+        QStandardItemModel model;
+        for(int i = 0; i < 2000; ++i)
+            model.appendRow(new QStandardItem(QStringLiteral("Gravando 2026-12-09 0859%1 relatório final.mp4").arg(i, 2, 10, QLatin1Char('0'))));
+        QListView list;
+        list.setViewMode(QListView::IconMode);
+        list.setResizeMode(QListView::Adjust);
+        list.setUniformItemSizes(true);
+        list.setIconSize(QSize(96, 96));
+        list.setGridSize(QSize(116, 132));
+        list.setMovement(QListView::Static);
+        list.setSelectionMode(QAbstractItemView::ExtendedSelection);
+        list.setModel(&model);
+        list.resize(1100, 700);
+        list.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&list));
+        list.selectAll();
+        QImage img(list.viewport()->size(), QImage::Format_ARGB32_Premultiplied);
+        const QRegion clip(list.viewport()->rect());
+        { QPainter warm(&img); explorerPaintCellPlates(&list, &warm, clip); }
+        const auto cpu = [] { timespec ts; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts); return ts.tv_sec * 1e3 + ts.tv_nsec / 1e6; };
+        double best = 1e9, bestHover = 1e9;
+        for(int rep = 0; rep < 5; ++rep) {
+            const double t0 = cpu();
+            for(int i = 0; i < 50; ++i) { img.fill(Qt::white); QPainter p(&img); explorerPaintCellPlates(&list, &p, clip); }
+            best = std::min(best, (cpu() - t0) / 50);
+            const double t1 = cpu();
+            for(int y = 0; y < 700; y += 2) for(int x = 0; x < 1100; x += 50) explorerHoverRowAt(&list, QPoint(x, y));
+            bestHover = std::min(bestHover, cpu() - t1);
+        }
+        qInfo("P10BENCH repaint %.3f ms CPU (all visible plates), hover sweep 7700 points %.3f ms CPU", best, bestHover);
+    }
+
     // ---- F-01: a repaint does work for what is visible, not for everything selected -----------------------------------------------
     void selectAllRepaintCostsTheVisibleItems() {
         QStandardItemModel model;
@@ -680,11 +718,13 @@ private Q_SLOTS:
         const ExplorerContentTokens t = explorerContentTokens(dark);
         // Windows: 74 x 68 with a one-line label, 74 x 83 with two. The width is applied; the height is the one that covers libfm's label,
         // which sits 3-4 px lower than Explorer's (Windows height + 3 / + 4: 71 / 87), see hover-states.md
-        const struct { int row; int h; } cases[] = {{1, 71}, {3, 71}, {33, 87}};
+        // p10: a label line wider than 74 px (libfm wraps at its cell width; 'zzarquivogrande.txt' is one 75 px word) widens the plate to the
+        // label's selection rectangle, so that the plate covers all of the text (owner's rule; plateCoversTheWholeLabel checks the pixels)
+        const struct { int row; int h; bool wide; } cases[] = {{1, 71, false}, {3, 71, false}, {33, 87, true}};
         for(const auto& c : cases) {
             const QModelIndex idx = rowIdx(w, c.row);
             const QRect plate = explorerCellPlateRect(list, idx);
-            QVERIFY2(plate.width() == 74 && plate.height() == c.h,
+            QVERIFY2((c.wide ? (plate.width() > 74 && plate.width() <= 80) : plate.width() == 74) && plate.height() == c.h,
                      qPrintable(QStringLiteral("%1: plate %2 x %3, want 74 x %4").arg(idx.data().toString()).arg(plate.width()).arg(plate.height()).arg(c.h)));
             const QRect cell = list->visualRect(idx);
             QVERIFY2(plate.left() >= cell.left() && plate.right() <= cell.right() && plate.top() >= cell.top() && plate.bottom() <= cell.bottom(), "inside the cell");
@@ -705,6 +745,106 @@ private Q_SLOTS:
                 for(int x = below.left(); x <= below.right(); x += 3)
                     QVERIFY2(at(plain, QPoint(x, y)) == t.background, qPrintable(QStringLiteral("ink below the plate of %1 at %2,%3").arg(idx.data().toString()).arg(x).arg(y)));
         }
+    }
+
+    // ---- p10: the plate covers ALL the text the delegate draws (owner report: a 3-line 'Gravando 2026-12-09 085902.mp4' ran below the
+    // selection). Pixels: the ink box of the label (grabbed at rest) lies inside the painted plate (hover and selection), every icon mode,
+    // light/dark, with and without thumbnails, names of 1..4 lines; the CTest entries add DPR 1.5 / 2.
+    void plateCoversTheWholeLabel_data() {
+        QTest::addColumn<QString>("mode");
+        QTest::addColumn<bool>("dark");
+        QTest::addColumn<bool>("thumbs");
+        for(const char* m : {"xl", "l", "m"})
+            for(const bool dark : {false, true})
+                for(const bool thumbs : {true, false})
+                    QTest::addRow("%s-%s-%s", m, dark ? "dark" : "light", thumbs ? "thumbs" : "icons") << QString::fromLatin1(m) << dark << thumbs;
+    }
+    void plateCoversTheWholeLabel() {
+        QFETCH(QString, mode);
+        QFETCH(bool, dark);
+        QFETCH(bool, thumbs);
+        auto& settings = static_cast<Application*>(qApp)->settings();
+        const bool oldThumbs = settings.showThumbnails();
+        settings.setShowThumbnails(thumbs);
+        const auto restore = qScopeGuard([&] { settings.setShowThumbnails(oldThumbs); });
+        QTemporaryDir dir(QDir::tempPath() + QStringLiteral("/pl-XXXXXX"));
+        QVERIFY(dir.isValid());
+        const QStringList names{QStringLiteral("a.txt"), QStringLiteral("Gravando 2026-12-09 085902.mp4"),
+                                QStringLiteral("Relatorio anual de vendas por regiao 2026 final revisado.txt"),
+                                QStringLiteral("gjpqy gjpqy gjpqy gjpqy gjpqy gjpqy gjpqy gjpqy.txt"),
+                                QStringLiteral("SemEspacosNenhumNoNomeMuitoMuitoComprido0123456789.txt"),
+                                QStringLiteral("foto de um passeio longo gjpqy.png")};
+        for(const QString& n : names) {
+            if(n.endsWith(QLatin1String(".png"))) {
+                QImage img(240, 160, QImage::Format_RGB32);
+                img.fill(QColor(30, 120, 200));
+                QVERIFY(img.save(dir.filePath(n)));
+            }
+            else QVERIFY(writeFile(dir.filePath(n), 10));
+        }
+        auto w = open(dark, mode.toLatin1().constData(), dir.path(), 1000);
+        auto* list = qobject_cast<QListView*>(w.child);
+        QVERIFY(list && list->viewMode() == QListView::IconMode);
+        QTRY_COMPARE(w.view->model()->rowCount(), names.size());
+        QTest::qWait(thumbs ? 600 : 100);   // thumbnails load lazily
+        const ExplorerContentTokens t = explorerContentTokens(dark);
+        const QSize margins = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(0))->getMargins();
+        away(w);
+        list->clearSelection();
+        const QImage plain = grabSettled(list->viewport());
+        const double r = plain.devicePixelRatio();
+        const QRect vpDev(QPoint(0, 0), plain.size());
+        const auto devRect = [r](const QRect& l) {
+            return QRect(QPoint(int(std::floor(l.left() * r)), int(std::floor(l.top() * r))), QPoint(int(std::ceil((l.right() + 1) * r)) - 1, int(std::ceil((l.bottom() + 1) * r)) - 1));
+        };
+        const auto diff = [](const QColor& a, const QColor& b) { return std::max({qAbs(a.red() - b.red()), qAbs(a.green() - b.green()), qAbs(a.blue() - b.blue())}); };
+        QStringList problems;
+        int checked = 0;
+        for(int row = 0; row < w.view->model()->rowCount(); ++row) {
+            const QModelIndex idx = w.view->model()->index(row, 0);
+            const QString name = idx.data().toString();
+            const QRect cell = list->visualRect(idx);
+            if(!list->viewport()->rect().contains(cell)) continue;   // only whole cells
+            // the label's ink at rest: everything below the icon box that is not the background
+            const QRect labelArea = devRect(QRect(QPoint(cell.left(), cell.top() + margins.height() + list->iconSize().height() + 1), cell.bottomRight())).intersected(vpDev);
+            QRect ink;
+            for(int y = labelArea.top(); y <= labelArea.bottom(); ++y)
+                for(int x = labelArea.left(); x <= labelArea.right(); ++x)
+                    if(diff(plain.pixelColor(x, y), t.background) > 8) ink |= QRect(x, y, 1, 1);
+            if(ink.isEmpty()) { problems << QStringLiteral("%1: no label ink").arg(name); continue; }
+            const QRect search = devRect(cell.adjusted(-4, -4, 4, 4)).intersected(vpDev);
+            const auto plateOfFill = [&](const QImage& img, const QList<QColor>& fills) {
+                QRect box;
+                for(int y = search.top(); y <= search.bottom(); ++y)
+                    for(int x = search.left(); x <= search.right(); ++x)
+                        for(const QColor& f : fills)
+                            if(diff(img.pixelColor(x, y), f) <= 2) { box |= QRect(x, y, 1, 1); break; }
+                return box;
+            };
+            // hover
+            hoverRow(w, row, plateOf(w, row).center());
+            w.child->setProperty("explorerHoverRow", row + 1);   // the same state the pointer sets, also where offscreen drops the pointer
+            w.child->viewport()->update();
+            const QImage hov = grabSettled(list->viewport());
+            // selection (current or not, active or not: one of the selection fills)
+            away(w);
+            w.child->setProperty("explorerHoverRow", 0);
+            list->selectionModel()->select(idx, QItemSelectionModel::ClearAndSelect);
+            const QImage sel = grabSettled(list->viewport());
+            list->clearSelection();
+            for(const auto& [what, img, fills] : {std::make_tuple(QStringLiteral("hover"), hov, QList<QColor>{t.hover}),
+                                                  std::make_tuple(QStringLiteral("selection"), sel, QList<QColor>{t.selectedActive, t.selectedNonCurrent, t.selectedInactive})}) {
+                const QRect plate = plateOfFill(img, fills);
+                if(plate.isEmpty()) { problems << QStringLiteral("%1 %2: no plate painted").arg(name, what); continue; }
+                if(!plate.adjusted(-1, -1, 1, 1).contains(ink))   // the 1 px border around the fill belongs to the plate
+                    problems << QStringLiteral("%1 %2: ink %3,%4..%5,%6 outside plate %7,%8..%9,%10 (device px)").arg(name, what)
+                                    .arg(ink.left()).arg(ink.top()).arg(ink.right()).arg(ink.bottom())
+                                    .arg(plate.left()).arg(plate.top()).arg(plate.right()).arg(plate.bottom());
+            }
+            ++checked;
+        }
+        QVERIFY2(checked >= 5, qPrintable(QStringLiteral("only %1 whole cells").arg(checked)));
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
     }
 
     // ---- w17: a folder's infotip lists its contents (measured: creation date, size, up to 3 folders, up to 3 files ending in "...") --------

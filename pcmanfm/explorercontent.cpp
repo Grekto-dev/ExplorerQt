@@ -810,23 +810,73 @@ void explorerInstallScrollBarHover() {
 namespace {
 constexpr int kMediumIconEdge = 48, kMediumPlateWidth = 74;   // measured plate width in Medium icons
 }
+// The label exactly as libfm's FolderItemDelegate::drawText lays it out (same font, wrap mode, line width, leading and line limit): the size of
+// the visible lines, the box its selection rectangle is built from. A plate measured any other way (wrap ANYWHERE, a 3-line cap) was one
+// line short of a name that wraps at its spaces ('Gravando 2026-12-09 085902.mp4' is 2 lines that way and 3 in the delegate).
+static QSizeF explorerIconLabelSize(const QListView* list, const QModelIndex& index) {
+    QSize margins(3, 3), itemSize = list->gridSize();
+    if(const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName))) {
+        margins = d->getMargins();
+        if(d->itemSize().isValid()) itemSize = d->itemSize();
+    }
+    if(!itemSize.isValid()) itemSize = list->visualRect(index).size();
+    // QStyledItemDelegate::initStyleOption + libfm: the model's font, italic for hidden files (the leading keeps the view's metrics)
+    QFont font = list->font();
+    const QFontMetrics fm(font);
+    if(const QVariant v = index.data(Qt::FontRole); v.isValid()) font = qvariant_cast<QFont>(v).resolve(font);
+    if(const auto file = index.data(Fm::FolderModel::FileInfoRole).value<std::shared_ptr<const Fm::FileInfo>>(); file && file->isHidden()) font.setItalic(true);
+    const QString text = index.data(Qt::DisplayRole).toString();
+    // textRect = the cell minus the margins, below the icon, adjusted by (2, 2, -2, -2)
+    const qreal w = itemSize.width() - 2 * margins.width() - 4;
+    const qreal h = itemSize.height() - 2 * margins.height() - list->iconSize().height() - 4;
+    if(w <= 0 || text.isEmpty()) return QSizeF(0, 0);
+    QTextLayout layout(text, font);
+    QTextOption option;
+    option.setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
+    option.setTextDirection(text.isRightToLeft() ? Qt::RightToLeft : Qt::LeftToRight);
+    layout.setTextOption(option);
+    qreal height = 0, width = 0;
+    int visible = 0;
+    QString elided;
+    layout.beginLayout();
+    for(;;) {
+        QTextLine line = layout.createLine();
+        if(!line.isValid()) break;
+        line.setLineWidth(w);
+        height += fm.leading();
+        line.setPosition(QPointF(0, height));
+        if(height + line.height() > h) {
+            if(visible > 0) {
+                elided = fm.elidedText(text.mid(layout.lineAt(visible - 1).textStart()), Qt::ElideRight, int(w));
+                if(visible == 1) width = w;
+            }
+            break;
+        }
+        height += line.height();
+        width = std::max(width, line.naturalTextWidth());
+        ++visible;
+    }
+    layout.endLayout();
+    if(!elided.isEmpty()) width = std::max(width, qreal(fm.horizontalAdvance(elided)));
+    return QSizeF(width, height);
+}
+
 QRect explorerCellPlateRect(const QListView* list, const QModelIndex& index) {
     const QRect cell = list->visualRect(index);
     QSize margins(3, 3);   // libfm's FolderItemDelegate margins (its default); the delegate is libfm's own class, queried when present
     if(const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName))) margins = d->getMargins();
-    const QFontMetrics fm(list->font());
-    const int textW = qMax(10, cell.width() - 2 * margins.width() - 4);
-    const QString text = index.data(Qt::DisplayRole).toString();
-    // libfm: the label starts below the icon, its selection rectangle is the wrapped text +/- 2 px, at most 3 lines
-    const int textH = qMin(fm.boundingRect(QRect(0, 0, textW, fm.lineSpacing() * 8), Qt::AlignHCenter | Qt::TextWrapAnywhere, text).height(),
-                           fm.lineSpacing() * 3);
+    // libfm: the label starts 2 px below the icon box; its selection rectangle is the laid-out text +/- 2 px
+    const QSizeF label = explorerIconLabelSize(list, index);
+    const int textH = int(std::ceil(label.height()));
     // Medium icons (48 px; w17, .state/p8/w11-ref/4-hover-placa): the Windows plate is 74 px wide, centred on the icon (the libfm cell is
     // wider). Its height (68 with a one-line label, 83 with two) is NOT reproduced: libfm's delegate puts the label ~3-4 px lower than
-    // Explorer does, so the plate keeps the height that covers icon and label (71 / 87), see docs/fidelity/hover-states.md.
+    // Explorer does, so the plate keeps the height that covers icon and label (71 / 87), see docs/fidelity/hover-states.md. A line wider
+    // than 74 px (libfm wraps at the cell width, Explorer at the plate's) widens the plate to the label's selection rectangle.
     QRect plate(cell.left(), cell.top(), cell.width(), 0);
     if(list->iconSize().height() == kMediumIconEdge && cell.width() > kMediumPlateWidth) {
-        plate.setWidth(kMediumPlateWidth);
-        plate.moveLeft(cell.left() + (cell.width() - kMediumPlateWidth) / 2);
+        const int want = qMin(cell.width(), qMax(kMediumPlateWidth, int(std::ceil(label.width())) + 4));   // libfm: selection rectangle = text +/- 2 px
+        plate.setWidth(want);
+        plate.moveLeft(cell.left() + (cell.width() - want) / 2);
     }
     const int h = margins.height() + list->iconSize().height() + 2 + textH + 2;
     plate.setHeight(qMin(h, cell.height()));
