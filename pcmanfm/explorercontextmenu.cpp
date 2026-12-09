@@ -1199,6 +1199,9 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
             sendTo = new QAction(QObject::tr("En&viar para"), menu);
             sendTo->setObjectName(QStringLiteral("explorerClassicSendTo"));
             sendTo->setMenu(sub);
+            // Qt places a submenu from its rows BEFORE the submenu's own aboutToShow: fill it when its row is highlighted (mouse or keys), so the
+            // measured placement (box top 3 px above the row, MnemonicReveal) sees the same rows as when they were built with the menu.
+            QObject::connect(sendTo, &QAction::hovered, sub, [sub] { fillLazyMenus(sub); });
         }
     }
     if(compress && !compressMoved) extras << compress;   // no archiver "create" support in the submenu: keep libfm's own entry
