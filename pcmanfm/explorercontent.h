@@ -105,6 +105,9 @@ QStringList explorerWrapTipName(const QString& name, const QFont& font, int maxW
 #ifdef EXPLORER_TEST_HOOKS
 // Number of explorerLabelIsCut() calls since the last reset (reset=true zeroes it): proves that nothing tests labels per item.
 int explorerLabelCutCallsForTests(bool reset = false);
+// p10: the cache of laid-out icon labels behind explorerCellPlateRect. command 0 = number of entries, 1 = clear, 2 = bypass the cache (every
+// call lays the label out again: the reference a cached plate must equal), 3 = use it again, 4 = maximum number of entries.
+int explorerPlateLabelCacheForTests(int command);
 #endif
 
 // QSS for scrollbars (16 px track, thin thumb, no arrows) and the file-list views. Scoped by the

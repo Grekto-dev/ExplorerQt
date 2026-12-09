@@ -34,6 +34,7 @@
 #include <QElapsedTimer>
 #include <QScopeGuard>
 #include <ctime>
+#include <malloc.h>
 #include <atomic>
 #include <thread>
 #include <cmath>
@@ -563,6 +564,102 @@ private Q_SLOTS:
         }
         qInfo("P10BENCH repaint %.3f ms CPU (all visible plates), hover sweep 7700 points %.3f ms CPU", best, bestHover);
     }
+
+#ifdef EXPLORER_TEST_HOOKS
+    // ---- p10: the plate geometry is cached per (label text, layout context): a font change, a rename, a view-mode/icon-size change and an
+    // item font (italic/bold) must give the plate a fresh layout gives, never the cached one of the old state. The CTest entries run this at
+    // DPR 1, 1.5 and 2. The cache stays bounded with 50 000 different names.
+    void plateCacheNeverServesAStaleLabel() {
+        explorerPlateLabelCacheForTests(1);
+        QStandardItemModel model;
+        const QStringList names{QStringLiteral("a.txt"), QStringLiteral("Gravando 2026-12-09 085902.mp4"),
+                                QStringLiteral("Relatorio anual de vendas por regiao 2026 final revisado.txt"),
+                                QStringLiteral("SemEspacosNenhumNoNomeMuitoMuitoComprido0123456789.txt"), QStringLiteral("zzarquivogrande.txt")};
+        const auto cellSize = [&](const QSize& size) {   // libfm's delegate answers the grid size as the item size; the plain one does not
+            for(int r = 0; r < model.rowCount(); ++r) model.item(r)->setSizeHint(size);
+        };
+        for(const QString& n : names) model.appendRow(new QStandardItem(n));
+        cellSize(QSize(116, 172));
+        QListView list;
+        list.setViewMode(QListView::IconMode);
+        list.setResizeMode(QListView::Adjust);
+        list.setUniformItemSizes(true);
+        list.setIconSize(QSize(96, 96));
+        list.setGridSize(QSize(116, 172));   // room for 3-4 label lines under the icon, like libfm's Extra large grid
+        list.setMovement(QListView::Static);
+        list.setModel(&model);
+        list.resize(800, 600);
+        list.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&list));
+        const auto plates = [&] {
+            QList<QRect> out;
+            for(int r = 0; r < model.rowCount(); ++r) out << explorerCellPlateRect(&list, model.index(r, 0));
+            return out;
+        };
+        const auto fresh = [&] {
+            explorerPlateLabelCacheForTests(2);   // bypass: lay every label out again
+            const QList<QRect> out = plates();
+            explorerPlateLabelCacheForTests(3);
+            return out;
+        };
+        QStringList problems;
+        const auto check = [&](const char* step, bool mustChange, const QList<QRect>& before) {
+            const QList<QRect> cached = plates(), again = plates(), want = fresh();   // `again` is served from the cache
+            for(int r = 0; r < want.size(); ++r)
+                if(cached.at(r) != want.at(r) || again.at(r) != want.at(r))
+                    problems << QStringLiteral("%1: %2 cached %3,%4 %5x%6, laid out %7,%8 %9x%10").arg(QLatin1String(step), model.index(r, 0).data().toString())
+                                    .arg(again.at(r).x()).arg(again.at(r).y()).arg(again.at(r).width()).arg(again.at(r).height())
+                                    .arg(want.at(r).x()).arg(want.at(r).y()).arg(want.at(r).width()).arg(want.at(r).height());
+            if(mustChange && want == before) problems << QStringLiteral("%1: the step changed no plate (the test proves nothing)").arg(QLatin1String(step));
+            return want;
+        };
+        QList<QRect> state = check("start", false, {});
+        QVERIFY(explorerPlateLabelCacheForTests(0) > 0);   // the plates above came from the cache
+        // font of the view (Preferences > font, a DPI/theme change that changes the font)
+        const QFont original = list.font();
+        QFont big = original;
+        if(big.pointSizeF() > 0) big.setPointSizeF(big.pointSizeF() * 1.6);
+        else big.setPixelSize(big.pixelSize() * 8 / 5);
+        list.setFont(big);
+        state = check("view font", true, state);
+        // rename
+        model.item(1)->setText(QStringLiteral("x.mp4"));
+        model.item(0)->setText(QStringLiteral("Um nome bem mais comprido que antes para quebrar em linhas.txt"));
+        state = check("rename", true, state);
+        // a font of the item only (the model's FontRole; libfm makes hidden files italic the same way)
+        QFont bold = big;
+        bold.setBold(true);
+        if(bold.pointSizeF() > 0) bold.setPointSizeF(bold.pointSizeF() * 1.5);
+        else bold.setPixelSize(bold.pixelSize() * 3 / 2);
+        model.item(2)->setData(bold, Qt::FontRole);   // only one line of the long name fits under the icon now
+        state = check("item font", true, state);
+        // view mode / icon size: Medium icons (the label width and the room under the icon change)
+        list.setIconSize(QSize(48, 48));
+        list.setGridSize(QSize(88, 100));
+        cellSize(QSize(88, 100));
+        state = check("medium icons", true, state);
+        // and back to the first font: the old context must not come back with entries of another state
+        list.setFont(original);
+        state = check("font back", true, state);
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+        // bounded: 50 000 different names never keep more than the cap, and the memory of a full cache is small
+        explorerPlateLabelCacheForTests(1);
+        QStandardItemModel many;
+        for(int i = 0; i < 50000; ++i) many.appendRow(new QStandardItem(QStringLiteral("Relatório de vendas do trimestre número %1 versão final.txt").arg(i)));
+        list.setModel(&many);
+        QVERIFY(list.visualRect(many.index(many.rowCount() - 1, 0)).isValid());   // the view lays its 50 000 cells out before the heap is read
+        explorerCellPlateRect(&list, many.index(0, 0));
+        explorerPlateLabelCacheForTests(1);
+        const size_t heap0 = mallinfo2().uordblks;
+        for(int i = 0; i < 50000; ++i) explorerCellPlateRect(&list, many.index(i, 0));
+        const int entries = explorerPlateLabelCacheForTests(0), cap = explorerPlateLabelCacheForTests(4);
+        const qint64 grown = qint64(mallinfo2().uordblks) - qint64(heap0);
+        qInfo("plate label cache: %d entries (cap %d) after 50 000 names, heap +%lld bytes", entries, cap, grown);
+        QVERIFY2(entries <= cap && cap <= 4096, qPrintable(QStringLiteral("%1 entries, cap %2").arg(entries).arg(cap)));
+        QVERIFY2(grown < 1024 * 1024, qPrintable(QStringLiteral("cache heap +%1 bytes").arg(grown)));
+        explorerPlateLabelCacheForTests(1);
+    }
+#endif
 
     // ---- F-01: a repaint does work for what is visible, not for everything selected -----------------------------------------------
     void selectAllRepaintCostsTheVisibleItems() {

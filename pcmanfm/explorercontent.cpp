@@ -19,6 +19,7 @@
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QFileInfo>
+#include <QCache>
 #include <QHash>
 #include <QHeaderView>
 #include <QIcon>
@@ -809,27 +810,96 @@ void explorerInstallScrollBarHover() {
 // ---- wave 7 (hover): icon-mode plates and infotips ------------------------------------------------------------------------
 namespace {
 constexpr int kMediumIconEdge = 48, kMediumPlateWidth = 74;   // measured plate width in Medium icons
+
+// p10: the laid-out label size is asked for every plate on every repaint and for every pointer move over an icon view, and the exact
+// QTextLayout of explorerIconLabelSize doubled that CPU (Debug, one core: 2 000 selected items, a 7 700-point pointer sweep 14 -> 29 ms).
+// A small LRU cache keeps the result per (text, layout context). The context holds EVERY input of the layout besides the text: the view's
+// font (leading), the item's font (model font, italic for hidden files), the line width and the height left for the label, the logical
+// DPI and the device pixel ratio; a font, DPR, view-mode or icon-size change therefore looks up other keys, and a rename is another text.
+// Nothing is invalidated by a signal or a timer: stale contexts simply age out of the bounded LRU.
+struct LabelContext {
+    QFont viewFont, itemFont;
+    qreal width = 0, height = 0, dpr = 1;
+    int dpi = 0;
+    quint32 id = 0;
+    bool same(const QFont& vf, const QFont& itf, qreal w, qreal h, qreal r, int d) const {
+        return width == w && height == h && dpr == r && dpi == d && viewFont == vf && itemFont == itf;
+    }
+};
+struct LabelKey {
+    QString text;
+    quint32 context = 0;
+    bool operator==(const LabelKey& o) const { return context == o.context && text == o.text; }
+};
+size_t qHash(const LabelKey& k, size_t seed = 0) { return qHashMulti(seed, k.text, k.context); }
+constexpr int kLabelCacheEntries = 2048;   // > the cells of a 4K screen in Medium icons; a 50 000-item folder never fills it with all its names
+constexpr int kLabelContexts = 8;          // tabs/windows in different modes or fonts keep their own context without thrashing
+struct LabelCache {
+    QCache<LabelKey, QSizeF> sizes{kLabelCacheEntries};
+    QList<LabelContext> contexts;   // most recently used first
+    quint32 nextId = 1;
+    quint32 contextFor(const QFont& vf, const QFont& itf, qreal w, qreal h, qreal r, int d) {
+        for(int i = 0; i < contexts.size(); ++i) {
+            if(!contexts.at(i).same(vf, itf, w, h, r, d)) continue;
+            if(i > 0) contexts.move(i, 0);
+            return contexts.constFirst().id;
+        }
+        if(contexts.size() >= kLabelContexts) contexts.removeLast();   // its entries age out of the LRU (its id is never reused)
+        contexts.prepend(LabelContext{vf, itf, w, h, r, d, nextId++});
+        return contexts.constFirst().id;
+    }
+};
+LabelCache& labelCache() {
+    static LabelCache cache;   // GUI thread only (paint and pointer events)
+    return cache;
 }
+#ifdef EXPLORER_TEST_HOOKS
+bool g_labelCacheOff = false;
+#endif
+}
+
+#ifdef EXPLORER_TEST_HOOKS
+int explorerPlateLabelCacheForTests(int command) {
+    LabelCache& c = labelCache();
+    switch(command) {
+    case 1: c.sizes.clear(); c.contexts.clear(); return 0;
+    case 2: g_labelCacheOff = true; return 0;
+    case 3: g_labelCacheOff = false; return 0;
+    case 4: return c.sizes.maxCost();
+    default: return int(c.sizes.size());
+    }
+}
+#endif
+
 // The label exactly as libfm's FolderItemDelegate::drawText lays it out (same font, wrap mode, line width, leading and line limit): the size of
 // the visible lines, the box its selection rectangle is built from. A plate measured any other way (wrap ANYWHERE, a 3-line cap) was one
 // line short of a name that wraps at its spaces ('Gravando 2026-12-09 085902.mp4' is 2 lines that way and 3 in the delegate).
-static QSizeF explorerIconLabelSize(const QListView* list, const QModelIndex& index) {
-    QSize margins(3, 3), itemSize = list->gridSize();
-    if(const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName))) {
-        margins = d->getMargins();
-        if(d->itemSize().isValid()) itemSize = d->itemSize();
-    }
+static QSizeF explorerIconLabelSize(const QListView* list, const QModelIndex& index, const Fm::FolderItemDelegate* d, const QSize& margins) {
+    QSize itemSize = list->gridSize();
+    if(d && d->itemSize().isValid()) itemSize = d->itemSize();
     if(!itemSize.isValid()) itemSize = list->visualRect(index).size();
-    // QStyledItemDelegate::initStyleOption + libfm: the model's font, italic for hidden files (the leading keeps the view's metrics)
-    QFont font = list->font();
-    const QFontMetrics fm(font);
-    if(const QVariant v = index.data(Qt::FontRole); v.isValid()) font = qvariant_cast<QFont>(v).resolve(font);
-    if(const auto file = index.data(Fm::FolderModel::FileInfoRole).value<std::shared_ptr<const Fm::FileInfo>>(); file && file->isHidden()) font.setItalic(true);
-    const QString text = index.data(Qt::DisplayRole).toString();
     // textRect = the cell minus the margins, below the icon, adjusted by (2, 2, -2, -2)
     const qreal w = itemSize.width() - 2 * margins.width() - 4;
     const qreal h = itemSize.height() - 2 * margins.height() - list->iconSize().height() - 4;
+    const QString text = index.data(Qt::DisplayRole).toString();
     if(w <= 0 || text.isEmpty()) return QSizeF(0, 0);
+    // QStyledItemDelegate::initStyleOption + libfm: the model's font, italic for hidden files (the leading keeps the view's metrics)
+    const QFont viewFont = list->font();
+    QFont font = viewFont;
+    if(const QVariant v = index.data(Qt::FontRole); v.isValid()) font = qvariant_cast<QFont>(v).resolve(font);
+    if(const auto file = index.data(Fm::FolderModel::FileInfoRole).value<std::shared_ptr<const Fm::FileInfo>>(); file && file->isHidden()) font.setItalic(true);
+    LabelCache& cache = labelCache();
+    LabelKey key;
+#ifdef EXPLORER_TEST_HOOKS
+    const bool useCache = !g_labelCacheOff;
+#else
+    constexpr bool useCache = true;
+#endif
+    if(useCache) {
+        key = LabelKey{text, cache.contextFor(viewFont, font, w, h, list->devicePixelRatioF(), list->logicalDpiY())};
+        if(const QSizeF* hit = cache.sizes.object(key)) return *hit;
+    }
+    const QFontMetrics fm(viewFont);
     QTextLayout layout(text, font);
     QTextOption option;
     option.setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
@@ -858,15 +928,18 @@ static QSizeF explorerIconLabelSize(const QListView* list, const QModelIndex& in
     }
     layout.endLayout();
     if(!elided.isEmpty()) width = std::max(width, qreal(fm.horizontalAdvance(elided)));
-    return QSizeF(width, height);
+    const QSizeF size(width, height);
+    if(useCache) cache.sizes.insert(key, new QSizeF(size));
+    return size;
 }
 
 QRect explorerCellPlateRect(const QListView* list, const QModelIndex& index) {
     const QRect cell = list->visualRect(index);
     QSize margins(3, 3);   // libfm's FolderItemDelegate margins (its default); the delegate is libfm's own class, queried when present
-    if(const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName))) margins = d->getMargins();
+    const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName));
+    if(d) margins = d->getMargins();
     // libfm: the label starts 2 px below the icon box; its selection rectangle is the laid-out text +/- 2 px
-    const QSizeF label = explorerIconLabelSize(list, index);
+    const QSizeF label = explorerIconLabelSize(list, index, d, margins);
     const int textH = int(std::ceil(label.height()));
     // Medium icons (48 px; w17, .state/p8/w11-ref/4-hover-placa): the Windows plate is 74 px wide, centred on the icon (the libfm cell is
     // wider). Its height (68 with a one-line label, 83 with two) is NOT reproduced: libfm's delegate puts the label ~3-4 px lower than
