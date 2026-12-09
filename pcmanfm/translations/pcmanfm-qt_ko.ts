@@ -4030,6 +4030,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>확인</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>새 비트맵 이미지</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>새 압축(ZIP) 폴더</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8525,6 +8533,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>이전 기본값의 기록(%1)을 읽거나 쓸 수 없습니다. 아무것도 변경되지 않았습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>폴더(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>바로 가기(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>비트맵 이미지</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>텍스트 문서</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>압축(ZIP) 폴더</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>바로 가기 만들기</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>바로 가기는 이 컴퓨터의 폴더에만 만들 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>어떤 항목의 바로 가기를 만드시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>이 마법사를 사용하면 로컬 또는 네트워크 파일이나 폴더의 바로 가기를 만들 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>항목 위치 입력(&amp;T):</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>찾아보기(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>바로 가기 이름 입력(&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>마침(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>찾아보기</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>바로 가기가 가리킬 항목의 위치를 입력하십시오.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>인터넷 주소는 바로 가기의 대상으로 사용할 수 없습니다. 이 컴퓨터에 있는 파일이나 폴더의 위치를 입력하십시오.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>&quot;%1&quot; 파일을 찾을 수 없습니다. 위치를 올바르게 입력했는지 확인하십시오.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>바로 가기 이름이 올바르지 않습니다. &quot;/&quot;가 없는 이름을 입력하십시오.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>바로 가기를 만들 수 없습니다: %1</translation>
     </message>
 </context>
 </TS>

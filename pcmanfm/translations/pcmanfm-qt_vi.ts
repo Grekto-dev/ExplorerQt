@@ -4032,6 +4032,14 @@ Bạn vẫn muốn gộp thư mục này</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Hình ảnh bitmap mới</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Thư mục nén (zip) mới</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8527,6 +8535,89 @@ Bạn có muốn thay thế nó không?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Không thể đọc hoặc ghi bản ghi của mặc định trước đó (%1). Không có gì được thay đổi.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Thư mục</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Lối tắt</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Hình ảnh Bitmap</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Tài liệu Văn bản</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Thư mục nén (zip)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Tạo Lối tắt</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Chỉ có thể tạo lối tắt trong các thư mục trên máy tính này.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Bạn muốn tạo lối tắt cho mục nào?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Trình hướng dẫn này giúp bạn tạo lối tắt đến các tệp hoặc thư mục cục bộ hay trên mạng.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Nhập vị trí của mục:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Duyệt...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Nhập &amp;tên cho lối tắt này:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Hoàn tất</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Duyệt</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Nhập vị trí của mục mà lối tắt sẽ trỏ tới.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Không thể dùng địa chỉ Internet làm đích của lối tắt. Nhập vị trí của một tệp hoặc thư mục trên máy tính này.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Không tìm thấy tệp &quot;%1&quot;. Hãy đảm bảo bạn đã nhập đúng vị trí.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Tên lối tắt không hợp lệ. Nhập tên không có &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Không thể tạo lối tắt: %1</translation>
     </message>
 </context>
 </TS>

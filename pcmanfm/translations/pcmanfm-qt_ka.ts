@@ -4036,6 +4036,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>ახალი Bitmap გამოსახულება</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>ახალი შეკუმშული (zip) საქაღალდე</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8531,6 +8539,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>წინა ნაგულისხმევის ჩანაწერის (%1) წაკითხვა ან ჩაწერა ვერ მოხერხდა. არაფერი შეცვლილა.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;საქაღალდე</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;მალსახმობი</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitmap გამოსახულება</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>ტექსტური დოკუმენტი</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>შეკუმშული (zip) საქაღალდე</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>მალსახმობის შექმნა</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>მალსახმობების შექმნა მხოლოდ ამ კომპიუტერის საქაღალდეებშია შესაძლებელი.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>რომელი ელემენტისთვის გსურთ მალსახმობის შექმნა?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>ეს ოსტატი დაგეხმარებათ ლოკალური ან ქსელური ფაილების ან საქაღალდეების მალსახმობების შექმნაში.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;შეიყვანეთ ელემენტის მდებარეობა:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;დათვალიერება...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>შეიყვანეთ ამ მალსახმობის &amp;სახელი:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>დას&amp;რულება</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>დათვალიერება</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>შეიყვანეთ იმ ელემენტის მდებარეობა, რომელზეც მალსახმობი მიუთითებს.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>ინტერნეტ-მისამართის გამოყენება მალსახმობის სამიზნედ შეუძლებელია. შეიყვანეთ ამ კომპიუტერზე არსებული ფაილის ან საქაღალდის მდებარეობა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>ფაილი &quot;%1&quot; ვერ მოიძებნა. დარწმუნდით, რომ მდებარეობა სწორად არის შეყვანილი.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>მალსახმობის სახელი არასწორია. შეიყვანეთ სახელი &quot;/&quot;-ის გარეშე.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>მალსახმობის შექმნა ვერ მოხერხდა: %1</translation>
     </message>
 </context>
 </TS>

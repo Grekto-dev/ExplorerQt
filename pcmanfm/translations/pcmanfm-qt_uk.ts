@@ -4040,6 +4040,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Новий точковий малюнок</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Нова стиснута ZIP-папка</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8535,6 +8543,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Не вдалося прочитати або записати дані про попереднє значення (%1). Нічого не змінено.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Папка</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Ярлик</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Точковий малюнок</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Текстовий документ</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Стиснута ZIP-папка</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Створити ярлик</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Ярлики можна створювати лише в папках цього комп'ютера.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Для якого елемента потрібно створити ярлик?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Цей майстер допомагає створювати ярлики для локальних або мережевих файлів і папок.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Введіть розташування елемента:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Огляд...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Введіть &amp;ім'я ярлика:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Готово</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Скасувати</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Огляд</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Введіть розташування елемента, на який указуватиме ярлик.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Інтернет-адреси не можна використовувати як об'єкт ярлика. Введіть розташування файлу або папки на цьому комп'ютері.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Не вдалося знайти файл &quot;%1&quot;. Перевірте, чи правильно введено розташування.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Неприпустиме ім'я ярлика. Введіть ім'я без &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Не вдалося створити ярлик: %1</translation>
     </message>
 </context>
 </TS>

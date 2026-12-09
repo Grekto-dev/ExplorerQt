@@ -4031,6 +4031,14 @@ Vil du likevel slå sammen denne mappen</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Nytt punktgrafikkbilde</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Ny komprimert (zippet) mappe</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8526,6 +8534,89 @@ Vil du erstatte den?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Kunne ikke lese eller skrive oppføringen for forrige standard (%1). Ingenting ble endret.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mappe</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Snarvei</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Punktgrafikkbilde</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Tekstdokument</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Komprimert (zippet) mappe</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Opprett snarvei</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Snarveier kan bare opprettes i mapper på denne datamaskinen.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Hvilket element vil du opprette en snarvei for?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Denne veiviseren hjelper deg med å opprette snarveier til lokale filer eller mapper eller filer og mapper på nettverket.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Skriv inn plasseringen til elementet:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Bla gjennom...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Skriv inn et &amp;navn på snarveien:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Fullfør</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Bla gjennom</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Skriv inn plasseringen til elementet som snarveien skal peke til.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internett-adresser kan ikke brukes som mål for en snarvei. Skriv inn plasseringen til en fil eller mappe på denne datamaskinen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Finner ikke filen &quot;%1&quot;. Kontroller at plasseringen er skrevet riktig.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Navnet på snarveien er ugyldig. Skriv inn et navn uten &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Kan ikke opprette snarveien: %1</translation>
     </message>
 </context>
 </TS>

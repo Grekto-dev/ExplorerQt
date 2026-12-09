@@ -4021,6 +4021,14 @@ Vai tomēr vēlaties apvienot šo mapi</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Jauns bitkartes attēls</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Jauna saspiesta (zip) mape</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8516,6 +8524,89 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nevarēja nolasīt vai ierakstīt iepriekšējā noklusējuma ierakstu (%1). Nekas netika mainīts.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mape</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Saīsne</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitkartes attēls</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Teksta dokuments</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Saspiesta (zip) mape</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Izveidot saīsni</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Saīsnes var izveidot tikai šī datora mapēs.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Kuram vienumam vēlaties izveidot saīsni?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Šis vednis palīdz izveidot saīsnes uz lokāliem vai tīkla failiem vai mapēm.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Ierakstiet vienuma atrašanās vietu:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Pārlūkot...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Ierakstiet šīs saīsnes &amp;nosaukumu:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>Pa&amp;beigt</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Pārlūkot</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Ierakstiet tā vienuma atrašanās vietu, uz kuru norādīs saīsne.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Interneta adreses nevar izmantot kā saīsnes mērķi. Ierakstiet šī datora faila vai mapes atrašanās vietu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Failu &quot;%1&quot; nevar atrast. Pārliecinieties, vai atrašanās vieta ierakstīta pareizi.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Saīsnes nosaukums nav derīgs. Ierakstiet nosaukumu bez &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Saīsni nevarēja izveidot: %1</translation>
     </message>
 </context>
 </TS>

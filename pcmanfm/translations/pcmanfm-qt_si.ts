@@ -4020,6 +4020,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>නව බිට්මැප් රූපය</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>නව සම්පීඩිත (zip) ෆෝල්ඩරය</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8515,6 +8523,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>පෙර පෙරනිමියේ වාර්තාව (%1) කියවීමට හෝ ලිවීමට නොහැකි විය. කිසිවක් වෙනස් කළේ නැත.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;කෙටිමඟ</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>බිට්මැප් රූපය</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>පෙළ ලේඛනය</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>සම්පීඩිත (zip) ෆෝල්ඩරය</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>කෙටිමඟ සාදන්න</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>කෙටිමං සෑදිය හැක්කේ මෙම පරිගණකයේ ෆෝල්ඩරවල පමණි.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>ඔබට කෙටිමඟක් සෑදීමට අවශ්‍ය කුමන අයිතමය සඳහාද?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>මෙම විශාරදය දේශීය හෝ ජාල ගොනු හෝ ෆෝල්ඩර සඳහා කෙටිමං සෑදීමට ඔබට උදව් කරයි.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>අයිතමයේ ස්ථානය &amp;ටයිප් කරන්න:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;පිරික්සන්න...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>මෙම කෙටිමඟ සඳහා &amp;නමක් ටයිප් කරන්න:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;අවසන් කරන්න</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>පිරික්සන්න</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>කෙටිමඟ යොමු කරන අයිතමයේ ස්ථානය ටයිප් කරන්න.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>අන්තර්ජාල ලිපින කෙටිමඟක ඉලක්කය ලෙස භාවිත කළ නොහැක. මෙම පරිගණකයේ ගොනුවක හෝ ෆෝල්ඩරයක ස්ථානය ටයිප් කරන්න.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>&quot;%1&quot; ගොනුව සොයාගත නොහැක. ස්ථානය නිවැරදිව ටයිප් කර ඇති බව තහවුරු කරන්න.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>කෙටිමඟේ නම වලංගු නොවේ. &quot;/&quot; නොමැති නමක් ටයිප් කරන්න.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>කෙටිමඟ සෑදිය නොහැකි විය: %1</translation>
     </message>
 </context>
 </TS>

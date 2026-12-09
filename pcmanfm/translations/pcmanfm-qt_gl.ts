@@ -4023,6 +4023,14 @@ Aínda queres combinar este cartafol</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Imaxe de mapa de bits nova</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Cartafol comprimido (zip) novo</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8518,6 +8526,89 @@ Desexa substituílo?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Non se puido ler nin escribir o rexistro do predeterminado anterior (%1). Non se cambiou nada.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Cartafol</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Atallo</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Imaxe de mapa de bits</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Documento de texto</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Cartafol comprimido (zip)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Crear atallo</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Só se poden crear atallos en cartafoles deste computador.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Para que elemento desexa crear un atallo?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Este asistente axúdao a crear atallos a ficheiros ou cartafoles locais ou da rede.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Escriba a localización do elemento:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>Ex&amp;aminar...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Escriba un &amp;nome para este atallo:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Finalizar</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Examinar</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Escriba a localización do elemento ao que apuntará o atallo.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Os enderezos de Internet non se poden usar como destino dun atallo. Escriba a localización dun ficheiro ou cartafol deste computador.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Non se atopou o ficheiro &quot;%1&quot;. Comprobe que a localización se escribiu correctamente.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>O nome do atallo non é válido. Escriba un nome sen &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Non foi posible crear o atallo: %1</translation>
     </message>
 </context>
 </TS>

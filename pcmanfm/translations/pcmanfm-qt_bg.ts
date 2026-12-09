@@ -4033,6 +4033,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Ново растерно изображение</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Нова компресирана (zip) папка</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8528,6 +8536,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Не може да се прочете или запише записът за предишната настройка (%1). Нищо не е променено.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Папка</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>П&amp;ряк път</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Растерно изображение</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Текстов документ</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Компресирана (zip) папка</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Създаване на пряк път</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Преки пътища могат да се създават само в папки на този компютър.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>За кой елемент искате да създадете пряк път?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Този съветник ви помага да създавате преки пътища към локални или мрежови файлове и папки.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Въведете местоположението на елемента:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Преглед...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Въведете &amp;име за този пряк път:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Готово</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Отказ</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Преглед</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Въведете местоположението на елемента, към който ще сочи прекият път.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Интернет адреси не могат да се използват като цел на пряк път. Въведете местоположението на файл или папка на този компютър.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Файлът &quot;%1&quot; не е намерен. Проверете дали местоположението е въведено правилно.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Името на прекия път е невалидно. Въведете име без &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Прекият път не може да бъде създаден: %1</translation>
     </message>
 </context>
 </TS>

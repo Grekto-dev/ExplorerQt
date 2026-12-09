@@ -4050,6 +4050,14 @@ Ainda pretende intercalar esta pasta</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Nova imagem de mapa de bits</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Nova pasta comprimida (zipada)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8531,6 +8539,89 @@ Pretende substituí-lo?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Não foi possível ler ou escrever o registo da predefinição anterior (%1). Nada foi alterado.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Pasta</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Atalho</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Imagem de mapa de bits</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Documento de texto</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Pasta comprimida (zipada)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Criar Atalho</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Só é possível criar atalhos em pastas deste computador.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Para que item pretende criar um atalho?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Este assistente ajuda a criar atalhos para ficheiros ou pastas, locais ou de rede.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Escreva a localização do item:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>P&amp;rocurar...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Escreva um &amp;nome para este atalho:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Concluir</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Procurar</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Escreva a localização do item para o qual o atalho vai apontar.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Os endereços da Internet não podem ser utilizados como destino de um atalho. Escreva a localização de um ficheiro ou pasta deste computador.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Não foi possível encontrar o ficheiro &quot;%1&quot;. Verifique se a localização foi escrita corretamente.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>O nome do atalho não é válido. Escreva um nome sem &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Não foi possível criar o atalho: %1</translation>
     </message>
 </context>
 </TS>

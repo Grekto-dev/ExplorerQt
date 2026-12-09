@@ -4035,6 +4035,14 @@ Kas soovite selle kausta ikkagi ühendada</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Uus bitmap-pilt</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Uus tihendatud (zip-) kaust</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8530,6 +8538,89 @@ Mõnes rakenduses „Kuva kaustas“ kasutab teist süsteemiteenust (org.freedes
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Eelmise vaikeväärtuse kirjet (%1) ei saanud lugeda ega kirjutada. Midagi ei muudetud.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Kaust</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Otsetee</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitmap-pilt</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Tekstidokument</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Tihendatud (zip-) kaust</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Loo otsetee</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Otseteid saab luua ainult selle arvuti kaustadesse.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Millisele üksusele soovite otsetee luua?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>See viisard aitab teil luua otseteid kohalikele või võrgus asuvatele failidele ja kaustadele.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Tippige üksuse asukoht:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Sirvi...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Tippige selle otsetee &amp;nimi:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Valmis</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Sirvi</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Tippige selle üksuse asukoht, millele otsetee osutab.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Interneti-aadresse ei saa otsetee sihtkohana kasutada. Tippige selle arvuti faili või kausta asukoht.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Faili &quot;%1&quot; ei leitud. Veenduge, et asukoht on õigesti tipitud.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Otsetee nimi pole sobiv. Tippige nimi ilma märgita &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Otseteed ei saanud luua: %1</translation>
     </message>
 </context>
 </TS>

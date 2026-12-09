@@ -4000,6 +4000,14 @@ Volètz çaquelà fusionar aqueste dossièr</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Imatge matriciala novèla</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Dossièr compressat (zip) novèl</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8495,6 +8503,89 @@ Volètz lo remplaçar ?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Impossible de legir o d’escriure l’enregistrament de la valor per defaut precedenta (%1). Res es pas estat cambiat.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Dossièr</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Acorchi</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Imatge matriciala</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Document tèxte</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Dossièr compressat (zip)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Crear un acorchi</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Los acorchis se pòdon crear sonque dins de dossièrs d'aqueste ordenador.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Per quin element volètz crear un acorchi ?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Aqueste assistent vos ajuda a crear d'acorchis cap a de fichièrs o dossièrs locals o del ret.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Picatz l'emplaçament de l'element :</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Navegar...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Picatz un n&amp;om per aqueste acorchi :</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Acabar</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anullar</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Navegar</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Picatz l'emplaçament de l'element cap al qual mandarà l'acorchi.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Las adreças Internet se pòdon pas utilizar coma cibla d'un acorchi. Picatz l'emplaçament d'un fichièr o dossièr d'aqueste ordenador.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Impossible de trobar lo fichièr &quot;%1&quot;. Verificatz que l'emplaçament es estat picat corrèctament.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Lo nom de l'acorchi es pas valid. Picatz un nom sens &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Impossible de crear l'acorchi : %1</translation>
     </message>
 </context>
 </TS>

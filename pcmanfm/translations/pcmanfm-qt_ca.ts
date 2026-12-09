@@ -4039,6 +4039,14 @@ Encara voleu combinar aquesta carpeta</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Imatge de mapa de bits nova</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Carpeta comprimida (zip) nova</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8534,6 +8542,89 @@ Voleu substituir-lo?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>No s’ha pogut llegir ni escriure el registre del valor predeterminat anterior (%1). No s’ha canviat res.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Carpeta</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Drecera</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Imatge de mapa de bits</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Document de text</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Carpeta comprimida (zip)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Crea una drecera</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Només es poden crear dreceres a les carpetes d'aquest ordinador.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Per a quin element voleu crear una drecera?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Aquest auxiliar us ajuda a crear dreceres a fitxers o carpetes locals o de la xarxa.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Escriviu la ubicació de l'element:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Navega...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Escriviu un n&amp;om per a aquesta drecera:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Finalitza</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Navega</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Escriviu la ubicació de l'element al qual apuntarà la drecera.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Les adreces d'Internet no es poden fer servir com a destinació d'una drecera. Escriviu la ubicació d'un fitxer o una carpeta d'aquest ordinador.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>No s'ha trobat el fitxer &quot;%1&quot;. Comproveu que la ubicació s'ha escrit correctament.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>El nom de la drecera no és vàlid. Escriviu un nom sense &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>No s'ha pogut crear la drecera: %1</translation>
     </message>
 </context>
 </TS>

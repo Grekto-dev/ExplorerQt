@@ -3994,6 +3994,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>يېڭى Bitmap سۈرەت</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>يېڭى پرېسلانغان (zip) قىسقۇچ</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8489,6 +8497,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>ئالدىنقى كۆڭۈلدىكىنىڭ خاتىرىسىنى (%1) ئوقۇش ياكى يېزىش مۇمكىن بولمىدى. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>قىسقۇچ(&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>تېزلەتمە(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitmap سۈرەت</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>تېكىست پۈتۈكى</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>پرېسلانغان (zip) قىسقۇچ</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>تېزلەتمە قۇرۇش</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>تېزلەتمىنى پەقەت بۇ كومپيۇتېردىكى قىسقۇچلاردىلا قۇرغىلى بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>قايسى تۈر ئۈچۈن تېزلەتمە قۇرماقچى؟</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>بۇ يېتەكچى يەرلىك ياكى تور ھۆججەت ياكى قىسقۇچلارنىڭ تېزلەتمىسىنى قۇرۇشىڭىزغا ياردەم بېرىدۇ.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>تۈرنىڭ ئورنىنى كىرگۈزۈڭ(&amp;T):</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>كۆز يۈگۈرت(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>بۇ تېزلەتمىنىڭ ئاتىنى كىرگۈزۈڭ(&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>تامام(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىلىش</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>كۆز يۈگۈرت</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>تېزلەتمە كۆرسىتىدىغان تۈرنىڭ ئورنىنى كىرگۈزۈڭ.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>ئىنتېرنېت ئادرېسىنى تېزلەتمىنىڭ نىشانى قىلىپ ئىشلەتكىلى بولمايدۇ. بۇ كومپيۇتېردىكى ھۆججەت ياكى قىسقۇچنىڭ ئورنىنى كىرگۈزۈڭ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>&quot;%1&quot; ھۆججىتى تېپىلمىدى. ئورۇننىڭ توغرا كىرگۈزۈلگەنلىكىنى جەزملەڭ.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>تېزلەتمە ئاتى ئىناۋەتسىز. &quot;/&quot; يوق ئات كىرگۈزۈڭ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>تېزلەتمىنى قۇرغىلى بولمىدى: %1</translation>
     </message>
 </context>
 </TS>

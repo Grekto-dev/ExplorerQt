@@ -4036,6 +4036,14 @@ Haluatko silti yhdistää tämän kansion</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Uusi bittikarttakuva</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Uusi pakattu (zip) kansio</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8531,6 +8539,89 @@ Haluatko korvata sen?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Edellisen oletuksen tietoa (%1) ei voitu lukea tai kirjoittaa. Mitään ei muutettu.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Kansio</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Pikakuvake</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bittikarttakuva</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Tekstiasiakirja</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Pakattu (zip) kansio</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Luo pikakuvake</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Pikakuvakkeita voi luoda vain tämän tietokoneen kansioihin.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Mille kohteelle haluat luoda pikakuvakkeen?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Tämän ohjatun toiminnon avulla voit luoda pikakuvakkeita paikallisiin tai verkon tiedostoihin tai kansioihin.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Kirjoita kohteen sijainti:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Selaa...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Kirjoita pikakuvakkeen &amp;nimi:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Valmis</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Peruuta</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Selaa</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Kirjoita sen kohteen sijainti, johon pikakuvake osoittaa.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internet-osoitteita ei voi käyttää pikakuvakkeen kohteena. Kirjoita tämän tietokoneen tiedoston tai kansion sijainti.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Tiedostoa &quot;%1&quot; ei löydy. Varmista, että sijainti on kirjoitettu oikein.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Pikakuvakkeen nimi ei kelpaa. Kirjoita nimi ilman merkkiä &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Pikakuvaketta ei voitu luoda: %1</translation>
     </message>
 </context>
 </TS>

@@ -3994,6 +3994,14 @@ Entá quies combinar esta carpeta</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Imaxe de mapa de bits nueva</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Carpeta comprimida (zip) nueva</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8489,6 +8497,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nun se pudo lleer nin escribir el rexistru del predetermináu anterior (%1). Nun se camudó nada.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Carpeta</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Atayu</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Imaxe de mapa de bits</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Documentu de testu</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Carpeta comprimida (zip)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Crear un atayu</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Los atayos namás se puen crear en carpetes d'esti ordenador.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>¿Pa qué elementu quies crear un atayu?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Esti asistente ayúdate a crear atayos a ficheros o carpetes llocales o de la rede.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Escribi l'allugamientu del elementu:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Restolar...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Escribi un &amp;nome pa esti atayu:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Finar</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Restolar</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Escribi l'allugamientu del elementu al que va apuntar l'atayu.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Les direiciones d'Internet nun se puen usar como destín d'un atayu. Escribi l'allugamientu d'un ficheru o carpeta d'esti ordenador.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Nun s'atopó'l ficheru &quot;%1&quot;. Comprueba que l'allugamientu se escribió correutamente.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>El nome del atayu nun ye válidu. Escribi un nome ensin &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Nun se pudo crear l'atayu: %1</translation>
     </message>
 </context>
 </TS>

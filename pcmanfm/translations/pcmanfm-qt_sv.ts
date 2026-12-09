@@ -4036,6 +4036,14 @@ Vill du ändå sammanfoga den här mappen</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Ny bitmappsbild</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Ny komprimerad (zippad) mapp</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8531,6 +8539,89 @@ Vill du ersätta den?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Det gick inte att läsa eller skriva posten för den tidigare standarden (%1). Inget ändrades.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mapp</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Genväg</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitmappsbild</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Textdokument</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Komprimerad (zippad) mapp</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Skapa genväg</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Genvägar kan bara skapas i mappar på den här datorn.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Vilket objekt vill du skapa en genväg för?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Den här guiden hjälper dig att skapa genvägar till lokala filer eller mappar eller filer och mappar i nätverket.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Ange objektets plats:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>B&amp;läddra...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Ange ett &amp;namn för genvägen:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Slutför</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Bläddra</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Ange platsen för objektet som genvägen ska peka på.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internetadresser kan inte användas som mål för en genväg. Ange platsen för en fil eller mapp på den här datorn.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Det gick inte att hitta filen &quot;%1&quot;. Kontrollera att platsen har angetts korrekt.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Genvägens namn är ogiltigt. Ange ett namn utan &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Det gick inte att skapa genvägen: %1</translation>
     </message>
 </context>
 </TS>

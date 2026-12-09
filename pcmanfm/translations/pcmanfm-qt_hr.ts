@@ -4040,6 +4040,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Nova slika bitne karte</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Nova komprimirana (zipana) mapa</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8535,6 +8543,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nije moguće pročitati ni zapisati zapis prethodnog zadanog (%1). Ništa nije promijenjeno.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Mapa</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Prečac</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Slika bitne karte</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Tekstni dokument</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Komprimirana (zipana) mapa</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Izradi prečac</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Prečaci se mogu izraditi samo u mapama na ovom računalu.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Za koju stavku želite izraditi prečac?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Ovaj čarobnjak pomaže vam izraditi prečace do lokalnih ili mrežnih datoteka i mapa.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Upišite mjesto stavke:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>Pre&amp;gledaj...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Upišite &amp;naziv ovog prečaca:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Završi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Odustani</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Pregledaj</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Upišite mjesto stavke na koju će prečac upućivati.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internetske adrese ne mogu se koristiti kao odredište prečaca. Upišite mjesto datoteke ili mape na ovom računalu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Datoteka &quot;%1&quot; nije pronađena. Provjerite je li mjesto ispravno upisano.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Naziv prečaca nije valjan. Upišite naziv bez &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Prečac nije moguće izraditi: %1</translation>
     </message>
 </context>
 </TS>

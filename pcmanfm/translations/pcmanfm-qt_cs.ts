@@ -4040,6 +4040,14 @@ Chcete přesto tuto složku sloučit</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Nový rastrový obrázek</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Nová komprimovaná složka (metoda ZIP)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8535,6 +8543,89 @@ Chcete jej nahradit?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nelze přečíst ani zapsat záznam předchozího výchozího nastavení (%1). Nic se nezměnilo.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Složka</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Zástupce</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Rastrový obrázek</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Textový dokument</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Komprimovaná složka (metoda ZIP)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Vytvořit zástupce</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Zástupce lze vytvářet jen ve složkách tohoto počítače.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Pro jakou položku chcete vytvořit zástupce?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Tento průvodce vám pomůže vytvořit zástupce místních nebo síťových souborů či složek.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Zadejte umístění položky:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Procházet...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Zadejte &amp;název zástupce:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Dokončit</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Procházet</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Zadejte umístění položky, na kterou bude zástupce odkazovat.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internetové adresy nelze použít jako cíl zástupce. Zadejte umístění souboru nebo složky v tomto počítači.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Soubor &quot;%1&quot; nebyl nalezen. Ověřte, že je umístění zadáno správně.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Název zástupce není platný. Zadejte název bez znaku &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Zástupce nelze vytvořit: %1</translation>
     </message>
 </context>
 </TS>

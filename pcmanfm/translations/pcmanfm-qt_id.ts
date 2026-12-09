@@ -4033,6 +4033,14 @@ Apakah Anda tetap ingin menggabungkan folder ini</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Gambar bitmap Baru</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Folder terkompresi (zip) Baru</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8528,6 +8536,89 @@ Apakah Anda ingin menggantinya?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Tidak dapat membaca atau menulis catatan bawaan sebelumnya (%1). Tidak ada yang diubah.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Folder</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Pintasan</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Gambar bitmap</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Dokumen Teks</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Folder terkompresi (zip)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Buat Pintasan</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Pintasan hanya dapat dibuat di folder pada komputer ini.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Untuk item apa Anda ingin membuat pintasan?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Wizard ini membantu Anda membuat pintasan ke file atau folder lokal maupun jaringan.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Ketik lokasi item:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Telusuri...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Ketik &amp;nama untuk pintasan ini:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Selesai</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Telusuri</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Ketik lokasi item yang akan dituju pintasan.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Alamat internet tidak dapat digunakan sebagai target pintasan. Ketik lokasi file atau folder di komputer ini.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>File &quot;%1&quot; tidak ditemukan. Pastikan lokasinya diketik dengan benar.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Nama pintasan tidak valid. Ketik nama tanpa &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Pintasan tidak dapat dibuat: %1</translation>
     </message>
 </context>
 </TS>

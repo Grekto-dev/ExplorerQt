@@ -4007,6 +4007,14 @@ Nahi duzu hala ere karpeta hau bateratu</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Bit-mapa irudi berria</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Karpeta konprimitu (zip) berria</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8502,6 +8510,89 @@ Aplikazio batzuetako «Erakutsi karpetan» sistemako beste zerbitzu bat erabiltz
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Ezin izan da aurreko lehenetsiaren erregistroa (%1) irakurri edo idatzi. Ez da ezer aldatu.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Karpeta</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Lasterbidea</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bit-mapa irudia</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Testu-dokumentua</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Karpeta konprimitua (zip)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Sortu lasterbidea</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Ordenagailu honetako karpetetan soilik sor daitezke lasterbideak.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Zein elementurentzat sortu nahi duzu lasterbidea?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Morroi honek fitxategi edo karpeta lokal edo sareko lasterbideak sortzen laguntzen dizu.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Idatzi elementuaren kokapena:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Arakatu...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Idatzi lasterbide honen i&amp;zena:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>A&amp;maitu</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Arakatu</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Idatzi lasterbideak adieraziko duen elementuaren kokapena.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Interneteko helbideak ezin dira lasterbide baten helburu gisa erabili. Idatzi ordenagailu honetako fitxategi edo karpeta baten kokapena.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Ez da aurkitu &quot;%1&quot; fitxategia. Egiaztatu kokapena ondo idatzi dela.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Lasterbidearen izenak ez du balio. Idatzi &quot;/&quot; gabeko izen bat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Ezin izan da lasterbidea sortu: %1</translation>
     </message>
 </context>
 </TS>

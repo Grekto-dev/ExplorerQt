@@ -4040,6 +4040,14 @@ Czy nadal chcesz scalić ten folder</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Nowy obraz - mapa bitowa</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Nowy folder skompresowany (zip)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8535,6 +8543,89 @@ Czy chcesz go zamienić?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nie można odczytać ani zapisać rekordu poprzedniego ustawienia (%1). Nic nie zostało zmienione.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Folder</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Skrót</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Obraz - mapa bitowa</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Dokument tekstowy</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Folder skompresowany (zip)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Utwórz skrót</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Skróty można tworzyć tylko w folderach na tym komputerze.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Dla jakiego elementu chcesz utworzyć skrót?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Ten kreator pomaga tworzyć skróty do lokalnych lub sieciowych plików albo folderów.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Wpisz lokalizację elementu:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Przeglądaj...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Wpisz &amp;nazwę tego skrótu:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Zakończ</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Przeglądaj</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Wpisz lokalizację elementu, na który ma wskazywać skrót.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Adresów internetowych nie można używać jako miejsca docelowego skrótu. Wpisz lokalizację pliku lub folderu na tym komputerze.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Nie można odnaleźć pliku &quot;%1&quot;. Upewnij się, że lokalizacja została wpisana poprawnie.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Nazwa skrótu jest nieprawidłowa. Wpisz nazwę bez znaku &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Nie można utworzyć skrótu: %1</translation>
     </message>
 </context>
 </TS>

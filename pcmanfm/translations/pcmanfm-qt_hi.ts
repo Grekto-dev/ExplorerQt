@@ -4031,6 +4031,14 @@ Ainda deseja mesclar esta pasta</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>नई बिटमैप छवि</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>नया संपीड़ित (ज़िप किया गया) फ़ोल्डर</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8526,6 +8534,89 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>पिछले डिफ़ॉल्ट का रिकॉर्ड (%1) पढ़ा या लिखा नहीं जा सका। कुछ भी नहीं बदला गया।</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>फ़ोल्डर (&amp;F)</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>शॉर्टकट (&amp;S)</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>बिटमैप छवि</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>टेक्स्ट दस्तावेज़</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>संपीड़ित (ज़िप किया गया) फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>शॉर्टकट बनाएँ</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>शॉर्टकट केवल इस कंप्यूटर के फ़ोल्डरों में बनाए जा सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>आप किस आइटम के लिए शॉर्टकट बनाना चाहते हैं?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>यह विज़ार्ड स्थानीय या नेटवर्क फ़ाइलों या फ़ोल्डरों के शॉर्टकट बनाने में आपकी सहायता करता है।</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>आइटम का स्थान लिखें (&amp;T):</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>ब्राउज़ करें (&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>इस शॉर्टकट के लिए नाम लिखें (&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>समाप्त (&amp;F)</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>ब्राउज़ करें</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>उस आइटम का स्थान लिखें जिसकी ओर शॉर्टकट इंगित करेगा।</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>इंटरनेट पतों को शॉर्टकट के लक्ष्य के रूप में उपयोग नहीं किया जा सकता। इस कंप्यूटर पर किसी फ़ाइल या फ़ोल्डर का स्थान लिखें।</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>फ़ाइल &quot;%1&quot; नहीं मिली। सुनिश्चित करें कि स्थान सही लिखा गया है।</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>शॉर्टकट का नाम मान्य नहीं है। &quot;/&quot; के बिना कोई नाम लिखें।</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>शॉर्टकट नहीं बनाया जा सका: %1</translation>
     </message>
 </context>
 </TS>

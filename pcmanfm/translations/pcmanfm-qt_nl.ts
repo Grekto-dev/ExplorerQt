@@ -4035,6 +4035,14 @@ Wilt u deze map nog steeds samenvoegen</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Nieuwe bitmapafbeelding</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Nieuwe gecomprimeerde (gezipte) map</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8530,6 +8538,89 @@ Wilt u het vervangen?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Kan de registratie van de vorige standaard niet lezen of schrijven (%1). Er is niets gewijzigd.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Map</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Snelkoppeling</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Bitmapafbeelding</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Tekstdocument</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Gecomprimeerde (gezipte) map</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Snelkoppeling maken</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Snelkoppelingen kunnen alleen in mappen op deze computer worden gemaakt.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Voor welk item wilt u een snelkoppeling maken?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Met deze wizard kunt u snelkoppelingen maken naar lokale bestanden of mappen of bestanden of mappen op het netwerk.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Typ de locatie van het item:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Bladeren...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Typ een &amp;naam voor deze snelkoppeling:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>&amp;Voltooien</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Bladeren</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Typ de locatie van het item waarnaar de snelkoppeling moet verwijzen.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Internetadressen kunnen niet worden gebruikt als doel van een snelkoppeling. Typ de locatie van een bestand of map op deze computer.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Het bestand &quot;%1&quot; is niet gevonden. Controleer of de locatie juist is getypt.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>De naam van de snelkoppeling is ongeldig. Typ een naam zonder &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Kan de snelkoppeling niet maken: %1</translation>
     </message>
 </context>
 </TS>

@@ -4012,6 +4012,14 @@ An mian leat an fillteán seo a chumasc fós</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Novo(a) Imagem de bitmap</source>
+        <translation>Íomhá ghiotánléarscáile nua</translation>
+    </message>
+    <message>
+        <source>Novo(a) Pasta compactada</source>
+        <translation>Fillteán comhbhrúite (zip) nua</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerSpeedGraph</name>
@@ -8507,6 +8515,89 @@ An bhfuil fonn ort é a athsholáthar?</translation>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Níorbh fhéidir taifead an réamhshocraithe roimhe seo (%1) a léamh ná a scríobh. Níor athraíodh aon rud.</translation>
+    </message>
+</context>
+<context>
+    <name>ExplorerNewMenu</name>
+    <message>
+        <source>&amp;Pasta</source>
+        <translation>&amp;Fillteán</translation>
+    </message>
+    <message>
+        <source>&amp;Atalho</source>
+        <translation>&amp;Aicearra</translation>
+    </message>
+    <message>
+        <source>Imagem de bitmap</source>
+        <translation>Íomhá ghiotánléarscáile</translation>
+    </message>
+    <message>
+        <source>Documento de Texto</source>
+        <translation>Doiciméad Téacs</translation>
+    </message>
+    <message>
+        <source>Pasta compactada</source>
+        <translation>Fillteán comhbhrúite (zip)</translation>
+    </message>
+    <message>
+        <source>Criar Atalho</source>
+        <translation>Cruthaigh aicearra</translation>
+    </message>
+    <message>
+        <source>Atalhos só podem ser criados em pastas deste computador.</source>
+        <translation>Ní féidir aicearraí a chruthú ach i bhfillteáin ar an ríomhaire seo.</translation>
+    </message>
+    <message>
+        <source>Para qual item você deseja criar um atalho?</source>
+        <translation>Cén mhír ar mhaith leat aicearra a chruthú di?</translation>
+    </message>
+    <message>
+        <source>Este assistente ajuda a criar atalhos para arquivos ou pastas, locais ou da rede.</source>
+        <translation>Cabhraíonn an draoi seo leat aicearraí a chruthú chuig comhaid nó fillteáin áitiúla nó líonra.</translation>
+    </message>
+    <message>
+        <source>&amp;Digite o local do item:</source>
+        <translation>&amp;Clóscríobh suíomh na míre:</translation>
+    </message>
+    <message>
+        <source>P&amp;rocurar...</source>
+        <translation>&amp;Brabhsáil...</translation>
+    </message>
+    <message>
+        <source>Digite um &amp;nome para este atalho:</source>
+        <translation>Clóscríobh &amp;ainm don aicearra seo:</translation>
+    </message>
+    <message>
+        <source>&amp;Concluir</source>
+        <translation>C&amp;ríochnaigh</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Procurar</source>
+        <translation>Brabhsáil</translation>
+    </message>
+    <message>
+        <source>Digite o local do item para o qual o atalho vai apontar.</source>
+        <translation>Clóscríobh suíomh na míre a mbeidh an aicearra ag pointeáil uirthi.</translation>
+    </message>
+    <message>
+        <source>Endereços da internet não podem ser usados como destino de um atalho. Digite o local de um arquivo ou pasta deste computador.</source>
+        <translation>Ní féidir seoltaí idirlín a úsáid mar sprioc aicearra. Clóscríobh suíomh comhaid nó fillteáin ar an ríomhaire seo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível encontrar o arquivo &quot;%1&quot;. Verifique se o local foi digitado corretamente.</source>
+        <translation>Níor aimsíodh an comhad &quot;%1&quot;. Deimhnigh gur clóscríobhadh an suíomh i gceart.</translation>
+    </message>
+    <message>
+        <source>O nome do atalho não é válido. Digite um nome sem &quot;/&quot;.</source>
+        <translation>Níl ainm an aicearra bailí. Clóscríobh ainm gan &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho: %1</source>
+        <translation>Níorbh fhéidir an aicearra a chruthú: %1</translation>
     </message>
 </context>
 </TS>
