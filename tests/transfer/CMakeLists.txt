@@ -23,11 +23,14 @@ add_executable(tst_explorertransfercontroller
     ../../pcmanfm/explorerconflictdialog.cpp
     ../../pcmanfm/explorerwindowshape.cpp
     ../../pcmanfm/exploreranimation.cpp
+    ../../pcmanfm/exploreranimationpolicy.cpp
+    ../../pcmanfm/explorerpopupmotion.cpp
 )
 target_include_directories(tst_explorertransfercontroller PRIVATE
     ../../pcmanfm
     ${LIBFMQT_SOURCE_DIR}
     ${LIBFMQT_INCLUDE_DIR}
+    ${Qt6Gui_PRIVATE_INCLUDE_DIRS}
 )
 target_link_libraries(tst_explorertransfercontroller PRIVATE Qt6::Core Qt6::Test Qt6::Widgets fm-qt6)
 enable_testing()

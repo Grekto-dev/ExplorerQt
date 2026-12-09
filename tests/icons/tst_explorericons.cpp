@@ -21,7 +21,7 @@ using namespace PCManFM;
 
 class ExplorerIconsTest : public QObject {
     Q_OBJECT
-private slots:
+private Q_SLOTS:
     void aliasesShareResource();
     void unknownNameReturnsNull();
     void iconsRenderAtRequestedSizes();

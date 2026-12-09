@@ -14,13 +14,15 @@ include("${REPO_ROOT}/icons/fluent/FluentTheme.cmake")
 explorer_generate_fluent_theme("${CMAKE_CURRENT_BINARY_DIR}/fluent-theme" FLUENT_THEME_FILES)
 include("${REPO_ROOT}/icons/clean/CleanTheme.cmake")
 explorer_generate_clean_theme("${CMAKE_CURRENT_BINARY_DIR}/redrawn-theme" REDRAWN_THEME_FILES)
-add_executable(tst_explorericons tst_explorericons.cpp ${REPO_ROOT}/pcmanfm/explorericons.cpp ${REPO_ROOT}/pcmanfm/explorericonframe.cpp ${REPO_ROOT}/pcmanfm/explorerwindowsicons.cpp ${REPO_ROOT}/pcmanfm/exploreranimation.cpp)
+add_executable(tst_explorericons tst_explorericons.cpp ${REPO_ROOT}/pcmanfm/explorericons.cpp ${REPO_ROOT}/pcmanfm/explorericonframe.cpp ${REPO_ROOT}/pcmanfm/explorerwindowsicons.cpp ${REPO_ROOT}/pcmanfm/exploreranimation.cpp
+    ${REPO_ROOT}/pcmanfm/exploreranimationpolicy.cpp ${REPO_ROOT}/pcmanfm/explorerpopupmotion.cpp)   # styleMenu() attaches the popup fades
 qt6_add_resources(tst_explorericons fluent_icons PREFIX "/icons" BASE "${CMAKE_CURRENT_BINARY_DIR}/fluent-theme" FILES ${FLUENT_THEME_FILES})
 qt6_add_resources(tst_explorericons redrawn_icons PREFIX "/icons" BASE "${CMAKE_CURRENT_BINARY_DIR}/redrawn-theme" FILES ${REDRAWN_THEME_FILES})
 target_compile_definitions(tst_explorericons PRIVATE FLUENT_MAPPING_JSON="${REPO_ROOT}/icons/fluent/mapping.json")
 qt6_add_resources(tst_explorericons explorer_icons PREFIX "/icons/explorerqt" BASE "${REPO_ROOT}/icons/explorer" FILES ${ICON_FILES})
 target_include_directories(tst_explorericons PRIVATE "${REPO_ROOT}/pcmanfm")
-target_link_libraries(tst_explorericons PRIVATE Qt6::Widgets Qt6::Test)
+target_include_directories(tst_explorericons PRIVATE "${Qt6Gui_PRIVATE_INCLUDE_DIRS}")   # qpa/qplatformnativeinterface.h (popup fades)
+target_link_libraries(tst_explorericons PRIVATE Qt6::Widgets Qt6::Test fm-qt6)   # fm-qt6 brings GIO and xcb, as for pcmanfm-core
 add_test(NAME explorer-icons COMMAND tst_explorericons)
 set_tests_properties(explorer-icons PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 
