@@ -1091,9 +1091,10 @@ class VersionAuthority(unittest.TestCase):
         self.assertNotIn('2.4.1+win11explorer1', (ROOT / 'scripts/make-deb.sh').read_text())
 
 
-# w62: the application icon (a folder with a Tux-style penguin, supplied by the project owner).
-APP_ICON_SHA256 = '68516d5cd13e98f33bb0407c71aa72a268ab82b393d6b4ae81fa1681cf484b0b'      # the shipped file
-APP_ICON_DRAWING_SHA256 = 'a4a4419168dcbcdf1a4d9dc8ad4378d0c537d228787368f19d2365a92b6621c9'   # from `<svg` to the end = the file as supplied, minus a leading newline
+# The application icon (a folder whose blue handle is a penguin's face, supplied by the project owner, with C2PA content credentials).
+APP_ICON_SHA256 = '4c281222b4f32cbb91c22a91a5dd81da4749007f67ed194937e04efeb4be4424'      # the shipped file = the file as supplied, byte for byte
+APP_ICON_DRAWING_SHA256 = APP_ICON_SHA256                                                   # from `<svg` to the end: the file starts with `<svg`
+PENGUIN_APP_ICON_SHA256 = '68516d5cd13e98f33bb0407c71aa72a268ab82b393d6b4ae81fa1681cf484b0b'  # the folder with the penguin (0.2.1 to 0.2.5)
 FORMER_APP_ICON_SHA256 = '351d47628c6d51d8b0bd5a2715f90cf4daad44baa864f59fa6a55e007617616a'    # the folder with a blue arrow (0.2.0)
 
 
@@ -1107,26 +1108,80 @@ class ApplicationIcon(unittest.TestCase):
 
     def test_the_packaged_svg_is_the_owners_new_icon(self):
         data = self.ICON.read_bytes()
-        self.assertNotEqual(sha256_of(data), FORMER_APP_ICON_SHA256, 'still the former icon')
+        for former in (FORMER_APP_ICON_SHA256, PENGUIN_APP_ICON_SHA256):
+            self.assertNotEqual(sha256_of(data), former, 'still a former icon')
         self.assertEqual(sha256_of(data), APP_ICON_SHA256)
         self.assertEqual(sha256_of(data[data.index(b'<svg'):]), APP_ICON_DRAWING_SHA256, 'the drawing itself must stay as supplied')
 
     def test_the_svg_carries_no_embedded_pictures_text_references_or_personal_metadata(self):
+        import base64
+        import re
         text = self.ICON.read_text(encoding='utf-8')
-        for token in ('<image', '<text', '<font', 'href', 'http://www.w3.org/1999/xlink', 'file://', 'inkscape', 'sodipodi', '<metadata',
+        for token in ('<image', '<text', '<font', 'href', 'http://www.w3.org/1999/xlink', 'file://', 'inkscape', 'sodipodi',
                       '<title', '<desc', '/home/', '/Users/', 'Downloads'):
             self.assertNotIn(token, text, token)
-        self.assertTrue(text.startswith('<?xml version="1.0" encoding="UTF-8"?>\n<!-- SPDX-License-Identifier: GPL-2.0-or-later -->'))
-        self.assertIn('provided by the project owner', text)
-        self.assertIn('Larry Ewing', text)
-        self.assertRegex(text, r'viewBox="0 0 120 120"')
+        self.assertTrue(text.startswith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200"'))
+        # the only metadata is the C2PA manifest the file came with (content credentials: produced with Claude at the owner's request)
+        blocks = re.findall(r'(?s)<metadata>(.*?)</metadata>', text)
+        self.assertEqual(len(blocks), 1)
+        manifest = re.fullmatch(r'(?s)<c2pa:manifest>([A-Za-z0-9+/=\s]+)</c2pa:manifest>', blocks[0])
+        self.assertIsNotNone(manifest, 'the metadata block holds one C2PA manifest and nothing else')
+        decoded = base64.b64decode(manifest.group(1))
+        self.assertIn(b'c2pa.claim', decoded)
+        self.assertIn(b'Anthropic', decoded)
+        readable = b' '.join(re.findall(rb'[ -~]{4,}', decoded))
+        for token in (rb'/home/', rb'/Users/', rb'Downloads', rb'[\w.+-]+@[\w-]+\.[\w.]+'):
+            self.assertIsNone(re.search(token, readable), token)   # no path, no e-mail address
+
+    def test_the_content_credentials_still_match_the_bytes(self):
+        # the manifest's c2pa.hash.data covers every byte of the file except the base64 text itself: any edit (even a comment) breaks it
+        import base64
+        import re
+        raw = self.ICON.read_bytes()
+        m = re.search(rb'<c2pa:manifest>(.*?)</c2pa:manifest>', raw, re.S)
+        manifest = base64.b64decode(m.group(1))
+        box = manifest[manifest.index(b'c2pa.hash.data'):]
+        digest = box[box.index(b'dhashX ') + 7:][:32]
+        start = box.index(b'estart') + 6
+        self.assertEqual(box[start], 0x19)                      # CBOR uint16
+        offset = int.from_bytes(box[start + 1:start + 3], 'big')
+        length_at = box.index(b'flength') + 7
+        self.assertEqual(box[length_at], 0x19)
+        length = int.from_bytes(box[length_at + 1:length_at + 3], 'big')
+        self.assertEqual((offset, length), (m.start(1), m.end(1) - m.start(1)), 'the excluded range is the base64 text')
+        import hashlib
+        self.assertEqual(hashlib.sha256(raw[:offset] + raw[offset + length:]).digest(), digest)
+
+    def test_the_copy_qt_draws_is_derived_from_the_packaged_file(self):
+        derived = ROOT / 'packaging/icons/qt/explorerqt.svg'
+        res = subprocess.run([sys.executable, str(ROOT / 'tools/icons/derive_app_icon_qt.py'), '--check'], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        text = derived.read_text(encoding='utf-8')
+        self.assertNotIn('clip-path=', text, 'QtSvg skips clip paths')
+        self.assertEqual(text.count('<metadata>'), 1, 'the content credentials travel with the copy')
+        # same picture: librsvg (which honours clip paths) draws both files alike, when it is installed
+        import shutil
+        if not shutil.which('rsvg-convert'):
+            self.skipTest('rsvg-convert not installed')
+        for edge in (16, 48, 256):
+            png = [subprocess.run(['rsvg-convert', '-w', str(edge), '-h', str(edge), str(p)], capture_output=True, check=True).stdout
+                   for p in (self.ICON, derived)]
+            try:
+                from PIL import Image
+                import io
+            except ImportError:
+                self.skipTest('PIL not installed')
+            a, b = (Image.open(io.BytesIO(x)).convert('RGBA') for x in png)
+            worst = max(abs(p - q) for pa, pb in zip(a.getdata(), b.getdata()) for p, q in zip(pa, pb))
+            self.assertLessEqual(worst, 4, f'{edge} px')
 
     def test_every_installer_takes_the_one_file(self):
         # the portable prefix (and so the .deb and install-stable / install-user, which copy it) and the dev installer read packaging/icons/explorerqt.svg
         self.assertIn("repo / 'packaging/icons/explorerqt.svg'", (ROOT / 'scripts/portable_prefix.py').read_text())
         self.assertIn('packaging/icons/explorerqt.svg', (ROOT / 'scripts/install-dev.sh').read_text())
         cmake = (ROOT / 'pcmanfm/CMakeLists.txt').read_text()
-        self.assertEqual(cmake.count('packaging/icons/explorerqt.svg'), 3, 'resource (BASE + FILES) and install(FILES)')
+        self.assertIn('install(FILES "${PROJECT_SOURCE_DIR}/packaging/icons/explorerqt.svg"', cmake)
+        self.assertIn('FILES "${PROJECT_SOURCE_DIR}/packaging/icons/qt/explorerqt.svg")', cmake, 'the resource is the copy QtSvg can draw')
         self.assertNotIn('RENAME explorerqt.svg', cmake, 'the install rule must not rename a theme folder into the application icon')
 
     def test_install_user_copies_the_new_icon_to_the_user_theme(self):
@@ -1146,14 +1201,16 @@ class ApplicationIcon(unittest.TestCase):
             prefix = fake_prefix(Path(tmp))
             icon = home / '.local/share/icons/hicolor/scalable/apps/explorerqt.svg'
             icon.parent.mkdir(parents=True)
-            former = sp.run(['git', '-C', str(ROOT), 'show', 'cd32b962:packaging/icons/explorerqt.svg'], capture_output=True)
-            if former.returncode == 0:   # the 0.2.0 file, as an earlier install left it
-                icon.write_bytes(former.stdout)
-                self.assertEqual(sha256_of(former.stdout), FORMER_APP_ICON_SHA256)
-            for attempt in (1, 2):   # first: upgrade over the former icon; second: a plain reinstall of the new one
-                res = run_install(home, prefix)
-                self.assertEqual(res.returncode, 0, f'attempt {attempt}: {res.stderr}')
-                self.assertEqual(sha256_of(icon.read_bytes()), APP_ICON_SHA256)
+            for rev, sha in (('cd32b962', FORMER_APP_ICON_SHA256), ('v0.2.5', PENGUIN_APP_ICON_SHA256)):
+                former = sp.run(['git', '-C', str(ROOT), 'show', f'{rev}:packaging/icons/explorerqt.svg'], capture_output=True)
+                if former.returncode != 0:
+                    continue
+                icon.write_bytes(former.stdout)   # the file an earlier install left (0.2.0, then 0.2.1 to 0.2.5)
+                self.assertEqual(sha256_of(former.stdout), sha)
+                for attempt in (1, 2):   # first: upgrade over the former icon; second: a plain reinstall of the new one
+                    res = run_install(home, prefix)
+                    self.assertEqual(res.returncode, 0, f'{rev}, attempt {attempt}: {res.stderr}')
+                    self.assertEqual(sha256_of(icon.read_bytes()), APP_ICON_SHA256)
             res = run_install(home, prefix, '--uninstall')
             self.assertEqual(res.returncode, 0, res.stderr)
             self.assertFalse(icon.exists(), 'uninstall must remove the icon it installed')
@@ -1164,9 +1221,16 @@ class ApplicationIcon(unittest.TestCase):
             icon = home / '.local/share/icons/hicolor/scalable/apps/explorerqt.svg'
             icon.parent.mkdir(parents=True)
             icon.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
-            res = run_install(home, fake_prefix(Path(tmp)))
+            prefix = fake_prefix(Path(tmp))
+            res = run_install(home, prefix)
             self.assertNotEqual(res.returncode, 0)
             self.assertEqual(icon.read_text(), '<svg xmlns="http://www.w3.org/2000/svg"/>')
+            # an edited copy of the new icon (one byte more) is not ours either: it is known by its exact sha256
+            edited = (ROOT / 'packaging/icons/explorerqt.svg').read_bytes() + b' '
+            icon.write_bytes(edited)
+            res = run_install(home, prefix)
+            self.assertNotEqual(res.returncode, 0)
+            self.assertEqual(icon.read_bytes(), edited)
 
     def test_the_deb_ships_the_icon_byte_for_byte(self):
         with tempfile.TemporaryDirectory() as tmp:

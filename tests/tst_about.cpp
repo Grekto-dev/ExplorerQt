@@ -80,7 +80,7 @@ Ink measure(const QImage& img) {
     return r;
 }
 
-// The packaged application icon (packaging/icons/explorerqt.svg: the folder with the penguin) rendered straight by QtSvg at a device size: the reference
+// The application icon as QtSvg can draw it (packaging/icons/qt/explorerqt.svg, derived from packaging/icons/explorerqt.svg) at a device size: the reference
 // the window icon and the About logo are compared with. Nothing here goes through the app's own icon code.
 QImage packagedIcon(const QSize& size) {
     QSvgRenderer renderer(QStringLiteral(EXPLORER_APP_ICON_SVG));
@@ -125,15 +125,108 @@ QByteArray formerAppIconSvg() {
         "\n");
 }
 
-// What distinguishes the new picture from the old one (a blue disc with an arrow on a yellow folder): the blue wing of the penguin, its white belly and
-// its dark body sit at fixed places of the 120 x 120 drawing. `image` is a square picture of the whole icon.
-bool looksLikeTheFolderWithThePenguin(const QImage& image, QString* why) {
-    const auto at = [&](double x, double y) { return image.pixelColor(int(x / 120.0 * image.width()), int(y / 120.0 * image.height())); };
-    const QColor wing = at(38, 79), belly = at(60, 92), body = at(60, 56), folder = at(20, 70);
+// The icon of 0.2.1 to 0.2.5 (a folder with a Tux-style penguin), kept here only as a second negative control of the check below.
+QByteArray penguinAppIconSvg() {
+    return QByteArray(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+        "<!-- SPDX-License-Identifier: GPL-2.0-or-later -->\n"
+        "<!-- Application icon of ExplorerQt, provided by the project owner; the penguin is a Tux-style rendition (Tux was created by Larry Ewing). -->\n"
+        "<svg width=\"512\" height=\"512\" viewBox=\"0 0 120 120\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n"
+        "  <defs>\n"
+        "    <linearGradient id=\"folderBack\" x1=\"60\" y1=\"17\" x2=\"60\" y2=\"102\" gradientUnits=\"userSpaceOnUse\">\n"
+        "      <stop offset=\"0\" stop-color=\"#E3A100\"/>\n"
+        "      <stop offset=\"1\" stop-color=\"#C98700\"/>\n"
+        "    </linearGradient>\n"
+        "\n"
+        "    <linearGradient id=\"folderFront\" x1=\"60\" y1=\"27\" x2=\"60\" y2=\"102\" gradientUnits=\"userSpaceOnUse\">\n"
+        "      <stop offset=\"0\" stop-color=\"#F7D564\"/>\n"
+        "      <stop offset=\"1\" stop-color=\"#F4C433\"/>\n"
+        "    </linearGradient>\n"
+        "\n"
+        "    <linearGradient id=\"penguinBody\" x1=\"60\" y1=\"55\" x2=\"60\" y2=\"105\" gradientUnits=\"userSpaceOnUse\">\n"
+        "      <stop offset=\"0\" stop-color=\"#2D323A\"/>\n"
+        "      <stop offset=\"1\" stop-color=\"#171A1F\"/>\n"
+        "    </linearGradient>\n"
+        "\n"
+        "    <linearGradient id=\"penguinBelly\" x1=\"60\" y1=\"66\" x2=\"60\" y2=\"95\" gradientUnits=\"userSpaceOnUse\">\n"
+        "      <stop offset=\"0\" stop-color=\"#FFFFFF\"/>\n"
+        "      <stop offset=\"1\" stop-color=\"#ECECEC\"/>\n"
+        "    </linearGradient>\n"
+        "\n"
+        "    <linearGradient id=\"beak\" x1=\"60\" y1=\"69\" x2=\"60\" y2=\"75\" gradientUnits=\"userSpaceOnUse\">\n"
+        "      <stop offset=\"0\" stop-color=\"#F9C23C\"/>\n"
+        "      <stop offset=\"1\" stop-color=\"#EAA51A\"/>\n"
+        "    </linearGradient>\n"
+        "\n"
+        "    <linearGradient id=\"feet\" x1=\"60\" y1=\"98\" x2=\"60\" y2=\"106\" gradientUnits=\"userSpaceOnUse\">\n"
+        "      <stop offset=\"0\" stop-color=\"#F6B93A\"/>\n"
+        "      <stop offset=\"1\" stop-color=\"#E49811\"/>\n"
+        "    </linearGradient>\n"
+        "  </defs>\n"
+        "\n"
+        "  <!-- Folder back -->\n"
+        "  <path\n"
+        "    d=\"M8 24C8 20.134 11.134 17 15 17H49C52.3 17 54.7 18.2 57.2 20.8L63 27H106C109.866 27 113 30.134 113 34V46H8V24Z\"\n"
+        "    fill=\"url(#folderBack)\"\n"
+        "  />\n"
+        "\n"
+        "  <!-- Folder front -->\n"
+        "  <path\n"
+        "    d=\"M8 39C8 35.134 11.134 32 15 32H50C53.2 32 55.5 31 58 28.5L61.5 25H105C108.866 25 112 28.134 112 32V96C112 99.866 108.866 103 105 103H15C11.134 103 8 99.866 8 96V39Z\"\n"
+        "    fill=\"url(#folderFront)\"\n"
+        "  />\n"
+        "\n"
+        "  <!-- Penguin body -->\n"
+        "  <ellipse cx=\"60\" cy=\"78.5\" rx=\"25\" ry=\"29.5\" fill=\"url(#penguinBody)\"/>\n"
+        "\n"
+        "  <!-- Penguin wings -->\n"
+        "  <ellipse cx=\"44.5\" cy=\"79\" rx=\"9.5\" ry=\"20\" fill=\"#1B73B8\"/>\n"
+        "  <ellipse cx=\"75.5\" cy=\"79\" rx=\"9.5\" ry=\"20\" fill=\"#1B73B8\"/>\n"
+        "\n"
+        "  <!-- Penguin belly -->\n"
+        "  <ellipse cx=\"60\" cy=\"84\" rx=\"16.5\" ry=\"20\" fill=\"url(#penguinBelly)\"/>\n"
+        "\n"
+        "  <!-- Eyes -->\n"
+        "  <ellipse cx=\"53.5\" cy=\"63.5\" rx=\"5.5\" ry=\"7\" fill=\"white\"/>\n"
+        "  <ellipse cx=\"66.5\" cy=\"63.5\" rx=\"5.5\" ry=\"7\" fill=\"white\"/>\n"
+        "  <circle cx=\"54.5\" cy=\"64.5\" r=\"2.1\" fill=\"#202020\"/>\n"
+        "  <circle cx=\"65.5\" cy=\"64.5\" r=\"2.1\" fill=\"#202020\"/>\n"
+        "\n"
+        "  <!-- Beak -->\n"
+        "  <path\n"
+        "    d=\"M60 68.5C56.5 68.5 53.5 69.4 50.8 71.1C53 74 56.2 75.7 60 75.7C63.8 75.7 67 74 69.2 71.1C66.5 69.4 63.5 68.5 60 68.5Z\"\n"
+        "    fill=\"url(#beak)\"\n"
+        "  />\n"
+        "\n"
+        "  <!-- Feet -->\n"
+        "  <ellipse cx=\"49.5\" cy=\"102.5\" rx=\"10.5\" ry=\"4.8\" fill=\"url(#feet)\"/>\n"
+        "  <ellipse cx=\"70.5\" cy=\"102.5\" rx=\"10.5\" ry=\"4.8\" fill=\"url(#feet)\"/>\n"
+        "</svg>");
+}
+
+// What distinguishes the current picture (a yellow folder whose blue handle is a penguin's face: two eyes, a beak, two legs) from the former ones:
+// probe points at fixed places of the 1200 x 1200 drawing. The gap between the legs is folder yellow, not blue: a renderer that ignores the
+// clip path of the owner's file (QtSvg) paints a blue rectangle there. `image` is a square picture of the whole icon.
+bool looksLikeTheFolderWithThePenguinFace(const QImage& image, QString* why) {
+    const auto at = [&](double x, double y) { return image.pixelColor(int(x / 1200.0 * image.width()), int(y / 1200.0 * image.height())); };
+    const QColor handle = at(600, 690), eye = at(430, 720), pupil = at(510, 720), beak = at(600, 800), gap = at(600, 960), leg = at(330, 1000),
+                 folder = at(160, 600), below = at(600, 1045);
     const auto near = [](const QColor& c, int r, int g, int b, int tol) { return qAbs(c.red() - r) <= tol && qAbs(c.green() - g) <= tol && qAbs(c.blue() - b) <= tol; };
-    const bool ok = near(wing, 0x1B, 0x73, 0xB8, 40) && near(belly, 0xF4, 0xF4, 0xF4, 24) && body.lightness() < 90 && near(folder, 0xF5, 0xCC, 0x48, 40);
-    if(!ok && why) *why = QStringLiteral("wing %1 belly %2 body %3 folder %4").arg(wing.name(), belly.name(), body.name(), folder.name());
+    const bool ok = near(handle, 0x14, 0x8B, 0xD9, 30) && near(eye, 0xF8, 0xF8, 0xF8, 20) && pupil.lightness() < 80 && near(beak, 0xF2, 0xA2, 0x0C, 40)
+        && near(gap, 0xFF, 0xC6, 0x34, 40) && near(leg, 0x06, 0x76, 0xD1, 40) && near(folder, 0xFF, 0xD0, 0x50, 40) && below.alpha() < 32;
+    if(!ok && why)
+        *why = QStringLiteral("handle %1 eye %2 pupil %3 beak %4 gap %5 leg %6 folder %7 below-alpha %8")
+                   .arg(handle.name(), eye.name(), pupil.name(), beak.name(), gap.name(), leg.name(), folder.name()).arg(below.alpha());
     return ok;
+}
+
+QImage renderSvg(const QByteArray& svg) {
+    QSvgRenderer renderer(svg);
+    QImage image(256, 256, QImage::Format_ARGB32_Premultiplied);
+    image.fill(Qt::transparent);
+    QPainter painter(&image);
+    renderer.render(&painter);
+    return image;
 }
 
 class UrlSink : public QObject {
@@ -408,7 +501,8 @@ private Q_SLOTS:
         }
     }
 
-    // w62: the icon of the application is the folder with the penguin (packaging/icons/explorerqt.svg), compiled into the executable.
+    // The icon of the application is the owner's folder whose blue handle is a penguin's face (packaging/icons/explorerqt.svg); the program
+    // compiles in packaging/icons/qt/explorerqt.svg, the same drawing with its clip path flattened for QtSvg.
     void theAppIconIsThePackagedArtwork() {
         for(const int edge : {16, 32, 48, 256}) {
             const QImage got = PCManFM::ExplorerAppIcon::icon().pixmap(QSize(edge, edge), 1.0).toImage();
@@ -417,14 +511,18 @@ private Q_SLOTS:
             QVERIFY2(diff < 1.5, qPrintable(u"edge %1: mean difference %2"_s.arg(edge).arg(diff)));
         }
         QString why;
-        QVERIFY2(looksLikeTheFolderWithThePenguin(PCManFM::ExplorerAppIcon::icon().pixmap(QSize(256, 256), 1.0).toImage(), &why), qPrintable(why));
-        // control: the check does tell the former artwork (folder with a blue disc and an arrow) from the new one
-        QSvgRenderer former(formerAppIconSvg());
-        QVERIFY(former.isValid());
-        QImage formerImage(256, 256, QImage::Format_ARGB32_Premultiplied);
-        formerImage.fill(Qt::transparent);
-        { QPainter painter(&formerImage); former.render(&painter); }
-        QVERIFY(!looksLikeTheFolderWithThePenguin(formerImage, nullptr));
+        QVERIFY2(looksLikeTheFolderWithThePenguinFace(PCManFM::ExplorerAppIcon::icon().pixmap(QSize(256, 256), 1.0).toImage(), &why), qPrintable(why));
+        // controls: the check does tell the former artworks (0.2.0: folder with a blue disc and an arrow; 0.2.1-0.2.5: folder with a penguin)
+        // from the new one, and so does the owner's file drawn by QtSvg as it is (clip path skipped: a blue rectangle between the legs)
+        for(const QByteArray& former : {formerAppIconSvg(), penguinAppIconSvg()}) {
+            QVERIFY(QSvgRenderer(former).isValid());
+            QVERIFY(!looksLikeTheFolderWithThePenguinFace(renderSvg(former), nullptr));
+        }
+        QFile owners(QStringLiteral(EXPLORER_APP_ICON_PACKAGED_SVG));
+        QVERIFY(owners.open(QIODevice::ReadOnly));
+        const QByteArray ownersBytes = owners.readAll();
+        QVERIFY(ownersBytes.contains("clip-path=\"url(#handle)\""));
+        QVERIFY(!looksLikeTheFolderWithThePenguinFace(renderSvg(ownersBytes), nullptr));
         // the file the packages install is the very resource the program draws (byte for byte)
         QFile resource(PCManFM::ExplorerAppIcon::resourcePath()), packaged(QStringLiteral(EXPLORER_APP_ICON_SVG));
         QVERIFY(resource.open(QIODevice::ReadOnly) && packaged.open(QIODevice::ReadOnly));
@@ -446,7 +544,7 @@ private Q_SLOTS:
                 QVERIFY2(diff < 1.5, qPrintable(u"%1 at %2 px: mean difference %3"_s.arg(what).arg(edge).arg(diff)));
             }
             QString why;
-            QVERIFY2(looksLikeTheFolderWithThePenguin(icon.pixmap(QSize(256, 256), 1.0).toImage(), &why), qPrintable(what + u": "_s + why));
+            QVERIFY2(looksLikeTheFolderWithThePenguinFace(icon.pixmap(QSize(256, 256), 1.0).toImage(), &why), qPrintable(what + u": "_s + why));
         }
         // it does not follow the icon theme (the Fluent / Windows folder is what a view draws, not what a window is)
         for(const bool dark : {true, false}) {
@@ -467,7 +565,7 @@ private Q_SLOTS:
                 const double diff = meanDifference(got, packagedIcon(got.size()));
                 QVERIFY2(diff < 1.5, qPrintable(u"%1: mean difference %2"_s.arg(dark ? u"dark"_s : u"light"_s).arg(diff)));
                 QString why;
-                QVERIFY2(looksLikeTheFolderWithThePenguin(got, &why), qPrintable(why));
+                QVERIFY2(looksLikeTheFolderWithThePenguinFace(got, &why), qPrintable(why));
             });
         }
     }

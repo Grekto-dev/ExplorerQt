@@ -69,8 +69,15 @@ is_ours_link() {
     [[ -f "${t%/bin/$name}/$marker" ]]
 }
 is_ours_file() { [[ -f "$1" && ! -L "$1" ]] && grep -qx "StartupWMClass=$name" "$1" && grep -q "^Name=ExplorerQt" "$1"; }
-# The icon of 0.2.0 carried the first comment, the one of 0.2.1 (the folder with the penguin) the second: a reinstall and --uninstall must know both.
-is_ours_icon() { [[ -f "$1" && ! -L "$1" ]] && grep -qE 'Original artwork for this fork|Application icon of ExplorerQt, provided by the project owner' "$1"; }
+# The icon of 0.2.0 carried the first comment, the one of 0.2.1 to 0.2.5 (the folder with the penguin) the second: a reinstall and --uninstall must know both.
+# The current icon is the owner's file byte for byte (its content credentials cover every byte, so no comment is added): it is known by its sha256.
+our_icon_sha256s=' 4c281222b4f32cbb91c22a91a5dd81da4749007f67ed194937e04efeb4be4424 '
+is_ours_icon() {
+    [[ -f "$1" && ! -L "$1" ]] || return 1
+    grep -qE 'Original artwork for this fork|Application icon of ExplorerQt, provided by the project owner' "$1" && return 0
+    local sum; sum="$(sha256sum -- "$1" 2>/dev/null)" || return 1
+    [[ "$our_icon_sha256s" == *" ${sum%% *} "* ]]
+}
 
 if [[ "$mode" == uninstall ]]; then
     changed=0

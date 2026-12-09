@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 //
-// Reference of the file dialog's icon tests: the packaged application icon (packaging/icons/explorerqt.svg: the folder with the penguin) rendered
-// straight by QtSvg at a device size, and a mean per-channel difference. Nothing here goes through the app's own icon code (ExplorerAppIcon).
+// Reference of the file dialog's icon tests: the packaged application icon (packaging/icons/qt/explorerqt.svg: the copy QtSvg can draw of the folder
+// whose blue handle is a penguin's face) rendered straight by QtSvg at a device size, and a mean per-channel difference. Nothing here goes through the app's own icon code (ExplorerAppIcon).
 #pragma once
 
 #include <QImage>

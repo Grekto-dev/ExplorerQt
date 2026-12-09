@@ -1442,7 +1442,7 @@ private Q_SLOTS:
             }
             qInfo("Windows → Fluent nas duas janelas: %s", regions[i]);
         }
-        // 0.2.1: the window icon is the ICON OF THE APPLICATION (the folder with the penguin), not a folder of the icon theme, so changing
+        // 0.2.1: the window icon is the ICON OF THE APPLICATION (packaging/icons/explorerqt.svg), not a folder of the icon theme, so changing
         // the icon theme must leave it exactly as it was: same pixels, nothing republished to the QWindow, same cache key.
         QVERIFY(!iconPixels(&first).isNull());
         QCOMPARE(iconPixels(&first), cleanIcon);

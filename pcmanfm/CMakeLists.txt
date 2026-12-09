@@ -254,12 +254,14 @@ qt6_add_resources(pcmanfm-core selawik_fonts
     FILES "${PROJECT_SOURCE_DIR}/fonts/selawik/selawk.ttf"
           "${PROJECT_SOURCE_DIR}/fonts/selawik/selawkb.ttf"
           "${PROJECT_SOURCE_DIR}/fonts/selawik/selawksb.ttf")
-# The icon of the application (the folder with the penguin): ONE file, packaging/icons/explorerqt.svg. It is compiled in as
-# :/appicon/explorerqt.svg (window icon, About, file dialog; explorerappicon.cpp) and installed for the menu / launcher / taskbar.
+# The icon of the application (a folder whose blue handle is a penguin's face): packaging/icons/explorerqt.svg, the owner's file byte for byte,
+# is what the packages install for the menu / launcher / taskbar. QtSvg skips its clip path, so the program compiles in
+# packaging/icons/qt/explorerqt.svg as :/appicon/explorerqt.svg (window icon, About, file dialog; explorerappicon.cpp): the same drawing with
+# the clip flattened into plain shapes, written by tools/icons/derive_app_icon_qt.py (CTest app-icon-derived checks it is up to date).
 qt6_add_resources(pcmanfm-core app_icon
     PREFIX "/appicon"
-    BASE "${PROJECT_SOURCE_DIR}/packaging/icons"
-    FILES "${PROJECT_SOURCE_DIR}/packaging/icons/explorerqt.svg")
+    BASE "${PROJECT_SOURCE_DIR}/packaging/icons/qt"
+    FILES "${PROJECT_SOURCE_DIR}/packaging/icons/qt/explorerqt.svg")
 install(FILES "${PROJECT_SOURCE_DIR}/packaging/icons/explorerqt.svg"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps")
 
