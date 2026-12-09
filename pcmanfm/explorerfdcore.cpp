@@ -9,6 +9,7 @@
 // pcmanfm-core is compiled -fno-exceptions: no try/catch, no std::thread (a failed std::thread throws inside libstdc++); the bounded system calls
 // run in detached pthreads (section 6.5: nothing on the GUI thread may block on a hung folder).
 
+#include <QRegularExpression>
 #include <QCoreApplication>
 #include <QDeadlineTimer>
 #include <QDir>
@@ -596,6 +597,50 @@ const Fs& Fs::real() {
 // ---------------------------------------------------------------------------------------------------------------------------------------
 // filters
 // ---------------------------------------------------------------------------------------------------------------------------------------
+// GTK (and so browsers through the portal) turns `*.svg` into the case-insensitive glob `*.[sS][vV][gG]`. Shown as typed, that is noise:
+// every class of exactly the two cases of one letter is shown as the lower-case letter. Any other class (`[ch]`, `[a-z]`, `[!x]`) stays.
+static QString readablePattern(const QString& pattern) {
+    if(!pattern.contains(QLatin1Char('['))) return pattern;
+    QString out;
+    out.reserve(pattern.size());
+    for(qsizetype i = 0; i < pattern.size(); ++i) {
+        if(pattern.at(i) == QLatin1Char('[') && i + 3 < pattern.size() && pattern.at(i + 3) == QLatin1Char(']')) {
+            const QChar a = pattern.at(i + 1), b = pattern.at(i + 2);
+            if(a != b && a.isLetter() && b.isLetter() && a.toLower() == b.toLower() && a.toUpper() == b.toUpper()) {
+                out += a.toLower();
+                i += 3;
+                continue;
+            }
+        }
+        out += pattern.at(i);
+    }
+    return out;
+}
+
+// What the Type combo shows. The label the caller gave is never changed (selectedNameFilter returns it, the portal maps it back to the
+// app's own filter); only its readable form is shown: case-variant classes in lower case, and no "(details)" that repeat the name
+// (`*.svg (*.[sS][vV][gG])` -> `*.svg`). Labels that need neither keep the caller's exact text.
+static QString filterDisplay(const QString& label, const QString& text, const QString& inner, bool hasParens, bool hideDetails) {
+    if(!hasParens || text.isEmpty()) {
+        return hasParens ? label : readablePattern(label);   // the label is the patterns themselves
+    }
+    if(hideDetails) return text;
+    const QString details = readablePattern(inner.trimmed());
+    QStringList nameWords;
+    for(const QString& w : text.split(QRegularExpression(QStringLiteral("[\\s;,]+")), Qt::SkipEmptyParts)) nameWords << w.toCaseFolded();
+    const QStringList shown = splitPatterns(details);
+    bool repeated = !shown.isEmpty();
+    for(const QString& p : shown) {
+        if(!nameWords.contains(p.toCaseFolded())) {
+            repeated = false;
+            break;
+        }
+    }
+    if(repeated) return text;
+    if(details == inner.trimmed()) return label;
+    return text + QStringLiteral(" (") + details + QLatin1Char(')');
+}
+
 QList<NameFilter> parseNameFilters(const QStringList& filters, bool hideDetails) {
     QList<NameFilter> out;
     for(const QString& entry : filters) {
@@ -622,7 +667,7 @@ QList<NameFilter> parseNameFilters(const QStringList& filters, bool hideDetails)
             if(f.patterns.isEmpty()) {
                 f.patterns << QStringLiteral("*");
             }
-            f.display = (hideDetails && hasParens && !text.isEmpty()) ? text : t;
+            f.display = filterDisplay(t, text, inner, hasParens, hideDetails);
             out << f;
         }
     }

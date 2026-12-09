@@ -18,6 +18,11 @@ endfunction()
 
 fd_add_test(tst_fdcore fd-core)
 fd_add_test(tst_fdcli fd-cli)   # FD-5: argv parsing / formats / exit codes of `--file-dialog` (the real process: tests/test_cli.py)
+# What the Type combo shows for case-insensitive globs (`*.svg`, not `*.svg (*.[sS][vV][gG])`), through the portal conversions + the real dialog.
+fd_add_test(tst_fdfilterlabel fd-filter-label)
+target_sources(tst_fdfilterlabel PRIVATE ${PROJECT_SOURCE_DIR}/portal/portalconvert.cpp)
+target_include_directories(tst_fdfilterlabel PRIVATE ${PROJECT_SOURCE_DIR}/portal)
+target_link_libraries(tst_fdfilterlabel PRIVATE Qt6::DBus)
 fd_add_test(tst_fdmemory fd-memory)   # W31-persist: the window memory file (validation, merge, locking, links, permissions)
 # the mutations (WILL_FAIL): no lock / the whole file rewritten with only our key must break the slots above
 foreach(_m nolock wholefile)
