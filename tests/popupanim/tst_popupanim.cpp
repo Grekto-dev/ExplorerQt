@@ -320,13 +320,17 @@ private Q_SLOTS:
             QTest::qWait(P::motionFor(P::Kind::CommandMenu).closeMs + 40);
         }
         qInfo("BENCH animations=1: 100 command menus open+close (with exit fade): %.1f ms CPU", cpuMs() - c0);
-        classic.popup(QPoint(100, 100));
-        QTest::qWait(400);
-        classic.hide();
-        QTest::qWait(300);
-        const double r0 = cpuMs();
-        QTest::qWait(10000);
-        qInfo("BENCH rest 10 s after a menu: %.2f ms CPU, live animations %d", cpuMs() - r0, liveAnimations());
+        // rest after a menu, animations off then on: QTest::qWait() itself wakes every few ms, so only the DIFFERENCE is the fades' cost
+        for(const char* value : {"0", "1"}) {
+            qputenv("EXPLORER_ANIMATIONS", value);
+            classic.popup(QPoint(100, 100));
+            QTest::qWait(400);
+            classic.hide();
+            QTest::qWait(300);
+            const double r0 = cpuMs();
+            QTest::qWait(10000);
+            qInfo("BENCH animations=%s: rest 10 s after a menu: %.2f ms CPU, live animations %d", value, cpuMs() - r0, liveAnimations());
+        }
     }
 };
 
