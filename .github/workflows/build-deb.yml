@@ -1,6 +1,6 @@
 name: Build .deb and release
 
-# Tag v<major>.<minor>.<patch> (e.g. v0.2.5) -> build the Release, test it, make the .deb, publish the GitHub release.
+# Tag v<major>.<minor>.<patch> (e.g. v0.3.0) -> build the Release, test it, make the .deb, publish the GitHub release.
 # Manual run (workflow_dispatch): same build and tests, always uploaded as a workflow artifact; it publishes the release only
 # when "publish" is ticked (the tag must then already exist: the release is attached to it).
 on:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v0.2.5). Empty = v<EXPLORERQT_VERSION of CMakeLists.txt>'
+        description: 'Release tag (e.g. v0.3.0). Empty = v<EXPLORERQT_VERSION of CMakeLists.txt>'
         required: false
         default: ''
       publish:
