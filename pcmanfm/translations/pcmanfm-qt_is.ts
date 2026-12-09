@@ -1675,6 +1675,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Ekki tiltækt: libmenu-cache hjálparforritið „menu-cached“ fannst ekki</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (í vinnslu)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (ekki stutt fyrir þessa skráartegund)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Upp í „%1“ (Alt + upp ör)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Stilla sem bakgrunn</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Stilla sem bakgrunn (í vinnslu)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Stilla sem bakgrunn (ekki stutt fyrir þessa skráartegund)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Stilla sem bakgrunn (veldu aðeins eina mynd)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Stilla sem bakgrunn (aðeins staðbundnar skrár)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Henda út eða fjarlægja valið drif eða tæki.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Draga út allt (ekkert þjöppunarforrit er uppsett)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Forsníða</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Forsníða (ekki tiltækt í þessari útgáfu)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Snýr myndum… %1 af %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Snúa myndum</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Ekki tókst að hefja aðgerðina.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Fínstilla</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Fínstilla (ekki tiltækt í þessari útgáfu)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… og %1 í viðbót.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8294,6 +8366,26 @@ Viltu skipta því út?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Beiðnin gæti enn verið í gangi: hún er komin framhjá lykilorðsglugganum og ekki er lengur hægt að stöðva hana héðan. Henni lýkur sjálfri; opnaðu síðuna aftur til að sjá stöðu skránna.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Vistar snið þessa ExplorerQt fyrir gluggann í öðrum forritum; stillingar gáttarinnar breytast ekki</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Ekki tókst að nota þetta snið (kóði: %1). Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Glugginn í öðrum forritum notar sniðið %1 frá og með næsta glugga; ekki þarf að endurræsa gáttina.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Snið sem glugginn notar:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Nota núverandi snið (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8380,6 +8472,14 @@ Viltu skipta því út?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Öryggisafritið passar ekki við skrána; portals.conf var ekki snert.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Ógilt heiti sniðs (notaðu aðeins bókstafi, tölustafi, _ og -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Glugginn í öðrum forritum notar nú tilgreint snið; portals.conf var ekki snert.</translation>
     </message>
 </context>
 <context>
@@ -8594,6 +8694,159 @@ Viltu skipta því út?</translation>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Ekki tókst að búa til flýtivísunina: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Bæta við myndum úr síma</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Safn</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Stilla sem bakgrunn</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Henda út</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Tæma ruslakörfuna</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Draga út allt</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Snúa til hægri</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Snúa til vinstri</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Fleiri valkostir</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Endurheimta valin atriði</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Endurheimta öll atriði</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Myndin er skemmd eða ekki er hægt að lesa hana á öruggan hátt.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Snúna myndin stóðst ekki athugun; upprunalegu skránni var ekki breytt.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Stefnan sem er vistuð í myndinni er ógild; skránni var ekki breytt.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Hreyfimyndir eða myndir með mörgum síðum eru ekki studdar.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Ekki tókst að kóða snúnu myndina.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Ekki tókst að vista snúnu myndina (diskurinn er fullur eða heimild vantar); upprunalegu skránni var ekki breytt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Ekki tókst að vista snúnu myndina; upprunalegu skránni var ekki breytt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Ekki tókst að lesa skrána.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Ekki tókst að skipta út skránni; upprunalegu skránni var ekki breytt.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Þetta er ekki venjuleg skrá.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Annað forrit breytti skránni á meðan aðgerðin stóð yfir; engu var breytt.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Skráin er of stór til að snúa henni.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Skráin er skrifvarin.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>EXIF-gögn myndarinnar eru skemmd; skránni var ekki breytt.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>EXIF-gögn myndarinnar hafa ekki pláss fyrir stefnuna; skránni var ekki breytt.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Þú hefur ekki heimild til að skrifa í þessa möppu.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Ekki er hægt að snúa þessari skráartegund.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Þetta er tákntengill; skránni var ekki breytt.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Ekki er hægt að stilla bakgrunn skjáborðs í þessu skjáborðsumhverfi.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Enginn Xfce-skjár fannst til að taka við myndinni.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Ekki tókst að stilla bakgrunn skjáborðs.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Ekki tókst að stilla bakgrunn skjáborðs: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Ekki tókst að ræsa forritið sem stillir bakgrunn skjáborðs.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Myndskráin fannst ekki.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Forritið sem stillir bakgrunn skjáborðs svaraði ekki í tæka tíð.</translation>
     </message>
 </context>
 </TS>

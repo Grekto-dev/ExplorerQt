@@ -1692,6 +1692,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>利用できません: libmenu-cache のヘルパー &quot;menu-cached&quot; が見つかりませんでした</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (実行中)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (この種類のファイルではサポートされていません)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot; に上がる (Alt + 上方向キー)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>背景として設定</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>背景として設定 (実行中)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>背景として設定 (この種類のファイルではサポートされていません)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>背景として設定 (画像を 1 つだけ選択してください)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>背景として設定 (ローカル ファイルのみ)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>選択したドライブまたはデバイスを取り出すか取り外します。</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>すべて展開 (アーカイブ プログラムがインストールされていません)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>フォーマット</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>フォーマット (このバージョンでは利用できません)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>画像を回転しています… %1 / %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>画像の回転</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>操作を開始できませんでした。</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>最適化</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>最適化 (このバージョンでは利用できません)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… ほか %1 件。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8318,6 +8390,26 @@ Deseja substituí-lo?</source>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>要求はまだ実行中の可能性があります。既にパスワード ウィンドウを過ぎており、ここからは中止できません。要求は自動的に終了します。ファイルの状態を確認するには、このページを開き直してください。</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>この ExplorerQt のプロファイルを他のアプリのダイアログ用に保存します。ポータルの構成は変わりません</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>このプロファイルを使用できませんでした (コード: %1)。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>他のアプリのダイアログは次のダイアログからプロファイル %1 を使用します。ポータルを再起動する必要はありません。</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>ダイアログで使用するプロファイル:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>現在のプロファイルを使用 (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8404,6 +8496,14 @@ Deseja substituí-lo?</source>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>バックアップ コピーが記録と一致しません。portals.conf には触れていません。</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>プロファイル名が無効です (英字、数字、_ と - のみを使用してください)。</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>他のアプリのダイアログは指定したプロファイルを使用するようになりました。portals.conf は変更されていません。</translation>
     </message>
 </context>
 <context>
@@ -8618,6 +8718,159 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>ショートカットを作成できませんでした: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>スマートフォンの写真を追加</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>コレクション</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>背景として設定</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>取り出し</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>ごみ箱を空にする</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>すべて展開</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>右に回転</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>左に回転</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>その他のオプション</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>選択した項目を元に戻す</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>すべての項目を元に戻す</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>画像が破損しているか、安全に読み取ることができません。</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>回転した画像が確認に合格しませんでした。元のファイルは変更されていません。</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>写真に記録されている向きが無効です。ファイルは変更されていません。</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>アニメーション画像や複数ページの画像はサポートされていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>回転した画像をエンコードできませんでした。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>回転した画像を保存できませんでした (ディスクがいっぱいか、アクセス許可がありません)。元のファイルは変更されていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>回転した画像を保存できませんでした。元のファイルは変更されていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>ファイルを読み取れませんでした。</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>ファイルを置き換えられませんでした。元のファイルは変更されていません。</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>通常のファイルではありません。</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>操作中に別のプログラムがファイルを変更しました。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>ファイルが大きすぎるため回転できません。</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>ファイルは読み取り専用です。</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>写真の EXIF データが破損しています。ファイルは変更されていません。</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>写真の EXIF データに向きを記録する領域がありません。ファイルは変更されていません。</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>このフォルダーに書き込むアクセス許可がありません。</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>この種類のファイルは回転できません。</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>シンボリック リンクです。ファイルは変更されていません。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>このデスクトップ環境ではデスクトップの背景を設定できません。</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>画像を受け取る Xfce の画面が見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>デスクトップの背景を設定できませんでした。</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>デスクトップの背景を設定できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>デスクトップの背景を設定するプログラムを起動できませんでした。</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>画像ファイルが見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>デスクトップの背景を設定するプログラムが時間内に応答しませんでした。</translation>
     </message>
 </context>
 </TS>

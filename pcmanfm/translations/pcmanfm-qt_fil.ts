@@ -1683,6 +1683,78 @@ They might be useful if those folders are created again.</source>
         <source>Barra de endereços</source>
         <translation>Address bar</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (kasalukuyang ginagawa)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (hindi suportado para sa ganitong uri ng file)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Pataas sa &quot;%1&quot; (Alt + Pataas na Arrow)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Itakda bilang background</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Itakda bilang background (kasalukuyang ginagawa)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Itakda bilang background (hindi suportado para sa ganitong uri ng file)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Itakda bilang background (pumili ng isang larawan lamang)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Itakda bilang background (mga lokal na file lamang)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>I-eject o alisin ang napiling drive o device.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>I-extract Lahat (walang naka-install na archive program)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>I-format</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>I-format (hindi available sa bersyong ito)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Nire-rotate ang mga larawan… %1 sa %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>I-rotate ang mga larawan</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Hindi masimulan ang operasyon.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>I-optimize</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>I-optimize (hindi available sa bersyong ito)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… at %1 pa.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8289,6 +8361,26 @@ Gusto mo bang palitan ito?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Maaaring tumatakbo pa ang kahilingan: lumampas na ito sa window ng password at hindi na maititigil mula rito. Matatapos ito nang mag-isa; buksan muli ang page para makita ang katayuan ng mga file.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Sine-save ang profile ng ExplorerQt na ito para sa dialog ng ibang app; hindi nagbabago ang configuration ng portal</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Hindi magamit ang profile na ito (code: %1). Walang binago.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Ginagamit ng dialog ng ibang app ang profile na %1 simula sa susunod na dialog; hindi kailangang i-restart ang portal.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Profile na ginagamit ng dialog:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Gamitin ang kasalukuyang profile (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8375,6 +8467,14 @@ Gusto mo bang palitan ito?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Hindi tugma ang backup na kopya sa talaan; hindi ginalaw ang portals.conf.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Hindi valid ang pangalan ng profile (gumamit lamang ng mga titik, numero, _ at -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Ginagamit na ngayon ng dialog ng ibang app ang tinukoy na profile; hindi ginalaw ang portals.conf.</translation>
     </message>
 </context>
 <context>
@@ -8603,6 +8703,159 @@ Ang “Ipakita sa folder” sa ilang app ay gumagamit ng ibang serbisyo ng syste
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Hindi magawa ang shortcut: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Magdagdag ng mga larawan mula sa telepono</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Koleksyon</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Itakda bilang background</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>I-eject</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Alisin ang Laman ng Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>I-extract Lahat</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>I-rotate pakanan</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>I-rotate pakaliwa</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Higit pang opsyon</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>I-restore ang mga napiling item</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>I-restore ang lahat ng item</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Sira ang larawan o hindi ito mababasa nang ligtas.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Hindi pumasa sa pagsusuri ang na-rotate na larawan; hindi binago ang orihinal.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Hindi valid ang orientation na nakatala sa larawan; hindi binago ang file.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Hindi suportado ang mga animated o maraming-pahinang larawan.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Hindi ma-encode ang na-rotate na larawan.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Hindi ma-save ang na-rotate na larawan (puno ang disk o walang pahintulot); hindi binago ang orihinal.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Hindi ma-save ang na-rotate na larawan; hindi binago ang orihinal.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Hindi mabasa ang file.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Hindi mapalitan ang file; hindi binago ang orihinal.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Hindi ito karaniwang file.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Binago ng ibang program ang file habang ginagawa ang operasyon; walang binago.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Masyadong malaki ang file para i-rotate.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Read-only ang file.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Sira ang EXIF data ng larawan; hindi binago ang file.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Walang puwang ang EXIF data ng larawan para sa orientation; hindi binago ang file.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Wala kang pahintulot na magsulat sa folder na ito.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Hindi mai-rotate ang ganitong uri ng file.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Isa itong symbolic link; hindi binago ang file.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Hindi maitakda ang background ng desktop sa desktop environment na ito.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Walang nakitang Xfce screen na tatanggap sa larawan.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Hindi maitakda ang background ng desktop.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Hindi maitakda ang background ng desktop: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Hindi masimulan ang program na nagtatakda ng background ng desktop.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Hindi nakita ang file ng larawan.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Hindi sumagot sa oras ang program na nagtatakda ng background ng desktop.</translation>
     </message>
 </context>
 </TS>

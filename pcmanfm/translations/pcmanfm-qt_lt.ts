@@ -1692,6 +1692,78 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Nepasiekiama: nerastas libmenu-cache pagalbinis įrankis „menu-cached“</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (vykdoma)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (šio tipo failams nepalaikoma)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Aukštyn į „%1“ (Alt + rodyklė aukštyn)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Nustatyti kaip foną</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Nustatyti kaip foną (vykdoma)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Nustatyti kaip foną (šio tipo failams nepalaikoma)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Nustatyti kaip foną (pasirinkite tik vieną paveikslėlį)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Nustatyti kaip foną (tik vietiniai failai)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Išimti arba pašalinti pasirinktą diską ar įrenginį.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Ištraukti viską (neįdiegta jokia archyvavimo programa)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Formatuoti</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Formatuoti (šioje versijoje nepasiekiama)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Sukami paveikslėliai… %1 iš %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Pasukti paveikslėlius</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Nepavyko pradėti operacijos.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optimizuoti</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optimizuoti (šioje versijoje nepasiekiama)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… ir dar %1.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8327,6 +8399,26 @@ Ar norite jį pakeisti?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Užklausa dar gali vykti: ji jau praėjo slaptažodžio langą ir iš čia jos sustabdyti nebegalima. Ji pasibaigs pati; vėl atidarykite puslapį, kad pamatytumėte failų būseną.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Įrašo šio „ExplorerQt“ profilį kitų programų dialogo langui; portalo konfigūracija nesikeičia</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Nepavyko naudoti šio profilio (kodas: %1). Niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Kitų programų dialogo langas naudoja profilį %1 nuo kito atidarymo; portalo paleisti iš naujo nereikia.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Dialogo lango naudojamas profilis:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Naudoti dabartinį profilį (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8413,6 +8505,14 @@ Ar norite jį pakeisti?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Atsarginė kopija neatitinka įrašo; portals.conf neliestas.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Netinkamas profilio pavadinimas (naudokite tik raides, skaitmenis, _ ir -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Kitų programų dialogo langas dabar naudoja nurodytą profilį; portals.conf nebuvo liestas.</translation>
     </message>
 </context>
 <context>
@@ -8627,6 +8727,159 @@ Ar norite jį pakeisti?</translation>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Nepavyko sukurti nuorodos: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Įtraukti telefono nuotraukas</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Rinkinys</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Nustatyti kaip foną</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Išimti</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Ištuštinti Šiukšlinę</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Ištraukti viską</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Pasukti į dešinę</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Pasukti į kairę</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Daugiau parinkčių</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Atkurti pasirinktus elementus</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Atkurti visus elementus</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Paveikslėlis sugadintas arba jo negalima saugiai perskaityti.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Pasuktas paveikslėlis neperėjo patikros; originalas nepakeistas.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Nuotraukoje įrašyta padėtis netinkama; failas nepakeistas.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Animuoti arba kelių puslapių paveikslėliai nepalaikomi.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Nepavyko užkoduoti pasukto paveikslėlio.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Nepavyko įrašyti pasukto paveikslėlio (diskas pilnas arba nėra leidimo); originalas nepakeistas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Nepavyko įrašyti pasukto paveikslėlio; originalas nepakeistas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Nepavyko perskaityti failo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Nepavyko pakeisti failo; originalas nepakeistas.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Tai nėra įprastas failas.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Operacijos metu failą pakeitė kita programa; niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Failas per didelis, kad būtų pasuktas.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Failas tik skaitymui.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Nuotraukos EXIF duomenys sugadinti; failas nepakeistas.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Nuotraukos EXIF duomenyse nėra vietos padėčiai; failas nepakeistas.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Neturite leidimo rašyti į šį aplanką.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Šio tipo failo pasukti negalima.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Tai simbolinė nuoroda; failas nepakeistas.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Šioje darbalaukio aplinkoje darbalaukio fono nustatyti negalima.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Nerastas joks „Xfce“ ekranas, galintis priimti paveikslėlį.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Nepavyko nustatyti darbalaukio fono.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Nepavyko nustatyti darbalaukio fono: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Nepavyko paleisti programos, kuri nustato darbalaukio foną.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Paveikslėlio failas nerastas.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Programa, kuri nustato darbalaukio foną, laiku neatsakė.</translation>
     </message>
 </context>
 </TS>

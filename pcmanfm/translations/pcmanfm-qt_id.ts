@@ -1693,6 +1693,78 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Tidak tersedia: pembantu libmenu-cache &quot;menu-cached&quot; tidak ditemukan</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (sedang berlangsung)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (tidak didukung untuk jenis file ini)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Naik ke &quot;%1&quot; (Alt + Panah Atas)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Atur sebagai latar belakang</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Atur sebagai latar belakang (sedang berlangsung)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Atur sebagai latar belakang (tidak didukung untuk jenis file ini)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Atur sebagai latar belakang (pilih satu gambar saja)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Atur sebagai latar belakang (hanya file lokal)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Keluarkan atau lepaskan drive atau perangkat yang dipilih.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Ekstrak Semua (tidak ada program arsip yang terpasang)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Format</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Format (tidak tersedia di versi ini)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Memutar gambar… %1 dari %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Putar gambar</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Operasi tidak dapat dimulai.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optimalkan</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optimalkan (tidak tersedia di versi ini)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… dan %1 lainnya.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8319,6 +8391,26 @@ Apakah Anda ingin menggantinya?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Permintaan mungkin masih berjalan: sudah melewati jendela kata sandi dan tidak dapat dihentikan lagi dari sini. Permintaan akan selesai sendiri; buka kembali halaman ini untuk melihat status file.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Menyimpan profil ExplorerQt ini untuk dialog aplikasi lain; konfigurasi portal tidak berubah</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Tidak dapat menggunakan profil ini (kode: %1). Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Dialog aplikasi lain menggunakan profil %1 mulai dialog berikutnya; portal tidak perlu dimulai ulang.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Profil yang digunakan oleh dialog:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Gunakan profil saat ini (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8405,6 +8497,14 @@ Apakah Anda ingin menggantinya?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Salinan cadangan tidak cocok dengan catatan; portals.conf tidak disentuh.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Nama profil tidak valid (gunakan hanya huruf, angka, _ dan -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Dialog aplikasi lain kini menggunakan profil yang ditentukan; portals.conf tidak disentuh.</translation>
     </message>
 </context>
 <context>
@@ -8619,6 +8719,159 @@ Apakah Anda ingin menggantinya?</translation>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Pintasan tidak dapat dibuat: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Tambahkan foto ponsel</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Koleksi</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Atur sebagai latar belakang</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Keluarkan</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Kosongkan Recycle Bin</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Ekstrak Semua</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Putar ke kanan</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Putar ke kiri</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Opsi lainnya</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Pulihkan item yang dipilih</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Pulihkan semua item</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Gambar rusak atau tidak dapat dibaca dengan aman.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Gambar yang diputar tidak lolos pemeriksaan; file asli tidak diubah.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Orientasi yang tersimpan di foto tidak valid; file tidak diubah.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Gambar animasi atau multi-halaman tidak didukung.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Gambar yang diputar tidak dapat dienkode.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Gambar yang diputar tidak dapat disimpan (disk penuh atau tidak ada izin); file asli tidak diubah.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Gambar yang diputar tidak dapat disimpan; file asli tidak diubah.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>File tidak dapat dibaca.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>File tidak dapat diganti; file asli tidak diubah.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Ini bukan file biasa.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>File diubah oleh program lain selama operasi; tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>File terlalu besar untuk diputar.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>File hanya-baca.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Data EXIF foto rusak; file tidak diubah.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Data EXIF foto tidak memiliki ruang untuk orientasi; file tidak diubah.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Anda tidak memiliki izin untuk menulis di folder ini.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Jenis file ini tidak dapat diputar.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Ini adalah tautan simbolis; file tidak diubah.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Latar belakang desktop tidak dapat diatur di lingkungan desktop ini.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Tidak ditemukan layar Xfce untuk menerima gambar.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Latar belakang desktop tidak dapat diatur.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Latar belakang desktop tidak dapat diatur: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Program yang mengatur latar belakang desktop tidak dapat dijalankan.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>File gambar tidak ditemukan.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Program yang mengatur latar belakang desktop tidak merespons tepat waktu.</translation>
     </message>
 </context>
 </TS>

@@ -1675,6 +1675,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Níl ar fáil: níor aimsíodh cúntóir libmenu-cache &quot;menu-cached&quot;</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (ar siúl)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (ní thacaítear leis don chineál comhaid seo)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Suas go &quot;%1&quot; (Alt + Saighead Suas)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Socraigh mar chúlra</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Socraigh mar chúlra (ar siúl)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Socraigh mar chúlra (ní thacaítear leis don chineál comhaid seo)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Socraigh mar chúlra (roghnaigh pictiúr amháin)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Socraigh mar chúlra (comhaid logánta amháin)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Díchuir nó bain an tiomántán nó an gléas roghnaithe.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Eastósc Uile (níl aon ríomhchlár cartlainne suiteáilte)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Formáidigh</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Formáidigh (níl ar fáil sa leagan seo)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Pictiúir á rothlú… %1 as %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Rothlaigh pictiúir</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Níorbh fhéidir an oibríocht a thosú.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optamaigh</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optamaigh (níl ar fáil sa leagan seo)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… agus %1 eile.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8298,6 +8370,26 @@ An bhfuil fonn ort é a athsholáthar?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>B'fhéidir go bhfuil an t-iarratas ag rith fós: tá sé thar an bhfuinneog focal faire cheana agus ní féidir é a stopadh as seo a thuilleadh. Críochnóidh sé leis féin; oscail an leathanach arís chun stádas na gcomhad a fheiceáil.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Sábhálann sé próifíl an ExplorerQt seo do dhialóg na n-aipeanna eile; ní athraíonn cumraíocht na tairsí</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Níorbh fhéidir an phróifíl seo a úsáid (cód: %1). Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Úsáideann dialóg na n-aipeanna eile an phróifíl %1 ón gcéad dialóg eile; ní gá an tairseach a atosú.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Próifíl a úsáideann an dialóg:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Úsáid an phróifíl reatha (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8384,6 +8476,14 @@ An bhfuil fonn ort é a athsholáthar?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Ní hionann an chóip chúltaca agus an taifead; níor baineadh le portals.conf.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Ainm próifíle neamhbhailí (úsáid litreacha, digití, _ agus - amháin).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Úsáideann dialóg na n-aipeanna eile an phróifíl a tugadh anois; níor baineadh le portals.conf.</translation>
     </message>
 </context>
 <context>
@@ -8598,6 +8698,159 @@ An bhfuil fonn ort é a athsholáthar?</translation>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Níorbh fhéidir an aicearra a chruthú: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Cuir grianghraif ón bhfón leis</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Bailiúchán</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Socraigh mar chúlra</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Díchur</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Folmhaigh an Araid Athchúrsála</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Eastósc Uile</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Rothlaigh ar dheis</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Rothlaigh ar chlé</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Tuilleadh roghanna</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Athchóirigh na míreanna roghnaithe</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Athchóirigh gach mír</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Tá an pictiúr damáistithe nó ní féidir é a léamh go sábháilte.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Theip ar an bpictiúr rothlaithe sa seiceáil; níor athraíodh an bunleagan.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Tá an treoshuíomh atá stóráilte sa ghrianghraf neamhbhailí; níor athraíodh an comhad.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Ní thacaítear le pictiúir bheoite ná le pictiúir illeathanaigh.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Níorbh fhéidir an pictiúr rothlaithe a ionchódú.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Níorbh fhéidir an pictiúr rothlaithe a shábháil (diosca lán nó gan chead); níor athraíodh an bunleagan.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Níorbh fhéidir an pictiúr rothlaithe a shábháil; níor athraíodh an bunleagan.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Níorbh fhéidir an comhad a léamh.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Níorbh fhéidir an comhad a ionadú; níor athraíodh an bunleagan.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Ní comhad rialta é.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>D'athraigh ríomhchlár eile an comhad le linn na hoibríochta; níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Tá an comhad rómhór le rothlú.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Is comhad inléite amháin é.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Tá sonraí EXIF an ghrianghraf damáistithe; níor athraíodh an comhad.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Níl spás i sonraí EXIF an ghrianghraf don treoshuíomh; níor athraíodh an comhad.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Níl cead agat scríobh san fhillteán seo.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Ní féidir an cineál comhaid seo a rothlú.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Is nasc siombalach é; níor athraíodh an comhad.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Ní féidir cúlra na deisce a shocrú sa timpeallacht deisce seo.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Níor aimsíodh aon scáileán Xfce chun an pictiúr a fháil.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Níorbh fhéidir cúlra na deisce a shocrú.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Níorbh fhéidir cúlra na deisce a shocrú: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Níorbh fhéidir an ríomhchlár a shocraíonn cúlra na deisce a thosú.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Níor aimsíodh comhad an phictiúir.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Níor fhreagair an ríomhchlár a shocraíonn cúlra na deisce in am.</translation>
     </message>
 </context>
 </TS>

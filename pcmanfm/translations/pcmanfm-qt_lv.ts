@@ -1683,6 +1683,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Nav pieejams: libmenu-cache palīgprogramma “menu-cached” netika atrasta</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (notiek)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (šim faila tipam netiek atbalstīts)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Uz augšu līdz &quot;%1&quot; (Alt + augšupvērstais bulttaustiņš)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Iestatīt kā fonu</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Iestatīt kā fonu (notiek)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Iestatīt kā fonu (šim faila tipam netiek atbalstīts)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Iestatīt kā fonu (atlasiet tikai vienu attēlu)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Iestatīt kā fonu (tikai lokāli faili)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Izgrūst vai noņemt atlasīto disku vai ierīci.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Izvilkt visu (nav instalēta neviena arhivēšanas programma)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Formatēt</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Formatēt (šajā versijā nav pieejams)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Notiek attēlu pagriešana… %1 no %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Pagriezt attēlus</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Darbību neizdevās sākt.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optimizēt</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optimizēt (šajā versijā nav pieejams)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… un vēl %1.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8307,6 +8379,26 @@ Vai vēlaties to aizstāt?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Pieprasījums, iespējams, vēl tiek izpildīts: tas jau ir pagājis garām paroles logam, un no šejienes to vairs nevar apturēt. Tas beigsies pats; atkārtoti atveriet lapu, lai redzētu failu stāvokli.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Saglabā šī ExplorerQt profilu citu lietotņu dialoglodziņam; portāla konfigurācija nemainās</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Šo profilu neizdevās izmantot (kods: %1). Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Citu lietotņu dialoglodziņš izmanto profilu %1, sākot ar nākamo atvēršanu; portāls nav jārestartē.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Dialoglodziņa izmantotais profils:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Izmantot pašreizējo profilu (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8393,6 +8485,14 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Rezerves kopija neatbilst ierakstam; portals.conf netika aiztikts.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Nederīgs profila nosaukums (izmantojiet tikai burtus, ciparus, _ un -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Citu lietotņu dialoglodziņš tagad izmanto norādīto profilu; portals.conf netika aiztikts.</translation>
     </message>
 </context>
 <context>
@@ -8607,6 +8707,159 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Saīsni nevarēja izveidot: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Pievienot tālruņa fotoattēlus</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Kolekcija</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Iestatīt kā fonu</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Izgrūst</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Iztukšot Atkritni</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Izvilkt visu</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Pagriezt pa labi</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Pagriezt pa kreisi</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Vairāk opciju</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Atjaunot atlasītos vienumus</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Atjaunot visus vienumus</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Attēls ir bojāts vai to nevar droši nolasīt.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Pagrieztais attēls neizturēja pārbaudi; oriģināls netika mainīts.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Fotoattēlā saglabātā orientācija nav derīga; fails netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Animēti vai vairāklapu attēli netiek atbalstīti.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Pagriezto attēlu neizdevās kodēt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Pagriezto attēlu neizdevās saglabāt (disks ir pilns vai nav atļaujas); oriģināls netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Pagriezto attēlu neizdevās saglabāt; oriģināls netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Failu neizdevās nolasīt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Failu neizdevās aizstāt; oriģināls netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Tas nav parasts fails.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Darbības laikā failu mainīja cita programma; nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Fails ir pārāk liels, lai to pagrieztu.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Fails ir tikai lasāms.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Fotoattēla EXIF dati ir bojāti; fails netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Fotoattēla EXIF datos nav vietas orientācijai; fails netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Jums nav atļaujas rakstīt šajā mapē.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Šāda tipa failu nevar pagriezt.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Tā ir simboliskā saite; fails netika mainīts.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Šajā darbvirsmas vidē nevar iestatīt darbvirsmas fonu.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Netika atrasts neviens Xfce ekrāns, kas varētu saņemt attēlu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Darbvirsmas fonu neizdevās iestatīt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Darbvirsmas fonu neizdevās iestatīt: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Programmu, kas iestata darbvirsmas fonu, neizdevās palaist.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Attēla fails netika atrasts.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Programma, kas iestata darbvirsmas fonu, neatbildēja laikus.</translation>
     </message>
 </context>
 </TS>

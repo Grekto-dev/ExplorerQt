@@ -1692,6 +1692,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>לא זמין: כלי העזר &quot;menu-cached&quot; של libmenu-cache לא נמצא</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (מתבצע)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (לא נתמך עבור סוג קובץ זה)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>למעלה אל &quot;%1&quot; (Alt + חץ למעלה)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>הגדר כרקע</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>הגדר כרקע (מתבצע)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>הגדר כרקע (לא נתמך עבור סוג קובץ זה)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>הגדר כרקע (בחר תמונה אחת בלבד)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>הגדר כרקע (קבצים מקומיים בלבד)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>הוצא או הסר את הכונן או ההתקן שנבחרו.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>חלץ הכל (לא מותקנת תוכנית ארכיונים)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>אתחל</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>אתחל (לא זמין בגרסה זו)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>מסובב תמונות… %1 מתוך %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>סיבוב תמונות</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>לא ניתן היה להתחיל את הפעולה.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>בצע מיטוב</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>בצע מיטוב (לא זמין בגרסה זו)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… ועוד %1.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8324,6 +8396,26 @@ Deseja substituí-lo?</source>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>ייתכן שהבקשה עדיין רצה: היא כבר עברה את חלון הסיסמה ואי אפשר עוד להפסיק אותה מכאן. היא תסתיים מעצמה; פתחו את הדף מחדש כדי לראות את מצב הקבצים.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>שומר את הפרופיל של ExplorerQt זה עבור תיבת הדו-שיח של האפליקציות האחרות; תצורת הפורטל אינה משתנה</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>לא ניתן היה להשתמש בפרופיל זה (קוד: %1). דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>תיבת הדו-שיח של האפליקציות האחרות משתמשת בפרופיל %1 החל מתיבת הדו-שיח הבאה; אין צורך להפעיל מחדש את הפורטל.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>הפרופיל שבו משתמשת תיבת הדו-שיח:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>השתמש בפרופיל הנוכחי (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8410,6 +8502,14 @@ Deseja substituí-lo?</source>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>עותק הגיבוי אינו תואם את הרישום; לא נגעו ב-portals.conf.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>שם פרופיל לא חוקי (השתמש רק באותיות, בספרות ובתווים _ ו־-).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>תיבת הדו-שיח של האפליקציות האחרות משתמשת כעת בפרופיל שצוין; portals.conf לא נגעו בו.</translation>
     </message>
 </context>
 <context>
@@ -8624,6 +8724,159 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>לא ניתן ליצור את קיצור הדרך: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>הוסף תמונות מהטלפון</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>אוסף</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>הגדר כרקע</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>הוצא</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>רוקן את סל המיחזור</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>חלץ הכל</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>סובב ימינה</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>סובב שמאלה</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>אפשרויות נוספות</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>שחזר את הפריטים שנבחרו</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>שחזר את כל הפריטים</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>התמונה פגומה או שלא ניתן לקרוא אותה בבטחה.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>התמונה המסובבת לא עברה את הבדיקה; המקור לא שונה.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>הכיוון השמור בתמונה אינו חוקי; הקובץ לא שונה.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>תמונות מונפשות או מרובות עמודים אינן נתמכות.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>לא ניתן היה לקודד את התמונה המסובבת.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>לא ניתן היה לשמור את התמונה המסובבת (הדיסק מלא או שאין הרשאה); המקור לא שונה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>לא ניתן היה לשמור את התמונה המסובבת; המקור לא שונה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>לא ניתן היה לקרוא את הקובץ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>לא ניתן היה להחליף את הקובץ; המקור לא שונה.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>זה אינו קובץ רגיל.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>תוכנית אחרת שינתה את הקובץ במהלך הפעולה; דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>הקובץ גדול מדי לסיבוב.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>הקובץ לקריאה בלבד.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>נתוני ה-EXIF של התמונה פגומים; הקובץ לא שונה.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>בנתוני ה-EXIF של התמונה אין מקום לכיוון; הקובץ לא שונה.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>אין לך הרשאה לכתוב בתיקייה זו.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>לא ניתן לסובב סוג קובץ זה.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>זהו קישור סמלי; הקובץ לא שונה.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>לא ניתן להגדיר את רקע שולחן העבודה בסביבת שולחן עבודה זו.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>לא נמצא מסך Xfce שיקבל את התמונה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>לא ניתן היה להגדיר את רקע שולחן העבודה.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>לא ניתן היה להגדיר את רקע שולחן העבודה: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>לא ניתן היה להפעיל את התוכנית שמגדירה את רקע שולחן העבודה.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>קובץ התמונה לא נמצא.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>התוכנית שמגדירה את רקע שולחן העבודה לא הגיבה בזמן.</translation>
     </message>
 </context>
 </TS>

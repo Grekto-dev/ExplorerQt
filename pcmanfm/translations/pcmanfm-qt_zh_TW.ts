@@ -1693,6 +1693,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>無法使用：找不到 libmenu-cache 輔助程式「menu-cached」</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (進行中)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (不支援此類型的檔案)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>上移至「%1」(Alt + 向上鍵)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>設定為背景</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>設定為背景 (進行中)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>設定為背景 (不支援此類型的檔案)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>設定為背景 (請只選取一張圖片)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>設定為背景 (僅限本機檔案)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>退出或移除選取的磁碟機或裝置。</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>全部解壓縮 (未安裝壓縮檔程式)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>格式化</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>格式化 (此版本無法使用)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>正在旋轉圖片… %1/%2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>旋轉圖片</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>無法開始此作業。</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>最佳化</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>最佳化 (此版本無法使用)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… 以及其他 %1 個。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8319,6 +8391,26 @@ Deseja substituí-lo?</source>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>要求可能仍在進行中：它已通過密碼視窗，無法再從這裡中止。它會自行完成；請重新開啟此頁面以查看檔案的狀態。</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>為其他應用程式的對話方塊儲存此 ExplorerQt 的設定檔；入口網站設定不會變更</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>無法使用此設定檔 (代碼：%1)。未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>從下一個對話方塊起，其他應用程式的對話方塊會使用設定檔 %1；不需要重新啟動入口網站。</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>對話方塊使用的設定檔：</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>使用目前的設定檔 (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8405,6 +8497,14 @@ Deseja substituí-lo?</source>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>備份與記錄不符；未動 portals.conf。</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>設定檔名稱無效 (只能使用字母、數字、_ 和 -)。</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>其他應用程式的對話方塊現在使用指定的設定檔；未變動 portals.conf。</translation>
     </message>
 </context>
 <context>
@@ -8619,6 +8719,159 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>無法建立捷徑: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>新增手機相片</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>集錦</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>設定為背景</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>退出</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>清空資源回收筒</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>全部解壓縮</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>向右旋轉</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>向左旋轉</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>更多選項</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>還原選取的項目</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>還原所有項目</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>圖片已損毀或無法安全讀取。</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>旋轉後的圖片未通過檢查；原始檔案未變更。</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>相片中記錄的方向無效；檔案未變更。</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>不支援動畫圖片或多頁圖片。</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>無法編碼旋轉後的圖片。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>無法儲存旋轉後的圖片 (磁碟已滿或沒有權限)；原始檔案未變更。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>無法儲存旋轉後的圖片；原始檔案未變更。</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>無法讀取檔案。</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>無法取代檔案；原始檔案未變更。</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>這不是一般檔案。</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>作業期間檔案被其他程式修改；未變更任何內容。</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>檔案太大，無法旋轉。</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>檔案為唯讀。</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>相片的 EXIF 資料已損毀；檔案未變更。</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>相片的 EXIF 資料沒有空間存放方向；檔案未變更。</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>您沒有在此資料夾中寫入的權限。</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>無法旋轉此類型的檔案。</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>這是符號連結；檔案未變更。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>在此桌面環境中無法設定桌面背景。</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>找不到可接收圖片的 Xfce 螢幕。</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>無法設定桌面背景。</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>無法設定桌面背景：%1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>無法啟動設定桌面背景的程式。</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>找不到圖片檔案。</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>設定桌面背景的程式未及時回應。</translation>
     </message>
 </context>
 </TS>

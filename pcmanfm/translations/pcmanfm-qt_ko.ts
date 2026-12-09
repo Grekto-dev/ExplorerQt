@@ -1690,6 +1690,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>사용할 수 없음: libmenu-cache 도우미 “menu-cached”를 찾을 수 없음</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1(진행 중)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1(이 파일 형식에서는 지원되지 않음)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot;(으)로 위로(Alt + 위쪽 화살표)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>배경으로 설정</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>배경으로 설정(진행 중)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>배경으로 설정(이 파일 형식에서는 지원되지 않음)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>배경으로 설정(사진을 하나만 선택하세요)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>배경으로 설정(로컬 파일만)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>선택한 드라이브나 장치를 꺼내거나 제거합니다.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>모두 압축 풀기(압축 파일 프로그램이 설치되어 있지 않음)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>포맷</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>포맷(이 버전에서는 사용할 수 없음)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>사진 회전 중… %1/%2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>사진 회전</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>작업을 시작할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>최적화</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>최적화(이 버전에서는 사용할 수 없음)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… 외 %1개.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8316,6 +8388,26 @@ Deseja substituí-lo?</source>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>요청이 아직 진행 중일 수 있습니다. 이미 암호 창을 지났으므로 여기서는 더 이상 중단할 수 없습니다. 요청은 저절로 끝납니다. 페이지를 다시 열어 파일 상태를 확인하세요.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>다른 앱의 대화 상자에 사용할 이 ExplorerQt의 프로필을 저장합니다. 포털 구성은 변경되지 않습니다</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>이 프로필을 사용할 수 없습니다(코드: %1). 변경된 것이 없습니다.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>다음 대화 상자부터 다른 앱의 대화 상자가 %1 프로필을 사용합니다. 포털을 다시 시작할 필요가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>대화 상자에서 사용하는 프로필:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>현재 프로필 사용(%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8402,6 +8494,14 @@ Deseja substituí-lo?</source>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>백업 사본이 기록과 일치하지 않습니다. portals.conf는 건드리지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>프로필 이름이 잘못되었습니다(문자, 숫자, _ 및 -만 사용하세요).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>이제 다른 앱의 대화 상자가 지정한 프로필을 사용합니다. portals.conf는 변경하지 않았습니다.</translation>
     </message>
 </context>
 <context>
@@ -8616,6 +8716,159 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>바로 가기를 만들 수 없습니다: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>휴대폰 사진 추가</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>컬렉션</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>배경으로 설정</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>꺼내기</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>휴지통 비우기</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>모두 압축 풀기</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>오른쪽으로 회전</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>왼쪽으로 회전</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>추가 옵션</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>선택한 항목 복원</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>모든 항목 복원</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>사진이 손상되었거나 안전하게 읽을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>회전한 사진이 검사를 통과하지 못했습니다. 원본은 변경되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>사진에 저장된 방향이 잘못되었습니다. 파일은 변경되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>애니메이션 사진이나 여러 페이지로 된 사진은 지원되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>회전한 사진을 인코딩할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>회전한 사진을 저장할 수 없습니다(디스크가 가득 찼거나 권한이 없음). 원본은 변경되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>회전한 사진을 저장할 수 없습니다. 원본은 변경되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>파일을 읽을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>파일을 바꿀 수 없습니다. 원본은 변경되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>일반 파일이 아닙니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>작업 중에 다른 프로그램이 파일을 변경했습니다. 아무것도 변경되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>파일이 너무 커서 회전할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>파일이 읽기 전용입니다.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>사진의 EXIF 데이터가 손상되었습니다. 파일은 변경되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>사진의 EXIF 데이터에 방향을 기록할 공간이 없습니다. 파일은 변경되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>이 폴더에 쓸 수 있는 권한이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>이 형식의 파일은 회전할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>심볼릭 링크입니다. 파일은 변경되지 않았습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>이 데스크톱 환경에서는 바탕 화면 배경을 설정할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>사진을 받을 Xfce 화면을 찾을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>바탕 화면 배경을 설정할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>바탕 화면 배경을 설정할 수 없습니다: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>바탕 화면 배경을 설정하는 프로그램을 시작할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>사진 파일을 찾을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>바탕 화면 배경을 설정하는 프로그램이 제시간에 응답하지 않았습니다.</translation>
     </message>
 </context>
 </TS>

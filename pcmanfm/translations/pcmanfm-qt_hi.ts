@@ -1692,6 +1692,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>अनुपलब्ध: libmenu-cache सहायक &quot;menu-cached&quot; नहीं मिला</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (प्रगति में)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (इस प्रकार की फ़ाइल के लिए समर्थित नहीं)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot; तक ऊपर जाएँ (Alt + ऊपर तीर)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>पृष्ठभूमि के रूप में सेट करें</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>पृष्ठभूमि के रूप में सेट करें (प्रगति में)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>पृष्ठभूमि के रूप में सेट करें (इस प्रकार की फ़ाइल के लिए समर्थित नहीं)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>पृष्ठभूमि के रूप में सेट करें (केवल एक चित्र चुनें)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>पृष्ठभूमि के रूप में सेट करें (केवल स्थानीय फ़ाइलें)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>चयनित ड्राइव या डिवाइस को निकालें या हटाएँ.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>सभी निकालें (कोई आर्काइव प्रोग्राम इंस्टॉल नहीं है)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>फ़ॉर्मेट करें</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>फ़ॉर्मेट करें (इस संस्करण में उपलब्ध नहीं)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>चित्र घुमाए जा रहे हैं… %2 में से %1</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>चित्र घुमाएँ</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>कार्रवाई शुरू नहीं की जा सकी.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>ऑप्टिमाइज़ करें</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>ऑप्टिमाइज़ करें (इस संस्करण में उपलब्ध नहीं)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… और %1 अन्य.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8317,6 +8389,26 @@ Deseja substituí-lo?</source>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>हो सकता है कि अनुरोध अब भी चल रहा हो: वह पासवर्ड विंडो से आगे निकल चुका है और यहाँ से उसे रोका नहीं जा सकता. वह अपने आप पूरा हो जाएगा; फ़ाइलों की स्थिति देखने के लिए पेज दोबारा खोलें.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>अन्य ऐप्स के डायलॉग के लिए इस ExplorerQt की प्रोफ़ाइल सहेजता है; पोर्टल का कॉन्फ़िगरेशन नहीं बदलता</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>इस प्रोफ़ाइल का उपयोग नहीं किया जा सका (कोड: %1). कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>अन्य ऐप्स का डायलॉग अगले डायलॉग से प्रोफ़ाइल %1 का उपयोग करता है; पोर्टल को पुनः आरंभ करने की आवश्यकता नहीं है.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>डायलॉग द्वारा उपयोग की जाने वाली प्रोफ़ाइल:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>वर्तमान प्रोफ़ाइल का उपयोग करें (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8403,6 +8495,14 @@ Deseja substituí-lo?</source>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>बैकअप प्रति रिकॉर्ड से मेल नहीं खाती; portals.conf को छुआ नहीं गया.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>अमान्य प्रोफ़ाइल नाम (केवल अक्षर, अंक, _ और - का उपयोग करें).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>अन्य ऐप्स का डायलॉग अब बताई गई प्रोफ़ाइल का उपयोग करता है; portals.conf को छुआ नहीं गया.</translation>
     </message>
 </context>
 <context>
@@ -8617,6 +8717,159 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>शॉर्टकट नहीं बनाया जा सका: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>फ़ोन की फ़ोटो जोड़ें</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>संग्रह</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>पृष्ठभूमि के रूप में सेट करें</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>निकालें</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>रीसायकल बिन खाली करें</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>सभी निकालें</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>दाएँ घुमाएँ</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>बाएँ घुमाएँ</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>अधिक विकल्प</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>चयनित आइटम पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>सभी आइटम पुनर्स्थापित करें</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>चित्र क्षतिग्रस्त है या उसे सुरक्षित रूप से पढ़ा नहीं जा सकता.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>घुमाया गया चित्र जाँच में पास नहीं हुआ; मूल फ़ाइल नहीं बदली गई.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>फ़ोटो में सहेजा गया अभिविन्यास अमान्य है; फ़ाइल नहीं बदली गई.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>एनिमेटेड या कई पृष्ठों वाले चित्र समर्थित नहीं हैं.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>घुमाए गए चित्र को एन्कोड नहीं किया जा सका.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>घुमाया गया चित्र सहेजा नहीं जा सका (डिस्क भरी है या अनुमति नहीं है); मूल फ़ाइल नहीं बदली गई.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>घुमाया गया चित्र सहेजा नहीं जा सका; मूल फ़ाइल नहीं बदली गई.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>फ़ाइल पढ़ी नहीं जा सकी.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>फ़ाइल बदली नहीं जा सकी; मूल फ़ाइल नहीं बदली गई.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>यह सामान्य फ़ाइल नहीं है.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>कार्रवाई के दौरान किसी अन्य प्रोग्राम ने फ़ाइल बदल दी; कुछ भी नहीं बदला गया.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>फ़ाइल घुमाने के लिए बहुत बड़ी है.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>फ़ाइल केवल-पढ़ने योग्य है.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>फ़ोटो का EXIF डेटा क्षतिग्रस्त है; फ़ाइल नहीं बदली गई.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>फ़ोटो के EXIF डेटा में अभिविन्यास के लिए जगह नहीं है; फ़ाइल नहीं बदली गई.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>आपको इस फ़ोल्डर में लिखने की अनुमति नहीं है.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>इस प्रकार की फ़ाइल को घुमाया नहीं जा सकता.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>यह एक सिम्बॉलिक लिंक है; फ़ाइल नहीं बदली गई.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>इस डेस्कटॉप वातावरण में डेस्कटॉप पृष्ठभूमि सेट करना संभव नहीं है.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>चित्र प्राप्त करने के लिए कोई Xfce स्क्रीन नहीं मिली.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>डेस्कटॉप पृष्ठभूमि सेट नहीं की जा सकी.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>डेस्कटॉप पृष्ठभूमि सेट नहीं की जा सकी: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>डेस्कटॉप पृष्ठभूमि सेट करने वाला प्रोग्राम शुरू नहीं किया जा सका.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>चित्र फ़ाइल नहीं मिली.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>डेस्कटॉप पृष्ठभूमि सेट करने वाले प्रोग्राम ने समय पर उत्तर नहीं दिया.</translation>
     </message>
 </context>
 </TS>

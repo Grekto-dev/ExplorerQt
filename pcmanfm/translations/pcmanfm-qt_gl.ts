@@ -1688,6 +1688,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Non dispoñible: non se atopou o axudante «menu-cached» de libmenu-cache</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (en curso)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (non compatible con este tipo de ficheiro)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Subir a &quot;%1&quot; (Alt + Frecha cara arriba)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Definir como fondo</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Definir como fondo (en curso)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Definir como fondo (non compatible con este tipo de ficheiro)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Definir como fondo (selecciona unha soa imaxe)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Definir como fondo (só ficheiros locais)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Expulsar ou retirar a unidade ou o dispositivo seleccionado.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Extraer todo (non hai ningún programa de arquivos comprimidos instalado)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Formatar</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Formatar (non dispoñible nesta versión)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Xirando imaxes… %1 de %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Xirar imaxes</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Non foi posible iniciar a operación.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optimizar</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optimizar (non dispoñible nesta versión)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… e %1 máis.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8309,6 +8381,26 @@ Desexa substituílo?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>A solicitude aínda pode estar en curso: xa pasou a xanela de contrasinal e desde aquí non se pode deter. Rematará soa; volva abrir a páxina para ver o estado dos ficheiros.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Garda o perfil deste ExplorerQt para o diálogo das outras aplicacións; a configuración do portal non cambia</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Non foi posible usar este perfil (código: %1). Non se modificou nada.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>O diálogo das outras aplicacións usa o perfil %1 a partir do seguinte diálogo; non fai falta reiniciar o portal.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Perfil usado polo diálogo:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Usar o perfil actual (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8395,6 +8487,14 @@ Desexa substituílo?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>A copia de seguranza non coincide co rexistro; non se tocou portals.conf.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Nome de perfil non válido (usa só letras, díxitos, _ e -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>O diálogo das outras aplicacións pasa a usar o perfil indicado; non se tocou portals.conf.</translation>
     </message>
 </context>
 <context>
@@ -8609,6 +8709,159 @@ Desexa substituílo?</translation>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Non foi posible crear o atallo: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Engadir fotos do teléfono</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Colección</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Definir como fondo</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Expulsar</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Baleirar a papeleira de reciclaxe</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Extraer todo</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Xirar á dereita</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Xirar á esquerda</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Máis opcións</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Restaurar os elementos seleccionados</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Restaurar todos os elementos</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>A imaxe está danada ou non se pode ler de forma segura.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>A imaxe xirada non superou a comprobación; o orixinal non se modificou.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>A orientación gardada na foto non é válida; o ficheiro non se modificou.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>As imaxes animadas ou de varias páxinas non son compatibles.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Non foi posible codificar a imaxe xirada.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Non foi posible gardar a imaxe xirada (disco cheo ou sen permiso); o orixinal non se modificou.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Non foi posible gardar a imaxe xirada; o orixinal non se modificou.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Non foi posible ler o ficheiro.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Non foi posible substituír o ficheiro; o orixinal non se modificou.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Non é un ficheiro normal.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Outro programa modificou o ficheiro durante a operación; non se cambiou nada.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>O ficheiro é demasiado grande para xiralo.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>O ficheiro é só de lectura.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Os datos EXIF da foto están danados; o ficheiro non se modificou.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Os datos EXIF da foto non teñen espazo para a orientación; o ficheiro non se modificou.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Non tes permiso para escribir neste cartafol.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Este tipo de ficheiro non se pode xirar.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>É unha ligazón simbólica; o ficheiro non se modificou.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Non é posible definir o fondo do escritorio neste contorno de escritorio.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Non se atopou ningunha pantalla de Xfce para recibir a imaxe.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Non foi posible definir o fondo do escritorio.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Non foi posible definir o fondo do escritorio: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Non foi posible executar o programa que define o fondo do escritorio.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Non se atopou o ficheiro de imaxe.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>O programa que define o fondo do escritorio non respondeu a tempo.</translation>
     </message>
 </context>
 </TS>

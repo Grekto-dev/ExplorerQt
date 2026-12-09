@@ -1692,6 +1692,78 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Utilgjengelig: libmenu-cache-hjelperen «menu-cached» ble ikke funnet</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (pågår)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (støttes ikke for denne filtypen)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Opp til «%1» (Alt + pil opp)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Angi som bakgrunn</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Angi som bakgrunn (pågår)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Angi som bakgrunn (støttes ikke for denne filtypen)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Angi som bakgrunn (velg ett enkelt bilde)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Angi som bakgrunn (bare lokale filer)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Løs ut eller fjern den valgte stasjonen eller enheten.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Pakk ut alle (ingen arkivprogrammer er installert)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Formater</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Formater (ikke tilgjengelig i denne versjonen)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Roterer bilder… %1 av %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Roter bilder</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Handlingen kunne ikke startes.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optimaliser</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optimaliser (ikke tilgjengelig i denne versjonen)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… og %1 til.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8317,6 +8389,26 @@ Vil du erstatte den?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Forespørselen kan fortsatt pågå: Den er allerede forbi passordvinduet og kan ikke lenger stoppes herfra. Den blir ferdig av seg selv; åpne siden på nytt for å se tilstanden til filene.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Lagrer profilen til denne ExplorerQt for dialogboksen i andre apper; portalkonfigurasjonen endres ikke</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Kunne ikke bruke denne profilen (kode: %1). Ingenting ble endret.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Dialogboksen i andre apper bruker profilen %1 fra neste dialogboks; portalen trenger ikke å startes på nytt.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Profil som brukes av dialogboksen:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Bruk den gjeldende profilen (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8403,6 +8495,14 @@ Vil du erstatte den?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Sikkerhetskopien samsvarer ikke med oppføringen; portals.conf ble ikke rørt.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Ugyldig profilnavn (bruk bare bokstaver, sifre, _ og -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Dialogboksen i andre apper bruker nå den angitte profilen; portals.conf ble ikke rørt.</translation>
     </message>
 </context>
 <context>
@@ -8617,6 +8717,159 @@ Vil du erstatte den?</translation>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Kan ikke opprette snarveien: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Legg til telefonbilder</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Samling</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Angi som bakgrunn</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Løs ut</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Tøm Papirkurv</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Pakk ut alle</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Roter mot høyre</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Roter mot venstre</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Flere alternativer</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Gjenopprett de merkede elementene</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Gjenopprett alle elementer</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Bildet er skadet eller kan ikke leses trygt.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Det roterte bildet besto ikke kontrollen; originalen ble ikke endret.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Retningen som er lagret i bildet, er ugyldig; filen ble ikke endret.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Animerte bilder eller bilder med flere sider støttes ikke.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Det roterte bildet kunne ikke kodes.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Det roterte bildet kunne ikke lagres (disken er full eller mangler tillatelse); originalen ble ikke endret.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Det roterte bildet kunne ikke lagres; originalen ble ikke endret.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Filen kunne ikke leses.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Filen kunne ikke erstattes; originalen ble ikke endret.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Det er ikke en vanlig fil.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Filen ble endret av et annet program under handlingen; ingenting ble endret.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Filen er for stor til å roteres.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Filen er skrivebeskyttet.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>EXIF-dataene i bildet er skadet; filen ble ikke endret.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>EXIF-dataene i bildet har ikke plass til retningen; filen ble ikke endret.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Du har ikke tillatelse til å skrive i denne mappen.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Denne filtypen kan ikke roteres.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Det er en symbolsk kobling; filen ble ikke endret.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Det er ikke mulig å angi skrivebordsbakgrunnen i dette skrivebordsmiljøet.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Fant ingen Xfce-skjerm som kan ta imot bildet.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Skrivebordsbakgrunnen kunne ikke angis.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Skrivebordsbakgrunnen kunne ikke angis: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Programmet som angir skrivebordsbakgrunnen, kunne ikke startes.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Fant ikke bildefilen.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Programmet som angir skrivebordsbakgrunnen, svarte ikke i tide.</translation>
     </message>
 </context>
 </TS>

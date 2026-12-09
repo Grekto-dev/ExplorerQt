@@ -1692,6 +1692,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>მიუწვდომელია: libmenu-cache-ის დამხმარე „menu-cached“ ვერ მოიძებნა</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (მიმდინარეობს)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (ამ ტიპის ფაილისთვის მხარდაჭერილი არ არის)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>ზევით: „%1“ (Alt + ზემოთ ისარი)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>ფონად დაყენება</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>ფონად დაყენება (მიმდინარეობს)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>ფონად დაყენება (ამ ტიპის ფაილისთვის მხარდაჭერილი არ არის)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>ფონად დაყენება (აირჩიეთ მხოლოდ ერთი სურათი)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>ფონად დაყენება (მხოლოდ ლოკალური ფაილები)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>არჩეული დისკის ან მოწყობილობის გამოღება ან მოხსნა.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>ყველაფრის ამოღება (არქივის პროგრამა დაყენებული არ არის)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>დაფორმატება</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>დაფორმატება (ამ ვერსიაში მიუწვდომელია)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>სურათების შემობრუნება… %1 / %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>სურათების შემობრუნება</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>ოპერაციის დაწყება ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>ოპტიმიზაცია</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>ოპტიმიზაცია (ამ ვერსიაში მიუწვდომელია)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… და კიდევ %1.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8322,6 +8394,26 @@ Deseja substituí-lo?</source>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>მოთხოვნა შესაძლოა ჯერ კიდევ სრულდება: ის უკვე გასცდა პაროლის ფანჯარას და აქედან მისი შეჩერება აღარ შეიძლება. თავისით დასრულდება; ფაილების მდგომარეობის სანახავად გვერდი ხელახლა გახსენით.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>ინახავს ამ ExplorerQt-ის პროფილს სხვა აპლიკაციების დიალოგისთვის; პორტალის კონფიგურაცია არ იცვლება</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>ამ პროფილის გამოყენება ვერ მოხერხდა (კოდი: %1). არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>სხვა აპლიკაციების დიალოგი შემდეგი დიალოგიდან იყენებს პროფილს %1; პორტალის გადატვირთვა საჭირო არ არის.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>დიალოგის მიერ გამოყენებული პროფილი:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>მიმდინარე პროფილის გამოყენება (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8408,6 +8500,14 @@ Deseja substituí-lo?</source>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>სარეზერვო ასლი ჩანაწერს არ ემთხვევა; portals.conf-ს არ შეხებიან.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>პროფილის არასწორი სახელი (გამოიყენეთ მხოლოდ ასოები, ციფრები, _ და -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>სხვა აპლიკაციების დიალოგი ახლა მითითებულ პროფილს იყენებს; portals.conf არ შეხებია.</translation>
     </message>
 </context>
 <context>
@@ -8622,6 +8722,159 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>მალსახმობის შექმნა ვერ მოხერხდა: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>ტელეფონის ფოტოების დამატება</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>კოლექცია</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>ფონად დაყენება</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>გამოღება</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>ნაგვის ურნის გასუფთავება</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>ყველაფრის ამოღება</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>მარჯვნივ შემობრუნება</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>მარცხნივ შემობრუნება</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>სხვა პარამეტრები</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>არჩეული ელემენტების აღდგენა</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>ყველა ელემენტის აღდგენა</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>სურათი დაზიანებულია ან მისი უსაფრთხოდ წაკითხვა შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>შემობრუნებულმა სურათმა შემოწმება ვერ გაიარა; ორიგინალი არ შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>ფოტოში ჩაწერილი ორიენტაცია არასწორია; ფაილი არ შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>ანიმირებული ან მრავალგვერდიანი სურათები მხარდაჭერილი არ არის.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>შემობრუნებული სურათის კოდირება ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>შემობრუნებული სურათის შენახვა ვერ მოხერხდა (დისკი სავსეა ან ნებართვა არ არის); ორიგინალი არ შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>შემობრუნებული სურათის შენახვა ვერ მოხერხდა; ორიგინალი არ შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>ფაილის წაკითხვა ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>ფაილის ჩანაცვლება ვერ მოხერხდა; ორიგინალი არ შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>ეს ჩვეულებრივი ფაილი არ არის.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>ოპერაციის დროს ფაილი სხვა პროგრამამ შეცვალა; არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>ფაილი ძალიან დიდია შესაბრუნებლად.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>ფაილი მხოლოდ წასაკითხია.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>ფოტოს EXIF მონაცემები დაზიანებულია; ფაილი არ შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>ფოტოს EXIF მონაცემებში ორიენტაციისთვის ადგილი არ არის; ფაილი არ შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>ამ საქაღალდეში ჩაწერის ნებართვა არ გაქვთ.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>ამ ტიპის ფაილის შემობრუნება შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>ეს სიმბოლური ბმულია; ფაილი არ შეცვლილა.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>ამ სამუშაო მაგიდის გარემოში სამუშაო მაგიდის ფონის დაყენება შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>სურათის მისაღებად Xfce-ის ეკრანი ვერ მოიძებნა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>სამუშაო მაგიდის ფონის დაყენება ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>სამუშაო მაგიდის ფონის დაყენება ვერ მოხერხდა: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>სამუშაო მაგიდის ფონის დამყენებელი პროგრამის გაშვება ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>სურათის ფაილი ვერ მოიძებნა.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>სამუშაო მაგიდის ფონის დამყენებელმა პროგრამამ დროულად არ უპასუხა.</translation>
     </message>
 </context>
 </TS>

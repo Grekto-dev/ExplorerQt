@@ -1686,6 +1686,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>ලබා ගත නොහැක: libmenu-cache සහායක &quot;menu-cached&quot; සොයා ගත නොහැකි විය</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (සිදු වෙමින්)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (මෙම ගොනු වර්ගය සඳහා සහාය නොදක්වයි)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>&quot;%1&quot; දක්වා ඉහළට (Alt + ඉහළ ඊතලය)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>පසුබිම ලෙස සකසන්න</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>පසුබිම ලෙස සකසන්න (සිදු වෙමින්)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>පසුබිම ලෙස සකසන්න (මෙම ගොනු වර්ගය සඳහා සහාය නොදක්වයි)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>පසුබිම ලෙස සකසන්න (එක් පින්තූරයක් පමණක් තෝරන්න)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>පසුබිම ලෙස සකසන්න (දේශීය ගොනු පමණි)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>තෝරාගත් ධාවකය හෝ උපාංගය පිටතට ගන්න හෝ ඉවත් කරන්න.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>සියල්ල උපුටා ගන්න (සංරක්ෂණ වැඩසටහනක් ස්ථාපනය කර නැත)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>ආකෘතිකරණය</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>ආකෘතිකරණය (මෙම අනුවාදයේ ලබා ගත නොහැක)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>පින්තූර කරකවමින්… %2 න් %1</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>පින්තූර කරකවන්න</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>මෙහෙයුම ආරම්භ කළ නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>ප්‍රශස්ත කරන්න</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>ප්‍රශස්ත කරන්න (මෙම අනුවාදයේ ලබා ගත නොහැක)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… සහ තවත් %1.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8306,6 +8378,26 @@ Deseja substituí-lo?</source>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>ඉල්ලීම තවමත් ක්‍රියාත්මක වෙමින් තිබිය හැක: එය දැනටමත් මුරපද කවුළුව පසු කර ඇති අතර මෙතැනින් තවදුරටත් නැවැත්විය නොහැක. එය තනිවම අවසන් වේ; ගොනු වල තත්ත්වය බැලීමට පිටුව නැවත විවෘත කරන්න.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>අනෙකුත් යෙදුම්වල සංවාදය සඳහා මෙම ExplorerQt හි පැතිකඩ සුරකියි; ද්වාරයේ වින්‍යාසය වෙනස් නොවේ</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>මෙම පැතිකඩ භාවිතා කළ නොහැකි විය (කේතය: %1). කිසිවක් වෙනස් කර නැත.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>අනෙකුත් යෙදුම්වල සංවාදය ඊළඟ සංවාදයේ සිට %1 පැතිකඩ භාවිතා කරයි; ද්වාරය නැවත ආරම්භ කිරීම අවශ්‍ය නැත.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>සංවාදය භාවිතා කරන පැතිකඩ:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>වත්මන් පැතිකඩ භාවිතා කරන්න (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8392,6 +8484,14 @@ Deseja substituí-lo?</source>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>උපස්ථ පිටපත වාර්තාවට නොගැළපේ; portals.conf ස්පර්ශ කර නැත.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>අවලංගු පැතිකඩ නාමයක් (අකුරු, ඉලක්කම්, _ සහ - පමණක් භාවිතා කරන්න).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>අනෙකුත් යෙදුම්වල සංවාදය දැන් දක්වා ඇති පැතිකඩ භාවිතා කරයි; portals.conf ස්පර්ශ කළේ නැත.</translation>
     </message>
 </context>
 <context>
@@ -8606,6 +8706,159 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>කෙටිමඟ සෑදිය නොහැකි විය: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>දුරකථන ඡායාරූප එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>එකතුව</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>පසුබිම ලෙස සකසන්න</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>ප්‍රතිචක්‍රීකරණ බඳුන හිස් කරන්න</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>සියල්ල උපුටා ගන්න</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>දකුණට කරකවන්න</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>වමට කරකවන්න</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>තවත් විකල්ප</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>තෝරාගත් අයිතම ප්‍රතිසාධනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>සියලු අයිතම ප්‍රතිසාධනය කරන්න</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>පින්තූරය හානි වී ඇත, නැතහොත් එය ආරක්ෂිතව කියවිය නොහැක.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>කරකැවූ පින්තූරය පරීක්ෂාව සමත් නොවීය; මුල් ගොනුව වෙනස් කළේ නැත.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>ඡායාරූපයේ සුරකින ලද දිශානතිය අවලංගුයි; ගොනුව වෙනස් කළේ නැත.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>සජීවිකරණ හෝ බහු පිටු පින්තූර සඳහා සහාය නොදක්වයි.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>කරකැවූ පින්තූරය කේතනය කළ නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>කරකැවූ පින්තූරය සුරැකිය නොහැකි විය (තැටිය පිරී ඇත හෝ අවසරය නැත); මුල් ගොනුව වෙනස් කළේ නැත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>කරකැවූ පින්තූරය සුරැකිය නොහැකි විය; මුල් ගොනුව වෙනස් කළේ නැත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>ගොනුව කියවිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>ගොනුව ප්‍රතිස්ථාපනය කළ නොහැකි විය; මුල් ගොනුව වෙනස් කළේ නැත.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>මෙය සාමාන්‍ය ගොනුවක් නොවේ.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>මෙහෙයුම අතරතුර වෙනත් වැඩසටහනක් ගොනුව වෙනස් කළේය; කිසිවක් වෙනස් කළේ නැත.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>ගොනුව කරකැවීමට තරම් විශාල වැඩියි.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>ගොනුව කියවීමට පමණි.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>ඡායාරූපයේ EXIF දත්ත හානි වී ඇත; ගොනුව වෙනස් කළේ නැත.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>ඡායාරූපයේ EXIF දත්තවල දිශානතිය සඳහා ඉඩ නැත; ගොනුව වෙනස් කළේ නැත.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>මෙම ෆෝල්ඩරයට ලිවීමට ඔබට අවසර නැත.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>මෙම ගොනු වර්ගය කරකැවිය නොහැක.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>මෙය සංකේතාත්මක සබැඳියකි; ගොනුව වෙනස් කළේ නැත.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>මෙම ඩෙස්ක්ටොප් පරිසරයේ ඩෙස්ක්ටොප් පසුබිම සැකසිය නොහැක.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>පින්තූරය ලබා ගැනීමට Xfce තිරයක් හමු නොවීය.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>ඩෙස්ක්ටොප් පසුබිම සැකසිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>ඩෙස්ක්ටොප් පසුබිම සැකසිය නොහැකි විය: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>ඩෙස්ක්ටොප් පසුබිම සකසන වැඩසටහන ආරම්භ කළ නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>පින්තූර ගොනුව හමු නොවීය.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>ඩෙස්ක්ටොප් පසුබිම සකසන වැඩසටහන නියමිත වේලාවට ප්‍රතිචාර දැක්වූයේ නැත.</translation>
     </message>
 </context>
 </TS>

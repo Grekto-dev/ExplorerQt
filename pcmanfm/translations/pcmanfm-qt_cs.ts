@@ -1692,6 +1692,78 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Nedostupné: pomocný program libmenu-cache „menu-cached“ nebyl nalezen</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (probíhá)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (pro tento typ souboru není podporováno)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Nahoru do „%1“ (Alt + šipka nahoru)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Nastavit jako pozadí</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Nastavit jako pozadí (probíhá)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Nastavit jako pozadí (pro tento typ souboru není podporováno)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Nastavit jako pozadí (vyberte jen jeden obrázek)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Nastavit jako pozadí (jen místní soubory)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Vysunout nebo odebrat vybranou jednotku nebo zařízení.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Extrahovat vše (není nainstalován žádný archivační program)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Formátovat</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Formátovat (v této verzi není k dispozici)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Otáčení obrázků… %1 z %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Otočit obrázky</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Operaci nelze spustit.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optimalizovat</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optimalizovat (v této verzi není k dispozici)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… a %1 dalších.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8326,6 +8398,26 @@ Chcete jej nahradit?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Požadavek možná stále běží: je už za oknem pro heslo a odsud ho už nelze zastavit. Dokončí se sám; otevřete stránku znovu a uvidíte stav souborů.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Uloží profil tohoto ExplorerQt pro dialog ostatních aplikací; konfigurace portálu se nemění</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Tento profil nelze použít (kód: %1). Nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Dialog ostatních aplikací používá profil %1 od příštího otevření; portál není nutné restartovat.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Profil používaný dialogem:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Použít aktuální profil (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8412,6 +8504,14 @@ Chcete jej nahradit?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Záloha neodpovídá záznamu; portals.conf nebyl změněn.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Neplatný název profilu (používejte jen písmena, číslice, _ a -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Dialog ostatních aplikací teď používá zadaný profil; soubor portals.conf nebyl změněn.</translation>
     </message>
 </context>
 <context>
@@ -8626,6 +8726,159 @@ Chcete jej nahradit?</translation>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Zástupce nelze vytvořit: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Přidat fotky z telefonu</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Kolekce</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Nastavit jako pozadí</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Vysunout</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Vysypat Koš</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Extrahovat vše</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Otočit doprava</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Otočit doleva</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Obnovit vybrané položky</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Obnovit všechny položky</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Obrázek je poškozený nebo ho nelze bezpečně přečíst.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Otočený obrázek neprošel kontrolou; originál nebyl změněn.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Orientace uložená ve fotce je neplatná; soubor nebyl změněn.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Animované nebo vícestránkové obrázky nejsou podporovány.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Otočený obrázek nelze zakódovat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Otočený obrázek nelze uložit (plný disk nebo chybí oprávnění); originál nebyl změněn.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Otočený obrázek nelze uložit; originál nebyl změněn.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Soubor nelze přečíst.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Soubor nelze nahradit; originál nebyl změněn.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Nejde o běžný soubor.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Soubor byl během operace změněn jiným programem; nic nebylo změněno.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Soubor je příliš velký na otočení.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Soubor je jen pro čtení.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Data EXIF fotky jsou poškozená; soubor nebyl změněn.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Data EXIF fotky nemají místo pro orientaci; soubor nebyl změněn.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Nemáte oprávnění zapisovat do této složky.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Tento typ souboru nelze otočit.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Jde o symbolický odkaz; soubor nebyl změněn.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>V tomto desktopovém prostředí nelze nastavit pozadí plochy.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Nebyla nalezena žádná obrazovka Xfce, která by obrázek přijala.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Pozadí plochy nelze nastavit.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Pozadí plochy nelze nastavit: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Program, který nastavuje pozadí plochy, nelze spustit.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Soubor obrázku nebyl nalezen.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Program, který nastavuje pozadí plochy, neodpověděl včas.</translation>
     </message>
 </context>
 </TS>

@@ -1694,6 +1694,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Недоступно: не найден вспомогательный компонент libmenu-cache «menu-cached»</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (выполняется)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (не поддерживается для этого типа файлов)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Вверх, в «%1» (Alt + стрелка вверх)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Сделать фоновым изображением</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Сделать фоновым изображением (выполняется)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Сделать фоновым изображением (не поддерживается для этого типа файлов)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Сделать фоновым изображением (выберите только одно изображение)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Сделать фоновым изображением (только локальные файлы)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Извлечь или отключить выбранный диск или устройство.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Извлечь все (не установлена программа для работы с архивами)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Форматировать</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Форматировать (недоступно в этой версии)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Поворот изображений… %1 из %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Поворот изображений</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Не удалось начать операцию.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Оптимизировать</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Оптимизировать (недоступно в этой версии)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… и ещё %1.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8328,6 +8400,26 @@ Deseja substituí-lo?</source>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Запрос, возможно, ещё выполняется: он уже прошёл окно пароля, и отсюда его больше нельзя прервать. Он завершится сам; откройте страницу снова, чтобы увидеть состояние файлов.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Сохраняет профиль этого ExplorerQt для окна других приложений; настройки портала не меняются</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Не удалось использовать этот профиль (код: %1). Ничего не изменено.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>Окно других приложений использует профиль %1 начиная со следующего открытия; перезапускать портал не нужно.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Профиль, используемый окном:</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Использовать текущий профиль (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8414,6 +8506,14 @@ Deseja substituí-lo?</source>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>Резервная копия не совпадает с записью; portals.conf не тронут.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Недопустимое имя профиля (используйте только буквы, цифры, _ и -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>Окно других приложений теперь использует указанный профиль; файл portals.conf не затронут.</translation>
     </message>
 </context>
 <context>
@@ -8628,6 +8728,159 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Не удалось создать ярлык: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Добавить фото с телефона</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Коллекция</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Сделать фоновым изображением</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Извлечь</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Очистка корзины</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Извлечь все</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Повернуть вправо</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Повернуть влево</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Другие параметры</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Восстановить выделенные объекты</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Восстановить все объекты</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>Изображение повреждено или не может быть безопасно прочитано.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>Повёрнутое изображение не прошло проверку; оригинал не изменён.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>Ориентация, записанная в фотографии, недопустима; файл не изменён.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Анимированные и многостраничные изображения не поддерживаются.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Не удалось закодировать повёрнутое изображение.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Не удалось сохранить повёрнутое изображение (диск заполнен или нет разрешения); оригинал не изменён.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Не удалось сохранить повёрнутое изображение; оригинал не изменён.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Не удалось прочитать файл.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Не удалось заменить файл; оригинал не изменён.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Это не обычный файл.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Файл был изменён другой программой во время операции; ничего не изменено.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Файл слишком большой для поворота.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Файл доступен только для чтения.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Данные EXIF фотографии повреждены; файл не изменён.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>В данных EXIF фотографии нет места для ориентации; файл не изменён.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>У вас нет разрешения на запись в эту папку.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Этот тип файлов нельзя повернуть.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Это символическая ссылка; файл не изменён.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>В этой среде рабочего стола нельзя установить фон рабочего стола.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Не найден экран Xfce, который мог бы принять изображение.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Не удалось установить фон рабочего стола.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Не удалось установить фон рабочего стола: %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Не удалось запустить программу, устанавливающую фон рабочего стола.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Файл изображения не найден.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Программа, устанавливающая фон рабочего стола, не ответила вовремя.</translation>
     </message>
 </context>
 </TS>

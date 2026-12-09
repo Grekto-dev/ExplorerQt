@@ -1667,6 +1667,78 @@ They might be useful if those folders are created again.</source>
         <source>Unavailable: the libmenu-cache helper &quot;menu-cached&quot; was not found</source>
         <translation>Indisponible : l'ajudaire « menu-cached » de libmenu-cache es pas estat trobat</translation>
     </message>
+    <message>
+        <source>%1 (em andamento)</source>
+        <translation>%1 (en cors)</translation>
+    </message>
+    <message>
+        <source>%1 (não suportado para este tipo de arquivo)</source>
+        <translation>%1 (pas pres en carga per aqueste tipe de fichièr)</translation>
+    </message>
+    <message>
+        <source>Até &quot;%1&quot; (Alt + Seta para Cima)</source>
+        <translation>Montar a « %1 » (Alt + Sageta amont)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Definir coma fons</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (em andamento)</source>
+        <translation>Definir coma fons (en cors)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (não suportado para este tipo de arquivo)</source>
+        <translation>Definir coma fons (pas pres en carga per aqueste tipe de fichièr)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (selecione uma só imagem)</source>
+        <translation>Definir coma fons (seleccionatz un sol imatge)</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela (somente arquivos locais)</source>
+        <translation>Definir coma fons (sonque los fichièrs locals)</translation>
+    </message>
+    <message>
+        <source>Ejetar ou remover a unidade ou dispositivo selecionado.</source>
+        <translation>Ejectar o levar l’unitat o lo periferic seleccionat.</translation>
+    </message>
+    <message>
+        <source>Extrair tudo (nenhum programa de arquivos compactados instalado)</source>
+        <translation>Extraire tot (cap de programa d’archius pas installat)</translation>
+    </message>
+    <message>
+        <source>Formatar</source>
+        <translation>Formatar</translation>
+    </message>
+    <message>
+        <source>Formatar (indisponível nesta versão)</source>
+        <translation>Formatar (pas disponible dins aquesta version)</translation>
+    </message>
+    <message>
+        <source>Girando imagens… %1 de %2</source>
+        <translation>Rotacion dels imatges… %1 sus %2</translation>
+    </message>
+    <message>
+        <source>Girar imagens</source>
+        <translation>Virar los imatges</translation>
+    </message>
+    <message>
+        <source>Não foi possível iniciar a operação.</source>
+        <translation>Impossible d’aviar l’operacion.</translation>
+    </message>
+    <message>
+        <source>Otimizar</source>
+        <translation>Optimizar</translation>
+    </message>
+    <message>
+        <source>Otimizar (indisponível nesta versão)</source>
+        <translation>Optimizar (pas disponible dins aquesta version)</translation>
+    </message>
+    <message>
+        <source>… e mais %1.</source>
+        <translation>… e %1 de mai.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -8286,6 +8358,26 @@ Volètz lo remplaçar ?</translation>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>La demanda es benlèu encara en cors : a ja passat la fenèstra de senhal e pòt pas mai èsser interrompuda d’aquí. S’acabarà tota sola ; tornatz dobrir la pagina per veire l’estat dels fichièrs.</translation>
     </message>
+    <message>
+        <source>Grava o perfil deste ExplorerQt para o diálogo dos outros aplicativos; a configuração do portal não muda</source>
+        <translation>Enregistra lo perfil d’aqueste ExplorerQt per la bóstia de dialòg de las autras aplicacions ; la configuracion del portal càmbia pas</translation>
+    </message>
+    <message>
+        <source>Não foi possível usar este perfil (código: %1). Nada foi alterado.</source>
+        <translation>Impossible d’utilizar aqueste perfil (còde : %1). Res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos usa o perfil %1 a partir do próximo diálogo; não é preciso reiniciar o portal.</source>
+        <translation>La bóstia de dialòg de las autras aplicacions utiliza lo perfil %1 a partir de la dobertura seguenta ; cal pas reaviar lo portal.</translation>
+    </message>
+    <message>
+        <source>Perfil usado pelo diálogo:</source>
+        <translation>Perfil utilizat per la bóstia de dialòg :</translation>
+    </message>
+    <message>
+        <source>Usar o perfil atual (%1)</source>
+        <translation>Utilizar lo perfil actual (%1)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerPortalOptIn</name>
@@ -8372,6 +8464,14 @@ Volètz lo remplaçar ?</translation>
     <message>
         <source>A cópia de segurança não confere com o registro; o portals.conf não foi tocado.</source>
         <translation>La còpia de salvament correspond pas al registre ; portals.conf es pas estat tocat.</translation>
+    </message>
+    <message>
+        <source>Nome de perfil inválido (use só letras, números, _ e -).</source>
+        <translation>Nom de perfil invalid (utilizatz sonque de letras, de chifras, _ e -).</translation>
+    </message>
+    <message>
+        <source>O diálogo dos outros aplicativos passa a usar o perfil indicado; o portals.conf não foi tocado.</source>
+        <translation>La bóstia de dialòg de las autras aplicacions utiliza ara lo perfil indicat ; portals.conf es pas estat tocat.</translation>
     </message>
 </context>
 <context>
@@ -8586,6 +8686,159 @@ Volètz lo remplaçar ?</translation>
     <message>
         <source>Não foi possível criar o atalho: %1</source>
         <translation>Impossible de crear l'acorchi : %1</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerCommandBar</name>
+    <message>
+        <source>Adicionar fotos do telefone</source>
+        <translation>Apondre de fotos del telefòn</translation>
+    </message>
+    <message>
+        <source>Coleção</source>
+        <translation>Colleccion</translation>
+    </message>
+    <message>
+        <source>Definir como fundo de tela</source>
+        <translation>Definir coma fons</translation>
+    </message>
+    <message>
+        <source>Ejetar</source>
+        <translation>Ejectar</translation>
+    </message>
+    <message>
+        <source>Esvaziar Lixeira</source>
+        <translation>Voidar l'Escobilhièr</translation>
+    </message>
+    <message>
+        <source>Extrair tudo</source>
+        <translation>Extraire tot</translation>
+    </message>
+    <message>
+        <source>Girar para a direita</source>
+        <translation>Virar a dreita</translation>
+    </message>
+    <message>
+        <source>Girar para a esquerda</source>
+        <translation>Virar a esquèrra</translation>
+    </message>
+    <message>
+        <source>Mais opções</source>
+        <translation>Mai d’opcions</translation>
+    </message>
+    <message>
+        <source>Restaurar os itens selecionados</source>
+        <translation>Restablir los elements seleccionats</translation>
+    </message>
+    <message>
+        <source>Restaurar todos os itens</source>
+        <translation>Restablir totes los elements</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerImageRotate</name>
+    <message>
+        <source>A imagem está danificada ou não pode ser lida com segurança.</source>
+        <translation>L’imatge es damatjat o se pòt pas legir sens risc.</translation>
+    </message>
+    <message>
+        <source>A imagem girada não passou na verificação; o original não foi alterado.</source>
+        <translation>L’imatge virat a pas passat la verificacion ; l’original es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>A orientação gravada na foto é inválida; o arquivo não foi alterado.</source>
+        <translation>L’orientacion enregistrada dins la fòto es pas valida ; lo fichièr es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Imagem animada ou com várias páginas: não suportado.</source>
+        <translation>Los imatges animats o de mantuna pagina son pas preses en carga.</translation>
+    </message>
+    <message>
+        <source>Não foi possível codificar a imagem girada.</source>
+        <translation>Impossible d’encodar l’imatge virat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada (disco cheio ou sem permissão); o original não foi alterado.</source>
+        <translation>Impossible d’enregistrar l’imatge virat (disc plen o pas d’autorizacion) ; l’original es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a imagem girada; o original não foi alterado.</source>
+        <translation>Impossible d’enregistrar l’imatge virat ; l’original es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Impossible de legir lo fichièr.</translation>
+    </message>
+    <message>
+        <source>Não foi possível substituir o arquivo; o original não foi alterado.</source>
+        <translation>Impossible de remplaçar lo fichièr ; l’original es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Não é um arquivo comum.</source>
+        <translation>Es pas un fichièr normal.</translation>
+    </message>
+    <message>
+        <source>O arquivo foi modificado por outro programa durante a operação; nada foi alterado.</source>
+        <translation>Lo fichièr es estat modificat per un autre programa pendent l’operacion ; res es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais para girar.</source>
+        <translation>Lo fichièr es tròp grand per èsser virat.</translation>
+    </message>
+    <message>
+        <source>O arquivo é somente leitura.</source>
+        <translation>Lo fichièr es en lectura sola.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto estão danificados; o arquivo não foi alterado.</source>
+        <translation>Las donadas EXIF de la fòto son damatjadas ; lo fichièr es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Os metadados EXIF da foto não têm espaço para a orientação; o arquivo não foi alterado.</source>
+        <translation>Las donadas EXIF de la fòto an pas de plaça per l’orientacion ; lo fichièr es pas estat modificat.</translation>
+    </message>
+    <message>
+        <source>Sem permissão para gravar nesta pasta.</source>
+        <translation>Avètz pas l’autorizacion d’escriure dins aqueste dorsièr.</translation>
+    </message>
+    <message>
+        <source>Tipo de arquivo não suportado para girar.</source>
+        <translation>Aqueste tipe de fichièr se pòt pas virar.</translation>
+    </message>
+    <message>
+        <source>É um link simbólico; o arquivo não foi alterado.</source>
+        <translation>Es un ligam simbolic ; lo fichièr es pas estat modificat.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerWallpaper</name>
+    <message>
+        <source>Definir como fundo de tela não é possível neste ambiente de área de trabalho.</source>
+        <translation>Impossible de definir lo fons del burèu dins aqueste environament de burèu.</translation>
+    </message>
+    <message>
+        <source>Nenhuma tela do Xfce foi encontrada para receber a imagem.</source>
+        <translation>Cap d’ecran Xfce es pas estat trobat per recebre l’imatge.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela.</source>
+        <translation>Impossible de definir lo fons del burèu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível definir o fundo de tela: %1</source>
+        <translation>Impossible de definir lo fons del burèu : %1</translation>
+    </message>
+    <message>
+        <source>Não foi possível executar o programa que define o fundo de tela.</source>
+        <translation>Impossible d’aviar lo programa que definís lo fons del burèu.</translation>
+    </message>
+    <message>
+        <source>O arquivo de imagem não foi encontrado.</source>
+        <translation>Lo fichièr d’imatge es pas estat trobat.</translation>
+    </message>
+    <message>
+        <source>O programa que define o fundo de tela não respondeu a tempo.</source>
+        <translation>Lo programa que definís lo fons del burèu a pas respondut a temps.</translation>
     </message>
 </context>
 </TS>
