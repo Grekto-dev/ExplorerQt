@@ -1269,7 +1269,8 @@ private Q_SLOTS:
         auto w = open(d.path());
         QVERIFY(withRealContextMenu<Fm::FolderMenu>(w, QModelIndex(), [](Fm::FolderMenu* m) {
             QVERIFY(m->createAction() && m->createAction()->menu());
-            m->createAction()->menu()->actions().at(0)->trigger();
+            PCManFM::ExplorerNewMenu::fillNow(m->createAction()->menu());   // the Windows rows are made when the submenu opens
+            m->createAction()->menu()->actions().at(0)->trigger();      // "Pasta"
         }));
         QVERIFY(!anyDialogVisible());
         QVERIFY(QFileInfo(d.filePath(QStringLiteral("Nova pasta"))).isDir());
