@@ -1388,9 +1388,11 @@ class DebPackage(unittest.TestCase):
             recommends, depends = names('Recommends'), names('Depends')
             self.assertIn('zip', recommends)
             self.assertNotIn('zip', depends)
-            self.assertEqual(sorted(recommends), sorted(['libgtk-3-0t64', 'libjpeg-turbo8', 'gvfs', 'zip']))
+            self.assertIn('poppler-utils', recommends)   # pdftotext: the search reads the text of PDFs with it, and finds PDFs by name only without it
+            self.assertNotIn('poppler-utils', depends)
+            self.assertEqual(sorted(recommends), sorted(['libgtk-3-0t64', 'libjpeg-turbo8', 'gvfs', 'zip', 'poppler-utils']))
             for n in recommends:
-                self.assertIn(n, self.ALLOWED | {'zip'}, f'{n} is not in the verified allow-list')
+                self.assertIn(n, self.ALLOWED | {'zip', 'poppler-utils'}, f'{n} is not in the verified allow-list')
                 if shutil.which('apt-cache'):
                     self.assertTrue(apt_known(n), f'apt-cache does not know package {n}')
 
