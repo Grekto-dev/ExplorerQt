@@ -84,6 +84,7 @@
 #include <functional>
 #include <QScopedValueRollback>
 #include "explorerhomepage.h"
+#include "explorerzip.h"
 #include <cerrno>
 #include <cstdio>
 #include <fcntl.h>
@@ -756,94 +757,6 @@ void pinFolder(Fm::Bookmarks& bookmarks, const Fm::FilePath& path) {
     // The existing libfm bookmark store is line-based.
     name.replace(QLatin1Char('\n'), QLatin1Char(' ')).replace(QLatin1Char('\r'), QLatin1Char(' '));
     bookmarks.insert(path, name, -1);
-}
-
-void showZipError(QWidget* parent, const QString& details) {
-    if(!parent) return;
-    auto* error = new QMessageBox(QMessageBox::Critical, MainWindow::tr("Não foi possível criar o arquivo ZIP"), details,
-                                  QMessageBox::Ok, parent);
-    error->setTextFormat(Qt::PlainText);
-    error->setAttribute(Qt::WA_DeleteOnClose);
-    error->open();
-}
-
-// Publish only a complete archive and never replace an existing directory entry, even if
-// another process created it while zip was running. The stage lives on the destination FS.
-bool publishZip(const QString& stage, const QString& destination) {
-    const auto source = QFile::encodeName(stage);
-    const auto target = QFile::encodeName(destination);
-#ifdef RENAME_NOREPLACE
-    if(::renameat2(AT_FDCWD, source.constData(), AT_FDCWD, target.constData(), RENAME_NOREPLACE) == 0) return true;
-    if(errno != ENOSYS && errno != EINVAL && errno != EOPNOTSUPP) return false;
-#endif
-    // POSIX no-clobber fallback where renameat2 is unavailable. QTemporaryDir removes the staging link.
-    return ::link(source.constData(), target.constData()) == 0;
-}
-
-void compressSelectionToZip(QWidget* parent, const Fm::FilePath& folder, const Fm::FileInfoList& files) {
-    if(files.empty() || !folder || !folder.isNative()) return;
-    const auto zip = QStandardPaths::findExecutable(QStringLiteral("zip"));
-    if(zip.isEmpty()) {
-        showZipError(parent, MainWindow::tr("O programa zip não foi encontrado."));
-        return;
-    }
-    const QDir directory(QFile::decodeName(folder.localPath().get()));
-    QStringList inputs;
-    for(const auto& file : files) {
-        const auto path = file->path();
-        if(!path.isNative() || path.parent() != folder) {
-            showZipError(parent, MainWindow::tr("Selecione itens locais da mesma pasta."));
-            return;
-        }
-        const QByteArray basename(path.baseName().get());
-        const auto name = QFile::decodeName(basename);
-        if(name.isEmpty() || QFile::encodeName(name) != basename) {
-            showZipError(parent, MainWindow::tr("Um dos nomes selecionados não pode ser representado no processo local."));
-            return;
-        }
-        // ./ also prevents the legitimate filename '-' from being read as stdin by Info-ZIP.
-        inputs.append(QStringLiteral("./") + name);
-    }
-    const QFileInfo first(inputs.front());
-    auto stem = files.front()->isDir() ? first.fileName() : first.completeBaseName();
-    if(stem.isEmpty() || first.suffix().compare(QLatin1String("zip"), Qt::CaseInsensitive) == 0) stem = first.fileName();
-    const auto destination = directory.filePath(stem + QStringLiteral(".zip"));
-    const QFileInfo existing(destination);
-    if(existing.exists() || existing.isSymLink()) {
-        showZipError(parent, MainWindow::tr("Já existe um item em %1.").arg(destination));
-        return;
-    }
-    auto staging = std::make_shared<QTemporaryDir>(directory.filePath(QStringLiteral(".explorer-zip-XXXXXX")));
-    if(!staging->isValid()) {
-        showZipError(parent, MainWindow::tr("Não foi possível criar um arquivo temporário em %1.").arg(directory.path()));
-        return;
-    }
-    const auto archive = QDir(staging->path()).filePath(QStringLiteral("archive.zip"));
-    auto* process = new QProcess(qApp);
-    process->setWorkingDirectory(directory.path());
-    auto environment = QProcessEnvironment::systemEnvironment();
-    environment.remove(QStringLiteral("ZIPOPT"));
-    environment.remove(QStringLiteral("ZIP"));
-    process->setProcessEnvironment(environment);
-    const QPointer<QWidget> owner(parent);
-    QObject::connect(process, &QProcess::errorOccurred, process, [process, owner](QProcess::ProcessError error) {
-        if(error != QProcess::FailedToStart) return; // Crashes are handled by finished().
-        showZipError(owner, process->errorString());
-        process->deleteLater();
-    });
-    QObject::connect(process, &QProcess::finished, process, [process, owner, staging, archive, destination](int code, QProcess::ExitStatus status) {
-        if(status != QProcess::NormalExit || code != 0) {
-            const auto details = QString::fromLocal8Bit(process->readAllStandardError()).trimmed();
-            showZipError(owner, details.isEmpty() ? MainWindow::tr("O programa zip terminou sem criar o arquivo.") : details);
-        } else if(!publishZip(archive, destination)) {
-            showZipError(owner, MainWindow::tr("Não foi possível gravar %1 sem substituir um item existente.").arg(destination));
-        }
-        staging->remove();
-        process->deleteLater();
-    });
-    // No shell, no wildcard expansion, no symlink traversal, and fail on unreadable/missing input.
-    process->start(zip, QStringList{QStringLiteral("-q"), QStringLiteral("-r"), QStringLiteral("-y"), QStringLiteral("-nw"),
-                                   QStringLiteral("-MM"), archive, QStringLiteral("--")} + inputs);
 }
 
 // Wave 19: "Menu avançado" at the top-left of the strip, next to the first tab, like Chrome's tab-search button: a 28x28 rounded square (radius 8) with a
@@ -1986,7 +1899,7 @@ ViewFrame* MainWindow::viewFrameForTabBar(TabBar* tabBar) {
 }
 
 void MainWindow::compressSelectedToZip() {
-    if(auto* page = currentPage()) compressSelectionToZip(this, page->path(), page->selectedFiles());
+    if(auto* page = currentPage()) ExplorerZip::compress(this, page->path(), page->selectedFiles());
 }
 
 void MainWindow::updateExplorerSearch() {
@@ -2272,7 +2185,7 @@ void MainWindow::setupExplorerChrome() {
         pathAction->setVisible(hasSelection);
     });
     connect(zipAction, &QAction::triggered, this, [this] {
-        if(auto* page = currentPage()) compressSelectionToZip(this, page->path(), page->selectedFiles());
+        if(auto* page = currentPage()) ExplorerZip::compress(this, page->path(), page->selectedFiles());
     });
     connect(pinAction, &QAction::triggered, this, [this] {
         if(auto* page = currentPage()) {
