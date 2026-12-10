@@ -34,6 +34,11 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 - **Submenus of the classic context menu appeared first as a one-row strip** (Sort by, New, View, Send to opened by hovering). Found in 0.3.2; introduced in 0.3.1, when the context menus stopped fading (the fade of 0.3.0 hid it).
 - **Icon views: the empty space under a short name is background.** A rubber band drawn only there, or a click there with a slight hand movement, no longer selects the items above it; the item is exactly its highlight (icon and name) for hover, clicks, drags, the tip, the context menu and drops. Found in 0.3.2; the rubber band selected by grid cell in every earlier release.
 
+### Tests and origin
+
+- **395 CTest entries** (334 in a Release configuration, which does not compile the test hooks), 9 more than 0.3.2: `explorer-search-engine` (matching, the relevance order, every text extractor, timeouts and cancel, links, other file systems, a FUSE server, the text cache and the folder snapshot), `explorer-search-ui` (the box of the real window, 100 000 streamed results with the interface thread's CPU time per timer tick; it needs the test hooks, so a Release configuration does not have it), `explorer-rename-editor-dpr-1`, `-1.5` and `-2` (the editor's size and the slow click), `explorer-hitplate-dpr-1`, `-1.5` and `-2` (hover, clicks, menus and the rubber band on the item's highlight) and `fd-taskbar-group-xephyr` (the dialog's X11 properties in a private X server with Metacity). The submenu fix is a new function of the existing `explorer-ctxmenu` tests. The Release figure was counted with `ctest -N` in a Release configuration (no test hooks) configured from this source; that tree was configured only, not built.
+- **Origin of the code, measured again:** 68.9 % of the original PCManFM-Qt lines are still present (as at 0.3.2) and 84.5 % of today's application code (65,851 of 77,936 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+
 ## What to check
 
 - In a folder with documents, type a word that is inside one of them in the search box: the document is listed with its folder in the **Folder** column; press Esc: the folder comes back. Search again: the results come back faster.

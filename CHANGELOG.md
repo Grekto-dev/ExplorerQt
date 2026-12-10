@@ -31,6 +31,7 @@ Patch release: the search box searches sub-folders and the text of documents, a 
 - **The rename editor of the icon views (Extra large, Large and Medium icons) shows the whole name.** As in Windows 11 it is as wide as the item's highlight, keeps the label's line positions and is exactly as tall as the lines of the name: one line for a short name such as the `New folder` just created (it used to fill the whole label area of the item); a long name grows downwards over the items below without moving the grid, and the box follows the text while you type. It stops at the bottom of the visible list, where the rest scrolls inside the box. Before, the editor kept the size of the item and cut the end of a long name.
 - **Details view:** rows give their item flags without a lookup in the folder model and say that they have no children, so the full relayout that Qt does after rows are added costs less (search results and big folders).
 - **The package recommends `poppler-utils`** (`pdftotext`, used by the search to read the text of PDFs); without it PDFs are found by name only.
+- **Tests and origin statistics:** 395 CTest entries (334 in a Release configuration), 9 more than 0.3.2; measured again for this release, 68.9 % of the original PCManFM-Qt lines are still present and 84.5 % of today's application code is new ([ORIGIN.md](docs/ORIGIN.md)).
 
 ### Fixed
 
