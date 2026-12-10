@@ -77,6 +77,17 @@ effects-on-dialogs true, map/close/minimize 'traditional'. The app therefore nev
 (`appAnimatesTopLevelWindows() == false`): no double animation, and a user who turned the WM effects off gets no motion from the app either.
 The transfer window's own 120 ms fade was removed for the same reason.
 
+## Submenus without a fade: placed before they are shown
+
+With the context-menu fade gone (0.3.1), the first frame of every submenu is on screen at once, so whatever the native window holds when it is
+mapped is visible. The classic menu nudges each submenu to the measured offsets (3 px / 5 px above the parent row, overlap at the right edge)
+from the submenu's Show event. Qt has already marked the popup visible by then, so a plain `QWidget::move()` reaches the native window as
+"new position + the size it still had": 100 x 30 for a submenu never shown before. An X event monitor in a private Xephyr with a compositing
+window manager showed `Create 100x30 -> Configure(final position, 100x30) -> Configure(final size) -> Map` in 0.3.0, 0.3.1 and 0.3.2; 0.3.0
+hid it behind the fade (opacity 0 at map), 0.3.1 and later showed it (a one-row strip of Sort by / New / View, longer on a slow machine).
+The nudge now gives the native window the whole rectangle in one request before moving the widget. Test:
+`tst_ctxmenu hoveredSubmenusAreShownWholeFromTheFirstFrame` (classic and modern, middle and bottom of the screen, DPR 1/1.5/2).
+
 ## Verification
 
 - `popupanim-policy`: durations = medians of the JSON within one frame interval, instant closes where the JSON says 0, 400 ms = SPI
