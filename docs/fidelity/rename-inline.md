@@ -63,7 +63,8 @@ with the default name; only opens the editor when the folder is the one displaye
   batch). `Renomear Arquivo`: 339×195 against 352×191 (the Selawik font is wider than Segoe UI and the text wraps to 3 lines as in Windows).
 - Merging folders: only one thumbnail (see §1).
 - The list's editor in icon mode (`QTextEdit`): since the 0.3.2 cycle it takes the plate's width and the whole name's height, over the rows
-  below (`icon-label-expand.md` §4). Slow click: added in the same cycle (it was listed above but did not exist).
+  below (`icon-label-expand.md` §4); while it is open the item's resting label is covered (only the box is painted, as in Windows).
+  Slow click: added in the same cycle (it was listed above but did not exist).
 - The 1st button's focus ring always appears (L1 gap).
 
 ## 6. Verification

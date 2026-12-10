@@ -92,6 +92,23 @@ slow click, and New > Folder / file, which opens the editor right after creating
 box never runs past the bottom of the visible list; a name that does not fit there scrolls inside the box (the caret is kept
 visible). Small icons, List and Details keep their one-line editor (`rename-inline.md`); not re-measured in this cycle.
 
+**While the editor is open the item's label is not painted** (both recordings: only the plate around the icon, down to the box's top,
+and the box). libfm's delegate always draws the resting label, so `EditorFilter` stacks a plain child of the viewport right under the
+box that covers the item's label room (box top to the bottom of the cell / plate) with the list's background; it moves with the box and
+hides with it. Before (0.3.3 candidate), a long name erased down to `x` left the old cut lines on the plate around and below the
+one-line box. Test `shrunkEditorShowsNoOldLabel` (no ink of the old label outside the box after shrinking and after growing again, the
+room the taller box covered over the next row repainted exactly as before, the label back after Esc).
+
+**Second recording (0.3.3 cycle, said to be Medium icons, 1920x1020, 14 s, same chrome and scale as the first: 125 %).** The editor is
+open on a 103-`A` `AAAA...txt` name. Measured on the frame at t = 4.0 s: box x 337..467 = **131 px (105 logical)**,
+exactly the plate (x 337..467 at y 220); border 1 px white; 9 lines of 20 px (box y 290..473 = 2 + 20 x 9 + 2); **12 `A` per line**;
+plate top y 169, i.e. 121 px (97 logical) of icon area above the box; the neighbours' thumbnails are 108 x 61 px. These are the
+**Large** geometry of the first recording (plate 131 px, icon area 121 px from 377 to 498, thumbnails 108 px wide) and of the reference VM
+(Large plate 105 logical), not the VM's Medium (plate 74, icon area ~53: 92 and 66 px at 125 %). So the recording confirms the rule
+"box = the plate of the mode" and the Large width; it gives no new Medium measurement. The app keeps Medium = the 74 px plate (about 9
+`A` per line); Extra large keeps the plate rule too (not measured). If the owner's Medium really has a 105 px plate, the whole Medium
+cell differs from the VM, not just the editor: to be measured with View > Medium icons visible in the recording.
+
 **Slow click** (Windows behaviour, not in the recording): a single left click, without modifiers and without dragging, on the
 LABEL of the item that is already the only selected one and the current one opens the same editor once the double-click interval
 has passed with no second click. A double click still opens the item; a click on the icon, on one of several selected items, or the
