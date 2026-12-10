@@ -25,24 +25,24 @@ The numbers are stored in a file and are **never computed while the program runs
 
 ## Numbers (generated)
 
-Measured at commit `1bd71d6cf7`, the last code commit before the commit that records this document (field `measured_at` of `docs/origin-stats.json`). The commit is stored so that `--check` reproduces the same result at any time; the table **does not update itself** when the code changes, only when somebody runs `--write` (see "How to update").
+Measured at commit `d5980fcbd8`, the last code commit before the commit that records this document (field `measured_at` of `docs/origin-stats.json`). The commit is stored so that `--check` reproduces the same result at any time; the table **does not update itself** when the code changes, only when somebody runs `--write` (see "How to update").
 
 <!-- origin-stats:begin -->
 | Measure | Value |
 |---|---|
 | Base (last upstream commit) | `39f315d3d3` (tag 2.4.1), 1,757 upstream commits |
-| Measured at commit | `1bd71d6cf7` (1,242 project commits after the base) |
+| Measured at commit | `d5980fcbd8` (1,250 project commits after the base) |
 | Application source at the base (`pcmanfm/*.{cpp,h,ui}`) | 43 files, 17,542 lines |
-| Application source now | 205 files, 74,373 lines |
+| Application source now | 205 files, 74,436 lines |
 | Lines still original (blame -w -M -C) | 12,082 (16.2 % of the current code) |
-| New lines | 62,291 (83.8 % of the current code) |
+| New lines | 62,354 (83.8 % of the current code) |
 | New non-blank lines | 84.4 % |
 | Of the base code, still present | 68.9 % of the 17,542 lines |
-| Compiled code only (listed in `pcmanfm/CMakeLists.txt`) | 152 files, 66,973 lines, 85.2 % new |
+| Compiled code only (listed in `pcmanfm/CMakeLists.txt`) | 152 files, 67,019 lines, 85.2 % new |
 | New / removed files | 172 / 10 |
 | Upstream files: identical / modified / rewritten (< 50 % original) | 6 / 27 / 7 |
-| `git diff --shortstat` base..current in `pcmanfm/` | +424,182 −35,175 lines |
-| Tests | 192 files, 96,662 lines, ~2,661 test functions, 383 CTest entries (upstream had no tests) |
+| `git diff --shortstat` base..current in `pcmanfm/` | +424,245 −35,175 lines |
+| Tests | 192 files, 96,905 lines, ~2,667 test functions, 383 CTest entries (upstream had no tests) |
 | Local libfm-qt patches | 11 (+1,129 −97 lines) |
 <!-- origin-stats:end -->
 
@@ -104,6 +104,8 @@ The rest, 68.9 %, is still in today's files: the per-file table shows `mainwindo
 
 **Measured again for 0.3.0.** Nothing of the base code moved: 12,082 original lines, as at 0.2.5, and the independent count (lines of the base that `git diff --numstat` shows as deleted in the files of `pcmanfm/`) is 5,534 again, so the share of the base code that is still present is 68.9 %, as at 0.2.5. The current code grew by 1,048 lines (74,373 against 73,325: the Windows 11 New submenu and its Create Shortcut dialog, the fades of menus and tool tips, the cache of label sizes behind the icon-view plate and the readable filter labels of the file dialog among them), all new, so the share of new code rose by three tenths of a point, to 83.8 %, and the share of original code fell by the same amount, to 16.2 %.
 
+**Measured again for 0.3.1.** Nothing of the base code moved: 12,082 original lines, as at 0.3.0, and the independent count (lines of the base that `git diff --numstat` shows as deleted in the files of `pcmanfm/`) is 5,534 again. The current code grew by 63 lines (74,436 against 74,373: the Send to rows of the classic context menu made when the submenu opens, the kept outline of the window backdrop and the context menus that open without a fade), all new; rounded to one decimal, the shares did not move: 83.8 % of the current code is new, 16.2 % is original, and 68.9 % of the base code is still present.
+
 Two remarks to read the numbers correctly:
 
 - "Of the base code, still present" (68.9 %) and "lines still original" of the current code (16.2 %) answer different questions (the first has as its denominator what upstream had, the second what the project has today, which grew). Neither of them reduces the attribution: what remains is PCManFM-Qt code.
@@ -113,7 +115,7 @@ Two remarks to read the numbers correctly:
 
 ## Verdict
 
-- **83.8 % of the current code** (62,291 of 74,373 lines of `pcmanfm/`) was written after the fork; only 16.2 % of today's lines still come from PCManFM-Qt. The test suite (96,662 lines, which upstream did not have) is larger than the application itself.
+- **83.8 % of the current code** (62,354 of 74,436 lines of `pcmanfm/`) was written after the fork; only 16.2 % of today's lines still come from PCManFM-Qt. The test suite (96,905 lines, which upstream did not have) is larger than the application itself.
 - **68.9 % of the 17,542 lines** of PCManFM-Qt 2.4.1 are still in the code; 31.1 % are gone, most of it (25.2 %) with 10 files removed whole and the rest (6.0 %) removed or rewritten inside files that remain.
 - So ExplorerQt is a **derivative of PCManFM-Qt**: about two thirds of the original code is still in today's files, and the project also removed and rewrote part of it. Saying the original was “barely rewritten” would be an exaggeration, and saying it was “rewritten almost entirely” would be false. What these numbers support: most of today's code was written after the fork, on top of PCManFM-Qt, and about two thirds of the original code is still there. The About page shows the same numbers.
 

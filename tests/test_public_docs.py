@@ -388,7 +388,8 @@ class PublicDocs(unittest.TestCase):
             self.assertIn(heading, notes)
         self.assertTrue(notes.startswith('# ExplorerQt 0.3.1 - release notes\n\nPatch release of ExplorerQt'))
         self.assertIn('Released 2026-12-09', notes)
-        self.assertIn('explorerqt_0.3.1_amd64.deb', notes)
+        self.assertIn('- `explorerqt_0.3.1_amd64.deb` for Ubuntu 24.04 (amd64): `sudo apt install ./explorerqt_0.3.1_amd64.deb`', notes)
+        self.assertNotIn('explorerqt_0.3.0_amd64.deb', notes)
         self.assertIn('repository tag `v0.3.1`', notes)
         self.assertIn('`SHA256SUMS` file attached to the release', notes)
         self.assertIn('sha256sum -c SHA256SUMS', notes)
@@ -506,20 +507,20 @@ class PublicDocs(unittest.TestCase):
         import json
         s = json.loads(text('docs/origin-stats.json'))
         changelog = text('CHANGELOG.md')
-        current = changelog[changelog.index('## [0.3.0]'):changelog.index('## [0.2.5]')]   # the release the measurement belongs to
-        for rel, body in (('CHANGELOG.md [0.3.0]', current), ('docs/RELEASE_NOTES_0.3.0.md', text('docs/RELEASE_NOTES_0.3.0.md'))):
+        current = changelog[changelog.index('## [0.3.1]'):changelog.index('## [0.3.0]')]   # the release the measurement belongs to
+        for rel, body in (('CHANGELOG.md [0.3.1]', current), ('docs/RELEASE_NOTES_0.3.1.md', text('docs/RELEASE_NOTES_0.3.1.md'))):
             self.assertTrue(f"{s['ctest_entries']} CTest entries" in body, f'{rel} must quote the measured number of CTest entries')
             m = re.search(r'([\d.]+) % of the original PCManFM-Qt lines are still present', body)
             self.assertTrue(m, rel)
             self.assertEqual(m.group(1), f"{s['pct_base_surviving']:.1f}", rel)
-        m = re.search(r"([\d.]+) % of today's application code \(([\d,]+) of ([\d,]+) lines\) was written after the fork", text('docs/RELEASE_NOTES_0.3.0.md'))
+        m = re.search(r"([\d.]+) % of today's application code \(([\d,]+) of ([\d,]+) lines\) was written after the fork", text('docs/RELEASE_NOTES_0.3.1.md'))
         self.assertTrue(m)
         self.assertEqual(m.groups(), (f"{s['pct_new_lines']:.1f}", f"{s['new_lines']:,}", f"{s['head_lines']:,}"))
-        m = re.search(r"\((\d+) in a Release configuration", text('docs/RELEASE_NOTES_0.3.0.md'))
+        m = re.search(r"\((\d+) in a Release configuration", text('docs/RELEASE_NOTES_0.3.1.md'))
         self.assertTrue(m)
         self.assertLess(int(m.group(1)), s['ctest_entries'])
-        quoted = {rel: re.search(r'\((\d+) in a Release configuration', body) for rel, body in (('README.md', text('README.md')), ('CHANGELOG.md [0.3.0]', current),
-                                                                                              ('docs/RELEASE_NOTES_0.3.0.md', text('docs/RELEASE_NOTES_0.3.0.md')))}
+        quoted = {rel: re.search(r'\((\d+) in a Release configuration', body) for rel, body in (('README.md', text('README.md')), ('CHANGELOG.md [0.3.1]', current),
+                                                                                              ('docs/RELEASE_NOTES_0.3.1.md', text('docs/RELEASE_NOTES_0.3.1.md')))}
         self.assertTrue(all(quoted.values()), quoted)
         self.assertEqual(len({v.group(1) for v in quoted.values()}), 1, 'README, changelog and release notes quote the same Release count')
 

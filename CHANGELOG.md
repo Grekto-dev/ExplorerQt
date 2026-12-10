@@ -12,6 +12,7 @@ Patch release: context menus open at once, and the classic context menu no longe
 
 ### Changed
 
+- **Tests and origin statistics:** 383 CTest entries (324 in a Release configuration), as in 0.3.0; measured again for this release, 68.9 % of the original PCManFM-Qt lines are still present and 83.8 % of today's application code is new ([ORIGIN.md](docs/ORIGIN.md)).
 - **Context menus open at once, without a fade (a deliberate difference from Windows).** The right-click menus (files, folders, folder background, navigation pane, This PC, tabs, the menu shown after a drag and drop; Windows 11 style and classic) and every submenu opened from them (New, Open with, Send to, View, Sort by, Group by, the Send to menu of the Share row) no longer fade in. Windows fades them in over about 155 ms; ExplorerQt skips that fade for speed on old hardware. Measured on one core (Debug build, private X server with a stand-in compositor, median of 5 runs): from the right click to a fully visible menu 136-137 ms -> 7-10 ms, CPU time per right click 24-26 -> 22-24 ms. The fade only ran with a compositor; without one, 0.3.0 already showed the menu at once. The menus opened by a button (command-bar drop-downs, the "..." menu, the corner menu, the menus of the Open / Save dialog) and their submenus, the address bar's flyout of hidden folders and tool tips keep their fades.
 - **Window backdrop:** a repaint under the file list (a hovered item, a menu closing over it) no longer rebuilds the rounded outline of the window each time; the pixels are the same.
 

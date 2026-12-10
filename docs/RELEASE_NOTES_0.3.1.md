@@ -26,6 +26,11 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 
 - **Classic context menu: "Send to" no longer reads every mount at each right click.** Its rows come from a `statfs()` of every mounted file system, network shares (CIFS, NFS) included, and the classic menu made them at every right click on a file or folder. They are now made when the Send to row is highlighted or its submenu opens, as the Windows 11 style menu already did. Found in 0.3.0; the same code was already in 0.2.5.
 
+### Tests and origin
+
+- **383 CTest entries** (324 in a Release configuration, which does not compile the test hooks), the same number as 0.3.0: the new checks are inside existing entries (`explorer-ctxmenu-modernlist` for the context menus without a fade and the Send to rows read only when the submenu opens, `popupanim-policy` and `popupanim-widgets` for the menus that keep their fades, `explorer-windowshape-dpr-1` and its DPR variants for the window backdrop, public docs). The Release figure was counted with `ctest -N` in a Release configuration (no test hooks) configured from this source; that tree was configured only, not built.
+- **Origin of the code, measured again:** 68.9 % of the original PCManFM-Qt lines are still present (as at 0.3.0: no original line was removed) and 83.8 % of today's application code (62,354 of 74,436 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+
 ## What to check
 
 - On a desktop with a compositor, right-click a file, a folder and the background of a folder: the menu appears at once, and so do its submenus. A command-bar drop-down (Sort, View) still fades in.
