@@ -1553,14 +1553,6 @@ Mogą się one przydać, jeśli te katalogi zostaną stworzone ponownie.</transl
         <translation>ten folder</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtruj pliki w tym folderze</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Lokalny filtr według nazwy w tym folderze. Aby wyszukiwać rekurencyjnie, użyj opcji Znajdź pliki w menu zaawansowanym.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nowy</translation>
     </message>
@@ -3780,10 +3772,6 @@ Zmieniaj kolejność, dodawaj pozycje i podpozycje z własnymi poleceniami, eksp
     <message>
         <source>Como pesquisar</source>
         <translation>Sposób wyszukiwania</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Pole na pasku filtruje według nazwy tylko w bieżącym folderze. Użyj opcji Znajdź pliki (Ctrl+F), aby wyszukiwać osobno.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

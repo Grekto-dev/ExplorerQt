@@ -1553,14 +1553,6 @@ They might be useful if those folders are created again.</source>
         <translation>осы қалта</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Осы қалтадағы файлдарды сүзу</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Осы қалтадағы ат бойынша жергілікті сүзгі. Рекурсивті іздеу үшін қосымша мәзірдегі Файлдарды табу пәрменін пайдаланыңыз.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Жаңа</translation>
     </message>
@@ -3776,10 +3768,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>Қалай іздеу керек</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Жолақтағы өріс тек ағымдағы қалтада атау бойынша сүзеді. Бөлек іздеу үшін Файлдарды табу (Ctrl+F) пәрменін пайдаланыңыз.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

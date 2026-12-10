@@ -1551,14 +1551,6 @@ They might be useful if those folders are created again.</source>
         <translation>هذا المجلد</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>تصفية الملفات في هذا المجلد</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>تصفية محلية حسب الاسم في هذا المجلد. لإجراء بحث متداخل، استخدم «بحث عن ملفات» في القائمة المتقدمة.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>جديد</translation>
     </message>
@@ -3788,10 +3780,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>كيفية البحث</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>يصفّي المربع في الشريط حسب الاسم في المجلد الحالي فقط. استخدم «بحث عن ملفات» (Ctrl+F) لإجراء بحث منفصل.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

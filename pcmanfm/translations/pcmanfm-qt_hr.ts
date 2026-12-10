@@ -1553,14 +1553,6 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
         <translation>ova mapa</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtriraj datoteke u ovoj mapi</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Lokalni filtar po nazivu u ovoj mapi. Za rekurzivno pretraživanje koristite „Pronađi datoteke” u naprednom izborniku.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Novo</translation>
     </message>
@@ -3780,10 +3772,6 @@ Promijenite redoslijed, dodajte unose i podunose s vlastitim naredbama, izvezite
     <message>
         <source>Como pesquisar</source>
         <translation>Kako pretraživati</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Okvir na traci filtrira samo po nazivu u trenutačnoj mapi. Za zasebno pretraživanje koristite „Pronađi datoteke” (Ctrl+F).</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

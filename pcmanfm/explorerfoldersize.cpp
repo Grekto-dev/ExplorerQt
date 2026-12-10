@@ -229,15 +229,29 @@ ExplorerFolderSizeOutcome walkFrom(int rootFd, dev_t rootDev, const std::string&
 }
 }
 
+ExplorerFsKind explorerFsKindOfFd(int fd) {
+    struct statfs sfs {};
+    if(::fstatfs(fd, &sfs) != 0) return ExplorerFsKind::Local;
+    struct stat st0 {};
+    const qint64 magic = qint64(quint32(sfs.f_type));
+    return explorerFsKindOfMagic(magic, magic == 0x65735546 && ::fstat(fd, &st0) == 0 ? fsTypeNameOfDevice(st0.st_dev) : QByteArray());
+}
+
+void explorerLowerThreadPriority(int nice, ExplorerIoClass io) {
+    const pid_t tid = pid_t(::syscall(SYS_gettid));
+    ::setpriority(PRIO_PROCESS, id_t(tid), nice);
+    // ioprio_set(IOPRIO_WHO_PROCESS, tid, IOPRIO_PRIO_VALUE(class, data)): idle, or best-effort at its lowest level (7)
+    constexpr int kWhoProcess = 1, kClassBestEffort = 2, kClassIdle = 3, kClassShift = 13;
+    const int value = io == ExplorerIoClass::Idle ? (kClassIdle << kClassShift) : ((kClassBestEffort << kClassShift) | 7);
+    ::syscall(SYS_ioprio_set, kWhoProcess, int(tid), value);
+}
+
 ExplorerFolderSizeOutcome explorerFolderSizeWalk(const QByteArray& path, ExplorerFolderSizeProgress& p) {
     // the hovered folder itself may be reached through a link (it is shown as a folder); nothing below it is
     const int fd = ::open(path.constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NONBLOCK | O_NOCTTY);
     if(fd < 0) return ExplorerFolderSizeOutcome::NotAFolder;
-    struct statfs sfs {};
-    if(::fstatfs(fd, &sfs) == 0) {
-        struct stat st0 {};
-        const qint64 magic = qint64(quint32(sfs.f_type));
-        const ExplorerFsKind kind = explorerFsKindOfMagic(magic, magic == 0x65735546 && ::fstat(fd, &st0) == 0 ? fsTypeNameOfDevice(st0.st_dev) : QByteArray());
+    {
+        const ExplorerFsKind kind = explorerFsKindOfFd(fd);
         if(kind != ExplorerFsKind::Local) { ::close(fd); return kind == ExplorerFsKind::Remote ? ExplorerFolderSizeOutcome::Remote : ExplorerFolderSizeOutcome::Pseudo; }
     }
     struct stat st {};
@@ -298,13 +312,7 @@ Engine& engine() {
 constexpr int kMaxStuckWorkers = 4;
 constexpr qint64 kStuckAfterNs = 1000LL * 1000 * 1000;   // a cancelled walk that has not returned after 1 s is blocked in the kernel
 
-void lowerOwnPriority() {
-    const pid_t tid = pid_t(::syscall(SYS_gettid));
-    ::setpriority(PRIO_PROCESS, id_t(tid), 19);
-    // ioprio_set(IOPRIO_WHO_PROCESS, tid, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 0))
-    constexpr int kWhoProcess = 1, kClassIdle = 3, kClassShift = 13;
-    ::syscall(SYS_ioprio_set, kWhoProcess, int(tid), (kClassIdle << kClassShift) | 0);
-}
+void lowerOwnPriority() { explorerLowerThreadPriority(19, ExplorerIoClass::Idle); }
 
 void runJob(Job* job) {
     Engine& e = engine();

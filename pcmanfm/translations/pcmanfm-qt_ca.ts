@@ -1554,14 +1554,6 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
         <translation>aquesta carpeta</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtra els fitxers d'aquesta carpeta</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Filtre local per nom en aquesta carpeta. Per a una cerca recursiva, feu servir Cerca fitxers al menú avançat.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nou</translation>
     </message>
@@ -3779,10 +3771,6 @@ Reordena, afegeix entrades i subentrades amb les teves pròpies ordres, exporta 
     <message>
         <source>Como pesquisar</source>
         <translation>Com cercar</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>El quadre de la barra filtra per nom només a la carpeta actual. Feu servir Cerca fitxers (Ctrl+F) per a una cerca independent.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

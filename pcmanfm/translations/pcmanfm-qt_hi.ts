@@ -1553,14 +1553,6 @@ They might be useful if those folders are created again.</source>
         <translation>यह फ़ोल्डर</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>इस फ़ोल्डर की फ़ाइलें फ़िल्टर करें</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>इस फ़ोल्डर में नाम के आधार पर स्थानीय फ़िल्टर। पुनरावर्ती खोज के लिए, उन्नत मेनू में फ़ाइलें खोजें का उपयोग करें।</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>नया</translation>
     </message>
@@ -3771,10 +3763,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>खोज कैसे करें</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>बार में मौजूद बॉक्स केवल वर्तमान फ़ोल्डर में नाम से फ़िल्टर करता है। अलग खोज के लिए फ़ाइलें खोजें (Ctrl+F) का उपयोग करें।</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

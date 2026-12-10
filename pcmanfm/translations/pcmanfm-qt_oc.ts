@@ -1528,14 +1528,6 @@ They might be useful if those folders are created again.</source>
         <translation>aqueste dossièr</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrar los fichièrs d'aqueste dossièr</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Filtre local pel nom dins aqueste dossièr. Per una recèrca recursiva, utilizatz Cercar de fichièrs dins lo menut avançat.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Novèl</translation>
     </message>
@@ -3740,10 +3732,6 @@ Reordenar, apondre d'entradas e de sosentradas amb vòstras pròprias comandas, 
     <message>
         <source>Como pesquisar</source>
         <translation>Cossí cercar</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>La boèta de la barra filtra pel nom sonque dins lo dossièr actual. Utilizatz Cercar de fichièrs (Ctrl+F) per una recèrca a part.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

@@ -362,6 +362,7 @@ MainWindow::MainWindow(Fm::FilePath path):
     connect(shortcut, &QShortcut::activated, [this] {
         if(currentPage()) {
             currentPage()->clearFilter();
+            currentPage()->setSearchText(QString());   // also ends (cancels) a recursive search
             currentPage()->setFilterStr(QString());
             currentPage()->applyFilter();
             updateExplorerSearch();

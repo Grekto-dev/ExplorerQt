@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+#include "explorersearchmodel.h"
 #include "explorerfolderviews.h"
 #include "explorerfolderoptions.h"
 
@@ -29,6 +30,7 @@
 #include <QPushButton>
 #include <QRadioButton>
 #include <QScrollArea>
+#include <QSpinBox>
 #include <QTabBar>
 #include <QTabWidget>
 #include <QVBoxLayout>
@@ -472,9 +474,35 @@ private:
         auto* page = new QWidget;
         auto* layout = pageLayout(page);
         auto* engine = group(layout, tr("Como pesquisar"));
-        engine->addWidget(note(tr("A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.")));
+        engine->addWidget(note(tr("A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.")));
         option<QCheckBox>(engine, tr("Usar o índice de pesquisa do sistema"), QStringLiteral("windowsSearchIndexer"),
             tr("O aplicativo não usa um indexador de pesquisa do sistema."));
+
+        // p12: what the recursive search keeps between searches (no index, no daemon: docs/fidelity/search.md)
+        auto* speed = group(layout, tr("Pesquisas mais rápidas"));
+        savedTextCache_ = settings_.searchTextCache();
+        savedTextCacheMb_ = settings_.searchTextCacheMb();
+        savedIdleRefresh_ = settings_.searchIdleRefresh();
+        textCache_ = option<QCheckBox>(speed, tr("Guardar o texto dos documentos para pesquisas mais rápidas"), QStringLiteral("searchTextCache"));
+        textCache_->setToolTip(tr("O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado."));
+        textCache_->setChecked(savedTextCache_);
+        auto* sizeRow = new QHBoxLayout;
+        auto* sizeLabel = note(tr("Tamanho máximo (MB):"));
+        textCacheMb_ = new QSpinBox;
+        textCacheMb_->setObjectName(QStringLiteral("searchTextCacheMb"));
+        textCacheMb_->setRange(16, 16384);
+        textCacheMb_->setValue(savedTextCacheMb_);
+        textCacheMb_->setAccessibleName(tr("Tamanho máximo (MB):"));
+        connect(textCacheMb_, &QSpinBox::valueChanged, this, &ExplorerFolderOptions::updateDirty);
+        auto* clearCache = action(tr("Limpar"), QStringLiteral("searchTextCacheClear"));
+        clearCache->setToolTip(tr("Apaga agora o texto guardado dos documentos."));
+        connect(clearCache, &QPushButton::clicked, this, [] { ExplorerSearchSession::clearCacheAsync(); });
+        sizeRow->addWidget(sizeLabel, 1);
+        sizeRow->addWidget(textCacheMb_);
+        sizeRow->addWidget(clearCache);
+        speed->addLayout(sizeRow);
+        idleRefresh_ = option<QCheckBox>(speed, tr("Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso"), QStringLiteral("searchIdleRefresh"));
+        idleRefresh_->setChecked(savedIdleRefresh_);
 
         auto* search = group(layout, tr("Ao localizar arquivos (sem índice)"));
         recursive_ = option<QCheckBox>(search, tr("Pesquisar também nas subpastas"), QStringLiteral("searchRecursive"));
@@ -561,13 +589,16 @@ private:
     void updateDirty() {
         if(!apply_) return;
         apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty()
-                               || statusInfoDirty() || newTabDirty() || thumbCacheDirty());
+                               || statusInfoDirty() || newTabDirty() || thumbCacheDirty() || searchCacheDirty());
         clear_->setText(clearPending_ ? tr("Pendente") : tr("Limpar"));
         // Like Windows' Limpar it is always available (the system's own recent list is not countable here): it only waits for Apply / OK.
         clear_->setEnabled(!clearPending_);
     }
 
     bool thumbCacheDirty() const { return thumbCache_ && thumbCache_->isChecked() != savedThumbCache_; }
+    bool searchCacheDirty() const {
+        return textCache_ && (textCache_->isChecked() != savedTextCache_ || textCacheMb_->value() != savedTextCacheMb_ || idleRefresh_->isChecked() != savedIdleRefresh_);
+    }
 
     // Unticking the cache deletes it, and the folder is shared with other programs: ask first. Cancel = nothing is applied (the box goes back to
     // ticked, the other pending choices stay pending), so the cache, the key and the live switch keep their values.
@@ -621,6 +652,17 @@ private:
         applyStatusInfo();
         applyNewTab();
         if(thumbCacheDirty()) settings_.setThumbnailCacheEnabled(thumbCache_->isChecked());   // live at once (this process' windows and dialogs)
+        const bool dropTextCache = textCache_ && savedTextCache_ && !textCache_->isChecked();
+        if(textCache_) {
+            settings_.setSearchTextCache(textCache_->isChecked());
+            settings_.setSearchTextCacheMb(textCacheMb_->value());
+            settings_.setSearchIdleRefresh(idleRefresh_->isChecked());
+            savedTextCache_ = textCache_->isChecked();
+            savedTextCacheMb_ = textCacheMb_->value();
+            savedIdleRefresh_ = idleRefresh_->isChecked();
+        }
+        if(dropTextCache) ExplorerSearchSession::clearCacheAsync();   // off = nothing kept: the stored text goes too
+        ExplorerSearchSession::syncIdleRefresh();
         if(chosen.recursive != saved_.recursive) settings_.setSearchRecursive(chosen.recursive);
         if(chosen.searchHidden != saved_.searchHidden) settings_.setSearchhHidden(chosen.searchHidden);
         // The Home page's own state (ExplorerHomeStore, its own file): the page, when open, follows the store's signals.
@@ -694,6 +736,11 @@ private:
     QCheckBox* statusInfo_ = nullptr;
     bool savedStatusInfo_ = false;
     QCheckBox* thumbCache_ = nullptr;
+    QCheckBox* textCache_ = nullptr;
+    QCheckBox* idleRefresh_ = nullptr;
+    QSpinBox* textCacheMb_ = nullptr;
+    bool savedTextCache_ = true, savedIdleRefresh_ = false;
+    int savedTextCacheMb_ = 256;
     bool savedThumbCache_ = true;
     bool purgeConfirmed_ = false;
     QComboBox* newTab_ = nullptr;

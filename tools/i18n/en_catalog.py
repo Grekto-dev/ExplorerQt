@@ -205,8 +205,6 @@ add("ExplorerFolderOptions", [
     ("Mostrar bibliotecas", "Show libraries"),
     ("As bibliotecas não estão disponíveis.", "Libraries are not available."),
     ("Como pesquisar", "How to search"),
-    ("A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.",
-     "The box in the bar filters by name in the current folder only. Use Find Files (Ctrl+F) for a separate search."),
     ("Usar o índice de pesquisa do sistema", "Use the system search index"),
     ("O aplicativo não usa um indexador de pesquisa do sistema.", "The application does not use a system search indexer."),
     ("Ao localizar arquivos (sem índice)", "When searching for files (no index)"),
@@ -709,9 +707,6 @@ add("PCManFM::MainWindow", [
     ("Até \"%1\" (Alt + Seta para Cima)", "Up to \"%1\" (Alt + Up Arrow)"),
     ("Atualizar", "Refresh"),
     ("esta pasta", "this folder"),
-    ("Filtrar arquivos nesta pasta", "Filter files in this folder"),
-    ("Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.",
-     "Local filter by name in this folder. For a recursive search, use Find files in the advanced menu."),
     ("Novo", "New"),
     ("Recortar", "Cut"),
     ("Copiar", "Copy"),
@@ -1957,4 +1952,31 @@ add('ExplorerNewMenu', [
     ('Não foi possível encontrar o arquivo "%1". Verifique se o local foi digitado corretamente.', 'The file "%1" could not be found. Make sure the location was typed correctly.'),
     ('O nome do atalho não é válido. Digite um nome sem "/".', 'The name of the shortcut is not valid. Type a name without "/".'),
     ('Não foi possível criar o atalho: %1', 'The shortcut could not be created: %1'),
+])
+
+# p12 (recursive search of the address-row box: names + text of documents, relevance, text cache)
+add('ExplorerContent', [
+    ('Pasta', 'Folder'),
+])
+add('PCManFM::TabPage', [
+    ('Pesquisando… %1', 'Searching… %1'),
+])
+add('PCManFM::MainWindow', [
+    ('Pesquisar nesta pasta e nas subpastas', 'Search this folder and its subfolders'),
+    ('Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.', 'Searches this folder and all its subfolders, by name and by the text of documents.'),
+])
+add('ExplorerFolderOptions', [
+    ('A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.', 'The search box searches the current folder and all its subfolders, by name and by the text of documents.'),
+    ('Pesquisas mais rápidas', 'Faster searches'),
+    ('Guardar o texto dos documentos para pesquisas mais rápidas', 'Keep the text of documents for faster searches'),
+    ('O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.', 'The text of PDFs and documents already read is kept in ~/.cache/explorerqt/search. Unticking this and applying deletes that cache.'),
+    ('Tamanho máximo (MB):', 'Maximum size (MB):'),
+    ('Apaga agora o texto guardado dos documentos.', 'Deletes the kept text of documents now.'),
+    ('Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso', 'Update searched folders in the background when the computer is idle'),
+])
+add('PCManFM::View', [
+    ('Abrir &local do arquivo', 'Open file &location'),
+])
+add('PCManFM::TabPage', [
+    ('Conteúdo de PDFs não pesquisado: instale poppler-utils', 'Content of PDFs not searched: install poppler-utils'),
 ])

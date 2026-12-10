@@ -1528,14 +1528,6 @@ They might be useful if those folders are created again.</source>
         <translation>ĉi tiu dosierujo</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtri dosierojn en ĉi tiu dosierujo</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Loka filtrilo laŭ nomo en ĉi tiu dosierujo. Por rekursia serĉo, uzu Serĉi dosierojn en la altnivela menuo.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nova</translation>
     </message>
@@ -3740,10 +3732,6 @@ Rearanĝi, aldoni erojn kaj subĉerojn per viaj propraj komandoj, eksporti kaj i
     <message>
         <source>Como pesquisar</source>
         <translation>Kiel serĉi</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>La skatolo en la breto filtras laŭ nomo nur en la nuna dosierujo. Uzu Serĉi dosierojn (Ctrl+F) por aparta serĉo.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

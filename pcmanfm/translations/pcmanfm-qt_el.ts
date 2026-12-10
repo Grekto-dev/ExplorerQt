@@ -1555,14 +1555,6 @@ They might be useful if those folders are created again.</source>
         <translation>αυτόν τον φάκελο</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Φιλτράρισμα αρχείων σε αυτόν τον φάκελο</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Τοπικό φίλτρο κατά όνομα σε αυτόν τον φάκελο. Για αναδρομική αναζήτηση, χρησιμοποιήστε το «Εύρεση αρχείων» στο σύνθετο μενού.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Νέο</translation>
     </message>
@@ -3777,10 +3769,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>Τρόπος αναζήτησης</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Το πλαίσιο στη γραμμή φιλτράρει μόνο κατά όνομα στον τρέχοντα φάκελο. Χρησιμοποιήστε το «Εύρεση αρχείων» (Ctrl+F) για ξεχωριστή αναζήτηση.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

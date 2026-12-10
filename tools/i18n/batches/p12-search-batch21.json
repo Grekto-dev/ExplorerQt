@@ -1,0 +1,1121 @@
+{
+ "batch": 21,
+ "what": "p12 (0.3.x): recursive search of the address-row box: the 'Folder' column of the results, 'Searching… %1' in the status bar, 'Open file location' in the context menu of a result, the box's accessible name and tooltip, and the end-of-search note when pdftotext is missing, and the Folder Options > Search rows of the text cache and idle refresh; arn, lg, ie and kab kept in English on purpose (as in batches 18 and 20) except two words their catalogues already had; numbered 21 after batch 20 (ids 1996-1997), no other lot uses 21 in any worktree or branch",
+ "todo": [
+  {
+   "id": 1998,
+   "context": "ExplorerContent",
+   "source": "Pasta",
+   "en": "Folder",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 1999,
+   "context": "ExplorerFolderOptions",
+   "source": "A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.",
+   "en": "The search box searches the current folder and all its subfolders, by name and by the text of documents.",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2000,
+   "context": "ExplorerFolderOptions",
+   "source": "Pesquisas mais rápidas",
+   "en": "Faster searches",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2001,
+   "context": "ExplorerFolderOptions",
+   "source": "Guardar o texto dos documentos para pesquisas mais rápidas",
+   "en": "Keep the text of documents for faster searches",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2002,
+   "context": "ExplorerFolderOptions",
+   "source": "O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.",
+   "en": "The text of PDFs and documents already read is kept in ~/.cache/explorerqt/search. Unticking this and applying deletes that cache.",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2003,
+   "context": "ExplorerFolderOptions",
+   "source": "Tamanho máximo (MB):",
+   "en": "Maximum size (MB):",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2004,
+   "context": "ExplorerFolderOptions",
+   "source": "Apaga agora o texto guardado dos documentos.",
+   "en": "Deletes the kept text of documents now.",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2005,
+   "context": "ExplorerFolderOptions",
+   "source": "Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso",
+   "en": "Update searched folders in the background when the computer is idle",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2006,
+   "context": "PCManFM::MainWindow",
+   "source": "Pesquisar nesta pasta e nas subpastas",
+   "en": "Search this folder and its subfolders",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2007,
+   "context": "PCManFM::MainWindow",
+   "source": "Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.",
+   "en": "Searches this folder and all its subfolders, by name and by the text of documents.",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2008,
+   "context": "PCManFM::TabPage",
+   "source": "Pesquisando… %1",
+   "en": "Searching… %1",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2009,
+   "context": "PCManFM::View",
+   "source": "Abrir &local do arquivo",
+   "en": "Open file &location",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2010,
+   "context": "PCManFM::TabPage",
+   "source": "Conteúdo de PDFs não pesquisado: instale poppler-utils",
+   "en": "Content of PDFs not searched: install poppler-utils",
+   "numerus": false,
+   "comment": null
+  }
+ ],
+ "out": {
+  "ar": {
+   "1998": "مجلد",
+   "1999": "يبحث مربع البحث في المجلد الحالي وكل مجلداته الفرعية، بالاسم وبنص المستندات.",
+   "2000": "عمليات بحث أسرع",
+   "2001": "الاحتفاظ بنص المستندات لعمليات بحث أسرع",
+   "2002": "يُحفظ نص ملفات PDF والمستندات التي سبقت قراءتها في ~/.cache/explorerqt/search. إلغاء التحديد ثم التطبيق يحذف ذاكرة التخزين المؤقت هذه.",
+   "2003": "الحجم الأقصى (ميغابايت):",
+   "2004": "يحذف الآن نص المستندات المحفوظ.",
+   "2005": "تحديث المجلدات التي تم البحث فيها في الخلفية عندما يكون الكمبيوتر خاملاً",
+   "2006": "البحث في هذا المجلد ومجلداته الفرعية",
+   "2007": "يبحث في هذا المجلد وكل مجلداته الفرعية، بالاسم وبنص المستندات.",
+   "2008": "جارٍ البحث… %1",
+   "2009": "فتح &موقع الملف",
+   "2010": "لم يتم البحث في محتوى ملفات PDF: ثبّت poppler-utils"
+  },
+  "arn": {
+   "1998": "Folder",
+   "1999": "The search box searches the current folder and all its subfolders, by name and by the text of documents.",
+   "2000": "Faster searches",
+   "2001": "Keep the text of documents for faster searches",
+   "2002": "The text of PDFs and documents already read is kept in ~/.cache/explorerqt/search. Unticking this and applying deletes that cache.",
+   "2003": "Maximum size (MB):",
+   "2004": "Deletes the kept text of documents now.",
+   "2005": "Update searched folders in the background when the computer is idle",
+   "2006": "Search this folder and its subfolders",
+   "2007": "Searches this folder and all its subfolders, by name and by the text of documents.",
+   "2008": "Searching… %1",
+   "2009": "Open file &location",
+   "2010": "Content of PDFs not searched: install poppler-utils"
+  },
+  "ast": {
+   "1998": "Carpeta",
+   "1999": "La caxa de busca busca na carpeta actual y en toles subcarpetes, pol nome y pol testu de los documentos.",
+   "2000": "Busques más rápides",
+   "2001": "Guardar el testu de los documentos pa busques más rápides",
+   "2002": "El testu de los PDF y documentos yá lleíos queda en ~/.cache/explorerqt/search. Al desmarcar y aplicar, desaníciase esa caché.",
+   "2003": "Tamañu máximu (MB):",
+   "2004": "Desanicia agora'l testu guardáu de los documentos.",
+   "2005": "Anovar en segundu planu les carpetes buscaes cuando l'ordenador tea inactivu",
+   "2006": "Buscar nesta carpeta y nes subcarpetes",
+   "2007": "Busca nesta carpeta y en toles subcarpetes, pol nome y pol testu de los documentos.",
+   "2008": "Buscando… %1",
+   "2009": "Abrir l'&allugamientu del ficheru",
+   "2010": "Nun se buscó nel conteníu de los PDF: instala poppler-utils"
+  },
+  "bg": {
+   "1998": "Папка",
+   "1999": "Полето за търсене търси в текущата папка и всички нейни подпапки – по име и по текста на документите.",
+   "2000": "По-бързо търсене",
+   "2001": "Запазване на текста на документите за по-бързо търсене",
+   "2002": "Текстът на вече прочетени PDF файлове и документи се пази в ~/.cache/explorerqt/search. Премахването на отметката и прилагането изтрива този кеш.",
+   "2003": "Максимален размер (MB):",
+   "2004": "Изтрива сега запазения текст на документите.",
+   "2005": "Обновяване на претърсените папки във фонов режим, когато компютърът не се използва",
+   "2006": "Търсене в тази папка и подпапките ѝ",
+   "2007": "Търси в тази папка и всички нейни подпапки – по име и по текста на документите.",
+   "2008": "Търсене… %1",
+   "2009": "Отваряне на &местоположението на файла",
+   "2010": "Съдържанието на PDF файловете не е претърсено: инсталирайте poppler-utils"
+  },
+  "ca": {
+   "1998": "Carpeta",
+   "1999": "El quadre de cerca cerca a la carpeta actual i a totes les subcarpetes, pel nom i pel text dels documents.",
+   "2000": "Cerques més ràpides",
+   "2001": "Desa el text dels documents per a cerques més ràpides",
+   "2002": "El text dels PDF i documents ja llegits es desa a ~/.cache/explorerqt/search. En desmarcar i aplicar, s'esborra aquesta memòria cau.",
+   "2003": "Mida màxima (MB):",
+   "2004": "Esborra ara el text desat dels documents.",
+   "2005": "Actualitza en segon pla les carpetes cercades quan l'ordinador estigui inactiu",
+   "2006": "Cerca en aquesta carpeta i a les subcarpetes",
+   "2007": "Cerca en aquesta carpeta i a totes les subcarpetes, pel nom i pel text dels documents.",
+   "2008": "S'està cercant… %1",
+   "2009": "Obre la &ubicació del fitxer",
+   "2010": "No s'ha cercat al contingut dels PDF: instal·leu poppler-utils"
+  },
+  "cs": {
+   "1998": "Složka",
+   "1999": "Pole hledání prohledává aktuální složku a všechny její podsložky, podle názvu i podle textu dokumentů.",
+   "2000": "Rychlejší hledání",
+   "2001": "Uchovávat text dokumentů pro rychlejší hledání",
+   "2002": "Text již přečtených PDF a dokumentů se ukládá do ~/.cache/explorerqt/search. Zrušením zaškrtnutí a použitím se tato mezipaměť smaže.",
+   "2003": "Maximální velikost (MB):",
+   "2004": "Nyní smaže uložený text dokumentů.",
+   "2005": "Aktualizovat prohledávané složky na pozadí, když je počítač nečinný",
+   "2006": "Hledat v této složce a jejích podsložkách",
+   "2007": "Hledá v této složce a všech jejích podsložkách, podle názvu i podle textu dokumentů.",
+   "2008": "Hledání… %1",
+   "2009": "Otevřít &umístění souboru",
+   "2010": "Obsah souborů PDF nebyl prohledán: nainstalujte poppler-utils"
+  },
+  "cy": {
+   "1998": "Ffolder",
+   "1999": "Mae'r blwch chwilio yn chwilio'r ffolder gyfredol a'i holl is-ffolderi, yn ôl enw ac yn ôl testun dogfennau.",
+   "2000": "Chwiliadau cyflymach",
+   "2001": "Cadw testun dogfennau ar gyfer chwiliadau cyflymach",
+   "2002": "Cedwir testun PDFs a dogfennau sydd eisoes wedi'u darllen yn ~/.cache/explorerqt/search. Mae dad-dicio a gweithredu yn dileu'r storfa hon.",
+   "2003": "Maint mwyaf (MB):",
+   "2004": "Yn dileu testun cadw'r dogfennau nawr.",
+   "2005": "Diweddaru'r ffolderi a chwiliwyd yn y cefndir pan fydd y cyfrifiadur yn segur",
+   "2006": "Chwilio'r ffolder hon a'i his-ffolderi",
+   "2007": "Yn chwilio'r ffolder hon a'i holl is-ffolderi, yn ôl enw ac yn ôl testun dogfennau.",
+   "2008": "Yn chwilio… %1",
+   "2009": "Agor &lleoliad y ffeil",
+   "2010": "Ni chwiliwyd cynnwys PDFs: gosodwch poppler-utils"
+  },
+  "da": {
+   "1998": "Mappe",
+   "1999": "Søgefeltet søger i den aktuelle mappe og alle dens undermapper, efter navn og efter dokumenternes tekst.",
+   "2000": "Hurtigere søgninger",
+   "2001": "Gem dokumenternes tekst for hurtigere søgninger",
+   "2002": "Teksten fra allerede læste PDF'er og dokumenter gemmes i ~/.cache/explorerqt/search. Fjern markeringen og anvend for at slette denne cache.",
+   "2003": "Maksimal størrelse (MB):",
+   "2004": "Sletter den gemte tekst fra dokumenter nu.",
+   "2005": "Opdater søgte mapper i baggrunden, når computeren er inaktiv",
+   "2006": "Søg i denne mappe og dens undermapper",
+   "2007": "Søger i denne mappe og alle dens undermapper, efter navn og efter dokumenternes tekst.",
+   "2008": "Søger… %1",
+   "2009": "Åbn fil&placering",
+   "2010": "Indholdet af PDF'er blev ikke gennemsøgt: installer poppler-utils"
+  },
+  "de": {
+   "1998": "Ordner",
+   "1999": "Das Suchfeld durchsucht den aktuellen Ordner und alle Unterordner, nach Namen und nach dem Text von Dokumenten.",
+   "2000": "Schnellere Suche",
+   "2001": "Text von Dokumenten für schnellere Suchen speichern",
+   "2002": "Der Text bereits gelesener PDFs und Dokumente wird in ~/.cache/explorerqt/search gespeichert. Deaktivieren und Übernehmen löscht diesen Cache.",
+   "2003": "Maximale Größe (MB):",
+   "2004": "Löscht jetzt den gespeicherten Text der Dokumente.",
+   "2005": "Durchsuchte Ordner im Hintergrund aktualisieren, wenn der Computer im Leerlauf ist",
+   "2006": "Diesen Ordner und seine Unterordner durchsuchen",
+   "2007": "Durchsucht diesen Ordner und alle Unterordner, nach Namen und nach dem Text von Dokumenten.",
+   "2008": "Suche läuft… %1",
+   "2009": "Datei&speicherort öffnen",
+   "2010": "Inhalt von PDFs nicht durchsucht: poppler-utils installieren"
+  },
+  "el": {
+   "1998": "Φάκελος",
+   "1999": "Το πλαίσιο αναζήτησης ψάχνει στον τρέχοντα φάκελο και σε όλους τους υποφακέλους του, με βάση το όνομα και το κείμενο των εγγράφων.",
+   "2000": "Ταχύτερες αναζητήσεις",
+   "2001": "Διατήρηση του κειμένου των εγγράφων για ταχύτερες αναζητήσεις",
+   "2002": "Το κείμενο των PDF και των εγγράφων που έχουν ήδη διαβαστεί διατηρείται στο ~/.cache/explorerqt/search. Η αποεπιλογή και η εφαρμογή διαγράφει αυτή την κρυφή μνήμη.",
+   "2003": "Μέγιστο μέγεθος (MB):",
+   "2004": "Διαγράφει τώρα το αποθηκευμένο κείμενο των εγγράφων.",
+   "2005": "Ενημέρωση των φακέλων αναζήτησης στο παρασκήνιο όταν ο υπολογιστής είναι αδρανής",
+   "2006": "Αναζήτηση σε αυτόν τον φάκελο και στους υποφακέλους του",
+   "2007": "Ψάχνει σε αυτόν τον φάκελο και σε όλους τους υποφακέλους του, με βάση το όνομα και το κείμενο των εγγράφων.",
+   "2008": "Αναζήτηση… %1",
+   "2009": "Άνοιγμα &θέσης αρχείου",
+   "2010": "Το περιεχόμενο των PDF δεν αναζητήθηκε: εγκαταστήστε το poppler-utils"
+  },
+  "eo": {
+   "1998": "Dosierujo",
+   "1999": "La serĉujo serĉas en la nuna dosierujo kaj ĉiuj ĝiaj subdosierujoj, laŭ nomo kaj laŭ la teksto de dokumentoj.",
+   "2000": "Pli rapidaj serĉoj",
+   "2001": "Konservi la tekston de dokumentoj por pli rapidaj serĉoj",
+   "2002": "La teksto de jam legitaj PDF-oj kaj dokumentoj estas konservata en ~/.cache/explorerqt/search. Malmarki kaj apliki forigas tiun kaŝmemoron.",
+   "2003": "Maksimuma grando (MB):",
+   "2004": "Forigas nun la konservitan tekston de dokumentoj.",
+   "2005": "Ĝisdatigi serĉitajn dosierujojn fone kiam la komputilo estas neaktiva",
+   "2006": "Serĉi en ĉi tiu dosierujo kaj ĝiaj subdosierujoj",
+   "2007": "Serĉas en ĉi tiu dosierujo kaj ĉiuj ĝiaj subdosierujoj, laŭ nomo kaj laŭ la teksto de dokumentoj.",
+   "2008": "Serĉado… %1",
+   "2009": "Malfermi &lokon de dosiero",
+   "2010": "La enhavo de PDF-oj ne estis serĉita: instalu poppler-utils"
+  },
+  "es": {
+   "1998": "Carpeta",
+   "1999": "El cuadro de búsqueda busca en la carpeta actual y en todas sus subcarpetas, por nombre y por el texto de los documentos.",
+   "2000": "Búsquedas más rápidas",
+   "2001": "Guardar el texto de los documentos para búsquedas más rápidas",
+   "2002": "El texto de los PDF y documentos ya leídos se guarda en ~/.cache/explorerqt/search. Al desmarcar y aplicar, se elimina esa caché.",
+   "2003": "Tamaño máximo (MB):",
+   "2004": "Elimina ahora el texto guardado de los documentos.",
+   "2005": "Actualizar en segundo plano las carpetas buscadas cuando el equipo esté inactivo",
+   "2006": "Buscar en esta carpeta y sus subcarpetas",
+   "2007": "Busca en esta carpeta y en todas sus subcarpetas, por nombre y por el texto de los documentos.",
+   "2008": "Buscando… %1",
+   "2009": "Abrir &ubicación del archivo",
+   "2010": "No se buscó en el contenido de los PDF: instale poppler-utils"
+  },
+  "es_VE": {
+   "1998": "Carpeta",
+   "1999": "El cuadro de búsqueda busca en la carpeta actual y en todas sus subcarpetas, por nombre y por el texto de los documentos.",
+   "2000": "Búsquedas más rápidas",
+   "2001": "Guardar el texto de los documentos para búsquedas más rápidas",
+   "2002": "El texto de los PDF y documentos ya leídos se guarda en ~/.cache/explorerqt/search. Al desmarcar y aplicar, se elimina esa caché.",
+   "2003": "Tamaño máximo (MB):",
+   "2004": "Elimina ahora el texto guardado de los documentos.",
+   "2005": "Actualizar en segundo plano las carpetas buscadas cuando el equipo esté inactivo",
+   "2006": "Buscar en esta carpeta y sus subcarpetas",
+   "2007": "Busca en esta carpeta y en todas sus subcarpetas, por nombre y por el texto de los documentos.",
+   "2008": "Buscando… %1",
+   "2009": "Abrir &ubicación del archivo",
+   "2010": "No se buscó en el contenido de los PDF: instale poppler-utils"
+  },
+  "et": {
+   "1998": "Kaust",
+   "1999": "Otsingukast otsib praegusest kaustast ja kõigist selle alamkaustadest, nime ja dokumentide teksti järgi.",
+   "2000": "Kiiremad otsingud",
+   "2001": "Säilita dokumentide tekst kiiremate otsingute jaoks",
+   "2002": "Juba loetud PDF-ide ja dokumentide tekst hoitakse kaustas ~/.cache/explorerqt/search. Märke eemaldamine ja rakendamine kustutab selle vahemälu.",
+   "2003": "Suurim maht (MB):",
+   "2004": "Kustutab kohe dokumentide säilitatud teksti.",
+   "2005": "Värskenda otsitud kaustu taustal, kui arvuti on jõude",
+   "2006": "Otsi sellest kaustast ja selle alamkaustadest",
+   "2007": "Otsib sellest kaustast ja kõigist selle alamkaustadest, nime ja dokumentide teksti järgi.",
+   "2008": "Otsimine… %1",
+   "2009": "Ava faili &asukoht",
+   "2010": "PDF-ide sisu ei otsitud: paigaldage poppler-utils"
+  },
+  "eu": {
+   "1998": "Karpeta",
+   "1999": "Bilaketa-koadroak uneko karpetan eta haren azpikarpeta guztietan bilatzen du, izenaren eta dokumentuen testuaren arabera.",
+   "2000": "Bilaketa azkarragoak",
+   "2001": "Gorde dokumentuen testua bilaketa azkarragoetarako",
+   "2002": "Dagoeneko irakurritako PDF eta dokumentuen testua ~/.cache/explorerqt/search karpetan gordetzen da. Desautatu eta aplikatzean, cache hori ezabatzen da.",
+   "2003": "Gehienezko tamaina (MB):",
+   "2004": "Dokumentuen gordetako testua ezabatzen du orain.",
+   "2005": "Eguneratu bilatutako karpetak atzeko planoan ordenagailua inaktibo dagoenean",
+   "2006": "Bilatu karpeta honetan eta haren azpikarpetetan",
+   "2007": "Karpeta honetan eta haren azpikarpeta guztietan bilatzen du, izenaren eta dokumentuen testuaren arabera.",
+   "2008": "Bilatzen… %1",
+   "2009": "Ireki fitxategiaren &kokalekua",
+   "2010": "PDFen edukian ez da bilatu: instalatu poppler-utils"
+  },
+  "fi": {
+   "1998": "Kansio",
+   "1999": "Hakukenttä hakee nykyisestä kansiosta ja kaikista sen alikansioista nimen ja asiakirjojen tekstin perusteella.",
+   "2000": "Nopeammat haut",
+   "2001": "Säilytä asiakirjojen teksti nopeampia hakuja varten",
+   "2002": "Jo luettujen PDF-tiedostojen ja asiakirjojen teksti säilytetään kansiossa ~/.cache/explorerqt/search. Valinnan poistaminen ja käyttöönotto poistaa tämän välimuistin.",
+   "2003": "Enimmäiskoko (Mt):",
+   "2004": "Poistaa asiakirjojen tallennetun tekstin nyt.",
+   "2005": "Päivitä haetut kansiot taustalla, kun tietokone on käyttämättä",
+   "2006": "Hae tästä kansiosta ja sen alikansioista",
+   "2007": "Hakee tästä kansiosta ja kaikista sen alikansioista nimen ja asiakirjojen tekstin perusteella.",
+   "2008": "Haetaan… %1",
+   "2009": "Avaa tiedoston &sijainti",
+   "2010": "PDF-tiedostojen sisältöä ei haettu: asenna poppler-utils"
+  },
+  "fil": {
+   "1998": "Folder",
+   "1999": "Hinahanap ng search box ang kasalukuyang folder at lahat ng subfolder nito, ayon sa pangalan at sa teksto ng mga dokumento.",
+   "2000": "Mas mabilis na paghahanap",
+   "2001": "Itabi ang teksto ng mga dokumento para sa mas mabilis na paghahanap",
+   "2002": "Ang teksto ng mga PDF at dokumentong nabasa na ay itinatabi sa ~/.cache/explorerqt/search. Ang pag-alis ng tsek at pag-apply ay magbubura sa cache na ito.",
+   "2003": "Pinakamalaking laki (MB):",
+   "2004": "Burahin ngayon ang itinabing teksto ng mga dokumento.",
+   "2005": "I-update sa background ang mga hinanap na folder kapag idle ang computer",
+   "2006": "Maghanap sa folder na ito at sa mga subfolder nito",
+   "2007": "Naghahanap sa folder na ito at sa lahat ng subfolder nito, ayon sa pangalan at sa teksto ng mga dokumento.",
+   "2008": "Naghahanap… %1",
+   "2009": "Buksan ang &lokasyon ng file",
+   "2010": "Hindi hinanap ang nilalaman ng mga PDF: i-install ang poppler-utils"
+  },
+  "fr": {
+   "1998": "Dossier",
+   "1999": "La zone de recherche cherche dans le dossier actuel et tous ses sous-dossiers, par nom et dans le texte des documents.",
+   "2000": "Recherches plus rapides",
+   "2001": "Conserver le texte des documents pour des recherches plus rapides",
+   "2002": "Le texte des PDF et documents déjà lus est conservé dans ~/.cache/explorerqt/search. Décocher puis appliquer supprime ce cache.",
+   "2003": "Taille maximale (Mo) :",
+   "2004": "Supprime maintenant le texte conservé des documents.",
+   "2005": "Mettre à jour en arrière-plan les dossiers recherchés quand l’ordinateur est inactif",
+   "2006": "Rechercher dans ce dossier et ses sous-dossiers",
+   "2007": "Recherche dans ce dossier et tous ses sous-dossiers, par nom et dans le texte des documents.",
+   "2008": "Recherche en cours… %1",
+   "2009": "Ouvrir l’&emplacement du fichier",
+   "2010": "Contenu des PDF non recherché : installez poppler-utils"
+  },
+  "ga": {
+   "1998": "Fillteán",
+   "1999": "Cuardaíonn an bosca cuardaigh an fillteán reatha agus a fhofhillteáin go léir, de réir ainm agus de réir téacs na gcáipéisí.",
+   "2000": "Cuardaigh níos tapúla",
+   "2001": "Coinnigh téacs na gcáipéisí le haghaidh cuardaigh níos tapúla",
+   "2002": "Coinnítear téacs na gcomhad PDF agus na gcáipéisí atá léite cheana in ~/.cache/explorerqt/search. Scriostar an taisce seo má bhaintear an tic agus má chuirtear i bhfeidhm é.",
+   "2003": "Uasmhéid (MB):",
+   "2004": "Scriosann sé téacs coinnithe na gcáipéisí anois.",
+   "2005": "Nuashonraigh fillteáin chuardaithe sa chúlra nuair atá an ríomhaire díomhaoin",
+   "2006": "Cuardaigh an fillteán seo agus a fhofhillteáin",
+   "2007": "Cuardaíonn sé an fillteán seo agus a fhofhillteáin go léir, de réir ainm agus de réir téacs na gcáipéisí.",
+   "2008": "Á chuardach… %1",
+   "2009": "Oscail &suíomh an chomhaid",
+   "2010": "Níor cuardaíodh ábhar na gcomhad PDF: suiteáil poppler-utils"
+  },
+  "gl": {
+   "1998": "Cartafol",
+   "1999": "A caixa de busca busca no cartafol actual e en todos os seus subcartafoles, polo nome e polo texto dos documentos.",
+   "2000": "Buscas máis rápidas",
+   "2001": "Gardar o texto dos documentos para buscas máis rápidas",
+   "2002": "O texto dos PDF e documentos xa lidos gárdase en ~/.cache/explorerqt/search. Ao desmarcar e aplicar, elimínase esa caché.",
+   "2003": "Tamaño máximo (MB):",
+   "2004": "Elimina agora o texto gardado dos documentos.",
+   "2005": "Actualizar en segundo plano os cartafoles buscados cando o computador estea inactivo",
+   "2006": "Buscar neste cartafol e nos seus subcartafoles",
+   "2007": "Busca neste cartafol e en todos os seus subcartafoles, polo nome e polo texto dos documentos.",
+   "2008": "Buscando… %1",
+   "2009": "Abrir a &ubicación do ficheiro",
+   "2010": "Non se buscou no contido dos PDF: instale poppler-utils"
+  },
+  "he": {
+   "1998": "תיקיה",
+   "1999": "תיבת החיפוש מחפשת בתיקייה הנוכחית ובכל תתי־התיקיות שלה, לפי שם ולפי טקסט המסמכים.",
+   "2000": "חיפושים מהירים יותר",
+   "2001": "שמירת טקסט המסמכים לחיפושים מהירים יותר",
+   "2002": "הטקסט של קובצי PDF ומסמכים שכבר נקראו נשמר ב־~/.cache/explorerqt/search. ביטול הסימון והחלה מוחקים מטמון זה.",
+   "2003": "גודל מרבי (MB):",
+   "2004": "מוחק עכשיו את הטקסט השמור של המסמכים.",
+   "2005": "עדכון ברקע של התיקיות שבהן חיפשת כשהמחשב אינו פעיל",
+   "2006": "חיפוש בתיקייה זו ובתתי־התיקיות שלה",
+   "2007": "מחפש בתיקייה זו ובכל תתי־התיקיות שלה, לפי שם ולפי טקסט המסמכים.",
+   "2008": "מחפש… %1",
+   "2009": "פתח &מיקום קובץ",
+   "2010": "תוכן קובצי PDF לא נסרק: התקינו את poppler-utils"
+  },
+  "hi": {
+   "1998": "फ़ोल्डर",
+   "1999": "खोज बॉक्स वर्तमान फ़ोल्डर और उसके सभी सबफ़ोल्डर में नाम और दस्तावेज़ों के टेक्स्ट से खोजता है।",
+   "2000": "तेज़ खोज",
+   "2001": "तेज़ खोज के लिए दस्तावेज़ों का टेक्स्ट रखें",
+   "2002": "पहले से पढ़ी गई PDF और दस्तावेज़ों का टेक्स्ट ~/.cache/explorerqt/search में रखा जाता है। चिह्न हटाकर लागू करने से यह कैश हट जाता है।",
+   "2003": "अधिकतम आकार (MB):",
+   "2004": "दस्तावेज़ों का रखा गया टेक्स्ट अभी हटाता है।",
+   "2005": "कंप्यूटर निष्क्रिय होने पर खोजे गए फ़ोल्डर पृष्ठभूमि में अपडेट करें",
+   "2006": "इस फ़ोल्डर और इसके सबफ़ोल्डर में खोजें",
+   "2007": "इस फ़ोल्डर और इसके सभी सबफ़ोल्डर में नाम और दस्तावेज़ों के टेक्स्ट से खोजता है।",
+   "2008": "खोजा जा रहा है… %1",
+   "2009": "फ़ाइल का &स्थान खोलें",
+   "2010": "PDF की सामग्री नहीं खोजी गई: poppler-utils इंस्टॉल करें"
+  },
+  "hr": {
+   "1998": "Mapa",
+   "1999": "Okvir za pretraživanje pretražuje trenutačnu mapu i sve njezine podmape, po nazivu i po tekstu dokumenata.",
+   "2000": "Brže pretraživanje",
+   "2001": "Zadrži tekst dokumenata za brže pretraživanje",
+   "2002": "Tekst već pročitanih PDF-ova i dokumenata čuva se u ~/.cache/explorerqt/search. Poništavanje odabira i primjena briše tu predmemoriju.",
+   "2003": "Najveća veličina (MB):",
+   "2004": "Odmah briše spremljeni tekst dokumenata.",
+   "2005": "Ažuriraj pretražene mape u pozadini kad je računalo neaktivno",
+   "2006": "Pretraži ovu mapu i njezine podmape",
+   "2007": "Pretražuje ovu mapu i sve njezine podmape, po nazivu i po tekstu dokumenata.",
+   "2008": "Pretraživanje… %1",
+   "2009": "Otvori &lokaciju datoteke",
+   "2010": "Sadržaj PDF-ova nije pretražen: instalirajte poppler-utils"
+  },
+  "hu": {
+   "1998": "Mappa",
+   "1999": "A keresőmező az aktuális mappában és annak összes almappájában keres, név és a dokumentumok szövege alapján.",
+   "2000": "Gyorsabb keresés",
+   "2001": "A dokumentumok szövegének megőrzése a gyorsabb kereséshez",
+   "2002": "A már beolvasott PDF-ek és dokumentumok szövege a(z) ~/.cache/explorerqt/search mappában marad. A jelölés törlése és az alkalmazás törli ezt a gyorsítótárat.",
+   "2003": "Legnagyobb méret (MB):",
+   "2004": "Most törli a dokumentumok megőrzött szövegét.",
+   "2005": "A keresett mappák frissítése a háttérben, amikor a számítógép tétlen",
+   "2006": "Keresés ebben a mappában és almappáiban",
+   "2007": "Ebben a mappában és összes almappájában keres, név és a dokumentumok szövege alapján.",
+   "2008": "Keresés… %1",
+   "2009": "Fájl &helyének megnyitása",
+   "2010": "A PDF-ek tartalmában nem történt keresés: telepítse a poppler-utils csomagot"
+  },
+  "id": {
+   "1998": "Folder",
+   "1999": "Kotak pencarian mencari di folder saat ini dan semua subfoldernya, berdasarkan nama dan teks dokumen.",
+   "2000": "Pencarian lebih cepat",
+   "2001": "Simpan teks dokumen untuk pencarian lebih cepat",
+   "2002": "Teks PDF dan dokumen yang sudah dibaca disimpan di ~/.cache/explorerqt/search. Menghapus centang dan menerapkan akan menghapus cache ini.",
+   "2003": "Ukuran maksimum (MB):",
+   "2004": "Hapus sekarang teks dokumen yang disimpan.",
+   "2005": "Perbarui folder yang dicari di latar belakang saat komputer menganggur",
+   "2006": "Cari di folder ini dan subfoldernya",
+   "2007": "Mencari di folder ini dan semua subfoldernya, berdasarkan nama dan teks dokumen.",
+   "2008": "Mencari… %1",
+   "2009": "Buka &lokasi berkas",
+   "2010": "Isi PDF tidak dicari: pasang poppler-utils"
+  },
+  "ie": {
+   "1998": "Folder",
+   "1999": "The search box searches the current folder and all its subfolders, by name and by the text of documents.",
+   "2000": "Faster searches",
+   "2001": "Keep the text of documents for faster searches",
+   "2002": "The text of PDFs and documents already read is kept in ~/.cache/explorerqt/search. Unticking this and applying deletes that cache.",
+   "2003": "Maximum size (MB):",
+   "2004": "Deletes the kept text of documents now.",
+   "2005": "Update searched folders in the background when the computer is idle",
+   "2006": "Search this folder and its subfolders",
+   "2007": "Searches this folder and all its subfolders, by name and by the text of documents.",
+   "2008": "Searching… %1",
+   "2009": "Aperter &loc del file",
+   "2010": "Content of PDFs not searched: install poppler-utils"
+  },
+  "is": {
+   "1998": "Mappa",
+   "1999": "Leitarreiturinn leitar í núverandi möppu og öllum undirmöppum hennar, eftir nafni og texta skjala.",
+   "2000": "Hraðari leit",
+   "2001": "Geyma texta skjala fyrir hraðari leit",
+   "2002": "Texti PDF-skjala og skjala sem þegar hafa verið lesin er geymdur í ~/.cache/explorerqt/search. Ef hakið er fjarlægt og breytingum beitt er þessu skyndiminni eytt.",
+   "2003": "Hámarksstærð (MB):",
+   "2004": "Eyðir núna geymdum texta skjala.",
+   "2005": "Uppfæra leitaðar möppur í bakgrunni þegar tölvan er aðgerðalaus",
+   "2006": "Leita í þessari möppu og undirmöppum hennar",
+   "2007": "Leitar í þessari möppu og öllum undirmöppum hennar, eftir nafni og texta skjala.",
+   "2008": "Leitar… %1",
+   "2009": "Opna &staðsetningu skráar",
+   "2010": "Ekki var leitað í innihaldi PDF-skjala: settu upp poppler-utils"
+  },
+  "it": {
+   "1998": "Cartella",
+   "1999": "La casella di ricerca cerca nella cartella corrente e in tutte le sue sottocartelle, per nome e nel testo dei documenti.",
+   "2000": "Ricerche più veloci",
+   "2001": "Conserva il testo dei documenti per ricerche più veloci",
+   "2002": "Il testo dei PDF e dei documenti già letti è conservato in ~/.cache/explorerqt/search. Deselezionando e applicando, questa cache viene eliminata.",
+   "2003": "Dimensione massima (MB):",
+   "2004": "Elimina ora il testo conservato dei documenti.",
+   "2005": "Aggiorna in background le cartelle cercate quando il computer è inattivo",
+   "2006": "Cerca in questa cartella e nelle sottocartelle",
+   "2007": "Cerca in questa cartella e in tutte le sue sottocartelle, per nome e nel testo dei documenti.",
+   "2008": "Ricerca in corso… %1",
+   "2009": "Apri percorso &file",
+   "2010": "Contenuto dei PDF non cercato: installa poppler-utils"
+  },
+  "ja": {
+   "1998": "フォルダー",
+   "1999": "検索ボックスは、現在のフォルダーとそのすべてのサブフォルダーを、名前とドキュメントのテキストで検索します。",
+   "2000": "検索の高速化",
+   "2001": "検索を速くするためにドキュメントのテキストを保存する",
+   "2002": "読み込み済みの PDF とドキュメントのテキストは ~/.cache/explorerqt/search に保存されます。チェックを外して適用すると、このキャッシュは削除されます。",
+   "2003": "最大サイズ (MB):",
+   "2004": "保存されたドキュメントのテキストを今すぐ削除します。",
+   "2005": "コンピューターがアイドル状態のときに、検索したフォルダーをバックグラウンドで更新する",
+   "2006": "このフォルダーとサブフォルダーを検索",
+   "2007": "このフォルダーとそのすべてのサブフォルダーを、名前とドキュメントのテキストで検索します。",
+   "2008": "検索しています… %1",
+   "2009": "ファイルの場所を開く(&L)",
+   "2010": "PDF の内容は検索されませんでした: poppler-utils をインストールしてください"
+  },
+  "ka": {
+   "1998": "საქაღალდე",
+   "1999": "საძიებო ველი ეძებს მიმდინარე საქაღალდესა და მის ყველა ქვესაქაღალდეში, სახელითა და დოკუმენტების ტექსტით.",
+   "2000": "უფრო სწრაფი ძიება",
+   "2001": "დოკუმენტების ტექსტის შენახვა უფრო სწრაფი ძიებისთვის",
+   "2002": "უკვე წაკითხული PDF-ებისა და დოკუმენტების ტექსტი ინახება ~/.cache/explorerqt/search-ში. მონიშვნის მოხსნა და გამოყენება ამ ქეშს წაშლის.",
+   "2003": "მაქსიმალური ზომა (MB):",
+   "2004": "ახლავე შლის დოკუმენტების შენახულ ტექსტს.",
+   "2005": "მოძიებული საქაღალდეების ფონურად განახლება, როცა კომპიუტერი უქმადაა",
+   "2006": "ძიება ამ საქაღალდესა და მის ქვესაქაღალდეებში",
+   "2007": "ეძებს ამ საქაღალდესა და მის ყველა ქვესაქაღალდეში, სახელითა და დოკუმენტების ტექსტით.",
+   "2008": "მიმდინარეობს ძიება… %1",
+   "2009": "ფაილის &მდებარეობის გახსნა",
+   "2010": "PDF-ების შიგთავსი არ მოიძებნა: დააინსტალირეთ poppler-utils"
+  },
+  "kab": {
+   "1998": "Akaram",
+   "1999": "The search box searches the current folder and all its subfolders, by name and by the text of documents.",
+   "2000": "Faster searches",
+   "2001": "Keep the text of documents for faster searches",
+   "2002": "The text of PDFs and documents already read is kept in ~/.cache/explorerqt/search. Unticking this and applying deletes that cache.",
+   "2003": "Maximum size (MB):",
+   "2004": "Deletes the kept text of documents now.",
+   "2005": "Update searched folders in the background when the computer is idle",
+   "2006": "Search this folder and its subfolders",
+   "2007": "Searches this folder and all its subfolders, by name and by the text of documents.",
+   "2008": "Searching… %1",
+   "2009": "Ldi &adig n ufaylu",
+   "2010": "Content of PDFs not searched: install poppler-utils"
+  },
+  "kk": {
+   "1998": "Қалта",
+   "1999": "Іздеу өрісі ағымдағы қалта мен оның барлық ішкі қалталарынан атау және құжаттар мәтіні бойынша іздейді.",
+   "2000": "Жылдамырақ іздеу",
+   "2001": "Жылдамырақ іздеу үшін құжаттар мәтінін сақтау",
+   "2002": "Бұрын оқылған PDF және құжаттар мәтіні ~/.cache/explorerqt/search ішінде сақталады. Белгіні алып, қолданғанда бұл кэш өшіріледі.",
+   "2003": "Ең үлкен өлшем (МБ):",
+   "2004": "Құжаттардың сақталған мәтінін қазір өшіреді.",
+   "2005": "Компьютер бос тұрғанда ізделген қалталарды фонда жаңарту",
+   "2006": "Осы қалта мен оның ішкі қалталарынан іздеу",
+   "2007": "Осы қалта мен оның барлық ішкі қалталарынан атау және құжаттар мәтіні бойынша іздейді.",
+   "2008": "Ізделуде… %1",
+   "2009": "Файл &орнын ашу",
+   "2010": "PDF мазмұны ізделмеді: poppler-utils орнатыңыз"
+  },
+  "ko": {
+   "1998": "폴더",
+   "1999": "검색 상자는 현재 폴더와 모든 하위 폴더에서 이름과 문서의 텍스트로 검색합니다.",
+   "2000": "더 빠른 검색",
+   "2001": "더 빠른 검색을 위해 문서의 텍스트 보관",
+   "2002": "이미 읽은 PDF와 문서의 텍스트는 ~/.cache/explorerqt/search에 보관됩니다. 선택을 해제하고 적용하면 이 캐시가 삭제됩니다.",
+   "2003": "최대 크기(MB):",
+   "2004": "보관된 문서 텍스트를 지금 삭제합니다.",
+   "2005": "컴퓨터가 유휴 상태일 때 검색한 폴더를 백그라운드에서 업데이트",
+   "2006": "이 폴더와 하위 폴더 검색",
+   "2007": "이 폴더와 모든 하위 폴더에서 이름과 문서의 텍스트로 검색합니다.",
+   "2008": "검색 중… %1",
+   "2009": "파일 위치 열기(&L)",
+   "2010": "PDF 내용은 검색되지 않았습니다: poppler-utils를 설치하세요"
+  },
+  "lg": {
+   "1998": "Ffoolodo",
+   "1999": "The search box searches the current folder and all its subfolders, by name and by the text of documents.",
+   "2000": "Faster searches",
+   "2001": "Keep the text of documents for faster searches",
+   "2002": "The text of PDFs and documents already read is kept in ~/.cache/explorerqt/search. Unticking this and applying deletes that cache.",
+   "2003": "Maximum size (MB):",
+   "2004": "Deletes the kept text of documents now.",
+   "2005": "Update searched folders in the background when the computer is idle",
+   "2006": "Search this folder and its subfolders",
+   "2007": "Searches this folder and all its subfolders, by name and by the text of documents.",
+   "2008": "Searching… %1",
+   "2009": "Open file &location",
+   "2010": "Content of PDFs not searched: install poppler-utils"
+  },
+  "lt": {
+   "1998": "Aplankas",
+   "1999": "Paieškos laukas ieško dabartiniame aplanke ir visuose jo poaplankiuose pagal pavadinimą ir dokumentų tekstą.",
+   "2000": "Spartesnės paieškos",
+   "2001": "Saugoti dokumentų tekstą spartesnėms paieškoms",
+   "2002": "Jau perskaitytų PDF ir dokumentų tekstas saugomas ~/.cache/explorerqt/search. Panaikinus žymėjimą ir pritaikius, šis podėlis ištrinamas.",
+   "2003": "Didžiausias dydis (MB):",
+   "2004": "Dabar ištrina išsaugotą dokumentų tekstą.",
+   "2005": "Atnaujinti ieškotus aplankus fone, kai kompiuteris neveikia",
+   "2006": "Ieškoti šiame aplanke ir jo poaplankiuose",
+   "2007": "Ieško šiame aplanke ir visuose jo poaplankiuose pagal pavadinimą ir dokumentų tekstą.",
+   "2008": "Ieškoma… %1",
+   "2009": "Atidaryti failo &vietą",
+   "2010": "PDF turinys neieškotas: įdiekite poppler-utils"
+  },
+  "lv": {
+   "1998": "Mape",
+   "1999": "Meklēšanas lodziņš meklē pašreizējā mapē un visās tās apakšmapēs pēc nosaukuma un dokumentu teksta.",
+   "2000": "Ātrāka meklēšana",
+   "2001": "Saglabāt dokumentu tekstu ātrākai meklēšanai",
+   "2002": "Jau nolasīto PDF un dokumentu teksts tiek glabāts ~/.cache/explorerqt/search. Noņemot atzīmi un lietojot, šī kešatmiņa tiek izdzēsta.",
+   "2003": "Maksimālais izmērs (MB):",
+   "2004": "Tūlīt izdzēš saglabāto dokumentu tekstu.",
+   "2005": "Atjaunināt meklētās mapes fonā, kad dators ir dīkstāvē",
+   "2006": "Meklēt šajā mapē un tās apakšmapēs",
+   "2007": "Meklē šajā mapē un visās tās apakšmapēs pēc nosaukuma un dokumentu teksta.",
+   "2008": "Meklē… %1",
+   "2009": "Atvērt faila &atrašanās vietu",
+   "2010": "PDF saturs netika pārmeklēts: instalējiet poppler-utils"
+  },
+  "nb_NO": {
+   "1998": "Mappe",
+   "1999": "Søkefeltet søker i gjeldende mappe og alle undermappene, etter navn og etter teksten i dokumenter.",
+   "2000": "Raskere søk",
+   "2001": "Ta vare på teksten i dokumenter for raskere søk",
+   "2002": "Teksten i PDF-er og dokumenter som allerede er lest, lagres i ~/.cache/explorerqt/search. Fjern avmerkingen og bruk for å slette dette hurtigbufferet.",
+   "2003": "Maksimal størrelse (MB):",
+   "2004": "Sletter den lagrede teksten fra dokumenter nå.",
+   "2005": "Oppdater søkte mapper i bakgrunnen når datamaskinen er inaktiv",
+   "2006": "Søk i denne mappen og undermappene",
+   "2007": "Søker i denne mappen og alle undermappene, etter navn og etter teksten i dokumenter.",
+   "2008": "Søker … %1",
+   "2009": "Åpne &filplassering",
+   "2010": "Innholdet i PDF-er ble ikke søkt i: installer poppler-utils"
+  },
+  "nl": {
+   "1998": "Map",
+   "1999": "Het zoekvak zoekt in de huidige map en alle submappen, op naam en in de tekst van documenten.",
+   "2000": "Sneller zoeken",
+   "2001": "Tekst van documenten bewaren voor sneller zoeken",
+   "2002": "De tekst van al gelezen pdf's en documenten wordt bewaard in ~/.cache/explorerqt/search. Uitvinken en toepassen verwijdert deze cache.",
+   "2003": "Maximale grootte (MB):",
+   "2004": "Verwijdert nu de bewaarde tekst van documenten.",
+   "2005": "Doorzochte mappen op de achtergrond bijwerken wanneer de computer inactief is",
+   "2006": "Zoeken in deze map en de submappen",
+   "2007": "Zoekt in deze map en alle submappen, op naam en in de tekst van documenten.",
+   "2008": "Bezig met zoeken… %1",
+   "2009": "Bestands&locatie openen",
+   "2010": "Inhoud van pdf's niet doorzocht: installeer poppler-utils"
+  },
+  "oc": {
+   "1998": "Dossièr",
+   "1999": "Lo quadre de recèrca cèrca dins lo dossièr actual e totes sos sosdossièrs, per nom e dins lo tèxte dels documents.",
+   "2000": "Recèrcas mai rapidas",
+   "2001": "Gardar lo tèxte dels documents per de recèrcas mai rapidas",
+   "2002": "Lo tèxte dels PDF e documents ja legits es gardat dins ~/.cache/explorerqt/search. Descochar e aplicar suprimís aqueste cache.",
+   "2003": "Talha maximala (Mo) :",
+   "2004": "Suprimís ara lo tèxte gardat dels documents.",
+   "2005": "Actualizar en rèireplan los dossièrs recercats quand l'ordenador es inactiu",
+   "2006": "Cercar dins aqueste dossièr e sos sosdossièrs",
+   "2007": "Cèrca dins aqueste dossièr e totes sos sosdossièrs, per nom e dins lo tèxte dels documents.",
+   "2008": "Recèrca en cors… %1",
+   "2009": "Dobrir l'&emplaçament del fichièr",
+   "2010": "Lo contengut dels PDF es pas estat recercat : installatz poppler-utils"
+  },
+  "pl": {
+   "1998": "Folder",
+   "1999": "Pole wyszukiwania przeszukuje bieżący folder i wszystkie jego podfoldery, według nazwy i tekstu dokumentów.",
+   "2000": "Szybsze wyszukiwanie",
+   "2001": "Zachowuj tekst dokumentów dla szybszego wyszukiwania",
+   "2002": "Tekst już odczytanych plików PDF i dokumentów jest przechowywany w ~/.cache/explorerqt/search. Odznaczenie i zastosowanie usuwa tę pamięć podręczną.",
+   "2003": "Maksymalny rozmiar (MB):",
+   "2004": "Usuwa teraz zachowany tekst dokumentów.",
+   "2005": "Aktualizuj przeszukane foldery w tle, gdy komputer jest bezczynny",
+   "2006": "Przeszukaj ten folder i jego podfoldery",
+   "2007": "Przeszukuje ten folder i wszystkie jego podfoldery, według nazwy i tekstu dokumentów.",
+   "2008": "Wyszukiwanie… %1",
+   "2009": "Otwórz &lokalizację pliku",
+   "2010": "Nie przeszukano zawartości plików PDF: zainstaluj poppler-utils"
+  },
+  "pt": {
+   "1998": "Pasta",
+   "1999": "A caixa de pesquisa procura na pasta atual e em todas as subpastas, pelo nome e pelo texto dos documentos.",
+   "2000": "Pesquisas mais rápidas",
+   "2001": "Guardar o texto dos documentos para pesquisas mais rápidas",
+   "2002": "O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, essa cache é apagada.",
+   "2003": "Tamanho máximo (MB):",
+   "2004": "Apaga agora o texto guardado dos documentos.",
+   "2005": "Atualizar em segundo plano as pastas pesquisadas quando o computador estiver inativo",
+   "2006": "Pesquisar nesta pasta e nas subpastas",
+   "2007": "Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.",
+   "2008": "A pesquisar… %1",
+   "2009": "Abrir &localização do ficheiro",
+   "2010": "Conteúdo dos PDFs não pesquisado: instale o poppler-utils"
+  },
+  "ro": {
+   "1998": "Folder",
+   "1999": "Caseta de căutare caută în dosarul curent și în toate subdosarele sale, după nume și după textul documentelor.",
+   "2000": "Căutări mai rapide",
+   "2001": "Păstrează textul documentelor pentru căutări mai rapide",
+   "2002": "Textul PDF-urilor și documentelor deja citite este păstrat în ~/.cache/explorerqt/search. Debifarea și aplicarea șterg acest cache.",
+   "2003": "Dimensiune maximă (MB):",
+   "2004": "Șterge acum textul păstrat al documentelor.",
+   "2005": "Actualizează în fundal dosarele căutate când computerul este inactiv",
+   "2006": "Caută în acest dosar și în subdosarele sale",
+   "2007": "Caută în acest dosar și în toate subdosarele sale, după nume și după textul documentelor.",
+   "2008": "Se caută… %1",
+   "2009": "Deschidere &locație fișier",
+   "2010": "Conținutul PDF-urilor nu a fost căutat: instalați poppler-utils"
+  },
+  "ru": {
+   "1998": "Папка",
+   "1999": "Поле поиска ищет в текущей папке и во всех её подпапках — по имени и по тексту документов.",
+   "2000": "Более быстрый поиск",
+   "2001": "Сохранять текст документов для более быстрого поиска",
+   "2002": "Текст уже прочитанных PDF и документов хранится в ~/.cache/explorerqt/search. Если снять флажок и применить, этот кэш будет удалён.",
+   "2003": "Максимальный размер (МБ):",
+   "2004": "Удаляет сохранённый текст документов прямо сейчас.",
+   "2005": "Обновлять папки, в которых выполнялся поиск, в фоновом режиме, когда компьютер простаивает",
+   "2006": "Поиск в этой папке и её подпапках",
+   "2007": "Ищет в этой папке и во всех её подпапках — по имени и по тексту документов.",
+   "2008": "Поиск… %1",
+   "2009": "Открыть &расположение файла",
+   "2010": "Содержимое PDF не просматривалось: установите poppler-utils"
+  },
+  "si": {
+   "1998": "ෆෝල්ඩරය",
+   "1999": "සෙවුම් කොටුව වත්මන් ෆෝල්ඩරය සහ එහි සියලු උප ෆෝල්ඩරවල නමින් සහ ලේඛනවල පෙළින් සොයයි.",
+   "2000": "වේගවත් සෙවීම්",
+   "2001": "වේගවත් සෙවීම් සඳහා ලේඛනවල පෙළ තබා ගන්න",
+   "2002": "දැනටමත් කියවූ PDF සහ ලේඛනවල පෙළ ~/.cache/explorerqt/search හි තබා ගනී. සලකුණ ඉවත් කර යෙදීමෙන් මෙම හැඹිලිය මැකේ.",
+   "2003": "උපරිම ප්‍රමාණය (MB):",
+   "2004": "තබා ගත් ලේඛන පෙළ දැන් මකයි.",
+   "2005": "පරිගණකය අක්‍රිය විට සෙවූ ෆෝල්ඩර පසුබිමේ යාවත්කාලීන කරන්න",
+   "2006": "මෙම ෆෝල්ඩරය සහ එහි උප ෆෝල්ඩරවල සොයන්න",
+   "2007": "මෙම ෆෝල්ඩරය සහ එහි සියලු උප ෆෝල්ඩරවල නමින් සහ ලේඛනවල පෙළින් සොයයි.",
+   "2008": "සොයමින්… %1",
+   "2009": "ගොනු &ස්ථානය විවෘත කරන්න",
+   "2010": "PDF අන්තර්ගතය සොයා නැත: poppler-utils ස්ථාපනය කරන්න"
+  },
+  "sk_SK": {
+   "1998": "Priečinok",
+   "1999": "Pole vyhľadávania prehľadáva aktuálny priečinok a všetky jeho podpriečinky podľa názvu aj textu dokumentov.",
+   "2000": "Rýchlejšie vyhľadávanie",
+   "2001": "Uchovávať text dokumentov pre rýchlejšie vyhľadávanie",
+   "2002": "Text už prečítaných PDF a dokumentov sa uchováva v ~/.cache/explorerqt/search. Zrušením začiarknutia a použitím sa táto vyrovnávacia pamäť odstráni.",
+   "2003": "Maximálna veľkosť (MB):",
+   "2004": "Teraz odstráni uložený text dokumentov.",
+   "2005": "Aktualizovať prehľadávané priečinky na pozadí, keď je počítač nečinný",
+   "2006": "Hľadať v tomto priečinku a jeho podpriečinkoch",
+   "2007": "Hľadá v tomto priečinku a všetkých jeho podpriečinkoch podľa názvu aj textu dokumentov.",
+   "2008": "Vyhľadáva sa… %1",
+   "2009": "Otvoriť &umiestnenie súboru",
+   "2010": "Obsah súborov PDF sa neprehľadal: nainštalujte poppler-utils"
+  },
+  "sl": {
+   "1998": "Mapa",
+   "1999": "Iskalno polje išče v trenutni mapi in vseh njenih podmapah, po imenu in po besedilu dokumentov.",
+   "2000": "Hitrejše iskanje",
+   "2001": "Hrani besedilo dokumentov za hitrejše iskanje",
+   "2002": "Besedilo že prebranih PDF-jev in dokumentov se hrani v ~/.cache/explorerqt/search. Če odstranite kljukico in uveljavite, se ta predpomnilnik izbriše.",
+   "2003": "Največja velikost (MB):",
+   "2004": "Takoj izbriše shranjeno besedilo dokumentov.",
+   "2005": "Posodabljaj preiskane mape v ozadju, ko je računalnik nedejaven",
+   "2006": "Išči v tej mapi in njenih podmapah",
+   "2007": "Išče v tej mapi in vseh njenih podmapah, po imenu in po besedilu dokumentov.",
+   "2008": "Iskanje … %1",
+   "2009": "Odpri &mesto datoteke",
+   "2010": "Vsebina datotek PDF ni bila preiskana: namestite poppler-utils"
+  },
+  "sv": {
+   "1998": "Mapp",
+   "1999": "Sökrutan söker i den aktuella mappen och alla dess undermappar, efter namn och efter dokumentens text.",
+   "2000": "Snabbare sökningar",
+   "2001": "Spara dokumentens text för snabbare sökningar",
+   "2002": "Texten i redan lästa PDF:er och dokument sparas i ~/.cache/explorerqt/search. Om du avmarkerar och verkställer tas cachen bort.",
+   "2003": "Maximal storlek (MB):",
+   "2004": "Tar bort den sparade texten från dokument nu.",
+   "2005": "Uppdatera sökta mappar i bakgrunden när datorn är inaktiv",
+   "2006": "Sök i den här mappen och dess undermappar",
+   "2007": "Söker i den här mappen och alla dess undermappar, efter namn och efter dokumentens text.",
+   "2008": "Söker… %1",
+   "2009": "Öppna filens &plats",
+   "2010": "Innehållet i PDF-filer söktes inte igenom: installera poppler-utils"
+  },
+  "tr": {
+   "1998": "Klasör",
+   "1999": "Arama kutusu geçerli klasörde ve tüm alt klasörlerinde, ada ve belgelerin metnine göre arar.",
+   "2000": "Daha hızlı aramalar",
+   "2001": "Daha hızlı aramalar için belgelerin metnini sakla",
+   "2002": "Daha önce okunan PDF ve belgelerin metni ~/.cache/explorerqt/search içinde saklanır. İşareti kaldırıp uygulamak bu önbelleği siler.",
+   "2003": "En büyük boyut (MB):",
+   "2004": "Belgelerin saklanan metnini şimdi siler.",
+   "2005": "Bilgisayar boştayken aranan klasörleri arka planda güncelle",
+   "2006": "Bu klasörde ve alt klasörlerinde ara",
+   "2007": "Bu klasörde ve tüm alt klasörlerinde, ada ve belgelerin metnine göre arar.",
+   "2008": "Aranıyor… %1",
+   "2009": "Dosya &konumunu aç",
+   "2010": "PDF içeriği aranmadı: poppler-utils paketini yükleyin"
+  },
+  "ug": {
+   "1998": "قىسقۇچ",
+   "1999": "ئىزدەش رامكىسى نۆۋەتتىكى قىسقۇچ ۋە ئۇنىڭ بارلىق تارماق قىسقۇچلىرىدىن ئات ۋە پۈتۈكلەرنىڭ تېكىستى بويىچە ئىزدەيدۇ.",
+   "2000": "تېخىمۇ تېز ئىزدەش",
+   "2001": "تېخىمۇ تېز ئىزدەش ئۈچۈن پۈتۈكلەرنىڭ تېكىستىنى ساقلاش",
+   "2002": "ئوقۇلغان PDF ۋە پۈتۈكلەرنىڭ تېكىستى ~/.cache/explorerqt/search دا ساقلىنىدۇ. بەلگىنى ئېلىۋېتىپ قوللانسا بۇ غەملەك ئۆچۈرۈلىدۇ.",
+   "2003": "ئەڭ چوڭ سىغىم (MB):",
+   "2004": "ساقلانغان پۈتۈك تېكىستىنى ھازىرلا ئۆچۈرىدۇ.",
+   "2005": "كومپيۇتېر بىكار تۇرغاندا ئىزدەلگەن قىسقۇچلارنى ئارقا سۇپىدا يېڭىلاش",
+   "2006": "بۇ قىسقۇچ ۋە تارماق قىسقۇچلىرىدىن ئىزدەش",
+   "2007": "بۇ قىسقۇچ ۋە ئۇنىڭ بارلىق تارماق قىسقۇچلىرىدىن ئات ۋە پۈتۈكلەرنىڭ تېكىستى بويىچە ئىزدەيدۇ.",
+   "2008": "ئىزدەۋاتىدۇ… %1",
+   "2009": "ھۆججەت &ئورنىنى ئاچ",
+   "2010": "PDF مەزمۇنى ئىزدەلمىدى: poppler-utils نى ئورنىتىڭ"
+  },
+  "uk": {
+   "1998": "Папка",
+   "1999": "Поле пошуку шукає в поточній теці та в усіх її підтеках — за назвою і за текстом документів.",
+   "2000": "Швидший пошук",
+   "2001": "Зберігати текст документів для швидшого пошуку",
+   "2002": "Текст уже прочитаних PDF і документів зберігається в ~/.cache/explorerqt/search. Якщо зняти позначку й застосувати, цей кеш буде видалено.",
+   "2003": "Максимальний розмір (МБ):",
+   "2004": "Видаляє збережений текст документів негайно.",
+   "2005": "Оновлювати теки, в яких виконувався пошук, у фоновому режимі, коли комп'ютер простоює",
+   "2006": "Пошук у цій теці та її підтеках",
+   "2007": "Шукає в цій теці та в усіх її підтеках — за назвою і за текстом документів.",
+   "2008": "Пошук… %1",
+   "2009": "Відкрити &розташування файлу",
+   "2010": "Вміст PDF не переглядався: встановіть poppler-utils"
+  },
+  "vi": {
+   "1998": "Thư mục",
+   "1999": "Hộp tìm kiếm tìm trong thư mục hiện tại và mọi thư mục con, theo tên và theo văn bản của tài liệu.",
+   "2000": "Tìm kiếm nhanh hơn",
+   "2001": "Giữ văn bản của tài liệu để tìm kiếm nhanh hơn",
+   "2002": "Văn bản của các tệp PDF và tài liệu đã đọc được giữ trong ~/.cache/explorerqt/search. Bỏ chọn và áp dụng sẽ xóa bộ nhớ đệm này.",
+   "2003": "Kích thước tối đa (MB):",
+   "2004": "Xóa ngay văn bản đã giữ của tài liệu.",
+   "2005": "Cập nhật các thư mục đã tìm trong nền khi máy tính không hoạt động",
+   "2006": "Tìm trong thư mục này và các thư mục con",
+   "2007": "Tìm trong thư mục này và mọi thư mục con, theo tên và theo văn bản của tài liệu.",
+   "2008": "Đang tìm… %1",
+   "2009": "Mở &vị trí tệp",
+   "2010": "Không tìm trong nội dung PDF: hãy cài poppler-utils"
+  },
+  "zh_CN": {
+   "1998": "文件夹",
+   "1999": "搜索框会在当前文件夹及其所有子文件夹中，按名称和文档文本进行搜索。",
+   "2000": "更快的搜索",
+   "2001": "保存文档文本以加快搜索",
+   "2002": "已读取的 PDF 和文档的文本保存在 ~/.cache/explorerqt/search 中。取消勾选并应用会删除此缓存。",
+   "2003": "最大大小(MB):",
+   "2004": "立即删除已保存的文档文本。",
+   "2005": "计算机空闲时在后台更新搜索过的文件夹",
+   "2006": "在此文件夹及其子文件夹中搜索",
+   "2007": "在此文件夹及其所有子文件夹中，按名称和文档文本进行搜索。",
+   "2008": "正在搜索… %1",
+   "2009": "打开文件位置(&L)",
+   "2010": "未搜索 PDF 的内容：请安装 poppler-utils"
+  },
+  "zh_TW": {
+   "1998": "資料夾",
+   "1999": "搜尋方塊會在目前資料夾及其所有子資料夾中，依名稱和文件文字進行搜尋。",
+   "2000": "更快的搜尋",
+   "2001": "保留文件文字以加快搜尋",
+   "2002": "已讀取的 PDF 和文件的文字會保留在 ~/.cache/explorerqt/search 中。取消勾選並套用會刪除此快取。",
+   "2003": "最大大小 (MB):",
+   "2004": "立即刪除已保留的文件文字。",
+   "2005": "電腦閒置時在背景更新搜尋過的資料夾",
+   "2006": "在此資料夾及其子資料夾中搜尋",
+   "2007": "在此資料夾及其所有子資料夾中，依名稱和文件文字進行搜尋。",
+   "2008": "正在搜尋… %1",
+   "2009": "開啟檔案位置(&L)",
+   "2010": "未搜尋 PDF 的內容：請安裝 poppler-utils"
+  }
+ },
+ "meta": {
+  "ar": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "arn": {
+   "confidence": "machine",
+   "notes": "p12 recursive search: kept in English on purpose (as in batches 18 and 20), except the column/menu words the catalogue already had"
+  },
+  "ast": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "bg": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "ca": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "cs": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "cy": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "da": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "de": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "el": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "eo": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "es": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "es_VE": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "et": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "eu": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "fi": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "fil": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "fr": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "ga": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "gl": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "he": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "hi": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "hr": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "hu": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "id": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "ie": {
+   "confidence": "machine",
+   "notes": "p12 recursive search: kept in English on purpose (as in batches 18 and 20), except the column/menu words the catalogue already had"
+  },
+  "is": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "it": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "ja": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "ka": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "kab": {
+   "confidence": "machine",
+   "notes": "p12 recursive search: kept in English on purpose (as in batches 18 and 20), except the column/menu words the catalogue already had"
+  },
+  "kk": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "ko": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "lg": {
+   "confidence": "machine",
+   "notes": "p12 recursive search: kept in English on purpose (as in batches 18 and 20), except the column/menu words the catalogue already had"
+  },
+  "lt": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "lv": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "nb_NO": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "nl": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "oc": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "pl": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "pt": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "ro": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "ru": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "si": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "sk_SK": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "sl": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "sv": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "tr": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "ug": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "uk": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "vi": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "zh_CN": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  },
+  "zh_TW": {
+   "confidence": "machine",
+   "notes": "p12 recursive search (12): 'Folder' column and 'Open file location' copied from the language's existing catalogue entries; the rest machine-translated"
+  }
+ }
+}

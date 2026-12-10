@@ -953,6 +953,7 @@ void arrangeModernFile(Fm::FileMenu* menu, const FileMenuParts& parts, const Fil
         top << menu->openAction();
         // Windows: "Abrir com" for one file only (not for a folder, not for several items)
         if(f.openWith && f.files.size() == 1 && !f.files.front()->isDir()) { decorate(f.openWith, "open-with"); top << f.openWith; }
+        if(parts.openLocation) { decorate(parts.openLocation, "open"); top << parts.openLocation; }   // search results (Explorer: right after Open)
         decorate(parts.newTab, "open-in-new-tab"); decorate(f.newWindow, "open-in-new-window");
         top << parts.newTab << f.newWindow;
         // Windows' "Compartilhar com ▸" is offered for files only; the real destinations here are the classic "Enviar para ▸" ones
@@ -1106,7 +1107,7 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     // Everything libfm/View put in the menu that the classic layout does not name goes to the "extras" group.
     const QSet<QAction*> named{menu->openAction(), menu->openWithMenuAction(), menu->createAction(), menu->cutAction(), menu->copyAction(),
                                menu->pasteAction(), menu->deleteAction(), menu->unTrashAction(), menu->renameAction(), menu->propertiesAction(),
-                               parts.newTab, parts.newWindow, parts.terminal, extractTo, extractHere, compress};
+                               parts.newTab, parts.newWindow, parts.terminal, parts.openLocation, extractTo, extractHere, compress};
     QList<QAction*> extras;
     for(QAction* a : menu->actions())
         if(!a->isSeparator() && !named.contains(a)) extras << a;
@@ -1242,7 +1243,7 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     QAction* openWith = sameMime ? menu->openWithMenuAction() : nullptr;
     if(!sameMime && menu->openWithMenuAction()) menu->openWithMenuAction()->setVisible(false);
     const bool archiveSlot = extractTo || extractHere;
-    QList<QAction*> top{menu->openAction(), parts.newTab, newWindow, pin, editor, terminal};
+    QList<QAction*> top{menu->openAction(), parts.openLocation, parts.newTab, newWindow, pin, editor, terminal};
     if(!archiveSlot && !allImages) top << openWith;
     QList<QList<QAction*>> groups{top};
     if(archiveSlot) groups << QList<QAction*>{extractTo, extractHere, openWith};

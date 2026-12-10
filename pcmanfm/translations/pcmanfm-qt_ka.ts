@@ -1553,14 +1553,6 @@ They might be useful if those folders are created again.</source>
         <translation>ეს საქაღალდე</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>ამ საქაღალდეში ფაილების გაფილტვრა</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>ლოკალური ფილტრი სახელით ამ საქაღალდეში. რეკურსიული ძიებისთვის გამოიყენეთ „ფაილების პოვნა“ დამატებით მენიუში.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>ახალი</translation>
     </message>
@@ -3776,10 +3768,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>როგორ ვიძიოთ</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>ზოლში არსებული ველი ფილტრავს მხოლოდ სახელით მიმდინარე საქაღალდეში. ცალკე ძიებისთვის გამოიყენეთ „ფაილების პოვნა“ (Ctrl+F).</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

@@ -1553,14 +1553,6 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <translation>see kaust</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtreeri selle kausta faile</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Kohalik filtreerimine nime järgi selles kaustas. Rekursiivseks otsinguks kasutage täpsema menüü käsku Otsi faile.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Uus</translation>
     </message>
@@ -3775,10 +3767,6 @@ Järjesta kirjeid ümber, lisa kirjeid ja alamkirjeid oma käskudega, ekspordi j
     <message>
         <source>Como pesquisar</source>
         <translation>Otsimise viis</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Riba väli filtreerib nime järgi ainult praeguses kaustas. Eraldi otsinguks kasutage käsku Otsi faile (Ctrl+F).</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

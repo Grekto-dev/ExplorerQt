@@ -1554,14 +1554,6 @@ Ak ich odstránite, nebudú sa dať použiť pri znovuvytvorení priečinkov.</t
         <translation>tento priečinok</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrovať súbory v tomto priečinku</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Lokálny filter podľa názvu v tomto priečinku. Na rekurzívne hľadanie použite Hľadať súbory v rozšírenej ponuke.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nový</translation>
     </message>
@@ -3780,10 +3772,6 @@ Zmeňte poradie, pridajte položky a podpoložky s vlastnými príkazmi, exportu
     <message>
         <source>Como pesquisar</source>
         <translation>Ako hľadať</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Pole na paneli filtruje podľa názvu iba v aktuálnom priečinku. Na samostatné hľadanie použite Hľadať súbory (Ctrl+F).</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

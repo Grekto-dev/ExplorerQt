@@ -1427,10 +1427,6 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
         <translation>akaram-a</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Sizdeg ifuyla deg ukaram-a</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Amaynut</translation>
     </message>

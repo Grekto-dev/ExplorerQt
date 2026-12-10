@@ -1553,14 +1553,6 @@ Det kan vara bra att behålla dom om mapparna återskapas.</translation>
         <translation>den här mappen</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrera filer i den här mappen</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Lokalt filter efter namn i den här mappen. För en rekursiv sökning använder du Sök filer i den avancerade menyn.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Ny</translation>
     </message>
@@ -3776,10 +3768,6 @@ Ordna om, lägg till poster och underposter med egna kommandon, exportera och im
     <message>
         <source>Como pesquisar</source>
         <translation>Hur man söker</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Rutan i fältet filtrerar efter namn endast i den aktuella mappen. Använd Sök filer (Ctrl+F) för en separat sökning.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

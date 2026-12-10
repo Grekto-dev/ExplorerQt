@@ -1544,14 +1544,6 @@ They might be useful if those folders are created again.</source>
         <translation>šī mape</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrēt failus šajā mapē</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Lokāls filtrs pēc nosaukuma šajā mapē. Rekursīvai meklēšanai izmantojiet «Atrast failus» papildu izvēlnē.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Jauns</translation>
     </message>
@@ -3761,10 +3753,6 @@ Pārkārtojiet, pievienojiet ierakstus un apakšierakstus ar savām komandām, e
     <message>
         <source>Como pesquisar</source>
         <translation>Kā meklēt</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Lodziņš joslā filtrē tikai pēc nosaukuma pašreizējā mapē. Atsevišķai meklēšanai izmantojiet «Atrast failus» (Ctrl+F).</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

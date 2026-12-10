@@ -1554,14 +1554,6 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <translation>folder ini</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filter berkas di folder ini</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Filter lokal menurut nama di folder ini. Untuk pencarian rekursif, gunakan Cari berkas di menu lanjutan.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Baru</translation>
     </message>
@@ -3773,10 +3765,6 @@ Urutkan ulang, tambahkan entri dan subentri dengan perintah Anda sendiri, ekspor
     <message>
         <source>Como pesquisar</source>
         <translation>Cara mencari</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Kotak di bilah hanya memfilter menurut nama di folder saat ini. Gunakan Cari Berkas (Ctrl+F) untuk pencarian terpisah.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

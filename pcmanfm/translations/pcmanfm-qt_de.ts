@@ -1555,14 +1555,6 @@ Sie könnten nützlich sein, wenn diese Ordner erneut erstellt werden.</translat
         <translation>diesem Ordner</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Dateien in diesem Ordner filtern</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Lokaler Filter nach Name in diesem Ordner. Für eine rekursive Suche verwenden Sie „Dateien suchen“ im erweiterten Menü.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Neu</translation>
     </message>
@@ -3780,10 +3772,6 @@ Einträge und Untereinträge mit eigenen Befehlen neu anordnen und hinzufügen, 
     <message>
         <source>Como pesquisar</source>
         <translation>Suchverhalten</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Das Feld in der Leiste filtert nur nach Name im aktuellen Ordner. Verwenden Sie „Dateien suchen“ (Strg+F) für eine separate Suche.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

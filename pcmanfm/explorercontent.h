@@ -193,6 +193,7 @@ void explorerKeepDetailsOrder(QTreeView* tree);
 void explorerApplyContentTheme(QAbstractItemView* view, bool dark);
 
 // Proxy used by every TabPage: Explorer texts for the Type/Size/Date columns and header labels.
+class ExplorerSearchModel;
 class ExplorerFolderProxy : public Fm::ProxyFolderModel {
     Q_OBJECT
 public:
@@ -212,11 +213,25 @@ public:
     // Sorting by "Local Original" follows the text, by "Data de Exclusão" the date. The source model decides: setSourceModel() looks at its folder.
     void setSourceModel(QAbstractItemModel* model) override;
     bool isTrashRoot() const { return trashRoot_; }
+    // p12 (recursive search): the source is an ExplorerSearchModel. ColumnFileOwner is "Pasta" (the folder of the result), the default order
+    // is the relevance (kRelevanceColumn, a column the view never shows), rows the search reported gone are filtered out.
+    static constexpr int kRelevanceColumn = 7;   // Fm::FolderModel::ColumnFileGroup
+    bool isSearch() const { return search_ != nullptr; }
+    void refreshSearchFilter() { invalidateRowsFilter(); }
     ExplorerTrashOrigins* trashOrigins() const { return origins_; }
 protected:
     bool lessThan(const QModelIndex& left, const QModelIndex& right) const override;
+    bool filterAcceptsRow(int sourceRow, const QModelIndex& sourceParent) const override;
+public:
+    // Fm::FolderModel answers the same flags for every row; asked here without mapToSource and with Qt::ItemNeverHasChildren (a flat list):
+    // QTreeView's full relayout, which follows every insertion of rows, asks flags() and hasChildren() of EVERY row. Measured (search, 97 600
+    // results, one core): flags + hasChildren were 59 % of that relayout, the relayout 57 % of the GUI thread's CPU.
+    Qt::ItemFlags flags(const QModelIndex& index) const override;
+private:
+    bool folderModelSource_ = false;
 private:
     void onOriginsChanged();
+    ExplorerSearchModel* search_ = nullptr;
     ExplorerTrashOrigins* origins_ = nullptr;
     bool trashRoot_ = false;
     const QString& typeTextOfInfo(const Fm::FileInfo& info) const;

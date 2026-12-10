@@ -1595,14 +1595,6 @@ They might be useful if those folders are created again.</source>
         <translation>тази папка</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Филтриране на файловете в тази папка</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Локално филтриране по име в тази папка. За рекурсивно търсене използвайте „Намиране на файлове“ в разширеното меню.</translation>
-    </message>
-    <message>
         <source>Recortar</source>
         <translation>Изрязване</translation>
     </message>
@@ -3773,10 +3765,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>Как да се търси</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Полето в лентата филтрира по име само в текущата папка. Използвайте „Намиране на файлове“ (Ctrl+F) за отделно търсене.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

@@ -35,6 +35,13 @@ ExplorerFsKind explorerFsKindOfMagic(qint64 fsMagic, const QByteArray& fsTypeNam
 // The same decision from the TEXT of /proc/self/mountinfo and a path (no system call: usable on the GUI thread)
 ExplorerFsKind explorerFsKindOfPath(const QByteArray& absolutePath, const QByteArray& mountInfoText);
 
+// The same decision for an open file descriptor (fstatfs; FUSE asks the mount table whether it is fuseblk)
+ExplorerFsKind explorerFsKindOfFd(int fd);
+
+// Background threads of the app lower their own priority with this (CPU nice of the calling thread + its I/O class)
+enum class ExplorerIoClass { BestEffortLowest, Idle };
+void explorerLowerThreadPriority(int nice, ExplorerIoClass io);
+
 // Synchronous walk of one folder (the worker's body; tests call it directly). Fills `progress` as it goes.
 ExplorerFolderSizeOutcome explorerFolderSizeWalk(const QByteArray& path, ExplorerFolderSizeProgress& progress);
 

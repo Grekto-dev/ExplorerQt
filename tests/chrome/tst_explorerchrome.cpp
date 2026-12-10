@@ -1356,12 +1356,12 @@ private Q_SLOTS:
                 {QStringLiteral("Inverter seleção"), QStringLiteral("invert-selection")}, {QStringLiteral("Propriedades"), QStringLiteral("properties")},
                 {QStringLiteral("Opções"), QStringLiteral("settings")}};
     }
-    void searchBoxSaysPesquisarEmAndStaysALocalFilter() {
+    void searchBoxSaysPesquisarEmAndSearchesSubfolders() {
         auto w = open(lightPalette());
         auto* s = w->findChild<QLineEdit*>(QStringLiteral("explorerSearch"));
         QVERIFY(s);
         QVERIFY2(s->placeholderText().startsWith(QStringLiteral("Pesquisar em ")), qPrintable(s->placeholderText()));
-        QVERIFY(s->toolTip().contains(QStringLiteral("Filtro local")));
+        QVERIFY2(s->toolTip().contains(QStringLiteral("todas as subpastas")), qPrintable(s->toolTip()));   // p12: recursive search (docs/fidelity/search.md)
         QVERIFY2(s->placeholderText().endsWith(w->currentPage()->title()), qPrintable(s->placeholderText()));   // "Pesquisar em <pasta>"
         QCOMPARE(s->height(), 32);
         const QPoint p = s->mapTo(w.get(), QPoint(4, 16));

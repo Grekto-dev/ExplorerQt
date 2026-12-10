@@ -1567,14 +1567,6 @@ Elas podem ser úteis se essas pastas forem criadas novamente.</translation>
         <translation>esta pasta</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrar ficheiros nesta pasta</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Filtro local por nome nesta pasta. Para uma pesquisa recursiva, utilize Procurar ficheiros no menu avançado.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Novo</translation>
     </message>
@@ -3790,10 +3782,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>Como pesquisar</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>A caixa da barra filtra por nome apenas na pasta atual. Utilize Localizar Ficheiros (Ctrl+F) para uma pesquisa separada.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

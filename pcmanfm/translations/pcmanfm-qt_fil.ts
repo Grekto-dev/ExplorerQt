@@ -1544,14 +1544,6 @@ They might be useful if those folders are created again.</source>
         <translation>folder na ito</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>I-filter ang mga file sa folder na ito</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Lokal na filter ayon sa pangalan sa folder na ito. Para sa recursive na paghahanap, gamitin ang Maghanap ng mga file sa advanced na menu.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Bago</translation>
     </message>
@@ -3749,10 +3741,6 @@ Muling ayusin, magdagdag ng mga entry at subentry gamit ang sarili mong mga comm
     <message>
         <source>Como pesquisar</source>
         <translation>Paano maghanap</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Ang kahon sa bar ay nagsasala ayon sa pangalan sa kasalukuyang folder lang. Gamitin ang Maghanap ng mga File (Ctrl+F) para sa hiwalay na paghahanap.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

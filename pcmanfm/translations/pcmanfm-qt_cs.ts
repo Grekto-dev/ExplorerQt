@@ -1553,14 +1553,6 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
         <translation>tato složka</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrovat soubory v této složce</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Místní filtr podle názvu v této složce. Pro rekurzivní hledání použijte Najít soubory v rozšířené nabídce.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nový</translation>
     </message>
@@ -3780,10 +3772,6 @@ Změna pořadí, přidání položek a podpoložek s vlastními příkazy, expor
     <message>
         <source>Como pesquisar</source>
         <translation>Jak hledat</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Pole v panelu filtruje podle názvu pouze v aktuální složce. Pro samostatné hledání použijte Najít soubory (Ctrl+F).</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>
