@@ -6,6 +6,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-10
+
+Patch release: the tip of a folder shows its size, counted in the background, and Send to > Compressed folder works without an archiver program. The [release notes](docs/RELEASE_NOTES_0.3.2.md) list what is known not to work.
+
+### Added
+
+- **Folder size in the item tip.** Resting the pointer on a folder now always shows a `Size:` line in its tip (under `Date created`). It reads `Size: calculating…`, then a growing partial sum such as `Size: 1.20 MB (calculating…)`, and ends with the total; the tip is updated in place, at most four times a second. Before, the line appeared only when the whole folder could be added up within 70 ms.
+  - The count runs on one background thread at the lowest priority (nice 19, idle I/O class) and stops when the pointer leaves the item. It adds the apparent size of the files (the size the Windows "Size" line shows), counts a hard-linked file once, does not follow symbolic links and does not enter other file systems.
+  - No size line, nothing counted: network and FUSE mounts (SMB/CIFS, NFS, sshfs, rclone, gvfs...; local NTFS/exFAT disks mounted through `fuseblk` are counted), pseudo file systems, the Recycle Bin, Network and the other virtual places.
+  - The last 256 totals are kept in memory: a folder hovered again shows its total at once. That total is trusted for 60 s when the folder itself did not change; otherwise it is shown with "(calculating…)" while the folder is counted again.
+  - Measured (Debug build, warm disk cache, this project's test suite): about 130-195 ms of CPU time per 100 000 files on the background thread; the count stops 28 µs-1.2 ms after it is cancelled; during a count of 200 000 files a 16 ms timer of the interface thread never had more than 20.2 ms between two ticks.
+
+### Fixed
+
+- **Send to > Compressed folder did nothing without an archiver program.** It called the archiver chosen in Preferences (`file-roller` by default), which the package does not depend on (it recommends `zip`); without it the row did nothing and showed no message. Found in 0.3.1 on a clean Ubuntu 24.04; the same code is in 0.3.0 and 0.2.5, which were not run; earlier versions not checked. Send to > Compressed folder (classic and Windows 11 style context menus, navigation pane), Compress to… > ZIP file and the command bar's Compress to ZIP file now share one implementation that makes the archive with the system `zip` tool (no shell, no archiver), as `<first item>.zip` beside the items, then selects it and opens its name editor. A taken name gives `<name> (2).zip`, `<name> (3).zip`...: nothing is replaced, and the command bar no longer refuses with an error. When `zip` is missing, a message asks the user to install the `zip` package and nothing is created.
+- **The archiver chosen in Preferences is used only by Compress to… > More options…** and by libfm's own Compress entry for items that are not local; both appear only when that archiver is installed, and a message says so if it is gone when the entry is clicked.
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.3.2.md](docs/RELEASE_NOTES_0.3.2.md#known-limitations).
+
 ## [0.3.1] - 2026-12-09
 
 Patch release: context menus open at once, and the classic context menu no longer reads every mount at each right click. The [release notes](docs/RELEASE_NOTES_0.3.1.md) list what is known not to work.
