@@ -40,7 +40,9 @@ QString explorerContentStyleSheet(bool dark) {
     return QStringLiteral("QAbstractItemView[explorerContent=\"true\"] { background:%1; border:0; outline:0; }\n"
                           "QAbstractItemView[explorerContent=\"true\"] QHeaderView { background:%1; border:0; }\n"
                           "QAbstractItemView[explorerContent=\"true\"] QLineEdit, QAbstractItemView[explorerContent=\"true\"] QTextEdit "
-                          "{ background:%4; color:%2; border:1px solid %3; border-radius:0; padding:0 0 0 1px; selection-background-color:#0078d4; selection-color:#ffffff; }\n")
+                          "{ background:%4; color:%2; border:1px solid %3; border-radius:0; padding:0 0 0 1px; selection-background-color:#0078d4; selection-color:#ffffff; }\n"
+                          // p12, owner's recording (icon modes): 1 px of room above/below the lines, ~2 px beside them (EditorFilter::fitIconEditor)
+                          "QAbstractItemView[explorerContent=\"true\"] QTextEdit { padding:1px 2px; }\n")
                .arg(t.background.name(QColor::HexRgb), t.text.name(QColor::HexRgb), t.editorBorder.name(QColor::HexRgb),
                     editorBackground)
         + explorerScrollBarStyleSheet(dark);

@@ -23,8 +23,17 @@
 #include <QHash>
 #include <QSet>
 #include <algorithm>
+#include <cmath>
 #include <vector>
 #include <QItemSelectionModel>
+#include <QListView>
+#include <QMouseEvent>
+#include <QScrollBar>
+#include <QStyle>
+#include <QStyleHints>
+#include <QTextDocument>
+#include <libfm-qt6/folderitemdelegate.h>
+#include "explorercontent.h"
 #include <QAction>
 #include <QApplication>
 #include <QDateTime>
@@ -1053,9 +1062,10 @@ EditorFilter::EditorFilter(Fm::FolderView* view, QWidget* editor) : QObject(edit
     fullWidth_ = editor->width();
     fullHeight_ = editor->height();
     fullTop_ = editor->y();
+    if(auto* te = qobject_cast<QTextEdit*>(editor)) te->document()->setDocumentMargin(0);   // the box's own padding (style sheet) is the margin
     fitWidth();
     if(auto* le = qobject_cast<QLineEdit*>(editor)) connect(le, &QLineEdit::textChanged, this, [this] { sanitize(); fitWidth(); });
-    else if(auto* te = qobject_cast<QTextEdit*>(editor)) connect(te, &QTextEdit::textChanged, this, [this] { sanitize(); });
+    else if(auto* te = qobject_cast<QTextEdit*>(editor)) connect(te, &QTextEdit::textChanged, this, [this] { sanitize(); fitWidth(); });
 }
 
 void EditorFilter::attach(Fm::FolderView* view, QObject* candidate) {
@@ -1083,7 +1093,11 @@ void EditorFilter::fitWidth() {
     // INFERRED: the text plus ~34 px (4 px at the start, room to type at the end), never narrower than 96 px and never wider than the space the list
     // gave it; 20 px high (more when the font is taller), centred in the row.
     auto* le = qobject_cast<QLineEdit*>(editor_.data());
-    if(!le || fullWidth_ <= 0 || fullHeight_ <= 0 || le->parentWidget() == nullptr) return;
+    if(!le) {
+        fitIconEditor();
+        return;
+    }
+    if(fullWidth_ <= 0 || fullHeight_ <= 0 || le->parentWidget() == nullptr) return;
     const QFontMetrics fm(le->font());
     const int want = qMin(fullWidth_, qMax(96, fm.horizontalAdvance(le->text()) + 34));
     const int high = qMin(fullHeight_, qMax(20, fm.height() + 4));
@@ -1092,6 +1106,45 @@ void EditorFilter::fitWidth() {
     fitting_ = true;
     le->setGeometry(target);
     fitting_ = false;
+}
+
+void EditorFilter::fitIconEditor() {
+    // Owner's recording (Windows 11, Large icons, 125 % scale, dark): the editor of a long name is a box as wide as the item plate (131 px =
+    // 105 px at 100 %) with a 1 px border, 1 px of room above/below the text, the text lines exactly where the label's lines were, and as many
+    // 20 px lines as the WHOLE name needs (5 for a 68-character hash), drawn over the item below; the grid does not move. libfm gives its
+    // QTextEdit the cell's room under the icon, so the end of a long name was cut. Here: the plate's x/width, the label's top, the document's
+    // height (wrapped like the label: word boundary, else anywhere; one line for a short name) and never past the bottom of the
+    // visible list (CHOICE, not measured: the rest scrolls inside the box). Runs on open, on every text change and when the list places it again.
+    auto* te = qobject_cast<QTextEdit*>(editor_.data());
+    auto* list = view_ ? qobject_cast<QListView*>(view_->childView()) : nullptr;
+    if(!te || !list || list->viewMode() != QListView::IconMode || !index_.isValid() || te->parentWidget() != list->viewport()) return;
+    QSize margins(3, 3);
+    if(const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName))) margins = d->getMargins();
+    const QRect plate = PCManFM::explorerCellPlateRect(list, index_);
+    if(!plate.isValid()) return;
+    const int labelTop = list->visualRect(index_).top() + margins.height() + list->iconSize().height() + 2;   // libfm's drawText: below the icon, +2
+    // border + padding of the style sheet; from the contents margins, not the viewport (inside a Resize the viewport still has the old size)
+    const QRect inner = te->contentsRect();
+    const int chromeW = te->width() - inner.width(), chromeH = te->height() - inner.height();
+    const int innerW = qMax(1, plate.width() - chromeW);
+    QTextDocument* doc = te->document();
+    if(!qFuzzyCompare(doc->textWidth(), qreal(innerW))) doc->setTextWidth(innerW);   // what QTextEdit does itself once the width is set
+    const int textH = int(std::ceil(doc->size().height()));
+    const int top = labelTop - 2;   // 1 px border + 1 px padding above the first line
+    int high = textH + chromeH;   // exactly the lines of the name (owner: one line for "Nova pasta", not the label area of the cell)
+    const int room = list->viewport()->height() - top;
+    const int oneLine = QFontMetrics(te->font()).lineSpacing() + chromeH;
+    const bool capped = high > room && room >= oneLine;
+    if(capped) high = room;
+    const QRect target(plate.left(), top, plate.width(), high);
+    if(te->geometry() != target) {
+        fitting_ = true;
+        te->setGeometry(target);
+        fitting_ = false;
+    }
+    te->raise();
+    if(capped) te->ensureCursorVisible();
+    else if(te->verticalScrollBar()->value() != 0) te->verticalScrollBar()->setValue(0);
 }
 
 void EditorFilter::refuse() {
@@ -1255,6 +1308,115 @@ bool EditorFilter::eventFilter(QObject* watched, QEvent* event) {
     default: break;
     }
     return QObject::eventFilter(watched, event);
+}
+
+// ================================================================== slow click
+namespace {
+class SlowClickState : public QObject {
+public:
+    explicit SlowClickState(QAbstractItemView* child) : QObject(child) {
+        timer.setSingleShot(true);
+    }
+    QTimer timer;                  // runs only from an eligible click to the end of the double-click interval
+    QPersistentModelIndex armed;   // the item of the eligible press / click
+    QPoint pressPos;
+    bool pressed = false;
+};
+
+SlowClickState* slowClickStateOf(QAbstractItemView* child, bool create) {
+    auto* s = dynamic_cast<SlowClickState*>(child->property("explorerSlowClick").value<QObject*>());
+    if(!s && create) {
+        s = new SlowClickState(child);
+        child->setProperty("explorerSlowClick", QVariant::fromValue<QObject*>(s));
+    }
+    return s;
+}
+
+// `index` is the only selected item (one row) and the current one. Walks the selection ranges and stops at the first that is not that row, so a
+// large selection costs one or two ranges.
+bool onlySelectedAndCurrent(QAbstractItemView* child, const QModelIndex& index) {
+    QItemSelectionModel* sm = child->selectionModel();
+    if(!sm || !index.isValid() || child->currentIndex().siblingAtColumn(0) != index.siblingAtColumn(0) || !sm->isSelected(index.siblingAtColumn(0))) return false;
+    const QItemSelection sel = sm->selection();
+    for(const QItemSelectionRange& r : sel) {
+        if(r.top() != index.row() || r.bottom() != index.row() || r.parent() != index.parent()) return false;
+    }
+    return !sel.isEmpty();
+}
+}
+
+bool slowClickOnLabel(QAbstractItemView* child, const QModelIndex& index, const QPoint& pos) {
+    if(!child || !index.isValid()) return false;
+    if(auto* list = qobject_cast<QListView*>(child); list && list->viewMode() == QListView::IconMode) {
+        QSize margins(3, 3);
+        if(const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName))) margins = d->getMargins();
+        const int labelTop = list->visualRect(index).top() + margins.height() + list->iconSize().height() + 2;
+        return PCManFM::explorerCellPlateRect(list, index).contains(pos) && pos.y() >= labelTop;
+    }
+    // list / small icons / details: the name cell, past the icon (and the 2 + 4 px around it)
+    const QRect cell = child->visualRect(index.siblingAtColumn(0));
+    if(!cell.contains(pos)) return false;
+    const int iconEnd = child->iconSize().width() + 6;
+    return child->layoutDirection() == Qt::RightToLeft ? pos.x() <= cell.right() - iconEnd : pos.x() >= cell.left() + iconEnd;
+}
+
+void trackSlowClick(Fm::FolderView* view, QAbstractItemView* child, QEvent* event) {
+    if(!view || !child) return;
+    const QEvent::Type type = event->type();
+    if(type != QEvent::MouseButtonPress && type != QEvent::MouseButtonRelease && type != QEvent::MouseButtonDblClick && type != QEvent::MouseMove) return;
+    auto* me = static_cast<QMouseEvent*>(event);
+    if(type == QEvent::MouseMove && me->buttons() == Qt::NoButton) return;   // hover: nothing to do, no lookup
+    SlowClickState* s = slowClickStateOf(child, type == QEvent::MouseButtonPress);
+    if(!s) return;
+    const QPoint pos = me->position().toPoint();
+    switch(type) {
+    case QEvent::MouseButtonPress: {
+        s->timer.stop();   // any new press (a second click, another item) ends a pending slow click
+        s->pressed = false;
+        s->armed = QPersistentModelIndex();
+        if(me->button() != Qt::LeftButton || me->modifiers() != Qt::NoModifier) return;
+        // the list has the focus (not an open editor, not another pane) in the active window: a click that activates the window does not rename
+        if(!child->window()->isActiveWindow() || !child->hasFocus()) return;
+        if(child->style()->styleHint(QStyle::SH_ItemView_ActivateItemOnSingleClick, nullptr, child)) return;   // single-click activation opens it
+        const QModelIndex hit = PCManFM::explorerItemAt(child, pos).siblingAtColumn(0);
+        if(!hit.isValid() || !onlySelectedAndCurrent(child, hit) || !slowClickOnLabel(child, hit, pos)) return;
+        if(!(hit.flags() & Qt::ItemIsEditable)) return;
+        s->armed = hit;
+        s->pressPos = pos;
+        s->pressed = true;
+        return;
+    }
+    case QEvent::MouseMove:
+        if(s->pressed && (pos - s->pressPos).manhattanLength() >= QApplication::startDragDistance()) {   // a drag, not a click
+            s->pressed = false;
+            s->armed = QPersistentModelIndex();
+        }
+        return;
+    case QEvent::MouseButtonDblClick:
+        s->timer.stop();   // a double click opens the item (libfm), never renames it
+        s->pressed = false;
+        s->armed = QPersistentModelIndex();
+        return;
+    case QEvent::MouseButtonRelease: {
+        if(!s->pressed || me->button() != Qt::LeftButton) return;
+        s->pressed = false;
+        if(!s->armed.isValid() || PCManFM::explorerItemAt(child, pos).siblingAtColumn(0) != QModelIndex(s->armed)) { s->armed = QPersistentModelIndex(); return; }
+        QPointer<Fm::FolderView> v(view);
+        QPointer<QAbstractItemView> c(child);
+        s->timer.disconnect();
+        QObject::connect(&s->timer, &QTimer::timeout, s, [v, c, s] {
+            const QModelIndex idx = s->armed;
+            s->armed = QPersistentModelIndex();
+            if(!v || !c || !idx.isValid() || !c->hasFocus()) return;   // an editor (or another widget) took the focus meanwhile
+            if(!c->window()->isActiveWindow() || !onlySelectedAndCurrent(c, idx)) return;   // the selection or the focus moved meanwhile
+            c->scrollTo(idx);
+            c->edit(idx);   // the same editor as F2 / Rename (EditorFilter is attached by View)
+        });
+        s->timer.start(QGuiApplication::styleHints()->mouseDoubleClickInterval());
+        return;
+    }
+    default: return;
+    }
 }
 
 // ================================================================== entry points

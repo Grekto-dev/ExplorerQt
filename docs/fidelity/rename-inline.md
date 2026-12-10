@@ -62,7 +62,8 @@ with the default name; only opens the editor when the folder is the one displaye
 - Extension box: 554×169 px against 544×148 measured (the L1 engine's `Shell` profile has 21 px more padding; the engine is not editable in this
   batch). `Renomear Arquivo`: 339×195 against 352×191 (the Selawik font is wider than Segoe UI and the text wraps to 3 lines as in Windows).
 - Merging folders: only one thumbnail (see §1).
-- The list's editor in icon mode (`QTextEdit`) keeps the list's geometry (the text width only applies to the row modes).
+- The list's editor in icon mode (`QTextEdit`): since the 0.3.2 cycle it takes the plate's width and the whole name's height, over the rows
+  below (`icon-label-expand.md` §4). Slow click: added in the same cycle (it was listed above but did not exist).
 - The 1st button's focus ring always appears (L1 gap).
 
 ## 6. Verification

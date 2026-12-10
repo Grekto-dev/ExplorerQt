@@ -62,10 +62,46 @@ MEASURED on the same fixture (names with and without spaces, long extension, no 
 | Keyboard navigation (End key) | Explorer showed the item tip next to the focused item with no pointer movement; the app does not do it | INFERRED / CHOICE: not reproduced |
 | Tip delay in the app | Qt's 700 ms stays (decided by the viewport style, outside this wave, see `hover-states.md`) | CHOICE |
 
-## 4. Rename editor (F2)
+## 4. Rename editor (F2, Rename, slow click)
 
 MEASURED: with the item selected, F2 opens an editor that shows the whole name wrapped on as many lines as it needs, the base
-name selected (blue selection). It replaces the label. This already exists in the app (`rename-inline.md`); nothing changes.
+name selected (blue selection). It replaces the label.
+
+Owner's screen recording (0.3.2 cycle, Windows 11, Large icons, dark theme, 125 % scale; kept outside the repository): the long
+name that "expands over the row below" in it is this editor, not a selection state. Timeline: right click at t = 2.9 s, the
+pointer on **Renomear** (Rename), the editor from t = 4.0 s to 7.5 s on a 68-character hash name; a second item is selected at
+t = 7.7 s (its label stays cut); a second right click at t = 10.4 s, **Renomear** again, the editor on that item's copy from
+t = 11.4 s to 14.0 s (six lines). Both editors were opened from the menu: the recording has no slow click. Measured on the
+1920x1020 recording (logical px = recording px / 1.25):
+
+| Property | Windows (recording px) | Logical px | App |
+|---|---|---|---|
+| Box width | 131 (x 1047..1177), the plate's own width (the selected plate at t = 3.0 s spans x 1047..1176) | 105 (Large) | the plate's width in every icon mode (`explorerCellPlateRect`), so Medium (74 px) and Extra large follow the plate measured in `hover-states.md` |
+| Border | 1 px `#ffffff` (dark) | 1 | unchanged: 1 px `#000` light / `#fff` dark (`rename-inline.md`) |
+| Fill | `#211e22`..`#202020` (dark) | | unchanged theme fill (`#212121` dark / `#fff` light) |
+| Room around the lines | 1 px above and below, about 3 px beside | 1 / 2 | QSS `padding: 1px 2px` on the icon-mode `QTextEdit`, document margin 0 |
+| Line pitch | 20 | 16 | the label's line spacing (same font) |
+| Height | 104 for 5 lines (498..601), 124 for 6 (498..621): 2 + 20 x lines + 2 | 2 + 16 x lines + 2 | 2 + lines x 16 (the label's pitch: font line spacing, leading 0) + 2: exactly the lines of the name, one line (20 px) for `Nova pasta`. Before, libfm's box filled the label area of the cell (57 px for one line in Large icons; owner's photo of 0.3.2) |
+| Position | first line where the label's first line was (ink from y 505 in both frames) | | top = label top - 2 (border + padding), x = plate x |
+| Over the row below | yes, the grid does not move | | yes: a child of the viewport raised above it, the grid untouched |
+| Selection | base name, `.png` outside | | unchanged (libfm: base name for files, whole name for folders, whole name for dotfiles) |
+| Text alignment | centred lines (the last, short line is centred) | | centred (libfm) |
+
+The app's `EditorFilter::fitIconEditor` (`pcmanfm/explorerrenameprompts.cpp`) places libfm's `QTextEdit` there on open (F2, Rename,
+slow click, and New > Folder / file, which opens the editor right after creating the item), on every text change (it grows and shrinks while typing) and whenever the list places it again (scroll, resize). CHOICE (not measured): the
+box never runs past the bottom of the visible list; a name that does not fit there scrolls inside the box (the caret is kept
+visible). Small icons, List and Details keep their one-line editor (`rename-inline.md`); not re-measured in this cycle.
+
+**Slow click** (Windows behaviour, not in the recording): a single left click, without modifiers and without dragging, on the
+LABEL of the item that is already the only selected one and the current one opens the same editor once the double-click interval
+has passed with no second click. A double click still opens the item; a click on the icon, on one of several selected items, or the
+click that activates the window does not rename. The single-click activation option turns it off. `ExplorerRename::trackSlowClick`
+(fed by `View::eventFilter` before the plate routing); its single-shot timer only runs from such a click to the end of the
+double-click interval.
+
+Before and after the editor, while the item is only selected (with or without focus) or hovered, the label stays cut, as in
+section 1 (`selectingOrHoveringACutLabelDoesNotGrowIt`). Tests: `tests/content/tst_renameeditor.cpp` (DPR 1 / 1.5 / 2, light and
+dark, Extra large / Large / Medium).
 
 ## 5. What the app does (this wave)
 

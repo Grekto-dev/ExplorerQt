@@ -30,6 +30,7 @@
 
 class ExplorerMessageBox;
 class QAbstractItemView;
+class QEvent;
 class QLineEdit;
 class QTextEdit;
 namespace Fm {
@@ -171,6 +172,7 @@ private:
     void sanitize();
     void refuse();
     void fitWidth();                      // Windows' editor is as wide as its text (96 px for "Nova pasta"), not as the column
+    void fitIconEditor();                 // icon modes: as wide as the plate, as tall as the whole name, over the rows below
     QPointer<Fm::FolderView> view_;
     QPointer<QWidget> editor_;
     QPersistentModelIndex index_;
@@ -179,6 +181,15 @@ private:
     bool fitting_ = false;
     bool busy_ = false, sanitizing_ = false, closing_ = false;   // closing_: the editor is on its way out (Esc / our own close): no commit
 };
+
+// ---- slow click -------------------------------------------------------------------------------------------------------------------------------
+// Windows: a single click on the LABEL of the item that is already the only selected one and the current one (window active, no modifier, no
+// drag) opens the rename editor once the double-click interval has passed without a second click (a double click still opens the item).
+// View feeds the viewport's mouse events here (before its own plate routing re-sends them); the state lives in a small object parented to the
+// item view, and its single-shot timer only runs between such a click and the end of the double-click interval.
+void trackSlowClick(Fm::FolderView* view, QAbstractItemView* child, QEvent* event);
+// The point is on the label of `index` (icon modes: inside the plate, below the icon; list and details: the name cell, past the icon).
+bool slowClickOnLabel(QAbstractItemView* child, const QModelIndex& index, const QPoint& pos);
 
 // ---- several items at once (F2 on a multiple selection) --------------------------------------------------------------------------------------
 // MEASURED (Windows 11, .state/p8/w17-ref/1-rename-multi/RESUMO.md, 15 scenarios): F2 opens the editor ONLY on the item that has the focus (the others

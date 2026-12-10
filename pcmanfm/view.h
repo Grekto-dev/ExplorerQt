@@ -106,6 +106,12 @@ private:
     ExplorerDnd::AutoScroller* autoScroll_ = nullptr;
     QPointer<QAbstractItemView> autoScrollArea_;
     bool handleDrag(QEvent* event);
+    // p12 (hit area): the icon-mode plate is the item for every pointer use (explorerItemAt); see routePointer in view.cpp
+    void installPlateSelection();
+    bool routePointer(QAbstractItemView* child, QEvent* event);
+    bool routing_ = false;         // a re-sent (moved) event is being delivered
+    bool pressRouted_ = false;     // the current press landed on a plate outside libfm's icon/label hit area: its moves/release follow it
+    QPoint routeDelta_;
     void clearDropFeedback();
     void applyRubberBandStyle();
     void launchFiles(Fm::FileInfoList files, bool inNewTabs = false);
