@@ -6,6 +6,41 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-10
+
+Patch release: the search box searches sub-folders and the text of documents, a slow click renames, the rename editor of the icon views shows the whole name, and the Open/Save dialog asked by another program is listed under that program on the taskbar. The [release notes](docs/RELEASE_NOTES_0.3.3.md) list what is known not to work.
+
+### Added
+
+- **Recursive search from the search box.** In a local folder the box of the address row now searches the folder and every sub-folder, by name and by the text inside documents: plain text and source files, PDF through `pdftotext` (when `poppler-utils` is installed), DOCX/XLSX/PPTX, ODT/ODS/ODP, EPUB and RTF. Case and accents are ignored, and several words must all be found.
+  - Results appear while the search runs, ranked by relevance: exact name first, then folders, then file names, then text matches, nearer folders first inside each group. A **Folder** column shows where each result is; a click on a column sorts by it. **No items match your search.** when nothing is found; the status bar shows `Searching… N items` while it runs.
+  - Esc, a new key, an empty box or another folder cancels the search at once. On This PC, Home, the Recycle Bin and network locations the box still filters the shown items by name. Remote and FUSE folders (SMB, NFS, sshfs, rclone...) are searched by name only: the text of a remote file is never read. Symbolic links are not followed and other file systems are not entered.
+  - **Open file location** in the context menu of a result: the same window goes to the item's folder and selects it.
+  - When a search meets PDFs and `pdftotext` is not installed, the status bar says at the end `Content of PDFs not searched: install poppler-utils`.
+  - The search runs on two threads at low priority (names at nice 10; document text at nice 19 in the idle I/O class, one document and at most one extractor program at a time). With no search running there is no search thread and no timer.
+- **Faster repeated searches, without an index.** The Search tab of Folder Options gets a **Faster searches** group:
+  - **Keep the text of documents for faster searches** (on by default, with a size limit, 256 MB by default, and a **Clear** button): the text already read from PDF, Office, OpenDocument, EPUB and RTF documents is kept in `~/.cache/explorerqt/search`, and a document is read again only when it changed. Unticking the option and applying deletes that cache.
+  - **Update searched folders in the background when the computer is idle** (off by default): after 5 minutes without keyboard or mouse input, the recently searched folders are checked again and their new or changed documents are read into the cache; the first key or mouse move stops it.
+  - A second search of the same folder in a session starts from the folder listing of the first one (kept in memory, not on disk) and reads again only the sub-folders that changed.
+  - Measured (Debug build, everything on one CPU core, warm disk cache, 100 000 files in 5 000 folders with 2 000 text files, 200 PDFs and 200 DOCX): a search by name only took 282 ms of CPU time; the first search with document text took 3.58 s (623 ms of CPU in the application and 2.7 s in `pdftotext`); the same search again, with the kept text and the folder listing, took 322 ms. In the window, 97 600 results took 5.0 s to appear, with 1.01 s of CPU time on the interface thread, and a 16 ms timer of that thread never had more than 43 ms between two ticks.
+- **Slow click to rename.** A single click on the name of the item that is already the only selected one opens the rename editor once the double-click time has passed. A double click still opens the item; a click on the icon, a click on one of several selected items or the click that activates the window does not rename. The option to open items with a single click turns it off.
+
+### Changed
+
+- **The Open/Save dialog that another program asks for is listed under that program on the taskbar** (X11), as a window of its own inside the program's group, instead of as a separate ExplorerQt window. With the desktop portal's `x11:` parent window, which the portal backend now passes, or `explorerqt --file-dialog --parent-xid N`, the dialog stays over the caller's window and carries the caller's `WM_CLASS`, application id and icon; its process id stays ExplorerQt's own. Without a parent window (Wayland, or none given) nothing changes.
+- **The rename editor of the icon views (Extra large, Large and Medium icons) shows the whole name.** As in Windows 11 it is as wide as the item's highlight, keeps the label's line positions and is exactly as tall as the lines of the name: one line for a short name such as the `New folder` just created (it used to fill the whole label area of the item); a long name grows downwards over the items below without moving the grid, and the box follows the text while you type. It stops at the bottom of the visible list, where the rest scrolls inside the box. Before, the editor kept the size of the item and cut the end of a long name.
+- **Details view:** rows give their item flags without a lookup in the folder model and say that they have no children, so the full relayout that Qt does after rows are added costs less (search results and big folders).
+- **The package recommends `poppler-utils`** (`pdftotext`, used by the search to read the text of PDFs); without it PDFs are found by name only.
+
+### Fixed
+
+- **Submenus of the classic context menu appeared first as a one-row strip.** A submenu opened by hovering its row (Sort by, New, View, Send to) was moved to its place with the size of its first, empty layout before it got its real size. Found in 0.3.2; introduced in 0.3.1, when the context menus stopped fading (the fade of 0.3.0 hid that frame).
+- **Icon views (Extra large, Large and Medium icons): the empty space under a short name is background.** A rubber band drawn only there no longer selects the items above it, and a click there, even with a slight hand movement, no longer selects them. The item is now exactly its highlight (icon and name) for hover, clicks, double clicks, drags, the item tip, the context menu and drops, so a click on the highlight beside the icon selects the item. Found in 0.3.2; the rubber band selected by grid cell in every earlier release.
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.3.3.md](docs/RELEASE_NOTES_0.3.3.md#known-limitations).
+
 ## [0.3.2] - 2026-12-10
 
 Patch release: the tip of a folder shows its size, counted in the background, and Send to > Compressed folder works without an archiver program. The [release notes](docs/RELEASE_NOTES_0.3.2.md) list what is known not to work.
