@@ -3487,6 +3487,14 @@ En terminalo: %1   Atendi finon: %2
         <source>Data de Exclusão</source>
         <translation>Dato de forigo</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Grando: %1 (kalkulado…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Grando: kalkulado…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

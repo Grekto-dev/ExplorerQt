@@ -3523,6 +3523,14 @@ I terminal: %1   Vänta på slutet: %2
         <source>Data de Exclusão</source>
         <translation>Borttagningsdatum</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Storlek: %1 (beräknar…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Storlek: beräknar…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

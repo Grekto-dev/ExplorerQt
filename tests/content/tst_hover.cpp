@@ -8,6 +8,7 @@
 #include "tabpage.h"
 #include "view.h"
 #include "explorercontent.h"
+#include "explorerfoldersize.h"
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/folderitemdelegate.h>
@@ -959,7 +960,10 @@ private Q_SLOTS:
         QVERIFY(writeFile(full + QStringLiteral("/.oculto"), 5));                // hidden: counted in the size, never listed
         const quint64 total = 4 * 1000 + 14000 + 5;
         const QLocale pt(QLocale::Portuguese, QLocale::Brazil);
-        const QString want = QStringLiteral("Data da criação: ") + date + QStringLiteral("\nTamanho: ") + explorerInfoTipSize(total, pt)
+        // p11: the size line is not part of the item's tip text: explorerShowItemTip adds it while ExplorerFolderSize counts (tests/foldersize)
+        (void)total;
+        (void)pt;
+        const QString want = QStringLiteral("Data da criação: ") + date
                            + QStringLiteral("\nPastas: alfa, beta, gama\nArquivos: arquivo1.txt, arquivo2.txt, arquivo3.txt, ...");   // natural order: 2 before 10
         QString got;
         for(int i = 0; i < 20 && got != want; ++i) got = explorerInfoTipText(QStringLiteral("pasta-cheia"), true, 0, m, m, full);
@@ -970,7 +974,7 @@ private Q_SLOTS:
         QVERIFY(QDir().mkpath(few + QStringLiteral("/a")));
         QVERIFY(QDir().mkpath(few + QStringLiteral("/c")));
         QString gotFew;
-        const QString wantFew = QStringLiteral("Data da criação: ") + date + QStringLiteral("\nTamanho: 0 bytes\nPastas: a, b, c");
+        const QString wantFew = QStringLiteral("Data da criação: ") + date + QStringLiteral("\nPastas: a, b, c");
         for(int i = 0; i < 20 && gotFew != wantFew; ++i) gotFew = explorerInfoTipText(QStringLiteral("poucos"), true, 0, m, m, few);
         QCOMPARE(gotFew, wantFew);
         QVERIFY(QDir().mkpath(few + QStringLiteral("/d")));
@@ -981,7 +985,7 @@ private Q_SLOTS:
         QVERIFY(QFile::link(full, few + QStringLiteral("/laco")));
         QString gotLink;
         for(int i = 0; i < 20 && !gotLink.contains(QStringLiteral("Pastas:")); ++i) gotLink = explorerInfoTipText(QStringLiteral("poucos"), true, 0, m, m, few);
-        QVERIFY2(gotLink.contains(QStringLiteral("Tamanho: ")), qPrintable(gotLink));
+        QVERIFY2(gotLink.contains(QStringLiteral("Pastas: ")) && !gotLink.contains(QStringLiteral("Tamanho: ")), qPrintable(gotLink));
     }
 
     // H1 (w17 review): the names the tip lists are attacker-controlled: a line break forges rows, a bidi control reorders them, "<b>x" stays text
@@ -998,15 +1002,15 @@ private Q_SLOTS:
         QString got;
         for(int i = 0; i < 20 && !got.contains(QStringLiteral("Arquivos:")); ++i) got = explorerInfoTipText(QStringLiteral("hostil"), true, 0, m, m, hostile);
         const QStringList rows = got.split(QLatin1Char('\n'));
-        QVERIFY2(rows.size() == 4, qPrintable(got));                                            // creation date, size, folders, files: nothing forged
-        QVERIFY2(rows[0].startsWith(QStringLiteral("Data da criação: ")) && rows[1].startsWith(QStringLiteral("Tamanho: ")), qPrintable(got));
-        QVERIFY2(rows[2].startsWith(QStringLiteral("Pastas: ")) && rows[3].startsWith(QStringLiteral("Arquivos: ")), qPrintable(got));
-        QVERIFY2(rows[2].contains(QStringLiteral("<b>x")), qPrintable(got));                   // the tag characters are kept as text (the HTML layer escapes them)
+        QVERIFY2(rows.size() == 3, qPrintable(got));                                            // creation date, folders, files: nothing forged
+        QVERIFY2(rows[0].startsWith(QStringLiteral("Data da criação: ")), qPrintable(got));     // (the size line is added when the tip shows: p11)
+        QVERIFY2(rows[1].startsWith(QStringLiteral("Pastas: ")) && rows[2].startsWith(QStringLiteral("Arquivos: ")), qPrintable(got));
+        QVERIFY2(rows[1].contains(QStringLiteral("<b>x")), qPrintable(got));                   // the tag characters are kept as text (the HTML layer escapes them)
         for(const QChar c : got) {
             const ushort u = c.unicode();
             QVERIFY2(!((u >= 0x202A && u <= 0x202E) || (u >= 0x2066 && u <= 0x2069) || u == 0x200E || u == 0x200F), qPrintable(got));
         }
-        QVERIFY2(rows[3].contains(QStringLiteral("falso") ) && rows[3].contains(QChar(0xFFFD)), qPrintable(rows[3]));   // the \n of the name became U+FFFD, on the same row
+        QVERIFY2(rows[2].contains(QStringLiteral("falso") ) && rows[2].contains(QChar(0xFFFD)), qPrintable(rows[2]));   // the \n of the name became U+FFFD, on the same row
         QVERIFY2(!got.contains(QStringLiteral("\nTamanho: 0 bytes\nArquivos: nenhum")), qPrintable(got));
     }
 
@@ -1067,7 +1071,7 @@ private Q_SLOTS:
             int tipRow = -1;
             for(int r = 0; r < w.view->model()->rowCount(); ++r) if(rowIdx(w, r).data().toString() == name) tipRow = r;
             const QString tip = rowIdx(w, tipRow).data(Qt::ToolTipRole).toString();
-            const int lines = tip.count(QLatin1Char('\n')) + 1;
+            const int lines = tip.count(QLatin1Char('\n')) + 1 + (name == QLatin1String("pasta-cheia") ? 1 : 0);   // p11: + the size line
             const double dpr = img.devicePixelRatio();
             const QSize logical(int(std::lround(img.width() / dpr)), int(std::lround(img.height() / dpr)));
             QVERIFY2(logical.height() == 15 * lines + 5, qPrintable(QStringLiteral("%1: %2 lines, box %3 x %4, measured height %5").arg(name).arg(lines).arg(logical.width()).arg(logical.height()).arg(15 * lines + 5)));
@@ -1538,6 +1542,18 @@ private Q_SLOTS:
         QVERIFY(content.isValid() && QDir().mkpath(content.filePath(QStringLiteral("p/sub"))) && writeFile(content.filePath(QStringLiteral("p/f.txt")), 20));
         QString full;
         for(int i = 0; i < 20 && !full.contains(QStringLiteral("Files:")); ++i) full = explorerInfoTipText(QStringLiteral("p"), true, 0, m, m, content.filePath(QStringLiteral("p")));
+        // p11: the folder size line of the tip (added while the tip is up), in English
+        ExplorerFolderSizeStatus st;
+        st.kind = ExplorerFolderSizeStatus::Done;
+        st.bytes = 20;
+        const QString sizeDone = explorerFolderSizeTipLine(st);
+        st.kind = ExplorerFolderSizeStatus::Walking;
+        st.walking = true;
+        st.bytes = 0;
+        const QString sizeStart = explorerFolderSizeTipLine(st);
+        st.files = 3;
+        st.bytes = 1258292;   // 1.2000004 MB (the tip truncates like Explorer: 1258291 is 1,19)
+        const QString sizeGrowing = explorerFolderSizeTipLine(st);
         QLocale::setDefault(previous);
         QCoreApplication::removeTranslator(&en);
         QVERIFY(QCoreApplication::installTranslator(&translator_));
@@ -1545,7 +1561,10 @@ private Q_SLOTS:
         QCOMPARE(pic, QStringLiteral("Item type: PNG File\nDimensions: 256 x 180\nSize: 4.88 KB"));
         QCOMPARE(dir, QStringLiteral("Date created: 11/25/2026 9:26 PM\nEmpty folder"));
         QCOMPARE(med, QStringLiteral("Item type: MP3 File\nSize: 4.00 KB"));
-        QCOMPARE(full, QStringLiteral("Date created: 11/25/2026 9:26 PM\nSize: 20 bytes\nFolders: sub\nFiles: f.txt"));
+        QCOMPARE(full, QStringLiteral("Date created: 11/25/2026 9:26 PM\nFolders: sub\nFiles: f.txt"));
+        QCOMPARE(sizeDone, QStringLiteral("Size: 20 bytes"));
+        QCOMPARE(sizeStart, QStringLiteral("Size: calculating…"));
+        QCOMPARE(sizeGrowing, QStringLiteral("Size: 1.20 MB (calculating…)"));
     }
 };
 

@@ -910,6 +910,9 @@ add("ExplorerContent", [
     ("%1 bytes", "%1 bytes"),
     ("Pastas: %1", "Folders: %1"),
     ("Arquivos: %1", "Files: %1"),
+    # p11: the folder size line while it is added up in the background (Windows has no such state: plain en-US wording)
+    ("Tamanho: %1 (calculando…)", "Size: %1 (calculating…)"),
+    ("Tamanho: calculando…", "Size: calculating…"),
 ])
 # Transient menus and popups (explorertransient.cpp, lot L7): the drop menu, the tab menu. Windows 11 en-US wording.
 add("PCManFM::ExplorerTransient", [

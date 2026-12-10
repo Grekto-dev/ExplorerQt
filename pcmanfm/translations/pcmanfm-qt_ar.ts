@@ -3535,6 +3535,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>تاريخ الحذف</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>الحجم: %1 (جارٍ الحساب…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>الحجم: جارٍ الحساب…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

@@ -3524,6 +3524,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>Ημερομηνία διαγραφής</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Μέγεθος: %1 (υπολογισμός…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Μέγεθος: υπολογισμός…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

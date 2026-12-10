@@ -3504,6 +3504,14 @@ Sa terminal: %1   Hintaying matapos: %2
         <source>Data de Exclusão</source>
         <translation>Petsa ng Pagbura</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Laki: %1 (kinakalkula…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Laki: kinakalkula…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

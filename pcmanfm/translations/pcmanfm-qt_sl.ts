@@ -3503,6 +3503,14 @@ V terminalu: %1   Počakaj na konec: %2
         <source>Data de Exclusão</source>
         <translation>Datum izbrisa</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Velikost: %1 (izračunavanje…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Velikost: izračunavanje…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

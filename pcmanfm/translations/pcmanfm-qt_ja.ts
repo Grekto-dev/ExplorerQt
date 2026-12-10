@@ -3519,6 +3519,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>削除日</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>サイズ: %1 (計算中…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>サイズ: 計算中…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

@@ -3525,6 +3525,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>תאריך מחיקה</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>גודל: %1 (מחשב…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>גודל: מחשב…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

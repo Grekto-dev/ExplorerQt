@@ -3518,6 +3518,14 @@ I terminal: %1   Vent til slutt: %2
         <source>Data de Exclusão</source>
         <translation>Slettedato</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Størrelse: %1 (beregner…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Størrelse: beregner…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

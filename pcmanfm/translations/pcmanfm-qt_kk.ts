@@ -3523,6 +3523,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>Жойылған күні</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Өлшемі: %1 (есептелуде…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Өлшемі: есептелуде…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

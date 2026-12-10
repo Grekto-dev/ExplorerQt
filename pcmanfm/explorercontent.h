@@ -93,6 +93,14 @@ QString explorerInfoTipSize(quint64 bytes, const QLocale& locale = QLocale());
 // 15 px per line + 5 high and the text + 14 wide, ink #575757 on #f9f9f9 / #fff on #2b2b2b, border #e5e5e5 / #767676, corners 3 px (light,
 // where the window system composites) / square (dark), its top-left corner 18 px under the pointer. False = nothing to show.
 bool explorerShowItemTip(QAbstractItemView* view, const QHelpEvent* event);
+// p11: the "Tamanho" (Size) line of a folder tip for a state of ExplorerFolderSize ("" = no line): the total, the partial sum while it is
+// counted ("Tamanho: 1,20 GB (calculando…)"), "Tamanho: calculando…" before the first entry, or a known total while it is recounted.
+QString explorerFolderSizeTipLine(const struct ExplorerFolderSizeStatus& status);
+#ifdef EXPLORER_TEST_HOOKS
+bool explorerFolderSizeTipActiveForTests();       // a folder tip is following a count (filters/connections installed)
+bool explorerFolderSizeTipTimerActiveForTests();  // its refresh timer is running
+int explorerFolderSizeTipUpdatesForTests();       // in-place text updates made so far
+#endif
 // The widget-level style sheet of that tip (one source for the test and the view).
 QString explorerItemTipStyleSheet(bool dark, bool rounded);
 

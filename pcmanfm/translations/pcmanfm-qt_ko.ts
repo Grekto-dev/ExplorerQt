@@ -3517,6 +3517,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>삭제된 날짜</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>크기: %1 (계산 중…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>크기: 계산 중…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

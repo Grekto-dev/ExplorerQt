@@ -101,6 +101,8 @@ set(pcmanfm_CORE_SRCS
     statusbar.cpp
     view.cpp
     explorercontent.cpp
+    explorerfoldersize.cpp
+    explorerfoldersize.h
     explorerstyle_content.cpp
     launcher.cpp
     preferencesdialog.cpp

@@ -3507,6 +3507,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>මැකූ දිනය</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>ප්‍රමාණය: %1 (ගණනය කරමින්…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>ප්‍රමාණය: ගණනය කරමින්…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

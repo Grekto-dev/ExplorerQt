@@ -3495,6 +3495,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>Dagsetning eyðingar</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Stærð: %1 (reiknar…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Stærð: reiknar…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

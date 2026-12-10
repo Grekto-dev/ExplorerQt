@@ -62,6 +62,10 @@
 #include <QTextLayout>
 #include <QTextOption>
 #include "explorercontextmenu.h"
+#include "explorerfoldersize.h"
+#include <QTimer>
+#include <QMouseEvent>
+#include <libfm-qt6/proxyfoldermodel.h>
 
 namespace PCManFM {
 namespace {
@@ -1126,7 +1130,6 @@ constexpr int kMaxStuckProbes = 8;
 constexpr qint64 kMaxImageBytesForTip = 256LL * 1024 * 1024;   // larger files do not get a "Dimensions" line
 constexpr int kMaxTipNames = 3;               // names listed per kind
 constexpr int kMaxTipScan = 5000;             // directory entries read for the names (the rest only counts as "more")
-constexpr int kMaxTipSizeEntries = 20000;     // entries visited to add the folder size up
 constexpr int kTipWorkMs = 70;                // the worker's own budget, inside the GUI's kProbeWaitMs
 std::atomic<int> g_probesRunning{0};
 
@@ -1142,8 +1145,6 @@ struct ProbeJob {
     // folder: what the tip lists (w17, measured: creation date, size, up to 3 folder names, up to 3 file names ending in "...")
     QStringList folders, files;
     bool moreFolders = false, moreFiles = false;
-    quint64 bytes = 0;
-    bool bytesKnown = false;   // the whole tree was added up inside the budget
     std::atomic<bool> abandoned{false};   // the GUI stopped waiting: the worker gives up at its next step
 };
 
@@ -1177,7 +1178,7 @@ void sortedHead(QStringList& names, bool& more) {
     while(names.size() > kMaxTipNames) names.removeLast();
 }
 
-// folder: one pass over the entries (names, emptiness) and a bounded walk of the tree for the size
+// folder: one pass over the entries (names, emptiness). The size line is added up by ExplorerFolderSize in the background (p11).
 void probeFolder(ProbeJob* job) {
     struct stat st {};
     if(::stat(job->path.constData(), &st) != 0 || !S_ISDIR(st.st_mode)) return;
@@ -1185,49 +1186,24 @@ void probeFolder(ProbeJob* job) {
     if(!d) return;
     QElapsedTimer clock;
     clock.start();
-    bool any = false, complete = true;
+    bool any = false;
     int scanned = 0;
-    quint64 bytes = 0;
-    QStringList subdirs;   // visible entries, for the size walk below
     QStringList folders, files;
     while(const dirent* e = ::readdir(d)) {
         if(job->abandoned.load()) { ::closedir(d); return; }
         if(qstrcmp(e->d_name, ".") == 0 || qstrcmp(e->d_name, "..") == 0) continue;
         any = true;
-        if(++scanned > kMaxTipScan || clock.elapsed() > kTipWorkMs) { complete = false; break; }
+        if(++scanned > kMaxTipScan || clock.elapsed() > kTipWorkMs) break;
         struct stat es {};
         if(::fstatat(::dirfd(d), e->d_name, &es, 0) != 0) continue;   // follows links, like the name the user sees
-        struct stat ls {};
-        if(::fstatat(::dirfd(d), e->d_name, &ls, AT_SYMLINK_NOFOLLOW) == 0 && S_ISREG(ls.st_mode)) bytes += quint64(ls.st_size);
         const bool hidden = e->d_name[0] == '.';
         if(S_ISDIR(es.st_mode)) {
             if(!hidden) folders << QFile::decodeName(e->d_name);
-            if(S_ISDIR(ls.st_mode)) subdirs << QFile::decodeName(e->d_name);
         }
         else if(!hidden) files << QFile::decodeName(e->d_name);
     }
     ::closedir(d);
-    // the size of the sub-folders: a bounded walk that never follows a link
-    QList<QByteArray> pending;
-    for(const QString& sub : std::as_const(subdirs)) pending << job->path + '/' + QFile::encodeName(sub);
-    int visited = scanned;
-    while(complete && !pending.isEmpty()) {
-        const QByteArray dir = pending.takeLast();
-        DIR* sd = ::opendir(dir.constData());
-        if(!sd) { complete = false; break; }
-        while(const dirent* e = ::readdir(sd)) {
-            if(job->abandoned.load() || ++visited > kMaxTipSizeEntries || clock.elapsed() > kTipWorkMs) { complete = false; break; }
-            if(qstrcmp(e->d_name, ".") == 0 || qstrcmp(e->d_name, "..") == 0) continue;
-            struct stat ls {};
-            if(::fstatat(::dirfd(sd), e->d_name, &ls, AT_SYMLINK_NOFOLLOW) != 0) continue;
-            if(S_ISREG(ls.st_mode)) bytes += quint64(ls.st_size);
-            else if(S_ISDIR(ls.st_mode)) pending << dir + '/' + QByteArray(e->d_name);
-        }
-        ::closedir(sd);
-    }
     job->empty = !any;
-    job->bytes = bytes;
-    job->bytesKnown = complete && any;
     sortedHead(folders, job->moreFolders);
     sortedHead(files, job->moreFiles);
     // names are attacker-controlled text and the tip is split on '\n' (one row per line, its height is the line count): a line break or a bidi
@@ -1302,7 +1278,7 @@ QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeByt
         if(const auto job = probe(localPath, true)) {
             if(job->empty) return t + nl + QCoreApplication::translate("ExplorerContent", "Pasta vazia");
             // Explorer: creation date, size of the whole folder, up to three folder names, up to three file names (ellipsis when more)
-            if(job->bytesKnown) t += nl + QCoreApplication::translate("ExplorerContent", "Tamanho: %1").arg(explorerInfoTipSize(job->bytes, explorerInfoTipLocale()));
+            // (the "Tamanho" line goes right here when the tip is shown: explorerShowItemTip asks ExplorerFolderSize for it)
             const QString sep = QStringLiteral(", "), more = QStringLiteral("...");
             const auto list = [&](const QStringList& names, bool tooMany) { return names.join(sep) + (tooMany ? sep + more : QString()); };
             if(!job->folders.isEmpty()) t += nl + QCoreApplication::translate("ExplorerContent", "Pastas: %1").arg(list(job->folders, job->moreFolders));
@@ -1358,33 +1334,210 @@ QString explorerItemTipStyleSheet(bool dark, bool rounded) {
         .arg(bg, ink, border).arg(radius).arg(kTipPadTop).arg(kTipPadX).arg(kTipPadBottom);
 }
 
-bool explorerShowItemTip(QAbstractItemView* view, const QHelpEvent* he) {
-    if(!view || !he || !view->property("explorerContent").toBool()) return false;
-    if(auto* app = qobject_cast<Application*>(QCoreApplication::instance()); app && app->settings().noItemTooltip()) return false;   // the user's choice (Preferences)
-    const QModelIndex idx = view->indexAt(he->pos());
-    if(!idx.isValid()) return false;
-    QString text = idx.data(Qt::ToolTipRole).toString();
-    if(text.isEmpty()) return false;
-    // w61: the label is cut (ellipsis) => the first lines of the tip are the whole name, wrapped like Explorer does
-    if(explorerLabelIsCut(view, idx)) {
-        const QString name = explorerSafeText(idx.data(Qt::DisplayRole).toString());
-        text = name + QLatin1Char('\n') + text;
-    }
-    // Explorer wraps every line of the tip at its maximum width (measured on the name and on a long "Tipo:" line)
-    QStringList shown;
-    for(const QString& line : text.split(QLatin1Char('\n'))) shown << explorerWrapTipName(line, QToolTip::font(), kTipNameMaxWidth);
-    text = shown.join(QLatin1Char('\n'));
-    // Qt places a tip at pointer + (2, 16); Explorer's box starts at pointer + (0, 18)
-    QToolTip::showText(he->globalPos() + QPoint(-2, kTipBelowPointer - 16), itemTipHtml(text), view->viewport(), view->visualRect(idx));
+namespace {
+// Shows `lines` as the item tip at `pos` (the box measured in w17); returns the HTML now in the tip (to recognise it later)
+QString showItemTipLines(QAbstractItemView* view, const QPoint& pos, const QRect& rect, const QStringList& lines) {
+    const QString html = itemTipHtml(lines.join(QLatin1Char('\n')));
+    // Qt reuses a visible tip in place (no hide/show, same position) when only its text changes
+    QToolTip::showText(pos, html, view->viewport(), rect);
     QWidget* tip = visibleTipLabel();
-    if(!tip) return true;
+    if(!tip) return html;
     const QString sheet = explorerItemTipStyleSheet(ExplorerAnimation::darkMode(), ExplorerContextMenu::popupCompositingAvailable());
     if(tip->styleSheet() != sheet) tip->setStyleSheet(sheet);
     if(auto* label = qobject_cast<QLabel*>(tip)) label->setMargin(0);   // the QSS padding is the whole distance between the border and the ink
     tip->adjustSize();
     // Qt's proportional line height leaves the block a pixel or so off: the measured box is exactly 15 px per line + 2 border + 3 padding
-    const int lines = text.count(QLatin1Char('\n')) + 1;
-    tip->setFixedHeight(kTipLineHeight * lines + 2 + kTipPadTop + kTipPadBottom);
+    tip->setFixedHeight(kTipLineHeight * int(lines.size()) + 2 + kTipPadTop + kTipPadBottom);
+    return html;
+}
+
+// The "Tamanho" (Size) line of a folder tip, kept up to date while ExplorerFolderSize adds the tree up in its worker thread. Lives only while
+// a folder tip is up: no timer, no event filter and no connection are left behind once the tip is gone or the total is known.
+class FolderSizeTip : public QObject {
+public:
+    static FolderSizeTip* instance() {
+        static QPointer<FolderSizeTip> self;
+        if(!self) self = new FolderSizeTip(QCoreApplication::instance());
+        return self;
+    }
+    // the line for the current state ("" = no line); `request` starts or continues the count for `path`
+    QString begin(QAbstractItemView* view, const QModelIndex& idx, const QByteArray& path) {
+        const bool same = active_ && view_ == view && path_ == path && idx_ == QPersistentModelIndex(idx);
+        if(!same) {
+            stop();
+            view_ = view;
+            model_ = view->model();
+            idx_ = QPersistentModelIndex(idx);
+            path_ = path;
+            ticket_ = ExplorerFolderSize::request(path);
+            active_ = true;
+            watch();
+        }
+        else if(ExplorerFolderSize::status(ticket_).kind == ExplorerFolderSizeStatus::None) ticket_ = ExplorerFolderSize::request(path);
+        return lineFor(ExplorerFolderSize::status(ticket_));
+    }
+    // what the tip shows around the size line, and where it was put
+    void shown(const QStringList& before, const QStringList& after, const QString& line, const QPoint& pos, const QRect& rect, const QString& html) {
+        before_ = before; after_ = after; line_ = line; pos_ = pos; rect_ = rect; html_ = html;
+        if(!active_) return;
+        const auto kind = ExplorerFolderSize::status(ticket_).kind;
+        if(kind == ExplorerFolderSizeStatus::Walking) { if(!timer_.isActive()) timer_.start(kFirstTickMs); }
+        else finish();
+    }
+    void stop() {
+        if(active_) ExplorerFolderSize::cancel(ticket_);
+        finish();
+    }
+    static QString lineFor(const ExplorerFolderSizeStatus& s) {
+        const QLocale loc = explorerInfoTipLocale();
+        switch(s.kind) {
+        case ExplorerFolderSizeStatus::Done:
+            return QCoreApplication::translate("ExplorerContent", "Tamanho: %1").arg(explorerInfoTipSize(s.bytes, loc));
+        case ExplorerFolderSizeStatus::Walking:
+            // a known total of this folder is shown at once; while it is recounted it says so, and it is replaced only by the new TOTAL
+            // (never by a partial sum smaller than what was on screen)
+            if(s.haveCached)
+                return s.walking ? QCoreApplication::translate("ExplorerContent", "Tamanho: %1 (calculando…)").arg(explorerInfoTipSize(s.cachedBytes, loc))
+                                 : QCoreApplication::translate("ExplorerContent", "Tamanho: %1").arg(explorerInfoTipSize(s.cachedBytes, loc));
+            if(s.files == 0 && s.folders == 0) return QCoreApplication::translate("ExplorerContent", "Tamanho: calculando…");
+            return QCoreApplication::translate("ExplorerContent", "Tamanho: %1 (calculando…)").arg(explorerInfoTipSize(s.bytes, loc));
+        default:
+            return QString();   // remote/pseudo file system, not a folder, cancelled: no line
+        }
+    }
+#ifdef EXPLORER_TEST_HOOKS
+    bool activeForTests() const { return active_; }
+    bool timerActiveForTests() const { return timer_.isActive(); }
+    int updatesForTests() const { return updates_; }
+#endif
+
+protected:
+    bool eventFilter(QObject* o, QEvent* e) override {
+        if(active_) {
+            if(o == tipWidget_ && (e->type() == QEvent::Hide || e->type() == QEvent::Close)) stop();
+            else if(view_ && o == view_->viewport()) {
+                if(e->type() == QEvent::Leave || e->type() == QEvent::Hide) stop();
+                else if(e->type() == QEvent::MouseMove && !rect_.contains(static_cast<QMouseEvent*>(e)->position().toPoint())) stop();
+            }
+        }
+        return QObject::eventFilter(o, e);
+    }
+
+private:
+    explicit FolderSizeTip(QObject* parent) : QObject(parent) {
+        timer_.setSingleShot(true);
+        connect(&timer_, &QTimer::timeout, this, [this] { tick(); });
+    }
+    static constexpr int kFirstTickMs = 40, kTickMs = 250;   // <= 4 updates a second
+    void watch() {
+        if(view_) view_->viewport()->installEventFilter(this);
+        if(model_) {
+            conns_ << connect(model_, &QAbstractItemModel::modelAboutToBeReset, this, [this] { stop(); });
+            conns_ << connect(model_, &QAbstractItemModel::layoutAboutToBeChanged, this, [this] { stop(); });
+            conns_ << connect(model_, &QAbstractItemModel::rowsRemoved, this, [this] { if(!idx_.isValid()) stop(); });
+        }
+        if(view_) conns_ << connect(view_, &QObject::destroyed, this, [this] { stop(); });
+    }
+    void finish() {
+        active_ = false;
+        timer_.stop();
+        for(const auto& c : std::as_const(conns_)) disconnect(c);
+        conns_.clear();
+        if(view_) view_->viewport()->removeEventFilter(this);
+        if(tipWidget_) tipWidget_->removeEventFilter(this);
+        tipWidget_ = nullptr;
+    }
+    void tick() {
+        if(!active_) return;
+        QWidget* tip = visibleTipLabel();
+        // the tip went away, shows something else now, or the folder view changed under it: stop counting
+        if(!view_ || view_->model() != model_ || !idx_.isValid() || !tip || QToolTip::text() != html_) { stop(); return; }
+        if(tip != tipWidget_) {
+            if(tipWidget_) tipWidget_->removeEventFilter(this);
+            tipWidget_ = tip;
+            tip->installEventFilter(this);
+        }
+        const ExplorerFolderSizeStatus s = ExplorerFolderSize::status(ticket_);
+        const QString line = lineFor(s);
+        if(line != line_) {
+            QStringList lines = before_;
+            if(!line.isEmpty()) lines << line;
+            lines << after_;
+            line_ = line;
+            html_ = showItemTipLines(view_, pos_, rect_, lines);
+            ++updates_;
+        }
+        if(s.kind == ExplorerFolderSizeStatus::Walking) timer_.start(kTickMs);
+        else finish();
+    }
+    bool active_ = false;
+    QPointer<QAbstractItemView> view_;
+    QPointer<QAbstractItemModel> model_;
+    QPersistentModelIndex idx_;
+    QByteArray path_;
+    quint64 ticket_ = 0;
+    QStringList before_, after_;
+    QString line_, html_;
+    QPoint pos_;
+    QRect rect_;
+    QTimer timer_;
+    QPointer<QWidget> tipWidget_;
+    QList<QMetaObject::Connection> conns_;
+    int updates_ = 0;
+};
+}
+
+#ifdef EXPLORER_TEST_HOOKS
+bool explorerFolderSizeTipActiveForTests() { return FolderSizeTip::instance()->activeForTests(); }
+bool explorerFolderSizeTipTimerActiveForTests() { return FolderSizeTip::instance()->timerActiveForTests(); }
+int explorerFolderSizeTipUpdatesForTests() { return FolderSizeTip::instance()->updatesForTests(); }
+#endif
+
+QString explorerFolderSizeTipLine(const ExplorerFolderSizeStatus& status) { return FolderSizeTip::lineFor(status); }
+
+bool explorerShowItemTip(QAbstractItemView* view, const QHelpEvent* he) {
+    if(!view || !he || !view->property("explorerContent").toBool()) return false;
+    if(auto* app = qobject_cast<Application*>(QCoreApplication::instance()); app && app->settings().noItemTooltip()) return false;   // the user's choice (Preferences)
+    const QModelIndex idx = view->indexAt(he->pos());
+    if(!idx.isValid()) { FolderSizeTip::instance()->stop(); return false; }
+    const QString text = idx.data(Qt::ToolTipRole).toString();
+    if(text.isEmpty()) { FolderSizeTip::instance()->stop(); return false; }
+    QStringList base = text.split(QLatin1Char('\n'));
+    // p11: a folder's tip says how big the whole folder is ("Tamanho", right after the creation date, like Explorer), counted in the
+    // background and growing while it is counted. An empty folder keeps "Pasta vazia" alone; a folder without a local path (Lixeira,
+    // network, other virtual places) has no line.
+    QByteArray sizePath;
+    if(auto* proxy = qobject_cast<Fm::ProxyFolderModel*>(view->model())) {
+        if(const auto info = proxy->fileInfoFromIndex(idx); info && info->isDir()) {
+            // only once the tip's own listing answered (it says "Pasta vazia" or lists names): a listing that ran out of its time budget
+            // shows the date alone, and a size line there could stand for an empty folder
+            const bool listed = base.size() >= 2;
+            const bool empty = listed && base.at(1) == QCoreApplication::translate("ExplorerContent", "Pasta vazia");
+            if(const auto local = info->path().localPath(); local && listed && !empty) sizePath = QByteArray(local.get());
+        }
+    }
+    QString sizeLine;
+    if(!sizePath.isEmpty()) sizeLine = FolderSizeTip::instance()->begin(view, idx, sizePath);
+    else FolderSizeTip::instance()->stop();
+    // w61: the label is cut (ellipsis) => the first lines of the tip are the whole name, wrapped like Explorer does
+    QStringList head;
+    if(explorerLabelIsCut(view, idx)) head << explorerSafeText(idx.data(Qt::DisplayRole).toString());
+    head << base.takeFirst();
+    // Explorer wraps every line of the tip at its maximum width (measured on the name and on a long "Tipo:" line)
+    const auto wrap = [](const QStringList& in) {
+        QStringList out;
+        for(const QString& line : in) out << explorerWrapTipName(line, QToolTip::font(), kTipNameMaxWidth);
+        return out;
+    };
+    const QStringList before = wrap(head), after = wrap(base);
+    QStringList lines = before;
+    if(!sizeLine.isEmpty()) lines << sizeLine;
+    lines << after;
+    // Qt places a tip at pointer + (2, 16); Explorer's box starts at pointer + (0, 18)
+    const QPoint pos = he->globalPos() + QPoint(-2, kTipBelowPointer - 16);
+    const QRect rect = view->visualRect(idx);
+    const QString html = showItemTipLines(view, pos, rect, lines);
+    if(!sizePath.isEmpty()) FolderSizeTip::instance()->shown(before, after, sizeLine, pos, rect, html);
     return true;
 }
 

@@ -3518,6 +3518,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>हटाने की तिथि</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>आकार: %1 (गणना हो रही है…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>आकार: गणना हो रही है…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

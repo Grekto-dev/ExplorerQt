@@ -3527,6 +3527,14 @@ V terminálu: %1   Počkat na dokončení: %2
         <source>Data de Exclusão</source>
         <translation>Datum odstranění</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Velikost: %1 (probíhá výpočet…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Velikost: probíhá výpočet…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

@@ -3481,6 +3481,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>ئۆچۈرۈلگەن چېسلا</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>چوڭلۇقى: %1 (ھېسابلاۋاتىدۇ…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>چوڭلۇقى: ھېسابلاۋاتىدۇ…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

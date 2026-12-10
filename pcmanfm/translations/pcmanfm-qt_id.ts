@@ -3520,6 +3520,14 @@ Di terminal: %1   Tunggu hingga selesai: %2
         <source>Data de Exclusão</source>
         <translation>Tanggal dihapus</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Ukuran: %1 (menghitung…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Ukuran: menghitung…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

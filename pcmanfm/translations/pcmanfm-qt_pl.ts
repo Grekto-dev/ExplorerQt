@@ -3527,6 +3527,14 @@ W terminalu: %1   Czekaj na zakończenie: %2
         <source>Data de Exclusão</source>
         <translation>Data usunięcia</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Rozmiar: %1 (obliczanie…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Rozmiar: obliczanie…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
