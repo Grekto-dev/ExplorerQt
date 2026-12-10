@@ -1120,7 +1120,7 @@ void EditorFilter::fitIconEditor() {
     if(!te || !list || list->viewMode() != QListView::IconMode || !index_.isValid() || te->parentWidget() != list->viewport()) return;
     QSize margins(3, 3);
     if(const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName))) margins = d->getMargins();
-    const QRect plate = explorerCellPlateRect(list, index_);
+    const QRect plate = PCManFM::explorerCellPlateRect(list, index_);
     if(!plate.isValid()) return;
     const int labelTop = list->visualRect(index_).top() + margins.height() + list->iconSize().height() + 2;   // libfm's drawText: below the icon, +2
     // border + padding of the style sheet; from the contents margins, not the viewport (inside a Resize the viewport still has the old size)
@@ -1324,7 +1324,7 @@ public:
 };
 
 SlowClickState* slowClickStateOf(QAbstractItemView* child, bool create) {
-    auto* s = qobject_cast<SlowClickState*>(child->property("explorerSlowClick").value<QObject*>());
+    auto* s = dynamic_cast<SlowClickState*>(child->property("explorerSlowClick").value<QObject*>());
     if(!s && create) {
         s = new SlowClickState(child);
         child->setProperty("explorerSlowClick", QVariant::fromValue<QObject*>(s));
@@ -1351,7 +1351,7 @@ bool slowClickOnLabel(QAbstractItemView* child, const QModelIndex& index, const 
         QSize margins(3, 3);
         if(const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName))) margins = d->getMargins();
         const int labelTop = list->visualRect(index).top() + margins.height() + list->iconSize().height() + 2;
-        return explorerCellPlateRect(list, index).contains(pos) && pos.y() >= labelTop;
+        return PCManFM::explorerCellPlateRect(list, index).contains(pos) && pos.y() >= labelTop;
     }
     // list / small icons / details: the name cell, past the icon (and the 2 + 4 px around it)
     const QRect cell = child->visualRect(index.siblingAtColumn(0));
@@ -1374,10 +1374,11 @@ void trackSlowClick(Fm::FolderView* view, QAbstractItemView* child, QEvent* even
         s->timer.stop();   // any new press (a second click, another item) ends a pending slow click
         s->pressed = false;
         s->armed = QPersistentModelIndex();
-        if(me->button() != Qt::LeftButton || me->modifiers() != Qt::NoModifier || child->state() == QAbstractItemView::EditingState) return;
-        if(!child->window()->isActiveWindow() || !child->hasFocus()) return;   // a click that activates the window does not rename
+        if(me->button() != Qt::LeftButton || me->modifiers() != Qt::NoModifier) return;
+        // the list has the focus (not an open editor, not another pane) in the active window: a click that activates the window does not rename
+        if(!child->window()->isActiveWindow() || !child->hasFocus()) return;
         if(child->style()->styleHint(QStyle::SH_ItemView_ActivateItemOnSingleClick, nullptr, child)) return;   // single-click activation opens it
-        const QModelIndex hit = explorerItemAt(child, pos).siblingAtColumn(0);
+        const QModelIndex hit = PCManFM::explorerItemAt(child, pos).siblingAtColumn(0);
         if(!hit.isValid() || !onlySelectedAndCurrent(child, hit) || !slowClickOnLabel(child, hit, pos)) return;
         if(!(hit.flags() & Qt::ItemIsEditable)) return;
         s->armed = hit;
@@ -1399,14 +1400,14 @@ void trackSlowClick(Fm::FolderView* view, QAbstractItemView* child, QEvent* even
     case QEvent::MouseButtonRelease: {
         if(!s->pressed || me->button() != Qt::LeftButton) return;
         s->pressed = false;
-        if(!s->armed.isValid() || explorerItemAt(child, pos).siblingAtColumn(0) != QModelIndex(s->armed)) { s->armed = QPersistentModelIndex(); return; }
+        if(!s->armed.isValid() || PCManFM::explorerItemAt(child, pos).siblingAtColumn(0) != QModelIndex(s->armed)) { s->armed = QPersistentModelIndex(); return; }
         QPointer<Fm::FolderView> v(view);
         QPointer<QAbstractItemView> c(child);
         s->timer.disconnect();
         QObject::connect(&s->timer, &QTimer::timeout, s, [v, c, s] {
             const QModelIndex idx = s->armed;
             s->armed = QPersistentModelIndex();
-            if(!v || !c || !idx.isValid() || c->state() == QAbstractItemView::EditingState) return;
+            if(!v || !c || !idx.isValid() || !c->hasFocus()) return;   // an editor (or another widget) took the focus meanwhile
             if(!c->window()->isActiveWindow() || !onlySelectedAndCurrent(c, idx)) return;   // the selection or the focus moved meanwhile
             c->scrollTo(idx);
             c->edit(idx);   // the same editor as F2 / Rename (EditorFilter is attached by View)

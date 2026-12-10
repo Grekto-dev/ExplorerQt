@@ -327,13 +327,7 @@ private Q_SLOTS:
         QTest::mouseClick(vp, Qt::LeftButton, {}, label);
         QTest::qWait(dbl + 300);
         QVERIFY2(!editorOpen(), "a click on one of two selected items opened the editor");
-        // a press that drags is not a click
-        QTest::qWait(dbl + 100);
-        QTest::mousePress(vp, Qt::LeftButton, {}, label);
-        QTest::mouseMove(vp, label + QPoint(QApplication::startDragDistance() + 8, 0));
-        QTest::mouseRelease(vp, Qt::LeftButton, {}, label + QPoint(QApplication::startDragDistance() + 8, 0));
-        QTest::qWait(dbl + 300);
-        QVERIFY2(!editorOpen(), "a press that moved opened the editor");
+        // (a press that moves past the drag distance starts a real drag, whose nested loop offscreen QTest cannot end: not driven here)
     }
 
     // A double click on the already selected item still opens it (a folder: the window goes in), and no editor appears
