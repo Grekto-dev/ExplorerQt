@@ -25,6 +25,11 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 
 - **Send to > Compressed folder did nothing without an archiver program** (`file-roller` by default, which the package does not depend on). Found in 0.3.1 on a clean Ubuntu 24.04; the same code is in 0.3.0 and 0.2.5, which were not run; earlier versions not checked. Send to > Compressed folder (classic and Windows 11 style context menus, navigation pane), Compress to… > ZIP file and the command bar's Compress to ZIP file now make `<first item>.zip` with the system `zip` tool, select it and open its name editor; a taken name gives `<name> (2).zip` instead of replacing a file or an error. Without `zip`, a message asks you to install the `zip` package. The archiver chosen in Preferences is used only by Compress to… > More options… (and libfm's Compress entry for items that are not local), and those entries appear only when it is installed.
 
+### Tests and origin
+
+- **386 CTest entries** (326 in a Release configuration, which does not compile the test hooks), 3 more than 0.3.1: `explorer-foldersize` (the count: links, hard links, sparse files, unreadable folders, other file systems, a FUSE server, 200 000 files with CPU time and cancel latency, the priority of the thread), `explorer-foldersize-tip` (the tip in the real window; it needs the test hooks, so a Release configuration does not have it) and `sendto-zip` (the archives made by Send to, Compress to and the command bar, read back with Python's `zipfile`). The Release figure was counted with `ctest -N` in a Release configuration (no test hooks) configured from this source; that tree was configured only, not built.
+- **Origin of the code, measured again:** 68.9 % of the original PCManFM-Qt lines are still present (as at 0.3.1: no original line was removed) and 84.0 % of today's application code (63,255 of 75,337 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+
 ## What to check
 
 - Rest the pointer on a large folder: the tip shows `Size: calculating…`, then a growing size, then the total; move the pointer away and back: the total shows at once.

@@ -18,6 +18,10 @@ Patch release: the tip of a folder shows its size, counted in the background, an
   - The last 256 totals are kept in memory: a folder hovered again shows its total at once. That total is trusted for 60 s when the folder itself did not change; otherwise it is shown with "(calculating…)" while the folder is counted again.
   - Measured (Debug build, warm disk cache, this project's test suite): about 130-195 ms of CPU time per 100 000 files on the background thread; the count stops 28 µs-1.2 ms after it is cancelled; during a count of 200 000 files a 16 ms timer of the interface thread never had more than 20.2 ms between two ticks.
 
+### Changed
+
+- **Tests and origin statistics:** 386 CTest entries (326 in a Release configuration), 3 more than 0.3.1; measured again for this release, 68.9 % of the original PCManFM-Qt lines are still present and 84.0 % of today's application code is new ([ORIGIN.md](docs/ORIGIN.md)).
+
 ### Fixed
 
 - **Send to > Compressed folder did nothing without an archiver program.** It called the archiver chosen in Preferences (`file-roller` by default), which the package does not depend on (it recommends `zip`); without it the row did nothing and showed no message. Found in 0.3.1 on a clean Ubuntu 24.04; the same code is in 0.3.0 and 0.2.5, which were not run; earlier versions not checked. Send to > Compressed folder (classic and Windows 11 style context menus, navigation pane), Compress to… > ZIP file and the command bar's Compress to ZIP file now share one implementation that makes the archive with the system `zip` tool (no shell, no archiver), as `<first item>.zip` beside the items, then selects it and opens its name editor. A taken name gives `<name> (2).zip`, `<name> (3).zip`...: nothing is replaced, and the command bar no longer refuses with an error. When `zip` is missing, a message asks the user to install the `zip` package and nothing is created.

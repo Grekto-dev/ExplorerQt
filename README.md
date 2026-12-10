@@ -100,11 +100,11 @@ The full list, with the reasons, is in the [0.3.2 release notes](docs/RELEASE_NO
 
 ExplorerQt is a **fork of [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt) 2.4.1** (LXQt project; authors: Hong Jen Yee (PCMan), the LXQt team, tsujan and many others, see [AUTHORS](AUTHORS)) and uses [libfm-qt](https://github.com/lxqt/libfm-qt) 2.4.0 as its library, with 11 local patches (`patches/libfm-qt/`). This repository keeps the complete upstream git history, so every upstream author keeps their attribution. The upstream README is preserved in [README.upstream.md](README.upstream.md) and the upstream change log in [CHANGELOG](CHANGELOG).
 
-How much of the original code is left was **measured** with `git blame -w -M -C` over the application sources (`pcmanfm/*.cpp|h|ui`); method and full numbers are in [docs/ORIGIN.md](docs/ORIGIN.md) and [docs/origin-stats.json](docs/origin-stats.json), and in the app under *About > Origin and credits* (figures measured at commit `d5980fcbd8`):
+How much of the original code is left was **measured** with `git blame -w -M -C` over the application sources (`pcmanfm/*.cpp|h|ui`); method and full numbers are in [docs/ORIGIN.md](docs/ORIGIN.md) and [docs/origin-stats.json](docs/origin-stats.json), and in the app under *About > Origin and credits* (figures measured at commit `f8ae5e6cd9`):
 
-- **83.8 %** of the current application code (62,354 of 74,436 lines) was written after the fork, and 16.2 % of today's lines still come from PCManFM-Qt;
+- **84.0 %** of the current application code (63,255 of 75,337 lines) was written after the fork, and 16.0 % of today's lines still come from PCManFM-Qt;
 - **68.9 %** of the original PCManFM-Qt 2.4.1 lines (12,082 of 17,542) are still present. The other 31.1 % are gone: 25.2 % (4,422 lines) were in 10 upstream files that were removed whole (PCManFM-Qt's desktop-manager mode, which ExplorerQt never compiled, and its old About page) and 6.0 % (1,047 lines) were removed or rewritten inside files that remain. Earlier versions of this file said 94.6 %, a measurement taken before that dead code and the desktop mode were removed; [docs/ORIGIN.md](docs/ORIGIN.md) explains the drop file by file. ExplorerQt remains a derivative of PCManFM-Qt and the attribution above is unchanged;
-- 192 test files with 96,905 lines, 383 CTest entries (324 in a Release configuration, which does not compile the test hooks; upstream had no automated tests at the fork point).
+- 195 test files with 98,067 lines, 386 CTest entries (326 in a Release configuration, which does not compile the test hooks; upstream had no automated tests at the fork point).
 
 ## License
 
