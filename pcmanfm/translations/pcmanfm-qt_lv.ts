@@ -1755,6 +1755,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… un vēl %1.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Lai izveidotu saspiestas mapes, instalējiet pakotni “zip”.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Arhivētājs “%1” nav instalēts.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

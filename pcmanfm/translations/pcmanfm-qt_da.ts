@@ -1764,6 +1764,14 @@ De kan være nyttige hvis mapperne bliver oprettet igen.</translation>
         <source>… e mais %1.</source>
         <translation>… og %1 mere.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Installer pakken “zip” for at oprette komprimerede mapper.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Arkiveringsprogrammet “%1” er ikke installeret.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

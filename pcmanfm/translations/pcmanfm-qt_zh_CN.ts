@@ -1760,6 +1760,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… 以及另外 %1 项。</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>请安装“zip”软件包以创建压缩文件夹。</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>未安装归档程序“%1”。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

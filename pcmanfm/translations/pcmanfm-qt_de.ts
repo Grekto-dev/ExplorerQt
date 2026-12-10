@@ -1766,6 +1766,14 @@ Sie könnten nützlich sein, wenn diese Ordner erneut erstellt werden.</translat
         <source>… e mais %1.</source>
         <translation>… und %1 weitere.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Installieren Sie das Paket „zip“, um ZIP-komprimierte Ordner zu erstellen.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Das Archivprogramm „%1“ ist nicht installiert.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

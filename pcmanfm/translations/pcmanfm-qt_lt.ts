@@ -1764,6 +1764,14 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <source>… e mais %1.</source>
         <translation>… ir dar %1.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Norėdami kurti suglaudintus aplankus, įdiekite paketą „zip“.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Archyvavimo programa „%1“ neįdiegta.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

@@ -1764,6 +1764,14 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
         <source>… e mais %1.</source>
         <translation>… ja %1 muuta.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Asenna zip-paketti, jotta voit luoda pakattuja kansioita.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Arkistointiohjelmaa ”%1” ei ole asennettu.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

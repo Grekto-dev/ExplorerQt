@@ -1765,6 +1765,14 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <source>… e mais %1.</source>
         <translation>… dan %1 lainnya.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Instal paket “zip” untuk membuat folder terkompresi.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Pengarsip “%1” tidak terinstal.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

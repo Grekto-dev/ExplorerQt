@@ -1737,6 +1737,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… يەنە %1.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>پرىسلانغان قىسقۇچ قۇرۇش ئۈچۈن «zip» بوغچىسىنى ئورنىتىڭ.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>«%1» ئارخىپلىغۇچ ئورنىتىلمىغان.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

@@ -1766,6 +1766,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… και %1 ακόμη.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Εγκαταστήστε το πακέτο «zip» για να δημιουργείτε συμπιεσμένους φακέλους.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Το πρόγραμμα αρχειοθέτησης «%1» δεν είναι εγκατεστημένο.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

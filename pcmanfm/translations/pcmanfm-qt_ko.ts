@@ -1762,6 +1762,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… 외 %1개.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>압축 폴더를 만들려면 “zip” 패키지를 설치하세요.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>압축 프로그램 “%1”이(가) 설치되어 있지 않습니다.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

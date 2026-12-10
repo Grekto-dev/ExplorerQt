@@ -1764,6 +1764,14 @@ Det kan vara bra att behålla dom om mapparna återskapas.</translation>
         <source>… e mais %1.</source>
         <translation>… och %1 till.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Installera paketet ”zip” för att skapa komprimerade mappar.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Arkiveringsprogrammet ”%1” är inte installerat.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

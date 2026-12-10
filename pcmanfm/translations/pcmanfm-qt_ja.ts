@@ -1764,6 +1764,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… ほか %1 件。</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>圧縮フォルダーを作成するには「zip」パッケージをインストールしてください。</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>アーカイバー「%1」はインストールされていません。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

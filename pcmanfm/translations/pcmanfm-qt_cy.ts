@@ -1737,6 +1737,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… a %1 arall.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Gosodwch y pecyn “zip” i greu ffolderi cywasgedig.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Nid yw’r archifydd “%1” wedi’i osod.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

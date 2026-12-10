@@ -1765,6 +1765,14 @@ Ak ich odstránite, nebudú sa dať použiť pri znovuvytvorení priečinkov.</t
         <source>… e mais %1.</source>
         <translation>… a ďalšie (%1).</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Ak chcete vytvárať komprimované priečinky, nainštalujte balík „zip“.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Archivátor „%1“ nie je nainštalovaný.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

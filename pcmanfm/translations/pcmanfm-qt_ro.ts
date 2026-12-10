@@ -1764,6 +1764,14 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <source>… e mais %1.</source>
         <translation>… și încă %1.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Instalați pachetul „zip” pentru a crea foldere comprimate.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Arhivatorul „%1” nu este instalat.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

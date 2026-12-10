@@ -1765,6 +1765,14 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <source>… e mais %1.</source>
         <translation>… ve %1 tane daha.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Sıkıştırılmış klasör oluşturmak için “zip” paketini yükleyin.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>“%1” arşivleyicisi yüklü değil.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
