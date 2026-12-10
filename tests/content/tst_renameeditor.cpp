@@ -22,6 +22,7 @@
 #include <QTextBlock>
 #include <QTextLayout>
 #include <QImage>
+#include <QAction>
 #include <QStyleHints>
 #include "settings.h"
 
@@ -69,7 +70,7 @@ class RenameEditorTest : public QObject {
         w.window->show();
         if(!QTest::qWaitForWindowExposed(w.window.get())) return w;
         w.window->activateWindow();
-        QTest::qWaitForWindowActive(w.window.get());
+        (void)QTest::qWaitForWindowActive(w.window.get());
         QTest::qWait(150);
         if(!explorerApplyViewMode(w.window->currentPage(), mode.toLatin1().constData())) return w;
         w.view = w.window->currentPage()->folderView();
@@ -96,10 +97,14 @@ class RenameEditorTest : public QObject {
         w.child->scrollTo(idx);
         QTest::qWait(30);
     }
-    // F2, as the user presses it (MainWindow's action)
+    // F2 / Rename, as the user gives it (MainWindow's action; it is enabled once libfm reports the new selection, ~200 ms)
     static QTextEdit* f2(const Win& w, const QModelIndex& idx) {
         select(w, idx);
-        QTest::keyClick(w.child, Qt::Key_F2);
+        auto* rename = w.window->findChild<QAction*>(QStringLiteral("actionRename"));
+        if(!rename) return nullptr;
+        for(int i = 0; i < 200 && !rename->isEnabled(); ++i) QTest::qWait(10);
+        QTest::qWait(250);   // libfm's selection-changed timer (200 ms) updates the actions
+        rename->trigger();
         QTextEdit* te = nullptr;
         for(int i = 0; i < 100 && !te; ++i) {
             QTest::qWait(10);
@@ -258,7 +263,8 @@ private Q_SLOTS:
         w.list->verticalScrollBar()->setValue(w.list->verticalScrollBar()->value() + want);
         QTest::qWait(60);
         QTextEdit* te = nullptr;
-        QTest::keyClick(w.child, Qt::Key_F2);
+        QTest::qWait(250);
+        w.window->findChild<QAction*>(QStringLiteral("actionRename"))->trigger();
         for(int i = 0; i < 100 && !te; ++i) { QTest::qWait(10); te = w.child->viewport()->findChild<QTextEdit*>(); }
         QVERIFY(te);
         QTest::qWait(60);

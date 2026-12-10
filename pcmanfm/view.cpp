@@ -437,6 +437,8 @@ bool View::routePointer(QAbstractItemView* child, QEvent* event) {
 bool View::eventFilter(QObject* watched, QEvent* event) {
     if(auto* child = childView()) {
         if(watched == child->viewport()) {
+            // p12: slow click to rename; fed with the event as the user made it (routePointer may re-send it at another point and eat it)
+            if(!routing_) ExplorerRename::trackSlowClick(this, child, event);
             if(routePointer(child, event)) return true;
             switch(event->type()) {
             case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter:
