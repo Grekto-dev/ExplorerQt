@@ -24,6 +24,8 @@
 #include <QPushButton>
 #include <QSpinBox>
 #include <QTabWidget>
+#include <QTabBar>
+#include <QPointer>
 #include <QLineEdit>
 #include <QTemporaryDir>
 #include <QTreeView>
@@ -287,6 +289,49 @@ private Q_SLOTS:
         QCOMPARE(QString::fromUtf8(w.page->folderView()->childView()->currentIndex().data(Qt::DisplayRole).toString().toUtf8()), QFileInfo(picked).fileName());
         QVERIFY2(worst <= 66, QByteArray::number(worst).constData());   // 16 ms + 50 ms
         QTRY_COMPARE(S::runningThreadsForTests(), 0);
+    }
+
+    // closing the window or the tab while the box waits (debounce) or while a search runs: the session goes with its TabPage, cancels the
+    // threads, and never calls back into the half-destroyed page (a Debug build asserted "Called object is not of the correct type" when the
+    // session's destructor emitted progressChanged to TabPage::updateSearchStatus from inside ~TabPage)
+    void closingTheWindowOrTheTabMidSearchIsSafe() {
+        QTemporaryDir big(QDir::tempPath() + QStringLiteral("/sc-XXXXXX"));
+        for(int d = 0; d < 20; ++d) for(int f = 0; f < 200; ++f)
+            QVERIFY(put(big.path() + QStringLiteral("/d%1/alvo-%2.txt").arg(d).arg(f), "x"));
+        S::setEntryDelayUsForTests(2000);   // a slow disk: the search is still running when the page goes
+        const auto restore = qScopeGuard([] { S::setEntryDelayUsForTests(0); });
+        {   // during the debounce
+            Win w = open(big.path());
+            type(w, QStringLiteral("alvo"));
+            QVERIFY(!w.page->searchActive());
+            w.window.reset();
+        }
+        {   // while the search runs
+            Win w = open(big.path());
+            type(w, QStringLiteral("alvo"));
+            QTRY_VERIFY(w.page->searchSession() && w.page->searchSession()->running() && w.child->model()->rowCount() > 0);
+            w.window.reset();
+            QTRY_COMPARE(S::runningThreadsForTests(), 0);
+        }
+        {   // a second tab closed while its search runs; the first tab keeps working
+            Win w = open(big.path());
+            w.window->addTab(Fm::FilePath::fromLocalPath(big.path().toUtf8().constData()));
+            auto* tabs = w.window->findChild<QTabBar*>(QStringLiteral("explorerTabs"));
+            QVERIFY(tabs);
+            QTRY_COMPARE(tabs->count(), 2);
+            tabs->setCurrentIndex(1);
+            TabPage* second = w.window->currentPage();
+            QVERIFY(second != w.page);
+            w.box->setFocus();
+            QTest::keyClicks(w.box, QStringLiteral("alvo"));
+            QTRY_VERIFY(second->searchSession() && second->searchSession()->running());
+            QPointer<TabPage> gone(second);
+            w.window->findChild<QAction*>(QStringLiteral("actionCloseTab"))->trigger();
+            QTRY_VERIFY(gone.isNull());
+            QTRY_COMPARE(S::runningThreadsForTests(), 0);
+            QCOMPARE(w.window->currentPage(), w.page);
+            QVERIFY(!w.page->searchActive());
+        }
     }
 
     void newTypingCancelsAndASecondSearchUsesTheSnapshot() {

@@ -181,6 +181,10 @@ TabPage::TabPage(QWidget* parent):
 }
 
 TabPage::~TabPage() {
+    if(search_) {   // p12: the session (a child, destroyed after this body) cancels its search without calling back into this page
+        search_->disconnect(this);
+        search_->stop();
+    }
     freeFolder();
     ExplorerMemTrim::noteTabClosed();   // w28 (A2): one coalesced malloc_trim after the tab's memory is released
     if(proxyFilter_) {
