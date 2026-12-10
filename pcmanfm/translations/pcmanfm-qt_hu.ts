@@ -1756,6 +1756,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… és még %1.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Tömörített mappák létrehozásához telepítse a „zip” csomagot.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>A(z) „%1” archiváló nincs telepítve.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

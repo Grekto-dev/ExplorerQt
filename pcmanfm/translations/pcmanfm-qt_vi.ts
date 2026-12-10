@@ -1764,6 +1764,14 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <source>… e mais %1.</source>
         <translation>… và %1 mục khác.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Cài đặt gói “zip” để tạo thư mục nén.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Trình lưu trữ “%1” chưa được cài đặt.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

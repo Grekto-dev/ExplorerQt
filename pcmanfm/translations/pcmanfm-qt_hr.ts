@@ -1764,6 +1764,14 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
         <source>… e mais %1.</source>
         <translation>… i još %1.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Instalirajte paket „zip” za stvaranje komprimiranih mapa.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Arhiver „%1” nije instaliran.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

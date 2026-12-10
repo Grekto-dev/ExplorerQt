@@ -1747,6 +1747,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… og %1 í viðbót.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Settu upp pakkann „zip“ til að búa til þjappaðar möppur.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Safnforritið „%1“ er ekki uppsett.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

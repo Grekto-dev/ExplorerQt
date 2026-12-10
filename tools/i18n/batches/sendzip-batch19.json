@@ -1,0 +1,450 @@
+{
+ "batch": 19,
+ "what": "p11 (0.3.1 fix): 2 messages of Send to > Compressed (zipped) folder: the zip package is missing, the configured archiver is not installed; arn, lg, ie and kab kept in English on purpose",
+ "todo": [
+  {
+   "id": 1994,
+   "context": "PCManFM::MainWindow",
+   "source": "Instale o pacote “zip” para criar pastas compactadas.",
+   "en": "Install the “zip” package to create compressed folders.",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 1995,
+   "context": "PCManFM::MainWindow",
+   "source": "O arquivador “%1” não está instalado.",
+   "en": "The archiver “%1” is not installed.",
+   "numerus": false,
+   "comment": null
+  }
+ ],
+ "out": {
+  "ar": {
+   "1994": "ثبّت الحزمة “zip” لإنشاء مجلدات مضغوطة.",
+   "1995": "أداة الأرشفة “%1” غير مثبتة."
+  },
+  "arn": {
+   "1994": "Install the “zip” package to create compressed folders.",
+   "1995": "The archiver “%1” is not installed."
+  },
+  "ast": {
+   "1994": "Instala'l paquete “zip” pa crear carpetes comprimíes.",
+   "1995": "L'archivador “%1” nun ta instaláu."
+  },
+  "bg": {
+   "1994": "Инсталирайте пакета „zip“, за да създавате компресирани папки.",
+   "1995": "Архиваторът „%1“ не е инсталиран."
+  },
+  "ca": {
+   "1994": "Instal·leu el paquet «zip» per crear carpetes comprimides.",
+   "1995": "L'arxivador «%1» no està instal·lat."
+  },
+  "cs": {
+   "1994": "Chcete-li vytvářet komprimované složky, nainstalujte balíček „zip“.",
+   "1995": "Archivátor „%1“ není nainstalován."
+  },
+  "cy": {
+   "1994": "Gosodwch y pecyn “zip” i greu ffolderi cywasgedig.",
+   "1995": "Nid yw’r archifydd “%1” wedi’i osod."
+  },
+  "da": {
+   "1994": "Installer pakken “zip” for at oprette komprimerede mapper.",
+   "1995": "Arkiveringsprogrammet “%1” er ikke installeret."
+  },
+  "de": {
+   "1994": "Installieren Sie das Paket „zip“, um ZIP-komprimierte Ordner zu erstellen.",
+   "1995": "Das Archivprogramm „%1“ ist nicht installiert."
+  },
+  "el": {
+   "1994": "Εγκαταστήστε το πακέτο «zip» για να δημιουργείτε συμπιεσμένους φακέλους.",
+   "1995": "Το πρόγραμμα αρχειοθέτησης «%1» δεν είναι εγκατεστημένο."
+  },
+  "eo": {
+   "1994": "Instalu la pakon “zip” por krei kunpremitajn dosierujojn.",
+   "1995": "La arĥivilo “%1” ne estas instalita."
+  },
+  "es": {
+   "1994": "Instale el paquete “zip” para crear carpetas comprimidas.",
+   "1995": "El archivador “%1” no está instalado."
+  },
+  "es_VE": {
+   "1994": "Instale el paquete “zip” para crear carpetas comprimidas.",
+   "1995": "El archivador “%1” no está instalado."
+  },
+  "et": {
+   "1994": "Tihendatud kaustade loomiseks installige pakett „zip“.",
+   "1995": "Arhiivija „%1“ pole installitud."
+  },
+  "eu": {
+   "1994": "Instalatu “zip” paketea karpeta konprimituak sortzeko.",
+   "1995": "“%1” artxibatzailea ez dago instalatuta."
+  },
+  "fi": {
+   "1994": "Asenna zip-paketti, jotta voit luoda pakattuja kansioita.",
+   "1995": "Arkistointiohjelmaa ”%1” ei ole asennettu."
+  },
+  "fil": {
+   "1994": "I-install ang package na “zip” para makagawa ng mga compressed folder.",
+   "1995": "Hindi naka-install ang archiver na “%1”."
+  },
+  "fr": {
+   "1994": "Installez le paquet « zip » pour créer des dossiers compressés.",
+   "1995": "L’archiveur « %1 » n’est pas installé."
+  },
+  "ga": {
+   "1994": "Suiteáil an pacáiste “zip” chun fillteáin chomhbhrúite a chruthú.",
+   "1995": "Níl an cartlannóir “%1” suiteáilte."
+  },
+  "gl": {
+   "1994": "Instale o paquete “zip” para crear cartafoles comprimidos.",
+   "1995": "O arquivador “%1” non está instalado."
+  },
+  "he": {
+   "1994": "התקן את החבילה “zip” כדי ליצור תיקיות דחוסות.",
+   "1995": "תוכנת הארכוב “%1” אינה מותקנת."
+  },
+  "hi": {
+   "1994": "संपीड़ित फ़ोल्डर बनाने के लिए “zip” पैकेज इंस्टॉल करें।",
+   "1995": "आर्काइवर “%1” इंस्टॉल नहीं है।"
+  },
+  "hr": {
+   "1994": "Instalirajte paket „zip” za stvaranje komprimiranih mapa.",
+   "1995": "Arhiver „%1” nije instaliran."
+  },
+  "hu": {
+   "1994": "Tömörített mappák létrehozásához telepítse a „zip” csomagot.",
+   "1995": "A(z) „%1” archiváló nincs telepítve."
+  },
+  "id": {
+   "1994": "Instal paket “zip” untuk membuat folder terkompresi.",
+   "1995": "Pengarsip “%1” tidak terinstal."
+  },
+  "ie": {
+   "1994": "Install the “zip” package to create compressed folders.",
+   "1995": "The archiver “%1” is not installed."
+  },
+  "is": {
+   "1994": "Settu upp pakkann „zip“ til að búa til þjappaðar möppur.",
+   "1995": "Safnforritið „%1“ er ekki uppsett."
+  },
+  "it": {
+   "1994": "Installa il pacchetto “zip” per creare cartelle compresse.",
+   "1995": "L’archiviatore “%1” non è installato."
+  },
+  "ja": {
+   "1994": "圧縮フォルダーを作成するには「zip」パッケージをインストールしてください。",
+   "1995": "アーカイバー「%1」はインストールされていません。"
+  },
+  "ka": {
+   "1994": "შეკუმშული საქაღალდეების შესაქმნელად დააინსტალირეთ პაკეტი „zip“.",
+   "1995": "არქივატორი „%1“ დაინსტალირებული არ არის."
+  },
+  "kab": {
+   "1994": "Install the “zip” package to create compressed folders.",
+   "1995": "The archiver “%1” is not installed."
+  },
+  "kk": {
+   "1994": "Сығылған қалталарды жасау үшін «zip» бумасын орнатыңыз.",
+   "1995": "«%1» мұрағаттаушысы орнатылмаған."
+  },
+  "ko": {
+   "1994": "압축 폴더를 만들려면 “zip” 패키지를 설치하세요.",
+   "1995": "압축 프로그램 “%1”이(가) 설치되어 있지 않습니다."
+  },
+  "lg": {
+   "1994": "Install the “zip” package to create compressed folders.",
+   "1995": "The archiver “%1” is not installed."
+  },
+  "lt": {
+   "1994": "Norėdami kurti suglaudintus aplankus, įdiekite paketą „zip“.",
+   "1995": "Archyvavimo programa „%1“ neįdiegta."
+  },
+  "lv": {
+   "1994": "Lai izveidotu saspiestas mapes, instalējiet pakotni “zip”.",
+   "1995": "Arhivētājs “%1” nav instalēts."
+  },
+  "nb_NO": {
+   "1994": "Installer pakken «zip» for å opprette komprimerte mapper.",
+   "1995": "Arkivprogrammet «%1» er ikke installert."
+  },
+  "nl": {
+   "1994": "Installeer het pakket ‘zip’ om gecomprimeerde mappen te maken.",
+   "1995": "Het archiefprogramma ‘%1’ is niet geïnstalleerd."
+  },
+  "oc": {
+   "1994": "Installatz lo paquet « zip » per crear de dorsièrs compressats.",
+   "1995": "L’archivador « %1 » es pas installat."
+  },
+  "pl": {
+   "1994": "Zainstaluj pakiet „zip”, aby tworzyć foldery skompresowane.",
+   "1995": "Program archiwizujący „%1” nie jest zainstalowany."
+  },
+  "pt": {
+   "1994": "Instale o pacote “zip” para criar pastas comprimidas.",
+   "1995": "O arquivador “%1” não está instalado."
+  },
+  "ro": {
+   "1994": "Instalați pachetul „zip” pentru a crea foldere comprimate.",
+   "1995": "Arhivatorul „%1” nu este instalat."
+  },
+  "ru": {
+   "1994": "Установите пакет «zip», чтобы создавать сжатые папки.",
+   "1995": "Архиватор «%1» не установлен."
+  },
+  "si": {
+   "1994": "සම්පීඩිත ෆෝල්ඩර සෑදීමට “zip” පැකේජය ස්ථාපනය කරන්න.",
+   "1995": "“%1” සංරක්ෂකය ස්ථාපනය කර නැත."
+  },
+  "sk_SK": {
+   "1994": "Ak chcete vytvárať komprimované priečinky, nainštalujte balík „zip“.",
+   "1995": "Archivátor „%1“ nie je nainštalovaný."
+  },
+  "sl": {
+   "1994": "Za ustvarjanje stisnjenih map namestite paket »zip«.",
+   "1995": "Arhivar »%1« ni nameščen."
+  },
+  "sv": {
+   "1994": "Installera paketet ”zip” för att skapa komprimerade mappar.",
+   "1995": "Arkiveringsprogrammet ”%1” är inte installerat."
+  },
+  "tr": {
+   "1994": "Sıkıştırılmış klasör oluşturmak için “zip” paketini yükleyin.",
+   "1995": "“%1” arşivleyicisi yüklü değil."
+  },
+  "ug": {
+   "1994": "پرىسلانغان قىسقۇچ قۇرۇش ئۈچۈن «zip» بوغچىسىنى ئورنىتىڭ.",
+   "1995": "«%1» ئارخىپلىغۇچ ئورنىتىلمىغان."
+  },
+  "uk": {
+   "1994": "Установіть пакет «zip», щоб створювати стиснуті папки.",
+   "1995": "Архіватор «%1» не встановлено."
+  },
+  "vi": {
+   "1994": "Cài đặt gói “zip” để tạo thư mục nén.",
+   "1995": "Trình lưu trữ “%1” chưa được cài đặt."
+  },
+  "zh_CN": {
+   "1994": "请安装“zip”软件包以创建压缩文件夹。",
+   "1995": "未安装归档程序“%1”。"
+  },
+  "zh_TW": {
+   "1994": "請安裝「zip」套件以建立壓縮資料夾。",
+   "1995": "未安裝封存程式「%1」。"
+  }
+ },
+ "meta": {
+  "ar": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "arn": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: not translated (kept in English on purpose)"
+  },
+  "ast": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "bg": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "ca": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "cs": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "cy": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "da": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "de": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "el": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "eo": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "es": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "es_VE": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "et": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "eu": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "fi": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "fil": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "fr": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "ga": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "gl": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "he": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "hi": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "hr": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "hu": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "id": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "ie": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: not translated (kept in English on purpose)"
+  },
+  "is": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "it": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "ja": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "ka": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "kab": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: not translated (kept in English on purpose)"
+  },
+  "kk": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "ko": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "lg": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: not translated (kept in English on purpose)"
+  },
+  "lt": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "lv": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "nb_NO": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "nl": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "oc": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "pl": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "pt": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "ro": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "ru": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "si": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "sk_SK": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "sl": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "sv": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "tr": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "ug": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "uk": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "vi": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "zh_CN": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  },
+  "zh_TW": {
+   "confidence": "machine",
+   "notes": "p11 send-to zip (2): zip package missing, archiver not installed: short UI sentences, Windows 11 wording of the language where known"
+  }
+ }
+}

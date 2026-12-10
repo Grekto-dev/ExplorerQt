@@ -22,3 +22,13 @@ foreach(_dpr 1.5 2)
     set_tests_properties(explorer-ctxmenu-dpr${_tag} PROPERTIES TIMEOUT 120
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endforeach()
+
+# Send to > Compressed (zipped) folder / Compress to > ZIP file: the app's own zip (system zip tool), not the configured archiver (file-roller
+# missing on a clean system made the row do nothing). Archives read back with Python's zipfile.
+add_executable(tst_sendzip tst_sendzip.cpp)
+target_compile_options(tst_sendzip PRIVATE -fexceptions)
+target_include_directories(tst_sendzip PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_sendzip PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME sendto-zip COMMAND tst_sendzip)
+set_tests_properties(sendto-zip PROPERTIES TIMEOUT 180 SKIP_RETURN_CODE 77
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")

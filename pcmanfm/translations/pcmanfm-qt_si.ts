@@ -1758,6 +1758,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… සහ තවත් %1.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>සම්පීඩිත ෆෝල්ඩර සෑදීමට “zip” පැකේජය ස්ථාපනය කරන්න.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>“%1” සංරක්ෂකය ස්ථාපනය කර නැත.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

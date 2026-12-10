@@ -7353,6 +7353,14 @@ They might be useful if those folders are created again.</translation>
         <source>Definir como fundo de tela</source>
         <translation>Set as background</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Install the “zip” package to create compressed folders.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>The archiver “%1” is not installed.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

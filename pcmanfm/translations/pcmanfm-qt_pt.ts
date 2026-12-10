@@ -1778,6 +1778,14 @@ Elas podem ser úteis se essas pastas forem criadas novamente.</translation>
         <source>… e mais %1.</source>
         <translation>… e mais %1.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Instale o pacote “zip” para criar pastas comprimidas.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>O arquivador “%1” não está instalado.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

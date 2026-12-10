@@ -1764,6 +1764,14 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
         <source>… e mais %1.</source>
         <translation>… a %1 dalších.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Chcete-li vytvářet komprimované složky, nainstalujte balíček „zip“.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Archivátor „%1“ není nainstalován.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

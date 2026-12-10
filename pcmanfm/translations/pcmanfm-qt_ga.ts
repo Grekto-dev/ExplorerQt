@@ -1747,6 +1747,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… agus %1 eile.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Suiteáil an pacáiste “zip” chun fillteáin chomhbhrúite a chruthú.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Níl an cartlannóir “%1” suiteáilte.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

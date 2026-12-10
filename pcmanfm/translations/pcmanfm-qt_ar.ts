@@ -1762,6 +1762,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… و%1 أخرى.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>ثبّت الحزمة “zip” لإنشاء مجلدات مضغوطة.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>أداة الأرشفة “%1” غير مثبتة.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

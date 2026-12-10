@@ -1739,6 +1739,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… kaj %1 pliaj.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Instalu la pakon “zip” por krei kunpremitajn dosierujojn.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>La arĥivilo “%1” ne estas instalita.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

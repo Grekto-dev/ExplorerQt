@@ -11,6 +11,7 @@
 #include "explorerimagerotate.h"
 #include "explorerwallpaper.h"
 #include "explorerpopupmotion.h"
+#include "explorerzip.h"
 #include <QElapsedTimer>
 #include <QCursor>
 #include <memory>
@@ -135,10 +136,6 @@ void createShortcuts(QWidget* parent, const Fm::FileInfoList& files, const QStri
     }
 }
 
-bool archiverCanCreate() {
-    auto* archiver = Fm::Archiver::defaultArchiver();
-    return archiver && archiver->canCreateArchive();
-}
 
 // A submenu whose rows are made when it is about to open (QMenu::aboutToShow), not when the parent menu is built: a right click builds the menu,
 // a hover opens one submenu at most. `fillLazyMenus` runs the pending ones by hand (tests, and a caller that wants to read the rows).
@@ -185,10 +182,11 @@ void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, c
             }));
     };
     for(const auto& t : targets) addTarget(t);
-    // "Pasta compactada": the system archiver's own create-archive command (libfm Archiver), same as the libfm "Compress" entry.
-    if(compress) {
-        auto* a = makeAction(sub, QObject::tr("Pasta compactada"), [sources] {
-            if(auto* archiver = Fm::Archiver::defaultArchiver()) archiver->createArchive(nullptr, sources);
+    // "Pasta compactada": "<first item>.zip" beside the items, made by the app itself (ExplorerZip: the system zip tool), like Windows; it does
+    // not depend on the archiver chosen in Preferences (file-roller by default, often not installed: the entry used to do nothing at all).
+    if(compress && !files.empty()) {
+        auto* a = makeAction(sub, QObject::tr("Pasta compactada"), [files, dialogParent] {
+            ExplorerZip::compress(dialogParent(), files.front()->path().parent(), files);
         });
         a->setObjectName(QStringLiteral("explorerSendToCompress"));
         // after Documentos (reference order), i.e. right after the XDG targets
@@ -219,7 +217,7 @@ void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, c
 // `lazy`: the rows are made when the submenu opens (the Windows 11 list builds one of these per right click and nobody opens it most of the time);
 // then the entry is offered when the cheap check says there is a destination (hasSendToTargets) or the archiver can create archives.
 QMenu* buildSendToImpl(QWidget* parent, const std::function<QWidget*()>& dialogParent, const Fm::FileInfoList& files, bool* hasCompress, bool lazy = false) {
-    const bool compress = archiverCanCreate();
+    const bool compress = !files.empty();   // the app's own zip (ExplorerZip): no archiver needed
     if(hasCompress) *hasCompress = compress;
     if(lazy && !compress && !hasSendToTargets()) return nullptr;
     auto* sub = new QMenu(parent);
@@ -905,13 +903,15 @@ QAction* showMoreRow(QMenu* menu, const ModernListHooks& hooks) {
     return a;
 }
 
-// "Compactar para ▸": Arquivo ZIP (the zip tool of the system, as the command bar does) and "Opções adicionais…" (the archiver's own dialog).
+// "Compactar para ▸": Arquivo ZIP (the zip tool of the system, as the command bar does) and "Opções adicionais…" (the archiver's own dialog,
+// offered only when the configured archiver is installed: its PATH lookup runs when the submenu opens, not per right click).
 QAction* compressRow(QMenu* menu, const Fm::FileInfoList& files, const ModernListHooks& hooks) {
-    const bool more = archiverCanCreate();
-    if(!hooks.compressToZip && !more) return nullptr;
+    auto* archiver = Fm::Archiver::defaultArchiver();
+    if(!hooks.compressToZip && !(archiver && archiver->canCreateArchive())) return nullptr;
     auto* sub = new QMenu(menu);
     sub->setObjectName(QStringLiteral("explorerCompressMenu"));
-    new LazyFill(sub, [files, hooks, more](QMenu* m) {   // the two rows are made when the submenu opens
+    new LazyFill(sub, [files, hooks](QMenu* m) {   // the two rows are made when the submenu opens
+        const bool more = ExplorerZip::archiverCanCreate();
         if(hooks.compressToZip) {
             auto* zip = m->addAction(QObject::tr("Arquivo ZIP"));
             zip->setObjectName(QStringLiteral("explorerCompressZip"));
@@ -922,7 +922,8 @@ QAction* compressRow(QMenu* menu, const Fm::FileInfoList& files, const ModernLis
             for(const auto& f : files) sources.push_back(f->path());
             auto* extra = m->addAction(QObject::tr("Opções adicionais…"));
             extra->setObjectName(QStringLiteral("explorerCompressMore"));
-            QObject::connect(extra, &QAction::triggered, extra, [sources] { if(auto* archiver = Fm::Archiver::defaultArchiver()) archiver->createArchive(nullptr, sources); });
+            QPointer<QMenu> owner(m);
+            QObject::connect(extra, &QAction::triggered, extra, [sources, owner] { ExplorerZip::runArchiverCreate(owner ? owner->parentWidget() : nullptr, sources); });
         }
     });
     auto* a = new QAction(QObject::tr("Compactar para…"), menu);
@@ -1204,7 +1205,7 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
             QObject::connect(sendTo, &QAction::hovered, sub, [sub] { fillLazyMenus(sub); });
         }
     }
-    if(compress && !compressMoved) extras << compress;   // no archiver "create" support in the submenu: keep libfm's own entry
+    if(compress && !compressMoved && ExplorerZip::archiverCanCreate()) extras << compress;   // no Send to (not local): libfm's own entry, if the archiver is installed
     else if(compress) compress->setVisible(false);       // lives in Send to > Compressed folder now
     QAction* shortcut = nullptr;
     if(!trash && allNative) {

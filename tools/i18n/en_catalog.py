@@ -692,6 +692,8 @@ add("PCManFM::ExplorerNavMenu", [
 add("PCManFM::MainWindow", [
     ("Não foi possível criar o arquivo ZIP", "Could not create the ZIP file"),
     ("O programa zip não foi encontrado.", "The zip program was not found."),
+    ("Instale o pacote “zip” para criar pastas compactadas.", "Install the “zip” package to create compressed folders."),
+    ("O arquivador “%1” não está instalado.", "The archiver “%1” is not installed."),
     ("Selecione itens locais da mesma pasta.", "Select local items from the same folder."),
     ("Um dos nomes selecionados não pode ser representado no processo local.", "One of the selected names cannot be represented in the local process."),
     ("Já existe um item em %1.", "An item already exists at %1."),

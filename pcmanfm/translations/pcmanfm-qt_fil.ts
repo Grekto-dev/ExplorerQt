@@ -1755,6 +1755,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… at %1 pa.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>I-install ang package na “zip” para makagawa ng mga compressed folder.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Hindi naka-install ang archiver na “%1”.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

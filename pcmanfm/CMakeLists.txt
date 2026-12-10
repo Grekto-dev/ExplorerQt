@@ -8,6 +8,8 @@ set(pcmanfm_CORE_SRCS
     explorerchrome.cpp
     explorerchrome.h
     explorercontextmenu.cpp
+    explorerzip.cpp
+    explorerzip.h
     explorercontextmenu.h
     explorermenuconfig.cpp
     explorermenuconfig.h

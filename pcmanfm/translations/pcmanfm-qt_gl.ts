@@ -1760,6 +1760,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… e %1 máis.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Instale o paquete “zip” para crear cartafoles comprimidos.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>O arquivador “%1” non está instalado.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

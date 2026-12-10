@@ -1764,6 +1764,14 @@ They might be useful if those folders are created again.</source>
         <source>… e mais %1.</source>
         <translation>… और %1 अन्य.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>संपीड़ित फ़ोल्डर बनाने के लिए “zip” पैकेज इंस्टॉल करें।</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>आर्काइवर “%1” इंस्टॉल नहीं है।</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

@@ -1764,6 +1764,14 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <source>… e mais %1.</source>
         <translation>… ja veel %1.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Tihendatud kaustade loomiseks installige pakett „zip“.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Arhiivija „%1“ pole installitud.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

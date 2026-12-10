@@ -1763,6 +1763,14 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <source>… e mais %1.</source>
         <translation>… en nog %1.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Installeer het pakket ‘zip’ om gecomprimeerde mappen te maken.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>Het archiefprogramma ‘%1’ is niet geïnstalleerd.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>

@@ -1766,6 +1766,14 @@ Ils peuvent être utiles si ces dossiers sont à nouveau créés.</translation>
         <source>… e mais %1.</source>
         <translation>… et %1 de plus.</translation>
     </message>
+    <message>
+        <source>Instale o pacote “zip” para criar pastas compactadas.</source>
+        <translation>Installez le paquet « zip » pour créer des dossiers compressés.</translation>
+    </message>
+    <message>
+        <source>O arquivador “%1” não está instalado.</source>
+        <translation>L’archiveur « %1 » n’est pas installé.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
