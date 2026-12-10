@@ -30,6 +30,8 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QSaveFile>
+#include <QScreen>
+#include <QWindow>
 #include <QScopeGuard>
 #include <QSettings>
 #include <QTabWidget>
@@ -93,6 +95,27 @@ static QString diskValue(const QString& file, const QString& group, const QStrin
     return QString();
 }
 }  // namespace
+
+namespace {
+// Recorded from inside the submenu's own events: every native geometry the popup is given while it is shown must already carry its
+// final size. Qt marks a popup visible before its Show event, so a QWidget::move() made there reaches the native window as
+// "new position + the size the QWindow still had" (100 x 30 for a QMenu never shown before); on X11 that request is mapped and read
+// back (0.3.2 report: a one-row strip of the submenu for 1-2 s, then the whole box).
+struct NativeSizeSpy final : QObject {
+    QStringList problems;
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        auto* sub = qobject_cast<QMenu*>(watched);
+        const auto t = event->type();
+        if(sub && sub->isVisible() && (t == QEvent::Move || t == QEvent::Resize) && sub->windowHandle()) {
+            const QSize native = sub->windowHandle()->geometry().size();
+            if(native != sub->size())
+                problems << QStringLiteral("%1: native window %2x%3 while the menu is %4x%5 (event %6)").arg(sub->title()).arg(native.width())
+                                .arg(native.height()).arg(sub->width()).arg(sub->height()).arg(int(t));
+        }
+        return false;
+    }
+};
+}   // namespace
 
 class CtxMenuTest : public QObject {
     Q_OBJECT
@@ -1044,6 +1067,67 @@ private Q_SLOTS:
             QCOMPARE(CM::kSubmenuTopOptions, 5);
         });
         QVERIFY(!QTest::currentTestFailed());
+    }
+
+    // Opens every submenu of `m` by hovering its row (the owner's gesture), in order, and checks: the shown popup has every row and its native
+    // window has the final geometry, no mask cuts it, and the submenu opened before is closed (not left on screen).
+    static void hoverEverySubmenu(QMenu* m, NativeSizeSpy& spy, QStringList& problems) {
+        QList<QAction*> rows;
+        for(QAction* a : m->actions()) if(a->isVisible() && a->menu() && a->isEnabled()) rows << a;
+        if(rows.isEmpty()) { problems << QStringLiteral("no submenu row"); return; }
+        for(QAction* a : rows) a->menu()->installEventFilter(&spy);
+        QMenu* previous = nullptr;
+        for(QAction* a : rows) {
+            QMenu* sub = a->menu();
+            QTest::mouseMove(m->windowHandle(), m->actionGeometry(a).center());
+            if(!QTest::qWaitFor([&] { return sub->isVisible(); }, 3000)) {   // offscreen hover can miss the delay timer: same path by keys
+                m->setActiveAction(a);
+                QTest::keyClick(m, Qt::Key_Right);
+            }
+            if(!QTest::qWaitFor([&] { return sub->isVisible(); }, 3000)) { problems << sub->title() + QStringLiteral(": did not open"); continue; }
+            QTest::qWait(30);
+            QWindow* win = sub->windowHandle();
+            if(!win || win->geometry() != sub->geometry())
+                problems << QStringLiteral("%1: native %2 != menu %3").arg(sub->title(), win ? QStringLiteral("%1,%2 %3x%4").arg(win->x()).arg(win->y()).arg(win->width()).arg(win->height()) : QStringLiteral("none"),
+                                                                       QStringLiteral("%1,%2 %3x%4").arg(sub->x()).arg(sub->y()).arg(sub->width()).arg(sub->height()));
+            if(sub->size() != sub->sizeHint().expandedTo(sub->minimumSize()))
+                problems << QStringLiteral("%1: %2x%3 is not the size of all its rows").arg(sub->title()).arg(sub->width()).arg(sub->height());
+            if(!sub->mask().isEmpty() && !sub->mask().contains(sub->rect())) problems << sub->title() + QStringLiteral(": a mask cuts the menu");
+            if(previous && (previous->isVisible() || (previous->windowHandle() && previous->windowHandle()->isVisible())))
+                problems << previous->title() + QStringLiteral(": still shown after ") + sub->title() + QStringLiteral(" opened");
+            previous = sub;
+        }
+        for(QAction* a : rows) a->menu()->removeEventFilter(&spy);
+    }
+
+    // Owner's 0.3.2 recording (classic menu, dark, folder background near the bottom of the screen): hovering Sort by / New / View showed a
+    // one-row strip of the submenu for 1-2 s. Classic and modern, file and background menus, menu in the middle and at the bottom of the screen.
+    void hoveredSubmenusAreShownWholeFromTheFirstFrame() {
+        for(const bool classic : {true, false}) {
+            settings().setClassicContextMenu(classic);
+            useDark();
+            for(const bool atBottom : {false, true}) {
+                for(const QString& item : {QString(), QStringLiteral("Documentos")}) {
+                    MainWindow w(path(root_->path()));
+                    w.show();
+                    QVERIFY(QTest::qWaitForWindowExposed(&w));
+                    NativeSizeSpy spy;
+                    QStringList problems;
+                    rightClick(w, item, [&](QMenu* m) {
+                        if(atBottom) {   // the root menu flush with the bottom of the screen: submenus are pushed up to fit
+                            const QRect screen = m->screen()->availableGeometry();
+                            m->move(m->x(), screen.bottom() + 1 - m->height());
+                            QTest::qWait(20);
+                        }
+                        hoverEverySubmenu(m, spy, problems);
+                    });
+                    problems << spy.problems;
+                    QVERIFY2(problems.isEmpty(), qPrintable(QStringLiteral("%1 menu, %2, %3:\n").arg(classic ? QStringLiteral("classic") : QStringLiteral("modern"),
+                                                                atBottom ? QStringLiteral("bottom") : QStringLiteral("middle"), item.isEmpty() ? QStringLiteral("background") : item)
+                                                            + problems.join(QLatin1Char('\n'))));
+                }
+            }
+        }
     }
 
     static QWidget* shadowOf(QMenu* m) {

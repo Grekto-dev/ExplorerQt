@@ -454,7 +454,15 @@ protected:
                     const bool flippedLeft = sub->x() <= parentMenu->geometry().left();
                     const int x = flippedLeft ? sub->x() : parentMenu->geometry().left() + parentMenu->width() - 1 - kSubmenuOverlap;
                     const int y = qAbs(sub->y() - qtY) <= 1 ? wantedY : sub->y();   // untouched when Qt moved it to fit the screen
-                    if(x != sub->x() || y != sub->y()) sub->move(x, y);
+                    if(x != sub->x() || y != sub->y()) {
+                        // Qt has already marked the popup visible when Show arrives, so QWidget::move() goes straight to QWindow::setPosition(),
+                        // which sends the native window the new position with the size the QWindow still has (100 x 30 for a submenu never
+                        // shown before: QMenu creates its window before it knows its rows). On X11 that strip was what the compositor showed
+                        // first (a one-row submenu for up to 1-2 s on a slow machine) since the 0.3.1 menus no longer fade in. Give the native
+                        // window the whole rectangle in one request; move() then finds it in place and sends nothing more.
+                        if(QWindow* window = sub->windowHandle()) window->setGeometry(QRect(QPoint(x, y), sub->size()));
+                        sub->move(x, y);
+                    }
                     break;
                 }
             }
