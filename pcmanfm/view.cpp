@@ -385,7 +385,7 @@ bool View::routePointer(QAbstractItemView* child, QEvent* event) {
         routing_ = true;
         QCoreApplication::sendEvent(vp, &moved);
         routing_ = false;
-        me->setAccepted(moved.isAccepted());
+        me->accept();   // handled at the moved point: QApplication must not offer the original to the parents as well
         return true;
     };
     switch(event->type()) {
@@ -427,7 +427,7 @@ bool View::routePointer(QAbstractItemView* child, QEvent* event) {
         routing_ = true;
         QCoreApplication::sendEvent(vp, &moved);
         routing_ = false;
-        ce->setAccepted(moved.isAccepted());
+        ce->accept();   // an ignored event would travel on to FolderView a second time (a second menu)
         return true;
     }
     default: return false;

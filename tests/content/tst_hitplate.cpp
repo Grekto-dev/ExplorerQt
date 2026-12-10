@@ -197,21 +197,24 @@ private Q_SLOTS:
         QVERIFY2(during.isEmpty(), qPrintable(QStringLiteral("band in the gap selected during the drag: ") + during.join(QLatin1Char(','))));
         QVERIFY2(selectedNames(w).isEmpty(), qPrintable(QStringLiteral("band in the gap selected: ") + selectedNames(w).join(QLatin1Char(','))));
         QTest::qWait(450);
-        // the same band, ending on a's label: a only (b's cell is touched, its plate is not)
+        // a band from the gap that reaches a's label (only a's column): a
         const QRect pa = explorerCellPlateRect(w.list, a);
-        QTest::mousePress(vp(w), Qt::LeftButton, {}, to);
-        for(int i = 1; i <= 6; ++i) QTest::mouseMove(vp(w), to + (QPoint(pa.right() - 2, pa.bottom() - 3) - to) * i / 6);
+        const QPoint onLabel(pa.center().x() + 4, pa.bottom() - 3);
+        QTest::mousePress(vp(w), Qt::LeftButton, {}, from);
+        for(int i = 1; i <= 6; ++i) QTest::mouseMove(vp(w), from + (onLabel - from) * i / 6);
         QTest::qWait(20);
         QCOMPARE(selectedNames(w), QStringList{QStringLiteral("a.mp3")});
-        QTest::mouseRelease(vp(w), Qt::LeftButton, {}, QPoint(pa.right() - 2, pa.bottom() - 3));
+        QTest::mouseRelease(vp(w), Qt::LeftButton, {}, onLabel);
         QTest::qWait(30);
         QCOMPARE(selectedNames(w), QStringList{QStringLiteral("a.mp3")});
         // the band shrinks back into the gap: the item leaves the selection again (narrowed while dragging, not only at the end)
         QTest::qWait(450);
-        QTest::mousePress(vp(w), Qt::LeftButton, {}, to);
-        QTest::mouseMove(vp(w), QPoint(pa.right() - 2, pa.bottom() - 3));
-        QTest::mouseMove(vp(w), QPoint(pa.right() - 2, from.y()));
-        QTest::mouseRelease(vp(w), Qt::LeftButton, {}, QPoint(pa.right() - 2, from.y()));
+        QTest::mousePress(vp(w), Qt::LeftButton, {}, from);
+        QTest::mouseMove(vp(w), onLabel);
+        QTest::qWait(20);
+        QCOMPARE(selectedNames(w), QStringList{QStringLiteral("a.mp3")});
+        QTest::mouseMove(vp(w), QPoint(onLabel.x(), from.y() + 3));
+        QTest::mouseRelease(vp(w), Qt::LeftButton, {}, QPoint(onLabel.x(), from.y() + 3));
         QTest::qWait(30);
         QVERIFY2(selectedNames(w).isEmpty(), qPrintable(selectedNames(w).join(QLatin1Char(','))));
         park(w);
@@ -257,21 +260,34 @@ private Q_SLOTS:
             QTest::mouseRelease(vp(w), Qt::RightButton, {}, p);
             QTest::qWait(120);
         };
-        rightClick(side);
+        rightClick(iconCentre(w, alfa));   // on the icon (libfm's own hit test): one menu, the item's
         QCOMPARE(clicks, 1);
-        QVERIFY2(got && got->displayName() == QStringLiteral("Alfa"), "the right click beside the icon is the item's menu");
-        rightClick(underLabel(w, alfa));
+        QVERIFY(got && got->displayName() == QStringLiteral("Alfa"));
+        got.reset();
+        rightClick(side);                  // beside the icon, on the plate: one menu (not two), the item's
         QCOMPARE(clicks, 2);
+        QVERIFY2(got && got->displayName() == QStringLiteral("Alfa"), "the right click beside the icon is the item's menu");
+        rightClick(underLabel(w, alfa));   // under the label: the background's
+        QCOMPARE(clicks, 3);
         QVERIFY2(!got, "the right click under the label is the background menu");
         QVERIFY(selectedNames(w).isEmpty());
         closer.stop();
         QTest::qWait(450);
-        // double click beside the icon opens the folder
-        const QString before = QString::fromUtf8(w.window->currentPage()->path().toString().get());
+        // a double click under the label opens nothing; beside the icon it opens the folder
+        int doubles = 0;
+        connect(w.list, &QAbstractItemView::doubleClicked, this, [&](const QModelIndex&) { ++doubles; });
+        const QPoint gap = underLabel(w, alfa);
+        QTest::mouseClick(vp(w), Qt::LeftButton, {}, gap);   // QTest's double click is the second press only (offscreen): the first one comes first
+        QTest::mouseDClick(vp(w), Qt::LeftButton, {}, gap);
+        QTest::qWait(100);
+        QCOMPARE(doubles, 0);
+        QTest::qWait(450);
+        QTest::mouseClick(vp(w), Qt::LeftButton, {}, side);
         QTest::mouseDClick(vp(w), Qt::LeftButton, {}, side);
-        QTRY_VERIFY2(QString::fromUtf8(w.window->currentPage()->path().toString().get()).endsWith(QStringLiteral("/Alfa")),
-                     qPrintable(before + QStringLiteral(" -> ") + QString::fromUtf8(w.window->currentPage()->path().toString().get())));
-        park(w);
+        QCOMPARE(doubles, 1);
+        QTRY_VERIFY(QString::fromUtf8(w.window->currentPage()->path().toString().get()).endsWith(QStringLiteral("/Alfa")));
+        QTest::qWait(100);
+        // the view now shows Alfa: no index of the fixture is valid any more
     }
 
     // manual: P12_BAND_BENCH=1, taskset -c 0. CPU of one band move over 2 000 items (QListView's own band + the plate narrowing)
