@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 /*
  * ExplorerQt: the size of a folder for the item tip ("Size: 2.51 GB"), added up in the background.
  *

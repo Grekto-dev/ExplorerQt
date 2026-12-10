@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 /*
  * ExplorerQt: folder size for the item tip (see explorerfoldersize.h).
  */
