@@ -38,7 +38,7 @@ bool writeFile(const QString& path) {
 QString r2s(const QRect& r) { return QStringLiteral("(%1,%2 %3x%4)").arg(r.x()).arg(r.y()).arg(r.width()).arg(r.height()); }
 // 196 characters with no space (the recording: a hash name), and one with spaces
 const QString kHash = QStringLiteral("65d1446fc3e9afa2d0cb2d0c9e500eab6a54721d66024e6c0aae5c674ec28045");
-QString longHashName() { return kHash + kHash.left(40) + QStringLiteral(".png"); }
+QString longHashName() { return kHash + kHash + kHash.left(64) + QStringLiteral(".png"); }
 const QString kSpaced = QStringLiteral("Gravação de tela 2026-12-10 133520 relatório final da reunião de planejamento do trimestre.mp4");
 const QString kFolder = QStringLiteral("Pasta com um nome bem comprido para ocupar varias linhas");
 int lineCount(QTextEdit* te) {
@@ -156,11 +156,11 @@ private Q_SLOTS:
         auto w = open(dark, mode);
         QVERIFY(w.list);
         QTRY_VERIFY(byName(w, longHashName()).isValid());
+        int overflowing = 0;
         for(const QString& name : {longHashName(), kSpaced, kFolder}) {
             const QModelIndex idx = byName(w, name);
             QVERIFY(idx.isValid());
-            w.child->scrollToTop();
-            QTest::qWait(30);
+            select(w, idx);   // scrolls the item into view first: the layout and the plate are taken where the editor opens
             const auto before = layoutOf(w);
             const QRect plate = explorerCellPlateRect(w.list, idx), cell = w.list->visualRect(idx);
             QPointer<QTextEdit> te = f2(w, idx);
@@ -187,8 +187,13 @@ private Q_SLOTS:
             // as wide as the plate, on the plate; the first line where the label's first line was (border + padding above it)
             QVERIFY2(te->x() == plate.x() && te->width() == plate.width(), qPrintable(what));
             QVERIFY2(te->y() == labelTop(w, idx) - 2, qPrintable(what + QStringLiteral(" label top %1").arg(labelTop(w, idx))));
-            // over the row below: it reaches past its own cell, the grid did not move, and it is the topmost widget there
-            QVERIFY2(te->geometry().bottom() > cell.bottom(), qPrintable(what + QStringLiteral(": the editor stays inside the cell")));
+            // over the row below: a name taller than the room under the icon reaches past its own cell; the grid did not move; the editor is
+            // the topmost widget there
+            const bool needsMore = te->document()->size().height() > cell.bottom() + 1 - labelTop(w, idx);
+            if(needsMore) {
+                ++overflowing;
+                QVERIFY2(te->geometry().bottom() > cell.bottom(), qPrintable(what + QStringLiteral(": the editor stays inside the cell")));
+            }
             QCOMPARE(layoutOf(w), before);
             const QPoint below(te->geometry().center().x(), te->geometry().bottom() - 3);
             QWidget* top = w.list->viewport()->childAt(below);
@@ -213,6 +218,7 @@ private Q_SLOTS:
             QVERIFY(QFileInfo::exists(QDir(fixture_.path()).filePath(name)));
             QCOMPARE(layoutOf(w), before);
         }
+        QVERIFY2(overflowing > 0, "no name of the fixture is taller than its cell in this mode: the case is not exercised");
     }
 
     // The box follows the text while typing (grows with each line, shrinks back), Enter renames
@@ -226,9 +232,9 @@ private Q_SLOTS:
         QVERIFY(w.list);
         QTRY_VERIFY(byName(w, from).isValid());
         const QModelIndex idx = byName(w, from);
-        const auto before = layoutOf(w);
         QPointer<QTextEdit> te = f2(w, idx);
         QVERIFY(te);
+        const auto before = layoutOf(w);   // after F2: opening it scrolls the item into view
         QCOMPARE(te->textCursor().selectedText(), from.left(from.size() - 4));
         QTest::keyClicks(te, QStringLiteral("renomeado-%1-%2").arg(QLatin1String(dark ? "dark" : "light"), mode));
         QTest::qWait(30);
@@ -253,14 +259,17 @@ private Q_SLOTS:
     void editorStopsAtTheBottomOfTheViewport() {
         auto w = open(true, QStringLiteral("l"));
         QVERIFY(w.list);
-        QTRY_VERIFY(byName(w, longHashName()).isValid());
-        const QModelIndex idx = byName(w, longHashName());
-        w.window->resize(1104, 260);
+        QTRY_VERIFY(byName(w, kSpaced).isValid());
+        const QModelIndex idx = byName(w, kSpaced);   // in the second row of the grid
+        w.window->resize(1104, 260);   // the window's minimum: a list about 260 px tall
         QTest::qWait(200);
-        // put the long item's label near the bottom edge of the viewport
         select(w, idx);
-        const int want = labelTop(w, idx) + 2 * QFontMetrics(w.list->font()).lineSpacing() - w.list->viewport()->height();
-        w.list->verticalScrollBar()->setValue(w.list->verticalScrollBar()->value() + want);
+        w.child->scrollToTop();
+        QTest::qWait(60);
+        // scroll until the visible list ends two lines below the label's top
+        const int want = labelTop(w, idx) + 2 * QFontMetrics(w.list->font()).lineSpacing() + 4 - w.list->viewport()->height();
+        QVERIFY2(want > 0 && want <= w.list->verticalScrollBar()->maximum(), qPrintable(QStringLiteral("scroll %1 of %2").arg(want).arg(w.list->verticalScrollBar()->maximum())));
+        w.list->verticalScrollBar()->setValue(want);
         QTest::qWait(60);
         QTextEdit* te = nullptr;
         QTest::qWait(250);
