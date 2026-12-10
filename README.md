@@ -6,7 +6,7 @@
 
 > **Independent project.** ExplorerQt is not affiliated with, sponsored by or endorsed by Microsoft. "Windows" and "Explorer" are trademarks of Microsoft Corporation, used here only to say which look the program imitates. No asset taken from Windows is distributed with it (see [Windows icons](#windows-icons)); the bundled Fluent icons and Selawik font are Microsoft's open-source releases under the MIT and SIL OFL licenses.
 
-**Status:** version **0.3.1**, the ninth tagged release (0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it). It works on X11 desktops, but it is a young project with rough edges: read [Known limitations](#known-limitations) before relying on it. Project page: <https://github.com/Grekto-dev/ExplorerQt>
+**Status:** version **0.3.2**, the tenth tagged release (0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it). It works on X11 desktops, but it is a young project with rough edges: read [Known limitations](#known-limitations) before relying on it. Project page: <https://github.com/Grekto-dev/ExplorerQt>
 
 ![ExplorerQt, light theme](docs/images/explorerqt-light.png)
 
@@ -37,7 +37,7 @@ Binary builds are published on the [Releases](https://github.com/Grekto-dev/Expl
 **`.deb` package** (Ubuntu 24.04 / Linux Mint 22, amd64):
 
 ```bash
-sudo apt install ./explorerqt_0.3.1_amd64.deb
+sudo apt install ./explorerqt_0.3.2_amd64.deb
 explorerqt
 ```
 

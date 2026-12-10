@@ -25,7 +25,7 @@ class CommandLineSafety(unittest.TestCase):
     def test_version_uses_the_fork_version_but_keeps_the_executable_name(self):
         result = self.run_cli(['--version'])
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.strip(), 'explorerqt 0.3.1')
+        self.assertEqual(result.stdout.strip(), 'explorerqt 0.3.2')
 
     def run_without_display(self, arguments):
         # An SSH session or a container: no X server, no Wayland socket and no platform chosen by the caller.
@@ -36,7 +36,7 @@ class CommandLineSafety(unittest.TestCase):
             return subprocess.run([str(BINARY), *arguments], env=env, text=True, capture_output=True, timeout=10, check=False)
 
     def test_version_and_help_work_without_a_display(self):
-        for arguments, expected in ((['--version'], 'explorerqt 0.3.1'), (['-v'], 'explorerqt 0.3.1'),
+        for arguments, expected in ((['--version'], 'explorerqt 0.3.2'), (['-v'], 'explorerqt 0.3.2'),
                                     (['--help'], 'Run ExplorerQt as a daemon'), (['-h'], 'Run ExplorerQt as a daemon')):
             with self.subTest(arguments=arguments):
                 result = self.run_without_display(arguments)
