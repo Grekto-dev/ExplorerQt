@@ -82,7 +82,7 @@ class Licences(unittest.TestCase):
 
     def test_third_party_notices_cover_the_components_of_the_about_page(self):
         t = (ROOT / 'packaging/THIRD_PARTY_NOTICES.md').read_text()
-        for needle in ('ExplorerQt', 'PCManFM-Qt', '0.3.0', 'libfm-qt', 'LGPL-2.1-or-later', 'Qt 6.8.3', 'LGPL-3.0-only', 'Fluent UI System Icons', 'MIT',
+        for needle in ('ExplorerQt', 'PCManFM-Qt', '0.3.1', 'libfm-qt', 'LGPL-2.1-or-later', 'Qt 6.8.3', 'LGPL-3.0-only', 'Fluent UI System Icons', 'MIT',
                        'Selawik', 'SIL Open Font License 1.1', 'ICU', 'NOT included, NOT redistributed', 'https://github.com/Grekto-dev/ExplorerQt',
                        'trademark'):
             self.assertIn(needle, t, needle)
