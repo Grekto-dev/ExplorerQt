@@ -119,8 +119,9 @@ public:
     }
 
     void attach(QWidget* popup, Kind kind) {
-        popup->setProperty(kKindProperty, int(kind));
-        if(popup->property("explorerPopupMotion").toBool()) return;
+        popup->setProperty(kKindProperty, int(kind));   // also read by the menus that cascade from this one (cascadeKind)
+        // A kind that never moves (the context menus) is not watched at all: it costs what a plain QMenu costs.
+        if(!P::animates(kind) || popup->property("explorerPopupMotion").toBool()) return;
         popup->setProperty("explorerPopupMotion", true);
         popup->installEventFilter(this);
         if(auto* menu = qobject_cast<QMenu*>(popup)) {
@@ -143,13 +144,12 @@ protected:
 
 private:
     Kind kindOf(const QWidget* popup) const {
-        auto kind = Kind(popup->property(kKindProperty).toInt());
-        if(kind == Kind::ContextMenu || kind == Kind::CommandMenu) {
-            // The new popup is not on Qt's popup stack yet when its Show arrives: any active popup is the one it cascades from.
-            QWidget* active = QApplication::activePopupWidget();
-            if(active && active != popup && qobject_cast<const QMenu*>(popup)) kind = Kind::Submenu;
-        }
-        return kind;
+        const auto kind = Kind(popup->property(kKindProperty).toInt());
+        // The new popup is not on Qt's popup stack yet when its Show arrives: any active popup is the one it cascades from.
+        QWidget* active = QApplication::activePopupWidget();
+        if(!active || active == popup || !qobject_cast<const QMenu*>(popup)) return kind;
+        const QVariant parent = active->property(kKindProperty);   // a popup the app never classified counts as a plain menu
+        return P::cascadeKind(parent.isValid() ? Kind(parent.toInt()) : Kind::Menu, kind);
     }
 
     void stop(QObject* popup) {

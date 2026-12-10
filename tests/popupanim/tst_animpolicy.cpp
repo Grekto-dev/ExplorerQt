@@ -45,7 +45,8 @@ private Q_SLOTS:
     }
 
     void openDurationsAreTheMeasuredMedians() {
-        checkWithinMeasurement(P::motionFor(P::Kind::ContextMenu).openMs, "context_menu_file_open");
+        // Windows fades its context menu in (155 ms); the app keeps that fade for its OTHER menus (Kind::Menu), not for the context menus.
+        checkWithinMeasurement(P::motionFor(P::Kind::Menu).openMs, "context_menu_file_open");
         checkWithinMeasurement(P::motionFor(P::Kind::CommandMenu).openMs, "commandbar_menus_open");
         checkWithinMeasurement(P::motionFor(P::Kind::ToolTip).openMs, "tooltip_item_infotip");
         // Submenus (View, New) are in ANIM-MEASURE.md only (180-270 ms, reveal + fade): the centre of that range.
@@ -65,11 +66,38 @@ private Q_SLOTS:
         QVERIFY(settle(surface("context_menu_file_close_click_outside")) <= frame(surface("context_menu_file_close_click_outside")) + 10);
         QVERIFY(settle(surface("address_bar_flyout_close_esc")) <= frame(surface("address_bar_flyout_close_esc")) + 1);
         QCOMPARE(P::motionFor(P::Kind::ContextMenu).closeMs, 0);
+        QCOMPARE(P::motionFor(P::Kind::Menu).closeMs, 0);
         QCOMPARE(P::motionFor(P::Kind::Submenu).closeMs, 0);
         QCOMPARE(P::motionFor(P::Kind::Flyout).closeMs, 0);
         QCOMPARE(P::motionFor(P::Kind::ToolTip).closeMs, 0);
         // The command-bar drop-downs are the exception: they fade out (median 204 ms).
         checkWithinMeasurement(P::motionFor(P::Kind::CommandMenu).closeMs, "commandbar_menus_close_esc");
+    }
+
+    // The owner's decision (docs/fidelity/animations.md): a right-click menu and everything opened from it appear at once, unlike Windows
+    // (155 ms fade). The command-bar menus, the other menus, their submenus, the flyout and the tool tips keep their measured fades.
+    void contextMenusDoNotMove() {
+        const P::Motion ctx = P::motionFor(P::Kind::ContextMenu);
+        QCOMPARE(ctx.openMs, 0);
+        QCOMPARE(ctx.closeMs, 0);
+        QVERIFY(!P::animates(P::Kind::ContextMenu));
+        for(const P::Kind k : {P::Kind::Menu, P::Kind::Submenu, P::Kind::CommandMenu, P::Kind::Flyout, P::Kind::ToolTip}) QVERIFY(P::animates(k));
+    }
+
+    void submenusOfAContextMenuDoNotFadeOthersFadeAsSubmenus() {
+        const P::Kind all[] = {P::Kind::ContextMenu, P::Kind::Menu, P::Kind::Submenu, P::Kind::CommandMenu, P::Kind::Flyout, P::Kind::ToolTip};
+        for(const P::Kind own : all) {
+            // whatever the cascade was styled as (a plain menu, a command menu...), opened from a context menu it opens at once
+            QCOMPARE(int(P::cascadeKind(P::Kind::ContextMenu, own)), int(P::Kind::ContextMenu));
+            QVERIFY(!P::animates(P::cascadeKind(P::Kind::ContextMenu, own)));
+        }
+        for(const P::Kind parent : {P::Kind::Menu, P::Kind::Submenu, P::Kind::CommandMenu, P::Kind::Flyout}) {
+            // the submenus of the command-bar drop-downs and of the other menus keep the 225 ms submenu fade
+            QCOMPARE(int(P::cascadeKind(parent, P::Kind::Menu)), int(P::Kind::Submenu));
+            QCOMPARE(int(P::cascadeKind(parent, P::Kind::CommandMenu)), int(P::Kind::Submenu));
+            QCOMPARE(P::motionFor(P::cascadeKind(parent, P::Kind::Menu)).openMs, (180 + 270) / 2);
+            QCOMPARE(int(P::cascadeKind(parent, P::Kind::ContextMenu)), int(P::Kind::ContextMenu));   // a context menu never fades
+        }
     }
 
     void submenuDelayIsMenuShowDelay() {
@@ -90,7 +118,7 @@ private Q_SLOTS:
         QVERIFY(surface("context_menu_file_open").value(QStringLiteral("best_model")).toString().startsWith(QLatin1String("bezier(0,0,0,1)")));
         // Mean distance of the measured context-menu frames from the chosen curve (start free per repetition = the frame before t_rel 0):
         // smaller for the ease-out than for a linear ramp of the same duration.
-        const double D = P::motionFor(P::Kind::ContextMenu).openMs;
+        const double D = P::motionFor(P::Kind::Menu).openMs;
         double errEase = 0, errLinear = 0; int n = 0;
         for(const auto& r : surface("context_menu_file_open").value(QStringLiteral("reps")).toArray()) {
             const QJsonObject rep = r.toObject();

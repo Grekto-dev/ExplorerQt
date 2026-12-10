@@ -1195,7 +1195,7 @@ QMenu* ExplorerComputerPage::buildContextMenu(const QString& id) {
         connect(copy, &QAction::triggered, copy, [uri] { Fm::copyFilesToClipboard(Fm::FilePathList{Fm::FilePath::fromUri(uri.constData())}); });
         explorerInstallMenuIconRow(menu, {ExplorerMenuRowButton{copy, QStringLiteral("menuCopy"), QStringLiteral("copy"), label, label + QStringLiteral(" (") + QKeySequence(QKeySequence::Copy).toString(QKeySequence::NativeText) + QLatin1Char(')'), true}});
     }
-    else ExplorerAnimation::styleMenu(menu);
+    else ExplorerAnimation::styleContextMenu(menu);
     return menu;
 }
 

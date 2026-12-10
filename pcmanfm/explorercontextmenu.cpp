@@ -157,6 +157,8 @@ private:
     bool done_ = false;
 };
 
+int g_mountScans = 0;   // mount tables read by Send to (the cost test: none per right click, one per opening of the submenu)
+
 // Order and labels of the Windows "Enviar para" submenu (measured: dark-folder-hover-sendto.png): Desktop (criar atalho),
 // [Mail recipient, Bluetooth device: omitted], Documents, Compressed folder, drives. Bookmarks (our addition) come last.
 void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, const Fm::FileInfoList& files, bool compress) {
@@ -196,6 +198,8 @@ void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, c
         sub->insertAction(before, a);
     }
     // Mounted removable/network volumes (reference: "unidade de rede"/CD): real mount points under /media, /run/media, /mnt.
+    // QStorageInfo::mountedVolumes() calls statfs() on EVERY mount, network shares included: done only when the submenu opens (see buildSendTo).
+    ++g_mountScans;
     for(const QStorageInfo& v : QStorageInfo::mountedVolumes()) {
         const QString root = v.rootPath();
         if(!v.isValid() || !v.isReady() || v.isReadOnly()) continue;
@@ -331,7 +335,7 @@ void customizeMenu(QMenu* menu, const QHash<QString, QAction*>& actions, EMC::Co
     ExplorerMenuEngine::Builtins builtins;
     for(auto it = actions.begin(); it != actions.end(); ++it) if(it.value()) builtins.actions.insert(it.key(), it.value());
     ExplorerMenuEngine::Options options;
-    if(!classic) options.styleSubmenu = [](QMenu* sub) { ExplorerAnimation::styleMenu(sub); };   // the classic style adopts the submenus itself (applyStyle)
+    if(!classic) options.styleSubmenu = [](QMenu* sub) { ExplorerAnimation::styleContextMenu(sub); };   // the classic style adopts the submenus itself (applyStyle)
     ExplorerMenuEngine::apply(menu, ctx, builtins, options);
 }
 
@@ -650,7 +654,7 @@ void adoptMenu(QMenu* root, QMenu* m) {
         });
         if(auto* style = sharedChild<MnemonicStyle>(root)) m->setStyle(style);
         if(auto* reveal = sharedChild<MnemonicReveal>(root)) m->installEventFilter(reveal);
-        ExplorerPopupMotion::attach(m, ExplorerPopupMotion::Kind::ContextMenu);   // the root fades in; its cascades fade as submenus
+        ExplorerPopupMotion::attach(m, ExplorerPopupMotion::Kind::ContextMenu);   // the root and its cascades open at once
     }
     adoptSubmenus(root, m);
 }
@@ -714,7 +718,7 @@ void popupSendToMenu(QWidget* owner, const Fm::FileInfoList& files, const QPoint
     QMenu* sub = buildSendToImpl(owner, [keep]() -> QWidget* { return keep.data(); }, files, nullptr);
     if(!sub) return;   // the destinations went away between the right click and the press
     sub->setAttribute(Qt::WA_DeleteOnClose);
-    ExplorerAnimation::styleMenu(sub);
+    ExplorerAnimation::styleContextMenu(sub);   // the Share row of a context menu opens it: as instant as that menu
     sub->popup(upward ? globalAnchor - QPoint(0, sub->sizeHint().height()) : globalAnchor);
 }
 
@@ -1187,10 +1191,17 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     QAction* sendTo = nullptr;
     bool compressMoved = false;
     if(!trash && allNative) {
-        if(QMenu* sub = buildSendTo(menu, files, &compressMoved, modern != nullptr)) {
+        // Lazy in both layouts: the rows (a statfs() of every mount, a network share is a round trip on the GUI thread) are made when the
+        // submenu opens. The classic menu keeps its rule (entry only with a destination): when the cheap check finds none, build it now.
+        QMenu* sub = buildSendTo(menu, files, &compressMoved, true);
+        if(!sub && !modern) sub = buildSendTo(menu, files, &compressMoved, false);
+        if(sub) {
             sendTo = new QAction(QObject::tr("En&viar para"), menu);
             sendTo->setObjectName(QStringLiteral("explorerClassicSendTo"));
             sendTo->setMenu(sub);
+            // Qt places a submenu from its rows BEFORE the submenu's own aboutToShow: fill it when its row is highlighted (mouse or keys), so the
+            // measured placement (box top 3 px above the row, MnemonicReveal) sees the same rows as when they were built with the menu.
+            QObject::connect(sendTo, &QAction::hovered, sub, [sub] { fillLazyMenus(sub); });
         }
     }
     if(compress && !compressMoved) extras << compress;   // no archiver "create" support in the submenu: keep libfm's own entry
@@ -1462,7 +1473,7 @@ int lazyMenusPending(QMenu* menu) {
     return n;
 }
 
-CostCounters costCounters() { return {g_iconMisses, g_editorLookups, ExplorerWallpaper::capabilityComputations()}; }
+CostCounters costCounters() { return {g_iconMisses, g_editorLookups, ExplorerWallpaper::capabilityComputations(), g_mountScans}; }
 
 }  // namespace ExplorerContextMenu
 }  // namespace PCManFM

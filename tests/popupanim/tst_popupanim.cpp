@@ -99,15 +99,16 @@ private Q_SLOTS:
         QTRY_COMPARE(liveAnimations(), 0);
     }
 
-    void contextMenuFadesInOverTheMeasuredTime() {
+    // A menu opened by a button (not a context menu) keeps the fade Windows gives its menus.
+    void buttonMenuFadesInOverTheMeasuredTime() {
         Menu m;
         m.menu.popup(QPoint(100, 100));
         QVERIFY(m.menu.isVisible());
-        checkFadeIn(&m.menu, P::motionFor(P::Kind::ContextMenu).openMs);
+        checkFadeIn(&m.menu, P::motionFor(P::Kind::Menu).openMs);
         m.menu.hide();
     }
 
-    void escClosesAContextMenuAtOnceEvenMidFade() {
+    void escClosesAButtonMenuAtOnceEvenMidFade() {
         Menu m;
         m.menu.popup(QPoint(100, 100));
         QVariantAnimation* fade = fadeOf(&m.menu);
@@ -115,7 +116,7 @@ private Q_SLOTS:
         fade->setCurrentTime(40);
         QTest::keyClick(&m.menu, Qt::Key_Escape);
         QVERIFY(!m.menu.isVisible());
-        QVERIFY2(ghosts().isEmpty(), "a context menu must not fade out (Windows: gone in one frame)");
+        QVERIFY2(ghosts().isEmpty(), "a plain menu must not fade out (Windows: gone in one frame)");
         QVERIFY2(!fadeOf(&m.menu), "the opening fade survived the close");
         QCOMPARE(liveAnimations(), 0);
     }
@@ -206,6 +207,19 @@ private Q_SLOTS:
         QVERIFY(!sub->isVisible());
         QVERIFY(ghosts().isEmpty());
         m.menu.hide();
+        // The same for a submenu of a command-bar drop-down (its own styling says CommandMenu or Menu: it fades as a submenu).
+        Menu command(true);
+        QMenu* csub = command.menu.addMenu(QStringLiteral("More"));
+        csub->addAction(QStringLiteral("Inner"));
+        ExplorerAnimation::styleCommandMenu(csub);
+        command.menu.popup(QPoint(100, 100));
+        fadeOf(&command.menu)->setCurrentTime(1000);
+        QTRY_COMPARE(command.menu.windowOpacity(), 1.0);
+        csub->popup(command.menu.mapToGlobal(command.menu.actionGeometry(csub->menuAction()).topRight()));
+        checkFadeIn(csub, P::motionFor(P::Kind::Submenu).openMs);
+        csub->hide();
+        command.menu.hide();
+        QTest::qWait(P::motionFor(P::Kind::CommandMenu).closeMs + 100);   // the drop-down's own exit fade
         // The classic menus (own MnemonicStyle) and the modern list menus wait the same 400 ms.
         QMenu classic;
         classic.addMenu(QStringLiteral("Sub"))->addAction(QStringLiteral("x"));
@@ -213,24 +227,59 @@ private Q_SLOTS:
         QCOMPARE(classic.style()->styleHint(QStyle::SH_Menu_SubMenuPopupDelay, nullptr, &classic), P::kSubmenuDelayMs);
     }
 
-    void classicMenuShadowFadesWithTheMenu() {
+    // The owner's decision (docs/fidelity/animations.md): context menus open at once, with the fades forced on and compositing forced on.
+    // Not even watched: no animation object, the window opacity never set (so no _NET_WM_WINDOW_OPACITY), nothing on the shadow window.
+    void contextMenusAndTheirSubmenusOpenAtOnce() {
+        const auto untouched = [](QWidget* w, const char* what) {
+            QVERIFY2(w->isVisible(), what);
+            QVERIFY2(!w->testAttribute(Qt::WA_WState_WindowOpacitySet), qPrintable(QStringLiteral("%1: window opacity set (%2)").arg(QLatin1String(what)).arg(w->windowOpacity())));
+            QCOMPARE(w->windowOpacity(), 1.0);
+            QVERIFY2(w->findChildren<QAbstractAnimation*>().isEmpty(), what);
+            QVERIFY2(!w->property("explorerPopupMotion").toBool(), what);   // no event filter of the fade engine
+        };
+        const auto liveShadow = [] { for(QWidget* top : QApplication::topLevelWidgets()) if(top->objectName() == QLatin1String("explorerMenuShadow") && top->isVisible()) return top; return (QWidget*)nullptr; };
+        // classic: the root, its shadow, a cascade adopted by the classic style and one styled as a plain (fading) menu
         QMenu classic;
         classic.addAction(QStringLiteral("One"));
-        classic.addAction(QStringLiteral("Two"));
+        QMenu* adopted = classic.addMenu(QStringLiteral("Sub"));
+        adopted->addAction(QStringLiteral("x"));
         ExplorerContextMenu::applyClassicStyle(&classic);
+        QMenu* plain = classic.addMenu(QStringLiteral("Plain"));
+        plain->addAction(QStringLiteral("y"));
+        ExplorerAnimation::styleMenu(plain);   // styled as a fading menu, then adopted by the classic style when the root opens
         classic.popup(QPoint(120, 120));
-        QWidget* shadow = nullptr;
-        for(QWidget* top : QApplication::topLevelWidgets()) if(top->objectName() == QLatin1String("explorerMenuShadow") && top->isVisible()) shadow = top;
+        untouched(&classic, "classic menu");
+        QWidget* shadow = liveShadow();
         QVERIFY(shadow);
-        QVariantAnimation* fade = fadeOf(&classic);
-        QVERIFY(fade);
-        fade->pause();
-        fade->setCurrentTime(50);
-        QCOMPARE(shadow->windowOpacity(), classic.windowOpacity());
-        QVERIFY(classic.windowOpacity() > 0.1 && classic.windowOpacity() < 1.0);
-        fade->setCurrentTime(fade->duration());
-        QTRY_COMPARE(shadow->windowOpacity(), 1.0);
+        QVERIFY(!shadow->testAttribute(Qt::WA_WState_WindowOpacitySet));
+        for(QMenu* sub : {adopted, plain}) {
+            sub->popup(classic.mapToGlobal(classic.actionGeometry(sub->menuAction()).topRight()));
+            QVERIFY(sub->isVisible());
+            QVERIFY2(!fadeOf(sub), qPrintable(sub->title()));
+            QVERIFY2(!sub->testAttribute(Qt::WA_WState_WindowOpacitySet), qPrintable(sub->title()));
+            QCOMPARE(sub->windowOpacity(), 1.0);
+            sub->hide();
+        }
+        QCOMPARE(liveAnimations(), 0);
         classic.hide();
+        // a menu styled with styleContextMenu (modern submenus, This PC, tab menu, Send to of the Share row), with a cascade that was
+        // styled as a plain fading menu and is NOT adopted by the context menu: it still opens at once (ExplorerAnimationPolicy::cascadeKind)
+        QMenu modern;
+        modern.addAction(QStringLiteral("One"));
+        QMenu* fading = modern.addMenu(QStringLiteral("Fading"));
+        fading->addAction(QStringLiteral("z"));
+        ExplorerAnimation::styleContextMenu(&modern);
+        ExplorerAnimation::styleMenu(fading);
+        modern.popup(QPoint(120, 120));
+        untouched(&modern, "modern menu");
+        fading->popup(modern.mapToGlobal(modern.actionGeometry(fading->menuAction()).topRight()));
+        QVERIFY(fading->isVisible());
+        QVERIFY2(!fadeOf(fading), "a plain menu opened from a context menu fades");
+        QVERIFY(!fading->testAttribute(Qt::WA_WState_WindowOpacitySet));
+        QCOMPARE(fading->windowOpacity(), 1.0);
+        fading->hide();
+        QCOMPARE(liveAnimations(), 0);
+        modern.hide();
     }
 
     void toolTipFadesIn() {
@@ -304,7 +353,7 @@ private Q_SLOTS:
             const double t0 = cpuMs();
             for(int i = 0; i < 100; ++i) {
                 classic.popup(QPoint(100 + i % 7, 100));
-                QTest::qWait(P::motionFor(P::Kind::ContextMenu).openMs + 40);   // let the whole fade run on the real clock
+                QTest::qWait(P::motionFor(P::Kind::Menu).openMs + 40);   // the time a fading menu would need on the real clock
                 classic.hide();
                 QCoreApplication::processEvents();
             }

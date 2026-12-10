@@ -526,6 +526,25 @@ private Q_SLOTS:
         qInfo("shadow image build: per-pixel %.1f ms, rows/columns %.1f ms (%.1fx)", oldNs / 1e6, newNs / 1e6, double(oldNs) / double(qMax<qint64>(1, newNs)));
         QVERIFY(newNs < oldNs);
     }
+    // Every repaint under a see-through child (hover of a cell, a context menu closing over the list) repaints the backdrop under it: its rounded
+    // paths (and the boolean intersection with the title strip) depend only on the frame and the radius, so a repaint must not rebuild them.
+    void aRepaintOfTheBackdropRebuildsNoPath() {
+        Chrome env("translucent", "1");
+        auto w = open();
+        auto* shape = ExplorerWindowShapeController::of(w.get());
+        QVERIFY(shape);
+        auto* backdrop = w->findChild<QWidget*>(QStringLiteral("explorerWindowBackdrop"));
+        QVERIFY(backdrop);
+        backdrop->repaint();
+        const int built = shape->backdropPathBuildsForTests();
+        QVERIFY(built >= 1);
+        for(int i = 0; i < 20; ++i) backdrop->repaint(QRect(40 + i, 120, 96, 96));   // a cell-sized dirty rect, like a hover / right click
+        QVERIFY2(shape->backdropPathBuildsForTests() == built, qPrintable(QStringLiteral("%1 path rebuilds for 20 repaints of the same frame").arg(shape->backdropPathBuildsForTests() - built)));
+        w->resize(w->size() + QSize(13, 7));
+        QTest::qWait(80);
+        backdrop->repaint();
+        QCOMPARE(shape->backdropPathBuildsForTests(), built + 1);   // a new frame: exactly one new pair of paths
+    }
     void aResizeToTheSameSizeOrAStateEventBuildsNoNewShadow() {
         Chrome env("translucent", "1");
         auto w = open();

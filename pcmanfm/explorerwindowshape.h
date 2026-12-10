@@ -103,7 +103,8 @@ public:
     QSize shadowImageSizeForTests() const { return shadow_.size(); }
     qreal shadowImageDprForTests() const { return shadow_.devicePixelRatio(); }
     int extentsPublishCountForTests() const { return publishCount_; }
-    int shadowBuildCountForTests() const { return shadowBuilds_; }   // how many times the shadow image was really computed (w28 A6)
+    int shadowBuildCountForTests() const { return shadowBuilds_; }
+    int backdropPathBuildsForTests() const;          // how many times the backdrop rebuilt its rounded paths (once per size/radius, not per repaint)   // how many times the shadow image was really computed (w28 A6)
     void setDevicePixelRatioForTests(qreal dpr);   // pretend the window moved to a screen with another scale (0 = the real one)
     static int lookupScansForTests();              // how many times a lookup had to walk the window's children (0 now: the controllers are registered)
     void setTiled(bool tiled);                    // fed by the X11 edge-constraints watcher (and by tests)

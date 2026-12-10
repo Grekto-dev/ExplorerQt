@@ -101,7 +101,7 @@ TabMenu buildTabMenu(QWidget* parent, int tabCount, int tabIndex) {
     t.duplicate = t.menu->addAction(ExplorerIcons::icon(QStringLiteral("copy")), duplicateTabText());
     t.closeOthers->setEnabled(tabCount > 1);
     t.closeRight->setEnabled(tabIndex >= 0 && tabIndex < tabCount - 1);
-    ExplorerAnimation::styleMenu(t.menu);   // the same menu constants as every modern menu of the app
+    ExplorerAnimation::styleContextMenu(t.menu);   // the same menu constants as every modern menu of the app; a right-click menu: no fade
     // The 8 px corners of the sheet need a translucent window: only where the window system composites (else the popup stays square).
     if(ExplorerContextMenu::popupCompositingAvailable()) t.menu->setAttribute(Qt::WA_TranslucentBackground, true);
     return t;

@@ -163,7 +163,7 @@ void fillLazyMenus(QMenu* menu);
 int lazyMenusPending(QMenu* menu);
 // What a popup has cost the process so far, in operations that must not repeat at every right click: icon files read, text-editor lookups, wallpaper
 // capability computations (the cost test counts these, not milliseconds).
-struct CostCounters { int iconFileReads; int editorLookups; int wallpaperProbes; };
+struct CostCounters { int iconFileReads; int editorLookups; int wallpaperProbes; int mountScans; };
 CostCounters costCounters();
 
 // "Enviar para ▸" of the file menu for the given local items (null when there is no real target). Used by the navigation pane menu.

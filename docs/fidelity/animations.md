@@ -25,13 +25,23 @@ only reliable where the fit rms is <= 0.05 (dialogs, minimize/restore, maximize)
 `pcmanfm/exploreranimationpolicy.{h,cpp}` holds the widget-free rules (durations, curve, when to animate) and is tested against the JSON;
 `pcmanfm/explorerpopupmotion.{h,cpp}` applies them.
 
+- **Context menus open at once (a deliberate difference from Windows).** Windows fades its context menus in (155 ms, above); ExplorerQt
+  does not, by the owner's decision, for speed on old hardware: the fade was the only thing between a right click and a menu that is fully
+  visible (Debug build, private Xephyr with a stand-in compositor, median of 5 launches: mapped 8-9 ms after the click, fully opaque only
+  ~136 ms after it; now fully opaque when mapped, 7-10 ms, and ~2-3 ms less CPU per right click). This covers every right-click menu (file, folder, folder background,
+  navigation pane, This PC, tabs, the drop menu; modern list and classic) and every menu opened from one (New, Open with, Send to, View,
+  Sort by, Group by, the Send to menu of the Share row). The policy kind `ContextMenu` has no motion (`motionFor` = 0/0, `animates()` false):
+  the popup is not watched at all (no event filter, no animation object, its window opacity is never set, so no `_NET_WM_WINDOW_OPACITY`),
+  i.e. it costs what a plain `QMenu` costs. A menu that opens while a context menu is open stays instant whatever it was styled as
+  (`cascadeKind`). The menus opened by a button (command-bar drop-downs, the `...` menu, the corner menu, file-dialog menus: kind `Menu` or
+  `CommandMenu`), their submenus, the address-bar flyout and the tool tips keep the fades below.
 - **Popups fade in by window opacity only** (`setWindowOpacity` -> `_NET_WM_WINDOW_OPACITY`, blended by the compositor): no repaint of the
   menu per frame, no geometry change. The opacity is set in the Show event, before the window is mapped, so the first composited frame is
-  already transparent. Durations = the measured medians: context menu 155 ms, submenu 225 ms (centre of 180-270), command-bar drop-down
+  already transparent. Durations = the measured medians: menu opened by a button 155 ms (Windows' context-menu fade), submenu 225 ms (centre of 180-270), command-bar drop-down
   216 ms, address-bar overflow flyout 216 ms (treated as a command-bar flyout), tool tip 188 ms. Curve: cubic ease-out `1 - (1 - t)^3`
   (the menu fits are not reliable; the reliable fits of the same captures are ease-out; on the context-menu frames it is closer than a linear
-  ramp). The classic menu's shadow window fades with the menu.
-- **Closing is instant** for context menus, submenus, flyouts and tool tips, as on Windows. **Command-bar drop-downs fade out in 204 ms**
+  ramp). A faded popup's companion window (the classic menu's shadow) fades with it.
+- **Closing is instant** for context menus, plain menus, submenus, flyouts and tool tips, as on Windows. **Command-bar drop-downs fade out in 204 ms**
   through a separate input-transparent picture of the menu (`explorerPopupGhost`: `Qt::ToolTip`, `WindowTransparentForInput`,
   `WA_TransparentForMouseEvents`): the menu itself hides at once, so the chosen action runs immediately, the popup grab is released, and the
   next click or key goes to the window below. Re-opening the menu during its exit fade removes the picture and fades in from the opacity that
@@ -70,12 +80,17 @@ The transfer window's own 120 ms fade was removed for the same reason.
 ## Verification
 
 - `popupanim-policy`: durations = medians of the JSON within one frame interval, instant closes where the JSON says 0, 400 ms = SPI
-  MenuShowDelay, monotonic ease-out, the when-to-animate matrix.
+  MenuShowDelay, monotonic ease-out, the when-to-animate matrix; context menus have no motion and every cascade of one stays instant, while
+  the cascades of the other menus fade as submenus.
+- `explorer-ctxmenu-modernlist` (`contextMenusOpenWithoutAnyFade`): the real file, folder and background menus, modern and classic, with
+  the fades and compositing forced on: at the first frame and after it, the menu, its shadow and every submenu opened from it have opacity 1,
+  no window opacity ever set, no animation object and no fade-engine filter.
 - `popupanim-widgets` (offscreen, fades forced, the animation clock stepped by `setCurrentTime`): monotonic 0 -> 1 along the curve in the
-  configured time (context menu, command menu, submenu, tool tip), Esc mid-fade closes at once, arrows/Enter work during the fade, the command
+  configured time (plain menu, command menu, submenus of both, tool tip), context menus and their cascades untouched, Esc mid-fade closes at once, arrows/Enter work during the fade, the command
   menu's action runs before any exit frame and the picture is input-transparent, re-opening mid-exit continues from the on-screen opacity,
-  the shadow follows, no animation alive afterwards, off/no compositor -> opacity 1 at once, identical pixels of the open menu with and
+  no animation alive afterwards, off/no compositor -> opacity 1 at once, identical pixels of the open menu with and
   without the fade.
-- Private Xephyr with a stand-in compositor (a client owning `_NET_WM_CM_S0`, no blending): the `_NET_WM_WINDOW_OPACITY` of the menu and its
-  shadow goes 0 -> 0.34 -> 0.59 -> 0.69 -> 0.84 -> 0.89 -> 0.96 -> 0.99 -> 1 in ~155 ms, the command menu's picture 1 -> 0 in ~204 ms;
-  without the selection owner the property is never set. The visual blending itself was NOT seen (no compositor is installed on this machine).
+- Private Xephyr with a stand-in compositor (a client owning `_NET_WM_CM_S0`, no blending), before context menus became instant: the
+  `_NET_WM_WINDOW_OPACITY` of the classic menu and its shadow went 0 -> 0.34 -> 0.59 -> 0.69 -> 0.84 -> 0.89 -> 0.96 -> 0.99 -> 1 in ~155 ms
+  (the same fade now runs on the menus opened by a button), the command menu's picture 1 -> 0 in ~204 ms; without the selection owner the
+  property is never set. After the change the context menus carry no `_NET_WM_WINDOW_OPACITY` at all (right-click bench, same setup). The visual blending itself was NOT seen (no compositor is installed on this machine).

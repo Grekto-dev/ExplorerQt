@@ -14,7 +14,9 @@
 #include "explorermenuconfig.h"
 #include "explorermenustore.h"
 #include "explorerwallpaper.h"
+#include "explorerpopupmotion.h"
 #include <QtTest>
+#include <QAbstractAnimation>
 #include <csignal>
 #include <gio/gio.h>
 #include <QAction>
@@ -646,6 +648,100 @@ private Q_SLOTS:
             QVERIFY2(wired(ex, m, "onExtract()"), "Extract all");
         }
         m->close();
+    }
+    // The classic menu built "Enviar para" at every right click: QStorageInfo::mountedVolumes() = a statfs() of EVERY mount on the GUI thread, a
+    // network share (CIFS/NFS) included, i.e. a round trip to the server per right click. Its rows are made when the submenu opens, as in the modern list.
+    void classicSendToReadsTheMountsOnlyWhenItOpens() {
+        QApplication::setPalette(lightPalette());
+        const auto keepBookmarks = Fm::Bookmarks::globalInstance();
+        for(const bool folder : {false, true, false}) {
+            const int before = ECM::costCounters().mountScans;
+            Case c; ECM::FileMenuParts parts;
+            c.infos = folder ? infosFor({u"Pasta"_s}, {true}, &c.parent) : infosFor({u"relatorio.txt"_s}, {false}, &c.parent);
+            c.menu = std::make_unique<Fm::FileMenu>(c.infos, c.infos.front(), c.parent);
+            ECM::styleClassicFileMenu(c.menu.get(), parts, true);
+            QAction* sendTo = c.menu->findChild<QAction*>(u"explorerClassicSendTo"_s);
+            QVERIFY2(sendTo && sendTo->menu(), "the classic menu offers Send to");
+            QVERIFY2(ECM::costCounters().mountScans == before, qPrintable(u"%1 mount-table scans while BUILDING the classic menu (expected none: the submenu reads them when it opens)"_s.arg(ECM::costCounters().mountScans - before)));
+            QVERIFY(ECM::lazyMenusPending(sendTo->menu()) >= 1);
+            if(!folder) {
+                Q_EMIT sendTo->menu()->aboutToShow();   // what QMenu does when the submenu opens
+                QCOMPARE(ECM::costCounters().mountScans, before + 1);
+                QVERIFY2(!sendTo->menu()->actions().isEmpty(), "the rows are there once the submenu opens");
+                QVERIFY(sendTo->menu()->findChild<QAction*>(u"explorerSendToCompress"_s) || sendTo->menu()->actions().size() >= 1);
+                ECM::fillLazyMenus(c.menu.get());
+                QCOMPARE(ECM::costCounters().mountScans, before + 1);   // filled once
+            }
+            c.menu->close();
+            if(!folder) QCOMPARE(ECM::costCounters().mountScans, before + 1);
+        }
+    }
+    // Owner's decision (docs/fidelity/animations.md): the REAL context menus (file, folder, folder background; modern and classic) and every
+    // submenu they open appear at once, even with the popup fades forced on (EXPLORER_ANIMATIONS=1) and compositing forced on: no animation
+    // object, the window opacity never set (so Qt never writes _NET_WM_WINDOW_OPACITY), not watched by the fade engine.
+    void contextMenusOpenWithoutAnyFade_data() {
+        QTest::addColumn<bool>("classic"); QTest::addColumn<QString>("kind");
+        for(const bool classic : {false, true})
+            for(const char* k : {"txt", "folder", "background"}) QTest::newRow(qPrintable(QString::fromLatin1(classic ? "classic-" : "modern-") + QLatin1String(k))) << classic << QString::fromLatin1(k);
+    }
+    void contextMenusOpenWithoutAnyFade() {
+        QFETCH(bool, classic); QFETCH(QString, kind);
+        QApplication::setPalette(lightPalette());
+        const QByteArray oldAnim = qgetenv("EXPLORER_ANIMATIONS"), oldComp = qgetenv("EXPLORER_CTXMENU_FORCE_COMPOSITING");
+        const bool hadAnim = qEnvironmentVariableIsSet("EXPLORER_ANIMATIONS"), hadComp = qEnvironmentVariableIsSet("EXPLORER_CTXMENU_FORCE_COMPOSITING");
+        qputenv("EXPLORER_ANIMATIONS", "1");
+        qputenv("EXPLORER_CTXMENU_FORCE_COMPOSITING", "1");   // the simulated compositor: translucent classic menu + its shadow window
+        const auto restore = qScopeGuard([&] {
+            if(hadAnim) qputenv("EXPLORER_ANIMATIONS", oldAnim); else qunsetenv("EXPLORER_ANIMATIONS");
+            if(hadComp) qputenv("EXPLORER_CTXMENU_FORCE_COMPOSITING", oldComp); else qunsetenv("EXPLORER_CTXMENU_FORCE_COMPOSITING");
+        });
+        QVERIFY(PCManFM::ExplorerPopupMotion::enabled());   // the fades are on: a context menu that still faded would show below
+        Case c; ECM::FileMenuParts parts;
+        QMenu* menu = nullptr;
+        if(kind == u"background"_s) {
+            c.window = std::make_unique<PCManFM::MainWindow>(Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData()));
+            c.window->resize(900, 600); c.window->show(); QVERIFY(QTest::qWaitForWindowExposed(c.window.get()));
+            QTRY_VERIFY(c.window->currentPage() && c.window->currentPage()->folderView() && c.window->currentPage()->folderView()->folderInfo());
+            c.folderMenu = std::make_unique<Fm::FolderMenu>(c.window->currentPage()->folderView());
+            ECM::FolderMenuParts fp; fp.terminal = new QAction(u"Abrir no &Terminal"_s, c.folderMenu.get());
+            const Fm::FilePath here = Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData());
+            if(classic) ECM::styleClassicFolderMenu(c.folderMenu.get(), fp, true, here);
+            else { PCManFM::explorerStyleFolderMenu(c.folderMenu.get(), QPoint(20, 10)); ECM::styleModernFolderList(c.folderMenu.get(), fp, true, here, hooks()); ECM::customizeModernFolderMenu(c.folderMenu.get(), fp, here); }
+            menu = c.folderMenu.get();
+        } else {
+            c.infos = kind == u"folder"_s ? infosFor({u"Pasta"_s}, {true}, &c.parent) : infosFor({u"relatorio.txt"_s}, {false}, &c.parent);
+            c.menu = std::make_unique<Fm::FileMenu>(c.infos, c.infos.front(), c.parent);
+            if(classic) ECM::styleClassicFileMenu(c.menu.get(), parts, true);
+            else { PCManFM::explorerStyleFileMenu(c.menu.get(), QPoint(20, 10)); ECM::styleModernFileList(c.menu.get(), parts, true, hooks()); ECM::customizeModernFileMenu(c.menu.get(), parts); }
+            menu = c.menu.get();
+        }
+        QStringList problems;
+        const auto check = [&](QWidget* w, const QString& what) {
+            if(!w->isVisible()) { problems << what + u": not shown"_s; return; }
+            if(w->testAttribute(Qt::WA_WState_WindowOpacitySet)) problems << what + u": window opacity set (%1 at the first frame)"_s.arg(w->windowOpacity());
+            if(w->windowOpacity() != 1.0) problems << what + u": opacity %1"_s.arg(w->windowOpacity());
+            if(!w->findChildren<QAbstractAnimation*>().isEmpty()) problems << what + u": an animation was created"_s;
+            if(w->property("explorerPopupMotion").toBool()) problems << what + u": watched by the fade engine"_s;
+        };
+        menu->popup(QPoint(20, 10));
+        check(menu, u"menu"_s);   // the first frame: Show is delivered inside popup()
+        for(QWidget* top : QApplication::topLevelWidgets())
+            if(top->objectName() == u"explorerMenuShadow"_s && top->isVisible()) check(top, u"shadow"_s);
+        int submenus = 0;
+        for(QAction* a : menu->actions()) {
+            QMenu* sub = a->menu();
+            if(!sub || !a->isVisible() || !a->isEnabled() || menu->actionGeometry(a).isEmpty()) continue;
+            sub->popup(menu->mapToGlobal(menu->actionGeometry(a).topRight()));   // a cascade of the open menu (its lazy rows fill here)
+            ++submenus;
+            check(sub, a->text().remove(u'&'));
+            sub->hide();
+        }
+        if(submenus == 0) problems << u"no submenu was opened"_s;
+        QTest::qWait(50);
+        check(menu, u"menu after 50 ms"_s);
+        if(!qApp->findChildren<QAbstractAnimation*>().isEmpty()) problems << u"an application-level animation"_s;
+        menu->hide();
+        QVERIFY2(problems.isEmpty(), qPrintable(u"%1 context menu (%2): "_s.arg(classic ? u"classic"_s : u"modern"_s, kind) + problems.join(u"; "_s)));
     }
     void libfmFolderRowsStayWired_data() { QTest::addColumn<bool>("classic"); QTest::newRow("modern") << false; QTest::newRow("classic") << true; }
     void libfmFolderRowsStayWired() {
