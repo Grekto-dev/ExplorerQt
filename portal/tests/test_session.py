@@ -90,8 +90,8 @@ class RouteTests(Base):
         self.assertTrue(filters[1].startswith('Imagens (*.png'), filters[1])   # MIME image/png -> its globs, then *.jpg
         self.assertIn('*.jpg', filters[1])
         self.assertEqual(self.opt(a, '--selected-filter'), filters[1])
-        # the parent window is declared but NOT passed: the CLI of this commit does not accept it (fake_dialog is strict and would have exited 2)
-        self.assertNotIn('--parent-xid', a)
+        # the X11 parent window is passed (the dialog stays over it and is listed under the caller's taskbar button)
+        self.assertEqual(self.opt(a, '--parent-xid'), str(0x4a00007))
         self.assertNotIn('--parent-window', a)
         # the answer's current_filter is mapped back to the portal's own structure
         self.assertEqual(c.results['current_filter'], ('Imagens', [(1, 'image/png'), (0, '*.jpg')]))
@@ -125,12 +125,17 @@ class RouteTests(Base):
         self.assertEqual(self.argv()[:2], ['--file-dialog', 'open-multiple'])
         self.assertEqual(c.results['uris'], ['file:///tmp/a.txt', 'file:///tmp/b%20c.txt'])
 
-    def test_parent_window_is_passed_only_when_the_flag_is_flipped(self):
-        sb = self.new(env_extra={'EXPLORERQT_PORTAL_PASS_PARENT': '1', 'FAKE_ACCEPT_PARENT': '1'})
+    def test_only_an_x11_parent_window_is_passed(self):
+        sb = self.new()
         self.ok_call(parent='x11:0x4a00007')
-        a = self.argv()
-        self.assertEqual(self.opt(a, '--parent-xid'), str(0x4a00007))
-        self.ok_call(parent='wayland:abc')      # not X11: nothing to pass
+        self.assertEqual(self.opt(self.argv(), '--parent-xid'), str(0x4a00007))
+        for parent in ('wayland:abc', '', 'x11:', 'x11:zz', 'x11:0', 'x11:1ffffffff'):   # not X11, none, or not a 32-bit window id: nothing to pass
+            self.ok_call(parent=parent)
+            self.assertNotIn('--parent-xid', self.argv(), parent)
+
+    def test_the_parent_window_can_be_switched_off_in_a_test_build(self):
+        sb = self.new(env_extra={'EXPLORERQT_PORTAL_PASS_PARENT': '0'})
+        self.ok_call(parent='x11:0x4a00007')
         self.assertNotIn('--parent-xid', self.argv())
 
     def test_cancel_gives_response_1_with_empty_uris(self):

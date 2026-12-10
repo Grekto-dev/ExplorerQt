@@ -390,7 +390,9 @@ PortalService::Tuning PortalService::tuningFromEnvironment()
     t.maxConcurrent = num("EXPLORERQT_PORTAL_MAX_CONCURRENT", t.maxConcurrent);
     t.dialogProgram = qEnvironmentVariable("EXPLORERQT_PORTAL_DIALOG");
     t.systemctl = qEnvironmentVariable("EXPLORERQT_PORTAL_SYSTEMCTL");
-    t.passParent = qEnvironmentVariable("EXPLORERQT_PORTAL_PASS_PARENT") == QLatin1String("1") ? true : t.passParent;
+    if(const QString pass = qEnvironmentVariable("EXPLORERQT_PORTAL_PASS_PARENT"); pass == QLatin1String("0") || pass == QLatin1String("1")) {
+        t.passParent = pass == QLatin1String("1");
+    }
     const QStringList mutate = qEnvironmentVariable("EXPLORERQT_PORTAL_MUTATE").split(QLatin1Char(','), Qt::SkipEmptyParts);
     if(mutate.contains(QLatin1String("nodelay"))) {
         t.minReplyMs = 0;

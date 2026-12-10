@@ -175,6 +175,13 @@ add_test(NAME fd-cli-xephyr COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E e
     ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_fd_xephyr.py)
 set_tests_properties(fd-cli-xephyr PROPERTIES TIMEOUT 180 SKIP_RETURN_CODE 77 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 
+# The dialog of `--file-dialog --parent-xid N` (the portal's x11 parent) is listed on the taskbar under the CALLER's button: a fake Firefox window in a
+# private Xephyr, the real dialog, its X properties read back (docs/fidelity/file-dialog-taskbar.md). Skips (77) like fd-cli-xephyr.
+add_test(NAME fd-taskbar-group-xephyr COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E env
+    "EXPLORER_BINARY=$<TARGET_FILE:explorerqt>"
+    ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_fd_taskbar_group.py)
+set_tests_properties(fd-taskbar-group-xephyr PROPERTIES TIMEOUT 180 SKIP_RETURN_CODE 77 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
 # W31-persist: the dialog of `explorerqt --file-dialog --remember-key K` as a real process, twice in a row (needs the test hooks: EXPLORERQT_FD_TEST_DRAGS)
 if(EXPLORER_TEST_HOOKS)
     add_test(NAME fd-cli-remember COMMAND ${DBUS_RUN_SESSION} -- ${CMAKE_COMMAND} -E env

@@ -27,9 +27,9 @@ constexpr int kMaxDialogMs = 30 * 60 * 1000;  // a dialog nobody closes for half
 constexpr int kKillGraceMs = 1500;            // SIGTERM -> SIGKILL
 constexpr qint64 kMaxOutputBytes = 4 << 20;
 constexpr int kIdleExitMs = 2 * 60 * 1000;    // the bus restarts us on the next call
-// The CLI argument that carries the parent window is declared in the design (`--parent-xid N`, explorerfdcli.h) but the dialog does not
-// implement it yet: flip this when it does (docs/fidelity/file-dialog-portal.md, "Janela pai").
-constexpr bool kPassParentWindow = false;
+// An `x11:<hex>` parent goes to the dialog as `--parent-xid N`: it stays over the caller's window and is listed on the taskbar under the caller's
+// button (explorerfdcli.cpp adoptCaller; docs/fidelity/file-dialog-taskbar.md). `wayland:` handles are not passed.
+constexpr bool kPassParentWindow = true;
 constexpr const char* kGtkBackend = "org.freedesktop.impl.portal.desktop.gtk";
 }  // namespace PortalLimits
 
