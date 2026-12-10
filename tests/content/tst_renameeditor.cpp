@@ -41,6 +41,7 @@ const QString kHash = QStringLiteral("65d1446fc3e9afa2d0cb2d0c9e500eab6a54721d66
 QString longHashName() { return kHash + kHash + kHash.left(64) + QStringLiteral(".png"); }
 const QString kSpaced = QStringLiteral("Gravação de tela 2026-12-10 133520 relatório final da reunião de planejamento do trimestre.mp4");
 const QString kLast = QStringLiteral("zz último item com um nome bem comprido que ocupa muitas linhas no editor de renomear.txt");   // sorts last
+const QString kTwoWords = QStringLiteral("Planilha de custos 2026.xlsx");   // 1, 2 or 3 lines depending on the mode
 const QString kFolder = QStringLiteral("Pasta com um nome bem comprido para ocupar varias linhas");
 int lineCount(QTextEdit* te) {
     int n = 0;
@@ -120,6 +121,13 @@ class RenameEditorTest : public QObject {
         if(auto* d = dynamic_cast<Fm::FolderItemDelegate*>(w.list->itemDelegateForColumn(0))) margins = d->getMargins();
         return w.list->visualRect(idx).top() + margins.height() + w.list->iconSize().height() + 2;
     }
+    // Owner (0.3.2 photo): the box is as tall as the lines of the name, no more. Height = lines x the label's line pitch (font line spacing,
+    // libfm's drawText) + 1 px border + 1 px padding above and below (the recording: 2 + 20 x lines + 2 at 125 %).
+    static int expectedHeight(QTextEdit* te) { return lineCount(te) * QFontMetrics(te->font()).lineSpacing() + 4; }
+    static QString heights(QTextEdit* te) {
+        return QStringLiteral(" height %1, lines %2, pitch %3, leading %4, doc %5").arg(te->height()).arg(lineCount(te))
+            .arg(QFontMetrics(te->font()).lineSpacing()).arg(QFontMetrics(te->font()).leading()).arg(te->document()->size().height());
+    }
     static void modes() {
         QTest::addColumn<bool>("dark");
         QTest::addColumn<QString>("mode");
@@ -143,6 +151,7 @@ private Q_SLOTS:
         QVERIFY(writeFile(d.filePath(longHashName())));
         QVERIFY(writeFile(d.filePath(kSpaced)));
         QVERIFY(writeFile(d.filePath(kLast)));
+        QVERIFY(writeFile(d.filePath(kTwoWords)));
         // enough short items for rows below the long ones in every mode, and one per data row for the typing test
         for(int i = 0; i < 24; ++i) QVERIFY(writeFile(d.filePath(QStringLiteral("z%1.txt").arg(i, 2, 10, QLatin1Char('0')))));
         for(const char* t : {"light", "dark"})
@@ -159,7 +168,8 @@ private Q_SLOTS:
         QVERIFY(w.list);
         QTRY_VERIFY(byName(w, longHashName()).isValid());
         int overflowing = 0;
-        for(const QString& name : {longHashName(), kSpaced, kFolder}) {
+        QHash<int, int> linesSeen;
+        for(const QString& name : {longHashName(), kSpaced, kFolder, kTwoWords, QStringLiteral("z00.txt")}) {
             const QModelIndex idx = byName(w, name);
             QVERIFY(idx.isValid());
             select(w, idx);   // scrolls the item into view first: the layout and the plate are taken where the editor opens
@@ -169,7 +179,7 @@ private Q_SLOTS:
             QVERIFY2(te, qPrintable(name + QStringLiteral(": no editor")));
             if(const QByteArray shots = qgetenv("RENAME_EDITOR_SHOTS"); !shots.isEmpty()) {
                 const QString file = QStringLiteral("%1/%2-%3-%4-dpr%5.png").arg(QString::fromLocal8Bit(shots), QLatin1String(dark ? "dark" : "light"), mode)
-                                         .arg(name == kFolder ? QStringLiteral("folder") : name == kSpaced ? QStringLiteral("spaced") : QStringLiteral("hash"))
+                                         .arg(name == kFolder ? QStringLiteral("folder") : name == kSpaced ? QStringLiteral("spaced") : name == kTwoWords ? QStringLiteral("words") : name.startsWith(QLatin1Char('z')) ? QStringLiteral("short") : QStringLiteral("hash"))
                                          .arg(te->devicePixelRatioF());
                 w.window->grab().save(file);
             }
@@ -182,10 +192,10 @@ private Q_SLOTS:
             QVERIFY2(te->document()->size().height() <= te->viewport()->height() + 0.5, qPrintable(what + QStringLiteral(" doc %1 > viewport %2").arg(te->document()->size().height()).arg(te->viewport()->height())));
             QCOMPARE(te->verticalScrollBar()->value(), 0);
             QVERIFY2(w.list->viewport()->rect().contains(te->geometry()), qPrintable(what));
-            // as tall as its lines: not a box with empty lines below the text (1 px border + 1 px padding above and below)
-            const int chromeH = te->height() - te->viewport()->height();
-            QVERIFY2(te->height() <= int(std::ceil(te->document()->size().height())) + chromeH + 1 || te->geometry().bottom() <= plate.bottom() + 1, qPrintable(what));
-            QVERIFY2(lineCount(te) >= 2, qPrintable(what));
+            // exactly as tall as its lines: no empty room below the text
+            QVERIFY2(te->height() == expectedHeight(te), qPrintable(what + heights(te)));
+            if(name == QLatin1String("z00.txt")) QVERIFY2(lineCount(te) == 1, qPrintable(what + heights(te)));
+            ++linesSeen[qMin(lineCount(te), 3)];
             // as wide as the plate, on the plate; the first line where the label's first line was (border + padding above it)
             QVERIFY2(te->x() == plate.x() && te->width() == plate.width(), qPrintable(what));
             QVERIFY2(te->y() == labelTop(w, idx) - 2, qPrintable(what + QStringLiteral(" label top %1").arg(labelTop(w, idx))));
@@ -221,6 +231,7 @@ private Q_SLOTS:
             QCOMPARE(layoutOf(w), before);
         }
         QVERIFY2(overflowing > 0, "no name of the fixture is taller than its cell in this mode: the case is not exercised");
+        QVERIFY2(linesSeen.value(1) > 0 && linesSeen.value(3) > 0, "the fixture lacks a one-line or a long name in this mode");
     }
 
     // The box follows the text while typing (grows with each line, shrinks back), Enter renames
@@ -251,6 +262,15 @@ private Q_SLOTS:
         for(int i = 0; i < tail.size(); ++i) QTest::keyClick(te, Qt::Key_Backspace);
         QTest::qWait(30);
         QVERIFY2(te->height() == h1 && lineCount(te) == lines1, qPrintable(what + QStringLiteral(" back to %1").arg(te->height())));
+        QVERIFY2(h1 == expectedHeight(te), qPrintable(what + heights(te)));
+        // erase down to one short line: the box shrinks to one line, then type the name again
+        const QString typed = QStringLiteral("renomeado-%1-%2").arg(QLatin1String(dark ? "dark" : "light"), mode);
+        for(int i = 0; i < typed.size() - 3; ++i) QTest::keyClick(te, Qt::Key_Backspace);
+        QTest::qWait(30);
+        QVERIFY2(lineCount(te) == 1 && te->height() == QFontMetrics(te->font()).lineSpacing() + 4, qPrintable(what + QStringLiteral(" one line:") + heights(te)));
+        QTest::keyClicks(te, typed.mid(3));
+        QTest::qWait(30);
+        QVERIFY2(te->height() == h1, qPrintable(what + heights(te)));
         QTest::keyClick(te, Qt::Key_Return);
         QTRY_VERIFY(QFileInfo::exists(QDir(fixture_.path()).filePath(to)));
         QVERIFY(!QFileInfo::exists(QDir(fixture_.path()).filePath(from)));
@@ -286,6 +306,36 @@ private Q_SLOTS:
         QTest::qWait(20);
         QVERIFY2(te->verticalScrollBar()->value() > 0, qPrintable(what + QStringLiteral(": the end of the name cannot be reached")));
         QTest::keyClick(te, Qt::Key_Escape);
+    }
+
+    // Owner (0.3.2 photo): New > Folder opens the editor on "Nova pasta": one line tall, not the label area of the cell
+    void newFolderEditorIsOneLineTall_data() { modes(); }
+    void newFolderEditorIsOneLineTall() {
+        QFETCH(bool, dark);
+        QFETCH(QString, mode);
+        auto w = open(dark, mode);
+        QVERIFY(w.list);
+        QTRY_VERIFY(byName(w, QStringLiteral("Alfa")).isValid());
+        auto* newFolder = w.window->findChild<QAction*>(QStringLiteral("actionNewFolder"));
+        QVERIFY(newFolder);
+        QTRY_VERIFY(newFolder->isEnabled());
+        newFolder->trigger();
+        QTextEdit* te = nullptr;
+        for(int i = 0; i < 300 && !te; ++i) { QTest::qWait(10); te = w.child->viewport()->findChild<QTextEdit*>(); }
+        QVERIFY(te);
+        QTest::qWait(150);
+        if(const QByteArray shots = qgetenv("RENAME_EDITOR_SHOTS"); !shots.isEmpty())
+            w.window->grab().save(QStringLiteral("%1/newfolder-%2-%3-dpr%4.png").arg(QString::fromLocal8Bit(shots), QLatin1String(dark ? "dark" : "light"), mode).arg(te->devicePixelRatioF()));
+        const QString created = te->toPlainText();
+        QVERIFY2(created.startsWith(QStringLiteral("Nova pasta")), qPrintable(created));
+        const QModelIndex idx = w.child->currentIndex().siblingAtColumn(0);
+        const QString what = QStringLiteral("[%1] editor %2 plate %3").arg(mode, r2s(te->geometry()), r2s(explorerCellPlateRect(w.list, idx)));
+        QVERIFY2(lineCount(te) == 1, qPrintable(what + heights(te)));
+        QVERIFY2(te->height() == QFontMetrics(te->font()).lineSpacing() + 4, qPrintable(what + heights(te)));
+        QVERIFY2(te->y() == labelTop(w, idx) - 2, qPrintable(what));
+        QTest::keyClick(te, Qt::Key_Escape);   // the folder stays with its default name
+        QTest::qWait(100);
+        QTRY_VERIFY(QDir(fixture_.path()).rmdir(created));
     }
 
     // Slow click on the label of the selected item opens the editor; on the icon, on an unselected item, or with two selected it does not
