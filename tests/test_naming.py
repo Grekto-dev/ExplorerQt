@@ -43,7 +43,7 @@ class Naming(unittest.TestCase):
     def test_cmake_project_and_version(self):
         cmake = (ROOT / 'CMakeLists.txt').read_text()
         self.assertRegex(cmake, r'(?m)^project\(explorerqt\)')
-        self.assertRegex(cmake, r'(?m)^set\(EXPLORERQT_VERSION "0\.3\.2"\)')
+        self.assertRegex(cmake, r'(?m)^set\(EXPLORERQT_VERSION "0\.3\.3"\)')
         self.assertNotIn('preview', re.search(r'(?m)^set\(EXPLORERQT_VERSION "[^"]*"\)', cmake).group(0))
 
     def test_command_line_option_texts_name_this_application(self):

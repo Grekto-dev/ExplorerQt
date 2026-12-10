@@ -473,8 +473,8 @@ private Q_SLOTS:
             const auto close = qScopeGuard([&] { d->reject(); });
             inspected = true;
             QCOMPARE(d->findChild<QLabel*>(u"aboutName"_s)->text(), u"ExplorerQt"_s);
-            QVERIFY(d->findChild<QLabel*>(u"aboutVersion"_s)->text().contains(u"0.3.2"_s));
-            QCOMPARE(QCoreApplication::applicationVersion(), u"0.3.2"_s);
+            QVERIFY(d->findChild<QLabel*>(u"aboutVersion"_s)->text().contains(u"0.3.3"_s));
+            QCOMPARE(QCoreApplication::applicationVersion(), u"0.3.3"_s);
             QVERIFY(d->windowTitle().contains(u"ExplorerQt"_s));
             const QString origin = d->browser(ExplorerAboutDialog::PageOrigin)->toPlainText();
             using namespace ExplorerOriginData;
