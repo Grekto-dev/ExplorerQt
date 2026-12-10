@@ -160,6 +160,12 @@ private Q_SLOTS:
             const QRect plate = explorerCellPlateRect(w.list, idx), cell = w.list->visualRect(idx);
             QPointer<QTextEdit> te = f2(w, idx);
             QVERIFY2(te, qPrintable(name + QStringLiteral(": no editor")));
+            if(const QByteArray shots = qgetenv("RENAME_EDITOR_SHOTS"); !shots.isEmpty()) {
+                const QString file = QStringLiteral("%1/%2-%3-%4-dpr%5.png").arg(QString::fromLocal8Bit(shots), QLatin1String(dark ? "dark" : "light"), mode)
+                                         .arg(name == kFolder ? QStringLiteral("folder") : name == kSpaced ? QStringLiteral("spaced") : QStringLiteral("hash"))
+                                         .arg(te->devicePixelRatioF());
+                w.window->grab().save(file);
+            }
             const QString what = QStringLiteral("%1 [%2] editor %3 cell %4 plate %5 viewport %6").arg(name, mode, r2s(te->geometry()), r2s(cell), r2s(plate), r2s(w.list->viewport()->rect()));
             QCOMPARE(te->toPlainText(), name);
             // the base name is selected (folders: all of it)
