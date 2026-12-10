@@ -21,9 +21,7 @@ import json, os, signal, sys, time
 d = os.environ.get('FAKE_DIALOG_DIR', '')
 args = sys.argv[1:]
 MODES = {'open', 'open-multiple', 'save', 'folder'}
-VALUE_OPTS = {'--title', '--dir', '--name', '--filter', '--selected-filter', '--default-suffix', '--accept-label', '--remember-key'}
-if os.environ.get('FAKE_ACCEPT_PARENT') == '1':
-    VALUE_OPTS.add('--parent-xid')
+VALUE_OPTS = {'--title', '--dir', '--name', '--filter', '--selected-filter', '--default-suffix', '--accept-label', '--remember-key', '--parent-xid'}
 FLAGS = {'--json', '--print0', '--no-confirm-overwrite', '--hide-filter-details'}
 
 

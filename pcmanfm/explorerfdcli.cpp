@@ -41,16 +41,24 @@
 #include <QJsonObject>
 #include <QGuiApplication>
 #include <QHeaderView>
+#include <QIcon>
+#include <QImage>
 #include <QLocale>
 #include <QMouseEvent>
+#include <QPixmap>
 #include <QSettings>
 #include <QTreeView>
 #include <QTimer>
 #include <QTranslator>
 #include <QWindow>
+#include <QtGui/qguiapplication_platform.h>
+#include <qpa/qplatformwindow_p.h>   // QNativeInterface::Private::QXcbWindow::setWindowType (the bundled Qt's own xcb plugin)
+
+#include <xcb/xcb.h>
 
 #include <cerrno>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <time.h>
 
@@ -387,6 +395,145 @@ void setDialogRunnerForTesting(DialogRunner runner) { runnerHook() = std::move(r
 
 namespace {
 
+// ---- The dialog on the CALLER's taskbar button (docs/fidelity/file-dialog-taskbar.md)
+// On Windows the common dialog lives in the caller's process, so the taskbar files it under the caller's button. Here it is another process: with
+// `--parent-xid` (what the portal backend passes for an `x11:<hex>` parent) the window takes over the caller's TASKBAR identity, never its process:
+//   WM_TRANSIENT_FOR = the caller's window   stays over it; Cinnamon's get_window_app() answers the app of the transient parent
+//   _NET_WM_WINDOW_TYPE = NORMAL first        Muffin/Metacity force skip-taskbar on a DIALOG that has a transient parent (it would vanish from the bar)
+//   WM_CLASS, _GTK_APPLICATION_ID, _KDE_NET_WM_DESKTOP_FILE   the caller's (or none): the tracker's own window -> app table reads them before anything
+//                                             else, and Qt writes "explorerqt" into the last two by itself
+//   _NET_WM_ICON (and the title glyph)        the caller's picture, as the Windows common dialog shows the application's icon
+// _NET_WM_PID, WM_CLIENT_MACHINE and the client leader stay this process's own: a "force quit" of the window must never reach the caller.
+// No parent, a parent that is not a window, or not X11 (Wayland): nothing changes.
+struct CallerIdentity {
+    bool exists = false;
+    QByteArray wmClass;          // raw WM_CLASS ("instance\0class\0"); empty: the caller has none and the dialog keeps its own
+    QByteArray gtkAppId;         // _GTK_APPLICATION_ID (empty = delete ours)
+    QByteArray kdeDesktopFile;   // _KDE_NET_WM_DESKTOP_FILE (empty = delete ours)
+    QIcon icon;
+};
+
+xcb_connection_t* x11Connection() {
+    auto* x11 = qApp ? qApp->nativeInterface<QNativeInterface::QX11Application>() : nullptr;
+    return x11 ? x11->connection() : nullptr;
+}
+
+xcb_atom_t x11Atom(xcb_connection_t* c, const char* name) {
+    xcb_intern_atom_reply_t* r = xcb_intern_atom_reply(c, xcb_intern_atom(c, 0, uint16_t(strlen(name)), name), nullptr);
+    const xcb_atom_t a = r ? r->atom : xcb_atom_t(XCB_ATOM_NONE);
+    free(r);
+    return a;
+}
+
+// One property of a window of another client, at most `maxBytes` (an icon list of a hostile caller cannot make us read megabytes).
+QByteArray x11Property(xcb_connection_t* c, xcb_window_t w, xcb_atom_t property, uint32_t maxBytes, uint8_t* format = nullptr) {
+    if(property == XCB_ATOM_NONE) return {};
+    xcb_get_property_reply_t* r = xcb_get_property_reply(c, xcb_get_property(c, 0, w, property, XCB_GET_PROPERTY_TYPE_ANY, 0, maxBytes / 4), nullptr);
+    QByteArray out;
+    if(r && r->type != XCB_ATOM_NONE && r->bytes_after == 0) {
+        const int bytes = xcb_get_property_value_length(r);
+        if(format) *format = r->format;
+        out = QByteArray(static_cast<const char*>(xcb_get_property_value(r)), bytes);
+    }
+    free(r);
+    return out;
+}
+
+// _NET_WM_ICON = {width, height, width*height ARGB} repeated; every size the caller gives, each one bounded.
+QIcon iconFromNetWmIcon(const QByteArray& raw) {
+    QIcon icon;
+    const auto* v = reinterpret_cast<const quint32*>(raw.constData());
+    const qsizetype n = raw.size() / 4;
+    qsizetype i = 0;
+    while(i + 2 <= n) {
+        const quint32 w = v[i], h = v[i + 1];
+        if(w == 0 || h == 0 || w > 1024 || h > 1024 || qsizetype(w) * qsizetype(h) > n - i - 2) break;
+        QImage img(int(w), int(h), QImage::Format_ARGB32);
+        for(quint32 y = 0; y < h; ++y) memcpy(img.scanLine(int(y)), v + i + 2 + qsizetype(y) * w, size_t(w) * 4);
+        icon.addPixmap(QPixmap::fromImage(img));
+        i += 2 + qsizetype(w) * qsizetype(h);
+    }
+    return icon;
+}
+
+CallerIdentity readCaller(quint32 xid) {
+    CallerIdentity id;
+    xcb_connection_t* c = x11Connection();
+    if(!c || xid == 0) return id;
+    // a window of the display that is not the root (an id no client owns answers an error: nothing is borrowed, no transient for a ghost)
+    xcb_get_window_attributes_reply_t* attrs = xcb_get_window_attributes_reply(c, xcb_get_window_attributes(c, xid), nullptr);
+    const bool isWindow = attrs != nullptr;
+    free(attrs);
+    if(!isWindow) return id;
+    for(xcb_screen_iterator_t s = xcb_setup_roots_iterator(xcb_get_setup(c)); s.rem; xcb_screen_next(&s)) {
+        if(s.data->root == xid) return id;
+    }
+    id.exists = true;
+    id.wmClass = x11Property(c, xid, XCB_ATOM_WM_CLASS, 1024);
+    if(id.wmClass.count('\0') < 2 || id.wmClass.startsWith('\0')) id.wmClass.clear();   // "instance\0class\0" or nothing
+    id.gtkAppId = x11Property(c, xid, x11Atom(c, "_GTK_APPLICATION_ID"), 1024);
+    id.kdeDesktopFile = x11Property(c, xid, x11Atom(c, "_KDE_NET_WM_DESKTOP_FILE"), 1024);
+    uint8_t format = 0;
+    const QByteArray icon = x11Property(c, xid, x11Atom(c, "_NET_WM_ICON"), 4u << 20, &format);
+    if(format == 32) id.icon = iconFromNetWmIcon(icon);
+    return id;
+}
+
+// Writes the caller's identity on the dialog's native window. Run at every Show: Qt sends it before the window is mapped and after any re-creation
+// of the native window (which rewrites WM_CLASS, the type and the desktop-file ids with this process's own).
+class CallerTaskbarIdentity : public QObject {
+public:
+    CallerTaskbarIdentity(QWidget* dialog, CallerIdentity identity): QObject(dialog), m_dialog(dialog), m_id(std::move(identity)) {
+        dialog->installEventFilter(this);
+    }
+    void apply() {
+        QWindow* handle = m_dialog->windowHandle();
+        xcb_connection_t* c = x11Connection();
+        if(!handle || !handle->handle() || !c) return;
+        if(auto* xw = handle->nativeInterface<QNativeInterface::Private::QXcbWindow>()) {
+            xw->setWindowType(QNativeInterface::Private::QXcbWindow::Normal);   // NORMAL is put FIRST; Qt keeps DIALOG after it (other managers)
+        }
+        const auto w = xcb_window_t(handle->winId());
+        if(!m_id.wmClass.isEmpty()) {
+            xcb_change_property(c, XCB_PROP_MODE_REPLACE, w, XCB_ATOM_WM_CLASS, XCB_ATOM_STRING, 8, uint32_t(m_id.wmClass.size()), m_id.wmClass.constData());
+        }
+        const xcb_atom_t utf8 = x11Atom(c, "UTF8_STRING");
+        const auto setOrDelete = [&](const char* name, const QByteArray& value) {
+            const xcb_atom_t a = x11Atom(c, name);
+            if(a == XCB_ATOM_NONE) return;
+            if(value.isEmpty()) xcb_delete_property(c, w, a);
+            else xcb_change_property(c, XCB_PROP_MODE_REPLACE, w, a, utf8, 8, uint32_t(value.size()), value.constData());
+        };
+        setOrDelete("_GTK_APPLICATION_ID", m_id.gtkAppId);
+        setOrDelete("_KDE_NET_WM_DESKTOP_FILE", m_id.kdeDesktopFile);
+        xcb_flush(c);
+    }
+
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if(watched == m_dialog && event->type() == QEvent::Show) apply();
+        return false;
+    }
+
+private:
+    QWidget* m_dialog;
+    CallerIdentity m_id;
+};
+
+// `--parent-xid` on X11: transient for the caller's window + the caller's taskbar identity. False (nothing done) when the id is not a window.
+bool adoptCaller(QWidget* dialog, quint32 xid) {
+    if(QGuiApplication::platformName() != QLatin1String("xcb")) return false;
+    CallerIdentity caller = readCaller(xid);
+    if(!caller.exists) return false;
+    QWindow* foreign = QWindow::fromWinId(WId(xid));   // transient for a window of ANOTHER process (lives as long as this one-dialog process)
+    if(!foreign) return false;
+    if(!caller.icon.isNull()) dialog->setWindowIcon(caller.icon);   // before the first show: the title glyph and _NET_WM_ICON follow it
+    dialog->winId();
+    if(QWindow* handle = dialog->windowHandle()) handle->setTransientParent(foreign);
+    new CallerTaskbarIdentity(dialog, std::move(caller));
+    return true;
+}
+
 // The environment of the core, filled by the process (no Application here): section 3.2 of the design.
 // `memoryDir`: where the window memory of --remember-key goes (the profile's folder; empty = nothing is remembered).
 // W70: the thumbnail options of the profile, like the main window has them ([Thumbnail] of the same settings.conf: ShowThumbnails, MaxThumbnailFileSize,
@@ -458,14 +605,9 @@ Outcome runRealDialog(const Request& rq) {
     if(!rq.name.isEmpty() && rq.mode != Mode::Folder) {
         dlg.selectFile(rq.name);
     }
-    if(rq.parentXid != 0 && QGuiApplication::platformName() == QLatin1String("xcb")) {
-        // transient for a window of ANOTHER process (QWindow::fromWinId): the window manager keeps the dialog over its owner
-        if(QWindow* foreign = QWindow::fromWinId(WId(rq.parentXid))) {
-            dlg.winId();
-            if(QWindow* handle = dlg.windowHandle()) {
-                handle->setTransientParent(foreign);
-            }
-        }
+    if(rq.parentXid != 0) {
+        // the caller's window: the dialog stays over it and is listed on the taskbar under the caller's button (adoptCaller, above)
+        adoptCaller(&dlg, quint32(rq.parentXid));
     }
     Outcome o;
 #ifdef EXPLORER_TEST_HOOKS

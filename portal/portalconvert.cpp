@@ -164,7 +164,7 @@ Options parseOptions(Kind kind, const QString& parentWindow, const QString& titl
     if(m.hasMatch()) {
         bool ok = false;
         o.parentXid = m.captured(1).toULongLong(&ok, 16);
-        if(!ok) {
+        if(!ok || o.parentXid > 0xFFFFFFFFull) {   // an X11 window id has 32 bits; the CLI refuses more (exit 2) and the request would fail
             o.parentXid = 0;
         }
     }
