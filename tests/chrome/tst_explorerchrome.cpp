@@ -1148,12 +1148,15 @@ private Q_SLOTS:
         const auto archiveBytes = read(path);
         QVERIFY(!archiveBytes.isEmpty());
 
+        // a second zip of the same item gets the next free name, like Windows: "<name> (2).zip"; the first archive is untouched
         compress(folder);
-        QTRY_VERIFY(w->findChild<QMessageBox*>() && w->findChild<QMessageBox*>()->isVisible());
-        auto* error = w->findChild<QMessageBox*>();
-        QCOMPARE(error->icon(), QMessageBox::Critical);
-        error->close();
-        QTRY_VERIFY(!w->findChild<QMessageBox*>());
+        const QString second = dir.filePath(folder + QStringLiteral(" (2).zip"));
+        QTRY_VERIFY(QFileInfo::exists(second));
+        QTRY_VERIFY(QFileInfo(second).size() > 0);
+        QTest::qWait(300);   // zip renames its temporary file into place; let the job finish
+        assertEntry(second, entry, original);
+        QVERIFY(!w->findChild<QMessageBox*>());
+        QTest::keyClick(view->viewport(), Qt::Key_Escape);   // the new archive opens in rename: leave it
         QCOMPARE(read(path), archiveBytes);
         QCOMPARE(read(dir.filePath(entry)), original);
 
