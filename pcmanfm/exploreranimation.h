@@ -22,7 +22,10 @@ public:
     static QString commandMenuStyleSheet();
     static void styleCommandMenu(QMenu* menu);
     static QString buttonStyleSheet();
+    // menuStyleSheet() + the fade of a menu opened by a button (ExplorerAnimationPolicy::Kind::Menu).
     static void styleMenu(QMenu* menu);
+    // menuStyleSheet() for a right-click menu or a menu opened from one: opens at once (Kind::ContextMenu, not watched).
+    static void styleContextMenu(QMenu* menu);
     static void styleButton(QWidget* button);
 };
 }

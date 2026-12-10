@@ -2051,7 +2051,7 @@ void MainWindow::applyExplorerTheme() {
     for(auto* menu : findChildren<QMenu*>()) {
         if(menu->objectName() == QLatin1String("explorerMoreMenu")) static_cast<ExplorerMoreMenu*>(menu)->applyStyle();
         else if(menu->property("explorerCommandMenu").toBool()) ExplorerAnimation::styleCommandMenu(menu);
-        else if(!menu->styleSheet().isEmpty()) ExplorerAnimation::styleMenu(menu);
+        else if(!menu->styleSheet().isEmpty()) menu->setStyleSheet(ExplorerAnimation::menuStyleSheet());   // the sheet only: the motion kind stays
     }
     if(explorerSearch_) { syncSearchActions(explorerSearch_); explorerSearch_->update(); }
     applyExplorerNavStyle(ui.sidePane, ui.statusbar, dark);   // nav front

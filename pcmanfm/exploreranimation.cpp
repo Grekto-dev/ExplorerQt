@@ -104,7 +104,12 @@ QString ExplorerAnimation::buttonStyleSheet() {
 void ExplorerAnimation::styleMenu(QMenu* menu) {
     if(!menu) return;
     menu->setStyleSheet(menuStyleSheet());
-    ExplorerPopupMotion::attach(menu, ExplorerPopupMotion::Kind::ContextMenu);   // fades in, closes at once (a cascade fades as a submenu)
+    ExplorerPopupMotion::attach(menu, ExplorerPopupMotion::Kind::Menu);   // fades in, closes at once (a cascade fades as a submenu)
+}
+void ExplorerAnimation::styleContextMenu(QMenu* menu) {
+    if(!menu) return;
+    menu->setStyleSheet(menuStyleSheet());
+    ExplorerPopupMotion::attach(menu, ExplorerPopupMotion::Kind::ContextMenu);   // opens and closes at once (owner's decision)
 }
 namespace {
 // Address-row button plates, measured on the Windows 11 VM (.state/p8/w32-ref/hover-plates.md, 96 dpi): Back/Forward/Up/Refresh have a 32 x 32

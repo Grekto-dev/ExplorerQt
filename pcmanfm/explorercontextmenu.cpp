@@ -335,7 +335,7 @@ void customizeMenu(QMenu* menu, const QHash<QString, QAction*>& actions, EMC::Co
     ExplorerMenuEngine::Builtins builtins;
     for(auto it = actions.begin(); it != actions.end(); ++it) if(it.value()) builtins.actions.insert(it.key(), it.value());
     ExplorerMenuEngine::Options options;
-    if(!classic) options.styleSubmenu = [](QMenu* sub) { ExplorerAnimation::styleMenu(sub); };   // the classic style adopts the submenus itself (applyStyle)
+    if(!classic) options.styleSubmenu = [](QMenu* sub) { ExplorerAnimation::styleContextMenu(sub); };   // the classic style adopts the submenus itself (applyStyle)
     ExplorerMenuEngine::apply(menu, ctx, builtins, options);
 }
 
@@ -654,7 +654,7 @@ void adoptMenu(QMenu* root, QMenu* m) {
         });
         if(auto* style = sharedChild<MnemonicStyle>(root)) m->setStyle(style);
         if(auto* reveal = sharedChild<MnemonicReveal>(root)) m->installEventFilter(reveal);
-        ExplorerPopupMotion::attach(m, ExplorerPopupMotion::Kind::ContextMenu);   // the root fades in; its cascades fade as submenus
+        ExplorerPopupMotion::attach(m, ExplorerPopupMotion::Kind::ContextMenu);   // the root and its cascades open at once
     }
     adoptSubmenus(root, m);
 }
@@ -718,7 +718,7 @@ void popupSendToMenu(QWidget* owner, const Fm::FileInfoList& files, const QPoint
     QMenu* sub = buildSendToImpl(owner, [keep]() -> QWidget* { return keep.data(); }, files, nullptr);
     if(!sub) return;   // the destinations went away between the right click and the press
     sub->setAttribute(Qt::WA_DeleteOnClose);
-    ExplorerAnimation::styleMenu(sub);
+    ExplorerAnimation::styleContextMenu(sub);   // the Share row of a context menu opens it: as instant as that menu
     sub->popup(upward ? globalAnchor - QPoint(0, sub->sizeHint().height()) : globalAnchor);
 }
 
