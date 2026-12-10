@@ -1533,14 +1533,6 @@ They might be useful if those folders are created again.</source>
         <translation>karpeta hau</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Iragazi karpeta honetako fitxategiak</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Karpeta honetako izen bidezko iragazki lokala. Bilaketa errekurtsibo baterako, erabili Bilatu fitxategiak menu aurreratuan.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Berria</translation>
     </message>
@@ -3747,10 +3739,6 @@ Berrantolatu, gehitu sarrerak eta azpisarrerak zure komandoekin, esportatu eta i
     <message>
         <source>Como pesquisar</source>
         <translation>Nola bilatu</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Barrako koadroak uneko karpetan soilik iragazten du izenaren arabera. Erabili Bilatu fitxategiak (Ctrl+F) bilaketa bereizi baterako.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

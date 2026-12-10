@@ -1536,14 +1536,6 @@ They might be useful if those folders are created again.</source>
         <translation>an fillteán seo</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Scag comhaid san fhillteán seo</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Scagaire áitiúil de réir ainm san fhillteán seo. Le haghaidh cuardach athchúrsach, úsáid Aimsigh comhaid sa roghchlár ardleibhéil.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nua</translation>
     </message>
@@ -3752,10 +3744,6 @@ Athordaigh, cuir iontrálacha agus fo-iontrálacha le d’orduithe féin, easpó
     <message>
         <source>Como pesquisar</source>
         <translation>Conas cuardach a dhéanamh</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Ní scagann an bosca sa bharra ach de réir ainm sa fhillteán reatha. Úsáid Aimsigh Comhaid (Ctrl+F) le haghaidh cuardach ar leith.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

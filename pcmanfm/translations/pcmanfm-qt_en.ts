@@ -872,6 +872,10 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Tamanho: calculando…</source>
         <translation>Size: calculating…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Folder</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -1176,11 +1180,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
     </message>
     <message>
         <location line="+1"/>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>The box in the bar filters by name in the current folder only. Use Find Files (Ctrl+F) for a separate search.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
         <source>Usar o índice de pesquisa do sistema</source>
         <translation>Use the system search index</translation>
     </message>
@@ -1343,6 +1342,34 @@ Reorder, add entries and subentries with your own commands, export and import.</
     <message>
         <source>Apagar miniaturas</source>
         <translation>Delete thumbnails</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>The search box searches the current folder and all its subfolders, by name and by the text of documents.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Faster searches</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Keep the text of documents for faster searches</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>The text of PDFs and documents already read is kept in ~/.cache/explorerqt/search. Unticking this and applying deletes that cache.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Maximum size (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Deletes the kept text of documents now.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Update searched folders in the background when the computer is idle</translation>
     </message>
 </context>
 <context>
@@ -7059,16 +7086,6 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <translation>this folder</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filter files in this folder</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Local filter by name in this folder. For a recursive search, use Find files in the advanced menu.</translation>
-    </message>
-    <message>
         <location line="+41"/>
         <source>Novo</source>
         <translation>New</translation>
@@ -7360,6 +7377,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>The archiver “%1” is not installed.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Search this folder and its subfolders</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Searches this folder and all its subfolders, by name and by the text of documents.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -7553,6 +7578,10 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>Home</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Searching… %1</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TitleBar</name>
@@ -7623,6 +7652,10 @@ They might be useful if those folders are created again.</source>
         <location line="+4"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Open file &amp;location</translation>
     </message>
 </context>
 <context>

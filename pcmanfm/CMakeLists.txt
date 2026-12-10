@@ -105,6 +105,10 @@ set(pcmanfm_CORE_SRCS
     explorercontent.cpp
     explorerfoldersize.cpp
     explorerfoldersize.h
+    explorersearch.cpp
+    explorersearch.h
+    explorersearchmodel.cpp
+    explorersearchmodel.h
     explorerstyle_content.cpp
     launcher.cpp
     preferencesdialog.cpp
@@ -294,6 +298,7 @@ target_compile_definitions(pcmanfm-core
 target_include_directories(pcmanfm-core
     PRIVATE
         "${Qt6Gui_PRIVATE_INCLUDE_DIRS}"
+        "${Qt6Core_PRIVATE_INCLUDE_DIRS}"   # QZipReader (explorersearch.cpp: the text of .docx/.odt/.epub...)
 )
 
 target_link_libraries(pcmanfm-core PUBLIC

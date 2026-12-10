@@ -1554,14 +1554,6 @@ They might be useful if those folders are created again.</source>
         <translation>此資料夾</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>篩選此資料夾中的檔案</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>在此資料夾中依名稱進行本機篩選。若要遞迴搜尋，請使用進階功能表中的「尋找檔案」。</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>新增</translation>
     </message>
@@ -3773,10 +3765,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>如何搜尋</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>列中的方塊只會依名稱篩選目前的資料夾。若要另外搜尋，請使用尋找檔案 (Ctrl+F)。</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

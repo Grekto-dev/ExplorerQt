@@ -1554,14 +1554,6 @@ Potrebbero essere utili se le cartelle vengono ricreate.</translation>
         <translation>questa cartella</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtra i file in questa cartella</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Filtro locale per nome in questa cartella. Per una ricerca ricorsiva, usa Trova file nel menu avanzato.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nuovo</translation>
     </message>
@@ -3775,10 +3767,6 @@ Riordina, aggiungi voci e sottovoci con i tuoi comandi, esporta e importa.</tran
     <message>
         <source>Como pesquisar</source>
         <translation>Come cercare</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>La casella nella barra filtra per nome solo nella cartella corrente. Usa Trova file (Ctrl+F) per una ricerca separata.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

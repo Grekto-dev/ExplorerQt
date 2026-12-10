@@ -1553,14 +1553,6 @@ They might be useful if those folders are created again.</source>
         <translation>ця папка</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Фільтр файлів у цій папці</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Локальний фільтр за іменем у цій папці. Для рекурсивного пошуку скористайтеся «Знайти файли» в додатковому меню.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Створити</translation>
     </message>
@@ -3780,10 +3772,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>Як шукати</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Поле в рядку фільтрує лише за іменем у поточній папці. Для окремого пошуку скористайтеся «Знайти файли» (Ctrl+F).</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

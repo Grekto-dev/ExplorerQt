@@ -299,6 +299,14 @@ public:
 
     void applyFilter();
 
+    // p12: the address-row box. In a local folder it searches the folder AND its sub-folders by name and content (ExplorerSearchSession, results
+    // ranked by relevance replace the folder items while the text is not empty); elsewhere (This PC, Home, the Recycle Bin, network
+    // locations) it stays the name filter of the shown items.
+    void setSearchText(const QString& text);
+    QString searchText();
+    bool searchActive() const;
+    class ExplorerSearchSession* searchSession() const { return search_; }
+
     bool hasCustomizedView() const {
         return folderSettings_.isCustomized();
     }
@@ -374,6 +382,11 @@ private:
     void applyPageColumns(bool home);          // Home / This PC
     void recordPageColumns(bool home);
     bool applyingColumns_ = false;
+    class ExplorerSearchSession* search_ = nullptr;
+    int savedSortColumn_ = -1;
+    Qt::SortOrder savedSortOrder_ = Qt::AscendingOrder;
+    void onSearchActiveChanged(bool active);
+    void updateSearchStatus();
     bool hiddenTouched_ = false;
     QList<int> hiddenLogical_;                 // columns hidden through the header menu (logical ids)
     ExplorerFolderViews::Columns baseColumns_; // Settings' widths/hidden as logical ids: the default of a first run

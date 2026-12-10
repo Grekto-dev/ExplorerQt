@@ -1551,14 +1551,6 @@ They might be useful if those folders are created again.</source>
         <translation>이 폴더</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>이 폴더의 파일 필터링</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>이 폴더에서 이름으로 필터링하는 로컬 필터입니다. 재귀 검색은 고급 메뉴의 파일 찾기를 사용하세요.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>새로 만들기</translation>
     </message>
@@ -3770,10 +3762,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>검색 방법</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>표시줄의 상자는 현재 폴더에서만 이름으로 필터링합니다. 별도로 검색하려면 파일 찾기(Ctrl+F)를 사용하세요.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

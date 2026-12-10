@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // Original window chrome; icons are the MIT-licensed Fluent UI System Icons (icons/fluent/NOTICE), no Windows assets.
+#include "explorersearchmodel.h"
 #include "mainwindow.h"
 #include "application.h"
 #include "tabpage.h"
@@ -1905,7 +1906,7 @@ void MainWindow::compressSelectedToZip() {
 void MainWindow::updateExplorerSearch() {
     if(explorerSearch_ && currentPage()) {
         const QSignalBlocker blocker(explorerSearch_);
-        explorerSearch_->setText(currentPage()->getFilterStr());
+        explorerSearch_->setText(currentPage()->searchText());
         syncSearchClearVisibility(explorerSearch_);   // the blocker above also muted textChanged, the clear action's only trigger
         explorerSearch_->setPlaceholderText(tr("Pesquisar em %1").arg(currentPage()->title()));
     }
@@ -2016,10 +2017,11 @@ void MainWindow::setupExplorerChrome() {
     ui.toolBar->addWidget(addressInset);
     ui.toolBar->addAction(ui.actionGo); ui.actionGo->setVisible(false);
     explorerSearch_ = new QLineEdit(this); explorerSearch_->setObjectName(QStringLiteral("explorerSearch"));
-    // Label matches Windows ("Pesquisar em <pasta>"), behaviour stays the LOCAL name filter of the current folder (no recursive
-    // search): the tooltip says so and recursive search remains "Buscar arquivos" in the advanced menu.
-    explorerSearch_->setPlaceholderText(tr("Pesquisar em %1").arg(tr("esta pasta"))); explorerSearch_->setAccessibleName(tr("Filtrar arquivos nesta pasta"));
-    explorerSearch_->setToolTip(tr("Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado."));
+    // Label matches Windows ("Pesquisar em <pasta>"). p12: in a local folder it searches the folder and every sub-folder by name and by the text of
+    // documents (TabPage::setSearchText, explorersearch.*); on This PC, Home, the Recycle Bin and network locations it filters the shown items by name.
+    explorerSearch_->setPlaceholderText(tr("Pesquisar em %1").arg(tr("esta pasta"))); explorerSearch_->setAccessibleName(tr("Pesquisar nesta pasta e nas subpastas"));
+    explorerSearch_->setToolTip(tr("Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos."));
+    ExplorerSearchSession::syncIdleRefresh();   // the optional idle refresh of searched folders (off by default: then nothing is installed)
     explorerSearch_->setFixedSize(kSearchWidth,ExplorerTokens::kFieldHeight);
     syncSearchActions(explorerSearch_);   // magnifier + the clear button of the active set
     auto* searchHost = new QWidget(ui.toolBar);
@@ -2029,10 +2031,7 @@ void MainWindow::setupExplorerChrome() {
     searchLayout->addWidget(explorerSearch_);
     ui.toolBar->addWidget(searchHost);
     connect(explorerSearch_, &QLineEdit::textChanged, this, [this](const QString& text) {
-        if(auto* page = currentPage()) {
-            page->setFilterStr(text);
-            page->applyFilter();
-        }
+        if(auto* page = currentPage()) page->setSearchText(text);   // p12: recursive search (name + content) in local folders, the name filter elsewhere
     });
     auto* titleToolbar = new QToolBar(this); titleToolbar->setObjectName(QStringLiteral("explorerTitleToolbar"));
     titleToolbar->setMovable(false); titleToolbar->setFloatable(false); titleToolbar->setFixedHeight(ExplorerTokens::kStripHeight + 1);

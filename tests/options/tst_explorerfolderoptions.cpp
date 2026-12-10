@@ -622,10 +622,14 @@ private Q_SLOTS:
 
         auto* filter = window.findChild<QLineEdit*>(QStringLiteral("explorerSearch"));
         QVERIFY(filter);
+        // p12: the box searches the sub-folders too (docs/fidelity/search.md): the nested file is found, the window stays in the folder
         QTest::keyClicks(filter, QStringLiteral("recursion-probe"));
-        QTRY_COMPARE(window.currentPage()->folderView()->model()->rowCount(), 0);
+        QTRY_COMPARE(window.currentPage()->folderView()->model()->rowCount(), 1);
+        QCOMPARE(window.currentPage()->folderView()->model()->index(0, 0).data().toString(), QStringLiteral("recursion-probe.txt"));
         QCOMPARE(window.currentPage()->path(), path(root.path()));
-        QTest::keyClick(filter, Qt::Key_Escape);
+        // no window is active here (offscreen, two windows), so the Esc shortcut never fires: the box's clear button empties it instead (the local filter
+        // of the old box kept folders visible, so the Esc that was here never had to work); Esc itself is covered by tests/search (tst_searchui)
+        filter->clear();
         QTRY_VERIFY(childIndex(window.currentPage(), QStringLiteral("visible")).isValid());
 
         window.activateWindow();

@@ -157,6 +157,9 @@ Settings::Settings():
     searchNameRegexp_(true),
     searchContentRegexp_(true),
     searchRecursive_(false),
+    searchTextCache_(true),
+    searchTextCacheMb_(256),
+    searchIdleRefresh_(false),
     searchhHidden_(false),
     maxSearchHistory_(0),
     recentFilesNumber_(0) {
@@ -655,6 +658,9 @@ bool Settings::loadFile(QString filePath) {
     searchNameRegexp_ = settings.value(QStringLiteral("searchNameRegexp"), true).toBool();
     searchContentRegexp_ = settings.value(QStringLiteral("searchContentRegexp"), true).toBool();
     searchRecursive_ = settings.value(QStringLiteral("searchRecursive"), false).toBool();
+    searchTextCache_ = settings.value(QStringLiteral("TextCache"), true).toBool();
+    searchTextCacheMb_ = std::clamp(settings.value(QStringLiteral("TextCacheMaxMB"), 256).toInt(), 16, 16384);
+    searchIdleRefresh_ = settings.value(QStringLiteral("IdleRefresh"), false).toBool();
     searchhHidden_ = settings.value(QStringLiteral("searchhHidden"), false).toBool();
     maxSearchHistory_ = std::clamp(settings.value(QStringLiteral("MaxSearchHistory"), 0).toInt(), 0, 50);
     namePatterns_ = settings.value(QStringLiteral("NamePatterns")).toStringList();
@@ -860,6 +866,9 @@ void Settings::writeValues(Writer& settings) {
     settings.setValue(QStringLiteral("searchNameRegexp"), searchNameRegexp_);
     settings.setValue(QStringLiteral("searchContentRegexp"), searchContentRegexp_);
     settings.setValue(QStringLiteral("searchRecursive"), searchRecursive_);
+    settings.setValue(QStringLiteral("TextCache"), searchTextCache_);
+    settings.setValue(QStringLiteral("TextCacheMaxMB"), searchTextCacheMb_);
+    settings.setValue(QStringLiteral("IdleRefresh"), searchIdleRefresh_);
     settings.setValue(QStringLiteral("searchhHidden"), searchhHidden_);
     settings.setValue(QStringLiteral("MaxSearchHistory"), maxSearchHistory_);
     settings.setValue(QStringLiteral("NamePatterns"), namePatterns_);

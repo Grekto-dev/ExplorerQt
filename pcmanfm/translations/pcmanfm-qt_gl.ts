@@ -1549,14 +1549,6 @@ They might be useful if those folders are created again.</source>
         <translation>este cartafol</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrar os ficheiros deste cartafol</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Filtro local por nome neste cartafol. Para unha busca recursiva, usa Buscar ficheiros no menú avanzado.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Novo</translation>
     </message>
@@ -3763,10 +3755,6 @@ Reordena, engade entradas e subentradas cos teus propios comandos, exporta e imp
     <message>
         <source>Como pesquisar</source>
         <translation>Como buscar</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>A caixa da barra filtra por nome só no cartafol actual. Usa Buscar ficheiros (Ctrl+F) para unha busca independente.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

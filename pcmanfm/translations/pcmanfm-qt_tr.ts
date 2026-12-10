@@ -1554,14 +1554,6 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <translation>bu klasör</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Bu klasördeki dosyaları süz</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Bu klasörde ada göre yerel süzme. Özyinelemeli bir arama için gelişmiş menüdeki Dosya bul'u kullanın.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Yeni</translation>
     </message>
@@ -3773,10 +3765,6 @@ Girdileri yeniden sıralayın, kendi komutlarınızla girdi ve alt girdi ekleyin
     <message>
         <source>Como pesquisar</source>
         <translation>Nasıl aranır</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Çubuktaki kutu yalnızca geçerli klasörde ada göre süzer. Ayrı bir arama için Dosya Bul'u (Ctrl+F) kullanın.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

@@ -1526,14 +1526,6 @@ They might be useful if those folders are created again.</source>
         <translation>esta carpeta</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrar archivos en esta carpeta</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Filtro local por nombre en esta carpeta. Para una búsqueda recursiva, use Buscar archivos en el menú avanzado.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nuevo</translation>
     </message>
@@ -3738,10 +3730,6 @@ Reordene, añada entradas y subentradas con sus propios comandos, exporte e impo
     <message>
         <source>Como pesquisar</source>
         <translation>Cómo buscar</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>El cuadro de la barra filtra por nombre solo en la carpeta actual. Use Buscar archivos (Ctrl+F) para una búsqueda aparte.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

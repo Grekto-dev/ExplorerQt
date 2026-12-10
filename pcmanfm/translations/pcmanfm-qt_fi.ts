@@ -1553,14 +1553,6 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
         <translation>tämä kansio</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Suodata tämän kansion tiedostoja</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Paikallinen nimisuodatin tässä kansiossa. Rekursiiviseen hakuun käytä lisävalikon toimintoa Etsi tiedostoja.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Uusi</translation>
     </message>
@@ -3776,10 +3768,6 @@ Järjestä uudelleen, lisää kohtia ja alikohtia omilla komennoillasi, vie ja t
     <message>
         <source>Como pesquisar</source>
         <translation>Hakutapa</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Palkin kenttä suodattaa nimen mukaan vain nykyisessä kansiossa. Käytä erillisessä haussa toimintoa Etsi tiedostoja (Ctrl+F).</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

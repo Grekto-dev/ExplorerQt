@@ -1536,14 +1536,6 @@ They might be useful if those folders are created again.</source>
         <translation>ta mapa</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtriraj datoteke v tej mapi</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Lokalni filter po imenu v tej mapi. Za rekurzivno iskanje uporabite Poišči datoteke v naprednem meniju.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Novo</translation>
     </message>
@@ -3756,10 +3748,6 @@ Preuredite, dodajte vnose in podvnose z lastnimi ukazi, izvozite in uvozite.</tr
     <message>
         <source>Como pesquisar</source>
         <translation>Kako iskati</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Polje v vrstici filtrira po imenu samo v trenutni mapi. Za ločeno iskanje uporabite Poišči datoteke (Ctrl+F).</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

@@ -1553,14 +1553,6 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <translation>acest folder</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrare fișiere din acest folder</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Filtru local după nume în acest folder. Pentru o căutare recursivă, folosiți Găsire fișiere din meniul avansat.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nou</translation>
     </message>
@@ -3770,10 +3762,6 @@ Reordonați, adăugați intrări și subintrări cu propriile comenzi, exportaț
     <message>
         <source>Como pesquisar</source>
         <translation>Cum se caută</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Caseta din bară filtrează după nume doar în folderul curent. Folosiți Găsire fișiere (Ctrl+F) pentru o căutare separată.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

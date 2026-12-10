@@ -1536,14 +1536,6 @@ They might be useful if those folders are created again.</source>
         <translation>þessi mappa</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Sía skrár í þessari möppu</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Staðbundin sía eftir heiti í þessari möppu. Fyrir endurkvæma leit, notaðu Leita að skrám í ítarlegu valmyndinni.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nýtt</translation>
     </message>
@@ -3748,10 +3740,6 @@ Endurraða, bæta við færslum og undirfærslum með eigin skipunum, flytja út
     <message>
         <source>Como pesquisar</source>
         <translation>Hvernig á að leita</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Reiturinn á stikunni síar eftir nafni í núverandi möppu eingöngu. Notaðu Leita að skrám (Ctrl+F) fyrir sérstaka leit.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

@@ -56,6 +56,7 @@
 #include "desktopentrydialog.h"
 #include <QTimer>
 #include "explorermemtrim.h"
+#include "explorersearchmodel.h"
 #include <QDebug>
 #include <memory>
 
@@ -127,7 +128,7 @@ TabPage::TabPage(QWidget* parent):
     proxyModel_->setShowThumbnails(settings.showThumbnails());
     connect(proxyModel_, &ProxyFolderModel::sortFilterChanged, this, [this] {
         QToolTip::showText(QPoint(), QString()); // remove the tooltip, if any
-        if(!changingDir_) {
+        if(!changingDir_ && !searchActive()) {   // a column clicked in the search results is not this folder's sort
             saveFolderSorting();
             Q_EMIT sortFilterChanged();
         }
@@ -822,6 +823,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     if(filterBar_){
         filterBar_->clear();
     }
+    if(search_ && !search_->text().isEmpty()) search_->setText(QString(), newPath, false);   // another folder: the search ends (as in Explorer)
     const bool toComputer = ExplorerComputerPage::isComputerPath(newPath);
     if(computerActive_ && toComputer) {
         return; // already on This PC
@@ -1089,6 +1091,10 @@ void TabPage::windowActivated() {
 }
 
 void TabPage::reload() {
+    if(searchActive()) {   // F5 in the results: the same search again (the snapshot makes it quick)
+        search_->setText(search_->text(), path(), proxyModel_->showHidden());
+        return;
+    }
     if(homeActive_) {
         homePage_->refresh();   // reads the lists again (on a worker); never mounts anything
         return;
@@ -1879,6 +1885,81 @@ void TabPage::updateComputerStatus() {
     statusText_[StatusTextSelectedFiles] = computerPage_->selectionStatusText();
     Q_EMIT statusChanged(StatusTextNormal, statusText_[StatusTextNormal]);
     Q_EMIT statusChanged(StatusTextSelectedFiles, statusText_[StatusTextSelectedFiles]);
+}
+
+// ---- p12: recursive search ----------------------------------------------------------------------------------------------------------------
+bool TabPage::searchActive() const {
+    return search_ && search_->active();
+}
+
+QString TabPage::searchText() {
+    if(search_ && !search_->text().isEmpty()) return search_->text();
+    return getFilterStr();
+}
+
+void TabPage::setSearchText(const QString& text) {
+    bool content = false;
+    if(homeActive_ || computerActive_ || !ExplorerSearchSession::roots(path(), &content)) {
+        if(search_) search_->setText(QString(), path(), false);
+        setFilterStr(text);   // This PC, Home, the Recycle Bin, network locations: the name filter of what is shown
+        applyFilter();
+        return;
+    }
+    if(!search_) {
+        search_ = new ExplorerSearchSession(this);
+        connect(search_, &ExplorerSearchSession::activeChanged, this, &TabPage::onSearchActiveChanged);
+        connect(search_, &ExplorerSearchSession::progressChanged, this, &TabPage::updateSearchStatus);
+        connect(search_, &ExplorerSearchSession::rowsGone, this, [this] {
+            static_cast<ExplorerFolderProxy*>(proxyModel_)->refreshSearchFilter();   // rows reported gone by a revalidated snapshot
+        });
+    }
+    if(!getFilterStr().isEmpty()) {
+        setFilterStr(QString());
+        applyFilter();
+    }
+    search_->setText(text, path(), proxyModel_->showHidden());
+}
+
+void TabPage::onSearchActiveChanged(bool active) {
+    auto* proxy = static_cast<ExplorerFolderProxy*>(proxyModel_);
+    QAbstractItemView* view = folderView_->childView();
+    if(active) {
+        savedSortColumn_ = proxy->sortColumn();
+        savedSortOrder_ = proxy->sortOrder();
+        proxy->setSourceModel(search_->model());
+        proxy->sort(ExplorerFolderProxy::kRelevanceColumn, Qt::AscendingOrder);   // relevance first; a click on a column sorts by it
+        QList<int> hidden = hiddenLogical_;
+        hidden.removeAll(int(Fm::FolderModel::ColumnFileOwner));   // "Pasta"
+        if(!hidden.contains(ExplorerFolderProxy::kRelevanceColumn)) hidden << ExplorerFolderProxy::kRelevanceColumn;
+        applyingColumns_ = true;
+        folderView_->setHiddenColumns(hidden);
+        applyingColumns_ = false;
+        if(view) search_->attachEmptyLabel(view->viewport());
+    }
+    else {
+        proxy->setSourceModel(folderModel_);
+        if(savedSortColumn_ >= 0) proxy->sort(savedSortColumn_, savedSortOrder_);
+        applyingColumns_ = true;
+        folderView_->setHiddenColumns(hiddenLogical_);
+        applyingColumns_ = false;
+        applyDetailsColumns();
+    }
+    updateSearchStatus();
+}
+
+void TabPage::updateSearchStatus() {
+    if(!searchActive()) {
+        statusText_[StatusTextNormal] = formatStatusText();
+        Q_EMIT statusChanged(StatusTextNormal, statusText_[StatusTextNormal]);
+        return;
+    }
+    const int shown = proxyModel_->rowCount();
+    QString text;
+    if(search_->running()) text = tr("Pesquisando… %1").arg(explorerStatusTotalText(shown));
+    else if(shown == 0) text = QCoreApplication::translate("ExplorerFileDialog", "Nenhum item corresponde à pesquisa.");
+    else text = explorerStatusTotalText(shown);
+    statusText_[StatusTextNormal] = text;
+    Q_EMIT statusChanged(StatusTextNormal, text);
 }
 
 } // namespace PCManFM

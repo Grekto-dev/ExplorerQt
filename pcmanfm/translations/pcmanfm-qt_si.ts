@@ -1547,14 +1547,6 @@ They might be useful if those folders are created again.</source>
         <translation>මෙම ෆෝල්ඩරය</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>මෙම ෆෝල්ඩරයේ ගොනු පෙරන්න</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>මෙම ෆෝල්ඩරයේ නම අනුව දේශීය පෙරහන. පුනරාවර්තී සෙවීමක් සඳහා උසස් මෙනුවේ ගොනු සොයන්න භාවිතා කරන්න.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>නව</translation>
     </message>
@@ -3760,10 +3752,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>සොයන ආකාරය</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>තීරුවේ ඇති කොටුව වත්මන් ෆෝල්ඩරයේ නම අනුව පමණක් පෙරහන් කරයි. වෙනම සෙවීමක් සඳහා ගොනු සොයන්න (Ctrl+F) භාවිතා කරන්න.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

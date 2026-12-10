@@ -5,6 +5,7 @@
 //  - header: 25 px tall dividers #e5e5e5, text #6d6d6d, hover fill #d9ebf9, sort chevron 8x5 at the top edge
 //  - type/date/size text #6d6d6d when unselected, black when selected; names black
 #include "explorercontent.h"
+#include "explorersearchmodel.h"
 #include "explorersafetext.h"
 #include "explorerdatetime.h"
 #include "explorertrashorigins.h"
@@ -317,6 +318,20 @@ void ExplorerFolderProxy::onAppNamesChanged() {
     if(sortColumn() == column) invalidate();   // the order is by the text shown: it moved with the names
 }
 
+namespace {
+// The "Folder" column of search results, written the way Explorer writes it: "<folder name> (<path of its parent>)", so the useful part
+// survives the elision of a narrow column ("Trabalho (/home/ana/Documentos)"); "/" alone for the root
+QString searchFolderText(const Fm::FileInfo& info) {
+    const auto local = info.dirPath().localPath();
+    if(!local) return QString();
+    const QString dir = QString::fromUtf8(local.get());
+    const qsizetype slash = dir.lastIndexOf(QLatin1Char('/'));
+    if(slash < 0 || dir.size() == 1) return dir;
+    const QString parent = slash == 0 ? QStringLiteral("/") : dir.left(slash);
+    return dir.mid(slash + 1) + QStringLiteral(" (") + parent + QLatin1Char(')');
+}
+}
+
 QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
     const int col = index.column();
     if(index.isValid() && role == Qt::ToolTipRole) {
@@ -330,6 +345,9 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
     if(index.isValid() && (role == Qt::DisplayRole || role == Qt::TextAlignmentRole)) {
         if(role == Qt::TextAlignmentRole) {
             if(col == Fm::FolderModel::ColumnFileSize) return int(Qt::AlignRight | Qt::AlignVCenter);
+        }
+        else if(search_ && col == Fm::FolderModel::ColumnFileOwner) {
+            if(auto info = fileInfoFromIndex(index)) return searchFolderText(*info);
         }
         else if(trashRoot_ && (col == Fm::FolderModel::ColumnFileOwner || col == Fm::FolderModel::ColumnFileDTime)) {
             if(auto info = fileInfoFromIndex(index)) {
@@ -410,7 +428,30 @@ void ExplorerFolderProxy::sort(int column, Qt::SortOrder order) {
     Fm::ProxyFolderModel::sort(column, order);
 }
 
+bool ExplorerFolderProxy::filterAcceptsRow(int sourceRow, const QModelIndex& sourceParent) const {
+    if(search_) {
+        const auto info = search_->fileInfoFromIndex(search_->index(sourceRow, 0));
+        if(info && search_->isGone(info.get())) return false;
+    }
+    return Fm::ProxyFolderModel::filterAcceptsRow(sourceRow, sourceParent);
+}
+
 bool ExplorerFolderProxy::lessThan(const QModelIndex& left, const QModelIndex& right) const {
+    if(search_) {
+        if(sortColumn() == kRelevanceColumn) {   // relevance: one integer per row (tier, depth, newest); equal keys keep the arrival order
+            const quint64 l = search_->keyOfRow(left.row()), r = search_->keyOfRow(right.row());
+            return l != r ? l < r : left.row() < right.row();
+        }
+        if(sortColumn() == Fm::FolderModel::ColumnFileOwner) {   // "Pasta": the text of the folder, then the name
+            const auto li = search_->fileInfoFromIndex(left), ri = search_->fileInfoFromIndex(right);
+            if(li && ri) {
+                if(!collatorReady_) { collator_.setNumericMode(true); collatorReady_ = true; }
+                const int c = collator_.compare(searchFolderText(*li), searchFolderText(*ri));
+                if(c != 0) return c < 0;
+                return collator_.compare(li->displayName(), ri->displayName()) < 0;
+            }
+        }
+    }
     auto* source = static_cast<Fm::FolderModel*>(sourceModel());
     const bool byType = sortColumn() == Fm::FolderModel::ColumnFileType;
     const bool byOrigin = trashRoot_ && origins_ && sortColumn() == Fm::FolderModel::ColumnFileOwner;   // "Local Original": the text of the folder
@@ -447,7 +488,9 @@ bool ExplorerFolderProxy::lessThan(const QModelIndex& left, const QModelIndex& r
 }
 
 void ExplorerFolderProxy::setSourceModel(QAbstractItemModel* model) {
+    search_ = qobject_cast<ExplorerSearchModel*>(model);   // before the base class sorts/filters the new rows
     Fm::ProxyFolderModel::setSourceModel(model);
+    if(search_) { if(model && rowCount() > 0) Q_EMIT headerDataChanged(Qt::Horizontal, 0, columnCount() - 1); }
     bool trash = false;
     if(auto* folderModel = qobject_cast<Fm::FolderModel*>(model)) {
         trash = explorerIsTrashRoot(folderModel->path());   // the root only: a folder inside has no original paths
@@ -484,6 +527,7 @@ void ExplorerFolderProxy::setCentreThumbnails(bool on) {
 
 QVariant ExplorerFolderProxy::headerData(int section, Qt::Orientation orientation, int role) const {
     if(orientation == Qt::Horizontal && role == Qt::DisplayRole) {
+        if(search_ && section == Fm::FolderModel::ColumnFileOwner) return QCoreApplication::translate("ExplorerContent", "Pasta");   // search results: the folder of each item
         if(trashRoot_) {   // the Recycle Bin's own names, as Explorer writes them there
             switch(section) {
             case Fm::FolderModel::ColumnFileOwner: return QCoreApplication::translate("ExplorerContent", "Local Original");

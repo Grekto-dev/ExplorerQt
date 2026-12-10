@@ -1526,14 +1526,6 @@ They might be useful if those folders are created again.</source>
         <translation>y ffolder hon</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Hidlo ffeiliau yn y ffolder hon</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Hidlydd lleol yn ôl enw yn y ffolder hon. Ar gyfer chwiliad ailadroddol, defnyddiwch Canfod ffeiliau yn y ddewislen uwch.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Newydd</translation>
     </message>
@@ -3750,10 +3742,6 @@ Aildrefnu, ychwanegu cofnodion ac is-gofnodion gyda'ch gorchmynion eich hun, all
     <message>
         <source>Como pesquisar</source>
         <translation>Sut i chwilio</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Mae'r blwch yn y bar yn hidlo yn ôl enw yn y ffolder cyfredol yn unig. Defnyddiwch Canfod Ffeiliau (Ctrl+F) am chwiliad ar wahân.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

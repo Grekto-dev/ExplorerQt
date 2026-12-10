@@ -1552,14 +1552,6 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <translation>deze map</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Bestanden in deze map filteren</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Lokaal filteren op naam in deze map. Gebruik Bestanden zoeken in het geavanceerde menu voor een recursieve zoekopdracht.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nieuw</translation>
     </message>
@@ -3775,10 +3767,6 @@ Items opnieuw ordenen, items en subitems met eigen opdrachten toevoegen, exporte
     <message>
         <source>Como pesquisar</source>
         <translation>Hoe te zoeken</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Het vak in de balk filtert alleen op naam in de huidige map. Gebruik Bestanden zoeken (Ctrl+F) voor een afzonderlijke zoekopdracht.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

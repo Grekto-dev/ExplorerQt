@@ -873,6 +873,14 @@ public:
         return searchRecursive_;
     }
 
+    // p12: the recursive search of the address-row box (explorersearch.*): keep the text of documents, its size limit, idle refresh
+    bool searchTextCache() const { return searchTextCache_; }
+    void setSearchTextCache(bool on) { searchTextCache_ = on; }
+    int searchTextCacheMb() const { return searchTextCacheMb_; }
+    void setSearchTextCacheMb(int mb) { searchTextCacheMb_ = mb; }
+    bool searchIdleRefresh() const { return searchIdleRefresh_; }
+    void setSearchIdleRefresh(bool on) { searchIdleRefresh_ = on; }
+
     void setSearchRecursive(bool rec) {
         searchRecursive_ = rec;
     }
@@ -1164,6 +1172,9 @@ private:
     bool searchNameRegexp_;
     bool searchContentRegexp_;
     bool searchRecursive_;
+    bool searchTextCache_;
+    int searchTextCacheMb_;
+    bool searchIdleRefresh_;
     bool searchhHidden_;
     bool classicContextMenu_ = false;
     bool centeredStatusInfo_ = false;

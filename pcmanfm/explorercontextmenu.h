@@ -63,6 +63,7 @@ struct FileMenuParts {
     QAction* newTab = nullptr;      // "Abrir em nova guia" (folders)
     QAction* newWindow = nullptr;   // "Abrir em nova janela" (folders)
     QAction* terminal = nullptr;    // "Abrir no Terminal" (folders); hidden when no terminal command is configured
+    QAction* openLocation = nullptr; // "Abrir local do arquivo" (one item of the box's search results, p12)
 };
 
 // Entries of the Windows menu with no real Linux function: NOT simulated, listed for the user to decide later.

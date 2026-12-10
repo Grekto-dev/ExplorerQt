@@ -1553,14 +1553,6 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
         <translation>denne mappen</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrer filer i denne mappen</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Lokalt filter på navn i denne mappen. For et rekursivt søk, bruk Finn filer i den avanserte menyen.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Ny</translation>
     </message>
@@ -3771,10 +3763,6 @@ Endre rekkefølge, legg til oppføringer og underoppføringer med dine egne komm
     <message>
         <source>Como pesquisar</source>
         <translation>Hvordan søke</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Boksen i linjen filtrerer etter navn bare i gjeldende mappe. Bruk Finn filer (Ctrl+F) for et eget søk.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

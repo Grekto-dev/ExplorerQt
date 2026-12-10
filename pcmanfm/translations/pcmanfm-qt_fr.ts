@@ -1555,14 +1555,6 @@ Ils peuvent être utiles si ces dossiers sont à nouveau créés.</translation>
         <translation>ce dossier</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrer les fichiers de ce dossier</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Filtre local par nom dans ce dossier. Pour une recherche récursive, utilisez Rechercher des fichiers dans le menu avancé.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nouveau</translation>
     </message>
@@ -3773,10 +3765,6 @@ Réorganisez, ajoutez des entrées et sous-entrées avec vos propres commandes, 
     <message>
         <source>Como pesquisar</source>
         <translation>Comment rechercher</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>La zone de la barre filtre par nom dans le dossier actuel uniquement. Utilisez Rechercher des fichiers (Ctrl+F) pour une recherche distincte.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

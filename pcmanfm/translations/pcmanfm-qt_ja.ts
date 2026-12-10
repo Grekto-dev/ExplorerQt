@@ -1553,14 +1553,6 @@ They might be useful if those folders are created again.</source>
         <translation>このフォルダー</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>このフォルダー内のファイルを絞り込む</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>このフォルダー内を名前でローカルに絞り込みます。再帰検索には、詳細メニューの「ファイルの検索」を使用してください。</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>新規</translation>
     </message>
@@ -3772,10 +3764,6 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Como pesquisar</source>
         <translation>検索方法</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>バーのボックスは、現在のフォルダー内のみを名前で絞り込みます。別途検索するには、ファイル検索 (Ctrl+F) を使用してください。</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

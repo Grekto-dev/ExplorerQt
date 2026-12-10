@@ -18,6 +18,7 @@
 */
 
 
+#include "explorersearchmodel.h"
 #include "view.h"
 #include <QContextMenuEvent>
 #include <libfm-qt6/filemenu.h>
@@ -681,6 +682,22 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
             connect(action, &QAction::triggered, this, &View::onNewWindow);
             menu->insertAction(menu->separator1(), action);
         }
+    }
+    // p12: in the results of the box's search, "Abrir local do arquivo" (Explorer's "Open file location") shows the item in its own folder, selected
+    if(model() && qobject_cast<ExplorerSearchModel*>(model()->sourceModel()) && files.size() == 1) {
+        auto* action = new QAction(menuIcon(QStringLiteral("folder-open"), QStringLiteral("folder-open")), tr("Abrir &local do arquivo"), menu);
+        action->setObjectName(QStringLiteral("explorerOpenFileLocation"));
+        const auto file = files.front();
+        // Explorer opens the location in the same window (libfm's openFolderAndSelectFiles(false) would open a new one)
+        connect(action, &QAction::triggered, this, [this, file] {
+            auto* win = qobject_cast<MainWindow*>(window());
+            const Fm::FilePath dir = file->path().parent();
+            if(!win || !dir) return;
+            win->chdir(dir);   // ends the search (TabPage::chdir)
+            if(TabPage* page = win->currentPage()) page->setFilesToSelect(Fm::FilePathList{file->path()});
+        });
+        menu->insertAction(menu->separator1(), action);
+        classicParts.openLocation = action;
     }
     explorerInterceptProperties(menu, window());   // Properties opens the app's own dialog, not Fm::FilePropsDialog
     // Read at every popup, so toggling the option in Folder Options reaches all open windows immediately.

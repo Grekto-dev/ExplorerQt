@@ -1553,14 +1553,6 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <translation>thư mục này</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Lọc tệp trong thư mục này</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Bộ lọc cục bộ theo tên trong thư mục này. Để tìm kiếm đệ quy, hãy dùng Tìm tệp trong menu nâng cao.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Mới</translation>
     </message>
@@ -3772,10 +3764,6 @@ Sắp xếp lại, thêm mục và mục con với lệnh của riêng bạn, xu
     <message>
         <source>Como pesquisar</source>
         <translation>Cách tìm kiếm</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Hộp trên thanh chỉ lọc theo tên trong thư mục hiện tại. Dùng Tìm tệp (Ctrl+F) để tìm kiếm riêng.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

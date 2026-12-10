@@ -1516,14 +1516,6 @@ They might be useful if those folders are created again.</source>
         <translation>ti folder</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtrar files in ti folder</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Local filtre per nómine in ti folder. Por un recursiv serchada, usa Trovar files in li avansat menú.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Nov</translation>
     </message>
@@ -3500,10 +3492,6 @@ Riordinar, adjunter entrates e sub-entrates con vor propri comandes, exportar e 
     <message>
         <source>Como pesquisar</source>
         <translation>Qualmen serchar</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Li casse in li barre filtra per nómine solmen in li actual folder. Usa Trovar files (Ctrl+F) por un separat serchada.</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>

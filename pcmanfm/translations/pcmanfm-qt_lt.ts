@@ -1553,14 +1553,6 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <translation>šis aplankas</translation>
     </message>
     <message>
-        <source>Filtrar arquivos nesta pasta</source>
-        <translation>Filtruoti failus šiame aplanke</translation>
-    </message>
-    <message>
-        <source>Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado.</source>
-        <translation>Vietinis filtras pagal pavadinimą šiame aplanke. Rekursinei paieškai naudokite Rasti failus išplėstiniame meniu.</translation>
-    </message>
-    <message>
         <source>Novo</source>
         <translation>Naujas</translation>
     </message>
@@ -3781,10 +3773,6 @@ Pakeiskite tvarką, pridėkite įrašų ir poįrašių su savo komandomis, ekspo
     <message>
         <source>Como pesquisar</source>
         <translation>Kaip ieškoti</translation>
-    </message>
-    <message>
-        <source>A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada.</source>
-        <translation>Juostos laukelis filtruoja pagal pavadinimą tik dabartiniame aplanke. Atskirai paieškai naudokite Rasti failus (Ctrl+F).</translation>
     </message>
     <message>
         <source>Usar o índice de pesquisa do sistema</source>
