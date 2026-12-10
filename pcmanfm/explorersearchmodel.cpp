@@ -208,6 +208,10 @@ ExplorerSearchSession::ExplorerSearchSession(QObject* parent) : QObject(parent),
 }
 
 ExplorerSearchSession::~ExplorerSearchSession() {
+    // The session is a child of its TabPage: it is destroyed from inside ~TabPage (QWidget::deleteChildren), when the page is no longer a
+    // TabPage. stop() emits progressChanged, connected to TabPage::updateSearchStatus: nothing may reach the page from here (Debug asserted
+    // "Called object is not of the correct type"). The threads are still cancelled; the queued calls of the job check a QPointer to this.
+    blockSignals(true);
     stop();
 }
 
