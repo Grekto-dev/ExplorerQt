@@ -3525,6 +3525,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>Data ștergerii</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Dimensiune: %1 (se calculează…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Dimensiune: se calculează…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

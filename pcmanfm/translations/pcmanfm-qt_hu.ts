@@ -3509,6 +3509,14 @@ Terminálban: %1   Várakozás a befejezésre: %2
         <source>Data de Exclusão</source>
         <translation>Törlés dátuma</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Méret: %1 (számítás…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Méret: számítás…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

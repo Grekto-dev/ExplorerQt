@@ -3527,6 +3527,14 @@ Trong terminal: %1   Đợi kết thúc: %2
         <source>Data de Exclusão</source>
         <translation>Ngày xóa</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Kích thước: %1 (đang tính…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Kích thước: đang tính…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

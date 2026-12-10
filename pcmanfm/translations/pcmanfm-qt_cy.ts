@@ -3505,6 +3505,14 @@ Yn y derfynell: %1   Aros am y diwedd: %2
         <source>Data de Exclusão</source>
         <translation>Dyddiad dileu</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Maint: %1 (yn cyfrifo…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Maint: yn cyfrifo…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

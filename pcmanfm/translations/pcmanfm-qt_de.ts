@@ -3535,6 +3535,14 @@ Im Terminal: %1   Auf Beendigung warten: %2
         <source>Data de Exclusão</source>
         <translation>Löschdatum</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Größe: %1 (wird berechnet…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Größe: wird berechnet…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

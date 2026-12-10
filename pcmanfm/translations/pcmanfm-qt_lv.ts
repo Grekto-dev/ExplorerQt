@@ -3516,6 +3516,14 @@ Terminālī: %1   Gaidīt beigas: %2
         <source>Data de Exclusão</source>
         <translation>Dzēšanas datums</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Izmērs: %1 (aprēķina…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Izmērs: aprēķina…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

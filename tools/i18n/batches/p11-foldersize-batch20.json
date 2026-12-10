@@ -1,0 +1,450 @@
+{
+ "batch": 20,
+ "what": "p11 (0.3.x): the two folder-size lines of the item tip while the size is added up in the background ('Size: calculating…', 'Size: %1 (calculating…)'); arn, lg, ie and kab kept in English on purpose, as in batch 18; numbered 20 because batch 19 (ids 1994-1995) is the sendzip lot",
+ "todo": [
+  {
+   "id": 1996,
+   "context": "ExplorerContent",
+   "source": "Tamanho: %1 (calculando…)",
+   "en": "Size: %1 (calculating…)",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 1997,
+   "context": "ExplorerContent",
+   "source": "Tamanho: calculando…",
+   "en": "Size: calculating…",
+   "numerus": false,
+   "comment": null
+  }
+ ],
+ "out": {
+  "ar": {
+   "1996": "الحجم: %1 (جارٍ الحساب…)",
+   "1997": "الحجم: جارٍ الحساب…"
+  },
+  "arn": {
+   "1996": "Size: %1 (calculating…)",
+   "1997": "Size: calculating…"
+  },
+  "ast": {
+   "1996": "Tamañu: %1 (calculando…)",
+   "1997": "Tamañu: calculando…"
+  },
+  "bg": {
+   "1996": "Размер: %1 (изчисляване…)",
+   "1997": "Размер: изчисляване…"
+  },
+  "ca": {
+   "1996": "Mida: %1 (calculant…)",
+   "1997": "Mida: calculant…"
+  },
+  "cs": {
+   "1996": "Velikost: %1 (probíhá výpočet…)",
+   "1997": "Velikost: probíhá výpočet…"
+  },
+  "cy": {
+   "1996": "Maint: %1 (yn cyfrifo…)",
+   "1997": "Maint: yn cyfrifo…"
+  },
+  "da": {
+   "1996": "Størrelse: %1 (beregner…)",
+   "1997": "Størrelse: beregner…"
+  },
+  "de": {
+   "1996": "Größe: %1 (wird berechnet…)",
+   "1997": "Größe: wird berechnet…"
+  },
+  "el": {
+   "1996": "Μέγεθος: %1 (υπολογισμός…)",
+   "1997": "Μέγεθος: υπολογισμός…"
+  },
+  "eo": {
+   "1996": "Grando: %1 (kalkulado…)",
+   "1997": "Grando: kalkulado…"
+  },
+  "es": {
+   "1996": "Tamaño: %1 (calculando…)",
+   "1997": "Tamaño: calculando…"
+  },
+  "es_VE": {
+   "1996": "Tamaño: %1 (calculando…)",
+   "1997": "Tamaño: calculando…"
+  },
+  "et": {
+   "1996": "Suurus: %1 (arvutamine…)",
+   "1997": "Suurus: arvutamine…"
+  },
+  "eu": {
+   "1996": "Tamaina: %1 (kalkulatzen…)",
+   "1997": "Tamaina: kalkulatzen…"
+  },
+  "fi": {
+   "1996": "Koko: %1 (lasketaan…)",
+   "1997": "Koko: lasketaan…"
+  },
+  "fil": {
+   "1996": "Laki: %1 (kinakalkula…)",
+   "1997": "Laki: kinakalkula…"
+  },
+  "fr": {
+   "1996": "Taille : %1 (calcul en cours…)",
+   "1997": "Taille : calcul en cours…"
+  },
+  "ga": {
+   "1996": "Méid: %1 (á ríomh…)",
+   "1997": "Méid: á ríomh…"
+  },
+  "gl": {
+   "1996": "Tamaño: %1 (calculando…)",
+   "1997": "Tamaño: calculando…"
+  },
+  "he": {
+   "1996": "גודל: %1 (מחשב…)",
+   "1997": "גודל: מחשב…"
+  },
+  "hi": {
+   "1996": "आकार: %1 (गणना हो रही है…)",
+   "1997": "आकार: गणना हो रही है…"
+  },
+  "hr": {
+   "1996": "Veličina: %1 (izračunavanje…)",
+   "1997": "Veličina: izračunavanje…"
+  },
+  "hu": {
+   "1996": "Méret: %1 (számítás…)",
+   "1997": "Méret: számítás…"
+  },
+  "id": {
+   "1996": "Ukuran: %1 (menghitung…)",
+   "1997": "Ukuran: menghitung…"
+  },
+  "ie": {
+   "1996": "Size: %1 (calculating…)",
+   "1997": "Size: calculating…"
+  },
+  "is": {
+   "1996": "Stærð: %1 (reiknar…)",
+   "1997": "Stærð: reiknar…"
+  },
+  "it": {
+   "1996": "Dimensione: %1 (calcolo in corso…)",
+   "1997": "Dimensione: calcolo in corso…"
+  },
+  "ja": {
+   "1996": "サイズ: %1 (計算中…)",
+   "1997": "サイズ: 計算中…"
+  },
+  "ka": {
+   "1996": "ზომა: %1 (გამოთვლა…)",
+   "1997": "ზომა: გამოთვლა…"
+  },
+  "kab": {
+   "1996": "Size: %1 (calculating…)",
+   "1997": "Size: calculating…"
+  },
+  "kk": {
+   "1996": "Өлшемі: %1 (есептелуде…)",
+   "1997": "Өлшемі: есептелуде…"
+  },
+  "ko": {
+   "1996": "크기: %1 (계산 중…)",
+   "1997": "크기: 계산 중…"
+  },
+  "lg": {
+   "1996": "Size: %1 (calculating…)",
+   "1997": "Size: calculating…"
+  },
+  "lt": {
+   "1996": "Dydis: %1 (skaičiuojama…)",
+   "1997": "Dydis: skaičiuojama…"
+  },
+  "lv": {
+   "1996": "Izmērs: %1 (aprēķina…)",
+   "1997": "Izmērs: aprēķina…"
+  },
+  "nb_NO": {
+   "1996": "Størrelse: %1 (beregner…)",
+   "1997": "Størrelse: beregner…"
+  },
+  "nl": {
+   "1996": "Grootte: %1 (berekenen…)",
+   "1997": "Grootte: berekenen…"
+  },
+  "oc": {
+   "1996": "Talha : %1 (calcul…)",
+   "1997": "Talha : calcul…"
+  },
+  "pl": {
+   "1996": "Rozmiar: %1 (obliczanie…)",
+   "1997": "Rozmiar: obliczanie…"
+  },
+  "pt": {
+   "1996": "Tamanho: %1 (a calcular…)",
+   "1997": "Tamanho: a calcular…"
+  },
+  "ro": {
+   "1996": "Dimensiune: %1 (se calculează…)",
+   "1997": "Dimensiune: se calculează…"
+  },
+  "ru": {
+   "1996": "Размер: %1 (вычисление…)",
+   "1997": "Размер: вычисление…"
+  },
+  "si": {
+   "1996": "ප්‍රමාණය: %1 (ගණනය කරමින්…)",
+   "1997": "ප්‍රමාණය: ගණනය කරමින්…"
+  },
+  "sk_SK": {
+   "1996": "Veľkosť: %1 (počíta sa…)",
+   "1997": "Veľkosť: počíta sa…"
+  },
+  "sl": {
+   "1996": "Velikost: %1 (izračunavanje…)",
+   "1997": "Velikost: izračunavanje…"
+  },
+  "sv": {
+   "1996": "Storlek: %1 (beräknar…)",
+   "1997": "Storlek: beräknar…"
+  },
+  "tr": {
+   "1996": "Boyut: %1 (hesaplanıyor…)",
+   "1997": "Boyut: hesaplanıyor…"
+  },
+  "ug": {
+   "1996": "چوڭلۇقى: %1 (ھېسابلاۋاتىدۇ…)",
+   "1997": "چوڭلۇقى: ھېسابلاۋاتىدۇ…"
+  },
+  "uk": {
+   "1996": "Розмір: %1 (обчислення…)",
+   "1997": "Розмір: обчислення…"
+  },
+  "vi": {
+   "1996": "Kích thước: %1 (đang tính…)",
+   "1997": "Kích thước: đang tính…"
+  },
+  "zh_CN": {
+   "1996": "大小：%1（正在计算…）",
+   "1997": "大小：正在计算…"
+  },
+  "zh_TW": {
+   "1996": "大小：%1（正在計算…）",
+   "1997": "大小：正在計算…"
+  }
+ },
+ "meta": {
+  "ar": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "arn": {
+   "confidence": "machine",
+   "notes": "p11: kept in English on purpose (as in batch 18)"
+  },
+  "ast": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "bg": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "ca": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "cs": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "cy": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "da": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "de": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "el": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "eo": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "es": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "es_VE": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "et": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "eu": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "fi": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "fil": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "fr": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "ga": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "gl": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "he": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "hi": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "hr": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "hu": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "id": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "ie": {
+   "confidence": "machine",
+   "notes": "p11: kept in English on purpose (as in batch 18)"
+  },
+  "is": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "it": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "ja": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "ka": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "kab": {
+   "confidence": "machine",
+   "notes": "p11: kept in English on purpose (as in batch 18)"
+  },
+  "kk": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "ko": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "lg": {
+   "confidence": "machine",
+   "notes": "p11: kept in English on purpose (as in batch 18)"
+  },
+  "lt": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "lv": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "nb_NO": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "nl": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "oc": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "pl": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "pt": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "ro": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "ru": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "si": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "sk_SK": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "sl": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "sv": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "tr": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "ug": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "uk": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "vi": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "zh_CN": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  },
+  "zh_TW": {
+   "confidence": "machine",
+   "notes": "p11 folder size line of the item tip (2): the language's own 'Size' label of the tip + 'calculating' as in its file properties"
+  }
+ }
+}

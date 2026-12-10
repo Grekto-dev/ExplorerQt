@@ -3535,6 +3535,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>Дата видалення</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Розмір: %1 (обчислення…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Розмір: обчислення…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

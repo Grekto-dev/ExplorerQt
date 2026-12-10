@@ -3531,6 +3531,14 @@ Päätteessä: %1   Odota valmistumista: %2
         <source>Data de Exclusão</source>
         <translation>Poistopäivä</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Koko: %1 (lasketaan…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Koko: lasketaan…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

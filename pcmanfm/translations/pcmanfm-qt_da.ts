@@ -3534,6 +3534,14 @@ I terminal: %1   Vent på afslutning: %2
         <source>Data de Exclusão</source>
         <translation>Dato for sletning</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Størrelse: %1 (beregner…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Størrelse: beregner…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

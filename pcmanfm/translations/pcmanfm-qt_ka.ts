@@ -3531,6 +3531,14 @@ Em terminal: %1   Esperar o fim: %2
         <source>Data de Exclusão</source>
         <translation>წაშლის თარიღი</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>ზომა: %1 (გამოთვლა…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>ზომა: გამოთვლა…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

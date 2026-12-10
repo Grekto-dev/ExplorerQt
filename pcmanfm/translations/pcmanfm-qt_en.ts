@@ -864,6 +864,14 @@ Examples: AudioVideo, Audio, Video, Development, Education, Game, Graphics, Netw
         <source>Data de Exclusão</source>
         <translation>Date Deleted</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Size: %1 (calculating…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Size: calculating…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

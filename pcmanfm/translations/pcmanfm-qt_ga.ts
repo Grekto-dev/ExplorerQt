@@ -3507,6 +3507,14 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
         <source>Data de Exclusão</source>
         <translation>Dáta scriosta</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Méid: %1 (á ríomh…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Méid: á ríomh…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

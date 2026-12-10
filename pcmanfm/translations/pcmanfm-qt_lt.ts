@@ -3536,6 +3536,14 @@ Terminale: %1   Laukti pabaigos: %2
         <source>Data de Exclusão</source>
         <translation>Ištrynimo data</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Dydis: %1 (skaičiuojama…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Dydis: skaičiuojama…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

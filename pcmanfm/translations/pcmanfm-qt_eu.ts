@@ -3502,6 +3502,14 @@ Terminalean: %1   Itxaron amaitu arte: %2
         <source>Data de Exclusão</source>
         <translation>Ezabatze-data</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Tamaina: %1 (kalkulatzen…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Tamaina: kalkulatzen…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

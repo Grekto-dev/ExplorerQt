@@ -3528,6 +3528,14 @@ Dans le terminal : %1   Attendre la fin : %2
         <source>Data de Exclusão</source>
         <translation>Date de suppression</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Taille : %1 (calcul en cours…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Taille : calcul en cours…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

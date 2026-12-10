@@ -3530,6 +3530,14 @@ In terminal: %1   Wachten tot het klaar is: %2
         <source>Data de Exclusão</source>
         <translation>Datum verwijderd</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Grootte: %1 (berekenen…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Grootte: berekenen…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

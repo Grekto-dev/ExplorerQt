@@ -3489,6 +3489,14 @@ Na terminal: %1   Esperar al final: %2
         <source>Data de Exclusão</source>
         <translation>Data de desaniciu</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Tamañu: %1 (calculando…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Tamañu: calculando…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

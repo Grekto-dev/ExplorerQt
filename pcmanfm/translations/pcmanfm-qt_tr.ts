@@ -3528,6 +3528,14 @@ Terminalde: %1   Bitmesini bekle: %2
         <source>Data de Exclusão</source>
         <translation>Silinme Tarihi</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Boyut: %1 (hesaplanıyor…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Boyut: hesaplanıyor…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

@@ -3530,6 +3530,14 @@ Terminalis: %1   Oota lõpuni: %2
         <source>Data de Exclusão</source>
         <translation>Kustutamise kuupäev</translation>
     </message>
+    <message>
+        <source>Tamanho: %1 (calculando…)</source>
+        <translation>Suurus: %1 (arvutamine…)</translation>
+    </message>
+    <message>
+        <source>Tamanho: calculando…</source>
+        <translation>Suurus: arvutamine…</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
