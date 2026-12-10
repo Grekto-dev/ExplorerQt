@@ -90,7 +90,7 @@ bool compress(QWidget* parent, const Fm::FilePath& folder, const Fm::FileInfoLis
     if(files.empty() || !folder || !folder.isNative()) return false;
     const auto zip = QStandardPaths::findExecutable(QStringLiteral("zip"));
     if(zip.isEmpty()) {
-        showError(parent, tx("O programa zip não foi encontrado.") + QStringLiteral("\n\n") +
+        showError(parent, tx(QT_TRANSLATE_NOOP("PCManFM::MainWindow", "O programa zip não foi encontrado.")) + QStringLiteral("\n\n") +
                           QCoreApplication::translate("PCManFM::MainWindow", "Instale o pacote “zip” para criar pastas compactadas."));
         return false;
     }
@@ -99,13 +99,13 @@ bool compress(QWidget* parent, const Fm::FilePath& folder, const Fm::FileInfoLis
     for(const auto& file : files) {
         const auto path = file->path();
         if(!path.isNative() || path.parent() != folder) {
-            showError(parent, tx("Selecione itens locais da mesma pasta."));
+            showError(parent, tx(QT_TRANSLATE_NOOP("PCManFM::MainWindow", "Selecione itens locais da mesma pasta.")));
             return false;
         }
         const QByteArray basename(path.baseName().get());
         const auto name = QFile::decodeName(basename);
         if(name.isEmpty() || QFile::encodeName(name) != basename) {
-            showError(parent, tx("Um dos nomes selecionados não pode ser representado no processo local."));
+            showError(parent, tx(QT_TRANSLATE_NOOP("PCManFM::MainWindow", "Um dos nomes selecionados não pode ser representado no processo local.")));
             return false;
         }
         // ./ also prevents the legitimate filename '-' from being read as stdin by Info-ZIP (and "-r" from being an option).
@@ -114,12 +114,12 @@ bool compress(QWidget* parent, const Fm::FilePath& folder, const Fm::FileInfoLis
     const QString firstName = QFile::decodeName(QByteArray(files.front()->path().baseName().get()));
     const bool firstIsDir = files.front()->isDir();
     if(freeArchiveName(directory.path(), firstName, firstIsDir).isEmpty()) {
-        showError(parent, tx("Já existe um item em %1.").arg(directory.filePath(firstName + QStringLiteral(".zip"))));
+        showError(parent, tx(QT_TRANSLATE_NOOP("PCManFM::MainWindow", "Já existe um item em %1.")).arg(directory.filePath(firstName + QStringLiteral(".zip"))));
         return false;
     }
     auto staging = std::make_shared<QTemporaryDir>(directory.filePath(QStringLiteral(".explorer-zip-XXXXXX")));
     if(!staging->isValid()) {
-        showError(parent, tx("Não foi possível criar um arquivo temporário em %1.").arg(directory.path()));
+        showError(parent, tx(QT_TRANSLATE_NOOP("PCManFM::MainWindow", "Não foi possível criar um arquivo temporário em %1.")).arg(directory.path()));
         return false;
     }
     const auto archive = QDir(staging->path()).filePath(QStringLiteral("archive.zip"));
@@ -141,7 +141,7 @@ bool compress(QWidget* parent, const Fm::FilePath& folder, const Fm::FileInfoLis
         QString published;
         if(status != QProcess::NormalExit || code != 0) {
             const auto details = QString::fromLocal8Bit(process->readAllStandardError()).trimmed();
-            showError(owner, details.isEmpty() ? tx("O programa zip terminou sem criar o arquivo.") : details);
+            showError(owner, details.isEmpty() ? tx(QT_TRANSLATE_NOOP("PCManFM::MainWindow", "O programa zip terminou sem criar o arquivo.")) : details);
         } else {
             // The name is chosen when the archive is complete; another process may take it in between: try the next free one.
             for(int attempt = 0; attempt < 8 && published.isEmpty(); ++attempt) {
@@ -152,7 +152,7 @@ bool compress(QWidget* parent, const Fm::FilePath& folder, const Fm::FileInfoLis
                 else if(errno != EEXIST) break;
             }
             if(published.isEmpty())
-                showError(owner, tx("Não foi possível gravar %1 sem substituir um item existente.").arg(QDir(dir).filePath(firstName + QStringLiteral(".zip"))));
+                showError(owner, tx(QT_TRANSLATE_NOOP("PCManFM::MainWindow", "Não foi possível gravar %1 sem substituir um item existente.")).arg(QDir(dir).filePath(firstName + QStringLiteral(".zip"))));
         }
         staging->remove();
         process->deleteLater();
