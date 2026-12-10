@@ -30,6 +30,15 @@ foreach(_dpr IN ITEMS 1.5 2)
     set_tests_properties(explorer-hover-fluent-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
 endforeach()
 # Wave 21: "Icones grandes" draws the icons 10 % bigger, thumbnails and every other mode unchanged (DPR 1 / 1.5 / 2).
+# p12 (hit area, found in 0.3.2): the icon-mode item is its plate for hover, clicks, menus, tips and the rubber band.
+add_executable(tst_hitplate content/tst_hitplate.cpp)
+target_compile_options(tst_hitplate PRIVATE -fexceptions)
+target_link_libraries(tst_hitplate PRIVATE pcmanfm-core Qt6::Test)
+foreach(_dpr 1 1.5 2)
+    add_test(NAME explorer-hitplate-dpr-${_dpr} COMMAND tst_hitplate)
+    set_tests_properties(explorer-hitplate-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
+endforeach()
+
 add_executable(tst_largeicons content/tst_largeicons.cpp)
 target_compile_options(tst_largeicons PRIVATE -fexceptions)
 target_compile_definitions(tst_largeicons PRIVATE EXPLORER_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")

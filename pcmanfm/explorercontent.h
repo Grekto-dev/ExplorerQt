@@ -8,6 +8,9 @@
 #include <QString>
 #include <QStringList>
 #include <QFont>
+#include <QItemSelectionModel>
+#include <QPoint>
+#include <QRect>
 #include <QProxyStyle>
 #include <QSize>
 #include <QVector>
@@ -81,6 +84,32 @@ void explorerPaintCellPlates(QListView* list, QPainter* painter, const QRegion& 
 int explorerHoverRowAt(QAbstractItemView* view, const QPoint& pos);
 // The plate rectangle of one item of an icon-mode QListView (cell width, icon + wrapped label height), in viewport coordinates.
 QRect explorerCellPlateRect(const QListView* list, const QModelIndex& index);
+// p12 (hit area): the ONE answer to "which item is under `pos`" (viewport coordinates) for every pointer use of the content views: hover,
+// click, double click, drag start, item tip, context menu, drop target. Icon modes: the item whose PLATE contains the point (the empty space
+// under a short label in a cell made tall by longer names is background, as in Windows); elsewhere the view's indexAt().
+QModelIndex explorerItemAt(QAbstractItemView* view, const QPoint& pos);
+// A point of `index` that libfm's own precise indexAt() (icon + label) also answers with that item: the centre of the icon.
+QPoint explorerLibfmHitPoint(const QListView* list, const QModelIndex& index);
+// Rubber band of an icon-mode view: QListView selects every item whose CELL the band touches, Windows only those whose plate it touches.
+// The view's selection model is replaced by this one (View does it, with libfm's selection connection made again); while a band is being
+// dragged (beginBand .. endBand, driven by the viewport's mouse events) every band selection is narrowed to the items whose plate
+// intersects the band. Outside a band it is a plain QItemSelectionModel.
+class ExplorerPlateSelectionModel : public QItemSelectionModel {
+public:
+    ExplorerPlateSelectionModel(QListView* list, QAbstractItemModel* model);
+    void beginBand(const QPoint& viewportPos, bool keepAnchor);
+    void moveBand(const QPoint& viewportPos);
+    void endBand();
+    bool banding() const { return banding_; }
+    QRect bandRect() const;   // viewport coordinates, as QAbstractItemView builds it
+    void select(const QModelIndex& index, QItemSelectionModel::SelectionFlags command) override;
+    void select(const QItemSelection& selection, QItemSelectionModel::SelectionFlags command) override;
+private:
+    QPoint originOffset() const;   // viewport position of the content origin (follows scrolling)
+    QListView* list_;
+    bool banding_ = false, hasAnchor_ = false;
+    QPoint anchor_, current_;   // anchor in content coordinates, current point in viewport coordinates
+};
 // Explorer's infotip text (pt-BR) for one file: "Tipo: ..." / "Tamanho: ..." / "Data de modificação: ..." (measured, see hover-states.md).
 QString explorerInfoTipText(const QString& fileName, bool isDir, quint64 sizeBytes, qint64 mtimeSecs, qint64 crtimeSecs, const QString& localPath,
                             const QString& appName = QString());   // appName: the default application of the file's type (explorerTypeTextWithApp)

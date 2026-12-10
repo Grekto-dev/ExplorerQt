@@ -960,14 +960,76 @@ QRect explorerCellPlateRect(const QListView* list, const QModelIndex& index) {
     return plate;
 }
 
-int explorerHoverRowAt(QAbstractItemView* view, const QPoint& pos) {
-    if(!view) return 0;
+QModelIndex explorerItemAt(QAbstractItemView* view, const QPoint& pos) {
+    if(!view) return QModelIndex();
     if(auto* list = qobject_cast<QListView*>(view); list && list->viewMode() == QListView::IconMode) {
         const QModelIndex idx = list->QListView::indexAt(pos);   // the cell, not libfm's icon+label hit test
-        return (idx.isValid() && explorerCellPlateRect(list, idx).contains(pos)) ? idx.row() + 1 : 0;
+        return (idx.isValid() && explorerCellPlateRect(list, idx).contains(pos)) ? idx : QModelIndex();
     }
-    const QModelIndex idx = view->indexAt(pos);
+    return view->indexAt(pos);
+}
+
+int explorerHoverRowAt(QAbstractItemView* view, const QPoint& pos) {
+    const QModelIndex idx = explorerItemAt(view, pos);
     return idx.isValid() ? idx.row() + 1 : 0;
+}
+
+QPoint explorerLibfmHitPoint(const QListView* list, const QModelIndex& index) {
+    const QRect cell = list->visualRect(index);
+    QSize margins(3, 3);
+    if(const auto* d = dynamic_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName))) margins = d->getMargins();
+    return QPoint(cell.center().x(), cell.top() + margins.height() + list->iconSize().height() / 2);
+}
+
+ExplorerPlateSelectionModel::ExplorerPlateSelectionModel(QListView* list, QAbstractItemModel* model) : QItemSelectionModel(model, list), list_(list) {}
+
+QPoint ExplorerPlateSelectionModel::originOffset() const {
+    // QListView scrolls its icon grid by pixels; the bars' values are the content offset (as QAbstractItemView's own band uses)
+    const int x = list_->horizontalScrollBar() ? list_->horizontalScrollBar()->value() : 0;
+    const int y = list_->verticalScrollBar() ? list_->verticalScrollBar()->value() : 0;
+    return QPoint(-x, -y);
+}
+
+void ExplorerPlateSelectionModel::beginBand(const QPoint& viewportPos, bool keepAnchor) {
+    // Shift+press keeps Qt's previous pressed position as the band's anchor (QAbstractItemView: a Current command does not move it)
+    if(!keepAnchor || !hasAnchor_) anchor_ = viewportPos - originOffset();
+    hasAnchor_ = true;
+    banding_ = true;
+    current_ = viewportPos;
+}
+void ExplorerPlateSelectionModel::moveBand(const QPoint& viewportPos) { current_ = viewportPos; }
+void ExplorerPlateSelectionModel::endBand() { banding_ = false; }
+
+QRect ExplorerPlateSelectionModel::bandRect() const { return QRect(anchor_ + originOffset(), current_).normalized(); }
+
+void ExplorerPlateSelectionModel::select(const QModelIndex& index, QItemSelectionModel::SelectionFlags command) {
+    QItemSelectionModel::select(index, command);   // QItemSelectionModel routes it to the range overload below
+}
+
+void ExplorerPlateSelectionModel::select(const QItemSelection& selection, QItemSelectionModel::SelectionFlags command) {
+    // QListView::setSelection hands the rows whose CELLS the band touches, always with the Current flag while dragging; keep the ones whose
+    // plate it touches. Only the rows Qt already found are looked at (no walk of the folder).
+    if(!banding_ || !(command & QItemSelectionModel::Current) || list_->viewMode() != QListView::IconMode) {
+        QItemSelectionModel::select(selection, command);
+        return;
+    }
+    const QRect band = bandRect();
+    QItemSelection kept;
+    for(const QItemSelectionRange& range : selection) {
+        if(!range.isValid()) continue;
+        int start = -1;
+        const auto flush = [&](int endRow) {
+            if(start >= 0) kept.append(QItemSelectionRange(range.model()->index(start, range.left(), range.parent()), range.model()->index(endRow, range.right(), range.parent())));
+            start = -1;
+        };
+        for(int r = range.top(); r <= range.bottom(); ++r) {
+            const QModelIndex idx = range.model()->index(r, Fm::FolderModel::ColumnFileName, range.parent());
+            if(explorerCellPlateRect(list_, idx).intersects(band)) { if(start < 0) start = r; }
+            else flush(r - 1);
+        }
+        flush(range.bottom());
+    }
+    QItemSelectionModel::select(kept, command);
 }
 
 void explorerPaintCellPlates(QListView* list, QPainter* painter, const QRegion& clip) {
@@ -1498,7 +1560,7 @@ QString explorerFolderSizeTipLine(const ExplorerFolderSizeStatus& status) { retu
 bool explorerShowItemTip(QAbstractItemView* view, const QHelpEvent* he) {
     if(!view || !he || !view->property("explorerContent").toBool()) return false;
     if(auto* app = qobject_cast<Application*>(QCoreApplication::instance()); app && app->settings().noItemTooltip()) return false;   // the user's choice (Preferences)
-    const QModelIndex idx = view->indexAt(he->pos());
+    const QModelIndex idx = explorerItemAt(view, he->pos());   // p12: the plate in the icon modes (nothing under a short label)
     if(!idx.isValid()) { FolderSizeTip::instance()->stop(); return false; }
     const QString text = idx.data(Qt::ToolTipRole).toString();
     if(text.isEmpty()) { FolderSizeTip::instance()->stop(); return false; }
@@ -1535,7 +1597,8 @@ bool explorerShowItemTip(QAbstractItemView* view, const QHelpEvent* he) {
     lines << after;
     // Qt places a tip at pointer + (2, 16); Explorer's box starts at pointer + (0, 18)
     const QPoint pos = he->globalPos() + QPoint(-2, kTipBelowPointer - 16);
-    const QRect rect = view->visualRect(idx);
+    const auto* iconList = qobject_cast<const QListView*>(view);
+    const QRect rect = iconList && iconList->viewMode() == QListView::IconMode ? explorerCellPlateRect(iconList, idx) : view->visualRect(idx);   // the tip lives while the pointer stays on the item
     const QString html = showItemTipLines(view, pos, rect, lines);
     if(!sizePath.isEmpty()) FolderSizeTip::instance()->shown(before, after, sizeLine, pos, rect, html);
     return true;

@@ -286,6 +286,7 @@ void View::setViewMode(Fm::FolderView::ViewMode mode) {
         }
     }
     Fm::FolderView::setViewMode(mode);
+    installPlateSelection();   // a recreated child view has a new selection model
     syncThumbnailSize();   // libfm gives the thumbnail loader the edge of the mode, which in "Ícones grandes" is the (bigger) icon edge
     applyRubberBandStyle();
 }
@@ -306,6 +307,7 @@ void View::setIconSize(Fm::FolderView::ViewMode mode, QSize size) {
 
 void View::setModel(Fm::ProxyFolderModel* model) {
     Fm::FolderView::setModel(model);
+    installPlateSelection();   // QAbstractItemView::setModel made a new selection model
     watchEmptyLabelSources();
     syncThumbnailSize();
 }
@@ -346,9 +348,96 @@ void syncHoverRow(QAbstractItemView* child, bool atPaint) {
 }
 }
 
+// p12 (hit area): QListView's rubber band selects by CELL; the plate selection model narrows a band to the plates it touches. libfm connects
+// its selection slot to the model the view had: the connection is made again to the new one, and the old model goes away.
+void View::installPlateSelection() {
+    auto* list = qobject_cast<QListView*>(childView());
+    if(!list || !list->model()) return;
+    QItemSelectionModel* old = list->selectionModel();
+    if(dynamic_cast<ExplorerPlateSelectionModel*>(old)) return;
+    auto* plate = new ExplorerPlateSelectionModel(list, list->model());
+    if(old) {
+        plate->select(old->selection(), QItemSelectionModel::ClearAndSelect);
+        if(old->currentIndex().isValid()) plate->setCurrentIndex(old->currentIndex(), QItemSelectionModel::NoUpdate);
+    }
+    connect(list->model(), &QObject::destroyed, plate, &QObject::deleteLater);
+    list->setSelectionModel(plate);
+    connect(plate, &QItemSelectionModel::selectionChanged, this, &Fm::FolderView::onSelectionChanged);
+    if(old) {
+        disconnect(old, nullptr, this, nullptr);
+        old->deleteLater();
+    }
+}
+
+// p12 (hit area): in the icon modes the item under the pointer is the one whose PLATE contains it (explorerItemAt), for clicks, double
+// clicks, drags, context menus and the rubber band alike. libfm's own indexAt() answers only on the icon and the label: a press on the rest
+// of the plate is delivered to the view at the same offset from the icon's centre (and so are its moves and its release, so Qt's drag
+// distance is unchanged); a left press outside every plate starts a rubber band that only selects the plates it touches.
+bool View::routePointer(QAbstractItemView* child, QEvent* event) {
+    auto* list = qobject_cast<QListView*>(child);
+    if(routing_ || !list || list->viewMode() != QListView::IconMode) return false;
+    auto* plate = dynamic_cast<ExplorerPlateSelectionModel*>(list->selectionModel());
+    QWidget* vp = list->viewport();
+    const auto resend = [&](QMouseEvent* me, const QPoint& delta) {
+        QMouseEvent moved(me->type(), me->position() + QPointF(delta), me->scenePosition() + QPointF(delta), me->globalPosition(), me->button(), me->buttons(),
+                          me->modifiers(), me->pointingDevice());
+        moved.setTimestamp(me->timestamp());
+        routing_ = true;
+        QCoreApplication::sendEvent(vp, &moved);
+        routing_ = false;
+        me->setAccepted(moved.isAccepted());
+        return true;
+    };
+    switch(event->type()) {
+    case QEvent::MouseButtonPress: case QEvent::MouseButtonDblClick: {
+        auto* me = static_cast<QMouseEvent*>(event);
+        const QPoint pos = me->position().toPoint();
+        const QModelIndex hit = explorerItemAt(list, pos);
+        if(plate && me->button() == Qt::LeftButton) {
+            if(hit.isValid()) plate->endBand();
+            else plate->beginBand(pos, me->modifiers() & Qt::ShiftModifier);
+        }
+        pressRouted_ = false;
+        if(!hit.isValid() || list->indexAt(pos) == hit) return false;
+        pressRouted_ = true;
+        routeDelta_ = explorerLibfmHitPoint(list, hit) - pos;
+        return resend(me, routeDelta_);
+    }
+    case QEvent::MouseMove: {
+        auto* me = static_cast<QMouseEvent*>(event);
+        if(plate && plate->banding()) plate->moveBand(me->position().toPoint());
+        if(pressRouted_ && me->buttons() != Qt::NoButton) return resend(me, routeDelta_);
+        return false;
+    }
+    case QEvent::MouseButtonRelease: {
+        auto* me = static_cast<QMouseEvent*>(event);
+        const QPoint delta = pressRouted_ ? routeDelta_ : QPoint();
+        if(me->buttons() == Qt::NoButton) pressRouted_ = false;
+        if(!plate || !plate->banding()) return delta.isNull() ? false : resend(me, delta);
+        plate->moveBand(me->position().toPoint());
+        resend(me, delta);   // Qt ends the band (and finalises its selection) while the filter still narrows it
+        if(me->button() == Qt::LeftButton) plate->endBand();
+        return true;
+    }
+    case QEvent::ContextMenu: {
+        auto* ce = static_cast<QContextMenuEvent*>(event);
+        const QModelIndex hit = explorerItemAt(list, ce->pos());
+        if(!hit.isValid() || list->indexAt(ce->pos()) == hit) return false;
+        QContextMenuEvent moved(ce->reason(), explorerLibfmHitPoint(list, hit), ce->globalPos(), ce->modifiers());
+        routing_ = true;
+        QCoreApplication::sendEvent(vp, &moved);
+        routing_ = false;
+        ce->setAccepted(moved.isAccepted());
+        return true;
+    }
+    default: return false;
+    }
+}
+
 bool View::eventFilter(QObject* watched, QEvent* event) {
     if(auto* child = childView()) {
         if(watched == child->viewport()) {
+            if(routePointer(child, event)) return true;
             switch(event->type()) {
             case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter:
                 syncHoverRow(child, false);
@@ -454,7 +543,7 @@ bool View::handleDrag(QEvent* event) {
     Fm::FilePath destination = path();
     QString destinationName;
     int row = -1;
-    const QModelIndex index = childView()->indexAt(drop->position().toPoint());
+    const QModelIndex index = explorerItemAt(childView(), drop->position().toPoint());   // p12: the plate is the drop target in the icon modes
     const auto info = model()->fileInfoFromIndex(index);
     if(index.isValid() && info && info->isDir()) { destination = info->path(); destinationName = info->displayName(); row = index.row(); }
     else if(auto folder = folderInfo()) destinationName = folder->displayName();
