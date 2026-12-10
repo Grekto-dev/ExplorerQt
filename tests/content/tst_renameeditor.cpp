@@ -335,7 +335,8 @@ private Q_SLOTS:
         QVERIFY2(te->y() == labelTop(w, idx) - 2, qPrintable(what));
         QTest::keyClick(te, Qt::Key_Escape);   // the folder stays with its default name
         QTest::qWait(100);
-        QTRY_VERIFY(QDir(fixture_.path()).rmdir(created));
+        QTRY_VERIFY2(QDir(fixture_.path()).rmdir(created) || !QFileInfo::exists(QDir(fixture_.path()).filePath(created)),
+                     qPrintable(created + QStringLiteral(" | ") + QDir(fixture_.path()).entryList(QDir::Dirs | QDir::NoDotAndDotDot).join(QLatin1Char('|'))));
     }
 
     // Slow click on the label of the selected item opens the editor; on the icon, on an unselected item, or with two selected it does not

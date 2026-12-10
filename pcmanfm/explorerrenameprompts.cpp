@@ -1113,7 +1113,7 @@ void EditorFilter::fitIconEditor() {
     // 105 px at 100 %) with a 1 px border, 1 px of room above/below the text, the text lines exactly where the label's lines were, and as many
     // 20 px lines as the WHOLE name needs (5 for a 68-character hash), drawn over the item below; the grid does not move. libfm gives its
     // QTextEdit the cell's room under the icon, so the end of a long name was cut. Here: the plate's x/width, the label's top, the document's
-    // height (wrapped like the label: word boundary, else anywhere), never shorter than the label it covers and never past the bottom of the
+    // height (wrapped like the label: word boundary, else anywhere; one line for a short name) and never past the bottom of the
     // visible list (CHOICE, not measured: the rest scrolls inside the box). Runs on open, on every text change and when the list places it again.
     auto* te = qobject_cast<QTextEdit*>(editor_.data());
     auto* list = view_ ? qobject_cast<QListView*>(view_->childView()) : nullptr;
@@ -1131,7 +1131,7 @@ void EditorFilter::fitIconEditor() {
     if(!qFuzzyCompare(doc->textWidth(), qreal(innerW))) doc->setTextWidth(innerW);   // what QTextEdit does itself once the width is set
     const int textH = int(std::ceil(doc->size().height()));
     const int top = labelTop - 2;   // 1 px border + 1 px padding above the first line
-    int high = qMax(textH + chromeH, plate.bottom() + 1 - top);
+    int high = textH + chromeH;   // exactly the lines of the name (owner: one line for "Nova pasta", not the label area of the cell)
     const int room = list->viewport()->height() - top;
     const int oneLine = QFontMetrics(te->font()).lineSpacing() + chromeH;
     const bool capped = high > room && room >= oneLine;
