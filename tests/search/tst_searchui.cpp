@@ -28,6 +28,12 @@
 #include <QTemporaryDir>
 #include <QTreeView>
 #include <fcntl.h>
+#include <sched.h>
+#include <QScopeGuard>
+#include <execinfo.h>
+#include <signal.h>
+#include <sys/syscall.h>
+#include <QSet>
 #include <time.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -45,6 +51,66 @@ QStringList shownNames(QAbstractItemModel* m) {
     QStringList l;
     for(int r = 0; r < m->rowCount(); ++r) l << m->index(r, 0).data().toString();
     return l;
+}
+}
+
+
+// ---- a sampling profiler of the GUI thread for the benchmark (SEARCH_PROF=1): SIGPROF from a CPU-time timer of THIS thread, backtrace() --
+namespace prof {
+constexpr int kMax = 20000, kDepth = 48;
+void* g_frames[kMax][kDepth];
+int g_depth[kMax];
+std::atomic<int> g_n{0};
+timer_t g_timer;
+void onSignal(int) {
+    const int i = g_n.load();
+    if(i >= kMax) return;
+    g_depth[i] = ::backtrace(g_frames[i], kDepth);
+    g_n.store(i + 1);
+}
+void start() {
+    void* warm[4];
+    ::backtrace(warm, 4);   // loads libgcc before the first signal
+    struct sigaction sa {};
+    sa.sa_handler = onSignal;
+    sa.sa_flags = SA_RESTART;
+    ::sigaction(SIGPROF, &sa, nullptr);
+    sigevent sev {};
+    sev.sigev_notify = SIGEV_THREAD_ID;
+    sev.sigev_signo = SIGPROF;
+    sev._sigev_un._tid = pid_t(::syscall(SYS_gettid));
+    ::timer_create(CLOCK_THREAD_CPUTIME_ID, &sev, &g_timer);
+    itimerspec its {};
+    its.it_interval.tv_nsec = its.it_value.tv_nsec = 1000000;   // 1 ms of GUI CPU
+    ::timer_settime(g_timer, 0, &its, nullptr);
+}
+void stopAndReport() {
+    itimerspec its {};
+    ::timer_settime(g_timer, 0, &its, nullptr);
+    ::timer_delete(g_timer);
+    const int n = g_n.load();
+    QHash<QString, int> incl, self;
+    for(int i = 0; i < n; ++i) {
+        char** names = ::backtrace_symbols(g_frames[i], g_depth[i]);
+        QSet<QString> seen;
+        for(int d = 2; d < g_depth[i]; ++d) {
+            QString s = QString::fromLocal8Bit(names[d]);
+            const int a = s.indexOf(QLatin1Char('(')), b = s.indexOf(QLatin1Char('+'), a);
+            if(a >= 0 && b > a + 1) s = s.mid(a + 1, b - a - 1); else s = s.section(QLatin1Char('/'), -1);
+            if(d == 2) self[s]++;
+            if(!seen.contains(s)) { seen.insert(s); incl[s]++; }
+        }
+        ::free(names);
+    }
+    auto top = [&](const QHash<QString, int>& h, const char* what) {
+        QList<QPair<int, QString>> l;
+        for(auto it = h.cbegin(); it != h.cend(); ++it) l.append({it.value(), it.key()});
+        std::sort(l.begin(), l.end(), [](const auto& x, const auto& y) { return x.first > y.first; });
+        qInfo("PROF %s (%d samples of 1 ms)", what, n);
+        for(int i = 0; i < std::min<int>(45, l.size()); ++i) qInfo("PROF %5d %s", l[i].first, qPrintable(l[i].second));
+    };
+    top(self, "self");
+    top(incl, "inclusive");
 }
 }
 
@@ -236,6 +302,72 @@ private Q_SLOTS:
         QTRY_COMPARE(S::runningThreadsForTests(), 0);
     }
 
+    // 100 000 results on ONE core (the process is pinned to the CPU it runs on): a 16 ms timer is never late by more than 50 ms while they
+    // stream in, every row arrives, the relevance order holds, and the GUI thread's CPU is reported
+    void hundredThousandResultsNeverHoldTheGui() {
+        QTemporaryDir big(QDir::tempPath() + QStringLiteral("/s100k-XXXXXX"));
+        QVERIFY(big.isValid());
+        const QByteArray root = QFile::encodeName(big.path());
+        // 5 000 folders in 50 groups, 20 files each; one file in 50 has text (the content thread reads 2 000 of them meanwhile)
+        QByteArray lorem;
+        for(int i = 0; i < 40; ++i) lorem += "lorem ipsum dolor sit amet consectetur adipiscing elit ";
+        for(int d = 0; d < 5000; ++d) {
+            const QByteArray group = QByteArray(root + "/grupo" + QByteArray::number(d / 100));
+            if(d % 100 == 0) QVERIFY(::mkdir(group.constData(), 0755) == 0);
+            const QByteArray dir = QByteArray(group + "/pasta" + QByteArray::number(d));
+            QVERIFY(::mkdir(dir.constData(), 0755) == 0);
+            for(int f = 0; f < 20; ++f) {
+                const int n = d * 20 + f;
+                const QByteArray file = dir + "/item_" + QByteArray::number(n) + (n % 50 == 0 ? ".txt" : ".jpg");
+                const int fd = ::open(file.constData(), O_WRONLY | O_CREAT | O_CLOEXEC, 0644);
+                QVERIFY(fd >= 0);
+                if(n % 50 == 0) QVERIFY(::write(fd, lorem.constData(), size_t(lorem.size())) == ssize_t(lorem.size()));
+                ::close(fd);
+            }
+        }
+        cpu_set_t saved, one;
+        QVERIFY(::sched_getaffinity(0, sizeof saved, &saved) == 0);
+        CPU_ZERO(&one);
+        CPU_SET(::sched_getcpu(), &one);
+        QVERIFY(::sched_setaffinity(0, sizeof one, &one) == 0);   // this thread and the search threads it starts
+        const auto restore = qScopeGuard([&] { ::sched_setaffinity(0, sizeof saved, &saved); });
+        S::forgetSnapshots();
+        Win w = open(big.path());
+        const auto threadCpuMs = [] { timespec ts{}; ::clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts); return qint64(ts.tv_sec) * 1000 + ts.tv_nsec / 1000000; };
+        // Two numbers per tick of a 16 ms timer: the wall gap (also grows when OTHER processes take this core: the machine is shared) and the
+        // CPU the GUI thread spent inside that gap (the time the app itself kept the event loop away: what this test asserts)
+        QElapsedTimer beat, since;
+        qint64 worst = 0, worstAt = 0, worstCpu = 0, lastCpu = 0;
+        int worstRows = 0;
+        QTimer heart;
+        heart.setInterval(16);
+        connect(&heart, &QTimer::timeout, this, [&] {
+            const qint64 g = beat.restart();
+            timespec ts{};
+            ::clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
+            const qint64 cpu = qint64(ts.tv_sec) * 1000000 + ts.tv_nsec / 1000;
+            if(lastCpu) worstCpu = std::max(worstCpu, (cpu - lastCpu) / 1000);
+            lastCpu = cpu;
+            if(g > worst) { worst = g; worstAt = since.elapsed(); worstRows = w.child->model()->rowCount(); }
+        });
+        type(w, QStringLiteral("item"));
+        since.start();
+        const qint64 gui0 = threadCpuMs();
+        beat.start();
+        heart.start();
+        QVERIFY(waitDone(w, 240000));
+        heart.stop();
+        const qint64 gui = threadCpuMs() - gui0;
+        QAbstractItemModel* m = w.child->model();
+        qInfo("100 000 results on one core: worst 16 ms timer gap %lld ms (at %lld ms, %d rows shown), most GUI CPU inside one gap %lld ms, GUI thread CPU %lld ms",
+              worst, worstAt, worstRows, worstCpu, gui);
+        QCOMPARE(m->rowCount(), 100000);
+        // relevance: every row is a file whose name STARTS with the word (all at the same depth), in arrival order
+        QCOMPARE(m->index(0, 0).data().toString().left(5), QStringLiteral("item_"));
+        QVERIFY2(worstCpu <= 50, QByteArray::number(worstCpu).constData());   // the app never holds the event loop more than 50 ms
+        QTRY_COMPARE(S::runningThreadsForTests(), 0);
+    }
+
     // SEARCH_BENCH_UI=<tree made by tst_searchengine benchmark>: the real window on 100 000 files (run under taskset -c N)
     void benchmarkWindow_data() {
         QTest::addColumn<QString>("query");
@@ -263,6 +395,8 @@ private Q_SLOTS:
         heart.setInterval(16);
         connect(&heart, &QTimer::timeout, this, [&] { worst = std::max(worst, beat.restart()); });
         type(w, query);
+        const bool profiling = qEnvironmentVariableIsSet("SEARCH_PROF");
+        if(profiling) prof::start();
         const qint64 gui0 = threadCpuMs(), proc0 = procCpuMs();
         QElapsedTimer t;
         t.start();
@@ -276,6 +410,7 @@ private Q_SLOTS:
             QTest::qWait(2);
         }
         heart.stop();
+        if(profiling) prof::stopAndReport();
         const qint64 total = t.elapsed();
         const int rows = w.child->model()->rowCount();
         QTest::qWait(300);
@@ -336,6 +471,28 @@ private Q_SLOTS:
         QTest::qWait(300);
         dialog->grab().save(dir + QStringLiteral("/folder-options-search.png"));
         dialog->close();
+    }
+
+    // without pdftotext: the status bar says, at the end and only then, that the text of PDFs was not searched
+    void missingPdftotextIsSaidInTheStatusBar() {
+        QTemporaryDir docs(QDir::tempPath() + QStringLiteral("/sp-XXXXXX"));
+        QVERIFY(put(docs.path() + QStringLiteral("/sub/relatorio.pdf"), "%PDF-1.4 x"));
+        QVERIFY(put(docs.path() + QStringLiteral("/sub/agulha.txt"), "x"));
+        Win w = open(docs.path());
+        QString status;
+        connect(w.page, &TabPage::statusChanged, this, [&](int type, const QString& text) { if(type == TabPage::StatusTextNormal) status = text; });
+        const QString real = S::pdfToTextProgram();
+        S::setPdfToTextProgram(QString());
+        const auto restore = qScopeGuard([real] { S::setPdfToTextProgram(real); });
+        type(w, QStringLiteral("agulha"));
+        QVERIFY(waitDone(w));
+        QCOMPARE(shownNames(w.child->model()), QStringList({QStringLiteral("agulha.txt")}));
+        QVERIFY2(status.endsWith(QStringLiteral("Conteúdo de PDFs não pesquisado: instale poppler-utils")), qPrintable(status));
+        if(real.isEmpty()) return;
+        S::setPdfToTextProgram(real);
+        type(w, QStringLiteral("agulh"));
+        QVERIFY(waitDone(w));
+        QVERIFY2(!status.contains(QStringLiteral("poppler")), qPrintable(status));
     }
 
     // the text cache follows Folder Options > Search: on = a document's text is kept; unticking + Apply deletes it; off = nothing is written

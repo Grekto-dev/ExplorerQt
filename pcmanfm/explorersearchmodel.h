@@ -25,7 +25,9 @@
 #include <QSet>
 #include <QTimer>
 
+#include <functional>
 #include <memory>
+#include <unordered_map>
 #include <vector>
 
 class QLabel;
@@ -46,7 +48,8 @@ public:
 private:
     std::vector<quint64> keys_;                   // by source row (rows are only appended)
     std::vector<std::shared_ptr<const Fm::FileInfo>> held_;   // a second reference: clear() hands the last ones to a low-priority thread
-    QHash<QByteArray, const Fm::FileInfo*> byPath_;
+    // 64-bit hash of the path -> row's info. Not a QHash<QByteArray>: its growth re-hashed every path (a 20-40 ms stall at ~65 000 rows)
+    std::unordered_map<quint64, const Fm::FileInfo*> byPath_;
     QSet<const Fm::FileInfo*> gone_;
 };
 
@@ -66,6 +69,7 @@ public:
     void end();                                      // stop + leave the results (active() false)
     ExplorerSearchModel* model() const { return model_; }
     int resultCount() const { return model_->liveCount(); }
+    quint64 pdfWithoutTool() const { return pdfWithoutTool_; }   // of the last finished search
     // the message the view shows over an empty result list ("" while results exist or the search runs)
     QString emptyText() const;
     void attachEmptyLabel(QWidget* viewport);
@@ -111,7 +115,15 @@ private:
     QTimer* throttle_ = nullptr;
     QElapsedTimer lastApply_;
     std::vector<ExplorerSearch::Result> backlog_;
-    static constexpr int kRowsPerApply = 1000;
+    static constexpr int kRowsPerApply = 8000;
+    static constexpr int kRowsPerSortedApply = 1000;
+    int interval_ = 100;              // ms between two batches (3x the cost of the last one)
+    bool turnPending_ = false;
+    quint64 pdfWithoutTool_ = 0;        // the cost of the last batch is being measured
+    std::function<bool()> sortedByRelevance_;
+public:
+    // the page tells whether the results are in relevance order (cheap insertions) or in a column's order
+    void setSortedByRelevance(std::function<bool()> f) { sortedByRelevance_ = std::move(f); }
     QPointer<QLabel> emptyLabel_;
 };
 

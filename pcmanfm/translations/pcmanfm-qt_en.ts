@@ -7582,6 +7582,10 @@ They might be useful if those folders are created again.</source>
         <source>Pesquisando… %1</source>
         <translation>Searching… %1</translation>
     </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Content of PDFs not searched: install poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TitleBar</name>

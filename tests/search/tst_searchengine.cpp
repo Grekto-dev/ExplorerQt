@@ -267,6 +267,21 @@ private Q_SLOTS:
         QVERIFY2(S::fold(e.text).contains(QStringLiteral("jose")), qPrintable(e.text));
     }
 
+    void missingPdftotextIsCounted() {
+        QTemporaryDir d;
+        QVERIFY(put(d.filePath(QStringLiteral("a.pdf")), pdfWith("agulha")));
+        QVERIFY(put(d.filePath(QStringLiteral("b.txt")), "agulha"));
+        const QString real = S::pdfToTextProgram();
+        S::setPdfToTextProgram(QString());
+        S::Options opt;
+        opt.useSnapshot = false;
+        const Run run = runSearch(d.path(), QStringLiteral("agulha"), opt);
+        S::setPdfToTextProgram(real);
+        QCOMPARE(names(run), QStringList({QStringLiteral("b.txt")}));
+        QCOMPARE(run.stats.pdfWithoutTool, quint64(1));
+        if(!real.isEmpty()) QCOMPARE(runSearch(d.path(), QStringLiteral("agulha"), opt).stats.pdfWithoutTool, quint64(0));
+    }
+
     void limitsTimeoutAndCancelOfTheExtractor() {
         QTemporaryDir d;
         // a fake extractor that hangs: the timeout kills it; a cancel kills it at once

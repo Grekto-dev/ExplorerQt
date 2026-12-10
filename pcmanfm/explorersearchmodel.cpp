@@ -15,6 +15,7 @@
 #include <QLabel>
 #include <QMetaObject>
 #include <QThread>
+#include <algorithm>
 #include <QEvent>
 
 #include <gio/gio.h>
@@ -29,18 +30,19 @@ bool ExplorerSearchModel::apply(std::vector<ExplorerSearch::Result>& results) {
     Fm::FileInfoList added;
     bool goneChanged = false;
     for(auto& r : results) {
-        const auto it = byPath_.constFind(r.path);
+        const quint64 h = quint64(qHash(QByteArrayView(r.path), size_t(0x9e3779b97f4a7c15ULL)));
+        const auto it = byPath_.find(h);
         if(r.gone) {
-            if(it != byPath_.cend() && !gone_.contains(it.value())) { gone_.insert(it.value()); goneChanged = true; }
+            if(it != byPath_.end() && !gone_.contains(it->second)) { gone_.insert(it->second); goneChanged = true; }
             continue;
         }
-        if(it != byPath_.cend()) {   // seen before: back from "gone" (a folder that came back), otherwise a duplicate
-            if(gone_.remove(it.value())) goneChanged = true;
+        if(it != byPath_.end()) {   // seen before: back from "gone" (a folder that came back), otherwise a duplicate
+            if(gone_.remove(it->second)) goneChanged = true;
             continue;
         }
         if(!r.info) continue;
         auto info = std::static_pointer_cast<const Fm::FileInfo>(r.info);
-        byPath_.insert(r.path, info.get());
+        byPath_.emplace(h, info.get());
         keys_.push_back(r.key);
         held_.push_back(info);
         added.push_back(std::move(info));
@@ -226,6 +228,8 @@ void ExplorerSearchSession::stop() {
     debounce_->stop();
     throttle_->stop();
     backlog_.clear();
+    turnPending_ = false;
+    interval_ = 100;
     if(job_) {
         ExplorerSearch::cancel(job_);
         job_.reset();
@@ -251,6 +255,7 @@ void ExplorerSearchSession::startNow() {
     if(!roots(root_, &content)) return;
     stop();
     model_->clear();
+    pdfWithoutTool_ = 0;
     if(!active_) {
         active_ = true;
         Q_EMIT activeChanged(true);
@@ -277,10 +282,10 @@ void ExplorerSearchSession::startNow() {
 
 void ExplorerSearchSession::onNotify(quint64 generation) {
     if(generation != generation_ || !job_) return;
-    if(!backlog_.empty()) return;   // the backlog's own 0 ms turns take the new results too
-    // at most one batch every 100 ms (the first one at once): fewer, bigger inserts into the proxy
-    if(lastApply_.isValid() && lastApply_.elapsed() < 100) {
-        if(!throttle_->isActive()) throttle_->start(int(100 - lastApply_.elapsed()));
+    if(throttle_->isActive() || turnPending_) return;   // the next batch is already planned: it takes these results too
+    // the first batch at once, then one batch per interval (see applyPending)
+    if(lastApply_.isValid() && lastApply_.elapsed() < interval_) {
+        throttle_->start(int(interval_ - lastApply_.elapsed()));
         return;
     }
     applyPending();
@@ -292,25 +297,39 @@ void ExplorerSearchSession::applyPending() {
     const bool finishedNow = ExplorerSearch::stats(job_).finished();   // read BEFORE take(): nothing can be added after a finished job's last take
     auto more = ExplorerSearch::take(job_);
     backlog_.insert(backlog_.end(), std::make_move_iterator(more.begin()), std::make_move_iterator(more.end()));
-    // at most kRowsPerApply rows per turn of the event loop (one core: a 5 000-row insert into the sorted proxy held the GUI ~80 ms); the rest
-    // follows at once in the next turns, input and paint events in between
+    // Every insertion makes QTreeView lay ALL its rows out again (O(rows shown), ~0.1 us a row once flags() is cheap): what costs is the NUMBER of
+    // batches, not their size. So a batch takes everything that waits (in relevance order an insertion is a binary search on one integer per
+    // row); with a column chosen by the user (a collation per comparison) at most kRowsPerSortedApply.
+    const size_t cap = sortedByRelevance_ && !sortedByRelevance_() ? size_t(kRowsPerSortedApply) : size_t(kRowsPerApply);
     if(!backlog_.empty()) {
         std::vector<ExplorerSearch::Result> now;
-        if(backlog_.size() <= size_t(kRowsPerApply)) now.swap(backlog_);
+        if(backlog_.size() <= cap) now.swap(backlog_);
         else {
-            now.assign(std::make_move_iterator(backlog_.begin()), std::make_move_iterator(backlog_.begin() + kRowsPerApply));
-            backlog_.erase(backlog_.begin(), backlog_.begin() + kRowsPerApply);
+            now.assign(std::make_move_iterator(backlog_.begin()), std::make_move_iterator(backlog_.begin() + qsizetype(cap)));
+            backlog_.erase(backlog_.begin(), backlog_.begin() + qsizetype(cap));
         }
         if(model_->apply(now)) Q_EMIT rowsGone();   // a full re-filter only when something really went away
         Q_EMIT resultsArrived();
     }
-    // Each insert into the sorted proxy also costs ~0.8 us per row ALREADY shown (Qt rebuilds its source->proxy map): with 60 000 rows a batch
-    // takes ~50 ms. The next one waits twice as long as this one took, so the GUI thread stays at least two thirds free for input and paint.
-    if(!backlog_.empty()) throttle_->start(int(std::min<qint64>(200, 2 * lastApply_.elapsed())));
-    else if(finishedNow) {
+    if(backlog_.empty() && finishedNow) {
+        pdfWithoutTool_ = ExplorerSearch::stats(job_).pdfWithoutTool;
         job_.reset();   // both threads are leaving: nothing of this search runs any more
         --g_runningSearches;
         throttle_->stop();
+    }
+    else {
+        // The cost of this batch is the whole turn: the insertion now, then the relayout and the paint that Qt runs after it. A queued call
+        // posted now runs after them; the next batch waits 3x that cost (100 ms .. 1 s), so the GUI thread is at least 3/4 free for input.
+        turnPending_ = true;
+        QPointer<ExplorerSearchSession> self(this);
+        const quint64 gen = generation_;
+        QMetaObject::invokeMethod(this, [self, gen] {
+            if(!self) return;
+            self->turnPending_ = false;
+            if(gen != self->generation_ || !self->job_) return;
+            self->interval_ = int(std::clamp<qint64>(3 * self->lastApply_.elapsed(), 100, 1000));
+            if(!self->throttle_->isActive()) self->throttle_->start(std::max(0, int(self->interval_ - self->lastApply_.elapsed())));
+        }, Qt::QueuedConnection);
     }
     updateEmptyLabel();
     Q_EMIT progressChanged();

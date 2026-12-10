@@ -128,6 +128,7 @@ struct Stats {
     quint64 entries = 0;          // names looked at
     quint64 contentQueued = 0, contentRead = 0, contentSkipped = 0, contentTimedOut = 0, cacheHits = 0, contentPending = 0;
     quint64 otherDevice = 0, unreadable = 0;
+    quint64 pdfWithoutTool = 0;   // PDFs whose text could not be read because pdftotext is not installed
     bool namesDone = false, contentDone = false;
     bool finished() const { return namesDone && contentDone; }
 };

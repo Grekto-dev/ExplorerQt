@@ -1977,3 +1977,6 @@ add('ExplorerFolderOptions', [
 add('PCManFM::View', [
     ('Abrir &local do arquivo', 'Open file &location'),
 ])
+add('PCManFM::TabPage', [
+    ('Conteúdo de PDFs não pesquisado: instale poppler-utils', 'Content of PDFs not searched: install poppler-utils'),
+])

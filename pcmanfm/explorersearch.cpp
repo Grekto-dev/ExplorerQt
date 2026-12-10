@@ -1016,6 +1016,7 @@ void* contentMain(void* arg) {
             const Extracted ex = extractText(path, w.kind, job->options.limits, job->cancelled, &job->childPid);
             if(ex.status == Extracted::Cancelled) break;
             if(ex.status == Extracted::TimedOut) { QMutexLocker l(&job->mutex); ++job->stats.contentTimedOut; continue; }
+            if(ex.status == Extracted::NoTool) { QMutexLocker l(&job->mutex); ++job->stats.pdfWithoutTool; ++job->stats.contentSkipped; continue; }
             if(ex.status != Extracted::Ok) { QMutexLocker l(&job->mutex); ++job->stats.contentSkipped; continue; }
             folded = fold(ex.text);
             {

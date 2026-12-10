@@ -1,6 +1,6 @@
 {
  "batch": 21,
- "what": "p12 (0.3.x): recursive search of the address-row box: the 'Folder' column of the results, 'Searching… %1' in the status bar, 'Open file location' in the context menu of a result, the box's accessible name and tooltip, and the Folder Options > Search rows of the text cache and idle refresh; arn, lg, ie and kab kept in English on purpose (as in batches 18 and 20) except two words their catalogues already had; numbered 21 after batch 20 (ids 1996-1997), no other lot uses 21 in any worktree or branch",
+ "what": "p12 (0.3.x): recursive search of the address-row box: the 'Folder' column of the results, 'Searching… %1' in the status bar, 'Open file location' in the context menu of a result, the box's accessible name and tooltip, and the end-of-search note when pdftotext is missing, and the Folder Options > Search rows of the text cache and idle refresh; arn, lg, ie and kab kept in English on purpose (as in batches 18 and 20) except two words their catalogues already had; numbered 21 after batch 20 (ids 1996-1997), no other lot uses 21 in any worktree or branch",
  "todo": [
   {
    "id": 1998,
@@ -97,6 +97,14 @@
    "en": "Open file &location",
    "numerus": false,
    "comment": null
+  },
+  {
+   "id": 2010,
+   "context": "PCManFM::TabPage",
+   "source": "Conteúdo de PDFs não pesquisado: instale poppler-utils",
+   "en": "Content of PDFs not searched: install poppler-utils",
+   "numerus": false,
+   "comment": null
   }
  ],
  "out": {
@@ -112,7 +120,8 @@
    "2006": "البحث في هذا المجلد ومجلداته الفرعية",
    "2007": "يبحث في هذا المجلد وكل مجلداته الفرعية، بالاسم وبنص المستندات.",
    "2008": "جارٍ البحث… %1",
-   "2009": "فتح &موقع الملف"
+   "2009": "فتح &موقع الملف",
+   "2010": "لم يتم البحث في محتوى ملفات PDF: ثبّت poppler-utils"
   },
   "arn": {
    "1998": "Folder",
@@ -126,7 +135,8 @@
    "2006": "Search this folder and its subfolders",
    "2007": "Searches this folder and all its subfolders, by name and by the text of documents.",
    "2008": "Searching… %1",
-   "2009": "Open file &location"
+   "2009": "Open file &location",
+   "2010": "Content of PDFs not searched: install poppler-utils"
   },
   "ast": {
    "1998": "Carpeta",
@@ -140,7 +150,8 @@
    "2006": "Buscar nesta carpeta y nes subcarpetes",
    "2007": "Busca nesta carpeta y en toles subcarpetes, pol nome y pol testu de los documentos.",
    "2008": "Buscando… %1",
-   "2009": "Abrir l'&allugamientu del ficheru"
+   "2009": "Abrir l'&allugamientu del ficheru",
+   "2010": "Nun se buscó nel conteníu de los PDF: instala poppler-utils"
   },
   "bg": {
    "1998": "Папка",
@@ -154,7 +165,8 @@
    "2006": "Търсене в тази папка и подпапките ѝ",
    "2007": "Търси в тази папка и всички нейни подпапки – по име и по текста на документите.",
    "2008": "Търсене… %1",
-   "2009": "Отваряне на &местоположението на файла"
+   "2009": "Отваряне на &местоположението на файла",
+   "2010": "Съдържанието на PDF файловете не е претърсено: инсталирайте poppler-utils"
   },
   "ca": {
    "1998": "Carpeta",
@@ -168,7 +180,8 @@
    "2006": "Cerca en aquesta carpeta i a les subcarpetes",
    "2007": "Cerca en aquesta carpeta i a totes les subcarpetes, pel nom i pel text dels documents.",
    "2008": "S'està cercant… %1",
-   "2009": "Obre la &ubicació del fitxer"
+   "2009": "Obre la &ubicació del fitxer",
+   "2010": "No s'ha cercat al contingut dels PDF: instal·leu poppler-utils"
   },
   "cs": {
    "1998": "Složka",
@@ -182,7 +195,8 @@
    "2006": "Hledat v této složce a jejích podsložkách",
    "2007": "Hledá v této složce a všech jejích podsložkách, podle názvu i podle textu dokumentů.",
    "2008": "Hledání… %1",
-   "2009": "Otevřít &umístění souboru"
+   "2009": "Otevřít &umístění souboru",
+   "2010": "Obsah souborů PDF nebyl prohledán: nainstalujte poppler-utils"
   },
   "cy": {
    "1998": "Ffolder",
@@ -196,7 +210,8 @@
    "2006": "Chwilio'r ffolder hon a'i his-ffolderi",
    "2007": "Yn chwilio'r ffolder hon a'i holl is-ffolderi, yn ôl enw ac yn ôl testun dogfennau.",
    "2008": "Yn chwilio… %1",
-   "2009": "Agor &lleoliad y ffeil"
+   "2009": "Agor &lleoliad y ffeil",
+   "2010": "Ni chwiliwyd cynnwys PDFs: gosodwch poppler-utils"
   },
   "da": {
    "1998": "Mappe",
@@ -210,7 +225,8 @@
    "2006": "Søg i denne mappe og dens undermapper",
    "2007": "Søger i denne mappe og alle dens undermapper, efter navn og efter dokumenternes tekst.",
    "2008": "Søger… %1",
-   "2009": "Åbn fil&placering"
+   "2009": "Åbn fil&placering",
+   "2010": "Indholdet af PDF'er blev ikke gennemsøgt: installer poppler-utils"
   },
   "de": {
    "1998": "Ordner",
@@ -224,7 +240,8 @@
    "2006": "Diesen Ordner und seine Unterordner durchsuchen",
    "2007": "Durchsucht diesen Ordner und alle Unterordner, nach Namen und nach dem Text von Dokumenten.",
    "2008": "Suche läuft… %1",
-   "2009": "Datei&speicherort öffnen"
+   "2009": "Datei&speicherort öffnen",
+   "2010": "Inhalt von PDFs nicht durchsucht: poppler-utils installieren"
   },
   "el": {
    "1998": "Φάκελος",
@@ -238,7 +255,8 @@
    "2006": "Αναζήτηση σε αυτόν τον φάκελο και στους υποφακέλους του",
    "2007": "Ψάχνει σε αυτόν τον φάκελο και σε όλους τους υποφακέλους του, με βάση το όνομα και το κείμενο των εγγράφων.",
    "2008": "Αναζήτηση… %1",
-   "2009": "Άνοιγμα &θέσης αρχείου"
+   "2009": "Άνοιγμα &θέσης αρχείου",
+   "2010": "Το περιεχόμενο των PDF δεν αναζητήθηκε: εγκαταστήστε το poppler-utils"
   },
   "eo": {
    "1998": "Dosierujo",
@@ -252,7 +270,8 @@
    "2006": "Serĉi en ĉi tiu dosierujo kaj ĝiaj subdosierujoj",
    "2007": "Serĉas en ĉi tiu dosierujo kaj ĉiuj ĝiaj subdosierujoj, laŭ nomo kaj laŭ la teksto de dokumentoj.",
    "2008": "Serĉado… %1",
-   "2009": "Malfermi &lokon de dosiero"
+   "2009": "Malfermi &lokon de dosiero",
+   "2010": "La enhavo de PDF-oj ne estis serĉita: instalu poppler-utils"
   },
   "es": {
    "1998": "Carpeta",
@@ -266,7 +285,8 @@
    "2006": "Buscar en esta carpeta y sus subcarpetas",
    "2007": "Busca en esta carpeta y en todas sus subcarpetas, por nombre y por el texto de los documentos.",
    "2008": "Buscando… %1",
-   "2009": "Abrir &ubicación del archivo"
+   "2009": "Abrir &ubicación del archivo",
+   "2010": "No se buscó en el contenido de los PDF: instale poppler-utils"
   },
   "es_VE": {
    "1998": "Carpeta",
@@ -280,7 +300,8 @@
    "2006": "Buscar en esta carpeta y sus subcarpetas",
    "2007": "Busca en esta carpeta y en todas sus subcarpetas, por nombre y por el texto de los documentos.",
    "2008": "Buscando… %1",
-   "2009": "Abrir &ubicación del archivo"
+   "2009": "Abrir &ubicación del archivo",
+   "2010": "No se buscó en el contenido de los PDF: instale poppler-utils"
   },
   "et": {
    "1998": "Kaust",
@@ -294,7 +315,8 @@
    "2006": "Otsi sellest kaustast ja selle alamkaustadest",
    "2007": "Otsib sellest kaustast ja kõigist selle alamkaustadest, nime ja dokumentide teksti järgi.",
    "2008": "Otsimine… %1",
-   "2009": "Ava faili &asukoht"
+   "2009": "Ava faili &asukoht",
+   "2010": "PDF-ide sisu ei otsitud: paigaldage poppler-utils"
   },
   "eu": {
    "1998": "Karpeta",
@@ -308,7 +330,8 @@
    "2006": "Bilatu karpeta honetan eta haren azpikarpetetan",
    "2007": "Karpeta honetan eta haren azpikarpeta guztietan bilatzen du, izenaren eta dokumentuen testuaren arabera.",
    "2008": "Bilatzen… %1",
-   "2009": "Ireki fitxategiaren &kokalekua"
+   "2009": "Ireki fitxategiaren &kokalekua",
+   "2010": "PDFen edukian ez da bilatu: instalatu poppler-utils"
   },
   "fi": {
    "1998": "Kansio",
@@ -322,7 +345,8 @@
    "2006": "Hae tästä kansiosta ja sen alikansioista",
    "2007": "Hakee tästä kansiosta ja kaikista sen alikansioista nimen ja asiakirjojen tekstin perusteella.",
    "2008": "Haetaan… %1",
-   "2009": "Avaa tiedoston &sijainti"
+   "2009": "Avaa tiedoston &sijainti",
+   "2010": "PDF-tiedostojen sisältöä ei haettu: asenna poppler-utils"
   },
   "fil": {
    "1998": "Folder",
@@ -336,7 +360,8 @@
    "2006": "Maghanap sa folder na ito at sa mga subfolder nito",
    "2007": "Naghahanap sa folder na ito at sa lahat ng subfolder nito, ayon sa pangalan at sa teksto ng mga dokumento.",
    "2008": "Naghahanap… %1",
-   "2009": "Buksan ang &lokasyon ng file"
+   "2009": "Buksan ang &lokasyon ng file",
+   "2010": "Hindi hinanap ang nilalaman ng mga PDF: i-install ang poppler-utils"
   },
   "fr": {
    "1998": "Dossier",
@@ -350,7 +375,8 @@
    "2006": "Rechercher dans ce dossier et ses sous-dossiers",
    "2007": "Recherche dans ce dossier et tous ses sous-dossiers, par nom et dans le texte des documents.",
    "2008": "Recherche en cours… %1",
-   "2009": "Ouvrir l’&emplacement du fichier"
+   "2009": "Ouvrir l’&emplacement du fichier",
+   "2010": "Contenu des PDF non recherché : installez poppler-utils"
   },
   "ga": {
    "1998": "Fillteán",
@@ -364,7 +390,8 @@
    "2006": "Cuardaigh an fillteán seo agus a fhofhillteáin",
    "2007": "Cuardaíonn sé an fillteán seo agus a fhofhillteáin go léir, de réir ainm agus de réir téacs na gcáipéisí.",
    "2008": "Á chuardach… %1",
-   "2009": "Oscail &suíomh an chomhaid"
+   "2009": "Oscail &suíomh an chomhaid",
+   "2010": "Níor cuardaíodh ábhar na gcomhad PDF: suiteáil poppler-utils"
   },
   "gl": {
    "1998": "Cartafol",
@@ -378,7 +405,8 @@
    "2006": "Buscar neste cartafol e nos seus subcartafoles",
    "2007": "Busca neste cartafol e en todos os seus subcartafoles, polo nome e polo texto dos documentos.",
    "2008": "Buscando… %1",
-   "2009": "Abrir a &ubicación do ficheiro"
+   "2009": "Abrir a &ubicación do ficheiro",
+   "2010": "Non se buscou no contido dos PDF: instale poppler-utils"
   },
   "he": {
    "1998": "תיקיה",
@@ -392,7 +420,8 @@
    "2006": "חיפוש בתיקייה זו ובתתי־התיקיות שלה",
    "2007": "מחפש בתיקייה זו ובכל תתי־התיקיות שלה, לפי שם ולפי טקסט המסמכים.",
    "2008": "מחפש… %1",
-   "2009": "פתח &מיקום קובץ"
+   "2009": "פתח &מיקום קובץ",
+   "2010": "תוכן קובצי PDF לא נסרק: התקינו את poppler-utils"
   },
   "hi": {
    "1998": "फ़ोल्डर",
@@ -406,7 +435,8 @@
    "2006": "इस फ़ोल्डर और इसके सबफ़ोल्डर में खोजें",
    "2007": "इस फ़ोल्डर और इसके सभी सबफ़ोल्डर में नाम और दस्तावेज़ों के टेक्स्ट से खोजता है।",
    "2008": "खोजा जा रहा है… %1",
-   "2009": "फ़ाइल का &स्थान खोलें"
+   "2009": "फ़ाइल का &स्थान खोलें",
+   "2010": "PDF की सामग्री नहीं खोजी गई: poppler-utils इंस्टॉल करें"
   },
   "hr": {
    "1998": "Mapa",
@@ -420,7 +450,8 @@
    "2006": "Pretraži ovu mapu i njezine podmape",
    "2007": "Pretražuje ovu mapu i sve njezine podmape, po nazivu i po tekstu dokumenata.",
    "2008": "Pretraživanje… %1",
-   "2009": "Otvori &lokaciju datoteke"
+   "2009": "Otvori &lokaciju datoteke",
+   "2010": "Sadržaj PDF-ova nije pretražen: instalirajte poppler-utils"
   },
   "hu": {
    "1998": "Mappa",
@@ -434,7 +465,8 @@
    "2006": "Keresés ebben a mappában és almappáiban",
    "2007": "Ebben a mappában és összes almappájában keres, név és a dokumentumok szövege alapján.",
    "2008": "Keresés… %1",
-   "2009": "Fájl &helyének megnyitása"
+   "2009": "Fájl &helyének megnyitása",
+   "2010": "A PDF-ek tartalmában nem történt keresés: telepítse a poppler-utils csomagot"
   },
   "id": {
    "1998": "Folder",
@@ -448,7 +480,8 @@
    "2006": "Cari di folder ini dan subfoldernya",
    "2007": "Mencari di folder ini dan semua subfoldernya, berdasarkan nama dan teks dokumen.",
    "2008": "Mencari… %1",
-   "2009": "Buka &lokasi berkas"
+   "2009": "Buka &lokasi berkas",
+   "2010": "Isi PDF tidak dicari: pasang poppler-utils"
   },
   "ie": {
    "1998": "Folder",
@@ -462,7 +495,8 @@
    "2006": "Search this folder and its subfolders",
    "2007": "Searches this folder and all its subfolders, by name and by the text of documents.",
    "2008": "Searching… %1",
-   "2009": "Aperter &loc del file"
+   "2009": "Aperter &loc del file",
+   "2010": "Content of PDFs not searched: install poppler-utils"
   },
   "is": {
    "1998": "Mappa",
@@ -476,7 +510,8 @@
    "2006": "Leita í þessari möppu og undirmöppum hennar",
    "2007": "Leitar í þessari möppu og öllum undirmöppum hennar, eftir nafni og texta skjala.",
    "2008": "Leitar… %1",
-   "2009": "Opna &staðsetningu skráar"
+   "2009": "Opna &staðsetningu skráar",
+   "2010": "Ekki var leitað í innihaldi PDF-skjala: settu upp poppler-utils"
   },
   "it": {
    "1998": "Cartella",
@@ -490,7 +525,8 @@
    "2006": "Cerca in questa cartella e nelle sottocartelle",
    "2007": "Cerca in questa cartella e in tutte le sue sottocartelle, per nome e nel testo dei documenti.",
    "2008": "Ricerca in corso… %1",
-   "2009": "Apri percorso &file"
+   "2009": "Apri percorso &file",
+   "2010": "Contenuto dei PDF non cercato: installa poppler-utils"
   },
   "ja": {
    "1998": "フォルダー",
@@ -504,7 +540,8 @@
    "2006": "このフォルダーとサブフォルダーを検索",
    "2007": "このフォルダーとそのすべてのサブフォルダーを、名前とドキュメントのテキストで検索します。",
    "2008": "検索しています… %1",
-   "2009": "ファイルの場所を開く(&L)"
+   "2009": "ファイルの場所を開く(&L)",
+   "2010": "PDF の内容は検索されませんでした: poppler-utils をインストールしてください"
   },
   "ka": {
    "1998": "საქაღალდე",
@@ -518,7 +555,8 @@
    "2006": "ძიება ამ საქაღალდესა და მის ქვესაქაღალდეებში",
    "2007": "ეძებს ამ საქაღალდესა და მის ყველა ქვესაქაღალდეში, სახელითა და დოკუმენტების ტექსტით.",
    "2008": "მიმდინარეობს ძიება… %1",
-   "2009": "ფაილის &მდებარეობის გახსნა"
+   "2009": "ფაილის &მდებარეობის გახსნა",
+   "2010": "PDF-ების შიგთავსი არ მოიძებნა: დააინსტალირეთ poppler-utils"
   },
   "kab": {
    "1998": "Akaram",
@@ -532,7 +570,8 @@
    "2006": "Search this folder and its subfolders",
    "2007": "Searches this folder and all its subfolders, by name and by the text of documents.",
    "2008": "Searching… %1",
-   "2009": "Ldi &adig n ufaylu"
+   "2009": "Ldi &adig n ufaylu",
+   "2010": "Content of PDFs not searched: install poppler-utils"
   },
   "kk": {
    "1998": "Қалта",
@@ -546,7 +585,8 @@
    "2006": "Осы қалта мен оның ішкі қалталарынан іздеу",
    "2007": "Осы қалта мен оның барлық ішкі қалталарынан атау және құжаттар мәтіні бойынша іздейді.",
    "2008": "Ізделуде… %1",
-   "2009": "Файл &орнын ашу"
+   "2009": "Файл &орнын ашу",
+   "2010": "PDF мазмұны ізделмеді: poppler-utils орнатыңыз"
   },
   "ko": {
    "1998": "폴더",
@@ -560,7 +600,8 @@
    "2006": "이 폴더와 하위 폴더 검색",
    "2007": "이 폴더와 모든 하위 폴더에서 이름과 문서의 텍스트로 검색합니다.",
    "2008": "검색 중… %1",
-   "2009": "파일 위치 열기(&L)"
+   "2009": "파일 위치 열기(&L)",
+   "2010": "PDF 내용은 검색되지 않았습니다: poppler-utils를 설치하세요"
   },
   "lg": {
    "1998": "Ffoolodo",
@@ -574,7 +615,8 @@
    "2006": "Search this folder and its subfolders",
    "2007": "Searches this folder and all its subfolders, by name and by the text of documents.",
    "2008": "Searching… %1",
-   "2009": "Open file &location"
+   "2009": "Open file &location",
+   "2010": "Content of PDFs not searched: install poppler-utils"
   },
   "lt": {
    "1998": "Aplankas",
@@ -588,7 +630,8 @@
    "2006": "Ieškoti šiame aplanke ir jo poaplankiuose",
    "2007": "Ieško šiame aplanke ir visuose jo poaplankiuose pagal pavadinimą ir dokumentų tekstą.",
    "2008": "Ieškoma… %1",
-   "2009": "Atidaryti failo &vietą"
+   "2009": "Atidaryti failo &vietą",
+   "2010": "PDF turinys neieškotas: įdiekite poppler-utils"
   },
   "lv": {
    "1998": "Mape",
@@ -602,7 +645,8 @@
    "2006": "Meklēt šajā mapē un tās apakšmapēs",
    "2007": "Meklē šajā mapē un visās tās apakšmapēs pēc nosaukuma un dokumentu teksta.",
    "2008": "Meklē… %1",
-   "2009": "Atvērt faila &atrašanās vietu"
+   "2009": "Atvērt faila &atrašanās vietu",
+   "2010": "PDF saturs netika pārmeklēts: instalējiet poppler-utils"
   },
   "nb_NO": {
    "1998": "Mappe",
@@ -616,7 +660,8 @@
    "2006": "Søk i denne mappen og undermappene",
    "2007": "Søker i denne mappen og alle undermappene, etter navn og etter teksten i dokumenter.",
    "2008": "Søker … %1",
-   "2009": "Åpne &filplassering"
+   "2009": "Åpne &filplassering",
+   "2010": "Innholdet i PDF-er ble ikke søkt i: installer poppler-utils"
   },
   "nl": {
    "1998": "Map",
@@ -630,7 +675,8 @@
    "2006": "Zoeken in deze map en de submappen",
    "2007": "Zoekt in deze map en alle submappen, op naam en in de tekst van documenten.",
    "2008": "Bezig met zoeken… %1",
-   "2009": "Bestands&locatie openen"
+   "2009": "Bestands&locatie openen",
+   "2010": "Inhoud van pdf's niet doorzocht: installeer poppler-utils"
   },
   "oc": {
    "1998": "Dossièr",
@@ -644,7 +690,8 @@
    "2006": "Cercar dins aqueste dossièr e sos sosdossièrs",
    "2007": "Cèrca dins aqueste dossièr e totes sos sosdossièrs, per nom e dins lo tèxte dels documents.",
    "2008": "Recèrca en cors… %1",
-   "2009": "Dobrir l'&emplaçament del fichièr"
+   "2009": "Dobrir l'&emplaçament del fichièr",
+   "2010": "Lo contengut dels PDF es pas estat recercat : installatz poppler-utils"
   },
   "pl": {
    "1998": "Folder",
@@ -658,7 +705,8 @@
    "2006": "Przeszukaj ten folder i jego podfoldery",
    "2007": "Przeszukuje ten folder i wszystkie jego podfoldery, według nazwy i tekstu dokumentów.",
    "2008": "Wyszukiwanie… %1",
-   "2009": "Otwórz &lokalizację pliku"
+   "2009": "Otwórz &lokalizację pliku",
+   "2010": "Nie przeszukano zawartości plików PDF: zainstaluj poppler-utils"
   },
   "pt": {
    "1998": "Pasta",
@@ -672,7 +720,8 @@
    "2006": "Pesquisar nesta pasta e nas subpastas",
    "2007": "Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.",
    "2008": "A pesquisar… %1",
-   "2009": "Abrir &localização do ficheiro"
+   "2009": "Abrir &localização do ficheiro",
+   "2010": "Conteúdo dos PDFs não pesquisado: instale o poppler-utils"
   },
   "ro": {
    "1998": "Folder",
@@ -686,7 +735,8 @@
    "2006": "Caută în acest dosar și în subdosarele sale",
    "2007": "Caută în acest dosar și în toate subdosarele sale, după nume și după textul documentelor.",
    "2008": "Se caută… %1",
-   "2009": "Deschidere &locație fișier"
+   "2009": "Deschidere &locație fișier",
+   "2010": "Conținutul PDF-urilor nu a fost căutat: instalați poppler-utils"
   },
   "ru": {
    "1998": "Папка",
@@ -700,7 +750,8 @@
    "2006": "Поиск в этой папке и её подпапках",
    "2007": "Ищет в этой папке и во всех её подпапках — по имени и по тексту документов.",
    "2008": "Поиск… %1",
-   "2009": "Открыть &расположение файла"
+   "2009": "Открыть &расположение файла",
+   "2010": "Содержимое PDF не просматривалось: установите poppler-utils"
   },
   "si": {
    "1998": "ෆෝල්ඩරය",
@@ -714,7 +765,8 @@
    "2006": "මෙම ෆෝල්ඩරය සහ එහි උප ෆෝල්ඩරවල සොයන්න",
    "2007": "මෙම ෆෝල්ඩරය සහ එහි සියලු උප ෆෝල්ඩරවල නමින් සහ ලේඛනවල පෙළින් සොයයි.",
    "2008": "සොයමින්… %1",
-   "2009": "ගොනු &ස්ථානය විවෘත කරන්න"
+   "2009": "ගොනු &ස්ථානය විවෘත කරන්න",
+   "2010": "PDF අන්තර්ගතය සොයා නැත: poppler-utils ස්ථාපනය කරන්න"
   },
   "sk_SK": {
    "1998": "Priečinok",
@@ -728,7 +780,8 @@
    "2006": "Hľadať v tomto priečinku a jeho podpriečinkoch",
    "2007": "Hľadá v tomto priečinku a všetkých jeho podpriečinkoch podľa názvu aj textu dokumentov.",
    "2008": "Vyhľadáva sa… %1",
-   "2009": "Otvoriť &umiestnenie súboru"
+   "2009": "Otvoriť &umiestnenie súboru",
+   "2010": "Obsah súborov PDF sa neprehľadal: nainštalujte poppler-utils"
   },
   "sl": {
    "1998": "Mapa",
@@ -742,7 +795,8 @@
    "2006": "Išči v tej mapi in njenih podmapah",
    "2007": "Išče v tej mapi in vseh njenih podmapah, po imenu in po besedilu dokumentov.",
    "2008": "Iskanje … %1",
-   "2009": "Odpri &mesto datoteke"
+   "2009": "Odpri &mesto datoteke",
+   "2010": "Vsebina datotek PDF ni bila preiskana: namestite poppler-utils"
   },
   "sv": {
    "1998": "Mapp",
@@ -756,7 +810,8 @@
    "2006": "Sök i den här mappen och dess undermappar",
    "2007": "Söker i den här mappen och alla dess undermappar, efter namn och efter dokumentens text.",
    "2008": "Söker… %1",
-   "2009": "Öppna filens &plats"
+   "2009": "Öppna filens &plats",
+   "2010": "Innehållet i PDF-filer söktes inte igenom: installera poppler-utils"
   },
   "tr": {
    "1998": "Klasör",
@@ -770,7 +825,8 @@
    "2006": "Bu klasörde ve alt klasörlerinde ara",
    "2007": "Bu klasörde ve tüm alt klasörlerinde, ada ve belgelerin metnine göre arar.",
    "2008": "Aranıyor… %1",
-   "2009": "Dosya &konumunu aç"
+   "2009": "Dosya &konumunu aç",
+   "2010": "PDF içeriği aranmadı: poppler-utils paketini yükleyin"
   },
   "ug": {
    "1998": "قىسقۇچ",
@@ -784,7 +840,8 @@
    "2006": "بۇ قىسقۇچ ۋە تارماق قىسقۇچلىرىدىن ئىزدەش",
    "2007": "بۇ قىسقۇچ ۋە ئۇنىڭ بارلىق تارماق قىسقۇچلىرىدىن ئات ۋە پۈتۈكلەرنىڭ تېكىستى بويىچە ئىزدەيدۇ.",
    "2008": "ئىزدەۋاتىدۇ… %1",
-   "2009": "ھۆججەت &ئورنىنى ئاچ"
+   "2009": "ھۆججەت &ئورنىنى ئاچ",
+   "2010": "PDF مەزمۇنى ئىزدەلمىدى: poppler-utils نى ئورنىتىڭ"
   },
   "uk": {
    "1998": "Папка",
@@ -798,7 +855,8 @@
    "2006": "Пошук у цій теці та її підтеках",
    "2007": "Шукає в цій теці та в усіх її підтеках — за назвою і за текстом документів.",
    "2008": "Пошук… %1",
-   "2009": "Відкрити &розташування файлу"
+   "2009": "Відкрити &розташування файлу",
+   "2010": "Вміст PDF не переглядався: встановіть poppler-utils"
   },
   "vi": {
    "1998": "Thư mục",
@@ -812,7 +870,8 @@
    "2006": "Tìm trong thư mục này và các thư mục con",
    "2007": "Tìm trong thư mục này và mọi thư mục con, theo tên và theo văn bản của tài liệu.",
    "2008": "Đang tìm… %1",
-   "2009": "Mở &vị trí tệp"
+   "2009": "Mở &vị trí tệp",
+   "2010": "Không tìm trong nội dung PDF: hãy cài poppler-utils"
   },
   "zh_CN": {
    "1998": "文件夹",
@@ -826,7 +885,8 @@
    "2006": "在此文件夹及其子文件夹中搜索",
    "2007": "在此文件夹及其所有子文件夹中，按名称和文档文本进行搜索。",
    "2008": "正在搜索… %1",
-   "2009": "打开文件位置(&L)"
+   "2009": "打开文件位置(&L)",
+   "2010": "未搜索 PDF 的内容：请安装 poppler-utils"
   },
   "zh_TW": {
    "1998": "資料夾",
@@ -840,7 +900,8 @@
    "2006": "在此資料夾及其子資料夾中搜尋",
    "2007": "在此資料夾及其所有子資料夾中，依名稱和文件文字進行搜尋。",
    "2008": "正在搜尋… %1",
-   "2009": "開啟檔案位置(&L)"
+   "2009": "開啟檔案位置(&L)",
+   "2010": "未搜尋 PDF 的內容：請安裝 poppler-utils"
   }
  },
  "meta": {

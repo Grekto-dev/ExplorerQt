@@ -79,7 +79,8 @@ and was **not measured** on the reference VM (see "Explorer" below).
 | RTF | own parser: control words and `{\*...}`/font/colour/style/info/picture groups dropped, `\'hh` (Windows-1252), `\uN` | 4 MiB |
 | Pictures, audio, video, archives, executables, old binary Office (`.doc .xls .ppt`) | not read (by suffix) | |
 
-**pdftotext is optional**: the package recommends `poppler-utils`; without it PDFs are found by name only (nothing is shown as an error).
+**pdftotext is optional**: the package recommends `poppler-utils`; without it PDFs are found by name only, and when a search met PDFs it
+could not read, the status bar says so once at the end: `N items  —  Content of PDFs not searched: install poppler-utils`.
 A FIFO, a device or a socket is never opened (`O_NONBLOCK` + a regular-file check).
 
 ## Between searches: the middle ground between an index and searching every time
@@ -126,23 +127,34 @@ Engine (`tst_searchengine benchmark`, process CPU, children = pdftotext):
 
 Text cache after the first search: 1.6 MiB for 400 documents (4 KiB blocks dominate: the fixture's documents are tiny).
 
-Real window (`tst_searchui benchmarkWindow`, `SEARCH_BENCH_UI=<tree>`; the box typed, 150 ms pause in the test):
+Real window (`tst_searchui benchmarkWindow`, `SEARCH_BENCH_UI=<tree>`; the box typed, 150 ms pause in the test). Before = the first version of
+this lot (1 000-row batches); after = the current code:
 
-| Query | Results | First row after the pause | Complete | GUI thread CPU | Worst delay of a 16 ms timer | RSS |
-|---|---|---|---|---|---|---|
-| `img 5` | 39 442 | ~15 ms | 9.5-14 s | 1.5-2.5 s | 48-63 ms | 61 -> 180 MiB |
-| `img` | 97 600 | ~15 ms | 9-18 s | 3.1-6.7 s | 80-144 ms | +150 MiB |
+| Query | Results | Complete | GUI thread CPU | Worst delay of a 16 ms timer (wall gap) | RSS |
+|---|---|---|---|---|---|
+| `img 5`, before | 39 442 | 9.5-14 s | 1.5-2.5 s | 48-63 ms | 61 -> 180 MiB |
+| `img 5`, after | 39 442 | 5.6 s | 0.62 s | 27 ms | 61 -> 175 MiB |
+| `img`, before | 97 600 | 9-18 s | 3.1-6.7 s | 80-144 ms | +150 MiB |
+| `img`, after | 97 600 | 5.0 s | 1.01 s | 43 ms | +145 MiB |
 
-* Each result costs ~50 us in the worker (`g_file_query_info` + `Fm::FileInfo`) and ~1.5-3 KiB of memory (libfm keeps the `GFileInfo` of
-  every row; only the attributes libfm reads are asked for). When the search ends, the rows are freed on a nice-19 thread and
-  `malloc_trim` runs (ExplorerMemTrim).
-* GUI: results reach the model in batches of at most 1 000 rows; the next batch waits twice as long as the last one took. Inserting into
-  Qt's sorted proxy costs ~0.8 us per row ALREADY shown, so with ~60 000+ rows on the screen a batch holds the GUI thread 50-75 ms: **the
-  50 ms bound holds up to ~40 000 results on one core, not at 100 000** (known limit).
-* Cancel: the threads leave within 0.15-1.2 ms of the cancel when they get the CPU (engine test, unpinned); in the window pinned to one core
-  under load the GUI is back in 3-15 ms after Esc and the low-priority threads, which are not scheduled while the GUI works, leave 3-230 ms
-  later without doing any work in between. An extractor is killed at once (measured 16-22 ms from the cancel to the extractor call
-  returning, < 50 ms asserted).
+`explorer-search-ui` `hundredThousandResultsNeverHoldTheGui` (100 000 results, process pinned to one core, 2 000 text files read meanwhile)
+asserts the CPU the GUI thread spends inside one gap of the 16 ms timer (the wall gap also grows when other processes take the core):
+before 47-54 ms (fails at 50 ms in one run out of two) and 2.1-2.3 s of GUI CPU; after 33-37 ms and 0.84-1.1 s.
+
+Where the GUI time went (a sampling profile of the GUI thread, 97 600 results, one core): 57 % in `QTreeView::doItemsLayout`. Qt lays out
+EVERY row again after any insertion of rows at the top level of a QTreeView, whatever the model, so the cost of streaming results is
+(number of batches) x (rows shown); 59 % of that relayout was `flags()` (through `mapToSource`) and `hasChildren()` per row. The sorted proxy's
+insertion was not among the costs, so replacing it with a bucket model would not have removed the stall. What was done instead:
+
+* `ExplorerFolderProxy::flags()` answers libfm's constant flags without `mapToSource` and with `Qt::ItemNeverHasChildren` (a flat list): the
+  relayout skips `hasChildren()`. This also makes the relayout of an ordinary big folder cheaper.
+* Batches are sized by time, not rows: a batch takes everything that waits (up to 8 000 rows in relevance order; 1 000 when the user sorted by
+  a column, whose comparisons collate text), and the next batch waits 3x the cost of the whole previous turn (insertion + relayout + paint,
+  measured by a queued call that runs after them), between 100 ms and 1 s. The GUI thread is at least 3/4 free while results stream in.
+* The model's path index is a hash of 64-bit path hashes: a `QHash<QByteArray>` re-hashed every path when it grew (20-40 ms at ~65 000 rows).
+* Relevance order is still kept by the proxy (one integer per row, insertion by binary search): late rows land at the end of their
+  (tier, depth) block, nothing shown moves. A click on a column sorts once (Qt's own sort); later rows are inserted in that order.
+
 * At rest after a search: 0 search threads (asserted), no timer.
 
 ## Explorer (Windows 11) and where we differ
@@ -181,8 +193,8 @@ and runs once input stops; `benchmarkWindow` (`SEARCH_BENCH_UI`) and `screenshot
 
 ## Limitations
 
-* With ~60 000+ results on one core the GUI thread can be held 50-140 ms per batch of rows (Qt's sorted proxy); below ~40 000 the 50 ms
-  bound held in the measurements.
+* A click on a column while 100 000 results are shown sorts them on the GUI thread (Qt's own sort with text collation), as in a folder of that
+  size.
 * Results of a search do not follow later file changes (a deleted result stays until the next search).
 * Old binary Office formats (`.doc`, `.xls`, `.ppt`) and scanned PDFs (images) are searched by name only.
 * Cancel of a ZIP document is checked between XML parts (one part of at most 32 MiB is inflated before the cancel is seen).

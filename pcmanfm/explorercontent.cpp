@@ -487,7 +487,15 @@ bool ExplorerFolderProxy::lessThan(const QModelIndex& left, const QModelIndex& r
     return collator_.compare(leftInfo->displayName(), rightInfo->displayName()) < 0;   // same type text: by name, like every other column
 }
 
+Qt::ItemFlags ExplorerFolderProxy::flags(const QModelIndex& index) const {
+    if(!index.isValid() || !folderModelSource_) return Fm::ProxyFolderModel::flags(index);
+    Qt::ItemFlags f = Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemNeverHasChildren;   // = Fm::FolderModel::flags() + "no children"
+    if(index.column() == Fm::FolderModel::ColumnFileName) f |= Qt::ItemIsDragEnabled | Qt::ItemIsDropEnabled | Qt::ItemIsEditable;
+    return f;
+}
+
 void ExplorerFolderProxy::setSourceModel(QAbstractItemModel* model) {
+    folderModelSource_ = qobject_cast<Fm::FolderModel*>(model) != nullptr;
     search_ = qobject_cast<ExplorerSearchModel*>(model);   // before the base class sorts/filters the new rows
     Fm::ProxyFolderModel::setSourceModel(model);
     if(search_) { if(model && rowCount() > 0) Q_EMIT headerDataChanged(Qt::Horizontal, 0, columnCount() - 1); }

@@ -193,6 +193,13 @@ public:
 protected:
     bool lessThan(const QModelIndex& left, const QModelIndex& right) const override;
     bool filterAcceptsRow(int sourceRow, const QModelIndex& sourceParent) const override;
+public:
+    // Fm::FolderModel answers the same flags for every row; asked here without mapToSource and with Qt::ItemNeverHasChildren (a flat list):
+    // QTreeView's full relayout, which follows every insertion of rows, asks flags() and hasChildren() of EVERY row. Measured (search, 97 600
+    // results, one core): flags + hasChildren were 59 % of that relayout, the relayout 57 % of the GUI thread's CPU.
+    Qt::ItemFlags flags(const QModelIndex& index) const override;
+private:
+    bool folderModelSource_ = false;
 private:
     void onOriginsChanged();
     ExplorerSearchModel* search_ = nullptr;

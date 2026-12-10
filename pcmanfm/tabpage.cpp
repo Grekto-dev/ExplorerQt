@@ -1907,6 +1907,7 @@ void TabPage::setSearchText(const QString& text) {
     }
     if(!search_) {
         search_ = new ExplorerSearchSession(this);
+        search_->setSortedByRelevance([this] { return proxyModel_->sortColumn() == ExplorerFolderProxy::kRelevanceColumn; });
         connect(search_, &ExplorerSearchSession::activeChanged, this, &TabPage::onSearchActiveChanged);
         connect(search_, &ExplorerSearchSession::progressChanged, this, &TabPage::updateSearchStatus);
         connect(search_, &ExplorerSearchSession::rowsGone, this, [this] {
@@ -1958,6 +1959,8 @@ void TabPage::updateSearchStatus() {
     if(search_->running()) text = tr("Pesquisando… %1").arg(explorerStatusTotalText(shown));
     else if(shown == 0) text = QCoreApplication::translate("ExplorerFileDialog", "Nenhum item corresponde à pesquisa.");
     else text = explorerStatusTotalText(shown);
+    if(!search_->running() && search_->pdfWithoutTool() > 0)   // PDFs were found but their text could not be read: say why, once, at the end
+        text += QStringLiteral("  —  ") + tr("Conteúdo de PDFs não pesquisado: instale poppler-utils");
     statusText_[StatusTextNormal] = text;
     Q_EMIT statusChanged(StatusTextNormal, text);
 }
