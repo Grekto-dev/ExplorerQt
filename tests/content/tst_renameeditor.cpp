@@ -277,6 +277,98 @@ private Q_SLOTS:
         QVERIFY(QFile::rename(QDir(fixture_.path()).filePath(to), QDir(fixture_.path()).filePath(from)));
     }
 
+    // 0.3.3 clean-system test: after the editor of a long name shrank to one line, the item's OLD label (2-3 cut lines on the plate) showed
+    // around and below it. Windows paints only the editor while the item is being renamed: no label ink outside the box, and the room the
+    // taller box covered (over the row below) is repainted with what is there.
+    void shrunkEditorShowsNoOldLabel_data() { modes(); }
+    void shrunkEditorShowsNoOldLabel() {
+        QFETCH(bool, dark);
+        QFETCH(QString, mode);
+        auto w = open(dark, mode);
+        QVERIFY(w.list);
+        QTRY_VERIFY(byName(w, longHashName()).isValid());
+        const QModelIndex idx = byName(w, longHashName());
+        select(w, idx);
+        QTest::qWait(300);
+        const qreal dpr = w.list->viewport()->devicePixelRatioF();
+        const QImage base = w.list->viewport()->grab().toImage();   // selected, no editor: the cut label on its plate
+        const QRect cell = w.list->visualRect(idx), plate = explorerCellPlateRect(w.list, idx);
+        const QRect item = cell.united(plate);
+        const int lt = labelTop(w, idx);
+        const auto lum = [](const QColor& c) { return c.red() * 299 + c.green() * 587 + c.blue() * 114; };
+        const auto devRect = [dpr](const QRect& r) {
+            return QRect(QPoint(int(std::ceil(r.left() * dpr)), int(std::ceil(r.top() * dpr))), QPoint(int(std::floor((r.right() + 1) * dpr)) - 1, int(std::floor((r.bottom() + 1) * dpr)) - 1));
+        };
+        // the label's ink in this theme: the darkest (light) / brightest (dark) pixel of the resting label
+        QColor ink = dark ? QColor(0, 0, 0) : QColor(255, 255, 255);
+        const QRect labelDev = devRect(QRect(item.left(), lt, item.width(), item.bottom() + 1 - lt)).intersected(base.rect());
+        for(int y = labelDev.top(); y <= labelDev.bottom(); ++y)
+            for(int x = labelDev.left(); x <= labelDev.right(); ++x) {
+                const QColor c = base.pixelColor(x, y);
+                if(dark ? lum(c) > lum(ink) : lum(c) < lum(ink)) ink = c;
+            }
+        QPointer<QTextEdit> te = f2(w, idx);
+        QVERIFY(te);
+        const QRect big = te->geometry();
+        QTest::keyClick(te, Qt::Key_A, Qt::ControlModifier);
+        QTest::keyClicks(te, QStringLiteral("x"));
+        QTest::qWait(60);
+        QCOMPARE(te->toPlainText(), QStringLiteral("x"));
+        QCOMPARE(lineCount(te), 1);
+        const QRect small = te->geometry();
+        const QImage now = w.list->viewport()->grab().toImage();
+        if(const QByteArray shots = qgetenv("RENAME_EDITOR_SHOTS"); !shots.isEmpty())
+            w.window->grab().save(QStringLiteral("%1/shrunk-%2-%3-dpr%4.png").arg(QString::fromLocal8Bit(shots), QLatin1String(dark ? "dark" : "light"), mode).arg(dpr));
+        const QString what = QStringLiteral("[%1 %2 dpr %3] cell %4 plate %5 editor %6 -> %7 ink %8").arg(QLatin1String(dark ? "dark" : "light"), mode).arg(dpr)
+                                 .arg(r2s(cell), r2s(plate), r2s(big), r2s(small), hex(ink));
+        // 1. the item's own room outside the box: beside and below the one-line editor, no ink of the old label
+        const QRegion outside = QRegion(QRect(item.left(), small.top(), item.width(), item.bottom() + 1 - small.top())) - small.adjusted(-1, -1, 1, 1);
+        int inked = 0;
+        QPoint firstInk;
+        for(const QRect& r : outside) {
+            const QRect d = devRect(r).intersected(now.rect());
+            for(int y = d.top(); y <= d.bottom(); ++y)
+                for(int x = d.left(); x <= d.right(); ++x)
+                    if(near(now.pixelColor(x, y), ink, 40)) { if(!inked++) firstInk = QPoint(x, y); }
+        }
+        QVERIFY2(inked == 0, qPrintable(what + QStringLiteral(": %1 pixels of the old label's ink around the shrunk editor (first at %2,%3 device px)").arg(inked).arg(firstInk.x()).arg(firstInk.y())));
+        // 2. where the tall box was, past this item (the row below): exactly what was there before the editor opened
+        const QRegion uncovered = QRegion(big) - QRegion(item) - QRegion(small.adjusted(-1, -1, 1, 1));
+        int stale = 0;
+        for(const QRect& r : uncovered) {
+            const QRect d = devRect(r).intersected(now.rect());
+            for(int y = d.top(); y <= d.bottom(); ++y)
+                for(int x = d.left(); x <= d.right(); ++x)
+                    if(!near(now.pixelColor(x, y), base.pixelColor(x, y), 8)) ++stale;
+        }
+        QVERIFY2(stale == 0, qPrintable(what + QStringLiteral(": %1 pixels left over by the taller box").arg(stale)));
+        // 3. growing again (typing a long name) covers the room again; still no old ink below the box inside the item
+        QTest::keyClicks(te, QStringLiteral("_um_nome_novo_bem_comprido_para_quebrar_em_algumas_linhas"));
+        QTest::qWait(60);
+        QVERIFY2(lineCount(te) > 1, qPrintable(what));
+        const QImage grown = w.list->viewport()->grab().toImage();
+        const QRegion besideGrown = QRegion(QRect(item.left(), te->y(), item.width(), item.bottom() + 1 - te->y())) - te->geometry().adjusted(-1, -1, 1, 1);
+        inked = 0;
+        for(const QRect& r : besideGrown) {
+            const QRect d = devRect(r).intersected(grown.rect());
+            for(int y = d.top(); y <= d.bottom(); ++y)
+                for(int x = d.left(); x <= d.right(); ++x)
+                    if(near(grown.pixelColor(x, y), ink, 40)) ++inked;
+        }
+        QVERIFY2(inked == 0, qPrintable(what + QStringLiteral(": %1 ink pixels beside the grown editor %2").arg(inked).arg(r2s(te->geometry()))));
+        QTest::keyClick(te, Qt::Key_Escape);
+        QTRY_VERIFY(!te || !te->isVisible());
+        QTest::qWait(60);
+        // closed: the label is back exactly as it was
+        const QImage after = w.list->viewport()->grab().toImage();
+        int differ = 0;
+        for(int y = labelDev.top(); y <= labelDev.bottom(); ++y)
+            for(int x = labelDev.left(); x <= labelDev.right(); ++x)
+                if(!near(after.pixelColor(x, y), base.pixelColor(x, y), 8)) ++differ;
+        QVERIFY2(differ == 0, qPrintable(what + QStringLiteral(": the label differs after Esc in %1 pixels").arg(differ)));
+        QVERIFY(QFileInfo::exists(QDir(fixture_.path()).filePath(longHashName())));
+    }
+
     // CHOICE (not measured): the box never runs past the bottom of the visible list; what does not fit scrolls inside it
     void editorStopsAtTheBottomOfTheViewport() {
         auto w = open(true, QStringLiteral("l"));

@@ -1054,6 +1054,25 @@ bool editFocusedOfSelection(Fm::FolderView* view) {
     return true;
 }
 
+namespace {
+// Covers the resting label of the item being renamed in the icon modes (see EditorFilter::fitIconEditor). Never takes the pointer or the focus.
+class LabelCover final : public QWidget {
+public:
+    explicit LabelCover(QWidget* viewport) : QWidget(viewport) {
+        setObjectName(QStringLiteral("explorerRenameLabelCover"));
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setAttribute(Qt::WA_OpaquePaintEvent);
+        setFocusPolicy(Qt::NoFocus);
+    }
+protected:
+    void paintEvent(QPaintEvent* event) override {
+        QPainter p(this);
+        const QWidget* vp = parentWidget();
+        p.fillRect(event->rect(), vp->palette().brush(vp->backgroundRole()));
+    }
+};
+}  // namespace
+
 EditorFilter::EditorFilter(Fm::FolderView* view, QWidget* editor) : QObject(editor), view_(view), editor_(editor) {
     if(view_ && view_->childView()) index_ = view_->childView()->currentIndex();
     editor->setProperty("explorerRenameFilter", true);
@@ -1067,6 +1086,8 @@ EditorFilter::EditorFilter(Fm::FolderView* view, QWidget* editor) : QObject(edit
     if(auto* le = qobject_cast<QLineEdit*>(editor)) connect(le, &QLineEdit::textChanged, this, [this] { sanitize(); fitWidth(); });
     else if(auto* te = qobject_cast<QTextEdit*>(editor)) connect(te, &QTextEdit::textChanged, this, [this] { sanitize(); fitWidth(); });
 }
+
+EditorFilter::~EditorFilter() { delete labelCover_.data(); }
 
 void EditorFilter::attach(Fm::FolderView* view, QObject* candidate) {
     if(!view || !candidate) return;
@@ -1143,6 +1164,16 @@ void EditorFilter::fitIconEditor() {
         fitting_ = false;
     }
     te->raise();
+    // Windows paints only the box while the item is renamed: the resting label (cut lines on the plate) is not drawn. libfm's delegate always
+    // draws it, so a plain child of the viewport, stacked right under the box, covers the item's label room (from the box's top to the bottom
+    // of the cell / plate) with the list's background. Without it a box that shrank (a long name erased down to "x") left the old lines
+    // around and below it. The plate above the box (around the icon) stays. Moves with the box (scroll, layout: this runs again).
+    const QRect item = list->visualRect(index_).united(plate);
+    const QRect labelRoom(item.left(), top, item.width(), qMax(0, item.bottom() + 1 - top));
+    if(!labelCover_) labelCover_ = new LabelCover(list->viewport());
+    if(labelCover_->geometry() != labelRoom) labelCover_->setGeometry(labelRoom);
+    labelCover_->stackUnder(te);
+    labelCover_->setVisible(te->isVisible() && !labelRoom.isEmpty());
     if(capped) te->ensureCursorVisible();
     else if(te->verticalScrollBar()->value() != 0) te->verticalScrollBar()->setValue(0);
 }
@@ -1282,6 +1313,12 @@ bool EditorFilter::eventFilter(QObject* watched, QEvent* event) {
         }
         break;
     }
+    case QEvent::Show:
+        if(qobject_cast<QTextEdit*>(editor_.data())) fitWidth();   // the icon-mode cover appears with the box
+        break;
+    case QEvent::Hide:
+        if(labelCover_) labelCover_->hide();   // closing: the label is back at once (the editor itself is deleted later)
+        break;
     case QEvent::Move: case QEvent::Resize:
         if(!fitting_ && editor_) {   // the list placed the editor again (scroll, layout): that width is the column's
             fullWidth_ = editor_->width();

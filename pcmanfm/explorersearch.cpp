@@ -651,6 +651,9 @@ int clear(const QByteArray& dir) {
     else if(fd >= 0) ::close(fd);
     ::close(dfd);
     g_tally = 0;
+    // Nothing of ours is left: the folder goes too (owner: "disabled + applied = the cache is deleted"). rmdir only removes an EMPTY folder
+    // and never follows a link (openDir refused a link above), so someone else's file in it keeps it; the next store creates it again.
+    ::rmdir(dir.constData());
     return removed;
 }
 

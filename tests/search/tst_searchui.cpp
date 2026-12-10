@@ -571,6 +571,8 @@ private Q_SLOTS:
         apply->click();
         QVERIFY(!settings.searchTextCache());
         QTRY_COMPARE(entries(), 0);
+        QTRY_VERIFY2(!QFileInfo::exists(cacheDir), "unticking + Apply left the empty cache folder on disk");
+        QVERIFY(QFileInfo::exists(QFileInfo(cacheDir).absolutePath()));   // only our own folder goes
         dialog->close();
         // off: a search reads the document again and writes nothing
         type(w, QStringLiteral("agulhaconteud"));

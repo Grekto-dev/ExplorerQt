@@ -94,7 +94,9 @@ nothing running while the app is closed.
    document named by (device, inode), with (size, mtime ns) in its header: a document that changed (size, mtime or inode) misses, is read
    again and its old entry is replaced. `qCompress`ed UTF-8, written to a temporary name and renamed (atomic); a damaged entry is a miss and
    is deleted. Least recently used entries go first when the folder passes the limit (a hit touches the entry's mtime). Unticking the
-   option and applying deletes the cache (only its own `*.txz` / `.tmp-*` regular files, never through a link, on a low-priority thread).
+   option and applying deletes the cache (only its own `*.txz` / `.tmp-*` regular files, never through a link, on a low-priority thread),
+   then the `search` folder itself when that left it empty (`rmdir`: a file that is not ours keeps the folder, and the parent
+   `explorerqt` folder is never touched); the same for the **Clear** button. The next stored document creates the folder again.
    **Plain text is not cached** (decision by measurement: reading a small text file costs about what a cache hit costs, and the cache would
    then hold a second copy of the user's text files).
 2. **Tree snapshot** (memory only, this session, the 10 most recent searched folders, 600 000 names at most). A search remembers the folders
