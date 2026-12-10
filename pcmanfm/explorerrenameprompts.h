@@ -161,6 +161,7 @@ class EditorFilter : public QObject {
     Q_OBJECT
 public:
     EditorFilter(Fm::FolderView* view, QWidget* editor);
+    ~EditorFilter() override;
     static void attach(Fm::FolderView* view, QObject* candidate);    // no-op for anything but a text editor of the list
     QWidget* editor() const { return editor_; }
 protected:
@@ -176,6 +177,7 @@ private:
     QPointer<Fm::FolderView> view_;
     QPointer<QWidget> editor_;
     QPersistentModelIndex index_;
+    QPointer<QWidget> labelCover_;        // icon modes: hides the item's resting label under / around the box (Windows paints only the box)
     QString previous_;
     int fullWidth_ = 0, fullHeight_ = 0, fullTop_ = 0;   // the box the list gave the editor (the column, the row)
     bool fitting_ = false;

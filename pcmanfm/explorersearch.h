@@ -151,7 +151,8 @@ struct Key { quint64 dev = 0, ino = 0; qint64 size = 0, mtimeNs = 0; };
 bool lookup(const QByteArray& dir, const Key& key, QString* folded);
 bool store(const QByteArray& dir, const Key& key, const QString& folded, qint64 maxBytes);
 qint64 sizeBytes(const QByteArray& dir);
-int clear(const QByteArray& dir);   // removes only its own entries (regular files *.txz / .tmp-*), never through a link; returns how many
+int clear(const QByteArray& dir);   // removes only its own entries (regular files *.txz / .tmp-*), never through a link, then the folder
+                                    // itself when that left it empty; returns how many entries
 QByteArray defaultDir();            // $XDG_CACHE_HOME/explorerqt/search
 }
 

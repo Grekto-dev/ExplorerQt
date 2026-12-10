@@ -503,9 +503,18 @@ private Q_SLOTS:
         S::TextCache::clear(dir);
         QVERIFY(QFile::exists(outside.filePath(QStringLiteral("alheio.txz"))));
         QVERIFY(QFile::exists(QFile::decodeName(dir) + QStringLiteral("/outro.dat")));
+        QVERIFY2(QFileInfo(QFile::decodeName(dir)).isDir(), "a folder holding someone else's files must stay");
         QFile::remove(QFile::decodeName(dir) + QStringLiteral("/outro.dat"));
         QFile::remove(QFile::decodeName(dir) + QStringLiteral("/link.txz"));
         QCOMPARE(cd.entryList(QStringList{QStringLiteral("*.txz")}, QDir::Files).size(), 0);
+        // a folder left empty by clear goes too (nothing of ours stays on disk); the next store creates it again
+        QVERIFY(S::TextCache::store(dir, k, QStringLiteral("texto guardado"), 1 << 20));
+        QCOMPARE(S::TextCache::clear(dir), 1);
+        QVERIFY2(!QFileInfo::exists(QFile::decodeName(dir)), "the emptied cache folder is still on disk");
+        QVERIFY(QFileInfo::exists(QFile::decodeName(dir).section(u'/', 0, -2)));   // only our folder: its parent stays
+        QVERIFY(S::TextCache::store(dir, k, QStringLiteral("texto guardado"), 1 << 20));
+        QVERIFY(S::TextCache::lookup(dir, k, &out));
+        S::TextCache::clear(dir);
     }
 
     void secondSearchReadsTheCacheAndReextractsChangedFiles() {
