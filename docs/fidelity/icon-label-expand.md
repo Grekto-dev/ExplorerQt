@@ -67,6 +67,16 @@ MEASURED on the same fixture (names with and without spaces, long extension, no 
 MEASURED: with the item selected, F2 opens an editor that shows the whole name wrapped on as many lines as it needs, the base
 name selected (blue selection). It replaces the label. This already exists in the app (`rename-inline.md`); nothing changes.
 
+Owner's screen recording (0.3.2 cycle, Windows 11, Large icons, dark theme; kept outside the repository): the long name that
+"expands over the row below" in it is this editor, not a selection state. The recording shows the classic context menu with the
+pointer on **Renomear** (Rename) right before the expanded box appears; in the box only the base name is selected (the `.png`
+extension is not), which is the editor's selection. Measured on the 1920x1020 recording: a box as wide as the plate (131 px) with a
+1 px white border and a dark fill, five 20 px lines holding the whole name, drawn over the item below; the blue selection follows
+each line's text; hovering another item leaves the editor open; a click on the empty area closes it and the label is cut again.
+Before and after the editor, while the item is only selected (with or without focus) or hovered, the label stays cut, as in
+section 1. The app's icon-mode editor (libfm's `QTextEdit`) stays inside the cell instead of growing over the next row: that
+difference is **not** addressed here.
+
 ## 5. What the app does (this wave)
 
 * The label is libfm-qt's `FolderItemDelegate` (icon + up to 3 lines, `...` at the end of the last one). Windows allows 4 lines;

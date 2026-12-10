@@ -73,7 +73,7 @@ Code changes (`pcmanfm/explorercontent.cpp|h`, minimal hook in `view.cpp`, `expl
 * **Hover over a column header** was already measured (`#d9ebf9`) and did not change.
 * **Focus rectangle** on an unselected item after a click/Ctrl+click: Windows shows it, the app only after using the keyboard (previous decision A07, not changed).
 * **Small icons** flow top to bottom in libfm (Windows: left to right); the plate has libfm's column width, not Windows' 207 px.
-* **Neighbouring plates** in the icon modes touch (libfm's grid does not have Windows' 37 px gap); clicking in the plate's slack (outside the icon and the label) still starts the selection rectangle (libfm behaviour), even though the plate lights up.
+* **Neighbouring plates** in the icon modes touch (libfm's grid does not have Windows' 37 px gap). Since the 0.3.2 cycle the plate is also the item's hit area (see "The plate is the hit area" below): a click on the plate beside the icon selects the item.
 * **Corners:** selected keeps radius 1 (already measured); only the hover went to radius 2.
 * During the VM's 1st pass the Explorer's keyboard focus stayed on a test item and contaminated the hover (black rectangle on an item): that pass was discarded and preserved in `vm/v1-contaminated-focus/`; all the measurements above come from the 2nd pass (focus on unselected item 3, mapped in `tools/pass.py`).
 
@@ -135,6 +135,33 @@ Cost: that layout doubled the CPU of plates. The laid-out label size is cached (
 The bench repeats the same labels, so it measures cache hits; a label seen for the first time (scrolling, a new folder) costs one layout, as before.
 
 Tests: `plateCoversTheWholeLabel` (label ink inside the painted plate, xl/l/m, light/dark, thumbnails on/off, DPR 1/1.5/2), `mediumPlateIsTheMeasuredSize`, and `plateCacheNeverServesAStaleLabel` (cached plate = freshly laid-out plate after a view-font change, a rename, an item font, Medium icons and the font back, at DPR 1/1.5/2; cache bounded with 50 000 names). Mutations that leave the fonts, the text or the line width/height out of the key each fail it.
+
+### The plate is the hit area (0.3.2 cycle)
+Found in 0.3.2 (owner's recording, Large icons with thumbnails, dark theme): libfm's grid cell is as tall as the longest label it can
+hold (up to 4 lines), so under a short label (`Untitled.mp3`) there is empty space between two rows. A rubber band drawn only in that
+space selected the items above it, and a click there with the slightest hand movement did the same: Qt's `QListView` selects by the
+whole CELL. In Windows the item is what is drawn (icon + label, the plate); the space under a short label is background.
+
+Now one answer serves every pointer use: `explorerItemAt` (`explorercontent.cpp`) = the cell under the point when its plate
+(`explorerCellPlateRect`, the cached label layout of the 0.3.0 cycle) contains it. Hover (`explorerHoverRowAt`), the item tip, the drop
+target, clicks, double clicks, drag starts and the context menu use it: libfm's own `indexAt` only answers on the icon and the label,
+so `View` delivers a press (and its moves and release, same offset: the drag distance is unchanged) or a context-menu event that lands
+on the plate beside the icon at the icon's centre. The rubber band keeps Qt's code (drawing, auto-scroll, Ctrl/Shift rules): the
+view's selection model is an `ExplorerPlateSelectionModel` that, while a band is dragged, keeps only the rows Qt found whose plate
+the band touches (libfm's selection slot is connected again to it). Keyboard navigation, Details and List are unchanged (their
+selection is not a band over icon cells; Small icons/List are not `IconMode`).
+
+Since when: the band selection by cell is Qt's `QListView::setSelection`, which neither libfm's `FolderViewListView` nor this
+project's patches override, and no version up to 0.3.2 replaced the selection model (`git grep setSelectionModel v0.2.5 v0.3.0
+add7073d -- pcmanfm` finds nothing), so it has been like this since the first release; the click with a small movement is the same
+band. The hover under the label was already right (the plate since wave 7).
+
+Tests: `tests/content/tst_hitplate.cpp` (CTest `explorer-hitplate-dpr-{1,1.5,2}`, light/dark x Extra large/Large/Medium, a fixture
+with a folder, short names and a long name, a PNG thumbnail): `emptySpaceUnderAShortLabelIsBackground` (no hover, no tip, the label
+still lights), `clickUnderTheLabelDeselects` (with 0-3 px of movement), `bandSelectsOnlyThePlatesItTouches` (band only in the gap
+selects nothing during and after the drag; reaching the label selects that item; shrinking back releases it),
+`thePlateBesideTheIconIsTheItem` (click selects, right click = one menu of the item, under the label = the background menu, double
+click under the label opens nothing, beside the icon opens the folder). `benchBand2000` (manual) measures a band move.
 
 ### Hover/selection checked by eye (offscreen captures, light/dark, DPR 1 and 2)
 `W17H_CAPTURE_DIR=<dir> tst_hover captureStates` saves, per mode and theme, "hover on an unselected item with two selected" and "hover on a selected one" (and the tips in Details). Checked by eye: Extra large, large, medium, small icons, List and Details, light and dark, DPR 1 and 2: plate over icon + label (whole row in Details), the three selection looks (current, non-current, under the pointer) with the measured border and colour, no clipped label, no ghost plate. DPR 1.5 only by the pixel tests. **Tiles and Content do not exist in the app** (libfm-qt without those layouts): not covered.
