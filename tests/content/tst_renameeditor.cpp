@@ -40,6 +40,7 @@ QString r2s(const QRect& r) { return QStringLiteral("(%1,%2 %3x%4)").arg(r.x()).
 const QString kHash = QStringLiteral("65d1446fc3e9afa2d0cb2d0c9e500eab6a54721d66024e6c0aae5c674ec28045");
 QString longHashName() { return kHash + kHash + kHash.left(64) + QStringLiteral(".png"); }
 const QString kSpaced = QStringLiteral("Gravação de tela 2026-12-10 133520 relatório final da reunião de planejamento do trimestre.mp4");
+const QString kLast = QStringLiteral("zz último item com um nome bem comprido que ocupa muitas linhas no editor de renomear.txt");   // sorts last
 const QString kFolder = QStringLiteral("Pasta com um nome bem comprido para ocupar varias linhas");
 int lineCount(QTextEdit* te) {
     int n = 0;
@@ -141,6 +142,7 @@ private Q_SLOTS:
         QVERIFY(d.mkdir(QStringLiteral("Alfa")));
         QVERIFY(writeFile(d.filePath(longHashName())));
         QVERIFY(writeFile(d.filePath(kSpaced)));
+        QVERIFY(writeFile(d.filePath(kLast)));
         // enough short items for rows below the long ones in every mode, and one per data row for the typing test
         for(int i = 0; i < 24; ++i) QVERIFY(writeFile(d.filePath(QStringLiteral("z%1.txt").arg(i, 2, 10, QLatin1Char('0')))));
         for(const char* t : {"light", "dark"})
@@ -259,8 +261,8 @@ private Q_SLOTS:
     void editorStopsAtTheBottomOfTheViewport() {
         auto w = open(true, QStringLiteral("l"));
         QVERIFY(w.list);
-        QTRY_VERIFY(byName(w, kSpaced).isValid());
-        const QModelIndex idx = byName(w, kSpaced);   // in the second row of the grid
+        QTRY_VERIFY(byName(w, kLast).isValid());
+        const QModelIndex idx = byName(w, kLast);   // in the last row of the grid
         w.window->resize(1104, 260);   // the window's minimum: a list about 260 px tall
         QTest::qWait(200);
         select(w, idx);
