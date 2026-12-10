@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-09
+
+Patch release: context menus open at once, and the classic context menu no longer reads every mount at each right click. The [release notes](docs/RELEASE_NOTES_0.3.1.md) list what is known not to work.
+
+### Changed
+
+- **Context menus open at once, without a fade (a deliberate difference from Windows).** The right-click menus (files, folders, folder background, navigation pane, This PC, tabs, the menu shown after a drag and drop; Windows 11 style and classic) and every submenu opened from them (New, Open with, Send to, View, Sort by, Group by, the Send to menu of the Share row) no longer fade in. Windows fades them in over about 155 ms; ExplorerQt skips that fade for speed on old hardware. Measured on one core (Debug build, private X server with a stand-in compositor, median of 5 runs): from the right click to a fully visible menu 136-137 ms -> 7-10 ms, CPU time per right click 24-26 -> 22-24 ms. The fade only ran with a compositor; without one, 0.3.0 already showed the menu at once. The menus opened by a button (command-bar drop-downs, the "..." menu, the corner menu, the menus of the Open / Save dialog) and their submenus, the address bar's flyout of hidden folders and tool tips keep their fades.
+- **Window backdrop:** a repaint under the file list (a hovered item, a menu closing over it) no longer rebuilds the rounded outline of the window each time; the pixels are the same.
+
+### Fixed
+
+- **Classic context menu: "Send to" no longer reads every mount at each right click.** Its rows come from a `statfs()` of every mounted file system, network shares (CIFS, NFS) included, on the interface thread, and the classic menu made them at every right click on a file or folder. They are now made when the Send to row is highlighted or its submenu opens, as the Windows 11 style menu already did; the entry appears under the same conditions as before. Found in 0.3.0; the same code was already in 0.2.5.
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.3.1.md](docs/RELEASE_NOTES_0.3.1.md#known-limitations).
+
 ## [0.3.0] - 2026-12-09
 
 Feature release: the Windows 11 "New" submenu, fades of menus and tool tips with the durations measured on Windows 11, a new application icon, and fixes of the icon-view selection plate, the file types of the Open / Save dialog and the custom context-menu commands. The [release notes](docs/RELEASE_NOTES_0.3.0.md) list what is known not to work.
