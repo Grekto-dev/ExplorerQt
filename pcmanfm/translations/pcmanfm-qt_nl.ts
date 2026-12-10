@@ -1763,6 +1763,14 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Het archiefprogramma ‘%1’ is niet geïnstalleerd.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Zoeken in deze map en de submappen</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Zoekt in deze map en alle submappen, op naam en in de tekst van documenten.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1966,6 +1974,14 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <source>Início</source>
         <translation>Start</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Bezig met zoeken… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Inhoud van pdf's niet doorzocht: installeer poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2007,6 +2023,10 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Openen in nieuw &amp;venster</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Bestands&amp;locatie openen</translation>
     </message>
 </context>
 <context>
@@ -3530,6 +3550,10 @@ In terminal: %1   Wachten tot het klaar is: %2
         <source>Tamanho: calculando…</source>
         <translation>Grootte: berekenen…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Map</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3907,6 +3931,34 @@ Items opnieuw ordenen, items en subitems met eigen opdrachten toevoegen, exporte
     <message>
         <source>Apagar miniaturas</source>
         <translation>Miniaturen verwijderen</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Het zoekvak zoekt in de huidige map en alle submappen, op naam en in de tekst van documenten.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Sneller zoeken</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Tekst van documenten bewaren voor sneller zoeken</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>De tekst van al gelezen pdf's en documenten wordt bewaard in ~/.cache/explorerqt/search. Uitvinken en toepassen verwijdert deze cache.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Maximale grootte (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Verwijdert nu de bewaarde tekst van documenten.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Doorzochte mappen op de achtergrond bijwerken wanneer de computer inactief is</translation>
     </message>
 </context>
 <context>

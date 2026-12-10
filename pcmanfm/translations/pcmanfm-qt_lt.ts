@@ -1764,6 +1764,14 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Archyvavimo programa „%1“ neįdiegta.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Ieškoti šiame aplanke ir jo poaplankiuose</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Ieško šiame aplanke ir visuose jo poaplankiuose pagal pavadinimą ir dokumentų tekstą.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1970,6 +1978,14 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <source>Início</source>
         <translation>Pagrindinis</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Ieškoma… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>PDF turinys neieškotas: įdiekite poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2012,6 +2028,10 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Rodyti naujame &amp;lange</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Atidaryti failo &amp;vietą</translation>
     </message>
 </context>
 <context>
@@ -3536,6 +3556,10 @@ Terminale: %1   Laukti pabaigos: %2
         <source>Tamanho: calculando…</source>
         <translation>Dydis: skaičiuojama…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Aplankas</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3913,6 +3937,34 @@ Pakeiskite tvarką, pridėkite įrašų ir poįrašių su savo komandomis, ekspo
     <message>
         <source>Apagar miniaturas</source>
         <translation>Ištrinti miniatiūras</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Paieškos laukas ieško dabartiniame aplanke ir visuose jo poaplankiuose pagal pavadinimą ir dokumentų tekstą.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Spartesnės paieškos</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Saugoti dokumentų tekstą spartesnėms paieškoms</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Jau perskaitytų PDF ir dokumentų tekstas saugomas ~/.cache/explorerqt/search. Panaikinus žymėjimą ir pritaikius, šis podėlis ištrinamas.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Didžiausias dydis (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Dabar ištrina išsaugotą dokumentų tekstą.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Atnaujinti ieškotus aplankus fone, kai kompiuteris neveikia</translation>
     </message>
 </context>
 <context>

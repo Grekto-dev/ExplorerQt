@@ -1756,6 +1756,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>A(z) „%1” archiváló nincs telepítve.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Keresés ebben a mappában és almappáiban</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Ebben a mappában és összes almappájában keres, név és a dokumentumok szövege alapján.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1956,6 +1964,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>Kezdőlap</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Keresés… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>A PDF-ek tartalmában nem történt keresés: telepítse a poppler-utils csomagot</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1996,6 +2012,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Fájl &amp;helyének megnyitása</translation>
     </message>
 </context>
 <context>
@@ -3509,6 +3529,10 @@ Terminálban: %1   Várakozás a befejezésre: %2
         <source>Tamanho: calculando…</source>
         <translation>Méret: számítás…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Mappa</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3886,6 +3910,34 @@ Bejegyzések átrendezése, bejegyzések és albejegyzések hozzáadása saját 
     <message>
         <source>Apagar miniaturas</source>
         <translation>Bélyegképek törlése</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>A keresőmező az aktuális mappában és annak összes almappájában keres, név és a dokumentumok szövege alapján.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Gyorsabb keresés</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>A dokumentumok szövegének megőrzése a gyorsabb kereséshez</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>A már beolvasott PDF-ek és dokumentumok szövege a(z) ~/.cache/explorerqt/search mappában marad. A jelölés törlése és az alkalmazás törli ezt a gyorsítótárat.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Legnagyobb méret (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Most törli a dokumentumok megőrzött szövegét.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>A keresett mappák frissítése a háttérben, amikor a számítógép tétlen</translation>
     </message>
 </context>
 <context>

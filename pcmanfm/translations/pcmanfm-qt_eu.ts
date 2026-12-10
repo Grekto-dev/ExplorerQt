@@ -1744,6 +1744,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>“%1” artxibatzailea ez dago instalatuta.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Bilatu karpeta honetan eta haren azpikarpetetan</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Karpeta honetan eta haren azpikarpeta guztietan bilatzen du, izenaren eta dokumentuen testuaren arabera.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1947,6 +1955,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>Hasiera</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Bilatzen… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>PDFen edukian ez da bilatu: instalatu poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1988,6 +2004,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Ireki fitxategiaren &amp;kokalekua</translation>
     </message>
 </context>
 <context>
@@ -3502,6 +3522,10 @@ Terminalean: %1   Itxaron amaitu arte: %2
         <source>Tamanho: calculando…</source>
         <translation>Tamaina: kalkulatzen…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Karpeta</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3879,6 +3903,34 @@ Berrantolatu, gehitu sarrerak eta azpisarrerak zure komandoekin, esportatu eta i
     <message>
         <source>Apagar miniaturas</source>
         <translation>Ezabatu koadro txikiak</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Bilaketa-koadroak uneko karpetan eta haren azpikarpeta guztietan bilatzen du, izenaren eta dokumentuen testuaren arabera.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Bilaketa azkarragoak</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Gorde dokumentuen testua bilaketa azkarragoetarako</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Dagoeneko irakurritako PDF eta dokumentuen testua ~/.cache/explorerqt/search karpetan gordetzen da. Desautatu eta aplikatzean, cache hori ezabatzen da.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Gehienezko tamaina (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Dokumentuen gordetako testua ezabatzen du orain.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Eguneratu bilatutako karpetak atzeko planoan ordenagailua inaktibo dagoenean</translation>
     </message>
 </context>
 <context>

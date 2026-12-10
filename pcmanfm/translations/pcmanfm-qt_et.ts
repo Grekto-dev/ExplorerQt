@@ -1764,6 +1764,14 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Arhiivija „%1“ pole installitud.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Otsi sellest kaustast ja selle alamkaustadest</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Otsib sellest kaustast ja kõigist selle alamkaustadest, nime ja dokumentide teksti järgi.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1967,6 +1975,14 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <source>Início</source>
         <translation>Avaleht</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Otsimine… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>PDF-ide sisu ei otsitud: paigaldage poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2008,6 +2024,10 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Näita uues &amp;aknas</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Ava faili &amp;asukoht</translation>
     </message>
 </context>
 <context>
@@ -3530,6 +3550,10 @@ Terminalis: %1   Oota lõpuni: %2
         <source>Tamanho: calculando…</source>
         <translation>Suurus: arvutamine…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Kaust</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3907,6 +3931,34 @@ Järjesta kirjeid ümber, lisa kirjeid ja alamkirjeid oma käskudega, ekspordi j
     <message>
         <source>Apagar miniaturas</source>
         <translation>Kustuta pisipildid</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Otsingukast otsib praegusest kaustast ja kõigist selle alamkaustadest, nime ja dokumentide teksti järgi.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Kiiremad otsingud</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Säilita dokumentide tekst kiiremate otsingute jaoks</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Juba loetud PDF-ide ja dokumentide tekst hoitakse kaustas ~/.cache/explorerqt/search. Märke eemaldamine ja rakendamine kustutab selle vahemälu.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Suurim maht (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Kustutab kohe dokumentide säilitatud teksti.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Värskenda otsitud kaustu taustal, kui arvuti on jõude</translation>
     </message>
 </context>
 <context>

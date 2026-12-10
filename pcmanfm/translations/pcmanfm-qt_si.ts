@@ -1758,6 +1758,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>“%1” සංරක්ෂකය ස්ථාපනය කර නැත.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>මෙම ෆෝල්ඩරය සහ එහි උප ෆෝල්ඩරවල සොයන්න</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>මෙම ෆෝල්ඩරය සහ එහි සියලු උප ෆෝල්ඩරවල නමින් සහ ලේඛනවල පෙළින් සොයයි.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1961,6 +1969,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>මුල් පිටුව</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>සොයමින්… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>PDF අන්තර්ගතය සොයා නැත: poppler-utils ස්ථාපනය කරන්න</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2002,6 +2018,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>ගොනු &amp;ස්ථානය විවෘත කරන්න</translation>
     </message>
 </context>
 <context>
@@ -3515,6 +3535,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Tamanho: calculando…</source>
         <translation>ප්‍රමාණය: ගණනය කරමින්…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>ෆෝල්ඩරය</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3892,6 +3916,34 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Apagar miniaturas</source>
         <translation>සිඟිති රූ මකන්න</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>සෙවුම් කොටුව වත්මන් ෆෝල්ඩරය සහ එහි සියලු උප ෆෝල්ඩරවල නමින් සහ ලේඛනවල පෙළින් සොයයි.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>වේගවත් සෙවීම්</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>වේගවත් සෙවීම් සඳහා ලේඛනවල පෙළ තබා ගන්න</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>දැනටමත් කියවූ PDF සහ ලේඛනවල පෙළ ~/.cache/explorerqt/search හි තබා ගනී. සලකුණ ඉවත් කර යෙදීමෙන් මෙම හැඹිලිය මැකේ.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>උපරිම ප්‍රමාණය (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>තබා ගත් ලේඛන පෙළ දැන් මකයි.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>පරිගණකය අක්‍රිය විට සෙවූ ෆෝල්ඩර පසුබිමේ යාවත්කාලීන කරන්න</translation>
     </message>
 </context>
 <context>

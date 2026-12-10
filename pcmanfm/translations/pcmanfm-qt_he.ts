@@ -1764,6 +1764,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>תוכנת הארכוב “%1” אינה מותקנת.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>חיפוש בתיקייה זו ובתתי־התיקיות שלה</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>מחפש בתיקייה זו ובכל תתי־התיקיות שלה, לפי שם ולפי טקסט המסמכים.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1967,6 +1975,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>בית</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>מחפש… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>תוכן קובצי PDF לא נסרק: התקינו את poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2008,6 +2024,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>הצגה בח&amp;לון חדש</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>פתח &amp;מיקום קובץ</translation>
     </message>
 </context>
 <context>
@@ -3533,6 +3553,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Tamanho: calculando…</source>
         <translation>גודל: מחשב…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>תיקיה</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3910,6 +3934,34 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Apagar miniaturas</source>
         <translation>מחיקת תמונות ממוזערות</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>תיבת החיפוש מחפשת בתיקייה הנוכחית ובכל תתי־התיקיות שלה, לפי שם ולפי טקסט המסמכים.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>חיפושים מהירים יותר</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>שמירת טקסט המסמכים לחיפושים מהירים יותר</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>הטקסט של קובצי PDF ומסמכים שכבר נקראו נשמר ב־~/.cache/explorerqt/search. ביטול הסימון והחלה מוחקים מטמון זה.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>גודל מרבי (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>מוחק עכשיו את הטקסט השמור של המסמכים.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>עדכון ברקע של התיקיות שבהן חיפשת כשהמחשב אינו פעיל</translation>
     </message>
 </context>
 <context>

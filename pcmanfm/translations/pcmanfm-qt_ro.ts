@@ -1764,6 +1764,14 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Arhivatorul „%1” nu este instalat.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Caută în acest dosar și în subdosarele sale</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Caută în acest dosar și în toate subdosarele sale, după nume și după textul documentelor.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1970,6 +1978,14 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <source>Início</source>
         <translation>Acasă</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Se caută… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Conținutul PDF-urilor nu a fost căutat: instalați poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2012,6 +2028,10 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Afișează într-o fereastră no&amp;uă</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Deschidere &amp;locație fișier</translation>
     </message>
 </context>
 <context>
@@ -3525,6 +3545,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Tamanho: calculando…</source>
         <translation>Dimensiune: se calculează…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Folder</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3902,6 +3926,34 @@ Reordonați, adăugați intrări și subintrări cu propriile comenzi, exportaț
     <message>
         <source>Apagar miniaturas</source>
         <translation>Șterge miniaturile</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Caseta de căutare caută în dosarul curent și în toate subdosarele sale, după nume și după textul documentelor.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Căutări mai rapide</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Păstrează textul documentelor pentru căutări mai rapide</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Textul PDF-urilor și documentelor deja citite este păstrat în ~/.cache/explorerqt/search. Debifarea și aplicarea șterg acest cache.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Dimensiune maximă (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Șterge acum textul păstrat al documentelor.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Actualizează în fundal dosarele căutate când computerul este inactiv</translation>
     </message>
 </context>
 <context>

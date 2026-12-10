@@ -114,5 +114,17 @@
  [
   "PCManFM::ExplorerPortalPage",
   "O ExplorerQt vai pedir a senha de administrador na janela do sistema e apagar os arquivos do sistema do ExplorerQt que estão em /usr/share. A janela de senha vai mostrar o comando /usr/bin/sh com o texto \"# ExplorerQt: remover arquivos do portal\". O sistema mostra o comando, mas não prova quem o pediu: digite a senha só depois de clicar em Remover aqui, no ExplorerQt. A opção em si (portals.conf do usuário) não muda."
+ ],
+ [
+  "ExplorerFolderOptions",
+  "A caixa da barra filtra por nome apenas na pasta atual. Use Localizar Arquivos (Ctrl+F) para uma busca separada."
+ ],
+ [
+  "PCManFM::MainWindow",
+  "Filtrar arquivos nesta pasta"
+ ],
+ [
+  "PCManFM::MainWindow",
+  "Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado."
  ]
 ]

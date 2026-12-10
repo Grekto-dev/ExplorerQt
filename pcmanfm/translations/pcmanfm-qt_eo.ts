@@ -1739,6 +1739,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>La arĥivilo “%1” ne estas instalita.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Serĉi en ĉi tiu dosierujo kaj ĝiaj subdosierujoj</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Serĉas en ĉi tiu dosierujo kaj ĉiuj ĝiaj subdosierujoj, laŭ nomo kaj laŭ la teksto de dokumentoj.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1942,6 +1950,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>Hejmo</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Serĉado… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>La enhavo de PDF-oj ne estis serĉita: instalu poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1983,6 +1999,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Malfermi &amp;lokon de dosiero</translation>
     </message>
 </context>
 <context>
@@ -3495,6 +3515,10 @@ En terminalo: %1   Atendi finon: %2
         <source>Tamanho: calculando…</source>
         <translation>Grando: kalkulado…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Dosierujo</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3872,6 +3896,34 @@ Rearanĝi, aldoni erojn kaj subĉerojn per viaj propraj komandoj, eksporti kaj i
     <message>
         <source>Apagar miniaturas</source>
         <translation>Forigi bildetojn</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>La serĉujo serĉas en la nuna dosierujo kaj ĉiuj ĝiaj subdosierujoj, laŭ nomo kaj laŭ la teksto de dokumentoj.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Pli rapidaj serĉoj</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Konservi la tekston de dokumentoj por pli rapidaj serĉoj</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>La teksto de jam legitaj PDF-oj kaj dokumentoj estas konservata en ~/.cache/explorerqt/search. Malmarki kaj apliki forigas tiun kaŝmemoron.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Maksimuma grando (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Forigas nun la konservitan tekston de dokumentoj.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Ĝisdatigi serĉitajn dosierujojn fone kiam la komputilo estas neaktiva</translation>
     </message>
 </context>
 <context>

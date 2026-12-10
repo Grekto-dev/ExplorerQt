@@ -1747,6 +1747,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Níl an cartlannóir “%1” suiteáilte.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Cuardaigh an fillteán seo agus a fhofhillteáin</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Cuardaíonn sé an fillteán seo agus a fhofhillteáin go léir, de réir ainm agus de réir téacs na gcáipéisí.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1953,6 +1961,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>Baile</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Á chuardach… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Níor cuardaíodh ábhar na gcomhad PDF: suiteáil poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1995,6 +2011,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Oscail &amp;suíomh an chomhaid</translation>
     </message>
 </context>
 <context>
@@ -3507,6 +3527,10 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
         <source>Tamanho: calculando…</source>
         <translation>Méid: á ríomh…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Fillteán</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3884,6 +3908,34 @@ Athordaigh, cuir iontrálacha agus fo-iontrálacha le d’orduithe féin, easpó
     <message>
         <source>Apagar miniaturas</source>
         <translation>Scrios mionsamhlacha</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Cuardaíonn an bosca cuardaigh an fillteán reatha agus a fhofhillteáin go léir, de réir ainm agus de réir téacs na gcáipéisí.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Cuardaigh níos tapúla</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Coinnigh téacs na gcáipéisí le haghaidh cuardaigh níos tapúla</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Coinnítear téacs na gcomhad PDF agus na gcáipéisí atá léite cheana in ~/.cache/explorerqt/search. Scriostar an taisce seo má bhaintear an tic agus má chuirtear i bhfeidhm é.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Uasmhéid (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Scriosann sé téacs coinnithe na gcáipéisí anois.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Nuashonraigh fillteáin chuardaithe sa chúlra nuair atá an ríomhaire díomhaoin</translation>
     </message>
 </context>
 <context>

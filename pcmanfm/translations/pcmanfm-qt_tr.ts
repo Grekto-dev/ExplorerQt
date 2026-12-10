@@ -1765,6 +1765,14 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>“%1” arşivleyicisi yüklü değil.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Bu klasörde ve alt klasörlerinde ara</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Bu klasörde ve tüm alt klasörlerinde, ada ve belgelerin metnine göre arar.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1965,6 +1973,14 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <source>Início</source>
         <translation>Ana Sayfa</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Aranıyor… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>PDF içeriği aranmadı: poppler-utils paketini yükleyin</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2005,6 +2021,10 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Yeni Pen&amp;cerede Gönster</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Dosya &amp;konumunu aç</translation>
     </message>
 </context>
 <context>
@@ -3528,6 +3548,10 @@ Terminalde: %1   Bitmesini bekle: %2
         <source>Tamanho: calculando…</source>
         <translation>Boyut: hesaplanıyor…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Klasör</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3905,6 +3929,34 @@ Girdileri yeniden sıralayın, kendi komutlarınızla girdi ve alt girdi ekleyin
     <message>
         <source>Apagar miniaturas</source>
         <translation>Küçük resimleri sil</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Arama kutusu geçerli klasörde ve tüm alt klasörlerinde, ada ve belgelerin metnine göre arar.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Daha hızlı aramalar</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Daha hızlı aramalar için belgelerin metnini sakla</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Daha önce okunan PDF ve belgelerin metni ~/.cache/explorerqt/search içinde saklanır. İşareti kaldırıp uygulamak bu önbelleği siler.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>En büyük boyut (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Belgelerin saklanan metnini şimdi siler.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Bilgisayar boştayken aranan klasörleri arka planda güncelle</translation>
     </message>
 </context>
 <context>

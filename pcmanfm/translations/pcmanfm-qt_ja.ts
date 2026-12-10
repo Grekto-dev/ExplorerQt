@@ -1764,6 +1764,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>アーカイバー「%1」はインストールされていません。</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>このフォルダーとサブフォルダーを検索</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>このフォルダーとそのすべてのサブフォルダーを、名前とドキュメントのテキストで検索します。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1964,6 +1972,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>ホーム</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>検索しています… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>PDF の内容は検索されませんでした: poppler-utils をインストールしてください</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2004,6 +2020,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>新しいウィンドウで表示(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>ファイルの場所を開く(&amp;L)</translation>
     </message>
 </context>
 <context>
@@ -3527,6 +3547,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Tamanho: calculando…</source>
         <translation>サイズ: 計算中…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>フォルダー</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3904,6 +3928,34 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Apagar miniaturas</source>
         <translation>サムネイルを削除</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>検索ボックスは、現在のフォルダーとそのすべてのサブフォルダーを、名前とドキュメントのテキストで検索します。</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>検索の高速化</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>検索を速くするためにドキュメントのテキストを保存する</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>読み込み済みの PDF とドキュメントのテキストは ~/.cache/explorerqt/search に保存されます。チェックを外して適用すると、このキャッシュは削除されます。</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>最大サイズ (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>保存されたドキュメントのテキストを今すぐ削除します。</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>コンピューターがアイドル状態のときに、検索したフォルダーをバックグラウンドで更新する</translation>
     </message>
 </context>
 <context>

@@ -1760,6 +1760,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>未安装归档程序“%1”。</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>在此文件夹及其子文件夹中搜索</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>在此文件夹及其所有子文件夹中，按名称和文档文本进行搜索。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1960,6 +1968,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>主页</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>正在搜索… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>未搜索 PDF 的内容：请安装 poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2000,6 +2016,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>在新窗口中显示(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>打开文件位置(&amp;L)</translation>
     </message>
 </context>
 <context>
@@ -3522,6 +3542,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Tamanho: calculando…</source>
         <translation>大小：正在计算…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>文件夹</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3899,6 +3923,34 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Apagar miniaturas</source>
         <translation>删除缩略图</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>搜索框会在当前文件夹及其所有子文件夹中，按名称和文档文本进行搜索。</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>更快的搜索</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>保存文档文本以加快搜索</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>已读取的 PDF 和文档的文本保存在 ~/.cache/explorerqt/search 中。取消勾选并应用会删除此缓存。</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>最大大小(MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>立即删除已保存的文档文本。</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>计算机空闲时在后台更新搜索过的文件夹</translation>
     </message>
 </context>
 <context>

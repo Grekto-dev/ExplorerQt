@@ -1764,6 +1764,14 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Arkistointiohjelmaa ”%1” ei ole asennettu.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Hae tästä kansiosta ja sen alikansioista</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Hakee tästä kansiosta ja kaikista sen alikansioista nimen ja asiakirjojen tekstin perusteella.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1967,6 +1975,14 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
         <source>Início</source>
         <translation>Koti</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Haetaan… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>PDF-tiedostojen sisältöä ei haettu: asenna poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2008,6 +2024,10 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Näytä uu&amp;dessa ikkunassa</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Avaa tiedoston &amp;sijainti</translation>
     </message>
 </context>
 <context>
@@ -3531,6 +3551,10 @@ Päätteessä: %1   Odota valmistumista: %2
         <source>Tamanho: calculando…</source>
         <translation>Koko: lasketaan…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Kansio</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3908,6 +3932,34 @@ Järjestä uudelleen, lisää kohtia ja alikohtia omilla komennoillasi, vie ja t
     <message>
         <source>Apagar miniaturas</source>
         <translation>Poista pikkukuvat</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Hakukenttä hakee nykyisestä kansiosta ja kaikista sen alikansioista nimen ja asiakirjojen tekstin perusteella.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Nopeammat haut</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Säilytä asiakirjojen teksti nopeampia hakuja varten</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Jo luettujen PDF-tiedostojen ja asiakirjojen teksti säilytetään kansiossa ~/.cache/explorerqt/search. Valinnan poistaminen ja käyttöönotto poistaa tämän välimuistin.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Enimmäiskoko (Mt):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Poistaa asiakirjojen tallennetun tekstin nyt.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Päivitä haetut kansiot taustalla, kun tietokone on käyttämättä</translation>
     </message>
 </context>
 <context>

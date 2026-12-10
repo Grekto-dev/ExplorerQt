@@ -1762,6 +1762,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>압축 프로그램 “%1”이(가) 설치되어 있지 않습니다.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>이 폴더와 하위 폴더 검색</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>이 폴더와 모든 하위 폴더에서 이름과 문서의 텍스트로 검색합니다.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1962,6 +1970,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>홈</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>검색 중… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>PDF 내용은 검색되지 않았습니다: poppler-utils를 설치하세요</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2002,6 +2018,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>새 창에 표시하기(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>파일 위치 열기(&amp;L)</translation>
     </message>
 </context>
 <context>
@@ -3525,6 +3545,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Tamanho: calculando…</source>
         <translation>크기: 계산 중…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>폴더</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3902,6 +3926,34 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Apagar miniaturas</source>
         <translation>미리 보기 삭제</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>검색 상자는 현재 폴더와 모든 하위 폴더에서 이름과 문서의 텍스트로 검색합니다.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>더 빠른 검색</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>더 빠른 검색을 위해 문서의 텍스트 보관</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>이미 읽은 PDF와 문서의 텍스트는 ~/.cache/explorerqt/search에 보관됩니다. 선택을 해제하고 적용하면 이 캐시가 삭제됩니다.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>최대 크기(MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>보관된 문서 텍스트를 지금 삭제합니다.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>컴퓨터가 유휴 상태일 때 검색한 폴더를 백그라운드에서 업데이트</translation>
     </message>
 </context>
 <context>

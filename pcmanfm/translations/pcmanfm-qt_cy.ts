@@ -1737,6 +1737,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Nid yw’r archifydd “%1” wedi’i osod.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Chwilio'r ffolder hon a'i his-ffolderi</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Yn chwilio'r ffolder hon a'i holl is-ffolderi, yn ôl enw ac yn ôl testun dogfennau.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1949,6 +1957,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>Hafan</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Yn chwilio… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Ni chwiliwyd cynnwys PDFs: gosodwch poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1993,6 +2009,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Agor &amp;lleoliad y ffeil</translation>
     </message>
 </context>
 <context>
@@ -3505,6 +3525,10 @@ Yn y derfynell: %1   Aros am y diwedd: %2
         <source>Tamanho: calculando…</source>
         <translation>Maint: yn cyfrifo…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Ffolder</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3882,6 +3906,34 @@ Aildrefnu, ychwanegu cofnodion ac is-gofnodion gyda'ch gorchmynion eich hun, all
     <message>
         <source>Apagar miniaturas</source>
         <translation>Dileu mân-luniau</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Mae'r blwch chwilio yn chwilio'r ffolder gyfredol a'i holl is-ffolderi, yn ôl enw ac yn ôl testun dogfennau.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Chwiliadau cyflymach</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Cadw testun dogfennau ar gyfer chwiliadau cyflymach</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Cedwir testun PDFs a dogfennau sydd eisoes wedi'u darllen yn ~/.cache/explorerqt/search. Mae dad-dicio a gweithredu yn dileu'r storfa hon.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Maint mwyaf (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Yn dileu testun cadw'r dogfennau nawr.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Diweddaru'r ffolderi a chwiliwyd yn y cefndir pan fydd y cyfrifiadur yn segur</translation>
     </message>
 </context>
 <context>

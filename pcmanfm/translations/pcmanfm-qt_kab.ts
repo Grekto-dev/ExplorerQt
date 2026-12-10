@@ -1749,6 +1749,10 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
         <source>Abrir no &amp;Terminal</source>
         <translation>Ldi deg tdiwen&amp;t</translation>
     </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Ldi &amp;adig n ufaylu</translation>
+    </message>
 </context>
 <context>
     <name>PreferencesDialog</name>
@@ -2960,6 +2964,10 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Type</source>
         <translation>Anaw</translation>
+    </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Akaram</translation>
     </message>
 </context>
 <context>

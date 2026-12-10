@@ -1755,6 +1755,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Arhivētājs “%1” nav instalēts.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Meklēt šajā mapē un tās apakšmapēs</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Meklē šajā mapē un visās tās apakšmapēs pēc nosaukuma un dokumentu teksta.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1961,6 +1969,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>Sākums</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Meklē… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>PDF saturs netika pārmeklēts: instalējiet poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2003,6 +2019,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Atvērt faila &amp;atrašanās vietu</translation>
     </message>
 </context>
 <context>
@@ -3516,6 +3536,10 @@ Terminālī: %1   Gaidīt beigas: %2
         <source>Tamanho: calculando…</source>
         <translation>Izmērs: aprēķina…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Mape</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3893,6 +3917,34 @@ Pārkārtojiet, pievienojiet ierakstus un apakšierakstus ar savām komandām, e
     <message>
         <source>Apagar miniaturas</source>
         <translation>Dzēst sīktēlus</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Meklēšanas lodziņš meklē pašreizējā mapē un visās tās apakšmapēs pēc nosaukuma un dokumentu teksta.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Ātrāka meklēšana</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Saglabāt dokumentu tekstu ātrākai meklēšanai</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Jau nolasīto PDF un dokumentu teksts tiek glabāts ~/.cache/explorerqt/search. Noņemot atzīmi un lietojot, šī kešatmiņa tiek izdzēsta.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Maksimālais izmērs (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Tūlīt izdzēš saglabāto dokumentu tekstu.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Atjaunināt meklētās mapes fonā, kad dators ir dīkstāvē</translation>
     </message>
 </context>
 <context>

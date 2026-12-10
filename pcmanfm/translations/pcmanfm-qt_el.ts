@@ -1766,6 +1766,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Το πρόγραμμα αρχειοθέτησης «%1» δεν είναι εγκατεστημένο.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Αναζήτηση σε αυτόν τον φάκελο και στους υποφακέλους του</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Ψάχνει σε αυτόν τον φάκελο και σε όλους τους υποφακέλους του, με βάση το όνομα και το κείμενο των εγγράφων.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1969,6 +1977,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>Αρχική</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Αναζήτηση… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Το περιεχόμενο των PDF δεν αναζητήθηκε: εγκαταστήστε το poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2010,6 +2026,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Εμφάνιση σε νέο &amp;παράθυρο</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Άνοιγμα &amp;θέσης αρχείου</translation>
     </message>
 </context>
 <context>
@@ -3532,6 +3552,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Tamanho: calculando…</source>
         <translation>Μέγεθος: υπολογισμός…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Φάκελος</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3909,6 +3933,34 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Apagar miniaturas</source>
         <translation>Διαγραφή μικρογραφιών</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Το πλαίσιο αναζήτησης ψάχνει στον τρέχοντα φάκελο και σε όλους τους υποφακέλους του, με βάση το όνομα και το κείμενο των εγγράφων.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Ταχύτερες αναζητήσεις</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Διατήρηση του κειμένου των εγγράφων για ταχύτερες αναζητήσεις</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Το κείμενο των PDF και των εγγράφων που έχουν ήδη διαβαστεί διατηρείται στο ~/.cache/explorerqt/search. Η αποεπιλογή και η εφαρμογή διαγράφει αυτή την κρυφή μνήμη.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Μέγιστο μέγεθος (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Διαγράφει τώρα το αποθηκευμένο κείμενο των εγγράφων.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Ενημέρωση των φακέλων αναζήτησης στο παρασκήνιο όταν ο υπολογιστής είναι αδρανής</translation>
     </message>
 </context>
 <context>

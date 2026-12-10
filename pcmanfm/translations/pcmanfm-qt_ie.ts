@@ -1868,6 +1868,10 @@ They might be useful if those folders are created again.</source>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Aperter &amp;loc del file</translation>
+    </message>
 </context>
 <context>
     <name>PreferencesDialog</name>

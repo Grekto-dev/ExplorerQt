@@ -1765,6 +1765,14 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>L'arxivador «%1» no està instal·lat.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Cerca en aquesta carpeta i a les subcarpetes</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Cerca en aquesta carpeta i a totes les subcarpetes, pel nom i pel text dels documents.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1968,6 +1976,14 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
         <source>Início</source>
         <translation>Inici</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>S'està cercant… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>No s'ha cercat al contingut dels PDF: instal·leu poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2010,6 +2026,10 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Mostra a la &amp;finestra nova</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Obre la &amp;ubicació del fitxer</translation>
     </message>
 </context>
 <context>
@@ -3534,6 +3554,10 @@ Al terminal: %1   Espera el final: %2
         <source>Tamanho: calculando…</source>
         <translation>Mida: calculant…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Carpeta</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3911,6 +3935,34 @@ Reordena, afegeix entrades i subentrades amb les teves pròpies ordres, exporta 
     <message>
         <source>Apagar miniaturas</source>
         <translation>Suprimeix les miniatures</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>El quadre de cerca cerca a la carpeta actual i a totes les subcarpetes, pel nom i pel text dels documents.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Cerques més ràpides</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Desa el text dels documents per a cerques més ràpides</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>El text dels PDF i documents ja llegits es desa a ~/.cache/explorerqt/search. En desmarcar i aplicar, s'esborra aquesta memòria cau.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Mida màxima (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Esborra ara el text desat dels documents.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Actualitza en segon pla les carpetes cercades quan l'ordinador estigui inactiu</translation>
     </message>
 </context>
 <context>

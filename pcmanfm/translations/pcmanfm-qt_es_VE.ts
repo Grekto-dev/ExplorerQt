@@ -1737,6 +1737,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>El archivador “%1” no está instalado.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Buscar en esta carpeta y sus subcarpetas</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Busca en esta carpeta y en todas sus subcarpetas, por nombre y por el texto de los documentos.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1940,6 +1948,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>Inicio</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Buscando… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>No se buscó en el contenido de los PDF: instale poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1981,6 +1997,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Abrir &amp;ubicación del archivo</translation>
     </message>
 </context>
 <context>
@@ -3493,6 +3513,10 @@ En terminal: %1   Esperar al final: %2
         <source>Tamanho: calculando…</source>
         <translation>Tamaño: calculando…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Carpeta</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3870,6 +3894,34 @@ Reordene, añada entradas y subentradas con sus propios comandos, exporte e impo
     <message>
         <source>Apagar miniaturas</source>
         <translation>Eliminar miniaturas</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>El cuadro de búsqueda busca en la carpeta actual y en todas sus subcarpetas, por nombre y por el texto de los documentos.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Búsquedas más rápidas</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Guardar el texto de los documentos para búsquedas más rápidas</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>El texto de los PDF y documentos ya leídos se guarda en ~/.cache/explorerqt/search. Al desmarcar y aplicar, se elimina esa caché.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Tamaño máximo (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Elimina ahora el texto guardado de los documentos.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Actualizar en segundo plano las carpetas buscadas cuando el equipo esté inactivo</translation>
     </message>
 </context>
 <context>

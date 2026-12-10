@@ -1765,6 +1765,14 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Pengarsip “%1” tidak terinstal.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Cari di folder ini dan subfoldernya</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Mencari di folder ini dan semua subfoldernya, berdasarkan nama dan teks dokumen.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1965,6 +1973,14 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <source>Início</source>
         <translation>Beranda</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Mencari… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Isi PDF tidak dicari: pasang poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2005,6 +2021,10 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Tampilkan di Jendela Baru</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Buka &amp;lokasi berkas</translation>
     </message>
 </context>
 <context>
@@ -3528,6 +3548,10 @@ Di terminal: %1   Tunggu hingga selesai: %2
         <source>Tamanho: calculando…</source>
         <translation>Ukuran: menghitung…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Folder</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3905,6 +3929,34 @@ Urutkan ulang, tambahkan entri dan subentri dengan perintah Anda sendiri, ekspor
     <message>
         <source>Apagar miniaturas</source>
         <translation>Hapus gambar mini</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Kotak pencarian mencari di folder saat ini dan semua subfoldernya, berdasarkan nama dan teks dokumen.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Pencarian lebih cepat</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Simpan teks dokumen untuk pencarian lebih cepat</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Teks PDF dan dokumen yang sudah dibaca disimpan di ~/.cache/explorerqt/search. Menghapus centang dan menerapkan akan menghapus cache ini.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Ukuran maksimum (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Hapus sekarang teks dokumen yang disimpan.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Perbarui folder yang dicari di latar belakang saat komputer menganggur</translation>
     </message>
 </context>
 <context>

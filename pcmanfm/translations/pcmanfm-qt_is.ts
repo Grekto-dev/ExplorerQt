@@ -1747,6 +1747,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Safnforritið „%1“ er ekki uppsett.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Leita í þessari möppu og undirmöppum hennar</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Leitar í þessari möppu og öllum undirmöppum hennar, eftir nafni og texta skjala.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1950,6 +1958,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>Heim</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Leitar… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Ekki var leitað í innihaldi PDF-skjala: settu upp poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -1991,6 +2007,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Opna &amp;staðsetningu skráar</translation>
     </message>
 </context>
 <context>
@@ -3503,6 +3523,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Tamanho: calculando…</source>
         <translation>Stærð: reiknar…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Mappa</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3880,6 +3904,34 @@ Endurraða, bæta við færslum og undirfærslum með eigin skipunum, flytja út
     <message>
         <source>Apagar miniaturas</source>
         <translation>Eyða smámyndum</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Leitarreiturinn leitar í núverandi möppu og öllum undirmöppum hennar, eftir nafni og texta skjala.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Hraðari leit</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Geyma texta skjala fyrir hraðari leit</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Texti PDF-skjala og skjala sem þegar hafa verið lesin er geymdur í ~/.cache/explorerqt/search. Ef hakið er fjarlægt og breytingum beitt er þessu skyndiminni eytt.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Hámarksstærð (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Eyðir núna geymdum texta skjala.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Uppfæra leitaðar möppur í bakgrunni þegar tölvan er aðgerðalaus</translation>
     </message>
 </context>
 <context>

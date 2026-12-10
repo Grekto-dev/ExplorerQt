@@ -1764,6 +1764,14 @@ De kan være nyttige hvis mapperne bliver oprettet igen.</translation>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Arkiveringsprogrammet “%1” er ikke installeret.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Søg i denne mappe og dens undermapper</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Søger i denne mappe og alle dens undermapper, efter navn og efter dokumenternes tekst.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1967,6 +1975,14 @@ De kan være nyttige hvis mapperne bliver oprettet igen.</translation>
         <source>Início</source>
         <translation>Startside</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Søger… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Indholdet af PDF'er blev ikke gennemsøgt: installer poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2008,6 +2024,10 @@ De kan være nyttige hvis mapperne bliver oprettet igen.</translation>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Vis i Nyt Vin&amp;due</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Åbn fil&amp;placering</translation>
     </message>
 </context>
 <context>
@@ -3534,6 +3554,10 @@ I terminal: %1   Vent på afslutning: %2
         <source>Tamanho: calculando…</source>
         <translation>Størrelse: beregner…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Mappe</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3911,6 +3935,34 @@ Omarranger, tilføj poster og underposter med dine egne kommandoer, eksporter og
     <message>
         <source>Apagar miniaturas</source>
         <translation>Slet miniaturer</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Søgefeltet søger i den aktuelle mappe og alle dens undermapper, efter navn og efter dokumenternes tekst.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Hurtigere søgninger</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Gem dokumenternes tekst for hurtigere søgninger</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Teksten fra allerede læste PDF'er og dokumenter gemmes i ~/.cache/explorerqt/search. Fjern markeringen og anvend for at slette denne cache.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Maksimal størrelse (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Sletter den gemte tekst fra dokumenter nu.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Opdater søgte mapper i baggrunden, når computeren er inaktiv</translation>
     </message>
 </context>
 <context>

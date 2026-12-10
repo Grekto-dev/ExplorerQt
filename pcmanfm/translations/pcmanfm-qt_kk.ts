@@ -1764,6 +1764,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>«%1» мұрағаттаушысы орнатылмаған.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Осы қалта мен оның ішкі қалталарынан іздеу</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Осы қалта мен оның барлық ішкі қалталарынан атау және құжаттар мәтіні бойынша іздейді.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1967,6 +1975,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>Басты бет</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Ізделуде… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>PDF мазмұны ізделмеді: poppler-utils орнатыңыз</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2008,6 +2024,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Жаңа тере&amp;зеде көрсету</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Файл &amp;орнын ашу</translation>
     </message>
 </context>
 <context>
@@ -3531,6 +3551,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Tamanho: calculando…</source>
         <translation>Өлшемі: есептелуде…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Қалта</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3908,6 +3932,34 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Apagar miniaturas</source>
         <translation>Нобайларды жою</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Іздеу өрісі ағымдағы қалта мен оның барлық ішкі қалталарынан атау және құжаттар мәтіні бойынша іздейді.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Жылдамырақ іздеу</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Жылдамырақ іздеу үшін құжаттар мәтінін сақтау</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Бұрын оқылған PDF және құжаттар мәтіні ~/.cache/explorerqt/search ішінде сақталады. Белгіні алып, қолданғанда бұл кэш өшіріледі.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Ең үлкен өлшем (МБ):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Құжаттардың сақталған мәтінін қазір өшіреді.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Компьютер бос тұрғанда ізделген қалталарды фонда жаңарту</translation>
     </message>
 </context>
 <context>

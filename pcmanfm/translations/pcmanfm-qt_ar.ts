@@ -1762,6 +1762,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>أداة الأرشفة “%1” غير مثبتة.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>البحث في هذا المجلد ومجلداته الفرعية</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>يبحث في هذا المجلد وكل مجلداته الفرعية، بالاسم وبنص المستندات.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1977,6 +1985,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>الرئيسية</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>جارٍ البحث… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>لم يتم البحث في محتوى ملفات PDF: ثبّت poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2022,6 +2038,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>عرض في نافذة جديدة</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>فتح &amp;موقع الملف</translation>
     </message>
 </context>
 <context>
@@ -3543,6 +3563,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Tamanho: calculando…</source>
         <translation>الحجم: جارٍ الحساب…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>مجلد</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3920,6 +3944,34 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Apagar miniaturas</source>
         <translation>حذف الصور المصغّرة</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>يبحث مربع البحث في المجلد الحالي وكل مجلداته الفرعية، بالاسم وبنص المستندات.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>عمليات بحث أسرع</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>الاحتفاظ بنص المستندات لعمليات بحث أسرع</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>يُحفظ نص ملفات PDF والمستندات التي سبقت قراءتها في ~/.cache/explorerqt/search. إلغاء التحديد ثم التطبيق يحذف ذاكرة التخزين المؤقت هذه.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>الحجم الأقصى (ميغابايت):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>يحذف الآن نص المستندات المحفوظ.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>تحديث المجلدات التي تم البحث فيها في الخلفية عندما يكون الكمبيوتر خاملاً</translation>
     </message>
 </context>
 <context>

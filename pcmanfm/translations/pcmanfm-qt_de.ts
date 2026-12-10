@@ -1766,6 +1766,14 @@ Sie könnten nützlich sein, wenn diese Ordner erneut erstellt werden.</translat
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Das Archivprogramm „%1“ ist nicht installiert.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Diesen Ordner und seine Unterordner durchsuchen</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Durchsucht diesen Ordner und alle Unterordner, nach Namen und nach dem Text von Dokumenten.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1969,6 +1977,14 @@ Sie könnten nützlich sein, wenn diese Ordner erneut erstellt werden.</translat
         <source>Início</source>
         <translation>Start</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Suche läuft… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Inhalt von PDFs nicht durchsucht: poppler-utils installieren</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2010,6 +2026,10 @@ Sie könnten nützlich sein, wenn diese Ordner erneut erstellt werden.</translat
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>In neuem &amp;Fenster anzeigen</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Datei&amp;speicherort öffnen</translation>
     </message>
 </context>
 <context>
@@ -3535,6 +3555,10 @@ Im Terminal: %1   Auf Beendigung warten: %2
         <source>Tamanho: calculando…</source>
         <translation>Größe: wird berechnet…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Ordner</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3912,6 +3936,34 @@ Einträge und Untereinträge mit eigenen Befehlen neu anordnen und hinzufügen, 
     <message>
         <source>Apagar miniaturas</source>
         <translation>Miniaturansichten löschen</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Das Suchfeld durchsucht den aktuellen Ordner und alle Unterordner, nach Namen und nach dem Text von Dokumenten.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Schnellere Suche</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Text von Dokumenten für schnellere Suchen speichern</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Der Text bereits gelesener PDFs und Dokumente wird in ~/.cache/explorerqt/search gespeichert. Deaktivieren und Übernehmen löscht diesen Cache.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Maximale Größe (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Löscht jetzt den gespeicherten Text der Dokumente.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Durchsuchte Ordner im Hintergrund aktualisieren, wenn der Computer im Leerlauf ist</translation>
     </message>
 </context>
 <context>

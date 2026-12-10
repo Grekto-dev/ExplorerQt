@@ -1764,6 +1764,14 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Arhiver „%1” nije instaliran.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Pretraži ovu mapu i njezine podmape</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Pretražuje ovu mapu i sve njezine podmape, po nazivu i po tekstu dokumenata.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1970,6 +1978,14 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
         <source>Início</source>
         <translation>Početna</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Pretraživanje… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Sadržaj PDF-ova nije pretražen: instalirajte poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2012,6 +2028,10 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Prikaži u novom pro&amp;zoru</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Otvori &amp;lokaciju datoteke</translation>
     </message>
 </context>
 <context>
@@ -3535,6 +3555,10 @@ U terminalu: %1   Čekaj završetak: %2
         <source>Tamanho: calculando…</source>
         <translation>Veličina: izračunavanje…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Mapa</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3912,6 +3936,34 @@ Promijenite redoslijed, dodajte unose i podunose s vlastitim naredbama, izvezite
     <message>
         <source>Apagar miniaturas</source>
         <translation>Izbriši sličice</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Okvir za pretraživanje pretražuje trenutačnu mapu i sve njezine podmape, po nazivu i po tekstu dokumenata.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Brže pretraživanje</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Zadrži tekst dokumenata za brže pretraživanje</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Tekst već pročitanih PDF-ova i dokumenata čuva se u ~/.cache/explorerqt/search. Poništavanje odabira i primjena briše tu predmemoriju.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Najveća veličina (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Odmah briše spremljeni tekst dokumenata.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Ažuriraj pretražene mape u pozadini kad je računalo neaktivno</translation>
     </message>
 </context>
 <context>

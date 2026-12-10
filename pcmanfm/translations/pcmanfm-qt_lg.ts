@@ -2746,6 +2746,10 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
         <source>Type</source>
         <translation>Ekika</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Ffoolodo</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>

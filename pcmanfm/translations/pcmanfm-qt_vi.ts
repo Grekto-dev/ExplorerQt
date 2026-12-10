@@ -1764,6 +1764,14 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Trình lưu trữ “%1” chưa được cài đặt.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Tìm trong thư mục này và các thư mục con</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Tìm trong thư mục này và mọi thư mục con, theo tên và theo văn bản của tài liệu.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1964,6 +1972,14 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <source>Início</source>
         <translation>Trang chủ</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Đang tìm… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Không tìm trong nội dung PDF: hãy cài poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2004,6 +2020,10 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Mở trong cửa sổ mới</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Mở &amp;vị trí tệp</translation>
     </message>
 </context>
 <context>
@@ -3527,6 +3547,10 @@ Trong terminal: %1   Đợi kết thúc: %2
         <source>Tamanho: calculando…</source>
         <translation>Kích thước: đang tính…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Thư mục</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3904,6 +3928,34 @@ Sắp xếp lại, thêm mục và mục con với lệnh của riêng bạn, xu
     <message>
         <source>Apagar miniaturas</source>
         <translation>Xóa ảnh thu nhỏ</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Hộp tìm kiếm tìm trong thư mục hiện tại và mọi thư mục con, theo tên và theo văn bản của tài liệu.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Tìm kiếm nhanh hơn</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Giữ văn bản của tài liệu để tìm kiếm nhanh hơn</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Văn bản của các tệp PDF và tài liệu đã đọc được giữ trong ~/.cache/explorerqt/search. Bỏ chọn và áp dụng sẽ xóa bộ nhớ đệm này.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Kích thước tối đa (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Xóa ngay văn bản đã giữ của tài liệu.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Cập nhật các thư mục đã tìm trong nền khi máy tính không hoạt động</translation>
     </message>
 </context>
 <context>

@@ -1765,6 +1765,14 @@ Ak ich odstránite, nebudú sa dať použiť pri znovuvytvorení priečinkov.</t
         <source>O arquivador “%1” não está instalado.</source>
         <translation>Archivátor „%1“ nie je nainštalovaný.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>Hľadať v tomto priečinku a jeho podpriečinkoch</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Hľadá v tomto priečinku a všetkých jeho podpriečinkoch podľa názvu aj textu dokumentov.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1971,6 +1979,14 @@ Ak ich odstránite, nebudú sa dať použiť pri znovuvytvorení priečinkov.</t
         <source>Início</source>
         <translation>Domov</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>Vyhľadáva sa… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>Obsah súborov PDF sa neprehľadal: nainštalujte poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2013,6 +2029,10 @@ Ak ich odstránite, nebudú sa dať použiť pri znovuvytvorení priečinkov.</t
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Zobraziť v novom okne</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>Otvoriť &amp;umiestnenie súboru</translation>
     </message>
 </context>
 <context>
@@ -3535,6 +3555,10 @@ V termináli: %1   Čakať na dokončenie: %2
         <source>Tamanho: calculando…</source>
         <translation>Veľkosť: počíta sa…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>Priečinok</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3912,6 +3936,34 @@ Zmeňte poradie, pridajte položky a podpoložky s vlastnými príkazmi, exportu
     <message>
         <source>Apagar miniaturas</source>
         <translation>Odstrániť miniatúry</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>Pole vyhľadávania prehľadáva aktuálny priečinok a všetky jeho podpriečinky podľa názvu aj textu dokumentov.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>Rýchlejšie vyhľadávanie</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>Uchovávať text dokumentov pre rýchlejšie vyhľadávanie</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>Text už prečítaných PDF a dokumentov sa uchováva v ~/.cache/explorerqt/search. Zrušením začiarknutia a použitím sa táto vyrovnávacia pamäť odstráni.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>Maximálna veľkosť (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>Teraz odstráni uložený text dokumentov.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>Aktualizovať prehľadávané priečinky na pozadí, keď je počítač nečinný</translation>
     </message>
 </context>
 <context>

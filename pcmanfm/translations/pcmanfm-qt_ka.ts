@@ -1764,6 +1764,14 @@ They might be useful if those folders are created again.</source>
         <source>O arquivador “%1” não está instalado.</source>
         <translation>არქივატორი „%1“ დაინსტალირებული არ არის.</translation>
     </message>
+    <message>
+        <source>Pesquisar nesta pasta e nas subpastas</source>
+        <translation>ძიება ამ საქაღალდესა და მის ქვესაქაღალდეებში</translation>
+    </message>
+    <message>
+        <source>Pesquisa nesta pasta e em todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>ეძებს ამ საქაღალდესა და მის ყველა ქვესაქაღალდეში, სახელითა და დოკუმენტების ტექსტით.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::PreferencesDialog</name>
@@ -1967,6 +1975,14 @@ They might be useful if those folders are created again.</source>
         <source>Início</source>
         <translation>მთავარი</translation>
     </message>
+    <message>
+        <source>Pesquisando… %1</source>
+        <translation>მიმდინარეობს ძიება… %1</translation>
+    </message>
+    <message>
+        <source>Conteúdo de PDFs não pesquisado: instale poppler-utils</source>
+        <translation>PDF-ების შიგთავსი არ მოიძებნა: დააინსტალირეთ poppler-utils</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::View</name>
@@ -2008,6 +2024,10 @@ They might be useful if those folders are created again.</source>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>ჩვენება ახალ &amp;ფანჯარაში</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local do arquivo</source>
+        <translation>ფაილის &amp;მდებარეობის გახსნა</translation>
     </message>
 </context>
 <context>
@@ -3531,6 +3551,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Tamanho: calculando…</source>
         <translation>ზომა: გამოთვლა…</translation>
     </message>
+    <message>
+        <source>Pasta</source>
+        <translation>საქაღალდე</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerDialogSkin</name>
@@ -3908,6 +3932,34 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Apagar miniaturas</source>
         <translation>მინიატურების წაშლა</translation>
+    </message>
+    <message>
+        <source>A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.</source>
+        <translation>საძიებო ველი ეძებს მიმდინარე საქაღალდესა და მის ყველა ქვესაქაღალდეში, სახელითა და დოკუმენტების ტექსტით.</translation>
+    </message>
+    <message>
+        <source>Pesquisas mais rápidas</source>
+        <translation>უფრო სწრაფი ძიება</translation>
+    </message>
+    <message>
+        <source>Guardar o texto dos documentos para pesquisas mais rápidas</source>
+        <translation>დოკუმენტების ტექსტის შენახვა უფრო სწრაფი ძიებისთვის</translation>
+    </message>
+    <message>
+        <source>O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado.</source>
+        <translation>უკვე წაკითხული PDF-ებისა და დოკუმენტების ტექსტი ინახება ~/.cache/explorerqt/search-ში. მონიშვნის მოხსნა და გამოყენება ამ ქეშს წაშლის.</translation>
+    </message>
+    <message>
+        <source>Tamanho máximo (MB):</source>
+        <translation>მაქსიმალური ზომა (MB):</translation>
+    </message>
+    <message>
+        <source>Apaga agora o texto guardado dos documentos.</source>
+        <translation>ახლავე შლის დოკუმენტების შენახულ ტექსტს.</translation>
+    </message>
+    <message>
+        <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
+        <translation>მოძიებული საქაღალდეების ფონურად განახლება, როცა კომპიუტერი უქმადაა</translation>
     </message>
 </context>
 <context>
