@@ -311,6 +311,18 @@ private Q_SLOTS:
         const bool plate = qEnvironmentVariableIntValue("P12_BAND_BENCH") != 2;
         auto* sm = new ExplorerPlateSelectionModel(&list, &model);
         if(plate) list.setSelectionModel(sm);
+        // what View::routePointer does for the band: the model learns the press and every move before QListView sees them
+        struct BandFeed : QObject {
+            ExplorerPlateSelectionModel* m;
+            explicit BandFeed(ExplorerPlateSelectionModel* model) : m(model) {}
+            bool eventFilter(QObject*, QEvent* e) override {
+                if(e->type() == QEvent::MouseButtonPress) m->beginBand(static_cast<QMouseEvent*>(e)->position().toPoint(), false);
+                else if(e->type() == QEvent::MouseMove) m->moveBand(static_cast<QMouseEvent*>(e)->position().toPoint());
+                else if(e->type() == QEvent::MouseButtonRelease) m->endBand();
+                return false;
+            }
+        } feed(sm);
+        if(plate) list.viewport()->installEventFilter(&feed);
         list.resize(1100, 700);
         list.show();
         QVERIFY(QTest::qWaitForWindowExposed(&list));
@@ -319,7 +331,7 @@ private Q_SLOTS:
         for(int rep = 0; rep < 5; ++rep) {
             const double t0 = cpu();
             QTest::mousePress(list.viewport(), Qt::LeftButton, {}, QPoint(2, 2));
-            for(int i = 1; i <= 50; ++i) QTest::mouseMove(list.viewport(), QPoint(2 + i * 21, 2 + i * 13));
+            for(int i = 1; i <= 50; ++i) QTest::mouseMove(list.viewport(), QPoint(2 + i * 21, 2 + i * 13), 0);
             QTest::mouseRelease(list.viewport(), Qt::LeftButton, {}, QPoint(1052, 652));
             best = std::min(best, (cpu() - t0) / 50);
         }
