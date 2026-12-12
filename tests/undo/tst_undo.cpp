@@ -35,6 +35,9 @@
 #include <QItemSelectionModel>
 #include <QToolButton>
 #include <memory>
+#include <QContextMenuEvent>
+#include <algorithm>
+#include <ctime>
 
 using namespace Qt::StringLiterals;
 
@@ -69,6 +72,21 @@ struct DeclineBoxes {
             }
         });
         t.start();
+    }
+};
+
+double cpuMs(clockid_t c) { timespec t; clock_gettime(c, &t); return t.tv_sec * 1e3 + t.tv_nsec / 1e6; }
+double median(QList<double> v) { std::sort(v.begin(), v.end()); return v.isEmpty() ? 0 : v.at(v.size() / 2); }
+
+// Thread CPU from the right click until the popup menu is shown (the menu is closed right away).
+struct MenuTimer : QObject {
+    double start = 0, shown = -1;
+    bool eventFilter(QObject* o, QEvent* e) override {
+        if(e->type() == QEvent::Show && shown < 0) if(auto* m = qobject_cast<QMenu*>(o); m && (!m->parentWidget() || !m->parentWidget()->inherits("QMenu"))) {
+            shown = cpuMs(CLOCK_THREAD_CPUTIME_ID) - start;
+            QTimer::singleShot(0, m, [m] { m->close(); });
+        }
+        return false;
     }
 };
 
@@ -354,6 +372,72 @@ private Q_SLOTS:
         QVERIFY(!exists(A + u"/b.txt"_s));
         QTest::keyClick(view, Qt::Key_Y, Qt::ControlModifier);
         QTRY_VERIFY(exists(A + u"/b.txt"_s));
+        w->close();
+    }
+
+    // UNDO_BENCH=1 only (run under taskset -c 0): process CPU of copying 1000 files with and without the recording, CPU of one recordRename,
+    // and thread CPU from a right click on the background to the visible menu with an empty history and with an undo row.
+    void benchRecordingCost() {
+        if(qEnvironmentVariableIntValue("UNDO_BENCH") != 1) QSKIP("bench: UNDO_BENCH=1");
+        QStringList src;
+        for(int i = 0; i < 1000; ++i) { const QString p = A + u"/f%1.txt"_s.arg(i); QVERIFY(put(p, "x")); src << p; }
+        Fm::FilePathList list;
+        for(const QString& p : src) list.push_back(fp(p));
+        QList<double> with, without;
+        for(int rep = 0; rep < 6; ++rep) {
+            const bool record = rep % 2 == 0;
+            const QString dest = root_->path() + u"/copy%1"_s.arg(rep);
+            QVERIFY(QDir().mkpath(dest));
+            const double t0 = cpuMs(CLOCK_PROCESS_CPUTIME_ID);
+            bool done = false;
+            auto* op = Fm::FileOperation::copyFiles(list, fp(dest));
+            QObject::connect(op, &Fm::FileOperation::finished, [&done] { done = true; });
+            if(record) ExplorerUndo::watch(op, list, fp(dest));
+            QTRY_VERIFY_WITH_TIMEOUT(done, 60000);
+            QTest::qWait(50);
+            (record ? with : without) << cpuMs(CLOCK_PROCESS_CPUTIME_ID) - t0;
+        }
+        const double t1 = cpuMs(CLOCK_THREAD_CPUTIME_ID);
+        for(int i = 0; i < 1000; ++i) ExplorerUndo::recordRename(fp(src.at(i) + u".old"_s), fp(src.at(i)));
+        ExplorerUndo::flushPendingForTests();
+        const double perRename = (cpuMs(CLOCK_THREAD_CPUTIME_ID) - t1) / 1000.0;
+        qInfo("BENCH copy 1000 files CPU ms: with recording %s (median %.1f), without %s (median %.1f); recordRename %.4f ms/item",
+              qPrintable(QString::number(with[0]) + u","_s + QString::number(with[1]) + u","_s + QString::number(with[2])), median(with),
+              qPrintable(QString::number(without[0]) + u","_s + QString::number(without[1]) + u","_s + QString::number(without[2])), median(without), perRename);
+        // context menu
+        ExplorerUndo::clear();
+        std::unique_ptr<PCManFM::MainWindow> w(new PCManFM::MainWindow(fp(B)));
+        w->resize(1000, 640); w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        QTRY_VERIFY_WITH_TIMEOUT(w->currentPage()->folderView()->folderInfo(), 5000);
+        auto* fv = w->currentPage()->folderView();
+        auto* view = fv->childView();
+        MenuTimer timer;
+        qApp->installEventFilter(&timer);
+        const auto open = [&]() -> double {
+            view->clearSelection();
+            const QPoint pos = view->viewport()->mapTo(fv, QPoint(view->viewport()->width() - 6, view->viewport()->height() - 6));
+            QContextMenuEvent ev(QContextMenuEvent::Mouse, pos, fv->mapToGlobal(pos));
+            timer.shown = -1; timer.start = cpuMs(CLOCK_THREAD_CPUTIME_ID);
+            QApplication::sendEvent(fv, &ev);
+            QTest::qWait(20);
+            return timer.shown;
+        };
+        open(); open();   // warm-up (lazy icons, styles)
+        QList<double> empty, rows;
+        QVERIFY(put(B + u"/r.txt"_s, "r"));
+        for(int rep = 0; rep < 16; ++rep) {
+            const bool withRow = rep % 2 == 1;
+            ExplorerUndo::clear();
+            if(withRow) { QVERIFY(QFile::rename(B + u"/r.txt"_s, B + u"/s.txt"_s)); ExplorerUndo::recordRename(fp(B + u"/r.txt"_s), fp(B + u"/s.txt"_s)); ExplorerUndo::flushPendingForTests(); QVERIFY(ExplorerUndo::canUndo(B)); }
+            const double ms = open();
+            QVERIFY(ms >= 0);
+            (withRow ? rows : empty) << ms;
+            if(withRow) QVERIFY(QFile::rename(B + u"/s.txt"_s, B + u"/r.txt"_s));
+        }
+        qApp->removeEventFilter(&timer);
+        qInfo("BENCH background menu, thread CPU ms to Show: empty history median %.2f (min %.2f), with the undo row median %.2f (min %.2f)",
+              median(empty), *std::min_element(empty.begin(), empty.end()), median(rows), *std::min_element(rows.begin(), rows.end()));
         w->close();
     }
 
