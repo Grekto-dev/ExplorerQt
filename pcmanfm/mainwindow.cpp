@@ -2052,6 +2052,7 @@ void MainWindow::updateUIForCurrentPage(bool setFocus) {
         ui.actionGoForward->setEnabled(tabPage->canForward());
 
         ui.actionOpenAsAdmin->setEnabled(tabPage->path() && tabPage->path().isNative());
+        ui.actionOpenTerminal->setEnabled(tabPage->path() && tabPage->path().isNative());   // p13: no local folder (Recycle Bin, This PC...): off
 
         updateViewMenuForCurrentPage();
         updateStatusBarForCurrentPage();
@@ -2139,6 +2140,7 @@ void MainWindow::onTabPageTitleChanged() {
                 // the enabled state of some actions should be updated here
                 bool isNative(tabPage->path() && tabPage->path().isNative());
                 ui.actionOpenAsAdmin->setEnabled(isNative);
+                ui.actionOpenTerminal->setEnabled(isNative);
                 bool isWritable(false);
                 if(tabPage && tabPage->folder()) {
                     if(auto info = tabPage->folder()->info()) {
