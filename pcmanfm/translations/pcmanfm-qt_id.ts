@@ -8930,4 +8930,63 @@ Apakah Anda ingin menggantinya?</translation>
         <translation>Program yang mengatur latar belakang desktop tidak merespons tepat waktu.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Ganti nama</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Pindahkan</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Salin</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Baru</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Item Tidak Ditemukan</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Tidak dapat menemukan item ini</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Item ini tidak lagi berada di %1. Periksa lokasi item dan coba lagi.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Tidak dapat diurungkan</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Sudah ada item bernama &quot;%1&quot; di lokasi ini. Tidak ada yang diganti.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Urungkan %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Ulangi %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Urungkan</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Ulangi</translation>
+    </message>
+</context>
 </TS>

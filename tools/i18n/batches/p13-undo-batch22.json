@@ -1,0 +1,1182 @@
+{
+ "batch": 22,
+ "what": "p13 (0.3.x): Undo/Redo of file operations: 'Undo %1' / 'Redo %1' rows of the background context menus, 'Undo' / 'Redo' rows of the command bar's '···' menu, the operation names (Rename, Move, Copy, New, Delete) and the 'Item Not Found' / 'Cannot undo' boxes (pt-BR source = the Windows 11 texts measured on the VM); arn, lg, ie and kab kept in English on purpose",
+ "todo": [
+  {
+   "id": 2011,
+   "context": "ExplorerUndo",
+   "source": "Renomear",
+   "en": "Rename",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2012,
+   "context": "ExplorerUndo",
+   "source": "Mover",
+   "en": "Move",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2013,
+   "context": "ExplorerUndo",
+   "source": "Copiar",
+   "en": "Copy",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2014,
+   "context": "ExplorerUndo",
+   "source": "Novo",
+   "en": "New",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2015,
+   "context": "ExplorerUndo",
+   "source": "Excluir",
+   "en": "Delete",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2016,
+   "context": "ExplorerUndo",
+   "source": "Item Não Encontrado",
+   "en": "Item Not Found",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2017,
+   "context": "ExplorerUndo",
+   "source": "Não foi possível localizar este item",
+   "en": "Could not find this item",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2018,
+   "context": "ExplorerUndo",
+   "source": "Ele não está mais localizado em %1. Verifique o local do item e tente novamente.",
+   "en": "This is no longer located in %1. Verify the item's location and try again.",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2019,
+   "context": "ExplorerUndo",
+   "source": "Não é possível desfazer",
+   "en": "Cannot undo",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2020,
+   "context": "ExplorerUndo",
+   "source": "Já existe um item chamado \"%1\" neste local. Nada foi substituído.",
+   "en": "An item named \"%1\" already exists in this location. Nothing was replaced.",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2021,
+   "context": "ExplorerUndo",
+   "source": "&Desfazer %1",
+   "en": "&Undo %1",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2022,
+   "context": "ExplorerUndo",
+   "source": "&Refazer %1",
+   "en": "&Redo %1",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2023,
+   "context": "ExplorerUndo",
+   "source": "Desfazer",
+   "en": "Undo",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2024,
+   "context": "ExplorerUndo",
+   "source": "Refazer",
+   "en": "Redo",
+   "numerus": false,
+   "comment": null
+  }
+ ],
+ "out": {
+  "ar": {
+   "2011": "إعادة تسمية",
+   "2012": "نقل",
+   "2013": "نسخ",
+   "2014": "جديد",
+   "2015": "حذف",
+   "2016": "العنصر غير موجود",
+   "2017": "تعذر العثور على هذا العنصر",
+   "2018": "لم يعد موجودًا في %1. تحقق من موقع العنصر وحاول مرة أخرى.",
+   "2019": "لا يمكن التراجع",
+   "2020": "يوجد بالفعل عنصر باسم \"%1\" في هذا الموقع. لم يُستبدل أي شيء.",
+   "2021": "&تراجع %1",
+   "2022": "&إعادة %1",
+   "2023": "تراجع",
+   "2024": "إعادة"
+  },
+  "arn": {
+   "2011": "Rename",
+   "2012": "Move",
+   "2013": "Copy",
+   "2014": "New",
+   "2015": "Delete",
+   "2016": "Item Not Found",
+   "2017": "Could not find this item",
+   "2018": "This is no longer located in %1. Verify the item's location and try again.",
+   "2019": "Cannot undo",
+   "2020": "An item named \"%1\" already exists in this location. Nothing was replaced.",
+   "2021": "&Undo %1",
+   "2022": "&Redo %1",
+   "2023": "Undo",
+   "2024": "Redo"
+  },
+  "ast": {
+   "2011": "Renomar",
+   "2012": "Mover",
+   "2013": "Copiar",
+   "2014": "Nuevu",
+   "2015": "Desaniciar",
+   "2016": "Nun s'atopó l'elementu",
+   "2017": "Nun se pudo atopar esti elementu",
+   "2018": "Yá nun ta en %1. Comprueba l'allugamientu del elementu y volvi tentalo.",
+   "2019": "Nun se pue desfacer",
+   "2020": "Yá hai un elementu nomáu \"%1\" nesti allugamientu. Nun se trocó nada.",
+   "2021": "&Desfacer %1",
+   "2022": "&Refacer %1",
+   "2023": "Desfacer",
+   "2024": "Refacer"
+  },
+  "bg": {
+   "2011": "Преименуване",
+   "2012": "Преместване",
+   "2013": "Копиране",
+   "2014": "Нов",
+   "2015": "Изтриване",
+   "2016": "Елементът не е намерен",
+   "2017": "Този елемент не може да бъде намерен",
+   "2018": "Той вече не се намира в %1. Проверете местоположението на елемента и опитайте отново.",
+   "2019": "Не може да се отмени",
+   "2020": "В това местоположение вече има елемент с име „%1“. Нищо не е заменено.",
+   "2021": "&Отмяна %1",
+   "2022": "&Повторение %1",
+   "2023": "Отмяна",
+   "2024": "Повторение"
+  },
+  "ca": {
+   "2011": "Canvia el nom",
+   "2012": "Mou",
+   "2013": "Copia",
+   "2014": "Nou",
+   "2015": "Suprimeix",
+   "2016": "No s'ha trobat l'element",
+   "2017": "No s'ha pogut trobar aquest element",
+   "2018": "Ja no és a %1. Comproveu la ubicació de l'element i torneu-ho a provar.",
+   "2019": "No es pot desfer",
+   "2020": "Ja hi ha un element anomenat «%1» en aquesta ubicació. No s'ha substituït res.",
+   "2021": "&Desfés %1",
+   "2022": "&Refés %1",
+   "2023": "Desfés",
+   "2024": "Refés"
+  },
+  "cs": {
+   "2011": "Přejmenovat",
+   "2012": "Přesunout",
+   "2013": "Kopírovat",
+   "2014": "Nový",
+   "2015": "Odstranit",
+   "2016": "Položka nenalezena",
+   "2017": "Tuto položku nelze najít",
+   "2018": "Již se nenachází v umístění %1. Ověřte umístění položky a zkuste to znovu.",
+   "2019": "Nelze vrátit zpět",
+   "2020": "V tomto umístění již existuje položka s názvem „%1“. Nic nebylo nahrazeno.",
+   "2021": "&Zpět %1",
+   "2022": "&Znovu %1",
+   "2023": "Zpět",
+   "2024": "Znovu"
+  },
+  "cy": {
+   "2011": "Ailenwi",
+   "2012": "Symud",
+   "2013": "Copïo",
+   "2014": "Newydd",
+   "2015": "Dileu",
+   "2016": "Heb ganfod yr eitem",
+   "2017": "Methu canfod yr eitem hon",
+   "2018": "Nid yw yn %1 bellach. Gwiriwch leoliad yr eitem a rhowch gynnig arall arni.",
+   "2019": "Methu dadwneud",
+   "2020": "Mae eitem o'r enw \"%1\" yn y lleoliad hwn eisoes. Ni ddisodlwyd dim.",
+   "2021": "&Dadwneud %1",
+   "2022": "&Ailwneud %1",
+   "2023": "Dadwneud",
+   "2024": "Ailwneud"
+  },
+  "da": {
+   "2011": "Omdøb",
+   "2012": "Flyt",
+   "2013": "Kopiér",
+   "2014": "Ny",
+   "2015": "Slet",
+   "2016": "Elementet blev ikke fundet",
+   "2017": "Elementet kunne ikke findes",
+   "2018": "Det findes ikke længere i %1. Kontrollér elementets placering, og prøv igen.",
+   "2019": "Kan ikke fortrydes",
+   "2020": "Der findes allerede et element med navnet \"%1\" på denne placering. Intet blev erstattet.",
+   "2021": "&Fortryd %1",
+   "2022": "&Annuller Fortryd %1",
+   "2023": "Fortryd",
+   "2024": "Annuller Fortryd"
+  },
+  "de": {
+   "2011": "Umbenennen",
+   "2012": "Verschieben",
+   "2013": "Kopieren",
+   "2014": "Neu",
+   "2015": "Löschen",
+   "2016": "Element nicht gefunden",
+   "2017": "Dieses Element wurde nicht gefunden",
+   "2018": "Es befindet sich nicht mehr in %1. Überprüfen Sie den Speicherort des Elements, und versuchen Sie es erneut.",
+   "2019": "Rückgängig machen nicht möglich",
+   "2020": "An diesem Speicherort ist bereits ein Element namens „%1“ vorhanden. Es wurde nichts ersetzt.",
+   "2021": "&Rückgängig %1",
+   "2022": "&Wiederholen %1",
+   "2023": "Rückgängig",
+   "2024": "Wiederholen"
+  },
+  "el": {
+   "2011": "Μετονομασία",
+   "2012": "Μετακίνηση",
+   "2013": "Αντιγραφή",
+   "2014": "Νέο",
+   "2015": "Διαγραφή",
+   "2016": "Το στοιχείο δεν βρέθηκε",
+   "2017": "Δεν ήταν δυνατή η εύρεση αυτού του στοιχείου",
+   "2018": "Δεν βρίσκεται πλέον στο %1. Ελέγξτε τη θέση του στοιχείου και δοκιμάστε ξανά.",
+   "2019": "Δεν είναι δυνατή η αναίρεση",
+   "2020": "Υπάρχει ήδη στοιχείο με όνομα «%1» σε αυτή τη θέση. Δεν αντικαταστάθηκε τίποτα.",
+   "2021": "&Αναίρεση %1",
+   "2022": "&Επανάληψη %1",
+   "2023": "Αναίρεση",
+   "2024": "Επανάληψη"
+  },
+  "eo": {
+   "2011": "Alinomi",
+   "2012": "Movi",
+   "2013": "Kopii",
+   "2014": "Nova",
+   "2015": "Forigi",
+   "2016": "Ero ne trovita",
+   "2017": "Ne eblis trovi ĉi tiun eron",
+   "2018": "Ĝi ne plu troviĝas en %1. Kontrolu la lokon de la ero kaj reprovu.",
+   "2019": "Ne eblas malfari",
+   "2020": "Jam ekzistas ero nomata \"%1\" en ĉi tiu loko. Nenio estis anstataŭigita.",
+   "2021": "&Malfari %1",
+   "2022": "&Refari %1",
+   "2023": "Malfari",
+   "2024": "Refari"
+  },
+  "es": {
+   "2011": "Cambiar nombre",
+   "2012": "Mover",
+   "2013": "Copiar",
+   "2014": "Nuevo",
+   "2015": "Eliminar",
+   "2016": "No se encontró el elemento",
+   "2017": "No se pudo encontrar este elemento",
+   "2018": "Ya no se encuentra en %1. Compruebe la ubicación del elemento e inténtelo de nuevo.",
+   "2019": "No se puede deshacer",
+   "2020": "Ya existe un elemento llamado \"%1\" en esta ubicación. No se reemplazó nada.",
+   "2021": "&Deshacer %1",
+   "2022": "&Rehacer %1",
+   "2023": "Deshacer",
+   "2024": "Rehacer"
+  },
+  "es_VE": {
+   "2011": "Cambiar nombre",
+   "2012": "Mover",
+   "2013": "Copiar",
+   "2014": "Nuevo",
+   "2015": "Eliminar",
+   "2016": "No se encontró el elemento",
+   "2017": "No se pudo encontrar este elemento",
+   "2018": "Ya no se encuentra en %1. Compruebe la ubicación del elemento e inténtelo de nuevo.",
+   "2019": "No se puede deshacer",
+   "2020": "Ya existe un elemento llamado \"%1\" en esta ubicación. No se reemplazó nada.",
+   "2021": "&Deshacer %1",
+   "2022": "&Rehacer %1",
+   "2023": "Deshacer",
+   "2024": "Rehacer"
+  },
+  "et": {
+   "2011": "Nimeta ümber",
+   "2012": "Teisalda",
+   "2013": "Kopeeri",
+   "2014": "Uus",
+   "2015": "Kustuta",
+   "2016": "Üksust ei leitud",
+   "2017": "Seda üksust ei leitud",
+   "2018": "See ei asu enam kaustas %1. Kontrollige üksuse asukohta ja proovige uuesti.",
+   "2019": "Ei saa tagasi võtta",
+   "2020": "Selles asukohas on juba üksus nimega „%1“. Midagi ei asendatud.",
+   "2021": "&Võta tagasi %1",
+   "2022": "&Tee uuesti %1",
+   "2023": "Võta tagasi",
+   "2024": "Tee uuesti"
+  },
+  "eu": {
+   "2011": "Aldatu izena",
+   "2012": "Mugitu",
+   "2013": "Kopiatu",
+   "2014": "Berria",
+   "2015": "Ezabatu",
+   "2016": "Ez da elementua aurkitu",
+   "2017": "Ezin izan da elementu hau aurkitu",
+   "2018": "Jada ez dago hemen: %1. Egiaztatu elementuaren kokapena eta saiatu berriro.",
+   "2019": "Ezin da desegin",
+   "2020": "Badago \"%1\" izeneko elementu bat kokapen honetan. Ez da ezer ordeztu.",
+   "2021": "&Desegin %1",
+   "2022": "&Berregin %1",
+   "2023": "Desegin",
+   "2024": "Berregin"
+  },
+  "fi": {
+   "2011": "Nimeä uudelleen",
+   "2012": "Siirrä",
+   "2013": "Kopioi",
+   "2014": "Uusi",
+   "2015": "Poista",
+   "2016": "Kohdetta ei löydy",
+   "2017": "Tätä kohdetta ei löytynyt",
+   "2018": "Se ei ole enää sijainnissa %1. Tarkista kohteen sijainti ja yritä uudelleen.",
+   "2019": "Ei voi kumota",
+   "2020": "Tässä sijainnissa on jo kohde nimeltä ”%1”. Mitään ei korvattu.",
+   "2021": "&Kumoa %1",
+   "2022": "&Tee uudelleen %1",
+   "2023": "Kumoa",
+   "2024": "Tee uudelleen"
+  },
+  "fil": {
+   "2011": "Palitan ang pangalan",
+   "2012": "Ilipat",
+   "2013": "Kopyahin",
+   "2014": "Bago",
+   "2015": "Tanggalin",
+   "2016": "Hindi Nahanap ang Item",
+   "2017": "Hindi mahanap ang item na ito",
+   "2018": "Wala na ito sa %1. Tingnan ang lokasyon ng item at subukang muli.",
+   "2019": "Hindi ma-undo",
+   "2020": "May item na nang pangalang \"%1\" sa lokasyong ito. Walang napalitan.",
+   "2021": "&I-undo %1",
+   "2022": "&I-redo %1",
+   "2023": "I-undo",
+   "2024": "I-redo"
+  },
+  "fr": {
+   "2011": "Renommer",
+   "2012": "Déplacer",
+   "2013": "Copier",
+   "2014": "Nouveau",
+   "2015": "Supprimer",
+   "2016": "Élément introuvable",
+   "2017": "Impossible de trouver cet élément",
+   "2018": "Il ne se trouve plus dans %1. Vérifiez l'emplacement de l'élément et réessayez.",
+   "2019": "Impossible d'annuler",
+   "2020": "Un élément nommé « %1 » existe déjà à cet emplacement. Rien n'a été remplacé.",
+   "2021": "&Annuler %1",
+   "2022": "&Rétablir %1",
+   "2023": "Annuler",
+   "2024": "Rétablir"
+  },
+  "ga": {
+   "2011": "Athainmnigh",
+   "2012": "Bog",
+   "2013": "Cóipeáil",
+   "2014": "Nua",
+   "2015": "Scrios",
+   "2016": "Níor aimsíodh an mhír",
+   "2017": "Níorbh fhéidir an mhír seo a aimsiú",
+   "2018": "Níl sí in %1 a thuilleadh. Seiceáil suíomh na míre agus bain triail eile as.",
+   "2019": "Ní féidir cealú",
+   "2020": "Tá mír darb ainm \"%1\" sa suíomh seo cheana. Níor athchuireadh aon rud.",
+   "2021": "&Cealaigh %1",
+   "2022": "&Athdhéan %1",
+   "2023": "Cealaigh",
+   "2024": "Athdhéan"
+  },
+  "gl": {
+   "2011": "Cambiar o nome",
+   "2012": "Mover",
+   "2013": "Copiar",
+   "2014": "Novo",
+   "2015": "Eliminar",
+   "2016": "Non se atopou o elemento",
+   "2017": "Non foi posíbel atopar este elemento",
+   "2018": "Xa non está en %1. Comprobe a localización do elemento e ténteo de novo.",
+   "2019": "Non se pode desfacer",
+   "2020": "Xa existe un elemento chamado «%1» nesta localización. Non se substituíu nada.",
+   "2021": "&Desfacer %1",
+   "2022": "&Refacer %1",
+   "2023": "Desfacer",
+   "2024": "Refacer"
+  },
+  "he": {
+   "2011": "שנה שם",
+   "2012": "העבר",
+   "2013": "העתק",
+   "2014": "חדש",
+   "2015": "מחק",
+   "2016": "הפריט לא נמצא",
+   "2017": "לא ניתן למצוא פריט זה",
+   "2018": "הוא כבר אינו נמצא ב-%1. בדוק את מיקום הפריט ונסה שוב.",
+   "2019": "לא ניתן לבטל",
+   "2020": "כבר קיים פריט בשם \"%1\" במיקום זה. דבר לא הוחלף.",
+   "2021": "&ביטול פעולה %1",
+   "2022": "&ביצוע חוזר %1",
+   "2023": "ביטול פעולה",
+   "2024": "ביצוע חוזר"
+  },
+  "hi": {
+   "2011": "नाम बदलें",
+   "2012": "ले जाएँ",
+   "2013": "कॉपी करें",
+   "2014": "नया",
+   "2015": "हटाएँ",
+   "2016": "आइटम नहीं मिला",
+   "2017": "यह आइटम नहीं मिल सका",
+   "2018": "यह अब %1 में स्थित नहीं है. आइटम का स्थान जाँचें और फिर से प्रयास करें.",
+   "2019": "पूर्ववत नहीं किया जा सकता",
+   "2020": "इस स्थान पर \"%1\" नाम का आइटम पहले से मौजूद है. कुछ भी बदला नहीं गया.",
+   "2021": "&पूर्ववत करें %1",
+   "2022": "&फिर से करें %1",
+   "2023": "पूर्ववत करें",
+   "2024": "फिर से करें"
+  },
+  "hr": {
+   "2011": "Preimenuj",
+   "2012": "Premjesti",
+   "2013": "Kopiraj",
+   "2014": "Novo",
+   "2015": "Izbriši",
+   "2016": "Stavka nije pronađena",
+   "2017": "Nije moguće pronaći ovu stavku",
+   "2018": "Više se ne nalazi u %1. Provjerite lokaciju stavke i pokušajte ponovno.",
+   "2019": "Nije moguće poništiti",
+   "2020": "Na ovoj lokaciji već postoji stavka s nazivom \"%1\". Ništa nije zamijenjeno.",
+   "2021": "&Poništi %1",
+   "2022": "&Ponovi %1",
+   "2023": "Poništi",
+   "2024": "Ponovi"
+  },
+  "hu": {
+   "2011": "Átnevezés",
+   "2012": "Áthelyezés",
+   "2013": "Másolás",
+   "2014": "Új",
+   "2015": "Törlés",
+   "2016": "Az elem nem található",
+   "2017": "Ez az elem nem található",
+   "2018": "Már nem itt található: %1. Ellenőrizze az elem helyét, és próbálkozzon újra.",
+   "2019": "Nem vonható vissza",
+   "2020": "Ezen a helyen már van „%1” nevű elem. Semmi sem lett lecserélve.",
+   "2021": "&Visszavonás %1",
+   "2022": "&Ismétlés %1",
+   "2023": "Visszavonás",
+   "2024": "Ismétlés"
+  },
+  "id": {
+   "2011": "Ganti nama",
+   "2012": "Pindahkan",
+   "2013": "Salin",
+   "2014": "Baru",
+   "2015": "Hapus",
+   "2016": "Item Tidak Ditemukan",
+   "2017": "Tidak dapat menemukan item ini",
+   "2018": "Item ini tidak lagi berada di %1. Periksa lokasi item dan coba lagi.",
+   "2019": "Tidak dapat diurungkan",
+   "2020": "Sudah ada item bernama \"%1\" di lokasi ini. Tidak ada yang diganti.",
+   "2021": "&Urungkan %1",
+   "2022": "&Ulangi %1",
+   "2023": "Urungkan",
+   "2024": "Ulangi"
+  },
+  "ie": {
+   "2011": "Rename",
+   "2012": "Move",
+   "2013": "Copy",
+   "2014": "New",
+   "2015": "Delete",
+   "2016": "Item Not Found",
+   "2017": "Could not find this item",
+   "2018": "This is no longer located in %1. Verify the item's location and try again.",
+   "2019": "Cannot undo",
+   "2020": "An item named \"%1\" already exists in this location. Nothing was replaced.",
+   "2021": "&Undo %1",
+   "2022": "&Redo %1",
+   "2023": "Undo",
+   "2024": "Redo"
+  },
+  "is": {
+   "2011": "Endurnefna",
+   "2012": "Færa",
+   "2013": "Afrita",
+   "2014": "Nýtt",
+   "2015": "Eyða",
+   "2016": "Atriði fannst ekki",
+   "2017": "Ekki tókst að finna þetta atriði",
+   "2018": "Það er ekki lengur í %1. Athugaðu staðsetningu atriðisins og reyndu aftur.",
+   "2019": "Ekki hægt að afturkalla",
+   "2020": "Það er nú þegar til atriði sem heitir „%1“ á þessum stað. Engu var skipt út.",
+   "2021": "&Afturkalla %1",
+   "2022": "&Endurgera %1",
+   "2023": "Afturkalla",
+   "2024": "Endurgera"
+  },
+  "it": {
+   "2011": "Rinomina",
+   "2012": "Sposta",
+   "2013": "Copia",
+   "2014": "Nuovo",
+   "2015": "Elimina",
+   "2016": "Elemento non trovato",
+   "2017": "Impossibile trovare l'elemento",
+   "2018": "Non si trova più in %1. Verifica il percorso dell'elemento e riprova.",
+   "2019": "Impossibile annullare",
+   "2020": "In questo percorso esiste già un elemento denominato \"%1\". Non è stato sostituito nulla.",
+   "2021": "&Annulla %1",
+   "2022": "&Ripeti %1",
+   "2023": "Annulla",
+   "2024": "Ripeti"
+  },
+  "ja": {
+   "2011": "名前の変更",
+   "2012": "移動",
+   "2013": "コピー",
+   "2014": "新規",
+   "2015": "削除",
+   "2016": "項目が見つかりません",
+   "2017": "この項目が見つかりませんでした",
+   "2018": "この項目は %1 にはもうありません。項目の場所を確認してから、もう一度お試しください。",
+   "2019": "元に戻せません",
+   "2020": "この場所には既に \"%1\" という名前の項目があります。何も置き換えられていません。",
+   "2021": "&元に戻す %1",
+   "2022": "&やり直し %1",
+   "2023": "元に戻す",
+   "2024": "やり直し"
+  },
+  "ka": {
+   "2011": "გადარქმევა",
+   "2012": "გადატანა",
+   "2013": "კოპირება",
+   "2014": "ახალი",
+   "2015": "წაშლა",
+   "2016": "ელემენტი ვერ მოიძებნა",
+   "2017": "ამ ელემენტის პოვნა ვერ მოხერხდა",
+   "2018": "ის აღარ მდებარეობს %1-ში. შეამოწმეთ ელემენტის მდებარეობა და სცადეთ ხელახლა.",
+   "2019": "დაბრუნება შეუძლებელია",
+   "2020": "ამ მდებარეობაში უკვე არსებობს ელემენტი სახელით „%1“. არაფერი ჩანაცვლებულა.",
+   "2021": "&დაბრუნება %1",
+   "2022": "&გამეორება %1",
+   "2023": "დაბრუნება",
+   "2024": "გამეორება"
+  },
+  "kab": {
+   "2011": "Rename",
+   "2012": "Move",
+   "2013": "Copy",
+   "2014": "New",
+   "2015": "Delete",
+   "2016": "Item Not Found",
+   "2017": "Could not find this item",
+   "2018": "This is no longer located in %1. Verify the item's location and try again.",
+   "2019": "Cannot undo",
+   "2020": "An item named \"%1\" already exists in this location. Nothing was replaced.",
+   "2021": "&Undo %1",
+   "2022": "&Redo %1",
+   "2023": "Undo",
+   "2024": "Redo"
+  },
+  "kk": {
+   "2011": "Атын өзгерту",
+   "2012": "Жылжыту",
+   "2013": "Көшіру",
+   "2014": "Жаңа",
+   "2015": "Жою",
+   "2016": "Элемент табылмады",
+   "2017": "Бұл элементті табу мүмкін болмады",
+   "2018": "Ол енді %1 ішінде жоқ. Элементтің орнын тексеріп, қайталап көріңіз.",
+   "2019": "Болдырмау мүмкін емес",
+   "2020": "Бұл орында «%1» атты элемент бар. Ештеңе ауыстырылған жоқ.",
+   "2021": "&Болдырмау %1",
+   "2022": "&Қайталау %1",
+   "2023": "Болдырмау",
+   "2024": "Қайталау"
+  },
+  "ko": {
+   "2011": "이름 바꾸기",
+   "2012": "이동",
+   "2013": "복사",
+   "2014": "새로 만들기",
+   "2015": "삭제",
+   "2016": "항목을 찾을 수 없음",
+   "2017": "이 항목을 찾을 수 없습니다",
+   "2018": "더 이상 %1에 없습니다. 항목 위치를 확인한 후 다시 시도하세요.",
+   "2019": "실행 취소할 수 없음",
+   "2020": "이 위치에 \"%1\" 이름의 항목이 이미 있습니다. 아무것도 바꾸지 않았습니다.",
+   "2021": "&실행 취소 %1",
+   "2022": "&다시 실행 %1",
+   "2023": "실행 취소",
+   "2024": "다시 실행"
+  },
+  "lg": {
+   "2011": "Rename",
+   "2012": "Move",
+   "2013": "Copy",
+   "2014": "New",
+   "2015": "Delete",
+   "2016": "Item Not Found",
+   "2017": "Could not find this item",
+   "2018": "This is no longer located in %1. Verify the item's location and try again.",
+   "2019": "Cannot undo",
+   "2020": "An item named \"%1\" already exists in this location. Nothing was replaced.",
+   "2021": "&Undo %1",
+   "2022": "&Redo %1",
+   "2023": "Undo",
+   "2024": "Redo"
+  },
+  "lt": {
+   "2011": "Pervardyti",
+   "2012": "Perkelti",
+   "2013": "Kopijuoti",
+   "2014": "Naujas",
+   "2015": "Naikinti",
+   "2016": "Elementas nerastas",
+   "2017": "Nepavyko rasti šio elemento",
+   "2018": "Jo nebėra vietoje %1. Patikrinkite elemento vietą ir bandykite dar kartą.",
+   "2019": "Negalima atšaukti",
+   "2020": "Šioje vietoje jau yra elementas pavadinimu „%1“. Niekas nepakeista.",
+   "2021": "&Atšaukti veiksmą %1",
+   "2022": "&Kartoti veiksmą %1",
+   "2023": "Atšaukti veiksmą",
+   "2024": "Kartoti veiksmą"
+  },
+  "lv": {
+   "2011": "Pārsaukt",
+   "2012": "Pārvietot",
+   "2013": "Kopēt",
+   "2014": "Jauns",
+   "2015": "Dzēst",
+   "2016": "Vienums nav atrasts",
+   "2017": "Nevarēja atrast šo vienumu",
+   "2018": "Tas vairs neatrodas mapē %1. Pārbaudiet vienuma atrašanās vietu un mēģiniet vēlreiz.",
+   "2019": "Nevar atsaukt",
+   "2020": "Šajā vietā jau ir vienums ar nosaukumu “%1”. Nekas netika aizstāts.",
+   "2021": "&Atsaukt %1",
+   "2022": "&Atkārtot %1",
+   "2023": "Atsaukt",
+   "2024": "Atkārtot"
+  },
+  "nb_NO": {
+   "2011": "Gi nytt navn",
+   "2012": "Flytt",
+   "2013": "Kopier",
+   "2014": "Ny",
+   "2015": "Slett",
+   "2016": "Finner ikke elementet",
+   "2017": "Finner ikke dette elementet",
+   "2018": "Det ligger ikke lenger i %1. Kontroller plasseringen til elementet, og prøv på nytt.",
+   "2019": "Kan ikke angres",
+   "2020": "Det finnes allerede et element med navnet «%1» på denne plasseringen. Ingenting ble erstattet.",
+   "2021": "&Angre %1",
+   "2022": "&Gjør om %1",
+   "2023": "Angre",
+   "2024": "Gjør om"
+  },
+  "nl": {
+   "2011": "Naam wijzigen",
+   "2012": "Verplaatsen",
+   "2013": "Kopiëren",
+   "2014": "Nieuw",
+   "2015": "Verwijderen",
+   "2016": "Item niet gevonden",
+   "2017": "Dit item is niet gevonden",
+   "2018": "Het bevindt zich niet meer in %1. Controleer de locatie van het item en probeer het opnieuw.",
+   "2019": "Kan niet ongedaan worden gemaakt",
+   "2020": "Op deze locatie bestaat al een item met de naam \"%1\". Er is niets vervangen.",
+   "2021": "&Ongedaan maken %1",
+   "2022": "&Opnieuw %1",
+   "2023": "Ongedaan maken",
+   "2024": "Opnieuw"
+  },
+  "oc": {
+   "2011": "Tornar nomenar",
+   "2012": "Desplaçar",
+   "2013": "Copiar",
+   "2014": "Novèl",
+   "2015": "Suprimir",
+   "2016": "Element pas trobat",
+   "2017": "Impossible de trobar aqueste element",
+   "2018": "Se tròba pas mai dins %1. Verificatz l'emplaçament de l'element e tornatz ensajar.",
+   "2019": "Impossible d'anullar",
+   "2020": "Un element nomenat « %1 » existís ja a aqueste emplaçament. Res es pas estat remplaçat.",
+   "2021": "&Anullar %1",
+   "2022": "&Refar %1",
+   "2023": "Anullar",
+   "2024": "Refar"
+  },
+  "pl": {
+   "2011": "Zmień nazwę",
+   "2012": "Przenieś",
+   "2013": "Kopiuj",
+   "2014": "Nowy",
+   "2015": "Usuń",
+   "2016": "Nie znaleziono elementu",
+   "2017": "Nie można znaleźć tego elementu",
+   "2018": "Nie znajduje się już w lokalizacji %1. Sprawdź lokalizację elementu i spróbuj ponownie.",
+   "2019": "Nie można cofnąć",
+   "2020": "W tej lokalizacji istnieje już element o nazwie „%1”. Niczego nie zastąpiono.",
+   "2021": "&Cofnij %1",
+   "2022": "&Ponów %1",
+   "2023": "Cofnij",
+   "2024": "Ponów"
+  },
+  "pt": {
+   "2011": "Mudar o nome",
+   "2012": "Mover",
+   "2013": "Copiar",
+   "2014": "Novo",
+   "2015": "Eliminar",
+   "2016": "Item Não Encontrado",
+   "2017": "Não foi possível localizar este item",
+   "2018": "Já não está localizado em %1. Verifique a localização do item e tente novamente.",
+   "2019": "Não é possível anular",
+   "2020": "Já existe um item chamado \"%1\" nesta localização. Nada foi substituído.",
+   "2021": "&Anular %1",
+   "2022": "&Refazer %1",
+   "2023": "Anular",
+   "2024": "Refazer"
+  },
+  "ro": {
+   "2011": "Redenumire",
+   "2012": "Mutare",
+   "2013": "Copiere",
+   "2014": "Nou",
+   "2015": "Ștergere",
+   "2016": "Elementul nu a fost găsit",
+   "2017": "Acest element nu a putut fi găsit",
+   "2018": "Nu se mai află în %1. Verificați locația elementului și încercați din nou.",
+   "2019": "Nu se poate anula",
+   "2020": "În această locație există deja un element numit „%1”. Nu s-a înlocuit nimic.",
+   "2021": "&Anulare %1",
+   "2022": "&Refacere %1",
+   "2023": "Anulare",
+   "2024": "Refacere"
+  },
+  "ru": {
+   "2011": "Переименовать",
+   "2012": "Переместить",
+   "2013": "Копировать",
+   "2014": "Создать",
+   "2015": "Удалить",
+   "2016": "Элемент не найден",
+   "2017": "Не удалось найти этот элемент",
+   "2018": "Он больше не находится в %1. Проверьте расположение элемента и повторите попытку.",
+   "2019": "Невозможно отменить",
+   "2020": "В этом расположении уже есть элемент с именем «%1». Ничего не заменено.",
+   "2021": "&Отменить %1",
+   "2022": "&Повторить %1",
+   "2023": "Отменить",
+   "2024": "Повторить"
+  },
+  "si": {
+   "2011": "නැවත නම් කරන්න",
+   "2012": "ගෙන යන්න",
+   "2013": "පිටපත් කරන්න",
+   "2014": "නව",
+   "2015": "මකන්න",
+   "2016": "අයිතමය හමු නොවීය",
+   "2017": "මෙම අයිතමය සොයාගත නොහැකි විය",
+   "2018": "එය තවදුරටත් %1 හි නොමැත. අයිතමයේ ස්ථානය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
+   "2019": "අස් කළ නොහැක",
+   "2020": "මෙම ස්ථානයේ \"%1\" නමින් අයිතමයක් දැනටමත් ඇත. කිසිවක් ප්‍රතිස්ථාපනය නොකළේය.",
+   "2021": "&අස් කරන්න %1",
+   "2022": "&යළි කරන්න %1",
+   "2023": "අස් කරන්න",
+   "2024": "යළි කරන්න"
+  },
+  "sk_SK": {
+   "2011": "Premenovať",
+   "2012": "Presunúť",
+   "2013": "Kopírovať",
+   "2014": "Nový",
+   "2015": "Odstrániť",
+   "2016": "Položka sa nenašla",
+   "2017": "Túto položku sa nepodarilo nájsť",
+   "2018": "Už sa nenachádza v umiestnení %1. Overte umiestnenie položky a skúste to znova.",
+   "2019": "Nedá sa vrátiť späť",
+   "2020": "V tomto umiestnení už existuje položka s názvom „%1“. Nič nebolo nahradené.",
+   "2021": "&Späť %1",
+   "2022": "&Znova %1",
+   "2023": "Späť",
+   "2024": "Znova"
+  },
+  "sl": {
+   "2011": "Preimenuj",
+   "2012": "Premakni",
+   "2013": "Kopiraj",
+   "2014": "Novo",
+   "2015": "Izbriši",
+   "2016": "Elementa ni mogoče najti",
+   "2017": "Tega elementa ni bilo mogoče najti",
+   "2018": "Ni več na mestu %1. Preverite mesto elementa in poskusite znova.",
+   "2019": "Ni mogoče razveljaviti",
+   "2020": "Na tem mestu že obstaja element z imenom »%1«. Nič ni bilo zamenjano.",
+   "2021": "&Razveljavi %1",
+   "2022": "&Uveljavi %1",
+   "2023": "Razveljavi",
+   "2024": "Uveljavi"
+  },
+  "sv": {
+   "2011": "Byt namn",
+   "2012": "Flytta",
+   "2013": "Kopiera",
+   "2014": "Ny",
+   "2015": "Ta bort",
+   "2016": "Objektet hittades inte",
+   "2017": "Det gick inte att hitta objektet",
+   "2018": "Det finns inte längre i %1. Kontrollera objektets plats och försök igen.",
+   "2019": "Det går inte att ångra",
+   "2020": "Det finns redan ett objekt med namnet \"%1\" på den här platsen. Inget ersattes.",
+   "2021": "&Ångra %1",
+   "2022": "&Gör om %1",
+   "2023": "Ångra",
+   "2024": "Gör om"
+  },
+  "tr": {
+   "2011": "Yeniden adlandır",
+   "2012": "Taşı",
+   "2013": "Kopyala",
+   "2014": "Yeni",
+   "2015": "Sil",
+   "2016": "Öğe Bulunamadı",
+   "2017": "Bu öğe bulunamadı",
+   "2018": "Artık %1 konumunda değil. Öğenin konumunu doğrulayıp yeniden deneyin.",
+   "2019": "Geri alınamıyor",
+   "2020": "Bu konumda \"%1\" adlı bir öğe zaten var. Hiçbir şey değiştirilmedi.",
+   "2021": "&Geri al %1",
+   "2022": "&Yinele %1",
+   "2023": "Geri al",
+   "2024": "Yinele"
+  },
+  "ug": {
+   "2011": "ئاتىنى ئۆزگەرت",
+   "2012": "يۆتكە",
+   "2013": "كۆچۈر",
+   "2014": "يېڭى",
+   "2015": "ئۆچۈر",
+   "2016": "تۈر تېپىلمىدى",
+   "2017": "بۇ تۈرنى تاپالمىدى",
+   "2018": "ئۇ ئەمدى %1 دا يوق. تۈرنىڭ ئورنىنى تەكشۈرۈپ قايتا سىناڭ.",
+   "2019": "بىكار قىلغىلى بولمايدۇ",
+   "2020": "بۇ ئورۇندا \"%1\" ناملىق تۈر ئاللىبۇرۇن بار. ھېچنېمە ئالماشتۇرۇلمىدى.",
+   "2021": "&بىكار قىلىش %1",
+   "2022": "&قايتا قىلىش %1",
+   "2023": "بىكار قىلىش",
+   "2024": "قايتا قىلىش"
+  },
+  "uk": {
+   "2011": "Перейменувати",
+   "2012": "Перемістити",
+   "2013": "Копіювати",
+   "2014": "Створити",
+   "2015": "Видалити",
+   "2016": "Елемент не знайдено",
+   "2017": "Не вдалося знайти цей елемент",
+   "2018": "Він більше не розташований у %1. Перевірте розташування елемента та повторіть спробу.",
+   "2019": "Неможливо скасувати",
+   "2020": "У цьому розташуванні вже є елемент з назвою «%1». Нічого не замінено.",
+   "2021": "&Скасувати дію %1",
+   "2022": "&Повторити дію %1",
+   "2023": "Скасувати дію",
+   "2024": "Повторити дію"
+  },
+  "vi": {
+   "2011": "Đổi tên",
+   "2012": "Di chuyển",
+   "2013": "Sao chép",
+   "2014": "Mới",
+   "2015": "Xóa",
+   "2016": "Không tìm thấy mục",
+   "2017": "Không thể tìm thấy mục này",
+   "2018": "Mục này không còn nằm trong %1. Hãy kiểm tra vị trí của mục và thử lại.",
+   "2019": "Không thể hoàn tác",
+   "2020": "Đã có mục tên \"%1\" ở vị trí này. Không có gì bị thay thế.",
+   "2021": "&Hoàn tác %1",
+   "2022": "&Làm lại %1",
+   "2023": "Hoàn tác",
+   "2024": "Làm lại"
+  },
+  "zh_CN": {
+   "2011": "重命名",
+   "2012": "移动",
+   "2013": "复制",
+   "2014": "新建",
+   "2015": "删除",
+   "2016": "找不到项目",
+   "2017": "找不到该项目",
+   "2018": "它已不在 %1 中。请检查该项目的位置，然后重试。",
+   "2019": "无法撤消",
+   "2020": "此位置已存在名为“%1”的项目。没有替换任何内容。",
+   "2021": "&撤消 %1",
+   "2022": "&恢复 %1",
+   "2023": "撤消",
+   "2024": "恢复"
+  },
+  "zh_TW": {
+   "2011": "重新命名",
+   "2012": "移動",
+   "2013": "複製",
+   "2014": "新增",
+   "2015": "刪除",
+   "2016": "找不到項目",
+   "2017": "找不到此項目",
+   "2018": "它已不在 %1 中。請確認項目的位置，然後再試一次。",
+   "2019": "無法復原",
+   "2020": "此位置已有名為「%1」的項目。未取代任何內容。",
+   "2021": "&復原 %1",
+   "2022": "&取消復原 %1",
+   "2023": "復原",
+   "2024": "取消復原"
+  }
+ },
+ "meta": {
+  "ar": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "arn": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo: kept in English on purpose (as in batches 18, 20 and 21)"
+  },
+  "ast": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "bg": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "ca": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "cs": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "cy": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "da": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "de": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "el": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "eo": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "es": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "es_VE": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "et": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "eu": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "fi": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "fil": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "fr": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "ga": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "gl": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "he": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "hi": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "hr": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "hu": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "id": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "ie": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo: kept in English on purpose (as in batches 18, 20 and 21)"
+  },
+  "is": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "it": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "ja": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "ka": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "kab": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo: kept in English on purpose (as in batches 18, 20 and 21)"
+  },
+  "kk": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "ko": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "lg": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo: kept in English on purpose (as in batches 18, 20 and 21)"
+  },
+  "lt": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "lv": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "nb_NO": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "nl": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "oc": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "pl": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "pt": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "ro": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "ru": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "si": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "sk_SK": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "sl": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "sv": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "tr": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "ug": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "uk": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "vi": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "zh_CN": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  },
+  "zh_TW": {
+   "confidence": "machine",
+   "notes": "p13 undo/redo (14): operation words and Undo/Redo copied from the language's existing catalogue entries; the 'Item Not Found' box texts machine-translated after the Windows 11 wording"
+  }
+ }
+}

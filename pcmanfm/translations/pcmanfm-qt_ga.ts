@@ -8909,4 +8909,63 @@ An bhfuil fonn ort é a athsholáthar?</translation>
         <translation>Níor fhreagair an ríomhchlár a shocraíonn cúlra na deisce in am.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Athainmnigh</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Bog</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Cóipeáil</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nua</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Scrios</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Níor aimsíodh an mhír</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Níorbh fhéidir an mhír seo a aimsiú</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Níl sí in %1 a thuilleadh. Seiceáil suíomh na míre agus bain triail eile as.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Ní féidir cealú</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Tá mír darb ainm &quot;%1&quot; sa suíomh seo cheana. Níor athchuireadh aon rud.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Cealaigh %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Athdhéan %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Athdhéan</translation>
+    </message>
+</context>
 </TS>

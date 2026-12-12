@@ -31,6 +31,7 @@
 class ExplorerMessageBox;
 class QAbstractItemView;
 class QEvent;
+class QKeyEvent;
 class QLineEdit;
 class QTextEdit;
 namespace Fm {
@@ -157,6 +158,9 @@ CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool 
 
 // Installed by View on every item editor (QLineEdit / QTextEdit): refuses the invalid characters (typed and pasted), shows the balloon and
 // commits through commitRename on Enter / focus loss. Esc is left to the delegate. Deleted with the editor.
+// Owner's requests (docs/fidelity/rename-inline.md §9): minimizing the window while the editor (or one of its boxes) is open ends the edit with the
+// old name; Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z undo and redo the TEXT of the editor (its own history: typing runs and erasing runs are one step each,
+// a refused character is no step, a paste is one step) and never reach the window's shortcuts while the editor has the focus.
 class EditorFilter : public QObject {
     Q_OBJECT
 public:
@@ -169,11 +173,26 @@ protected:
 private:
     QString text() const;
     bool commit();                        // true: the editor was closed
-    void closeEditor();
+    void closeEditor(bool focusList = false);
     void sanitize();
     void refuse();
     void fitWidth();                      // Windows' editor is as wide as its text (96 px for "Nova pasta"), not as the column
     void fitIconEditor();                 // icon modes: as wide as the plate, as tall as the whole name, over the rows below
+    void cancelEdit();                    // ends the edit with the old name (as Esc), the focus on the list
+    void focusListAfterClose();
+    // ---- text undo (Ctrl+Z / Ctrl+Y) ----
+    enum class UndoKey { None, Undo, Redo };
+    static UndoKey undoKeyOf(const QKeyEvent* ke);
+    void recordUndo();                    // after every accepted change of the text
+    void stepUndo(int delta);             // -1 undo, +1 redo; past either end: nothing
+    struct UndoState { QString text; int cursor = 0; };
+    QList<UndoState> undo_;
+    int undoAt_ = 0;
+    enum class RunKind { None, Typing, Erasing };
+    RunKind run_ = RunKind::None;          // the step at the top of the history can still grow with the next keystroke of the same kind
+    int runAt_ = -1;                       // where the next keystroke of the run happens
+    bool applyingUndo_ = false;
+    QPointer<QWidget> window_;            // the editor's window: minimizing it ends the edit
     QPointer<Fm::FolderView> view_;
     QPointer<QWidget> editor_;
     QPersistentModelIndex index_;

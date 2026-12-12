@@ -8933,4 +8933,63 @@ Haluatko korvata sen?</translation>
         <translation>Työpöydän taustan asettava ohjelma ei vastannut ajoissa.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Nimeä uudelleen</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Siirrä</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopioi</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Uusi</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Poista</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Kohdetta ei löydy</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Tätä kohdetta ei löytynyt</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Se ei ole enää sijainnissa %1. Tarkista kohteen sijainti ja yritä uudelleen.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Ei voi kumota</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Tässä sijainnissa on jo kohde nimeltä ”%1”. Mitään ei korvattu.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Kumoa %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Tee uudelleen %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Kumoa</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Tee uudelleen</translation>
+    </message>
+</context>
 </TS>

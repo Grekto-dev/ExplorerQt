@@ -8924,4 +8924,63 @@ Deseja substituí-lo?</source>
         <translation>设置桌面背景的程序未及时响应。</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>移动</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>找不到项目</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>找不到该项目</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>它已不在 %1 中。请检查该项目的位置，然后重试。</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>无法撤消</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>此位置已存在名为“%1”的项目。没有替换任何内容。</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;撤消 %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;恢复 %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>撤消</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>恢复</translation>
+    </message>
+</context>
 </TS>

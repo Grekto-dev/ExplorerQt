@@ -8928,4 +8928,63 @@ Vil du erstatte den?</translation>
         <translation>Programmet som angir skrivebordsbakgrunnen, svarte ikke i tide.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Gi nytt navn</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Flytt</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopier</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Ny</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Slett</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Finner ikke elementet</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Finner ikke dette elementet</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Det ligger ikke lenger i %1. Kontroller plasseringen til elementet, og prøv på nytt.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Kan ikke angres</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Det finnes allerede et element med navnet «%1» på denne plasseringen. Ingenting ble erstattet.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Angre %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Gjør om %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Angre</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Gjør om</translation>
+    </message>
+</context>
 </TS>

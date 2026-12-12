@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "explorerzip.h"
+#include "explorerundo.h"
 
 #include "explorerrenameprompts.h"
 #include "mainwindow.h"
@@ -157,6 +158,7 @@ bool compress(QWidget* parent, const Fm::FilePath& folder, const Fm::FileInfoLis
         staging->remove();
         process->deleteLater();
         if(published.isEmpty()) return;
+        ExplorerUndo::recordCreated(Fm::FilePath::fromLocalPath(QFile::encodeName(published).constData()));   // Ctrl+Z history (Novo)
         // like libfm: reload a folder that is shown without a file monitor; then select the archive and open its name editor (Windows does).
         if(auto f = Fm::Folder::findByPath(folder)) {
             if(f->isValid() && f->isLoaded() && !f->hasFileMonitor()) f->reload();

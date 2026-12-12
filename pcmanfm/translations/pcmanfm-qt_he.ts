@@ -8935,4 +8935,63 @@ Deseja substituí-lo?</source>
         <translation>התוכנית שמגדירה את רקע שולחן העבודה לא הגיבה בזמן.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>שנה שם</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>העבר</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>העתק</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>חדש</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>מחק</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>הפריט לא נמצא</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>לא ניתן למצוא פריט זה</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>הוא כבר אינו נמצא ב-%1. בדוק את מיקום הפריט ונסה שוב.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>לא ניתן לבטל</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>כבר קיים פריט בשם &quot;%1&quot; במיקום זה. דבר לא הוחלף.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;ביטול פעולה %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;ביצוע חוזר %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>ביטול פעולה</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>ביצוע חוזר</translation>
+    </message>
+</context>
 </TS>

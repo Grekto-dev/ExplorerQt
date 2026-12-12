@@ -8928,4 +8928,63 @@ Deseja substituí-lo?</source>
         <translation>डेस्कटॉप पृष्ठभूमि सेट करने वाले प्रोग्राम ने समय पर उत्तर नहीं दिया.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>नया</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>हटाएँ</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>आइटम नहीं मिला</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>यह आइटम नहीं मिल सका</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>यह अब %1 में स्थित नहीं है. आइटम का स्थान जाँचें और फिर से प्रयास करें.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>पूर्ववत नहीं किया जा सकता</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>इस स्थान पर &quot;%1&quot; नाम का आइटम पहले से मौजूद है. कुछ भी बदला नहीं गया.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;पूर्ववत करें %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;फिर से करें %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>पूर्ववत करें</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>फिर से करें</translation>
+    </message>
+</context>
 </TS>

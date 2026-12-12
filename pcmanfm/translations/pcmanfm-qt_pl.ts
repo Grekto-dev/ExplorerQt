@@ -8937,4 +8937,63 @@ Czy chcesz go zamienić?</translation>
         <translation>Program ustawiający tło pulpitu nie odpowiedział na czas.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Zmień nazwę</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Przenieś</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiuj</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nowy</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Usuń</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Nie znaleziono elementu</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Nie można znaleźć tego elementu</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Nie znajduje się już w lokalizacji %1. Sprawdź lokalizację elementu i spróbuj ponownie.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Nie można cofnąć</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>W tej lokalizacji istnieje już element o nazwie „%1”. Niczego nie zastąpiono.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Cofnij %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Ponów %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Cofnij</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Ponów</translation>
+    </message>
+</context>
 </TS>

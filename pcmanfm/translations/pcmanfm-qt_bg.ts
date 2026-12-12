@@ -8930,4 +8930,63 @@ Deseja substituí-lo?</source>
         <translation>Програмата, която задава фона на работния плот, не отговори навреме.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Преименуване</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Преместване</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Копиране</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Нов</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Изтриване</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Елементът не е намерен</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Този елемент не може да бъде намерен</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Той вече не се намира в %1. Проверете местоположението на елемента и опитайте отново.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Не може да се отмени</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>В това местоположение вече има елемент с име „%1“. Нищо не е заменено.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Отмяна %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Повторение %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Отмяна</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Повторение</translation>
+    </message>
+</context>
 </TS>

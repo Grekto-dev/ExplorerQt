@@ -8927,4 +8927,63 @@ Deseja substituí-lo?</source>
         <translation>바탕 화면 배경을 설정하는 프로그램이 제시간에 응답하지 않았습니다.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>이름 바꾸기</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>이동</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>복사</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>새로 만들기</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>삭제</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>항목을 찾을 수 없음</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>이 항목을 찾을 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>더 이상 %1에 없습니다. 항목 위치를 확인한 후 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>실행 취소할 수 없음</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>이 위치에 &quot;%1&quot; 이름의 항목이 이미 있습니다. 아무것도 바꾸지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;실행 취소 %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;다시 실행 %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>실행 취소</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>다시 실행</translation>
+    </message>
+</context>
 </TS>

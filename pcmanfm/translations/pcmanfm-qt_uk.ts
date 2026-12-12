@@ -8937,4 +8937,63 @@ Deseja substituí-lo?</source>
         <translation>Програма, яка встановлює фон робочого стола, не відповіла вчасно.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Перейменувати</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Перемістити</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Копіювати</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Створити</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Видалити</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Елемент не знайдено</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Не вдалося знайти цей елемент</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Він більше не розташований у %1. Перевірте розташування елемента та повторіть спробу.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Неможливо скасувати</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>У цьому розташуванні вже є елемент з назвою «%1». Нічого не замінено.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Скасувати дію %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Повторити дію %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Скасувати дію</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Повторити дію</translation>
+    </message>
+</context>
 </TS>

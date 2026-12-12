@@ -8913,4 +8913,63 @@ Ali ga želite zamenjati?</translation>
         <translation>Program, ki nastavi ozadje namizja, se ni odzval pravočasno.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Preimenuj</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Premakni</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiraj</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Izbriši</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Elementa ni mogoče najti</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Tega elementa ni bilo mogoče najti</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Ni več na mestu %1. Preverite mesto elementa in poskusite znova.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Ni mogoče razveljaviti</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Na tem mestu že obstaja element z imenom »%1«. Nič ni bilo zamenjano.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Razveljavi %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Uveljavi %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Razveljavi</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Uveljavi</translation>
+    </message>
+</context>
 </TS>

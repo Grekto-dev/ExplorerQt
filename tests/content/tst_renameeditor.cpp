@@ -436,6 +436,45 @@ private Q_SLOTS:
         QTest::addColumn<QString>("mode");
         for(const char* m : {"xl", "l", "m", "details"}) QTest::newRow(m) << QString::fromLatin1(m);
     }
+    // Owner's request (0.3.3): Ctrl+Z / Ctrl+Y in the multi-line icon editor undo / redo the TEXT, the box shrinks / grows with it, and the
+    // window's own Ctrl+Z (the undo of file operations) does not fire while the name is edited.
+    void undoInTheIconEditorShrinksAndRedoGrowsTheBox() {
+        auto w = open(false, QStringLiteral("l"));
+        QVERIFY(w.list);
+        const QString from = QStringLiteral("z05.txt");
+        QTRY_VERIFY(byName(w, from).isValid());
+        int fired = 0;
+        auto* fake = new QAction(w.window.get());
+        fake->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Z));
+        fake->setShortcutContext(Qt::WindowShortcut);
+        connect(fake, &QAction::triggered, this, [&fired] { ++fired; });
+        w.window->addAction(fake);
+        QPointer<QTextEdit> te = f2(w, byName(w, from));
+        QVERIFY(te);
+        const int h0 = te->height(), lines0 = lineCount(te);
+        QTest::keyClick(te, Qt::Key_End);
+        QTest::keyClicks(te, QStringLiteral(" com um texto bem comprido que quebra em varias linhas do editor"));
+        QTest::qWait(30);
+        const int h1 = te->height();
+        QVERIFY2(lineCount(te) > lines0 && h1 > h0, qPrintable(QStringLiteral("h0 %1 h1 %2").arg(h0).arg(h1)));
+        for(int i = 0; i < 40 && te->toPlainText() != from; ++i) QTest::keyClick(te, Qt::Key_Z, Qt::ControlModifier);
+        QCOMPARE(te->toPlainText(), from);
+        QTest::qWait(30);
+        QCOMPARE(lineCount(te), lines0);
+        QCOMPARE(te->height(), h0);
+        QTest::keyClick(te, Qt::Key_Z, Qt::ControlModifier);          // past the start: still the original name, still editing
+        QVERIFY(te && te->isVisible());
+        QCOMPARE(te->toPlainText(), from);
+        for(int i = 0; i < 40 && te->height() < h1; ++i) QTest::keyClick(te, Qt::Key_Y, Qt::ControlModifier);
+        QTest::qWait(30);
+        QCOMPARE(te->height(), h1);
+        QVERIFY(te->toPlainText().endsWith(QStringLiteral("linhas do editor")));
+        QCOMPARE(fired, 0);
+        QTest::keyClick(te, Qt::Key_Escape);
+        QTRY_VERIFY(!te);
+        QVERIFY(QFileInfo::exists(QDir(fixture_.path()).filePath(from)));
+    }
+
     void slowClickOnTheLabelOpensTheEditor() {
         QFETCH(QString, mode);
         auto w = open(false, mode);

@@ -8914,4 +8914,63 @@ Ang “Ipakita sa folder” sa ilang app ay gumagamit ng ibang serbisyo ng syste
         <translation>Hindi sumagot sa oras ang program na nagtatakda ng background ng desktop.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Palitan ang pangalan</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Ilipat</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyahin</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Bago</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Tanggalin</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Hindi Nahanap ang Item</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Hindi mahanap ang item na ito</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Wala na ito sa %1. Tingnan ang lokasyon ng item at subukang muli.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Hindi ma-undo</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>May item na nang pangalang &quot;%1&quot; sa lokasyong ito. Walang napalitan.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;I-undo %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;I-redo %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>I-undo</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>I-redo</translation>
+    </message>
+</context>
 </TS>

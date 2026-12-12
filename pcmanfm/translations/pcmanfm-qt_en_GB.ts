@@ -10084,4 +10084,63 @@ Do you want to replace it?</translation>
         <translation>The shortcut could not be created: %1</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Rename</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Move</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copy</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Item Not Found</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Could not find this item</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>This is no longer located in %1. Verify the item's location and try again.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Cannot undo</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>An item named &quot;%1&quot; already exists in this location. Nothing was replaced.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Undo %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Redo %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Undo</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Redo</translation>
+    </message>
+</context>
 </TS>

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Phase 5 "nav" front: navigation pane (libfm PlacesView restyled as the Windows 11 tree) and status bar helpers.
 #include "explorerstyle_nav.h"
+#include "explorerundo.h"
 #include "application.h"
 #include "explorercontent.h"
 #include "explorercontextmenu.h"
@@ -587,8 +588,8 @@ protected:
                 return;
             }
             switch(askDropAction(Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, where, viewport())) {
-            case Qt::CopyAction: Fm::FileOperation::copyFiles(sources, dest); break;
-            case Qt::MoveAction: Fm::FileOperation::moveFiles(sources, dest); break;
+            case Qt::CopyAction: ExplorerUndo::watch(Fm::FileOperation::copyFiles(sources, dest), sources, dest); break;
+            case Qt::MoveAction: ExplorerUndo::watch(Fm::FileOperation::moveFiles(sources, dest), sources, dest); break;
             case Qt::LinkAction: Fm::FileOperation::symlinkFiles(sources, dest); break;
             default: break;
             }

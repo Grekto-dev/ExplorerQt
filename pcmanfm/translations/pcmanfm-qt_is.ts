@@ -8905,4 +8905,63 @@ Viltu skipta því út?</translation>
         <translation>Forritið sem stillir bakgrunn skjáborðs svaraði ekki í tæka tíð.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Endurnefna</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Færa</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Afrita</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nýtt</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Eyða</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Atriði fannst ekki</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Ekki tókst að finna þetta atriði</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Það er ekki lengur í %1. Athugaðu staðsetningu atriðisins og reyndu aftur.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Ekki hægt að afturkalla</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Það er nú þegar til atriði sem heitir „%1“ á þessum stað. Engu var skipt út.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Afturkalla %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Endurgera %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Afturkalla</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Endurgera</translation>
+    </message>
+</context>
 </TS>

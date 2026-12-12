@@ -8932,4 +8932,63 @@ Mõnes rakenduses „Kuva kaustas“ kasutab teist süsteemiteenust (org.freedes
         <translation>Töölaua tausta määrav programm ei vastanud õigel ajal.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Nimeta ümber</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Teisalda</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopeeri</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Uus</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Kustuta</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Üksust ei leitud</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Seda üksust ei leitud</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>See ei asu enam kaustas %1. Kontrollige üksuse asukohta ja proovige uuesti.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Ei saa tagasi võtta</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Selles asukohas on juba üksus nimega „%1“. Midagi ei asendatud.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Võta tagasi %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Tee uuesti %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Võta tagasi</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Tee uuesti</translation>
+    </message>
+</context>
 </TS>

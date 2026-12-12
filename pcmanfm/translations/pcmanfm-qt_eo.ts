@@ -8897,4 +8897,63 @@ Deseja substituí-lo?</source>
         <translation>La programo, kiu agordas la labortablan fonon, ne respondis ĝustatempe.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Alinomi</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Movi</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopii</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nova</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Forigi</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Ero ne trovita</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Ne eblis trovi ĉi tiun eron</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Ĝi ne plu troviĝas en %1. Kontrolu la lokon de la ero kaj reprovu.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Ne eblas malfari</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Jam ekzistas ero nomata &quot;%1&quot; en ĉi tiu loko. Nenio estis anstataŭigita.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Malfari %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Refari %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Malfari</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refari</translation>
+    </message>
+</context>
 </TS>

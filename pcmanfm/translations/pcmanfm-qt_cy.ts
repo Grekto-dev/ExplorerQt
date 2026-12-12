@@ -8907,4 +8907,63 @@ Mae “Dangos yn y ffolder” mewn rhai cymwysiadau yn defnyddio gwasanaeth syst
         <translation>Wnaeth y rhaglen sy'n gosod cefndir y bwrdd gwaith ddim ateb mewn pryd.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Ailenwi</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Symud</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copïo</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Newydd</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dileu</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Heb ganfod yr eitem</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Methu canfod yr eitem hon</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Nid yw yn %1 bellach. Gwiriwch leoliad yr eitem a rhowch gynnig arall arni.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Methu dadwneud</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Mae eitem o'r enw &quot;%1&quot; yn y lleoliad hwn eisoes. Ni ddisodlwyd dim.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Dadwneud %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Ailwneud %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Dadwneud</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Ailwneud</translation>
+    </message>
+</context>
 </TS>

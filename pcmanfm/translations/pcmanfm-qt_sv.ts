@@ -8933,4 +8933,63 @@ Vill du ersätta den?</translation>
         <translation>Programmet som anger skrivbordsbakgrunden svarade inte i tid.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Byt namn</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Flytta</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiera</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Ny</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Objektet hittades inte</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Det gick inte att hitta objektet</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Det finns inte längre i %1. Kontrollera objektets plats och försök igen.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Det går inte att ångra</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Det finns redan ett objekt med namnet &quot;%1&quot; på den här platsen. Inget ersattes.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Ångra %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Gör om %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Ångra</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Gör om</translation>
+    </message>
+</context>
 </TS>

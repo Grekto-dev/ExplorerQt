@@ -8930,4 +8930,63 @@ Voulez-vous le remplacer ?</translation>
         <translation>Le programme qui définit l’arrière-plan du bureau n’a pas répondu à temps.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Renommer</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Déplacer</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copier</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nouveau</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Élément introuvable</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Impossible de trouver cet élément</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Il ne se trouve plus dans %1. Vérifiez l'emplacement de l'élément et réessayez.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Impossible d'annuler</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Un élément nommé « %1 » existe déjà à cet emplacement. Rien n'a été remplacé.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Annuler %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Rétablir %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Rétablir</translation>
+    </message>
+</context>
 </TS>

@@ -8934,4 +8934,63 @@ Deseja substituí-lo?</source>
         <translation>Το πρόγραμμα που ορίζει το φόντο της επιφάνειας εργασίας δεν απάντησε εγκαίρως.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Μετονομασία</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Μετακίνηση</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Νέο</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Το στοιχείο δεν βρέθηκε</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Δεν ήταν δυνατή η εύρεση αυτού του στοιχείου</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Δεν βρίσκεται πλέον στο %1. Ελέγξτε τη θέση του στοιχείου και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Δεν είναι δυνατή η αναίρεση</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Υπάρχει ήδη στοιχείο με όνομα «%1» σε αυτή τη θέση. Δεν αντικαταστάθηκε τίποτα.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Αναίρεση %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Επανάληψη %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Αναίρεση</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Επανάληψη</translation>
+    </message>
+</context>
 </TS>

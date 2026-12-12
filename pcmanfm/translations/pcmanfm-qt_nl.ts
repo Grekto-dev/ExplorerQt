@@ -8932,4 +8932,63 @@ Wilt u het vervangen?</translation>
         <translation>Het programma dat de bureaubladachtergrond instelt, heeft niet op tijd gereageerd.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Naam wijzigen</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Verplaatsen</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiëren</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nieuw</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Item niet gevonden</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Dit item is niet gevonden</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Het bevindt zich niet meer in %1. Controleer de locatie van het item en probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Kan niet ongedaan worden gemaakt</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Op deze locatie bestaat al een item met de naam &quot;%1&quot;. Er is niets vervangen.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Ongedaan maken %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Opnieuw %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Ongedaan maken</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Opnieuw</translation>
+    </message>
+</context>
 </TS>

@@ -8917,4 +8917,63 @@ Deseja substituí-lo?</source>
         <translation>ඩෙස්ක්ටොප් පසුබිම සකසන වැඩසටහන නියමිත වේලාවට ප්‍රතිචාර දැක්වූයේ නැත.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>නැවත නම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>ගෙන යන්න</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>පිටපත් කරන්න</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>නව</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>මකන්න</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>අයිතමය හමු නොවීය</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>මෙම අයිතමය සොයාගත නොහැකි විය</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>එය තවදුරටත් %1 හි නොමැත. අයිතමයේ ස්ථානය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>අස් කළ නොහැක</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>මෙම ස්ථානයේ &quot;%1&quot; නමින් අයිතමයක් දැනටමත් ඇත. කිසිවක් ප්‍රතිස්ථාපනය නොකළේය.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;අස් කරන්න %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;යළි කරන්න %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>අස් කරන්න</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>යළි කරන්න</translation>
+    </message>
+</context>
 </TS>

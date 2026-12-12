@@ -19,6 +19,7 @@
 
 #include "explorerfileicon.h"
 #include "mainwindow.h"
+#include "explorerundo.h"
 #include "explorermenudot.h"
 #include "explorerlivewatch.h"
 #include "explorerbreadcrumb.h"
@@ -444,6 +445,7 @@ MainWindow::MainWindow(Fm::FilePath path):
         setAcceptDrops(true); // we want tab dnd in the simple mode
     }
     setupExplorerChrome();
+    ExplorerUndo::installShortcuts(this, [this] { TabPage* p = currentPage(); return p ? p->path() : Fm::FilePath(); });   // Ctrl+Z / Ctrl+Y
     setupNavPanePersistence();
     setupExplorerViewMenu();
     createPathBar(settings.pathBarButtons());
@@ -2359,7 +2361,7 @@ void MainWindow::on_actionCut_triggered() {
 }
 
 void MainWindow::on_actionPaste_triggered() {
-    pasteFilesFromClipboard(currentPage()->path());
+    ExplorerUndo::paste(currentPage()->path(), this);   // libfm paste + Ctrl+Z history
 }
 
 void MainWindow::on_actionDelete_triggered() {

@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 // Original window chrome; icons are the MIT-licensed Fluent UI System Icons (icons/fluent/NOTICE), no Windows assets.
 #include "explorersearchmodel.h"
+#include "explorerundo.h"
 #include "mainwindow.h"
 #include "application.h"
 #include "tabpage.h"
@@ -2447,6 +2448,8 @@ void MainWindow::fillExplorerMoreLead(QMenu* menu) {
         separator->setSeparator(true);
         add(separator);
     }
+    QAction* top = menu->actions().value(0);   // measured: "Desfazer" / "Refazer" are the first rows of "···"
+    for(QAction* a : ExplorerUndo::moreMenuRows(menu, currentPage() ? currentPage()->path() : Fm::FilePath())) { menu->insertAction(top, a); explorerMoreLead_ << a; }
 }
 
 void MainWindow::restoreFromTrash(bool all) {

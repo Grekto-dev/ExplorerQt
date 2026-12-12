@@ -8936,4 +8936,63 @@ Vil du erstatte den?</translation>
         <translation>Programmet, der angiver skrivebordsbaggrunden, svarede ikke i tide.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Omdøb</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Flyt</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiér</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Ny</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Slet</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Elementet blev ikke fundet</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Elementet kunne ikke findes</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Det findes ikke længere i %1. Kontrollér elementets placering, og prøv igen.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Kan ikke fortrydes</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Der findes allerede et element med navnet &quot;%1&quot; på denne placering. Intet blev erstattet.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Fortryd %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Annuller Fortryd %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Fortryd</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Annuller Fortryd</translation>
+    </message>
+</context>
 </TS>

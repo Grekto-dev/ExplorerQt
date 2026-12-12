@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerrenameprompts.h"
+#include "explorerundo.h"
 #include "explorerlanguage.h"
 #include "explorerdatetime.h"
 
@@ -277,6 +278,7 @@ OpResult createEntry(CreateKind kind, const Fm::FilePath& dir, QString baseName,
             break;
         }
         if(ok) {
+            ExplorerUndo::recordCreated(child);   // Ctrl+Z history (Novo)
             r.name = name;
             r.path = child;
             return r;
@@ -348,7 +350,11 @@ OpResult renameEntry(const Fm::FilePath& path, const QByteArray& newName) {
 
 static RenameFn gRenameOverride;
 void setRenameOverrideForTests(RenameFn fn) { gRenameOverride = std::move(fn); }
-static OpResult performRename(const Fm::FilePath& path, const QByteArray& name) { return gRenameOverride ? gRenameOverride(path, name) : renameEntry(path, name); }
+static OpResult performRename(const Fm::FilePath& path, const QByteArray& name) {
+    OpResult r = gRenameOverride ? gRenameOverride(path, name) : renameEntry(path, name);
+    if(r.ok() && r.path) ExplorerUndo::recordRename(path, r.path);   // success path of the commit: Ctrl+Z history
+    return r;
+}
 
 // ================================================================== boxes
 FileFacts factsOf(const Fm::FilePath& path) {
@@ -441,7 +447,7 @@ static void yesNo(ExplorerMessageBox* box, bool escapeIsNo) {
     box->addButton(Tx::tr("&Sim"), ExplorerMessageBox::Role::Accept, QMessageBox::Yes);
     box->addButton(Tx::tr("&Não"), ExplorerMessageBox::Role::Reject, QMessageBox::No);
     box->setDefaultButton(QMessageBox::Yes);
-    box->setEscapeButton(escapeIsNo ? int(QMessageBox::No) : -2);   // -2: none (M-C: Esc does not close the Yes / No boxes, the X is disabled)
+    box->setEscapeButton(escapeIsNo ? int(QMessageBox::No) : -2);   // -2: none (M-C measured Esc doing nothing; the owner asked for Esc = No)
 }
 
 std::unique_ptr<ExplorerMessageBox> extensionChangeBox(QWidget* parent) {
@@ -450,7 +456,7 @@ std::unique_ptr<ExplorerMessageBox> extensionChangeBox(QWidget* parent) {
     box->setAppearance(ExplorerMessageBox::Appearance::Light);   // measured: white body even in the dark theme
     box->setText(Tx::tr("Se a extensão de um nome de arquivo for alterada, o arquivo poderá se tornar inutilizável."));
     box->setInformativeText(Tx::tr("Tem certeza de que deseja alterá-la?"));
-    yesNo(box.get(), false);
+    yesNo(box.get(), true);   // owner's request (divergence from M-C, where Esc does nothing): Esc / X = No, the edit ends with the old name
     return box;
 }
 
@@ -485,7 +491,7 @@ std::unique_ptr<ExplorerMessageBox> renameExistsBox(QWidget* parent, const QStri
     box->setInstruction(true);
     box->setText(wrapped(Tx::tr("Deseja renomear \"%1\" como \"%2\"?").arg(ExplorerSafeText::safeName(oldName), ExplorerSafeText::safeName(suggested)), 4.0 / 3.0, 326));
     box->setInformativeText(targetIsDir ? Tx::tr("Já há uma pasta com o mesmo nome neste local.") : Tx::tr("Já há um arquivo com o mesmo nome neste local."));
-    yesNo(box.get(), false);
+    yesNo(box.get(), true);   // owner's request (divergence from M-C): Esc / X = No
     return box;
 }
 
@@ -730,7 +736,44 @@ void NameBalloon::paintEvent(QPaintEvent*) {
 NameBalloon* balloonOf(QWidget* editor) { return editor ? editor->findChild<NameBalloon*>() : nullptr; }
 
 // ================================================================== commit
-static bool askYesNo(std::unique_ptr<ExplorerMessageBox> box) { return box->exec() == QMessageBox::Yes; }
+namespace {
+// Owner's request (docs/fidelity/rename-inline.md §9): a box of the rename that is open when the window (or the box) is minimized closes as its
+// cancel answer, so the edit ends with the old name. Watches only while the box runs; nothing in between.
+class MinimizeAnswers final : public QObject {
+public:
+    MinimizeAnswers(ExplorerMessageBox* box, QWidget* dialogParent, int cancelId) : box_(box), cancelId_(cancelId) {
+        box->installEventFilter(this);
+        if(dialogParent && dialogParent->window()) {
+            window_ = dialogParent->window();
+            window_->installEventFilter(this);
+        }
+    }
+    ~MinimizeAnswers() override {
+        if(box_) box_->removeEventFilter(this);
+        if(window_) window_->removeEventFilter(this);
+    }
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if(event->type() == QEvent::WindowStateChange && box_ && box_->isVisible()) {
+            auto* w = qobject_cast<QWidget*>(watched);
+            if(w && w->isMinimized()) box_->done(cancelId_);
+        }
+        return QObject::eventFilter(watched, event);
+    }
+private:
+    QPointer<ExplorerMessageBox> box_;
+    QPointer<QWidget> window_;
+    int cancelId_;
+};
+}  // namespace
+
+// exec() of a rename box; minimizing the window answers `cancelId`.
+static int execBox(ExplorerMessageBox* box, QWidget* dialogParent, int cancelId) {
+    MinimizeAnswers watch(box, dialogParent, cancelId);
+    if(dialogParent && dialogParent->window() && dialogParent->window()->isMinimized()) return cancelId;   // already minimized: nobody to ask
+    return box->exec();
+}
+static bool askYesNo(std::unique_ptr<ExplorerMessageBox> box, QWidget* dialogParent) { return execBox(box.get(), dialogParent, QMessageBox::No) == QMessageBox::Yes; }
 
 namespace {
 // Moves the content of the folder being renamed into the existing folder with the same name (through the transfer engine: its conflict dialog asks
@@ -768,19 +811,22 @@ void startMerge(const Fm::FilePath& source, const Fm::FilePath& target, QWidget*
 
 CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool isDir, const QString& oldName, const QString& newName,
                           Fm::FilePath* finalPath, NameProblem* problemOut) {
+    // Owner's request (divergence from M-C, docs/fidelity/rename-inline.md §9): a name refused through a BOX (taken, merge declined, extension
+    // change declined, too long, in use) that the user answers with No / Cancel / OK / Esc / X / minimizing ends the edit: Cancelled, the
+    // item keeps its old name. Windows keeps the editor open there. A name refused with the balloon only (".", "..") keeps the editor open.
     if(problemOut) *problemOut = NameProblem::None;
     if(newName == oldName) return CommitResult::Unchanged;
     QByteArray bytes = newName.toUtf8();
     const NameProblem problem = nameProblem(bytes);
     if(problem == NameProblem::TooLong) {   // the balloon names the forbidden characters: a long name gets the box of the file system's own refusal
-        failureBox(dialogParent, Outcome::NameTooLong, QString(), false)->exec();
-        return CommitResult::KeepEditing;
+        execBox(failureBox(dialogParent, Outcome::NameTooLong, QString(), false).get(), dialogParent, QMessageBox::Ok);
+        return CommitResult::Cancelled;
     }
     if(problem != NameProblem::None) {
         if(problemOut) *problemOut = problem;
         return problem == NameProblem::Empty ? CommitResult::Cancelled : CommitResult::KeepEditing;
     }
-    if(extensionChangeNeedsWarning(oldName, newName, isDir) && !askYesNo(extensionChangeBox(dialogParent))) return CommitResult::KeepEditing;
+    if(extensionChangeNeedsWarning(oldName, newName, isDir) && !askYesNo(extensionChangeBox(dialogParent), dialogParent)) return CommitResult::Cancelled;
     const Fm::FilePath parent = path.parent();
     QString typed = newName;
     for(int attempt = 0; attempt < 8; ++attempt) {
@@ -800,13 +846,13 @@ CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool 
             existing.isDir = existingIsRealFolder;
             if(isDir && !sourceIsLink && existing.isDir) {
                 FileFacts moving = factsOf(path);
-                if(!askYesNo(mergeFolderBox(dialogParent, existing, moving))) return CommitResult::KeepEditing;
+                if(!askYesNo(mergeFolderBox(dialogParent, existing, moving), dialogParent)) return CommitResult::Cancelled;
                 startMerge(path, target, dialogParent);
                 if(finalPath) *finalPath = target;
                 return CommitResult::Done;
             }
             const QString suggested = suggestFreeName(typed, isDir, [&](const QString& n) { return pathExists(parent, n.toUtf8()); });
-            if(!askYesNo(renameExistsBox(dialogParent, oldName, suggested, isDir && !sourceIsLink, existingLooksLikeAFolder))) return CommitResult::KeepEditing;
+            if(!askYesNo(renameExistsBox(dialogParent, oldName, suggested, isDir && !sourceIsLink, existingLooksLikeAFolder), dialogParent)) return CommitResult::Cancelled;
             typed = suggested;
             bytes = suggested.toUtf8();
             continue;   // never replaces: the suggestion is renamed with the same no-replace call
@@ -814,22 +860,22 @@ CommitResult commitRename(QWidget* dialogParent, const Fm::FilePath& path, bool 
         case Outcome::InUse: {
             const FileFacts facts = factsOf(path);
             auto box = inUseBox(dialogParent, facts, processHolding(path));
-            if(box->exec() == ExplorerMessageBoxSpec::kFirstNamedId) continue;   // Tentar novamente
-            return CommitResult::KeepEditing;                                     // Cancel: the editor stays open (measured)
+            if(execBox(box.get(), dialogParent, ExplorerMessageBoxSpec::kFirstNamedId + 1) == ExplorerMessageBoxSpec::kFirstNamedId) continue;   // Tentar novamente
+            return CommitResult::Cancelled;                                       // Cancel: the old name (owner; Windows keeps the editor open)
         }
         case Outcome::AccessDenied: {
             auto box = accessDeniedBox(dialogParent, factsOf(path), false);
-            if(box->exec() == ExplorerMessageBoxSpec::kFirstNamedId) continue;
+            if(execBox(box.get(), dialogParent, ExplorerMessageBoxSpec::kFirstNamedId + 1) == ExplorerMessageBoxSpec::kFirstNamedId) continue;
             return CommitResult::Cancelled;
         }
         case Outcome::NameTooLong:
-            failureBox(dialogParent, r.outcome, r.message, false)->exec();
-            return CommitResult::KeepEditing;
+            execBox(failureBox(dialogParent, r.outcome, r.message, false).get(), dialogParent, QMessageBox::Ok);
+            return CommitResult::Cancelled;
         case Outcome::InvalidName:
             if(problemOut) *problemOut = NameProblem::Separator;
             return CommitResult::KeepEditing;
         default:
-            failureBox(dialogParent, r.outcome, r.message, false)->exec();
+            execBox(failureBox(dialogParent, r.outcome, r.message, false).get(), dialogParent, QMessageBox::Ok);
             return CommitResult::Cancelled;
         }
     }
@@ -902,7 +948,7 @@ CommitResult commitRenameMany(QWidget* dialogParent, const QList<BatchEntry>& en
     const BatchPlan plan = planBatchRename(items, base, taken);
     for(const QString& n : plan.names) {
         const NameProblem problem = nameProblem(n.toUtf8());
-        if(problem == NameProblem::TooLong) { failureBox(dialogParent, Outcome::NameTooLong, QString(), false)->exec(); return CommitResult::KeepEditing; }
+        if(problem == NameProblem::TooLong) { execBox(failureBox(dialogParent, Outcome::NameTooLong, QString(), false).get(), dialogParent, QMessageBox::Ok); return CommitResult::Cancelled; }
         if(problem != NameProblem::None) return CommitResult::KeepEditing;
     }
     bool any = false;
@@ -1083,11 +1129,17 @@ EditorFilter::EditorFilter(Fm::FolderView* view, QWidget* editor) : QObject(edit
     fullTop_ = editor->y();
     if(auto* te = qobject_cast<QTextEdit*>(editor)) te->document()->setDocumentMargin(0);   // the box's own padding (style sheet) is the margin
     fitWidth();
-    if(auto* le = qobject_cast<QLineEdit*>(editor)) connect(le, &QLineEdit::textChanged, this, [this] { sanitize(); fitWidth(); });
-    else if(auto* te = qobject_cast<QTextEdit*>(editor)) connect(te, &QTextEdit::textChanged, this, [this] { sanitize(); fitWidth(); });
+    undo_.append({previous_, int(previous_.size())});
+    if(auto* le = qobject_cast<QLineEdit*>(editor)) connect(le, &QLineEdit::textChanged, this, [this] { sanitize(); fitWidth(); recordUndo(); });
+    else if(auto* te = qobject_cast<QTextEdit*>(editor)) connect(te, &QTextEdit::textChanged, this, [this] { sanitize(); fitWidth(); recordUndo(); });
+    window_ = editor->window();
+    if(window_ && window_ != editor) window_->installEventFilter(this);
 }
 
-EditorFilter::~EditorFilter() { delete labelCover_.data(); }
+EditorFilter::~EditorFilter() {
+    if(window_) window_->removeEventFilter(this);
+    delete labelCover_.data();
+}
 
 void EditorFilter::attach(Fm::FolderView* view, QObject* candidate) {
     if(!view || !candidate) return;
@@ -1218,7 +1270,7 @@ void EditorFilter::sanitize() {
     if(hadInvalid) refuse();
 }
 
-void EditorFilter::closeEditor() {
+void EditorFilter::closeEditor(bool focusList) {
     if(!view_ || !editor_ || !view_->childView()) return;
     closing_ = true;   // closing moves the focus to the list: the FocusOut that follows must not commit again
     QAbstractItemView* cv = view_->childView();
@@ -1226,6 +1278,97 @@ void EditorFilter::closeEditor() {
     if(!d) d = cv->itemDelegateForColumn(0);
     if(d) Q_EMIT d->closeEditor(editor_, QAbstractItemDelegate::RevertModelCache);   // a hint other than NoHint: the list does not rename again
     if(NameBalloon* b = balloonOf(editor_)) b->hide();
+    if(focusList) focusListAfterClose();
+}
+
+void EditorFilter::focusListAfterClose() {
+    // After a box or a minimize the editor no longer had the focus, so the list did not take it back itself. The focus goes to the list unless
+    // the user had put it somewhere else of the window (the click that ended the edit).
+    QAbstractItemView* cv = view_ ? view_->childView() : nullptr;
+    if(!cv) return;
+    QWidget* f = QApplication::focusWidget();
+    if(f && f != editor_.data() && !(editor_ && editor_->isAncestorOf(f)) && f->window() == cv->window()) return;
+    cv->setFocus(Qt::OtherFocusReason);
+}
+
+void EditorFilter::cancelEdit() {
+    if(closing_ || !editor_) return;
+    closeEditor(true);
+}
+
+// ---- text undo --------------------------------------------------------------------------------------------------------------------------------
+EditorFilter::UndoKey EditorFilter::undoKeyOf(const QKeyEvent* ke) {
+    const Qt::KeyboardModifiers mods = ke->modifiers() & ~Qt::KeypadModifier;
+    if(mods == Qt::ControlModifier && ke->key() == Qt::Key_Z) return UndoKey::Undo;
+    if(mods == Qt::ControlModifier && ke->key() == Qt::Key_Y) return UndoKey::Redo;
+    if(mods == (Qt::ControlModifier | Qt::ShiftModifier) && ke->key() == Qt::Key_Z) return UndoKey::Redo;
+    if(ke->matches(QKeySequence::Undo)) return UndoKey::Undo;
+    if(ke->matches(QKeySequence::Redo)) return UndoKey::Redo;
+    return UndoKey::None;
+}
+
+void EditorFilter::recordUndo() {
+    if(sanitizing_ || applyingUndo_ || !editor_) return;
+    const QString now = text();
+    const QString& before = undo_.isEmpty() ? now : undo_[undoAt_].text;
+    if(undo_.isEmpty()) { undo_.append({now, int(now.size())}); undoAt_ = 0; return; }
+    if(now == before) return;
+    int prefix = 0;
+    while(prefix < before.size() && prefix < now.size() && before.at(prefix) == now.at(prefix)) ++prefix;
+    int suffix = 0;
+    while(suffix < before.size() - prefix && suffix < now.size() - prefix && before.at(before.size() - 1 - suffix) == now.at(now.size() - 1 - suffix)) ++suffix;
+    const int removed = int(before.size()) - prefix - suffix;
+    const QString inserted = now.mid(prefix, now.size() - prefix - suffix);
+    // One keystroke typed (also over a selection) or erased: it joins the run at the top of the history when it continues it (as Windows' and
+    // Qt's own edits group a typed word); anything else (paste, cut, drop, a space) is a step of its own.
+    const bool typed = inserted.size() == 1 && !inserted.at(0).isSpace();
+    const bool erased = inserted.isEmpty() && removed == 1;
+    const bool atTop = undoAt_ == undo_.size() - 1 && undoAt_ > 0;
+    const bool joins = atTop && ((typed && removed == 0 && run_ == RunKind::Typing && prefix == runAt_)
+                                 || (erased && run_ == RunKind::Erasing && (prefix == runAt_ || prefix + 1 == runAt_)));
+    const UndoState state{now, prefix + int(inserted.size())};
+    if(joins) {
+        undo_[undoAt_] = state;
+    }
+    else {
+        while(undo_.size() > undoAt_ + 1) undo_.removeLast();   // a new change drops what could be redone
+        undo_.append(state);
+        if(undo_.size() > 200) undo_.removeAt(1);                // bounded; the first state (the name the editor opened with) always stays
+        undoAt_ = int(undo_.size()) - 1;
+    }
+    run_ = typed ? RunKind::Typing : (erased ? RunKind::Erasing : RunKind::None);
+    runAt_ = typed ? prefix + 1 : prefix;
+}
+
+void EditorFilter::stepUndo(int delta) {
+    const int target = undoAt_ + delta;
+    if(!editor_ || target < 0 || target >= undo_.size()) return;   // past the first / last state: nothing (the editor stays open)
+    const QString from = text();
+    const QString to = undo_[target].text;
+    // the caret goes where the text changed (the end of what comes back on undo / is put again on redo)
+    int prefix = 0;
+    while(prefix < from.size() && prefix < to.size() && from.at(prefix) == to.at(prefix)) ++prefix;
+    int suffix = 0;
+    while(suffix < from.size() - prefix && suffix < to.size() - prefix && from.at(from.size() - 1 - suffix) == to.at(to.size() - 1 - suffix)) ++suffix;
+    const int cursor = int(to.size()) - suffix;
+    applyingUndo_ = true;
+    sanitizing_ = true;   // the text of the history was accepted once: it is not filtered again (an old name may hold ':' on Linux)
+    if(auto* le = qobject_cast<QLineEdit*>(editor_.data())) {
+        le->setText(to);
+        le->setCursorPosition(cursor);
+    }
+    else if(auto* te = qobject_cast<QTextEdit*>(editor_.data())) {
+        te->setPlainText(to);
+        QTextCursor c = te->textCursor();
+        c.setPosition(qBound(0, cursor, int(to.size())));
+        te->setTextCursor(c);
+    }
+    sanitizing_ = false;
+    applyingUndo_ = false;
+    previous_ = to;
+    undoAt_ = target;
+    run_ = RunKind::None;
+    fitWidth();
 }
 
 bool EditorFilter::commit() {
@@ -1262,7 +1405,7 @@ bool EditorFilter::commit() {
                 if(!guardMany) return true;   // the editor (and this filter, its child) went away inside the box/job: touch nothing of ours
                 busy_ = false;
                 if(many == CommitResult::KeepEditing) { editor_->setFocus(); return false; }
-                closeEditor();
+                closeEditor(many == CommitResult::Cancelled);
                 if(!renamed.isEmpty()) {
                     Q_EMIT view_->inlineRenamed(oldName, newName);
                     new SelectAgain(view_, renamed, renamed.first());
@@ -1280,8 +1423,10 @@ bool EditorFilter::commit() {
     busy_ = false;
     switch(result) {
     case CommitResult::Unchanged:
-    case CommitResult::Cancelled:
         closeEditor();
+        return true;
+    case CommitResult::Cancelled:   // a refused name whose box was dismissed (or an empty name): the old name stays, the list has the focus
+        closeEditor(true);
         return true;
     case CommitResult::Done:
         Q_EMIT view_->inlineRenamed(oldName, newName);
@@ -1297,11 +1442,31 @@ bool EditorFilter::commit() {
 }
 
 bool EditorFilter::eventFilter(QObject* watched, QEvent* event) {
+    if(watched == window_.data() && watched != editor_.data()) {
+        // Owner: minimizing the window while the name is edited ends the edit with the old name (a box of ours that is open answers its
+        // cancel button itself, see execBox, and the commit then ends the edit).
+        if(event->type() == QEvent::WindowStateChange && window_->isMinimized() && !busy_) cancelEdit();
+        return QObject::eventFilter(watched, event);
+    }
     if(watched != editor_.data()) return QObject::eventFilter(watched, event);
     switch(event->type()) {
+    case QEvent::ShortcutOverride: {
+        // Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z belong to the text while the editor has the focus: the window's shortcuts (undo of file operations)
+        // must not fire.
+        auto* ke = static_cast<QKeyEvent*>(event);
+        if(undoKeyOf(ke) != UndoKey::None) {
+            ke->accept();
+            return true;
+        }
+        break;
+    }
     case QEvent::KeyPress: {
         auto* ke = static_cast<QKeyEvent*>(event);
         if(busy_) return true;
+        if(const UndoKey u = undoKeyOf(ke); u != UndoKey::None) {
+            stepUndo(u == UndoKey::Undo ? -1 : 1);
+            return true;
+        }
         if(ke->key() == Qt::Key_Escape) closing_ = true;   // the list drops the edit; the focus change that follows must not commit it
         if((ke->key() == Qt::Key_Return || ke->key() == Qt::Key_Enter) && !(ke->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier))) {
             commit();
@@ -1329,6 +1494,10 @@ bool EditorFilter::eventFilter(QObject* watched, QEvent* event) {
         break;
     case QEvent::FocusOut: {
         if(busy_ || closing_) return true;   // a box of ours is up / the editor is leaving: the list must not commit behind our back
+        if(editor_->window() && editor_->window()->isMinimized()) {   // the window went away by minimizing: the old name (owner)
+            cancelEdit();
+            return true;
+        }
         auto* fe = static_cast<QFocusEvent*>(event);
         if(fe->reason() == Qt::PopupFocusReason) break;
         QWidget* focus = QApplication::focusWidget();
