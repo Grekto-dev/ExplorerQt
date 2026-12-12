@@ -230,6 +230,53 @@ private Q_SLOTS:
         QVERIFY(w.box->text().isEmpty());
     }
 
+    // p13: "Abrir no Terminal" on a folder found in a SUB-folder opens the terminal in that folder (not where the search started). The
+    // terminal is a recorder named win11terminal (the emulator that ignores the inherited directory and needs -d).
+    void openInTerminalOnAFoundFolderUsesThatFolder() {
+        QTemporaryDir tree(QDir::tempPath() + QStringLiteral("/st-XXXXXX"));
+        const QString found = tree.path() + QStringLiteral("/a/b/Pasta zqk terminal");
+        QVERIFY(QDir().mkpath(found));
+        const QString bin = tree.path() + QStringLiteral("/bin"), rec = tree.path() + QStringLiteral("/rec");
+        QVERIFY(QDir().mkpath(bin));
+        {
+            QFile f(bin + QStringLiteral("/win11terminal"));
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write("#!/bin/sh\nprintf '%s\\0' \"$(pwd -P)\" \"$@\" > \"" + rec.toUtf8() + ".tmp\" && /bin/mv \"" + rec.toUtf8() + ".tmp\" \"" + rec.toUtf8() + "\"\n");
+            f.close();
+            QVERIFY(f.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner));
+        }
+        const QByteArray oldPath = qgetenv("PATH");
+        const QString oldTerminal = static_cast<Application*>(qApp)->settings().terminal();
+        auto restore = qScopeGuard([&] { qputenv("PATH", oldPath); static_cast<Application*>(qApp)->settings().setTerminal(oldTerminal); });
+        qputenv("PATH", bin.toLocal8Bit());
+        static_cast<Application*>(qApp)->settings().setTerminal(QStringLiteral("win11terminal"));
+        Win w = open(tree.path());
+        type(w, QStringLiteral("zqk"));
+        QVERIFY(waitDone(w));
+        QCOMPARE(shownNames(w.child->model()), QStringList({QStringLiteral("Pasta zqk terminal")}));
+        w.child->setFocus();
+        w.child->selectionModel()->setCurrentIndex(w.child->model()->index(0, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        QTest::qWait(300);
+        const auto files = w.page->selectedFiles();
+        QCOMPARE(int(files.size()), 1);
+        struct Probe : View { using View::prepareFileMenu; };
+        auto* menu = new Fm::FileMenu(files, files.front(), w.page->path(), true, QString(), w.page->folderView());
+        static_cast<Probe*>(w.page->folderView())->prepareFileMenu(menu);
+        QAction* terminal = nullptr;
+        for(QAction* a : menu->findChildren<QAction*>()) {
+            if(a->text().remove(QLatin1Char('&')) == QStringLiteral("Abrir no Terminal") && a->isVisible()) terminal = a;
+        }
+        QVERIFY(terminal);
+        terminal->trigger();
+        delete menu;
+        QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(rec), 10000);
+        QFile f(rec);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QList<QByteArray> parts = f.readAll().split('\0');
+        if(!parts.isEmpty() && parts.last().isEmpty()) parts.removeLast();
+        QCOMPARE(parts, (QList<QByteArray>{QFileInfo(found).canonicalFilePath().toUtf8(), "-d", found.toUtf8()}));
+    }
+
     void noMatchShowsTheMessageAndAnotherFolderEndsTheSearch() {
         Win w = open(fixture_.path());
         type(w, QStringLiteral("zzzqqq"));

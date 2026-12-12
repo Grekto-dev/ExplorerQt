@@ -92,7 +92,7 @@ class TerminalTest : public QObject {
         QFile f(file);
         if(!f.open(QIODevice::WriteOnly)) return false;
         const QByteArray name = QFileInfo(file).fileName().toUtf8();
-        f.write("#!/bin/sh\nr=\"$P13_RECS/" + name + ".$$\"\nprintf '%s\\0' \"$0\" \"$(pwd -P)\" \"$PWD\" \"$@\" > \"$r.tmp\" && mv \"$r.tmp\" \"$r\"\n");
+        f.write("#!/bin/sh\nr=\"$P13_RECS/" + name + ".$$\"\nprintf '%s\\0' \"$0\" \"$(pwd -P)\" \"$PWD\" \"$@\" > \"$r.tmp\" && /bin/mv \"$r.tmp\" \"$r\"\n");
         f.close();
         return f.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner | QFileDevice::ReadGroup
                                 | QFileDevice::ExeGroup | QFileDevice::ReadOther | QFileDevice::ExeOther);
@@ -132,7 +132,7 @@ class TerminalTest : public QObject {
     }
     // waits for `n` started recorders (and a moment for an unexpected extra one)
     QList<Record> waitRecords(int n) {
-        for(int i = 0; i < 500 && recFiles().size() < n; ++i) QTest::qWait(20);
+        for(int i = 0; i < 250 && recFiles().size() < n; ++i) QTest::qWait(20);
         QTest::qWait(100);
         return records();
     }
@@ -143,6 +143,11 @@ class TerminalTest : public QObject {
         GFileInfo* gi = g_file_query_info(path.gfile().get(), "standard::*,unix::*,access::*", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, nullptr);
         if(!gi) return {};
         return std::make_shared<const Fm::FileInfo>(Fm::GFileInfoPtr(gi, false), path, path.parent());
+    }
+    static Fm::FileInfoList infos(const QStringList& files) {
+        Fm::FileInfoList l;
+        for(const QString& f : files) l.push_back(infoOf(f));
+        return l;
     }
     // a main window showing `dir`, its folder loaded
     std::unique_ptr<MainWindow> openWindow(const QString& dir) {
@@ -406,7 +411,7 @@ private Q_SLOTS:
         // (c) the menu of a folder item: that folder; two folders: one terminal each; a file: no entry
         for(bool classic : {false, true}) {
             app()->settings().setClassicContextMenu(classic);
-            Fm::FileInfoList one{infoOf(sub)};
+            Fm::FileInfoList one = infos({sub});
             QVERIFY(one.front());
             auto* menu = new Fm::FileMenu(one, one.front(), fp(shown), true, QString(), view);
             view->prepareFileMenu(menu);
@@ -416,7 +421,7 @@ private Q_SLOTS:
             delete menu;
             expectOne(sub, classic ? "classic folder item" : "modern folder item");
 
-            Fm::FileInfoList two{infoOf(sub), infoOf(sub2)};
+            Fm::FileInfoList two = infos({sub, sub2});
             menu = new Fm::FileMenu(two, two.front(), fp(shown), true, QString(), view);
             view->prepareFileMenu(menu);
             t = terminalAction(menu);
@@ -435,7 +440,7 @@ private Q_SLOTS:
             QCOMPARE(dirs, (QStringList{sub2, sub}));   // "Second $one" < "Sub folder ç"
             clearRecs();
 
-            Fm::FileInfoList files{infoOf(file)};
+            Fm::FileInfoList files = infos({file});
             menu = new Fm::FileMenu(files, files.front(), fp(shown), true, QString(), view);
             view->prepareFileMenu(menu);
             QVERIFY2(!terminalAction(menu), "a file has no Open in Terminal");
@@ -444,7 +449,7 @@ private Q_SLOTS:
         // classic menu of a mixed selection (folder + file): the folder only
         {
             app()->settings().setClassicContextMenu(true);
-            Fm::FileInfoList mixed{infoOf(sub), infoOf(file)};
+            Fm::FileInfoList mixed = infos({sub, file});
             auto* menu = new Fm::FileMenu(mixed, mixed.front(), fp(shown), true, QString(), view);
             view->prepareFileMenu(menu);
             QAction* t = menu->findChild<QAction*>(u"explorerClassicTerminal"_s);
