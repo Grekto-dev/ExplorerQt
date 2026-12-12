@@ -18,6 +18,7 @@
 #include <libfm-qt6/createnewmenu.h>
 #include <libfm-qt6/core/folderconfig.h>
 
+#include <QAbstractButton>
 #include <QAbstractItemView>
 #include <QAction>
 #include <QClipboard>
@@ -200,6 +201,20 @@ class RenameTest : public QObject {
         });
     }
 
+    // Calls `use` on the next box that appears (it runs a nested modal loop under the call that opens it).
+    // A box still up 1.5 s after `use` ignored it: `*stuck` is set and the box is rejected (the test fails instead of hanging).
+    void onNextBox(const std::function<void(ExplorerMessageBox*)>& use, bool* stuck = nullptr) {
+        QTimer::singleShot(15, this, [this, use, stuck] {
+            ExplorerMessageBox* b = visibleBox();
+            if(!b) { onNextBox(use, stuck); return; }
+            QTest::qWait(60);   // the box finishes laying itself out
+            QPointer<ExplorerMessageBox> guard(b);
+            use(b);
+            QTimer::singleShot(1500, this, [guard, stuck] {
+                if(guard && guard->isVisible()) { if(stuck) *stuck = true; guard->reject(); }
+            });
+        });
+    }
     // Opens the editor of `name` with F2 / the Rename action.
     QWidget* beginRename(Win& w, const QString& name) {
         const QModelIndex idx = indexOf(w, name);
@@ -701,7 +716,7 @@ private Q_SLOTS:
         QVERIFY(e);
         QTRY_COMPARE(selectedOf(e), QStringLiteral("aadoc"));          // F2: the name without the extension
         setTextOf(e, typed);
-        // No: nothing happens, the editor stays open (M-C)
+        // No: nothing is renamed and the edit ends with the old name (owner's request; M-C kept the editor open)
         Seen no;
         answerNext(QMessageBox::No, &no);
         QTest::keyClick(e, Qt::Key_Return);
@@ -713,8 +728,10 @@ private Q_SLOTS:
         QCOMPARE(no.defaultId, int(QMessageBox::Yes));
         QVERIFY(QFile::exists(d.filePath(QStringLiteral("aadoc.txt"))));
         QVERIFY(!QFile::exists(d.filePath(typed)));
-        QVERIFY(editorOf(w) == e);
-        QCOMPARE(textOf(e), typed);
+        QTRY_VERIFY(!editorOf(w));
+        e = beginRename(w, QStringLiteral("aadoc.txt"));
+        QVERIFY(e);
+        setTextOf(e, typed);
         // Yes: renamed
         Seen yes;
         answerNext(QMessageBox::Yes, &yes);
@@ -733,7 +750,7 @@ private Q_SLOTS:
         QVERIFY2(s.height() >= 148 && s.height() <= 175, qPrintable(QStringLiteral("%1x%2").arg(s.width()).arg(s.height())));   // the engine's Shell padding: +21 px, declared gap
         QCOMPARE(box->spec().profile, ExplorerMessageBoxSpec::Profile::Shell);
         QCOMPARE(box->spec().resolvedDefaultId(), int(QMessageBox::Yes));
-        QCOMPARE(box->spec().resolvedEscapeId(), -1);        // Esc / X do nothing: the measured box cannot be dismissed that way
+        QCOMPARE(box->spec().resolvedEscapeId(), int(QMessageBox::No));   // owner: Esc / X = No (M-C measured Esc doing nothing)
         qInfo() << "extension box" << s;
     }
     void noWarningForTheSameExtensionOrFolders() {
@@ -779,7 +796,10 @@ private Q_SLOTS:
         QCOMPARE(no.defaultId, int(QMessageBox::Yes));
         QCOMPARE(readAll(d.filePath(QStringLiteral("Novo(a) Documento de Texto.txt"))), QByteArray("first"));
         QCOMPARE(readAll(d.filePath(QStringLiteral("Novo(a) Documento de Texto (2).txt"))), QByteArray("second"));
-        QVERIFY(editorOf(w) == e);                               // No: back to the editor
+        QTRY_VERIFY(!editorOf(w));                               // No: the edit ends, the old name stays (owner; M-C went back to the editor)
+        e = beginRename(w, QStringLiteral("Novo(a) Documento de Texto (2).txt"));
+        QVERIFY(e);
+        setTextOf(e, QStringLiteral("Novo(a) Documento de Texto.txt"));
         Seen yes;
         answerNext(QMessageBox::Yes, &yes);
         QTest::keyClick(e, Qt::Key_Return);
@@ -820,9 +840,8 @@ private Q_SLOTS:
         QVERIFY(no.dataLines.contains(QStringLiteral("por este?")));
         QVERIFY(QFile::exists(d.filePath(QStringLiteral("origem/novo.txt"))));     // No: nothing moved
         QVERIFY(QFile::exists(d.filePath(QStringLiteral("alvo/dono.txt"))));
-        QVERIFY(editorOf(w) == e);
-        QTest::keyClick(e, Qt::Key_Escape);
-        QTRY_VERIFY(!editorOf(w));
+        QTRY_VERIFY(!editorOf(w));                                                   // No: the old name (owner)
+        QVERIFY(QFileInfo(d.filePath(QStringLiteral("origem"))).isDir());
     }
 
 
@@ -865,7 +884,10 @@ private Q_SLOTS:
         QCOMPARE(no.info, QStringLiteral("Já há uma pasta com o mesmo nome neste local."));
         QCOMPARE(snapshot(d.path()), before);                                          // No: nothing moved, the link is still there
         QVERIFY(QFileInfo(d.filePath(QStringLiteral("lnk"))).isSymLink());
-        QVERIFY(editorOf(w) == e);
+        QTRY_VERIFY(!editorOf(w));
+        e = beginRename(w, QStringLiteral("lnk"));
+        QVERIFY(e);
+        setTextOf(e, QStringLiteral("existente"));
         Seen yes;
         answerNext(QMessageBox::Yes, &yes);
         QTest::keyClick(e, Qt::Key_Return);
@@ -885,7 +907,7 @@ private Q_SLOTS:
         linkFixture(d.path());
         const QStringList before = snapshot(d.path());
         Seen no;
-        QCOMPARE(commitIn(d.path(), QStringLiteral("origem"), QStringLiteral("alvo"), true, QMessageBox::No, &no), R::CommitResult::KeepEditing);
+        QCOMPARE(commitIn(d.path(), QStringLiteral("origem"), QStringLiteral("alvo"), true, QMessageBox::No, &no), R::CommitResult::Cancelled);
         QVERIFY(no.shown);
         QCOMPARE(no.title, QStringLiteral("Renomear Pasta"));                          // not "Confirmar substituição de pasta"
         QCOMPARE(snapshot(d.path()), before);
@@ -918,7 +940,7 @@ private Q_SLOTS:
         linkFixture(d.path());
         const QStringList before = snapshot(d.path());
         Seen no;
-        QCOMPARE(commitIn(d.path(), from, to, isDir, QMessageBox::No, &no), R::CommitResult::KeepEditing);
+        QCOMPARE(commitIn(d.path(), from, to, isDir, QMessageBox::No, &no), R::CommitResult::Cancelled);
         QVERIFY(no.shown);
         QVERIFY2(no.title == QStringLiteral("Renomear Arquivo") || no.title == QStringLiteral("Renomear Pasta"), qPrintable(no.title));
         QVERIFY2(no.title != QStringLiteral("Confirmar substituição de pasta"), "a link must never reach the merge box");
@@ -947,7 +969,7 @@ private Q_SLOTS:
         QTemporaryDir d;
         linkFixture(d.path());
         Seen no;
-        QCOMPARE(commitIn(d.path(), from, to, isDir, QMessageBox::No, &no), R::CommitResult::KeepEditing);
+        QCOMPARE(commitIn(d.path(), from, to, isDir, QMessageBox::No, &no), R::CommitResult::Cancelled);
         QVERIFY(no.shown);
         QCOMPARE(no.info, info);
     }
@@ -955,7 +977,7 @@ private Q_SLOTS:
         QTemporaryDir d;
         linkFixture(d.path());
         Seen no;
-        QCOMPARE(commitIn(d.path(), QStringLiteral("origem"), QStringLiteral("existente"), true, QMessageBox::No, &no), R::CommitResult::KeepEditing);
+        QCOMPARE(commitIn(d.path(), QStringLiteral("origem"), QStringLiteral("existente"), true, QMessageBox::No, &no), R::CommitResult::Cancelled);
         QCOMPARE(no.title, QStringLiteral("Confirmar substituição de pasta"));
     }
 
@@ -1021,7 +1043,7 @@ private Q_SLOTS:
         QVERIFY(no.shown);
         QCOMPARE(no.textFormat, Qt::PlainText);
         QVERIFY2(no.text.contains(QStringLiteral("<b>x&amp;.txt")), qPrintable(no.text));
-        QTest::keyClick(e, Qt::Key_Escape);
+        QTRY_VERIFY(!editorOf(w));
     }
 
     // ======================================================================== review B3 / B4
@@ -1051,10 +1073,8 @@ private Q_SLOTS:
         QTest::keyClick(e, Qt::Key_Return);
         QVERIFY2(box.shown, "the 'too long' box did not open");
         QCOMPARE(box.text, QStringLiteral("O nome do arquivo é muito longo."));
-        QVERIFY(!R::balloonOf(e) || !R::balloonOf(e)->isVisible());                    // the "\\ / : * ? ..." balloon says something else
-        QVERIFY(editorOf(w) == e);
+        QTRY_VERIFY(!editorOf(w));                                                     // OK: the old name (owner)
         QCOMPARE(names(d.path()), QStringList{QStringLiteral("f.txt")});
-        QTest::keyClick(e, Qt::Key_Escape);
     }
 
     // ======================================================================== names are bytes
@@ -1100,7 +1120,7 @@ private Q_SLOTS:
     }
 
     // ======================================================================== errors of the file system -> boxes
-    void inUseAsksArquivoEmUsoAndCancelKeepsTheEditor() {
+    void inUseAsksArquivoEmUsoAndCancelRestoresTheName() {
         QTemporaryDir d;
         writeFile(d.filePath(QStringLiteral("ablock.txt")), "abc");
         auto w = open(d.path());
@@ -1129,8 +1149,11 @@ private Q_SLOTS:
         QVERIFY(cancel.dataLines.value(1).startsWith(QStringLiteral("Tipo: ")));
         QCOMPARE(cancel.dataLines.value(2), QStringLiteral("Tamanho: 3 bytes"));
         QVERIFY(cancel.dataLines.value(3).startsWith(QStringLiteral("Data de modificação: ")));
-        QVERIFY(editorOf(w) == e);                                       // Cancel: the editor stays open (M-C)
+        QTRY_VERIFY(!editorOf(w));                                       // Cancel: the old name (owner; M-C kept the editor open)
         QVERIFY(QFile::exists(d.filePath(QStringLiteral("ablock.txt"))));
+        e = beginRename(w, QStringLiteral("ablock.txt"));
+        QVERIFY(e);
+        setTextOf(e, QStringLiteral("ablock2.txt"));
         // Tentar novamente: asks the file system again; the second time it works
         Seen retry;
         answerNext(kRetryId, &retry);
@@ -1478,8 +1501,7 @@ private Q_SLOTS:
         QTest::keyClick(e, Qt::Key_Return);
         QVERIFY(seen.shown);
         QCOMPARE(outcome(g.dir.path()), (QStringList{u"a.txt <- a.txt"_s, u"b.txt <- b.txt"_s}));
-        QVERIFY(editorOf(w) == e);                                             // the editor stays open for a shorter name
-        QTest::keyClick(e, Qt::Key_Escape);
+        QTRY_VERIFY(!editorOf(w));                                             // the edit ends, the names stay (owner)
     }
     void theMenuRenameOfASelectionOpensTheSameEditor() {
         Group g; g.make({u"a.txt"_s, u"b.txt"_s});
@@ -1679,6 +1701,198 @@ private Q_SLOTS:
             QTest::keyClick(e, Qt::Key_Escape);
         }
         return lines;
+    }
+    // ======================================================================== owner's request: a refused name that is dismissed restores the old name
+    // Every box of a refused name x every way of dismissing it (its No / Cancel / OK button, Esc, the X, minimizing the window): the edit ends,
+    // nothing on disk changed, the list shows the old name, selected and current, with the focus. (Windows keeps the editor open: divergence
+    // asked by the owner, docs/fidelity/rename-inline.md §9.)
+    void dismissingTheBoxOfARefusedNameRestoresTheOldName_data() {
+        QTest::addColumn<QString>("box");
+        QTest::addColumn<QString>("how");
+        for(const char* box : {"extension", "takenFile", "takenFolderName", "merge", "tooLong", "inUse"})
+            for(const char* how : {"button", "esc", "x", "minimize"}) QTest::addRow("%s-%s", box, how) << QString::fromLatin1(box) << QString::fromLatin1(how);
+    }
+    void dismissingTheBoxOfARefusedNameRestoresTheOldName() {
+        QFETCH(QString, box);
+        QFETCH(QString, how);
+        QTemporaryDir d;
+        writeFile(d.filePath(u"a.txt"_s), "a");
+        writeFile(d.filePath(u"b.txt"_s), "b");
+        QVERIFY(QDir(d.path()).mkpath(u"pa/x"_s));
+        QVERIFY(QDir(d.path()).mkpath(u"pb/y"_s));
+        const QStringList before = snapshot(d.path());
+        auto w = open(d.path());
+        QString from = u"a.txt"_s, to;
+        int cancelId = QMessageBox::No;
+        QString title;
+        if(box == u"extension"_s) { to = u"a.zzz"_s; title = u"Renomear"_s; }
+        else if(box == u"takenFile"_s) { to = u"b.txt"_s; title = u"Renomear Arquivo"_s; }
+        else if(box == u"takenFolderName"_s) { from = u"pa"_s; to = u"b.txt"_s; title = u"Renomear Pasta"_s; }
+        else if(box == u"merge"_s) { from = u"pa"_s; to = u"pb"_s; title = u"Confirmar substituição de pasta"_s; }
+        else if(box == u"tooLong"_s) { to = QString(300, QLatin1Char('x')) + u".txt"_s; cancelId = QMessageBox::Ok; title = u"Renomear"_s; }
+        else if(box == u"inUse"_s) {
+            to = u"c.txt"_s; cancelId = kCancelId; title = u"Arquivo em Uso"_s;
+            R::setRenameOverrideForTests([](const Fm::FilePath&, const QByteArray&) { R::OpResult r; r.outcome = R::Outcome::InUse; r.err = EBUSY; return r; });
+        }
+        QWidget* e = beginRename(w, from);
+        QVERIFY(e);
+        setTextOf(e, to);
+        QString seenTitle;
+        bool closeEnabled = true, answered = false, stuck = false;
+        onNextBox([&](ExplorerMessageBox* b) {
+                seenTitle = b->windowTitle().isEmpty() ? b->spec().title : b->windowTitle();
+                answered = true;
+                if(how == u"button"_s) { if(auto* btn = b->button(cancelId)) btn->click(); else b->reject(); }
+                else if(how == u"esc"_s) QTest::keyClick(b, Qt::Key_Escape);
+                else if(how == u"x"_s) {
+                    auto* x = b->findChild<QAbstractButton*>(u"transferClose"_s);
+                    closeEnabled = x && x->isEnabled();
+                    if(closeEnabled) x->click(); else b->reject();
+                }
+                else w.window->showMinimized();
+        }, &stuck);
+        QTest::keyClick(e, Qt::Key_Return);
+        QVERIFY(answered);
+        QCOMPARE(seenTitle, title);
+        QVERIFY2(closeEnabled, "the X of the box is disabled");
+        QTRY_VERIFY(!visibleBox());
+        QVERIFY2(!stuck, "the box ignored the dismissal");
+        QTRY_VERIFY2(!editorOf(w), "the editor stayed open after the refused name was dismissed");
+        QVERIFY(!visibleBox());
+        QCOMPARE(snapshot(d.path()), before);
+        if(how == u"minimize"_s) { w.window->showNormal(); w.window->activateWindow(); QTest::qWait(50); }
+        const QModelIndex idx = indexOf(w, from);
+        QVERIFY(idx.isValid());
+        QCOMPARE(idx.data(Qt::DisplayRole).toString(), from);
+        QCOMPARE(w.cv()->currentIndex().siblingAtColumn(0), idx);
+        QVERIFY(w.cv()->selectionModel()->isSelected(idx));
+        QTRY_COMPARE(w.window->focusWidget(), static_cast<QWidget*>(w.cv()));
+    }
+    // The same with no box: the balloon of "." (Esc with the balloon up, or minimizing) and a plain edit being minimized.
+    void escOrMinimizeWithTheBalloonUpRestoresTheOldName_data() {
+        QTest::addColumn<QString>("typed");
+        QTest::addColumn<bool>("minimize");
+        QTest::newRow("dots-esc") << u".."_s << false;
+        QTest::newRow("dots-minimize") << u".."_s << true;
+        QTest::newRow("valid-minimize") << u"novo.txt"_s << true;
+    }
+    void escOrMinimizeWithTheBalloonUpRestoresTheOldName() {
+        QFETCH(QString, typed);
+        QFETCH(bool, minimize);
+        QTemporaryDir d;
+        writeFile(d.filePath(u"a.txt"_s), "a");
+        auto w = open(d.path());
+        QWidget* e = beginRename(w, u"a.txt"_s);
+        QVERIFY(e);
+        setTextOf(e, typed);
+        if(typed == u".."_s) {
+            QTest::keyClick(e, Qt::Key_Return);
+            QVERIFY(editorOf(w) == e);
+            QVERIFY(R::balloonOf(e) && R::balloonOf(e)->isVisible());
+        }
+        QPointer<QWidget> balloon = R::balloonOf(e);
+        if(minimize) w.window->showMinimized();
+        else QTest::keyClick(e, Qt::Key_Escape);
+        QTRY_VERIFY(!editorOf(w));
+        QVERIFY(!balloon || !balloon->isVisible());
+        QCOMPARE(names(d.path()), QStringList{u"a.txt"_s});
+        if(minimize) { w.window->showNormal(); w.window->activateWindow(); QTest::qWait(50); }
+        QVERIFY(w.cv()->selectionModel()->isSelected(indexOf(w, u"a.txt"_s)));
+        QTRY_COMPARE(w.window->focusWidget(), static_cast<QWidget*>(w.cv()));
+    }
+    // New > Folder, then a taken name dismissed: the item keeps its default name (it is NOT deleted, as Esc on a new folder in Windows).
+    void aNewFolderWhoseNameIsRefusedKeepsTheDefaultName() {
+        QTemporaryDir d;
+        writeFile(d.filePath(u"b.txt"_s), "b");
+        auto w = open(d.path());
+        action(w, "actionNewFolder")->trigger();
+        QWidget* e = nullptr;
+        QTRY_VERIFY_WITH_TIMEOUT((e = editorOf(w)) != nullptr, 5000);
+        QTRY_COMPARE(selectedOf(e), u"Nova pasta"_s);
+        setTextOf(e, u"b.txt"_s);
+        Seen seen;
+        bool stuck = false;
+        onNextBox([&](ExplorerMessageBox* b) {
+                seen.shown = true;
+                seen.title = b->spec().title;
+                QTest::keyClick(b, Qt::Key_Escape);
+        }, &stuck);
+        QTest::keyClick(e, Qt::Key_Return);
+        QVERIFY(seen.shown);
+        QTRY_VERIFY(!visibleBox());
+        QVERIFY2(!stuck, "Esc did not close the box");
+        QCOMPARE(seen.title, u"Renomear Pasta"_s);
+        QTRY_VERIFY(!editorOf(w));
+        QCOMPARE(names(d.path()), (QStringList{u"Nova pasta"_s, u"b.txt"_s}));
+        QVERIFY(QFileInfo(d.filePath(u"Nova pasta"_s)).isDir());
+        QTRY_VERIFY(w.cv()->selectionModel()->isSelected(indexOf(w, u"Nova pasta"_s)));
+    }
+
+    // ======================================================================== owner's request: Ctrl+Z / Ctrl+Y in the rename editor undo the TEXT
+    void undoAndRedoInTheEditorChangeOnlyItsText_data() {
+        QTest::addColumn<int>("mode");
+        QTest::newRow("details") << int(Fm::FolderView::DetailedListMode);
+        QTest::newRow("list") << int(Fm::FolderView::CompactMode);
+        QTest::newRow("icons") << int(Fm::FolderView::IconMode);
+    }
+    void undoAndRedoInTheEditorChangeOnlyItsText() {
+        QFETCH(int, mode);
+        QTemporaryDir d;
+        writeFile(d.filePath(u"abc.txt"_s), "x");
+        auto w = open(d.path(), Fm::FolderView::ViewMode(mode));
+        // the window's own Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z (the undo of file operations): must not fire while the name is edited
+        int fired = 0;
+        for(const QKeySequence& k : {QKeySequence(Qt::CTRL | Qt::Key_Z), QKeySequence(Qt::CTRL | Qt::Key_Y), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Z)}) {
+            auto* a = new QAction(w.window.get());
+            a->setShortcut(k);
+            a->setShortcutContext(Qt::WindowShortcut);
+            connect(a, &QAction::triggered, this, [&fired] { ++fired; });
+            w.window->addAction(a);
+        }
+        QWidget* e = beginRename(w, u"abc.txt"_s);
+        QVERIFY(e);
+        QTRY_COMPARE(selectedOf(e), u"abc"_s);
+        QVERIFY(e->hasFocus());
+        QTest::keyClicks(e, u"xyz"_s);                     // typed over the selection: ONE step
+        QCOMPARE(textOf(e), u"xyz.txt"_s);
+        QTest::keyClick(e, '*');                           // refused: no step
+        QCOMPARE(textOf(e), u"xyz.txt"_s);
+        if(auto* le = qobject_cast<QLineEdit*>(e)) le->insert(u"q:r"_s);       // a paste: one step, filtered to "qr"
+        else qobject_cast<QTextEdit*>(e)->textCursor().insertText(u"q:r"_s);
+        QCOMPARE(textOf(e), u"xyzqr.txt"_s);
+        const int tall = e->height();
+        QTest::keyClick(e, Qt::Key_Z, Qt::ControlModifier);
+        QCOMPARE(textOf(e), u"xyz.txt"_s);
+        QTest::keyClick(e, Qt::Key_Z, Qt::ControlModifier);
+        QCOMPARE(textOf(e), u"abc.txt"_s);
+        QTest::keyClick(e, Qt::Key_Z, Qt::ControlModifier);   // past the start: the original name, the editor stays
+        QCOMPARE(textOf(e), u"abc.txt"_s);
+        QVERIFY(editorOf(w) == e);
+        QTest::keyClick(e, Qt::Key_Y, Qt::ControlModifier);
+        QCOMPARE(textOf(e), u"xyz.txt"_s);
+        QTest::keyClick(e, Qt::Key_Z, Qt::ControlModifier | Qt::ShiftModifier);
+        QCOMPARE(textOf(e), u"xyzqr.txt"_s);
+        QTest::keyClick(e, Qt::Key_Y, Qt::ControlModifier);   // past the end: nothing
+        QCOMPARE(textOf(e), u"xyzqr.txt"_s);
+        QCOMPARE(e->height(), tall);
+        // erasing is a run too; a new change after an undo drops the redo
+        QTest::keyClick(e, Qt::Key_Backspace);
+        QTest::keyClick(e, Qt::Key_Backspace);
+        const QString erased = textOf(e);
+        QCOMPARE(erased, u"xyz.txt"_s);
+        QTest::keyClick(e, Qt::Key_Z, Qt::ControlModifier);
+        QCOMPARE(textOf(e), u"xyzqr.txt"_s);
+        QTest::keyClick(e, Qt::Key_Y, Qt::ControlModifier);
+        QCOMPARE(textOf(e), erased);
+        QCOMPARE(fired, 0);
+        setTextOf(e, u"novo.txt"_s);
+        QTest::keyClick(e, Qt::Key_Return);
+        QTRY_VERIFY(!editorOf(w));
+        QCOMPARE(names(d.path()), QStringList{u"novo.txt"_s});
+        // with the editor closed the window's Ctrl+Z is the window's again
+        w.cv()->setFocus();
+        QTest::keyClick(w.cv(), Qt::Key_Z, Qt::ControlModifier);
+        QCOMPARE(fired, 1);
     }
     void textFitMatrix() {
         // The balloon's lines and the boxes' texts must fit what they are drawn in, at the DPR / font scale of this run.
