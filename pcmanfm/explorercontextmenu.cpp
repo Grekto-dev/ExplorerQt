@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorercontextmenu.h"
+#include "explorerundo.h"
 #include "application.h"
 #include "exploreranimation.h"
 #include "explorericons.h"
@@ -178,7 +179,8 @@ void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, c
             sub->addAction(makeAction(sub, label, [files, dir = t.dir, dialogParent] { createShortcuts(dialogParent(), files, dir); }));
         else
             sub->addAction(makeAction(sub, label, [sources, dir = t.dir, dialogParent] {
-                Fm::FileOperation::copyFiles(sources, Fm::FilePath::fromLocalPath(dir.toUtf8().constData()), dialogParent());
+                const auto dest = Fm::FilePath::fromLocalPath(dir.toUtf8().constData());
+                ExplorerUndo::watch(Fm::FileOperation::copyFiles(sources, dest, dialogParent()), sources, dest);
             }));
     };
     for(const auto& t : targets) addTarget(t);
@@ -1064,7 +1066,9 @@ void styleModernFolderList(Fm::FolderMenu* menu, const FolderMenuParts& parts, b
     if(trash) for(QAction* a : extras) { a->setIcon(modernRowIcon(QStringLiteral("recycle-empty"))); trashRows << a; }
     QAction* more = showMoreRow(menu, hooks);
     useModernStyle(menu);
-    arrange(menu, {{view, menu->sortAction()}, trash ? trashRows + QList<QAction*>{menu->propertiesAction()} : QList<QAction*>{menu->createAction(), menu->propertiesAction()}, {terminal}, {more}});
+    QAction* undoRow = trash ? nullptr : ExplorerUndo::undoAction(menu, folder);   // measured: after the Sort/Group group, before Novo
+    QAction* redoRow = trash ? nullptr : ExplorerUndo::redoAction(menu, folder);
+    arrange(menu, {{view, menu->sortAction()}, trash ? trashRows + QList<QAction*>{menu->propertiesAction()} : QList<QAction*>{undoRow, redoRow, menu->createAction(), menu->propertiesAction()}, {terminal}, {more}});
     rewireLibfmRows(menu);
 }
 
@@ -1310,7 +1314,7 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
     // where "Give access to" sits in the reference, so no real function is lost.
     arrange(menu, {
         {view, menu->sortAction(), refresh},
-        {menu->pasteAction(), terminal},
+        {menu->pasteAction(), ExplorerUndo::undoAction(menu, folder), ExplorerUndo::redoAction(menu, folder), terminal},   // measured: after Colar
         {menu->selectAllAction(), menu->showHiddenAction()},
         extras,
         {menu->createAction()},

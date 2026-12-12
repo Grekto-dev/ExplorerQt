@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerrenameprompts.h"
+#include "explorerundo.h"
 #include "explorerlanguage.h"
 #include "explorerdatetime.h"
 
@@ -277,6 +278,7 @@ OpResult createEntry(CreateKind kind, const Fm::FilePath& dir, QString baseName,
             break;
         }
         if(ok) {
+            ExplorerUndo::recordCreated(child);   // Ctrl+Z history (Novo)
             r.name = name;
             r.path = child;
             return r;
@@ -348,7 +350,11 @@ OpResult renameEntry(const Fm::FilePath& path, const QByteArray& newName) {
 
 static RenameFn gRenameOverride;
 void setRenameOverrideForTests(RenameFn fn) { gRenameOverride = std::move(fn); }
-static OpResult performRename(const Fm::FilePath& path, const QByteArray& name) { return gRenameOverride ? gRenameOverride(path, name) : renameEntry(path, name); }
+static OpResult performRename(const Fm::FilePath& path, const QByteArray& name) {
+    OpResult r = gRenameOverride ? gRenameOverride(path, name) : renameEntry(path, name);
+    if(r.ok() && r.path) ExplorerUndo::recordRename(path, r.path);   // success path of the commit: Ctrl+Z history
+    return r;
+}
 
 // ================================================================== boxes
 FileFacts factsOf(const Fm::FilePath& path) {

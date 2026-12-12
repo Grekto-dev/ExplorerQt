@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "explorerfileicon.h"
 #include "explorerfileprompts.h"
+#include "explorerundo.h"
 #include "application.h"
 #include "settings.h"
 #include "explorercontent.h"
@@ -574,7 +575,7 @@ namespace {
 Fm::FileOperation* runOperation(ExplorerFilePrompts::Kind kind, Fm::FilePathList paths, QWidget* parent) {
     if(hook()) { hook()(kind, paths); return nullptr; }
     // prompt = false: the question was ours, libfm must not ask it again
-    if(kind == ExplorerFilePrompts::Kind::MoveToTrash) return Fm::FileOperation::trashFiles(std::move(paths), false, parent);
+    if(kind == ExplorerFilePrompts::Kind::MoveToTrash) return ExplorerUndo::watch(Fm::FileOperation::trashFiles(paths, false, parent), paths);   // Ctrl+Z history
     return Fm::FileOperation::deleteFiles(std::move(paths), false, parent);
 }
 

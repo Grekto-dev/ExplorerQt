@@ -73,6 +73,7 @@ set(pcmanfm_CORE_SRCS
     explorerchooser.cpp
     explorermessagebox.cpp
     explorerfileprompts.cpp
+    explorerundo.cpp
     explorersafetext.cpp
     explorerdragdrop.cpp
     explorerdragdrop.h

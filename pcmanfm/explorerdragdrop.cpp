@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerdragdrop.h"
+#include "explorerundo.h"
 #include "explorerbreadcrumb.h"
 #include "explorermessagebox.h"
 #include "exploreranimation.h"
@@ -266,8 +267,8 @@ void perform(const Plan& plan, const QStringList& sources, const Fm::FilePath& d
     Fm::FilePathList list;
     for(const QString& s : sources) list.emplace_back(Fm::FilePath::fromLocalPath(s.toUtf8().constData()));
     switch(plan.action) {
-    case Qt::MoveAction: Fm::FileOperation::moveFiles(list, dest); break;
-    case Qt::CopyAction: Fm::FileOperation::copyFiles(list, dest); break;
+    case Qt::MoveAction: ExplorerUndo::watch(Fm::FileOperation::moveFiles(list, dest), list, dest); break;
+    case Qt::CopyAction: ExplorerUndo::watch(Fm::FileOperation::copyFiles(list, dest), list, dest); break;
     case Qt::LinkAction: Fm::FileOperation::symlinkFiles(list, dest); break;
     default: break;
     }
@@ -284,8 +285,8 @@ void performUrls(const Plan& plan, const QList<QUrl>& urls, const Fm::FilePath& 
         return;
     }
     switch(plan.action) {
-    case Qt::MoveAction: Fm::FileOperation::moveFiles(list, dest); break;
-    case Qt::CopyAction: Fm::FileOperation::copyFiles(list, dest); break;
+    case Qt::MoveAction: ExplorerUndo::watch(Fm::FileOperation::moveFiles(list, dest), list, dest); break;
+    case Qt::CopyAction: ExplorerUndo::watch(Fm::FileOperation::copyFiles(list, dest), list, dest); break;
     default: break;
     }
 }

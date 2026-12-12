@@ -587,8 +587,8 @@ protected:
                 return;
             }
             switch(askDropAction(Qt::CopyAction | Qt::MoveAction | Qt::LinkAction, where, viewport())) {
-            case Qt::CopyAction: Fm::FileOperation::copyFiles(sources, dest); break;
-            case Qt::MoveAction: Fm::FileOperation::moveFiles(sources, dest); break;
+            case Qt::CopyAction: ExplorerUndo::watch(Fm::FileOperation::copyFiles(sources, dest), sources, dest); break;
+            case Qt::MoveAction: ExplorerUndo::watch(Fm::FileOperation::moveFiles(sources, dest), sources, dest); break;
             case Qt::LinkAction: Fm::FileOperation::symlinkFiles(sources, dest); break;
             default: break;
             }
