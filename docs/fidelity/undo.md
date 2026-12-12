@@ -51,7 +51,10 @@ observed there.
 
 Cost: recording adds one `lstat` per top-level item of the operation (identity), nothing per folder item, no timers or polling. The Lixeira
 is enumerated only when an undo/redo needs it. Measured on one core (`taskset -c 0`, Debug build, `UNDO_BENCH=1 tst_undo benchRecordingCost`):
-see the numbers in the section below.
+copying 1000 files through libfm's job costs the same process CPU with and without the recording (two runs, medians 147/134 ms and
+109/111 ms; the spread between repetitions is larger than the difference); `recordRename` costs 0.004 ms of CPU per item; the background
+context menu needs 1.81-1.85 ms of GUI-thread CPU from the right click to Show with an empty history and 1.93-2.20 ms with the undo row
+present (one more row; minima 1.65-1.70 vs 1.70-1.74 ms).
 
 ## Tests
 
