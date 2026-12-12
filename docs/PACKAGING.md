@@ -38,11 +38,11 @@ What was proven here, and what only the GitHub runner can prove, is listed under
 
 ```bash
 ./scripts/make-portable-prefix.sh --prefix /tmp/prefix/explorerqt --install-dir .state/install-release --overlay .state/libfm-overlay-release
-./scripts/make-deb.sh --prefix /tmp/prefix/explorerqt --out dist --without-debug     # explorerqt_0.3.3_amd64.deb
-./scripts/verify-deb.sh dist/explorerqt_0.3.3_amd64.deb [--xserver Xephyr|Xvfb]       # without installing, without root
+./scripts/make-deb.sh --prefix /tmp/prefix/explorerqt --out dist --without-debug     # explorerqt_0.3.4_amd64.deb
+./scripts/verify-deb.sh dist/explorerqt_0.3.4_amd64.deb [--xserver Xephyr|Xvfb]       # without installing, without root
 ```
 
-- **Metadata:** `Package: explorerqt`, `Version: 1:0.3.3` (the `1:` epoch already existed in earlier revisions; the file name does not carry it), `Architecture: amd64`,
+- **Metadata:** `Package: explorerqt`, `Version: 1:0.3.4` (the `1:` epoch already existed in earlier revisions; the file name does not carry it), `Architecture: amd64`,
   `Replaces:` and `Conflicts:` with the package under the previous name (see `docs/INSTALL.md`), `Homepage`, no maintainer scripts (no default MIME handler, autostart or `update-alternatives`).
 - **Depends:** `libc6 (>= X)`/`libstdc++6 (>= Y)` **derived from the symbols** of the ELF files (`scripts/elf_requirements.py`), plus the system libraries
   that the ELF files/plugins ask for (`libglib2.0-0t64 (>= 2.80)`, `libmenu-cache3`, `libxcb-*`, `libxkbcommon*`, `libgl1`, `libegl1`, `libopengl0`, `libgssapi-krb5-2`, `libfontconfig1`, `libfreetype6`, `libharfbuzz0b`, `libpng16-16t64`, `zlib1g`, `libdbus-1-3`).
@@ -77,7 +77,7 @@ no secrets other than `GITHUB_TOKEN`, actions pinned by SHA (checkout v7.0.1, ca
 
 ```bash
 ./scripts/install-stable.sh                       # from .state/install-release + .state/libfm-overlay-release
-./scripts/install-stable.sh --from-deb explorerqt_0.3.3_amd64.deb     # or from the .deb (dpkg-deb -x; no root)
+./scripts/install-stable.sh --from-deb explorerqt_0.3.4_amd64.deb     # or from the .deb (dpkg-deb -x; no root)
 ./scripts/install-stable.sh --from-prefix DIR     # or from a make-portable-prefix.sh prefix
 ./scripts/install-stable.sh --dry-run             # only shows the plan
 ./scripts/install-stable.sh --rollback            # goes back to `previous`

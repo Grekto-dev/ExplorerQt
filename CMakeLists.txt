@@ -8,7 +8,7 @@ project(explorerqt)
 
 # Single source of the fork version: About, --version, the man page and (read from this very line by
 # scripts/make-deb.sh, with "-" -> "~" for Debian) the .deb. Keep this line's exact shape.
-set(EXPLORERQT_VERSION "0.3.3")
+set(EXPLORERQT_VERSION "0.3.4")
 
 # Short commit of the build (shown by the About page when git is available; empty otherwise). Only exploreraboutdialog.cpp sees it.
 execute_process(COMMAND git -C "${CMAKE_CURRENT_SOURCE_DIR}" rev-parse --short=7 HEAD
