@@ -8,10 +8,16 @@
 #include "explorerfileprompts.h"
 #include "explorerrenameprompts.h"
 #include "explorerundo.h"
+#include "explorerzip.h"
+#include "mainwindow.h"
+#include "tabpage.h"
 #include "settings.h"
 
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/fileoperation.h>
+#include <libfm-qt6/core/fileinfo.h>
+#include <libfm-qt6/foldermodel.h>
+#include <libfm-qt6/folderview.h>
 
 #include <QAction>
 #include <QDir>
@@ -20,7 +26,15 @@
 #include <QMenu>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QStandardPaths>
 #include <QVBoxLayout>
+#include <QApplication>
+#include <QTimer>
+#include <QTextEdit>
+#include <QAbstractItemView>
+#include <QItemSelectionModel>
+#include <QToolButton>
+#include <memory>
 
 using namespace Qt::StringLiterals;
 
@@ -33,6 +47,30 @@ QByteArray get(const QString& p) { QFile f(p); return f.open(QIODevice::ReadOnly
 bool exists(const QString& p) { return QFileInfo::exists(p); }
 QString trashFiles() { return QString::fromLocal8Bit(qgetenv("XDG_DATA_HOME")) + u"/Trash/files"_s; }
 bool inTrash(const QString& name) { return QDir(trashFiles()).entryList(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden).contains(name); }
+
+Fm::FileInfoList infosOf(const QStringList& paths) {
+    Fm::FileInfoList list;
+    for(const QString& p : paths) {
+        GFileInfo* gi = g_file_query_info(fp(p).gfile().get(), "*", G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, nullptr, nullptr);
+        if(gi) list.push_back(std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, fp(p), fp(p).parent()));
+    }
+    return list;
+}
+
+// Answers every modal box with reject() (No / Cancel / Esc) while alive.
+struct DeclineBoxes {
+    QTimer t;
+    int answered = 0;
+    DeclineBoxes() {
+        t.setInterval(20);
+        QObject::connect(&t, &QTimer::timeout, [this] {
+            if(QWidget* m = QApplication::activeModalWidget()) {
+                if(auto* d = qobject_cast<QDialog*>(m)) { ++answered; QTimer::singleShot(0, d, &QDialog::reject); }
+            }
+        });
+        t.start();
+    }
+};
 
 struct Messages {
     QStringList seen;
@@ -208,6 +246,115 @@ private Q_SLOTS:
         QVERIFY(!ExplorerUndo::undo(B, nullptr));
         QCOMPARE(get(A + u"/m.txt"_s), QByteArray("squatter"));
         QCOMPARE(get(B + u"/m.txt"_s), QByteArray("moved"));
+    }
+
+    void aRefusedOrCancelledRenameRecordsNothing() {
+        QVERIFY(put(A + u"/a.txt"_s, "1") && put(A + u"/b.txt"_s, "taken"));
+        {
+            DeclineBoxes boxes;
+            ExplorerRename::commitRename(nullptr, fp(A + u"/a.txt"_s), false, u"a.txt"_s, u"b.txt"_s);   // taken name, box declined
+            QVERIFY(boxes.answered >= 1);
+            ExplorerRename::commitRename(nullptr, fp(A + u"/a.txt"_s), false, u"a.txt"_s, u"a.doc"_s);   // extension change declined
+        }
+        ExplorerRename::commitRename(nullptr, fp(A + u"/a.txt"_s), false, u"a.txt"_s, u"a.txt"_s);       // unchanged = cancelled edit
+        QCOMPARE(get(A + u"/a.txt"_s), QByteArray("1"));
+        QCOMPARE(get(A + u"/b.txt"_s), QByteArray("taken"));
+        QCOMPARE(ExplorerUndo::undoCount(), 0);
+        QVERIFY(!ExplorerUndo::canUndo(A));
+    }
+
+    void moreMenuLeadsWithUndoAndRedoInTheFolderOnly() {
+        QVERIFY(put(A + u"/a.txt"_s, "1"));
+        QMenu menu;
+        QVERIFY(ExplorerUndo::moreMenuRows(&menu, fp(A)).isEmpty());
+        ExplorerRename::commitRename(nullptr, fp(A + u"/a.txt"_s), false, u"a.txt"_s, u"b.txt"_s);
+        QVERIFY(ExplorerUndo::moreMenuRows(&menu, fp(B)).isEmpty());
+        auto rows = ExplorerUndo::moreMenuRows(&menu, fp(A));
+        QCOMPARE(rows.size(), 2);
+        QCOMPARE(rows.at(0)->text(), u"Desfazer"_s);   // measured: plain text, no shortcut, then a divider
+        QVERIFY(rows.at(1)->isSeparator());
+        rows.at(0)->trigger();
+        QVERIFY(exists(A + u"/a.txt"_s));
+        rows = ExplorerUndo::moreMenuRows(&menu, fp(A));
+        QCOMPARE(rows.size(), 2);
+        QCOMPARE(rows.at(0)->text(), u"Refazer"_s);
+        rows.at(0)->trigger();
+        QVERIFY(exists(A + u"/b.txt"_s));
+    }
+
+    void sendToCompressedFolderIsUndoneToTheLixeira() {
+        if(!g_private) QSKIP("needs the private session of w31-run (own Lixeira)");
+        if(QStandardPaths::findExecutable(u"zip"_s).isEmpty()) QSKIP("no zip program");
+        QVERIFY(put(A + u"/z.txt"_s, "zip me"));
+        QVERIFY(ExplorerZip::compress(nullptr, fp(A), infosOf({A + u"/z.txt"_s})));
+        QTRY_VERIFY_WITH_TIMEOUT(exists(A + u"/z.zip"_s), 15000);
+        waitUndoCount(1);
+        QCOMPARE(ExplorerUndo::undoText(A), u"&Desfazer Novo"_s);
+        QVERIFY(ExplorerUndo::undo(A, nullptr));
+        QTRY_VERIFY_WITH_TIMEOUT(!exists(A + u"/z.zip"_s), 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(inTrash(u"z.zip"_s), 10000);
+        QCOMPARE(get(A + u"/z.txt"_s), QByteArray("zip me"));
+    }
+
+    // The real window: Ctrl+Z with the address box, the search box or the rename editor focused changes no file; in the list it undoes.
+    void ctrlZInTheRealWindowActsOnlyFromTheList() {
+        QVERIFY(put(A + u"/a.txt"_s, "1"));
+        std::unique_ptr<PCManFM::MainWindow> w(new PCManFM::MainWindow(fp(A)));
+        w->resize(1000, 640);
+        w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        w->activateWindow();
+        QTRY_VERIFY_WITH_TIMEOUT(w->currentPage()->folderView()->folderInfo(), 5000);
+        ExplorerRename::commitRename(w.get(), fp(A + u"/a.txt"_s), false, u"a.txt"_s, u"b.txt"_s);
+        QCOMPARE(ExplorerUndo::undoCount(), 1);
+        auto* view = w->currentPage()->folderView()->childView();
+        QTRY_VERIFY_WITH_TIMEOUT(view->model() && view->model()->rowCount() == 1, 5000);
+        const auto ctrl = [&](Qt::Key k) {
+            QWidget* f = QApplication::focusWidget();
+            QVERIFY(f);
+            QTest::keyClick(f, k, Qt::ControlModifier);
+            QTest::qWait(30);
+        };
+        // the command bar's "···" menu leads with "Desfazer" (filled when it opens)
+        auto* more = w->findChild<QMenu*>(u"explorerMoreMenu"_s);
+        QVERIFY(more);
+        Q_EMIT more->aboutToShow();
+        QVERIFY(!more->actions().isEmpty());
+        QCOMPARE(more->actions().first()->text(), u"Desfazer"_s);
+        QVERIFY(more->actions().at(1)->isSeparator());
+        // address box
+        QVERIFY(QMetaObject::invokeMethod(w.get(), "focusPathEntry"));
+        QTRY_VERIFY(qobject_cast<QLineEdit*>(QApplication::focusWidget()));
+        ctrl(Qt::Key_Z); ctrl(Qt::Key_Y);
+        QVERIFY2(exists(A + u"/b.txt"_s), "Ctrl+Z in the address box undid the rename");
+        QTest::keyClick(QApplication::focusWidget(), Qt::Key_Escape);
+        // search box
+        auto* search = w->findChild<QLineEdit*>(u"explorerSearch"_s);
+        QVERIFY(search);
+        search->setFocus();
+        QTRY_VERIFY(search->hasFocus());
+        ctrl(Qt::Key_Z);
+        QVERIFY2(exists(A + u"/b.txt"_s), "Ctrl+Z in the search box undid the rename");
+        // rename editor of the item
+        view->setFocus();
+        QTRY_VERIFY(view->hasFocus());
+        view->selectionModel()->setCurrentIndex(view->model()->index(0, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        ExplorerRename::editWhenListed(w->currentPage()->folderView(), fp(A + u"/b.txt"_s));   // the item's inline editor (F2)
+        QTRY_VERIFY_WITH_TIMEOUT(qobject_cast<QLineEdit*>(QApplication::focusWidget()) || qobject_cast<QTextEdit*>(QApplication::focusWidget()), 3000);
+        ctrl(Qt::Key_Z);
+        QVERIFY2(exists(A + u"/b.txt"_s), "Ctrl+Z in the rename editor undid the rename");
+        QTest::keyClick(QApplication::focusWidget(), Qt::Key_Escape);
+        QTRY_VERIFY(!qobject_cast<QLineEdit*>(QApplication::focusWidget()) && !qobject_cast<QTextEdit*>(QApplication::focusWidget()));
+        QVERIFY(exists(A + u"/b.txt"_s));
+        // the list
+        view->setFocus();
+        QTRY_VERIFY(view->hasFocus());
+        QTest::keyClick(view, Qt::Key_Z, Qt::ControlModifier);
+        QTRY_VERIFY2(exists(A + u"/a.txt"_s), "Ctrl+Z in the list did not undo");
+        QVERIFY(!exists(A + u"/b.txt"_s));
+        QTest::keyClick(view, Qt::Key_Y, Qt::ControlModifier);
+        QTRY_VERIFY(exists(A + u"/b.txt"_s));
+        w->close();
     }
 
     void oneHistoryForEveryWindowAndTextFieldsKeepTheirOwnUndo() {

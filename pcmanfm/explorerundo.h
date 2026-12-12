@@ -63,6 +63,9 @@ void installShortcuts(QWidget* window, std::function<Fm::FilePath()> folder);
 // "Desfazer X" / "Refazer X" rows for a background menu of `folder` (nullptr when not available).
 QAction* undoAction(QMenu* menu, const Fm::FilePath& folder);
 QAction* redoAction(QMenu* menu, const Fm::FilePath& folder);
+// Lead rows of the command bar's "···" menu (measured: plain "Desfazer" / "Refazer", no shortcut text, then a divider); empty when neither is
+// available in `folder`. The caller inserts them first and deletes them on the next opening.
+QList<QAction*> moreMenuRows(QMenu* menu, const Fm::FilePath& folder);
 
 // ---- tests
 int undoCount();

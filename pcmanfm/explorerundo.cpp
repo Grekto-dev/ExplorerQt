@@ -18,6 +18,7 @@
 #include <QFile>
 #include <QSet>
 #include <QHash>
+#include <QIcon>
 #include <QKeySequence>
 #include <QLineEdit>
 #include <QMenu>
@@ -464,6 +465,32 @@ static QAction* rowAction(QMenu* menu, const Fm::FilePath& folderPath, bool isUn
 }
 QAction* undoAction(QMenu* menu, const Fm::FilePath& folder) { return rowAction(menu, folder, true); }
 QAction* redoAction(QMenu* menu, const Fm::FilePath& folder) { return rowAction(menu, folder, false); }
+
+QList<QAction*> moreMenuRows(QMenu* menu, const Fm::FilePath& folderPath) {
+    QList<QAction*> rows;
+    const QString folder = folderOf(folderPath);
+    if(!menu) return rows;
+    QPointer<QMenu> owner(menu);
+    const auto row = [&](bool isUndo) {
+        auto* a = new QAction(QIcon::fromTheme(isUndo ? QStringLiteral("edit-undo") : QStringLiteral("edit-redo")),
+                              isUndo ? QCoreApplication::translate("ExplorerUndo", "Desfazer") : QCoreApplication::translate("ExplorerUndo", "Refazer"), menu);
+        a->setObjectName(isUndo ? QStringLiteral("explorerMoreUndo") : QStringLiteral("explorerMoreRedo"));
+        QObject::connect(a, &QAction::triggered, menu, [owner, folder, isUndo] {
+            QWidget* parent = owner ? owner->parentWidget() : nullptr;
+            if(parent) parent = parent->window();
+            if(isUndo) undo(folder, parent); else redo(folder, parent);
+        });
+        rows << a;
+    };
+    if(canUndo(folder)) row(true);
+    if(canRedo(folder)) row(false);
+    if(!rows.isEmpty()) {
+        auto* separator = new QAction(menu);
+        separator->setSeparator(true);
+        rows << separator;
+    }
+    return rows;
+}
 
 int undoCount() { flushRenames(); return st().undo.size(); }
 int redoCount() { flushRenames(); return st().redo.size(); }
