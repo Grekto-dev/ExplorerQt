@@ -91,3 +91,61 @@ All of them call `Application::openFolderInTerminal(path)` with:
 The real win11terminal 0.9.1 was checked by hand once, offscreen with a private HOME/XDG and no session bus: started from folder X
 without options, `-e sh -c pwd` printed the (private) home folder; with `-d X` it printed X (a folder name with spaces and accents). It is
 not part of the automated tests.
+
+# Running what needs a terminal
+
+## Before (checked on 0.3.3 code and by the RED run of the tests below)
+
+libfm-qt decides in `BasicFileLauncher::launchFiles`: a file is "executable" when it has the exec bit and is a program, a desktop entry,
+or a TEXT file whose first two bytes are `#!` (`FileInfo::isExecutableType`). Then `launchExecutable`: with Quick Exec on (or a trusted
+file) it runs DIRECTLY; otherwise libfm's box asks (Execute / Execute in Terminal / Open / Cancel).
+
+- A script with `+x` and `#!` (`.sh`, `.py`, ...): Quick Exec on, or "Execute" in the box: it ran in the background, no terminal.
+- "Execute in Terminal", a desktop entry with `Terminal=true`, an "Open with" program with `Terminal=true`: libfm builds the line with
+  `expand_terminal` (legacy `fm-app-info.c` -> `core/terminal.cpp`). It looks the default terminal up in `terminals.list`; a name that is
+  not a group there (`x-terminal-emulator`, `win11terminal`) or a missing one ends in its HARD-CODED `xterm -e`. The profile default
+  `Terminal=xterm` is not installed on most desktops, so these launches failed.
+- A `.sh` without `+x`, or `+x` without `#!`: not executable for libfm, opened with the file type's application (text editor). Unchanged.
+
+## Now
+
+`Launcher::askExecFile` (libfm asks it for every executable that is not trusted; the app now always lets libfm ask, and applies Quick
+Exec itself) runs in the user's terminal (the same one as "Open in Terminal": configured when installed, else the fallback), with
+working directory = the file's folder, the folder option of the emulator, and the program as an argument list after the emulator's run
+separator (no shell):
+
+| What is opened | Quick Exec on | Quick Exec off (libfm's box) |
+|---|---|---|
+| Text script with `+x` and `#!` | terminal | box; Execute and Execute in Terminal: terminal |
+| Program (ELF, AppImage) | directly, as before | box; Execute: directly; Execute in Terminal: terminal |
+| Desktop entry with `Terminal=true` | terminal (`Exec` field codes: `%f %F %u %U %i` and the deprecated ones removed, `%c` = Name, `%k` = the entry, `%%` = `%`; `Path=` is the folder, else the entry's folder) | box; Execute / Execute in Terminal: terminal |
+| Other desktop entries | libfm, as before | libfm's box, as before |
+| No `+x`, or no `#!` | opened with its application, never run | same |
+
+Run separator per emulator (`explorerTerminalExecArguments`): `-e` for win11terminal (`src/main.cpp`: `-e`, `--command` or `--`, the
+rest is the program), konsole, alacritty, xterm, `x-terminal-emulator` and unknown ones (Debian policy for x-terminal-emulator); `--` for
+gnome-terminal (`--help-all`); `-x` for xfce4-terminal (man page), mate-terminal, terminator; nothing for kitty (positional program).
+Not tested with the real programs except win11terminal's source; lxterminal, qterminal and tilix take `-e` as ONE string in their
+documentation, so a program path with spaces may be split there (not tested).
+
+What win11terminal does when the program ends (source, `src/view/terminalsession.cpp`): with the profile's default close-on-exit, exit
+code 0 closes the tab/window; another code keeps it open with `[process exited with code N]` and "You can now close this terminal with
+Ctrl+D, or press Enter to restart."
+
+## Not covered (needs a libfm-qt change, not made)
+
+"Open with" a program whose desktop entry has `Terminal=true` (htop, vim, nano...), from the menu or as the default application of a
+file type, still goes through libfm's `launchWithApp` -> `fm_app_info_launch_uris` -> `expand_terminal`, which the app cannot reach
+(non-virtual, and `expand_terminal` is not exported). The app now gives libfm the program name of the effective terminal
+(`Settings::setTerminal` -> `Fm::setDefaultTerminal`), which is enough when that emulator is in libfm's `terminals.list` (gnome-terminal,
+konsole, xfce4-terminal, kitty, ...), but `x-terminal-emulator`/`win11terminal` are not there, so it still ends in `xterm -e`. A minimal
+libfm-qt patch would fix it: in `expand_terminal`, fall back to the default terminal's own name with `-e` instead of the hard-coded
+`xterm` (and optionally add `[x-terminal-emulator]`/`[win11terminal]` groups with `open_arg=-e` to `data/terminals.list`).
+
+## Tests (part 2)
+
+`explorer-terminal`: `anExecutableScriptRunsInTheTerminalInItsFolder` (`.sh`, `.py`, a name with accents, `$`, `;` and a quote: the fake
+`x-terminal-emulator` -> `win11terminal` gets `-d <folder> -e <script>`, working directory = folder, the script is not also run directly),
+`theBoxStillAsksAndBothRunButtonsUseTheTerminal` (libfm's real box, Execute and Execute in Terminal), `aProgramRunsDirectlyUnlessAskedForTheTerminal`
+(a copy of `/bin/true`), `aScriptWithoutTheExecBitOrShebangIsNotRun`, `aDesktopEntryWithTerminalTrueRunsInTheTerminal`,
+`theRunSeparatorFollowsTheEmulator`. RED on the previous `Launcher` (7 slots: no terminal started), GREEN after.
