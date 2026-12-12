@@ -34,6 +34,11 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 - **Open with a program marked `Terminal=true` (htop, vim, nano...) failed when the terminal was not in libfm-qt's list**, also as the default application of a file type: libfm-qt ran `xterm`, missing on most desktops. Found in 0.3.3; the same code was in every earlier release.
 - **Tools > Open in Terminal (F4) on a place without a local folder** (Recycle Bin, This PC, Network) started the terminal in the application's working directory, usually the home folder; it is now disabled there. Found in 0.3.3; the same code was in every earlier release.
 
+### Tests and origin
+
+- **396 CTest entries** (335 in a Release configuration, which does not compile the test hooks), 1 more than 0.3.3: `undo` (every recorded operation undone and redone on real files with libfm-qt's jobs and a private Recycle Bin, the folder rule, a changed or replaced item refused without loss, no overwrite, a refused or cancelled rename that records nothing, the "···" rows, Send to > Compressed folder, one history for two windows, and Ctrl+Z / Ctrl+Y of a real window with the focus in the address box, the search box or the rename editor). The rest are new functions of existing tests: `explorer-terminal` (recording stand-in terminals: the folder option of each emulator, folder names a shell would mangle, every entry point of a real window, scripts, desktop entries and Open with programs marked `Terminal=true`), `rename-dpr-*` (each refusal box dismissed in four ways, the editor's Ctrl+Z / Ctrl+Y), `explorer-rename-editor-dpr-*` and `explorer-search-ui` (Open in Terminal on a found folder). The Release figure was counted with `ctest -N` in a Release configuration (no test hooks) configured from this source; that tree was configured only, not built.
+- **Origin of the code, measured again:** 68.9 % of the original PCManFM-Qt lines are still present (as at 0.3.3) and 84.7 % of today's application code (66,980 of 79,058 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+
 ## What to check
 
 - Rename a file, then press Ctrl+Z in the same folder: the old name comes back; Ctrl+Y renames it again. Copy a file into another folder and choose **Undo Copy** in the background context menu: the copy goes to the Recycle Bin.
