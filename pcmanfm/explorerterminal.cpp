@@ -123,7 +123,16 @@ bool explorerTerminalHasDirArgument(const QString& kind, const QStringList& argu
     return false;
 }
 
-ExplorerTerminalCommand explorerTerminalCommand(const QString& chosen, const QString& dir, const QString& path) {
+QStringList explorerTerminalExecArguments(const QString& kind, const QStringList& argv) {
+    if(argv.isEmpty()) return {};
+    if(kind == QLatin1String("gnome-terminal")) return QStringList{QStringLiteral("--")} + argv;
+    if(kind == QLatin1String("xfce4-terminal") || kind == QLatin1String("mate-terminal") || kind == QLatin1String("terminator"))
+        return QStringList{QStringLiteral("-x")} + argv;
+    if(kind == QLatin1String("kitty")) return argv;
+    return QStringList{QStringLiteral("-e")} + argv;
+}
+
+ExplorerTerminalCommand explorerTerminalCommand(const QString& chosen, const QString& dir, const QString& path, const QStringList& run) {
     ExplorerTerminalCommand command;
     QStringList argv = splitCommandLine(chosen);
     if(argv.isEmpty()) return command;
@@ -133,11 +142,12 @@ ExplorerTerminalCommand explorerTerminalCommand(const QString& chosen, const QSt
     // right after the program: an option placed after the user's own arguments could land behind his "-e <program>"
     if(!explorerTerminalHasDirArgument(kind, argv)) command.arguments = explorerTerminalDirArguments(kind, dir);
     command.arguments += argv;
+    command.arguments += explorerTerminalExecArguments(kind, run);   // last: everything after it belongs to the program
     return command;
 }
 
-bool explorerStartTerminal(const QString& chosen, const QString& dir, QString* error, const QString& path) {
-    const ExplorerTerminalCommand command = explorerTerminalCommand(chosen, dir, path);
+bool explorerStartTerminal(const QString& chosen, const QString& dir, QString* error, const QString& path, const QStringList& run) {
+    const ExplorerTerminalCommand command = explorerTerminalCommand(chosen, dir, path, run);
     if(command.program.isEmpty()) {
         if(error) *error = splitCommandLine(chosen).value(0, chosen) + QStringLiteral(": ") + QString::fromUtf8(g_strerror(ENOENT));
         return false;
@@ -155,6 +165,38 @@ bool explorerStartTerminal(const QString& chosen, const QString& dir, QString* e
     if(process.startDetached()) return true;
     if(error) *error = process.errorString();
     return false;
+}
+
+bool explorerRunInTerminal(const QStringList& argv, const QString& dir, const QString& configured, QString* error, const QString& path) {
+    const QString chosen = explorerChooseTerminal(configured, path);
+    if(chosen.isEmpty()) {
+        if(error) error->clear();
+        return false;
+    }
+    return explorerStartTerminal(chosen, dir, error, path, argv);
+}
+
+QStringList explorerDesktopEntryArgv(const QString& exec, const QString& name, const QString& desktopFile) {
+    QStringList out;
+    for(const QString& arg : splitCommandLine(exec)) {
+        // Desktop Entry Specification, "The Exec key": no file is given here, so the file codes vanish; %c/%k are expanded, %i is dropped
+        if(arg == QLatin1String("%c")) { out << name; continue; }
+        if(arg == QLatin1String("%k")) { out << desktopFile; continue; }
+        if(arg.size() == 2 && arg.at(0) == QLatin1Char('%') && arg.at(1) != QLatin1Char('%')) continue;
+        QString expanded;
+        for(int i = 0; i < arg.size(); ++i) {
+            if(arg.at(i) == QLatin1Char('%') && i + 1 < arg.size()) {
+                const QChar code = arg.at(++i);
+                if(code == QLatin1Char('%')) expanded += QLatin1Char('%');
+                else if(code == QLatin1Char('c')) expanded += name;
+                else if(code == QLatin1Char('k')) expanded += desktopFile;
+                continue;   // any other code inside a word: removed
+            }
+            expanded += arg.at(i);
+        }
+        out << expanded;
+    }
+    return out;
 }
 
 }   // namespace PCManFM

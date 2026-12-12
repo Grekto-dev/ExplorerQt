@@ -31,6 +31,8 @@
 #include <libfm-qt6/utilities.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/core/terminal.h>
+#include "explorerterminal.h"
+#include <QProcess>
 #include <QStandardPaths>
 #include <QRegularExpression>
 #include <QMutex>
@@ -1259,7 +1261,11 @@ static Fm::SidePane::Mode sidePaneModeFromString(const QString& str) {
 
 void Settings::setTerminal(QString terminalCommand) {
     terminal_ = terminalCommand;
-    Fm::setDefaultTerminal(terminal_.toStdString());
+    // p13: libfm's own terminal launches ("Open with" programs with Terminal=true) get the terminal that is really installed (the configured
+    // one, else the fallback of "Open in Terminal"), by its program name; the setting keeps what the user wrote. libfm only knows the
+    // emulators of its terminals.list: others still end in its hard-coded xterm (docs/fidelity/open-in-terminal.md).
+    const QString effective = explorerChooseTerminal(terminal_);
+    Fm::setDefaultTerminal((effective.isEmpty() ? terminal_ : QProcess::splitCommand(effective).value(0, effective)).toStdString());
 }
 
 

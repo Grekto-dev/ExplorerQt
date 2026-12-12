@@ -114,6 +114,11 @@ protected:
     bool openFolder(GAppLaunchContext* ctx, const Fm::FileInfoList& folderInfos, Fm::GErrorPtr& err) override;
     void launchedFiles(const Fm::FileInfoList& files) const override;
     void launchedPaths(const Fm::FilePathList& paths) const override;
+    // p13 (docs/fidelity/open-in-terminal.md): what needs a terminal runs in the user's terminal (the "Open in Terminal" one), in the file's
+    // folder: an executable text script (also when "Executar" is chosen in the box), "Executar no Terminal" of a program, a desktop entry
+    // with Terminal=true. libfm's own terminal launcher only knows the emulators of its terminals.list and falls back to a hard-coded
+    // xterm. Without asking when Quick Exec is on; libfm's box otherwise. Programs (ELF, AppImage) still run directly.
+    ExecAction askExecFile(const Fm::FileInfoPtr& file) override;
 
 private:
     MainWindow* mainWindow_;

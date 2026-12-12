@@ -40,10 +40,24 @@ struct ExplorerTerminalCommand {
     QString program;          // absolute path (empty: the command cannot be started)
     QStringList arguments;    // the folder option first, then the arguments the user configured
 };
-// The command line `chosen` (split like libfm does, g_shell_parse_argv: no shell is ever run) completed so that it starts in `dir`
-ExplorerTerminalCommand explorerTerminalCommand(const QString& chosen, const QString& dir, const QString& path = QString::fromLocal8Bit(qgetenv("PATH")));
+// The arguments that make emulator `kind` run the program `argv` (one argument each, no shell), placed after all its other options:
+// `-e` (win11terminal, konsole, alacritty, xterm, x-terminal-emulator and unknown ones: the Debian x-terminal-emulator convention), `--`
+// (gnome-terminal), `-x` (xfce4-terminal, mate-terminal, terminator), nothing (kitty: the program is positional)
+QStringList explorerTerminalExecArguments(const QString& kind, const QStringList& argv);
+// The command line `chosen` (split like libfm does, g_shell_parse_argv: no shell is ever run) completed so that it starts in `dir` and,
+// when `run` is not empty, runs that program in it
+ExplorerTerminalCommand explorerTerminalCommand(const QString& chosen, const QString& dir, const QString& path = QString::fromLocal8Bit(qgetenv("PATH")),
+                                                const QStringList& run = {});
 // Starts it detached in its own session, with working directory and PWD = `dir`. False (and `error`) when it could not be started.
-bool explorerStartTerminal(const QString& chosen, const QString& dir, QString* error, const QString& path = QString::fromLocal8Bit(qgetenv("PATH")));
+bool explorerStartTerminal(const QString& chosen, const QString& dir, QString* error, const QString& path = QString::fromLocal8Bit(qgetenv("PATH")),
+                           const QStringList& run = {});
+// Runs the program `argv` in the terminal the user gets for "Open in Terminal" (`configured`, else the first installed fallback), in `dir`.
+// False with an empty `error` when no terminal is installed.
+bool explorerRunInTerminal(const QStringList& argv, const QString& dir, const QString& configured, QString* error,
+                           const QString& path = QString::fromLocal8Bit(qgetenv("PATH")));
+// The program line of a desktop entry (`Exec`, desktop-entry field codes removed or expanded, no files), split without a shell; empty when
+// it has none. `desktopFile` is the entry's own path (%k).
+QStringList explorerDesktopEntryArgv(const QString& exec, const QString& name, const QString& desktopFile);
 
 }   // namespace PCManFM
 

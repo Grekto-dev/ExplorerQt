@@ -50,6 +50,8 @@
 #include "explorerfileprompts.h"
 #include "explorerhomestore.h"
 #include "explorerhomepage.h"
+#include "explorerterminal.h"
+#include <QCoreApplication>
 #include <libfm-qt6/core/filepath.h>
 
 namespace PCManFM {
@@ -60,8 +62,54 @@ Launcher::Launcher(PCManFM::MainWindow* mainWindow):
     openInNewTab_(false),
     openWithDefaultFileManager_(false) {
 
-    Application* app = static_cast<Application*>(qApp);
-    setQuickExec(app->settings().quickExec());
+    // p13: libfm asks askExecFile() for every executable that is not trusted; the Quick Exec choice is applied there (it needs to tell a
+    // script, which runs in the terminal, from a program)
+    setQuickExec(false);
+}
+
+Fm::BasicFileLauncher::ExecAction Launcher::askExecFile(const Fm::FileInfoPtr& file) {
+    auto* app = static_cast<Application*>(qApp);
+    const bool quick = app && app->settings().quickExec();
+    const Fm::CStrPtr local = file ? file->path().localPath() : Fm::CStrPtr();
+    if(!file || !local) return quick ? ExecAction::DIRECT_EXEC : Fm::FileLauncher::askExecFile(file);
+    const QString fileName = QFile::decodeName(local.get());
+    QStringList argv;
+    QString dir = QFileInfo(fileName).absolutePath();
+    if(file->isDesktopEntry()) {
+        // only an entry that asks for a terminal is taken over; the others keep libfm's launch (and its box)
+        GKeyFile* kf = g_key_file_new();
+        const bool loaded = g_key_file_load_from_file(kf, local.get(), G_KEY_FILE_NONE, nullptr);
+        const bool terminal = loaded && g_key_file_get_boolean(kf, G_KEY_FILE_DESKTOP_GROUP, G_KEY_FILE_DESKTOP_KEY_TERMINAL, nullptr);
+        if(terminal) {
+            Fm::CStrPtr exec{g_key_file_get_string(kf, G_KEY_FILE_DESKTOP_GROUP, G_KEY_FILE_DESKTOP_KEY_EXEC, nullptr)};
+            Fm::CStrPtr name{g_key_file_get_locale_string(kf, G_KEY_FILE_DESKTOP_GROUP, G_KEY_FILE_DESKTOP_KEY_NAME, nullptr, nullptr)};
+            Fm::CStrPtr path{g_key_file_get_string(kf, G_KEY_FILE_DESKTOP_GROUP, G_KEY_FILE_DESKTOP_KEY_PATH, nullptr)};
+            argv = explorerDesktopEntryArgv(QString::fromUtf8(exec ? exec.get() : ""), QString::fromUtf8(name ? name.get() : ""), fileName);
+            if(path && path.get()[0] == '/') dir = QFile::decodeName(path.get());
+        }
+        g_key_file_free(kf);
+        if(!terminal) return quick ? ExecAction::DIRECT_EXEC : Fm::FileLauncher::askExecFile(file);
+        const ExecAction act = quick ? ExecAction::DIRECT_EXEC : Fm::FileLauncher::askExecFile(file);
+        if(act != ExecAction::DIRECT_EXEC && act != ExecAction::EXEC_IN_TERMINAL) return act;
+        if(argv.isEmpty()) return act;   // no Exec line: libfm reports it
+    }
+    else {
+        const bool script = file->isText();   // libfm calls a text file executable only with the exec bit AND a "#!" line
+        const ExecAction act = quick ? (script ? ExecAction::EXEC_IN_TERMINAL : ExecAction::DIRECT_EXEC) : Fm::FileLauncher::askExecFile(file);
+        if(act == ExecAction::DIRECT_EXEC && !script) return act;   // a program: directly, as before
+        if(act != ExecAction::DIRECT_EXEC && act != ExecAction::EXEC_IN_TERMINAL) return act;
+        argv << fileName;   // the file itself, never through a shell
+    }
+    QString error;
+    if(!explorerRunInTerminal(argv, dir, app ? app->settings().terminal() : QString(), &error)) {
+        if(error.isEmpty()) {   // the message of "Open in Terminal" (same catalogue entry)
+            error = QCoreApplication::translate("PCManFM::Application",
+                                                "No terminal emulator was found on this computer. Install one, or set the terminal command in Preferences (Advanced).");
+        }
+        Fm::GErrorPtr err{G_IO_ERROR, G_IO_ERROR_FAILED, error};
+        showError(nullptr, err, file->path(), file);
+    }
+    return ExecAction::CANCEL;   // started here: libfm does nothing more
 }
 
 Launcher::~Launcher() = default;
