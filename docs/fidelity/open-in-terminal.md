@@ -88,4 +88,6 @@ All of them call `Application::openFolderInTerminal(path)` with:
 - `explorer-search-ui` (`openInTerminalOnAFoundFolderUsesThatFolder`): a folder found two levels down opens the terminal there.
 - `explorer-nav-ui` (`sidebarMenuActsOnTheClickedPlace`, existing): the navigation pane menu asks for the clicked folder.
 
-The real win11terminal binary was not started by the tests (it is a QML application; no terminal window is opened in this environment).
+The real win11terminal 0.9.1 was checked by hand once, offscreen with a private HOME/XDG and no session bus: started from folder X
+without options, `-e sh -c pwd` printed the (private) home folder; with `-d X` it printed X (a folder name with spaces and accents). It is
+not part of the automated tests.
