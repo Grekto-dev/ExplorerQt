@@ -8929,4 +8929,63 @@ Deseja substituí-lo?</source>
         <translation>デスクトップの背景を設定するプログラムが時間内に応答しませんでした。</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>名前の変更</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>移動</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>新規</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>項目が見つかりません</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>この項目が見つかりませんでした</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>この項目は %1 にはもうありません。項目の場所を確認してから、もう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>元に戻せません</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>この場所には既に &quot;%1&quot; という名前の項目があります。何も置き換えられていません。</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;元に戻す %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;やり直し %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>元に戻す</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>やり直し</translation>
+    </message>
+</context>
 </TS>

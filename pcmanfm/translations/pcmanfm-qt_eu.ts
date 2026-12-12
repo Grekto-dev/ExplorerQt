@@ -8904,4 +8904,63 @@ Aplikazio batzuetako «Erakutsi karpetan» sistemako beste zerbitzu bat erabiltz
         <translation>Mahaigaineko atzeko planoa ezartzen duen programak ez du garaiz erantzun.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Aldatu izena</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Mugitu</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopiatu</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Berria</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ezabatu</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Ez da elementua aurkitu</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Ezin izan da elementu hau aurkitu</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Jada ez dago hemen: %1. Egiaztatu elementuaren kokapena eta saiatu berriro.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Ezin da desegin</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Badago &quot;%1&quot; izeneko elementu bat kokapen honetan. Ez da ezer ordeztu.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Desegin %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Berregin %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Desegin</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Berregin</translation>
+    </message>
+</context>
 </TS>

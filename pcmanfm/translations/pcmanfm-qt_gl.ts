@@ -8920,4 +8920,63 @@ Desexa substituílo?</translation>
         <translation>O programa que define o fondo do escritorio non respondeu a tempo.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Cambiar o nome</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Mover</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Non se atopou o elemento</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Non foi posíbel atopar este elemento</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Xa non está en %1. Comprobe a localización do elemento e ténteo de novo.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Non se pode desfacer</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Xa existe un elemento chamado «%1» nesta localización. Non se substituíu nada.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Desfacer %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Refacer %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Desfacer</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refacer</translation>
+    </message>
+</context>
 </TS>

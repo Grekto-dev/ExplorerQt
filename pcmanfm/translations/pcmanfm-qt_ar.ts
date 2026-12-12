@@ -8945,4 +8945,63 @@ Deseja substituí-lo?</source>
         <translation>لم يستجب البرنامج الذي يعيّن خلفية سطح المكتب في الوقت المناسب.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>إعادة تسمية</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>نقل</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>نسخ</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>جديد</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>العنصر غير موجود</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>تعذر العثور على هذا العنصر</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>لم يعد موجودًا في %1. تحقق من موقع العنصر وحاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>لا يمكن التراجع</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>يوجد بالفعل عنصر باسم &quot;%1&quot; في هذا الموقع. لم يُستبدل أي شيء.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;تراجع %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;إعادة %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>تراجع</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>إعادة</translation>
+    </message>
+</context>
 </TS>

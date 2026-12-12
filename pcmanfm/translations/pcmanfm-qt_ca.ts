@@ -8936,4 +8936,63 @@ Voleu substituir-lo?</translation>
         <translation>El programa que estableix el fons de l’escriptori no ha respost a temps.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Canvia el nom</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Mou</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copia</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nou</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Suprimeix</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>No s'ha trobat l'element</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>No s'ha pogut trobar aquest element</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Ja no és a %1. Comproveu la ubicació de l'element i torneu-ho a provar.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>No es pot desfer</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Ja hi ha un element anomenat «%1» en aquesta ubicació. No s'ha substituït res.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Desfés %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Refés %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Desfés</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refés</translation>
+    </message>
+</context>
 </TS>

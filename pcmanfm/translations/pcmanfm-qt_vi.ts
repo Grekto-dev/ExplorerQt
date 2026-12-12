@@ -8929,4 +8929,63 @@ Bạn có muốn thay thế nó không?</translation>
         <translation>Chương trình đặt hình nền màn hình không phản hồi kịp thời.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Đổi tên</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Di chuyển</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Sao chép</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Mới</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Xóa</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Không tìm thấy mục</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Không thể tìm thấy mục này</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Mục này không còn nằm trong %1. Hãy kiểm tra vị trí của mục và thử lại.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Không thể hoàn tác</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Đã có mục tên &quot;%1&quot; ở vị trí này. Không có gì bị thay thế.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Hoàn tác %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Làm lại %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Hoàn tác</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Làm lại</translation>
+    </message>
+</context>
 </TS>

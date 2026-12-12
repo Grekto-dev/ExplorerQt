@@ -8927,4 +8927,63 @@ Doriți să-l înlocuiți?</translation>
         <translation>Programul care setează fundalul desktopului nu a răspuns la timp.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Redenumire</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Mutare</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiere</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nou</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Ștergere</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Elementul nu a fost găsit</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Acest element nu a putut fi găsit</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Nu se mai află în %1. Verificați locația elementului și încercați din nou.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Nu se poate anula</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>În această locație există deja un element numit „%1”. Nu s-a înlocuit nimic.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Anulare %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Refacere %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refacere</translation>
+    </message>
+</context>
 </TS>

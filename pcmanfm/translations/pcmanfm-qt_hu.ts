@@ -8911,4 +8911,63 @@ A „Megjelenítés a mappában” egyes alkalmazásokban másik rendszerszolgá
         <translation>Az asztal hátterét beállító program nem válaszolt időben.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Átnevezés</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Áthelyezés</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Másolás</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Új</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Az elem nem található</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Ez az elem nem található</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Már nem itt található: %1. Ellenőrizze az elem helyét, és próbálkozzon újra.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Nem vonható vissza</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Ezen a helyen már van „%1” nevű elem. Semmi sem lett lecserélve.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Visszavonás %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Ismétlés %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Visszavonás</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Ismétlés</translation>
+    </message>
+</context>
 </TS>

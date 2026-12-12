@@ -8932,4 +8932,63 @@ Sostituirlo?</translation>
         <translation>Il programma che imposta lo sfondo del desktop non ha risposto in tempo.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Rinomina</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Sposta</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copia</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nuovo</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Elimina</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Elemento non trovato</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Impossibile trovare l'elemento</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Non si trova più in %1. Verifica il percorso dell'elemento e riprova.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Impossibile annullare</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>In questo percorso esiste già un elemento denominato &quot;%1&quot;. Non è stato sostituito nulla.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Annulla %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Ripeti %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Ripeti</translation>
+    </message>
+</context>
 </TS>

@@ -1994,3 +1994,7 @@ add('ExplorerUndo', [
     ('&Desfazer %1', '&Undo %1'),
     ('&Refazer %1', '&Redo %1'),
 ])
+add('ExplorerUndo', [
+    ('Desfazer', 'Undo'),
+    ('Refazer', 'Redo'),
+])

@@ -8918,4 +8918,63 @@ Vai vēlaties to aizstāt?</translation>
         <translation>Programma, kas iestata darbvirsmas fonu, neatbildēja laikus.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Pārsaukt</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Pārvietot</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopēt</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Jauns</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Dzēst</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Vienums nav atrasts</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Nevarēja atrast šo vienumu</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Tas vairs neatrodas mapē %1. Pārbaudiet vienuma atrašanās vietu un mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Nevar atsaukt</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Šajā vietā jau ir vienums ar nosaukumu “%1”. Nekas netika aizstāts.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Atsaukt %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Atkārtot %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Atsaukt</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Atkārtot</translation>
+    </message>
+</context>
 </TS>

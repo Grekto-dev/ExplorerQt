@@ -10115,5 +10115,13 @@ Do you want to replace it?</translation>
         <source>&amp;Refazer %1</source>
         <translation>&amp;Redo %1</translation>
     </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Undo</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Redo</translation>
+    </message>
 </context>
 </TS>

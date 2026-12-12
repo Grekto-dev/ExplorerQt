@@ -8933,4 +8933,63 @@ Deseja substituí-lo?</source>
         <translation>Жұмыс үстелінің фонын орнататын бағдарлама уақытында жауап бермеді.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Атын өзгерту</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Жылжыту</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Көшіру</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Жаңа</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Жою</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Элемент табылмады</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Бұл элементті табу мүмкін болмады</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Ол енді %1 ішінде жоқ. Элементтің орнын тексеріп, қайталап көріңіз.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Болдырмау мүмкін емес</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Бұл орында «%1» атты элемент бар. Ештеңе ауыстырылған жоқ.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Болдырмау %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Қайталау %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Болдырмау</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Қайталау</translation>
+    </message>
+</context>
 </TS>

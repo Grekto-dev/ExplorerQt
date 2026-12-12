@@ -8937,4 +8937,63 @@ Chcete jej nahradit?</translation>
         <translation>Program, který nastavuje pozadí plochy, neodpověděl včas.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Přejmenovat</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Přesunout</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopírovat</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nový</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Odstranit</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Položka nenalezena</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Tuto položku nelze najít</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Již se nenachází v umístění %1. Ověřte umístění položky a zkuste to znovu.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Nelze vrátit zpět</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>V tomto umístění již existuje položka s názvem „%1“. Nic nebylo nahrazeno.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Zpět %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Znovu %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Zpět</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Znovu</translation>
+    </message>
+</context>
 </TS>

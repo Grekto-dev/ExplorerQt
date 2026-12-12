@@ -8933,4 +8933,63 @@ Pretende substituí-lo?</translation>
         <translation>O programa que define o fundo do ambiente de trabalho não respondeu a tempo.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Mudar o nome</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Mover</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Item Não Encontrado</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Não foi possível localizar este item</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Já não está localizado em %1. Verifique a localização do item e tente novamente.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Não é possível anular</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Já existe um item chamado &quot;%1&quot; nesta localização. Nada foi substituído.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Anular %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Refazer %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Anular</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refazer</translation>
+    </message>
+</context>
 </TS>

@@ -8891,4 +8891,63 @@ Deseja substituí-lo?</source>
         <translation>El programa qu'afita'l fondu d'escritoriu nun respondió a tiempu.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Renomar</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Mover</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Nuevu</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Desaniciar</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Nun s'atopó l'elementu</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Nun se pudo atopar esti elementu</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Yá nun ta en %1. Comprueba l'allugamientu del elementu y volvi tentalo.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Nun se pue desfacer</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Yá hai un elementu nomáu &quot;%1&quot; nesti allugamientu. Nun se trocó nada.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Desfacer %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Refacer %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Desfacer</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refacer</translation>
+    </message>
+</context>
 </TS>

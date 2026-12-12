@@ -8930,4 +8930,63 @@ Bazı uygulamalardaki “Klasörde göster”, ExplorerQt'un henüz sunmadığı
         <translation>Masaüstü arka planını ayarlayan program zamanında yanıt vermedi.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Yeniden adlandır</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Taşı</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopyala</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Yeni</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Öğe Bulunamadı</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Bu öğe bulunamadı</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Artık %1 konumunda değil. Öğenin konumunu doğrulayıp yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Geri alınamıyor</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Bu konumda &quot;%1&quot; adlı bir öğe zaten var. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Geri al %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Yinele %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Geri al</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Yinele</translation>
+    </message>
+</context>
 </TS>

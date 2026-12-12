@@ -8891,4 +8891,63 @@ Deseja substituí-lo?</source>
         <translation>ئۈستەلئۈستى تەگلىكىنى بەلگىلەيدىغان پروگرامما ۋاقتىدا جاۋاب قايتۇرمىدى.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>ئاتىنى ئۆزگەرت</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>يۆتكە</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>كۆچۈر</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>يېڭى</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>ئۆچۈر</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>تۈر تېپىلمىدى</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>بۇ تۈرنى تاپالمىدى</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>ئۇ ئەمدى %1 دا يوق. تۈرنىڭ ئورنىنى تەكشۈرۈپ قايتا سىناڭ.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>بىكار قىلغىلى بولمايدۇ</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>بۇ ئورۇندا &quot;%1&quot; ناملىق تۈر ئاللىبۇرۇن بار. ھېچنېمە ئالماشتۇرۇلمىدى.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;بىكار قىلىش %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;قايتا قىلىش %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>بىكار قىلىش</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>قايتا قىلىش</translation>
+    </message>
+</context>
 </TS>

@@ -8933,4 +8933,63 @@ Deseja substituí-lo?</source>
         <translation>სამუშაო მაგიდის ფონის დამყენებელმა პროგრამამ დროულად არ უპასუხა.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>გადარქმევა</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>გადატანა</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>კოპირება</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>ახალი</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>წაშლა</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>ელემენტი ვერ მოიძებნა</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>ამ ელემენტის პოვნა ვერ მოხერხდა</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>ის აღარ მდებარეობს %1-ში. შეამოწმეთ ელემენტის მდებარეობა და სცადეთ ხელახლა.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>დაბრუნება შეუძლებელია</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>ამ მდებარეობაში უკვე არსებობს ელემენტი სახელით „%1“. არაფერი ჩანაცვლებულა.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;დაბრუნება %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;გამეორება %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>დაბრუნება</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>გამეორება</translation>
+    </message>
+</context>
 </TS>

@@ -8897,4 +8897,63 @@ Volètz lo remplaçar ?</translation>
         <translation>Lo programa que definís lo fons del burèu a pas respondut a temps.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Tornar nomenar</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Desplaçar</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Novèl</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Suprimir</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Element pas trobat</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Impossible de trobar aqueste element</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Se tròba pas mai dins %1. Verificatz l'emplaçament de l'element e tornatz ensajar.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Impossible d'anullar</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Un element nomenat « %1 » existís ja a aqueste emplaçament. Res es pas estat remplaçat.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Anullar %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Refar %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Anullar</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Refar</translation>
+    </message>
+</context>
 </TS>

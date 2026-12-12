@@ -8938,4 +8938,63 @@ Ar norite jį pakeisti?</translation>
         <translation>Programa, kuri nustato darbalaukio foną, laiku neatsakė.</translation>
     </message>
 </context>
+<context>
+    <name>ExplorerUndo</name>
+    <message>
+        <source>Renomear</source>
+        <translation>Pervardyti</translation>
+    </message>
+    <message>
+        <source>Mover</source>
+        <translation>Perkelti</translation>
+    </message>
+    <message>
+        <source>Copiar</source>
+        <translation>Kopijuoti</translation>
+    </message>
+    <message>
+        <source>Novo</source>
+        <translation>Naujas</translation>
+    </message>
+    <message>
+        <source>Excluir</source>
+        <translation>Naikinti</translation>
+    </message>
+    <message>
+        <source>Item Não Encontrado</source>
+        <translation>Elementas nerastas</translation>
+    </message>
+    <message>
+        <source>Não foi possível localizar este item</source>
+        <translation>Nepavyko rasti šio elemento</translation>
+    </message>
+    <message>
+        <source>Ele não está mais localizado em %1. Verifique o local do item e tente novamente.</source>
+        <translation>Jo nebėra vietoje %1. Patikrinkite elemento vietą ir bandykite dar kartą.</translation>
+    </message>
+    <message>
+        <source>Não é possível desfazer</source>
+        <translation>Negalima atšaukti</translation>
+    </message>
+    <message>
+        <source>Já existe um item chamado &quot;%1&quot; neste local. Nada foi substituído.</source>
+        <translation>Šioje vietoje jau yra elementas pavadinimu „%1“. Niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>&amp;Desfazer %1</source>
+        <translation>&amp;Atšaukti veiksmą %1</translation>
+    </message>
+    <message>
+        <source>&amp;Refazer %1</source>
+        <translation>&amp;Kartoti veiksmą %1</translation>
+    </message>
+    <message>
+        <source>Desfazer</source>
+        <translation>Atšaukti veiksmą</translation>
+    </message>
+    <message>
+        <source>Refazer</source>
+        <translation>Kartoti veiksmą</translation>
+    </message>
+</context>
 </TS>
