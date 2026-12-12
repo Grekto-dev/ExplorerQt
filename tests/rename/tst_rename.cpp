@@ -18,6 +18,7 @@
 #include <libfm-qt6/createnewmenu.h>
 #include <libfm-qt6/core/folderconfig.h>
 
+#include <QShortcut>
 #include <QAbstractButton>
 #include <QAbstractItemView>
 #include <QAction>
@@ -1842,9 +1843,15 @@ private Q_SLOTS:
         auto w = open(d.path(), Fm::FolderView::ViewMode(mode));
         // the window's own Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z (the undo of file operations): must not fire while the name is edited
         int fired = 0;
-        for(const QKeySequence& k : {QKeySequence(Qt::CTRL | Qt::Key_Z), QKeySequence(Qt::CTRL | Qt::Key_Y), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Z)}) {
+        // Ctrl+Z / Ctrl+Y are the window's real shortcuts (ExplorerUndo); a stand-in action on the same keys would make them ambiguous
+        for(const char* name : {"explorerUndoShortcut", "explorerRedoShortcut"}) {
+            auto* sc = w.window->findChild<QShortcut*>(QLatin1String(name));
+            QVERIFY(sc);
+            connect(sc, &QShortcut::activated, this, [&fired] { ++fired; });
+        }
+        {
             auto* a = new QAction(w.window.get());
-            a->setShortcut(k);
+            a->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Z));
             a->setShortcutContext(Qt::WindowShortcut);
             connect(a, &QAction::triggered, this, [&fired] { ++fired; });
             w.window->addAction(a);
