@@ -55,7 +55,6 @@
 
 #include <libfm-qt6/filepropsdialog.h>
 #include <libfm-qt6/filesearchdialog.h>
-#include <libfm-qt6/core/terminal.h>
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/core/fileinfojob.h>
@@ -1155,12 +1154,19 @@ void Application::openFolders(Fm::FileInfoList files) {
 void Application::openFolderInTerminal(Fm::FilePath path) {
     // Debug 6 (QA2 F2): the configured terminal is used when it exists; "xterm", the default of a new profile, is missing on most desktops, so
     // another installed emulator is started instead (the setting itself is never rewritten). Nothing installed: say so.
+    // p13: the terminal starts IN the folder: working directory + PWD, and for a known emulator its own option (win11terminal behind
+    // x-terminal-emulator ignores the directory it inherits); no shell (docs/fidelity/open-in-terminal.md).
+    const Fm::CStrPtr local = path ? path.localPath() : Fm::CStrPtr();
+    if(!local) {
+        // trash:///, computer:///, network:///, search://: no folder of this computer to start in (it used to start in the app's own directory)
+        QApplication::beep();
+        return;
+    }
     const QString chosen = explorerChooseTerminal(settings_.terminal());
     if(!chosen.isEmpty()) {
-        Fm::GErrorPtr err;
-        auto terminalName = chosen.toUtf8();
-        if(!Fm::launchTerminal(terminalName.constData(), path, err)) {
-            QScopedPointer<QMessageBox> box(makeErrorBox(nullptr, tr("Error"), err.message()));
+        QString error;
+        if(!explorerStartTerminal(chosen, QFile::decodeName(local.get()), &error)) {
+            QScopedPointer<QMessageBox> box(makeErrorBox(nullptr, tr("Error"), error));
             box->exec();
         }
     }
