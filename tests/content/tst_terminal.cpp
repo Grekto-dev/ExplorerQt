@@ -21,6 +21,7 @@
 #include <libfm-qt6/foldermenu.h>
 #include <libfm-qt6/sidepane.h>
 #include <gio/gio.h>
+#include <gio/gdesktopappinfo.h>
 #include <QtTest>
 #include <QApplication>
 #include <QDir>
@@ -626,6 +627,78 @@ private Q_SLOTS:
         QCOMPARE(explorerTerminalExecArguments(u"my-own-term"_s, run), (QStringList{u"-e"_s, u"/a b/s.sh"_s}));
         QVERIFY(explorerTerminalExecArguments(u"xterm"_s, {}).isEmpty());
     }
+private:
+    // "Abrir com" the test's terminal program on `file`, as Fm::FileMenu does; returns the text of an error box (closed) if one came
+    QString openWithTheTerminalApp(const QString& file) {
+        QString boxText;
+        QTimer poll;
+        poll.setInterval(20);
+        connect(&poll, &QTimer::timeout, &poll, [&] {
+            if(auto* m = qobject_cast<QMessageBox*>(QApplication::activeModalWidget())) { boxText = m->text(); m->accept(); }
+        });
+        poll.start();
+        GDesktopAppInfo* info = g_desktop_app_info_new_from_filename(qgetenv("P13_APP_DESKTOP").constData());
+        if(!info) return u"no desktop entry"_s;
+        Fm::GAppInfoPtr appInfo{G_APP_INFO(info), false};
+        Launcher launcher(nullptr);
+        launcher.launchWithApp(nullptr, appInfo.get(), Fm::FilePathList{fp(file)});
+        for(int i = 0; i < 50 && boxText.isEmpty(); ++i) QTest::qWait(20);
+        return boxText;
+    }
+
+private Q_SLOTS:
+    // ---- p13 (part 3): programs marked Terminal=true, through libfm's own launcher (libfm-qt patch 0012) ----
+    // "Abrir com" such a program: the user's terminal runs it with the syntax of libfm's terminals.list (or "-e" for a name it does not know)
+    void openWithAProgramMarkedTerminalUsesTheUsersTerminal_data() {
+        QTest::addColumn<QString>("configured");
+        QTest::addColumn<QStringList>("installed");
+        QTest::addColumn<QString>("started");
+        QTest::addColumn<QString>("runOption");
+        QTest::newRow("owner: xterm missing -> x-terminal-emulator") << u"xterm"_s << QStringList{} << u"x-terminal-emulator"_s << u"-e"_s;
+        QTest::newRow("win11terminal") << u"win11terminal"_s << QStringList{u"win11terminal"_s} << u"win11terminal"_s << u"-e"_s;
+        QTest::newRow("gnome-terminal (list: -x)") << u"gnome-terminal"_s << QStringList{u"gnome-terminal"_s} << u"gnome-terminal"_s << u"-x"_s;
+        QTest::newRow("unknown") << u"my-own-term"_s << QStringList{u"my-own-term"_s} << u"my-own-term"_s << u"-e"_s;
+    }
+    void openWithAProgramMarkedTerminalUsesTheUsersTerminal() {
+        QFETCH(QString, configured);
+        QFETCH(QStringList, installed);
+        QFETCH(QString, started);
+        QFETCH(QString, runOption);
+        const QString file = makeFile(root_.path() + u"/openwith dir"_s, u"notes $1.txt"_s, "hello\n", kPlain);
+        qputenv("PATH", (makeRecBin(u"ow-"_s + configured, installed) + u":/usr/bin:/bin"_s).toLocal8Bit());
+        app()->settings().setTerminal(configured);   // resolves the terminal against this PATH
+        const QString box = openWithTheTerminalApp(file);
+        QVERIFY2(box.isEmpty(), qPrintable(box));
+        const auto recs = waitRecords(1);
+        QCOMPARE(recs.size(), 1);
+        QCOMPARE(QFileInfo(recs[0].argv0).fileName(), started);
+        QCOMPARE(recs[0].args, (QStringList{runOption, u"/bin/echo"_s, u"p13-app"_s, file}));
+        QCOMPARE(app()->settings().terminal(), configured);
+    }
+    // the same program as the DEFAULT application of the file's type (a double click on a .txt)
+    void theDefaultApplicationMarkedTerminalUsesTheUsersTerminal() {
+        const QString file = makeFile(root_.path() + u"/default app"_s, u"readme.txt"_s, "hello\n", kPlain);
+        qputenv("PATH", (makeRecBin(u"defaultapp"_s, {}) + u":/usr/bin:/bin"_s).toLocal8Bit());
+        app()->settings().setTerminal(u"xterm"_s);
+        openLikeADoubleClick(file);
+        const auto recs = waitRecords(1);
+        QCOMPARE(recs.size(), 1);
+        QCOMPARE(QFileInfo(recs[0].argv0).fileName(), u"x-terminal-emulator"_s);
+        QCOMPARE(recs[0].args, (QStringList{u"-e"_s, u"/bin/echo"_s, u"p13-app"_s, file}));
+    }
+    // no terminal at all: libfm's error box (the program it tried is named), nothing started
+    void noTerminalAtAllShowsTheErrorBox() {
+        const QString file = makeFile(root_.path() + u"/no terminal"_s, u"x.txt"_s, "hello\n", kPlain);
+        const QString bin = root_.path() + u"/empty-bin"_s;
+        QDir().mkpath(bin);
+        qputenv("PATH", bin.toLocal8Bit());
+        app()->settings().setTerminal(u"xterm"_s);
+        const QString boxText = openWithTheTerminalApp(file);
+        QVERIFY(!boxText.isEmpty());
+        QVERIFY2(boxText.contains(u"xterm"_s), qPrintable(boxText));
+        QTest::qWait(300);
+        QVERIFY(recFiles().isEmpty());
+    }
 };
 
 int main(int argc, char** argv) {
@@ -641,6 +714,19 @@ int main(int argc, char** argv) {
     qputenv("XDG_DATA_DIRS", (config.path() + u"/nodata"_s).toUtf8());   // no desktop entry of the machine can name a real terminal
     QDir().mkpath(config.path() + u"/nodata"_s);   // ...but the MIME database is there: scripts and desktop entries are recognised
     QFile::link(u"/usr/share/mime"_s, config.path() + u"/nodata/mime"_s);
+    // p13: a terminal program (like htop/vim) known to GIO before its first scan, default application of text/plain in the private profile
+    QDir().mkpath(config.path() + u"/data/applications"_s);
+    {
+        QFile f(config.path() + u"/data/applications/p13-term-app.desktop"_s);
+        if(!f.open(QIODevice::WriteOnly)) return 2;
+        f.write("[Desktop Entry]\nType=Application\nName=P13 Terminal App\nExec=/bin/echo p13-app %f\nTerminal=true\nMimeType=text/plain;\n");
+    }
+    {
+        QFile f(config.path() + u"/mimeapps.list"_s);
+        if(!f.open(QIODevice::WriteOnly)) return 2;
+        f.write("[Default Applications]\ntext/plain=p13-term-app.desktop\n");
+    }
+    qputenv("P13_APP_DESKTOP", (config.path() + u"/data/applications/p13-term-app.desktop"_s).toUtf8());
     qputenv("XDG_CACHE_HOME", (config.path() + u"/cache"_s).toUtf8());
     qputenv("XDG_STATE_HOME", (config.path() + u"/state"_s).toUtf8());
     PCManFM::Application app(argc, argv);

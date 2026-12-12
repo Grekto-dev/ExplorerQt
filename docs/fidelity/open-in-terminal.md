@@ -132,20 +132,31 @@ What win11terminal does when the program ends (source, `src/view/terminalsession
 code 0 closes the tab/window; another code keeps it open with `[process exited with code N]` and "You can now close this terminal with
 Ctrl+D, or press Enter to restart."
 
-## Not covered (needs a libfm-qt change, not made)
+## Programs marked Terminal=true ("Open with", default application): libfm-qt patch 0012
 
 "Open with" a program whose desktop entry has `Terminal=true` (htop, vim, nano...), from the menu or as the default application of a
-file type, still goes through libfm's `launchWithApp` -> `fm_app_info_launch_uris` -> `expand_terminal`, which the app cannot reach
-(non-virtual, and `expand_terminal` is not exported). The app now gives libfm the program name of the effective terminal
-(`Settings::setTerminal` -> `Fm::setDefaultTerminal`), which is enough when that emulator is in libfm's `terminals.list` (gnome-terminal,
-konsole, xfce4-terminal, kitty, ...), but `x-terminal-emulator`/`win11terminal` are not there, so it still ends in `xterm -e`. A minimal
-libfm-qt patch would fix it: in `expand_terminal`, fall back to the default terminal's own name with `-e` instead of the hard-coded
-`xterm` (and optionally add `[x-terminal-emulator]`/`[win11terminal]` groups with `open_arg=-e` to `data/terminals.list`).
+file type, goes through libfm's `launchWithApp` -> `fm_app_info_launch_uris` -> `expand_terminal` (not reachable from the app:
+non-virtual, `expand_terminal` not exported). Two changes:
 
-## Tests (part 2)
+- `Settings::setTerminal` gives libfm the terminal that is really there (`Fm::setDefaultTerminal`; the setting keeps what the user
+  wrote): the configured one when installed, else the fallback of Open in Terminal; when that is a link and PATH reaches its real
+  program by its own name (`x-terminal-emulator` -> `/usr/bin/win11terminal`), the real name.
+- libfm-qt patch `patches/libfm-qt/0012-terminal-default-without-list-entry.patch`: a default terminal that is not a group of
+  `terminals.list` runs itself with `-e` instead of the hard-coded `xterm -e`; `[x-terminal-emulator]` and `[win11terminal]`
+  (`open_arg=-e`) are added to the list. Emulators in the list keep their own syntax (gnome-terminal `-x`, ...).
+
+The folder option (`-d`) is not given here: libfm builds this line, and the program gets its file as an absolute path. No terminal
+installed at all: libfm's error box ("Failed to execute child process “xterm”"), as before.
+
+## Tests (parts 2 and 3)
 
 `explorer-terminal`: `anExecutableScriptRunsInTheTerminalInItsFolder` (`.sh`, `.py`, a name with accents, `$`, `;` and a quote: the fake
 `x-terminal-emulator` -> `win11terminal` gets `-d <folder> -e <script>`, working directory = folder, the script is not also run directly),
 `theBoxStillAsksAndBothRunButtonsUseTheTerminal` (libfm's real box, Execute and Execute in Terminal), `aProgramRunsDirectlyUnlessAskedForTheTerminal`
 (a copy of `/bin/true`), `aScriptWithoutTheExecBitOrShebangIsNotRun`, `aDesktopEntryWithTerminalTrueRunsInTheTerminal`,
 `theRunSeparatorFollowsTheEmulator`. RED on the previous `Launcher` (7 slots: no terminal started), GREEN after.
+`openWithAProgramMarkedTerminalUsesTheUsersTerminal` (the app's `Launcher::launchWithApp` on a private desktop entry
+`Exec=/bin/echo p13-app %f`, `Terminal=true`: owner's case `xterm` missing -> `x-terminal-emulator -e /bin/echo p13-app <file>`,
+`win11terminal -e ...`, `gnome-terminal -x ...` from the list, an unknown name `-e ...`), `theDefaultApplicationMarkedTerminalUsesTheUsersTerminal`
+(double click on a `.txt` whose default application, in the private `mimeapps.list`, is that entry), `noTerminalAtAllShowsTheErrorBox`.
+RED against the library without 0012 (3 rows and the default-application slot: "Failed to execute child process “xterm”"), GREEN with it.

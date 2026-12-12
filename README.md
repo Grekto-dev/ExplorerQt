@@ -98,7 +98,7 @@ The full list, with the reasons, is in the [0.3.3 release notes](docs/RELEASE_NO
 
 ## Origin and credits
 
-ExplorerQt is a **fork of [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt) 2.4.1** (LXQt project; authors: Hong Jen Yee (PCMan), the LXQt team, tsujan and many others, see [AUTHORS](AUTHORS)) and uses [libfm-qt](https://github.com/lxqt/libfm-qt) 2.4.0 as its library, with 11 local patches (`patches/libfm-qt/`). This repository keeps the complete upstream git history, so every upstream author keeps their attribution. The upstream README is preserved in [README.upstream.md](README.upstream.md) and the upstream change log in [CHANGELOG](CHANGELOG).
+ExplorerQt is a **fork of [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt) 2.4.1** (LXQt project; authors: Hong Jen Yee (PCMan), the LXQt team, tsujan and many others, see [AUTHORS](AUTHORS)) and uses [libfm-qt](https://github.com/lxqt/libfm-qt) 2.4.0 as its library, with 12 local patches (`patches/libfm-qt/`). This repository keeps the complete upstream git history, so every upstream author keeps their attribution. The upstream README is preserved in [README.upstream.md](README.upstream.md) and the upstream change log in [CHANGELOG](CHANGELOG).
 
 How much of the original code is left was **measured** with `git blame -w -M -C` over the application sources (`pcmanfm/*.cpp|h|ui`); method and full numbers are in [docs/ORIGIN.md](docs/ORIGIN.md) and [docs/origin-stats.json](docs/origin-stats.json), and in the app under *About > Origin and credits* (figures measured at commit `a2379e70a9`):
 

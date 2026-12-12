@@ -270,7 +270,7 @@ class PublicDocs(unittest.TestCase):
         self.assertIn('slower on purpose', entry)
         self.assertIn('thumbnails/fail/explorerqt/', entry)
         self.assertIn('the libfm-qt overlay now has 11 patches', entry)
-        self.assertEqual(len([p for p in (ROOT / 'patches/libfm-qt').glob('*.patch')]), 11)   # and it does
+        self.assertGreaterEqual(len([p for p in (ROOT / 'patches/libfm-qt').glob('*.patch')]), 11)   # and it does (0012 came later)
         self.assertIn('**Typing a letter in a folder** no longer opens the filter bar', entry)
         self.assertIn('Ctrl+E', entry)
         self.assertIn('**Address bar after going back.**', entry)
@@ -297,8 +297,8 @@ class PublicDocs(unittest.TestCase):
             self.assertIn(language, notes, language)
         readme = text('README.md')
         self.assertIn('[0.2.5](docs/RELEASE_NOTES_0.2.5.md)', readme)   # the README still links the notes of the previous release
-        self.assertIn('with 11 local patches (`patches/libfm-qt/`)', readme)
-        self.assertEqual(len(list((ROOT / 'patches/libfm-qt').glob('*.patch'))), 11)
+        self.assertIn('with 12 local patches (`patches/libfm-qt/`)', readme)   # p13: patch 0012 (terminal)
+        self.assertEqual(len(list((ROOT / 'patches/libfm-qt').glob('*.patch'))), 12)
 
     def test_the_0_3_0_changelog_entry_is_dated_organised_by_category_and_says_what_was_measured(self):
         changelog = text('CHANGELOG.md')

@@ -32,6 +32,7 @@
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/core/terminal.h>
 #include "explorerterminal.h"
+#include <QFileInfo>
 #include <QProcess>
 #include <QStandardPaths>
 #include <QRegularExpression>
@@ -1265,7 +1266,19 @@ void Settings::setTerminal(QString terminalCommand) {
     // one, else the fallback of "Open in Terminal"), by its program name; the setting keeps what the user wrote. libfm only knows the
     // emulators of its terminals.list: others still end in its hard-coded xterm (docs/fidelity/open-in-terminal.md).
     const QString effective = explorerChooseTerminal(terminal_);
-    Fm::setDefaultTerminal((effective.isEmpty() ? terminal_ : QProcess::splitCommand(effective).value(0, effective)).toStdString());
+    QString name = effective.isEmpty() ? terminal_ : QProcess::splitCommand(effective).value(0, effective);
+    if(!effective.isEmpty()) {
+        // the real emulator behind a link (x-terminal-emulator -> win11terminal), when PATH reaches that same file by its own name: libfm
+        // then uses its terminals.list entry (libfm-qt patch 0012 adds win11terminal and x-terminal-emulator, and runs a name it does not
+        // know with "-e" instead of a hard-coded xterm)
+        const QString program = explorerResolveProgram(name);
+        const QString kind = program.isEmpty() ? QString() : explorerTerminalKind(program);
+        if(!kind.isEmpty() && kind != QFileInfo(name).fileName()) {
+            const QString direct = explorerResolveProgram(kind);
+            if(!direct.isEmpty() && QFileInfo(direct).canonicalFilePath() == QFileInfo(program).canonicalFilePath()) name = kind;
+        }
+    }
+    Fm::setDefaultTerminal(name.toStdString());
 }
 
 

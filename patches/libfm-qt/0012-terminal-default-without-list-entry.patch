@@ -1,0 +1,38 @@
+diff --git a/data/terminals.list b/data/terminals.list
+index b518d78..17d632e 100644
+--- a/data/terminals.list
++++ b/data/terminals.list
+@@ -91,3 +91,9 @@ desktop_id=Alacritty.desktop
+ [foot]
+ noclose_arg=--hold
+ desktop_id=org.codeberg.dnkl.foot.desktop
++
++[x-terminal-emulator]
++open_arg=-e
++
++[win11terminal]
++open_arg=-e
+diff --git a/src/core/terminal.cpp b/src/core/terminal.cpp
+index e58b28b..7343d0f 100644
+--- a/src/core/terminal.cpp
++++ b/src/core/terminal.cpp
+@@ -219,10 +219,15 @@ extern "C" char* expand_terminal(char* cmd, gboolean keep_open, GError** error)
+     /* bug #3457335: Crash on application start with Terminal=true. */
+     /* fallback to xterm if a terminal emulator is not found. */
+     if(!program) {
+-        /* FIXME: we should not hard code xterm here. :-(
+-         * It's better to prompt the user and let he or she set
+-         * his preferred terminal emulator. */
+-        program = "xterm";
++        /* ExplorerQt: a default terminal that is not in terminals.list (an x-terminal-emulator alternative, a
++         * terminal installed by the user) is still the user's terminal: run it with the "-e" convention of
++         * x-terminal-emulator (Debian policy). xterm stays the fallback only when no terminal is set. */
++        if(!defaultTerminalName.empty()) {
++            program = defaultTerminalName.c_str();
++        }
++        else {
++            program = "xterm";
++        }
+         open_arg = CStrPtr{g_strdup("-e")};
+     }
+ 
