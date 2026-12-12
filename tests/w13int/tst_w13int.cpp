@@ -107,7 +107,7 @@ private Q_SLOTS:
         // isDir = true: libfm follows the link, it says "folder" for a link to a folder
         const auto res = R::commitRename(nullptr, base.child("lnk"), true, QStringLiteral("lnk"), hostileDir, nullptr);
         QVERIFY(seen);
-        QCOMPARE(res, R::CommitResult::KeepEditing);
+        QCOMPARE(res, R::CommitResult::Cancelled);                               // No: the old name (owner)
         QCOMPARE(title, QStringLiteral("Renomear Arquivo"));                     // not "Confirmar substituição de pasta"
         QVERIFY2(!hasBidiOrControl(text) && text.contains(explorerSafeText(hostileDir)), qPrintable(text));
         QCOMPARE(snapshot(d.path()), before);                                    // No: nothing moved; both folders and the link are as they were
