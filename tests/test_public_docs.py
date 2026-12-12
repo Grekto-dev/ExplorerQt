@@ -11,15 +11,15 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PUBLIC_FILES = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md',
+PUBLIC_FILES = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md',
                 'LICENSE', 'AUTHORS', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.md',
                 '.github/ISSUE_TEMPLATE/feature_request.md', '.github/ISSUE_TEMPLATE/config.yml', '.gitattributes', '.editorconfig',
                 'docs/INSTALL.md', 'docs/ARCHITECTURE.md']
 # No local path or other machine detail in what a visitor reads first.
-NO_LOCAL_PATHS = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md',
+NO_LOCAL_PATHS = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md',
                   'docs/INSTALL.md', 'docs/ARCHITECTURE.md']
 # Documents that must be written in English (the repository is public and English is the default language of the application).
-ENGLISH_FILES = ['README.md', 'CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/ORIGIN.md', 'docs/PUBLISHING_AUDIT.md', 'docs/perf/release-0.2.0-bench.md']
+ENGLISH_FILES = ['README.md', 'CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md', 'docs/ORIGIN.md', 'docs/PUBLISHING_AUDIT.md', 'docs/perf/release-0.2.0-bench.md']
 PORTUGUESE_WORDS = re.compile(r'\b(para|uma|dos|das|você|não|são|também|arquivo|arquivos|pasta|janela|Lixeira|Início|Origem)\b')
 ALLOWED_ACCENTED = {'Luís'}   # a name in the list of upstream authors
 LINK = re.compile(r'(?<!\!)\[[^\]]*\]\(([^)\s]+)\)|!\[[^\]]*\]\(([^)\s]+)\)')
@@ -136,12 +136,13 @@ class PublicDocs(unittest.TestCase):
         self.assertRegex(changelog, r'(?m)^## \[0\.3\.1\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.3\.2\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.3\.3\] - \d{4}-\d{2}-\d{2}$')
-        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.3\.3\]')   # an Unreleased section (empty or with its entries) right above the current release
-        self.assertRegex(changelog, r'(?m)^## \[0\.3\.3\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.3\.2\]')   # and the current release right above the previous one
-        for version in ('0.1.0', '0.2.0', '0.2.1', '0.2.2', '0.2.3', '0.2.4', '0.2.5', '0.3.0', '0.3.1', '0.3.2', '0.3.3'):
+        self.assertRegex(changelog, r'(?m)^## \[0\.3\.4\] - \d{4}-\d{2}-\d{2}$')
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.3\.4\]')   # an Unreleased section (empty or with its entries) right above the current release
+        self.assertRegex(changelog, r'(?m)^## \[0\.3\.4\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.3\.3\]')   # and the current release right above the previous one
+        for version in ('0.1.0', '0.2.0', '0.2.1', '0.2.2', '0.2.3', '0.2.4', '0.2.5', '0.3.0', '0.3.1', '0.3.2', '0.3.3', '0.3.4'):
             self.assertTrue((ROOT / f'docs/RELEASE_NOTES_{version}.md').is_file(), version)
         current = re.search(r'set\(EXPLORERQT_VERSION "([^"]+)"\)', text('CMakeLists.txt')).group(1)
-        self.assertEqual(current, '0.3.3')
+        self.assertEqual(current, '0.3.4')
         self.assertIn(f'## [{current}]', changelog)
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('README.md'))
         self.assertIn(f'version **{current}**', text('README.md'))   # the status line
@@ -186,7 +187,7 @@ class PublicDocs(unittest.TestCase):
             return label.replace('&&{ ', '\0').replace('& } ;', '').replace('\0', '&').strip().rstrip('.…: ').strip()
         labels = {norm(pt) for pt, en in pairs.items() if len(norm(pt)) >= 8 and '%' not in pt and '\n' not in pt and norm(pt).lower() != norm(en).lower()}
         self.assertGreater(len(labels), 500)   # the parse really found the catalogue
-        user_docs = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/INSTALL.md',
+        user_docs = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md', 'docs/INSTALL.md',
                      'docs/PACKAGING.md', 'docs/BUILDING.md', 'docs/ARCHITECTURE.md', 'docs/TESTING_BY_HAND.md', 'packaging/THIRD_PARTY_NOTICES.md',
                      'explorerqt.1.in', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.md', '.github/ISSUE_TEMPLATE/feature_request.md']
         for rel in user_docs:
@@ -465,7 +466,7 @@ class PublicDocs(unittest.TestCase):
 
     def test_the_0_3_3_changelog_entry_is_dated_organised_by_category_and_says_what_was_measured(self):
         changelog = text('CHANGELOG.md')
-        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n## \[0\.3\.3\]')   # everything that was waiting is in the release: Unreleased is empty
+        self.assertRegex(changelog, r'(?m)^## \[0\.3\.4\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.3\.3\]')   # the 0.3.3 section sits right below the 0.3.4 one
         entry = changelog[changelog.index('## [0.3.3]'):changelog.index('## [0.3.2]')]
         self.assertTrue(entry.startswith('## [0.3.3] - 2026-12-10\n\nPatch release: '))
         for heading in ('### Added', '### Changed', '### Fixed', '### Known limitations'):
@@ -520,9 +521,70 @@ class PublicDocs(unittest.TestCase):
                        'Mapudungun keeps all in English, Luganda and Interlingue 12 and Kabyle 11', '[0.3.2](RELEASE_NOTES_0.3.2.md#known-limitations)'):
             self.assertIn(needle, limits, needle)
         readme = text('README.md')
-        self.assertIn('docs/RELEASE_NOTES_0.3.3.md#known-limitations', readme)   # the README points at the notes of the current release
-        self.assertIn('[Release notes 0.3.3](docs/RELEASE_NOTES_0.3.3.md)', readme)
-        self.assertIn('the eleventh tagged release (0.3.2, 0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it)', readme)
+        self.assertIn('[0.3.3](docs/RELEASE_NOTES_0.3.3.md)', readme)   # the README still links the notes of the previous release
+
+    def test_the_0_3_4_changelog_entry_is_dated_organised_by_category_and_says_what_was_measured(self):
+        changelog = text('CHANGELOG.md')
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n## \[0\.3\.4\]')   # everything that was waiting is in the release: Unreleased is empty
+        entry = changelog[changelog.index('## [0.3.4]'):changelog.index('## [0.3.3]')]
+        self.assertTrue(entry.startswith('## [0.3.4] - 2026-12-12\n\nPatch release: '))
+        for heading in ('### Added', '### Changed', '### Fixed', '### Known limitations'):
+            self.assertIn(heading, entry)
+        self.assertLess(entry.index('### Added'), entry.index('### Changed'))
+        self.assertLess(entry.index('### Changed'), entry.index('### Fixed'))
+        self.assertLess(entry.index('### Fixed'), entry.index('### Known limitations'))
+        for needle in ('**Undo and Redo of file operations (Ctrl+Z / Ctrl+Y).**', 'a multi-rename is one step', 'Send to > Compressed (zipped) folder',
+                       '**Undo** / **Redo** rows of the modern and classic background context menus', '**Undo Rename**', "the command bar's \"···\" menu",
+                       'moves it to the Recycle Bin, never a permanent deletion', 'Nothing is overwritten', '**Item Not Found**', '**Cannot undo**',
+                       '**A difference from Windows, asked by the owner:**', 'only while the active tab shows one of the folders it involved', 'Windows undoes from any folder',
+                       'kept in memory only (never written to disk), at most 50 entries', 'Permanent deletion and operations on remote folders are not recorded',
+                       'Debug build, one CPU core', '0.004 ms of CPU per item', '1.81-1.85 ms', '1.93-2.20 ms',
+                       '**Ctrl+Z / Ctrl+Y in the rename editor.**', 'Ctrl+Y or Ctrl+Shift+Z', 'they never undo a file operation',
+                       '**A refused name that is dismissed keeps the old name** (a difference from Windows, asked by the owner)', 'by minimizing the window',
+                       'Before, the editor stayed open, as in Windows', '**Rename** (extension) and **Rename File** boxes now close with Esc',
+                       '**Executable scripts and programs marked `Terminal=true` run in the user\'s terminal.**', 'Programs (ELF, AppImage) still run directly',
+                       '**libfm-qt patch 0012:**', 'The libfm-qt overlay now has 12 patches',
+                       '**Open in Terminal opened the home folder with terminals that ignore the folder they are started in**', 'win11terminal `-d`', 'without a shell',
+                       '**Open with a program marked `Terminal=true` (htop, vim, nano...) failed when the terminal was not in libfm-qt\'s list**',
+                       '**Tools > Open in Terminal (F4) on a place without a local folder**', 'docs/RELEASE_NOTES_0.3.4.md#known-limitations'):
+            self.assertIn(needle, entry, needle)
+        self.assertEqual(entry.count('Found in 0.3.3; every earlier release started the terminal the same way'), 1)   # the launcher of 0.1.0 already gave only the working directory
+        self.assertEqual(entry.count('Found in 0.3.3; the same code was in every earlier release.'), 2)
+        self.assertEqual(len(list((ROOT / 'patches/libfm-qt').glob('*.patch'))), 12)
+
+    def test_the_0_3_4_release_notes_have_their_sections_and_the_honest_limits(self):
+        notes = text('docs/RELEASE_NOTES_0.3.4.md')
+        for heading in ('## Download', '## What changed', '### Added', '### Changed', '### Fixed', '## What to check', '## Known limitations', '## Licenses and attribution'):
+            self.assertIn(heading, notes)
+        self.assertTrue(notes.startswith('# ExplorerQt 0.3.4 - release notes\n\nPatch release of ExplorerQt'))
+        self.assertIn('Released 2026-12-12', notes)
+        self.assertIn('- `explorerqt_0.3.4_amd64.deb` for Ubuntu 24.04 (amd64): `sudo apt install ./explorerqt_0.3.4_amd64.deb`', notes)
+        self.assertNotIn('explorerqt_0.3.3_amd64.deb', notes)
+        self.assertIn('repository tag `v0.3.4`', notes)
+        self.assertIn('`SHA256SUMS` file attached to the release', notes)
+        self.assertIn('sha256sum -c SHA256SUMS', notes)
+        self.assertIn('Linux Mint 22 is based on it but was not tested directly', notes)
+        self.assertIn('Ubuntu 22.04 does not install', notes)
+        self.assertIn('[RELEASE_NOTES_0.3.3.md](RELEASE_NOTES_0.3.3.md)', notes)
+        self.assertIn('now with 12 patches', notes)
+        for needle in ('0.004 ms of CPU per recorded rename', '1.81-1.85 ms', '1.93-2.20 ms', '**A difference from Windows, asked by the owner:**',
+                       'Found in 0.3.3; every earlier release started the terminal the same way', 'Found in 0.3.3; the same code was in every earlier release.'):
+            self.assertIn(needle, notes, needle)
+        self.assertIn('Larry Ewing', notes)
+        limits = notes[notes.index('## Known limitations'):notes.index('## Licenses and attribution')]
+        for needle in ('Undo works only inside a folder the operation involved', 'in memory only', 'at most 50 entries', 'Not recorded for Undo:',
+                       'permanent deletion, links and any operation on a remote folder', 'drops the whole history',
+                       'The English texts of Undo (the menu rows, Item Not Found, Cannot undo) are inferred', 'A dismissed refusal keeps the old name, unlike Windows.',
+                       'Minimizing the window was tested offscreen', 'Only win11terminal was started for real', 'were not tested',
+                       'a script path with spaces may be split there (not tested)', '`desktop_id`, `launch` and `custom_args`',
+                       'Opening the Send to submenu of the classic context menu still reads every mount',
+                       'Context menus do not fade, unlike Windows', 'Wayland', 'Shift+F10', 'X11 only', 'machine-generated',
+                       'the 14 new messages of this release are kept in English in Mapudungun, Luganda, Interlingue and Kabyle', '[0.3.3](RELEASE_NOTES_0.3.3.md#known-limitations)'):
+            self.assertIn(needle, limits, needle)
+        readme = text('README.md')
+        self.assertIn('docs/RELEASE_NOTES_0.3.4.md#known-limitations', readme)   # the README points at the notes of the current release
+        self.assertIn('[Release notes 0.3.4](docs/RELEASE_NOTES_0.3.4.md)', readme)
+        self.assertIn('the twelfth tagged release (0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it)', readme)
 
     def test_the_0_2_4_changelog_entry_is_dated_and_says_what_moved_and_what_is_recommended(self):
         changelog = text('CHANGELOG.md')

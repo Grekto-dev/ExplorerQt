@@ -6,6 +6,35 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-12
+
+Patch release: Undo and Redo of file operations (Ctrl+Z / Ctrl+Y), Ctrl+Z / Ctrl+Y inside the rename editor, a refused name that is dismissed keeps the old name, and Open in Terminal starts the terminal in the folder. The [release notes](docs/RELEASE_NOTES_0.3.4.md) list what is known not to work.
+
+### Added
+
+- **Undo and Redo of file operations (Ctrl+Z / Ctrl+Y).** Rename (a multi-rename is one step), move, copy, New items (folder, text file, bitmap, template, compressed folder, also through Send to > Compressed (zipped) folder and Compress to ZIP file) and moving to the Recycle Bin can be undone and redone, from the keyboard or from the **Undo** / **Redo** rows of the modern and classic background context menus, which name the operation (for example **Undo Rename**, Ctrl+Z), and the **Undo** / **Redo** rows at the top of the command bar's "···" menu.
+  - Undoing a copy or a new item moves it to the Recycle Bin, never a permanent deletion; undoing a move to the Recycle Bin restores the item from it. Nothing is overwritten: if an item changed or its old place is taken, the app shows a message (**Item Not Found**, or **Cannot undo** when the name is taken) and drops that entry only.
+  - **A difference from Windows, asked by the owner:** an entry is undone or redone only while the active tab shows one of the folders it involved (the item's folder; for a move or copy, the source or the destination folder). Elsewhere Ctrl+Z and Ctrl+Y do nothing and the menu rows are absent; Windows undoes from any folder.
+  - One history for all windows, kept in memory only (never written to disk), at most 50 entries. Permanent deletion and operations on remote folders are not recorded. Text fields (address bar, search box, rename editor) keep their own Ctrl+Z.
+  - Measured (Debug build, one CPU core): recording a rename costs 0.004 ms of CPU per item; copying 1000 files costs the same CPU with and without the recording (the difference is smaller than the spread between runs); the background context menu takes 1.81-1.85 ms of interface-thread CPU from the right click to its display with an empty history and 1.93-2.20 ms with the undo row.
+- **Ctrl+Z / Ctrl+Y in the rename editor.** In every view mode Ctrl+Z undoes the last change of the text and Ctrl+Y or Ctrl+Shift+Z redo it: a run of typed characters, a run of erased characters and a paste are one step each, a refused character is no step, and undoing past the start stays on the name the editor opened with. While the editor has the focus these shortcuts do not reach the window, so they never undo a file operation.
+
+### Changed
+
+- **A refused name that is dismissed keeps the old name** (a difference from Windows, asked by the owner). When a typed name is refused through a box (the name is taken, including a declined `name (2)` suggestion; a declined folder merge; a declined extension change; a name that is too long; a file in use) and the box is answered with No, Cancel or OK, Esc, its close button or by minimizing the window, the edit now ends and the item keeps its previous name; nothing is renamed. Before, the editor stayed open, as in Windows. The **Rename** (extension) and **Rename File** boxes now close with Esc and their close button (as No), and minimizing the window while a name is being edited cancels the edit. A new folder whose name is refused this way keeps its default name.
+- **Executable scripts and programs marked `Terminal=true` run in the user's terminal.** Opening a script with the exec bit and a `#!` line (`.sh`, `.py`...) runs it in the terminal used by Open in Terminal, in the script's folder, instead of in the background, and so do both **Execute** and **Execute in Terminal** of libfm's box for such a script, and desktop entries with `Terminal=true`. Programs (ELF, AppImage) still run directly as before, and a file without the exec bit or without `#!` is opened with its application, never run.
+- **libfm-qt patch 0012:** a default terminal that is not in libfm-qt's list of terminals runs itself with `-e` instead of a hard-coded `xterm -e`, and `x-terminal-emulator` and `win11terminal` are added to the list. The libfm-qt overlay now has 12 patches ([patches/libfm-qt/README.md](patches/libfm-qt/README.md)).
+
+### Fixed
+
+- **Open in Terminal opened the home folder with terminals that ignore the folder they are started in**, such as win11terminal, which Debian, Ubuntu and Mint can use as `x-terminal-emulator`. The app now follows `x-terminal-emulator` to the real program and passes that terminal's own folder option (win11terminal `-d`, gnome-terminal and xfce4-terminal `--working-directory=`, konsole `--workdir` and others; see [docs/fidelity/open-in-terminal.md](docs/fidelity/open-in-terminal.md)), without a shell, so folder names with spaces, accents, quotes or `$` arrive unchanged. A configured terminal command that already chooses a folder is left as it is. Found in 0.3.3; every earlier release started the terminal the same way (libfm-qt's launcher, which gives the folder only as the working directory).
+- **Open with a program marked `Terminal=true` (htop, vim, nano...) failed when the terminal was not in libfm-qt's list**, also when that program is the default application of a file type: libfm-qt ran `xterm`, missing on most desktops, for any terminal it did not know, and the app gave it the configured terminal even when it was not installed. The app now gives libfm-qt the terminal that is really there and patch 0012 runs it. Found in 0.3.3; the same code was in every earlier release.
+- **Tools > Open in Terminal (F4) on a place without a local folder** (Recycle Bin, This PC, Network) started the terminal in the application's own working directory, usually the home folder. It is now disabled there. Found in 0.3.3; the same code was in every earlier release.
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.3.4.md](docs/RELEASE_NOTES_0.3.4.md#known-limitations).
+
 ## [0.3.3] - 2026-12-10
 
 Patch release: the search box searches sub-folders and the text of documents, a slow click renames, the rename editor of the icon views shows the whole name, and the Open/Save dialog asked by another program is listed under that program on the taskbar. The [release notes](docs/RELEASE_NOTES_0.3.3.md) list what is known not to work.
