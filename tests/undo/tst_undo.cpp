@@ -157,7 +157,7 @@ private Q_SLOTS:
     void trashIsUndoneByRestoringTheSameItems() {
         if(!g_private) QSKIP("needs the private session of w31-run (own Lixeira)");
         QVERIFY(put(A + u"/t.txt"_s, "trash me"));
-        ExplorerFilePrompts::trashFiles(Fm::FilePathList{fp(A + u"/t.txt"_s)}, false, nullptr);
+        PCManFM::ExplorerFilePrompts::trashFiles(Fm::FilePathList{fp(A + u"/t.txt"_s)}, false, nullptr);
         waitUndoCount(1);
         QVERIFY(!exists(A + u"/t.txt"_s));
         QCOMPARE(ExplorerUndo::undoText(A), u"&Desfazer Excluir"_s);

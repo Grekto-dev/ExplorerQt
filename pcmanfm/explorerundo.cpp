@@ -196,7 +196,7 @@ bool sendToTrash(const QStringList& paths, QWidget* parent) {
     Fm::FilePathList list;
     for(const QString& p : paths) list.push_back(Fm::FilePath::fromLocalPath(enc(p).constData()));
     ++st().suppress;
-    Fm::FileOperation* op = ExplorerFilePrompts::trashFiles(list, false, parent);
+    Fm::FileOperation* op = PCManFM::ExplorerFilePrompts::trashFiles(list, false, parent);
     --st().suppress;
     trackRunning(op);
     return true;

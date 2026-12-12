@@ -1980,3 +1980,17 @@ add('PCManFM::View', [
 add('PCManFM::TabPage', [
     ('Conteúdo de PDFs não pesquisado: instale poppler-utils', 'Content of PDFs not searched: install poppler-utils'),
 ])
+add('ExplorerUndo', [
+    ('Renomear', 'Rename'),
+    ('Mover', 'Move'),
+    ('Copiar', 'Copy'),
+    ('Novo', 'New'),
+    ('Excluir', 'Delete'),
+    ('Item Não Encontrado', 'Item Not Found'),
+    ('Não foi possível localizar este item', 'Could not find this item'),
+    ('Ele não está mais localizado em %1. Verifique o local do item e tente novamente.', "This is no longer located in %1. Verify the item's location and try again."),
+    ('Não é possível desfazer', 'Cannot undo'),
+    ('Já existe um item chamado \"%1\" neste local. Nada foi substituído.', 'An item named \"%1\" already exists in this location. Nothing was replaced.'),
+    ('&Desfazer %1', '&Undo %1'),
+    ('&Refazer %1', '&Redo %1'),
+])
