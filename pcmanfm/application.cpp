@@ -220,7 +220,7 @@ Application::Application(int& argc, char** argv):
 
         new ApplicationAdaptor(this);
         dbus.registerObject(QStringLiteral("/Application"), this);
-        // org.freedesktop.FileManager1: created here, its name is asked for in exec() and only while ExplorerQt is the default for folders
+        // FileManager1 service object: created here, its name is asked for in exec() and only while ExplorerQt is the default for folders
         fileManager1_ = new ExplorerFileManager1({
             [this](const QStringList& uris) { ShowItems(uris, QString()); },
             [this](const QStringList& uris) { ShowFolders(uris, QString()); },
@@ -1310,7 +1310,7 @@ void Application::showItemPaths(const Fm::FilePathList& items) {
 }
 
 // An explicit argument that names a local item which is not a folder (a downloaded file, a program, a dangling link): shown in its
-// folder, never run. The Cinnamon desktop process answers org.freedesktop.FileManager1.ShowItems by starting the default application
+// folder, never run. The Cinnamon desktop process answers FileManager1.ShowItems by starting the default application
 // for folders with the FILE as its argument (docs/fidelity/show-items.md), so this is what "Show in folder" of a browser reaches.
 bool Application::isItemToShow(const Fm::FilePath& path) {
     if(!path || !path.isNative()) {

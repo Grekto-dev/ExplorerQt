@@ -46,7 +46,7 @@ Button states: no launcher → disabled + hint · another app is the default →
 
 ## 6. What was left out
 
-- **`org.freedesktop.FileManager1`**: the app does **not** implement it (`docs/ARCHITECTURE.md`: "does not register or queue for FileManager1"). So the button does **not** make the "Show in folder" of browsers and other apps open ExplorerQt, and the confirmation box says so. Implementing the service (and `~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service`) is a round of its own: see `pcmanfm/org.freedesktop.FileManager1.xml` (only the interface skeleton).
+- **`org.freedesktop.FileManager1`**: implemented later, see [show-items.md](show-items.md). After *Set as default* the running instance asks for the name (it gets it only when nobody holds it or the holder allows replacement) and gives it back after *Revert*. On Cinnamon the desktop process keeps the name and forwards "Show in folder" to the default application for folders with the FILE as argument; ExplorerQt shows that file selected in its folder. No activation file is installed.
 - Nothing in `/etc/xdg`, `/usr/share/applications` or `defaults.list`.
 - The Open/Save dialog has no Preferences: it does not have this button.
 

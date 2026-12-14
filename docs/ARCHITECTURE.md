@@ -19,7 +19,7 @@ Selected in Preferences and Folder Options (`[Appearance] IconTheme=fluent|windo
 ## Isolation limits
 
 - The file manager already configured on the system stays the default handler of `inode/directory`.
-- ExplorerQt does not register or queue for `org.freedesktop.FileManager1`.
+- ExplorerQt never queues for `org.freedesktop.FileManager1` and installs no activation file for it. It asks for the name (replace, allow replacement, no queue) only while the user has made it the default for folders, and gives it back when it quits ([fidelity/show-items.md](fidelity/show-items.md)).
 - It installs no autostart entry, no generic D-Bus activation and no MIME associations.
 - Its settings and single-instance service have their own names (`~/.config/explorerqt`, `org.grekto.ExplorerQt`).
 - The desktop backend, wallpaper changes, session daemon, automounting and autorun of the upstream project are not part of this application.

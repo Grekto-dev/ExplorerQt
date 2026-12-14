@@ -10000,6 +10000,14 @@ Do you want to replace it?</translation>
         <source>Não foi possível gravar %1.</source>
         <translation>Could not write %1.</translation>
     </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt will open the folders that other applications ask the system to open. It changes only the file %1, in your account; today's default (%2) is kept so you can revert. Nothing is uninstalled.
+
+&quot;Show in folder&quot; in other applications opens ExplorerQt with the file selected when the request reaches the default file manager (the Cinnamon desktop does this); a program that answers that service (org.freedesktop.FileManager1) on its own keeps working as it does today.</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerNewMenu</name>

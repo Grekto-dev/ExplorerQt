@@ -2,6 +2,11 @@
 // Copyright (C) 2026 Grekto
 #include "explorerdefaultfmbox.h"
 
+#include "application.h"
+#include "explorerfilemanager1.h"
+
+#include <QDBusConnection>
+
 #include "explorerappicons.h"
 #include "explorermessagebox.h"
 #include "explorersafetext.h"
@@ -186,15 +191,32 @@ void ExplorerDefaultFmBox::clicked() {
     if(st.state == State::NotDefault) {
         const QString now = st.current.valid() ? safe(st.current.name.isEmpty() ? st.current.id : st.current.name) : tr("Nenhum aplicativo definido");
         const bool ok = confirm(tr("Definir o ExplorerQt como gerenciador de arquivos padrão?"),
-                                tr("O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.\n\n\"Mostrar na pasta\" em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.")
+                                tr("O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.\n\n\"Mostrar na pasta\" de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.")
                                     .arg(safe(env.mimeappsPath), now),
                                 tr("Definir como padrão"));
-        if(ok) tell(ExplorerDefaultFm::setAsDefault(env));
+        if(ok) {
+            const ExplorerDefaultFm::Result r = ExplorerDefaultFm::setAsDefault(env);
+            tell(r);
+            // "Show in folder" (docs/fidelity/show-items.md): the running instance asks for org.freedesktop.FileManager1 now, not at the next start
+            if(r.ok()) {
+                if(auto* app = qobject_cast<Application*>(qApp); app && app->fileManager1()) {
+                    app->fileManager1()->claimWhenDefaultAsync(QDBusConnection::sessionBus(), env.appId);
+                }
+            }
+        }
     } else if(st.state == State::DefaultSetHere) {
         const bool ok = confirm(tr("Voltar ao gerenciador de arquivos anterior (%1)?").arg(previousText(st)),
                                 tr("O ExplorerQt deixa de ser o padrão para abrir pastas e o arquivo %1 volta ao que era antes. Nada é desinstalado.").arg(safe(env.mimeappsPath)),
                                 tr("Reverter"));
-        if(ok) tell(ExplorerDefaultFm::revert(env));
+        if(ok) {
+            const ExplorerDefaultFm::Result r = ExplorerDefaultFm::revert(env);
+            tell(r);
+            if(r.ok()) {
+                if(auto* app = qobject_cast<Application*>(qApp); app && app->fileManager1()) {
+                    app->fileManager1()->release();   // the program that had the name before gets it back from the bus
+                }
+            }
+        }
     }
     busy_ = false;
     refresh();

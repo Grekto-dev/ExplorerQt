@@ -91,7 +91,7 @@ The full list, with the reasons, is in the [0.3.4 release notes](docs/RELEASE_NO
 - X11 only; Wayland is untested.
 - The translations are machine-generated and unreviewed.
 - The file chooser portal was proven only in isolated test sessions, not on a full everyday desktop session; Firefox, Electron and GTK 4 applications are untested.
-- `org.freedesktop.FileManager1` is not implemented: "Show in folder" from other programs does not open ExplorerQt, even with the default file manager button.
+- "Show in folder" from other programs opens ExplorerQt only after it was made the default file manager, and only when the request reaches it: through the program that owns `org.freedesktop.FileManager1` forwarding it to the default (the Cinnamon desktop does), or by ExplorerQt owning that name while it runs (when the current owner allows it). See [show-items.md](docs/fidelity/show-items.md).
 - The look was measured against one Windows 11 reference machine (100 % scale); other desktops' themes and fonts can differ.
 - The Windows 11 style context menu copies the Windows 11 list, but leaves out the entries that have no working equivalent on Linux (Send to My Phone, AI actions, Favorites...); they are listed in [context-menu-modern-list.md](docs/fidelity/context-menu-modern-list.md).
 - Opening a folder of 50,000 files in Details view costs about 2.9 s of CPU on one core (Release build, files on tmpfs; the measurements are in the [0.2.0 release notes](docs/RELEASE_NOTES_0.2.0.md)).
