@@ -6,6 +6,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-14
+
+Patch release: Properties > Details lists the rows Windows 11 shows for each kind of file, **Edit in text editor** appears only on text files by default, and "Show in folder" from other programs opens the folder with the file selected instead of opening the file. The [release notes](docs/RELEASE_NOTES_0.3.5.md) list what is known not to work.
+
+### Added
+
+- **Properties > Details by file type.** The Details tab lists the rows Windows 11 shows for each kind of file, in the same groups, order and value formats (measured on a Windows 11 reference machine; see [docs/fidelity/properties-details.md](docs/fidelity/properties-details.md)):
+  - photos (JPEG, TIFF, WebP, HEIC...): Description, Origin, Image, Camera, Advanced photo and GPS, read from EXIF; PNG the same list without Subject; GIF, BMP and ICO only Image (dimensions, bit depth);
+  - videos (MP4, MOV, MKV, WebM, AVI...): frame width and height, frame rate, length and the audio stream; music (MP3, FLAC, M4A, WAV, Ogg, Opus...): length, bit rate, channels, sample rate and the tags;
+  - PDF (with `pdfinfo` of poppler-utils), Office Open XML and OpenDocument files: title, authors, pages and word counts when the file states them; fonts (TTF, OTF, TTC): name, version, copyright and embedding rights; EXE/DLL: the rows of their version resource (empty, see the release notes); every other file: the File group (name, type, folder path, size, dates, attributes, owner, computer).
+  - Selecting several files now also gives a Details tab: the rows every file has, with "(multiple values)" where they differ.
+  - The values are read from the file headers on a worker thread: the tab opens at once with the File rows and the other values arrive after it. Files on network or FUSE file systems and more than 64 selected files get the File rows only. With `ffprobe` (package `ffmpeg`, see Changed) the audio and video rows also get the tags and the video bit rates; without it the app's own parsers of MP4/MOV/M4A, Matroska/WebM, MP3, FLAC, Ogg/Opus and WAV give the length, frame size and rate, channels and sample rate.
+  - Measured (Debug build, one CPU core, interface-thread CPU, best of 3): opening the Properties of a 4K JPEG costs 0.8 ms more than a text file (10.0 vs 9.2 ms), of a 1 GB MP4 1.2 ms more; the values of the 1 GB MP4 arrive about 56 ms after the window opened (with `ffprobe`).
+- **Show only on compatible files**, a check box on the row of **Edit in text editor** in the context-menu editor (Folder Options > General > Customize...). It is stored with the menu (`onlyCompatibleFiles` in `context-menu.json`), takes effect at the next menu of every window after Apply, and follows Undo/Redo and **Restore default** of the editor.
+
+### Changed
+
+- **Edit in text editor appears only on text files by default.** With **Show only on compatible files** on (the default, also for existing menu configurations) the entry is shown only when every selected file is text: a MIME type that is or inherits from `text/plain` (source code, scripts, JSON, XML, SVG, YAML, logs...) or an empty file. Images, audio, video, PDFs, office documents, archives and programs no longer offer it; folders in the selection do not count. To get the old behavior back (the entry on every file, as Windows shows Edit in Notepad), untick **Show only on compatible files** on that row of the context-menu editor and Apply. Same rule in the classic menu and the Windows 11 style menu. The decision uses the type the app already knows: no file read and no `stat` when the menu opens.
+- **ExplorerQt answers `org.freedesktop.FileManager1` while it is the default file manager** (`ShowItems`, `ShowFolders`, `ShowItemProperties`). It asks for the name only while the system says ExplorerQt is the default application for folders (the *Default file manager* button of Preferences asks right after *Set as default* and gives the name back after *Revert*), takes it only when nobody owns it or the current owner allows replacement, never queues for it and installs no activation file. `ShowItems` opens each parent folder in a tab of one window with the items selected; a missing item leaves its folder open with nothing selected; nothing is ever opened or run. The confirmation of *Set as default* now describes this instead of saying the service is not offered ([docs/fidelity/show-items.md](docs/fidelity/show-items.md)).
+- **The package suggests `ffmpeg`** (`Suggests: ffmpeg`): its `ffprobe` fills the tags and the video bit rates of Properties > Details. It is only suggested because it pulls about 100 MB of codec libraries; apt does not install Suggests by default.
+
+### Fixed
+
+- **"Show in folder" in other programs (the Downloads list of a web browser, for example) opened the file itself instead of its folder** when ExplorerQt was the default application for folders. On the Cinnamon desktop the request reaches the desktop process, which starts the default application for folders with the FILE as its argument, and ExplorerQt opened every file argument with the file's own application. A file given on the command line (a path or a `file://` URI) now opens its folder with the item selected and scrolled into view; it is never opened or run. Folders given on the command line open as before. Found in 0.3.4; the same code was in every earlier release.
+- **Properties decoded the whole picture on the interface thread** to fill the Details tab of an image up to 20 MB (for its resolution and bit depth): +33 ms of interface-thread CPU for a 4K JPEG. The new Details tab reads only the headers, on a worker thread. Found in 0.3.4; the same code was in every earlier release.
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.3.5.md](docs/RELEASE_NOTES_0.3.5.md#known-limitations).
+
 ## [0.3.4] - 2026-12-12
 
 Patch release: Undo and Redo of file operations (Ctrl+Z / Ctrl+Y), Ctrl+Z / Ctrl+Y inside the rename editor, a refused name that is dismissed keeps the old name, and Open in Terminal starts the terminal in the folder. The [release notes](docs/RELEASE_NOTES_0.3.4.md) list what is known not to work.

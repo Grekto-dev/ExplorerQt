@@ -27,7 +27,7 @@
 - A Windows 11 style Open / Save / Select folder dialog, usable from the command line and, optionally, by other applications ([below](#open--save-dialog)).
 - Folder Options and a customizable context menu.
 - Everything runs on top of the libfm-qt models (GLib/GIO): mounts, trash, MIME types and the "Open with" list are the desktop's own.
-- It does **not** register itself as the default folder handler on its own, does not replace your file manager or desktop session, and installs no services or autostart entries. An opt-in button in Preferences (*Other apps > Default file manager*) can make it the default for folders and put the previous choice back; it does not implement `org.freedesktop.FileManager1`, so "Show in folder" from other programs will not open ExplorerQt. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) lists these isolation limits, and `scripts/check-isolation.py` can verify them on your machine.
+- It does **not** register itself as the default folder handler on its own, does not replace your file manager or desktop session, and installs no services or autostart entries. An opt-in button in Preferences (*Other apps > Default file manager*) can make it the default for folders and put the previous choice back; only while it is the default does it ask for `org.freedesktop.FileManager1` (the service behind "Show in folder" of other programs), never queuing for it and giving it back when it quits. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) lists these isolation limits, and `scripts/check-isolation.py` can verify them on your machine.
 - The filter box searches the open folder only (it is not a recursive search).
 
 ## Install
@@ -86,7 +86,7 @@ English is the default language: the app opens in English whatever the system lo
 
 ## Known limitations
 
-The full list, with the reasons, is in the [0.3.4 release notes](docs/RELEASE_NOTES_0.3.4.md#known-limitations). The ones that matter most:
+The full list, with the reasons, is in the [0.3.5 release notes](docs/RELEASE_NOTES_0.3.5.md#known-limitations). The ones that matter most:
 
 - X11 only; Wayland is untested.
 - The translations are machine-generated and unreviewed.
@@ -113,4 +113,4 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 ## More documentation
 
-[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.3.4](docs/RELEASE_NOTES_0.3.4.md) ([0.3.3](docs/RELEASE_NOTES_0.3.3.md), [0.3.2](docs/RELEASE_NOTES_0.3.2.md), [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.5](docs/RELEASE_NOTES_0.2.5.md), [0.2.4](docs/RELEASE_NOTES_0.2.4.md), [0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
+[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.3.5](docs/RELEASE_NOTES_0.3.5.md) ([0.3.4](docs/RELEASE_NOTES_0.3.4.md), [0.3.3](docs/RELEASE_NOTES_0.3.3.md), [0.3.2](docs/RELEASE_NOTES_0.3.2.md), [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.5](docs/RELEASE_NOTES_0.2.5.md), [0.2.4](docs/RELEASE_NOTES_0.2.4.md), [0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
