@@ -90,7 +90,7 @@ is one click away in the classic menu of the same target (**Mostrar mais opçõe
 | Ligar BitLocker | Turn on BitLocker |  | - | **omitted** | Windows disk encryption | drive-c |
 | Formatar... | Format... |  | - | **omitted** | destructive; the drive pages of this app do not format | drive-c |
 
-Rows that exist only conditionally here: *Editar no editor de texto* (a default text editor is configured), *Definir como fundo de tela* (the desktop has a way to set
+Rows that exist only conditionally here: *Editar no editor de texto* (a default text editor is configured and, with the option "Show only on compatible files" on, the default, every selected file is text: the photo row of the reference is the option off), *Definir como fundo de tela* (the desktop has a way to set
 it: gsettings, Plasma, Xfce; one local still image), *Girar* (JPEG/PNG the rotate code supports), *Compactar para… ▸ Opções adicionais…* (the system archiver can create
 archives), *Enviar para* (a Desktop/Documents folder or a bookmark exists). The drive menu of This Computer, the Home tiles and the navigation pane keep their own menus
 (not part of this lot).
