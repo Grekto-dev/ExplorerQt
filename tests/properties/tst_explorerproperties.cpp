@@ -1138,8 +1138,10 @@ private Q_SLOTS:
         QVERIFY(tree);
         QStringList groups;
         for(int i = 0; i < tree->topLevelItemCount(); ++i) groups << tree->topLevelItem(i)->text(0);
-        QCOMPARE(groups, (QStringList{QStringLiteral("Descrição"), QStringLiteral("Arquivo")}));
-        QCOMPARE(tree->topLevelItem(0)->child(0)->text(1), QString());   // empty when unknown, nothing invented
+        // p14: Windows 11 lists only the File group for a text file (measured, docs/fidelity/properties-details.md)
+        QCOMPARE(groups, (QStringList{QStringLiteral("Arquivo")}));
+        QCOMPARE(tree->topLevelItem(0)->child(0)->text(0), QStringLiteral("Nome"));
+        QCOMPARE(tree->topLevelItem(0)->child(0)->text(1), QStringLiteral("d.txt"));
     }
     void imageDetailsFromReader() {
         QImage img(7, 5, QImage::Format_RGB32);
@@ -1151,7 +1153,10 @@ private Q_SLOTS:
         for(int i = 0; i < tree->topLevelItemCount(); ++i) groups << tree->topLevelItem(i)->text(0);
         QVERIFY(groups.contains(QStringLiteral("Imagem")));
         auto* image = tree->topLevelItem(groups.indexOf(QStringLiteral("Imagem")));
-        QCOMPARE(image->child(0)->text(1), QStringLiteral("7 x 5"));
+        QTreeWidgetItem* dims = nullptr;
+        for(int i = 0; i < image->childCount(); ++i) if(image->child(i)->text(0) == QStringLiteral("Dimensões")) dims = image->child(i);
+        QVERIFY(dims);
+        QTRY_COMPARE_WITH_TIMEOUT(dims->text(1), QStringLiteral("7 x 5"), 10000);   // p14: read by the worker thread, arrives after the tab is built
     }
 
     // ---- theme isolation

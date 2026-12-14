@@ -11,6 +11,7 @@
 #include "explorerchooser.h"
 #include "explorersafetext.h"
 #include "explorerframeddialog.h"
+#include "explorerfiledetails.h"
 
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermenu.h>
@@ -54,6 +55,7 @@
 #include <QFileInfo>
 #include <QElapsedTimer>
 #include <QDir>
+#include <QSysInfo>
 #include <climits>
 
 #include <gio/gio.h>
@@ -65,6 +67,7 @@
 #include <set>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
+#include <sys/vfs.h>
 #include <unistd.h>
 #include <utility>
 
@@ -997,7 +1000,10 @@ public:
         fitHeight();
         placeInitially();
     }
-    ~PropertiesDialog() override { stopCounter(); }
+    ~PropertiesDialog() override {
+        if(detailsRun_) detailsRun_->cancel();   // no result is delivered to a dialog that is going away
+        stopCounter();
+    }
     bool inApplyLook_ = false;
 
 protected:
@@ -1224,7 +1230,9 @@ private:
             // One item: owner/group/others + "Executar". Several: only "Executar" (a tri-state over the selection); the per-class editor is per item.
             security_ = addPage(tr("Segurança"));
             buildSecurity(security_);
-            if(single_ && !files_.front()->isDir()) {
+            bool anyDir = false;
+            for(const auto& f : files_) anyDir = anyDir || f->isDir();
+            if(!anyDir) {   // measured: a multi-selection of files has Geral + Detalhes too; folders have no Detalhes tab
                 details_ = addPage(tr("Detalhes"));
                 buildDetails(details_);
             }
@@ -1854,7 +1862,11 @@ private:
     }
 
     // ------------------------------------------------------------------ Details
+    // The rows Windows 11 lists for the type (ExplorerFileDetails::profile, measured on the VM): the File group comes from stat right
+    // away, the type rows (image size, EXIF, audio/video streams, document metadata...) from one worker thread; the tab opens at once and
+    // the values arrive later. Several files: the rows they all have, "(diversos valores)" where they differ.
     void buildDetails(QWidget* page) {
+        namespace FD = ExplorerFileDetails;
         auto* tree = new QTreeWidget(page);
         tree->setObjectName(QStringLiteral("propsDetails"));
         tree->setGeometry(S(8), S(8), pageW() - 2 - S(15), page->height() - S(16));
@@ -1868,62 +1880,90 @@ private:
         tree->header()->setSectionsMovable(false);
         tree->setTextElideMode(Qt::ElideMiddle);
         tree->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-        const auto& fi = files_.front();
-        const StatInfo st = statPath(paths_.front());
         // Dates use the short numeric format here (the long one has its own room on the General tab).
         auto shortDate = [&](qint64 when) { return explorerShortDateTime(QDateTime::fromSecsSinceEpoch(when), locale_); };
-        QList<QPair<QString, QString>> keys;   // widest first column
-        auto group = [&](const QString& title, const QList<QPair<QString, QString>>& rows, const QStringList& elidable = {}) {
-            auto* g = new QTreeWidgetItem(tree, QStringList{title});
-            g->setFlags(Qt::ItemIsEnabled);
-            g->setForeground(0, PropsLook::toneFor(this).linkText);
-            g->setFont(0, tree->font());
-            g->setSizeHint(0, {0, qMax(S(22), lineH() + S(5))});
-            for(const auto& row : rows) {
-                const QPair<QString, QString> r{row.first, explorerSafeText(row.second)};   // names and paths: no bidi / control characters
-                auto* it = new QTreeWidgetItem(g, QStringList{r.first, r.second});
-                it->setSizeHint(0, {0, qMax(S(18), lineH() + 2)});
-                it->setToolTip(1, r.second);   // the full value, for the ones that are elided in the middle
-                if(elidable.contains(r.first)) it->setData(1, kTextFitElidableRole, true);
-                keys.append(r);
-            }
-            g->setExpanded(true);
-        };
-        group(tr("Descrição"), {{tr("Título"), {}}, {tr("Assunto"), {}}, {tr("Classificação"), {}},
-                                            {tr("Marcas"), {}}, {tr("Comentários"), {}}});
-        QImageReader reader(paths_.front());
-        if(fi->mimeType() && fi->mimeType()->isImage() && reader.canRead()) {
-            const QSize sz = reader.size();
-            QString hdpi, vdpi, depth;
-            if(st.size <= 20 * 1024 * 1024) {   // pixel data is needed for resolution and depth; skip big files
-                const QImage img = QImageReader(paths_.front()).read();
-                if(!img.isNull()) {
-                    const auto dpi = [](int dpm) { return dpm > 0 ? QStringLiteral("%1 dpi").arg(qRound(dpm * 0.0254)) : QString(); };
-                    hdpi = dpi(img.dotsPerMeterX());
-                    vdpi = dpi(img.dotsPerMeterY());
-                    depth = QString::number(img.depth());
-                }
-            }
-            group(tr("Imagem"), {{tr("Dimensões"), sz.isValid() ? QStringLiteral("%1 x %2").arg(sz.width()).arg(sz.height()) : QString()},
-                                             {tr("Largura"), sz.isValid() ? QStringLiteral("%1 pixels").arg(sz.width()) : QString()},
-                                             {tr("Altura"), sz.isValid() ? QStringLiteral("%1 pixels").arg(sz.height()) : QString()},
-                                             {tr("Resolução horizontal"), hdpi}, {tr("Resolução vertical"), vdpi},
-                                             {tr("Profundidade de bits"), depth}});
+        QList<FD::Kind> kinds;
+        QList<FD::Values> fileValues;
+        for(int i = 0; i < files_.size(); ++i) {
+            const auto& fi = files_[i];
+            kinds << FD::kindFor(fi->displayName());
+            const StatInfo st = statPath(paths_[i]);
+            FD::Values v;
+            v.insert(QStringLiteral("ItemNameDisplay"), fi->displayName());
+            v.insert(QStringLiteral("ItemType"), kindText(*fi));
+            v.insert(QStringLiteral("ItemTypeText"), kindText(*fi));
+            v.insert(QStringLiteral("ItemFolderPathDisplay"), QFileInfo(paths_[i]).absolutePath());
+            if(st.btime >= 0) { v.insert(QStringLiteral("DateCreated"), shortDate(st.btime)); v.insert(QStringLiteral("DateCreated@t"), QString::number(st.btime)); }
+            v.insert(QStringLiteral("DateModified"), shortDate(st.mtime));
+            v.insert(QStringLiteral("DateModified@t"), QString::number(st.mtime));
+            v.insert(QStringLiteral("Size"), formatSize(st.size, locale_));
+            v.insert(QStringLiteral("Size@bytes"), QString::number(st.size));
+            v.insert(QStringLiteral("FileAttributes"), FD::windowsAttributes(isReadOnlyMode(st.mode), fi->displayName().startsWith(QLatin1Char('.'))));
+            v.insert(QStringLiteral("FileOwner"), ownerName(st.uid));
+            v.insert(QStringLiteral("ComputerName"), tr("%1 (este computador)").arg(QSysInfo::machineHostName()));
+            fileValues << v;
         }
-        QList<QPair<QString, QString>> file{{tr("Nome"), fi->displayName()}, {tr("Tipo de item"), kindText(*fi)},
-                                            {tr("Caminho da pasta"), QFileInfo(paths_.front()).absolutePath()}};
-        if(st.btime >= 0) file.append({tr("Data de criação"), shortDate(st.btime)});
-        file.append({{tr("Data de modificação"), shortDate(st.mtime)},
-                     {tr("Último acesso"), shortDate(st.atime)},
-                     {tr("Tamanho"), formatSize(st.size, locale_)},
-                     {tr("Atributos"), isReadOnlyMode(st.mode) ? tr("Somente leitura") : QStringLiteral("Normal")},
-                     {tr("Proprietário"), ownerName(st.uid)}, {tr("Grupo"), groupName(st.gid)}});
-        group(tr("Arquivo"), file, {tr("Nome"), tr("Tipo de item"), tr("Caminho da pasta")});
-        // first column: as wide as the longest property name (and the header), never narrower than the reference
+        FD::Values values = FD::merge(fileValues);
+        if(values.contains(QStringLiteral("Size@sum"))) values.insert(QStringLiteral("Size"), formatSize(values.take(QStringLiteral("Size@sum")).toULongLong(), locale_));
+        const QList<FD::Line> lines = single_ ? FD::profile(kinds.front()) : FD::commonProfile(kinds);
+        QTreeWidgetItem* g = nullptr;
+        QStringList labels;
+        for(const auto& line : lines) {
+            if(line.group) {
+                g = new QTreeWidgetItem(tree, QStringList{line.label()});
+                g->setFlags(Qt::ItemIsEnabled);
+                g->setForeground(0, PropsLook::toneFor(this).linkText);
+                g->setFont(0, tree->font());
+                g->setSizeHint(0, {0, qMax(S(22), lineH() + S(5))});
+                g->setExpanded(true);
+                labels << line.label();
+                continue;
+            }
+            if(!g) continue;
+            auto* it = new QTreeWidgetItem(g, QStringList{line.label(), QString()});
+            it->setData(0, Qt::UserRole, line.key);
+            it->setData(0, Qt::UserRole + 1, line.hideIfEmpty);
+            it->setSizeHint(0, {0, qMax(S(18), lineH() + 2)});
+            it->setToolTip(0, line.label());
+            it->setData(0, kTextFitElidableRole, true);   // long labels ("Motivo da classificação de controle dos pais") are cut like in Windows
+            it->setData(1, kTextFitElidableRole, true);
+            labels << line.label();
+        }
+        applyDetailValues(tree, values);
         int col0 = S(135);
-        for(const auto& r : keys) col0 = qMax(col0, int(std::ceil(advance(r.first))) + S(14));
+        for(const auto& l : labels) col0 = qMax(col0, int(std::ceil(advance(l))) + S(14));
+        col0 = qMin(col0, S(150));   // Windows keeps the first column narrow and cuts the longer names
         col0 = qMax(col0, int(std::ceil(advance(tr("Propriedade")))) + S(14));
         tree->setColumnWidth(0, col0);
+        // the type rows: one worker for the dialog, only for local files on a local filesystem (a network mount gets the File rows only)
+        QList<QByteArray> work;
+        QList<FD::Kind> workKinds;
+        bool remote = false;
+        for(int i = 0; i < paths_.size(); ++i) {
+            remote = remote || onNetworkFilesystem(paths_[i]);
+            work << QFile::encodeName(paths_[i]);
+            workKinds << kinds[i];
+        }
+        bool needed = false;
+        for(auto k : kinds) needed = needed || (k != FD::Kind::Generic && k != FD::Kind::Program && k != FD::Kind::Zip);
+        if(needed && !remote && work.size() <= 64) {
+            tree->setProperty("explorerDetailsPending", true);
+            QPointer<QTreeWidget> guard(tree);
+            detailsRun_ = FD::Run::start(work, workKinds, tree, [this, guard, fileValues](const QList<FD::Values>& results) {
+                if(!guard) return;
+                QList<FD::Values> all;
+                for(int i = 0; i < fileValues.size(); ++i) {
+                    FD::Values v = fileValues[i];
+                    const FD::Values r = results.value(i);
+                    for(auto it = r.cbegin(); it != r.cend(); ++it) v.insert(it.key(), it.value());
+                    all << v;
+                }
+                FD::Values merged = FD::merge(all);
+                if(merged.contains(QStringLiteral("Size@sum"))) merged.insert(QStringLiteral("Size"), formatSize(merged.take(QStringLiteral("Size@sum")).toULongLong(), locale_));
+                applyDetailValues(guard, merged);
+                guard->setProperty("explorerDetailsPending", false);
+            });
+        }
         // Copy: Ctrl+C copies the selected rows with the FULL values (what is painted may be elided in the middle)
         auto* copy = new QShortcut(QKeySequence::Copy, tree);
         copy->setContext(Qt::WidgetShortcut);
@@ -1932,6 +1972,39 @@ private:
             for(auto* it : tree->selectedItems()) out << (it->childCount() ? it->text(0) : it->text(0) + QLatin1Char('\t') + it->text(1));
             QGuiApplication::clipboard()->setText(out.join(QLatin1Char('\n')));
         });
+    }
+    // Fills the value column from `values` (keys of ExplorerFileDetails); a "*" row is shown only with a value, a group only with a visible row.
+    void applyDetailValues(QTreeWidget* tree, const ExplorerFileDetails::Values& values) {
+        for(int i = 0; i < tree->topLevelItemCount(); ++i) {
+            auto* g = tree->topLevelItem(i);
+            bool any = false;
+            for(int j = 0; j < g->childCount(); ++j) {
+                auto* it = g->child(j);
+                const QString key = it->data(0, Qt::UserRole).toString();
+                QString value = values.value(key);
+                if(key == QLatin1String("Rating")) {
+                    const int stars = values.value(QStringLiteral("Rating@stars")).toInt();
+                    value = QString(stars, QChar(0x2605)) + QString(5 - stars, QChar(0x2606));   // Windows paints five (empty) stars
+                }
+                value = explorerSafeText(value);   // names, paths and tags: no bidi / control characters
+                it->setText(1, value);
+                it->setToolTip(1, value);   // the full value, for the ones that are elided in the middle
+                const bool hide = it->data(0, Qt::UserRole + 1).toBool() && value.isEmpty();
+                it->setHidden(hide);
+                any = any || !hide;
+            }
+            g->setHidden(!any);
+        }
+    }
+    static bool onNetworkFilesystem(const QString& path) {
+        struct statfs sf {};
+        if(::statfs(QFile::encodeName(path).constData(), &sf) != 0) return true;   // unknown: do not read it
+        switch(static_cast<unsigned long>(sf.f_type)) {
+        case 0xFF534D42UL: case 0xFE534D42UL: case 0x517BUL: case 0x6969UL: case 0x65735546UL: case 0x564C: case 0x01021997UL:   // cifs, smb2, smb, nfs, fuse, ncp, v9fs
+            return true;
+        default:
+            return false;
+        }
     }
 
     // ------------------------------------------------------------------ dirty / apply
@@ -2058,6 +2131,7 @@ private:
     TreeCounter* counter_ = nullptr;
     QPointer<AttributeRun> attrRun_;   // the recursive "Somente leitura" in flight (worker + box); never dereferenced after this window died
     bool closeAfter_ = false;          // OK was pressed: close once the recursive run succeeded
+    std::shared_ptr<ExplorerFileDetails::Run> detailsRun_;   // the Details values in flight (cancelled with the dialog)
 };
 }   // namespace
 

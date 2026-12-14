@@ -131,6 +131,8 @@ set(pcmanfm_CORE_SRCS
     explorerattrdialog.cpp
     explorerwindowshape.cpp
     explorerdetailspane.cpp
+    explorerfiledetails.cpp
+    explorerfiledetails.h
     explorerdatetime.cpp
     explorerasyncsave.cpp
     explorerasyncsave.h
