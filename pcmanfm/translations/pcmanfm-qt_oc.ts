@@ -6277,6 +6277,14 @@ Se aplicatz ara, aqueles cambiaments seràn perduts.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Afichar &amp;sonque pels fichièrs compatibles</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Activat: l'entrada apareis sonque pels fichièrs de tèxt (tèxt brut, còdi, scripts, JSON, XML, SVG, jornals, fichièrs voids…) e, amb mantun element seleccionat, sonque se totes los fichièrs son de tèxt. Desactivat: apareis per totes los fichièrs.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

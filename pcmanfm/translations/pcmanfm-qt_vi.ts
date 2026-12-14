@@ -6309,6 +6309,14 @@ Nếu bạn áp dụng bây giờ, các thay đổi đó sẽ bị mất.</trans
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>&amp;Chỉ hiển thị trên tệp tương thích</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Bật: mục chỉ xuất hiện trên tệp văn bản (văn bản thuần, mã, tập lệnh, JSON, XML, SVG, nhật ký, tệp trống…) và, khi chọn nhiều mục, chỉ khi mọi tệp đều là văn bản. Tắt: mục xuất hiện trên mọi tệp.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

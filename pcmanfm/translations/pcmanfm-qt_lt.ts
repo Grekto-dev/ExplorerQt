@@ -6318,6 +6318,14 @@ Jei pritaikysite dabar, tie pakeitimai bus prarasti.</translation>
         <source>Submenu</source>
         <translation>Submeniu</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Rodyti &amp;tik suderinamiems failams</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Įjungta: įrašas rodomas tik tekstiniams failams (paprastas tekstas, kodas, scenarijai, JSON, XML, SVG, žurnalai, tušti failai…), o pažymėjus kelis elementus – tik jei visi failai yra tekstiniai. Išjungta: rodomas visiems failams.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

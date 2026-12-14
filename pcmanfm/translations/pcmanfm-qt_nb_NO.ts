@@ -6308,6 +6308,14 @@ Hvis du bruker nå, går disse endringene tapt.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Vis &amp;bare på kompatible filer</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>På: oppføringen vises bare på tekstfiler (ren tekst, kode, skript, JSON, XML, SVG, logger, tomme filer…) og, når flere elementer er merket, bare hvis alle filene er tekst. Av: den vises på alle filer.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

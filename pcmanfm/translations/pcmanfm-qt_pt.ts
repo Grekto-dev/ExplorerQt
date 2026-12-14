@@ -6327,6 +6327,14 @@ Se aplicar agora, essas alterações serão perdidas.</translation>
         <source>Submenu</source>
         <translation>Submenu</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Mostrar &amp;apenas em ficheiros compatíveis</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Ligado: a entrada aparece apenas em ficheiros de texto (texto simples, código, scripts, JSON, XML, SVG, registos, ficheiros vazios…) e, com vários itens selecionados, apenas se todos os ficheiros forem de texto. Desligado: aparece em todos os ficheiros.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

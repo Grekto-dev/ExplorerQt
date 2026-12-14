@@ -6308,6 +6308,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Submenu</source>
         <translation>उप-मेनू</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>केवल संगत फ़ाइलों पर दिखाएँ(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>चालू: प्रविष्टि केवल टेक्स्ट फ़ाइलों पर दिखती है (सादा टेक्स्ट, कोड, स्क्रिप्ट, JSON, XML, SVG, लॉग, खाली फ़ाइलें…) और कई आइटम चुने होने पर केवल तभी, जब सभी फ़ाइलें टेक्स्ट हों। बंद: यह सभी फ़ाइलों पर दिखती है।</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

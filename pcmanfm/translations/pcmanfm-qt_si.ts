@@ -6297,6 +6297,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>ගැළපෙන ගොනු මත &amp;පමණක් පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>සක්‍රිය: ඇතුළත් කිරීම පෙන්වන්නේ පාඨ ගොනු මත පමණි (සරල පාඨ, කේත, ස්ක්‍රිප්ට්, JSON, XML, SVG, ලොග, හිස් ගොනු…), සහ අයිතම කිහිපයක් තෝරා ඇති විට, සියලු ගොනු පාඨ නම් පමණි. අක්‍රිය: එය සියලු ගොනු මත පෙන්වයි.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

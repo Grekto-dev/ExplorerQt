@@ -6312,6 +6312,14 @@ Als u nu toepast, gaan die wijzigingen verloren.</translation>
         <source>Submenu</source>
         <translation>Submenu</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>&amp;Alleen bij compatibele bestanden tonen</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Aan: het item verschijnt alleen bij tekstbestanden (platte tekst, code, scripts, JSON, XML, SVG, logboeken, lege bestanden…) en, met meerdere geselecteerde items, alleen als alle bestanden tekst zijn. Uit: het verschijnt bij alle bestanden.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

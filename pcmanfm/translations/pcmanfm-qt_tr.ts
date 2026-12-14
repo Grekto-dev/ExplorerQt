@@ -6310,6 +6310,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>&amp;Yalnızca uyumlu dosyalarda göster</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Açık: öğe yalnızca metin dosyalarında görünür (düz metin, kod, betikler, JSON, XML, SVG, günlükler, boş dosyalar…) ve birden çok öğe seçiliyken yalnızca tüm dosyalar metinse görünür. Kapalı: tüm dosyalarda görünür.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

@@ -1998,3 +1998,7 @@ add('ExplorerUndo', [
     ('Desfazer', 'Undo'),
     ('Refazer', 'Redo'),
 ])
+add('PCManFM::ExplorerMenuEditor', [
+    ('Mostrar s&omente em arquivos compatíveis', 'Show &only on compatible files'),
+    ('Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.', 'On: the entry appears only on text files (plain text, code, scripts, JSON, XML, SVG, logs, empty files…) and, with several items selected, only if every file is text. Off: it appears on every file.'),
+])

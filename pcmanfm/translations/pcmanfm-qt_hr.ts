@@ -6317,6 +6317,14 @@ Ako sada primijenite, te će se promjene izgubiti.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Prikaži &amp;samo na kompatibilnim datotekama</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Uključeno: stavka se prikazuje samo na tekstnim datotekama (običan tekst, kôd, skripte, JSON, XML, SVG, zapisnici, prazne datoteke…), a s više odabranih stavki samo ako su sve datoteke tekstne. Isključeno: prikazuje se na svim datotekama.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

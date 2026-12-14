@@ -6317,6 +6317,14 @@ Wenn Sie jetzt übernehmen, gehen diese Änderungen verloren.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>&amp;Nur bei kompatiblen Dateien anzeigen</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Ein: Der Eintrag erscheint nur bei Textdateien (Klartext, Code, Skripte, JSON, XML, SVG, Protokolle, leere Dateien…) und bei mehreren ausgewählten Elementen nur, wenn alle Dateien Text sind. Aus: Er erscheint bei allen Dateien.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

@@ -6317,6 +6317,14 @@ Pokud použijete nyní, tyto změny se ztratí.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Zobrazit &amp;pouze u kompatibilních souborů</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Zapnuto: položka se zobrazí jen u textových souborů (prostý text, kód, skripty, JSON, XML, SVG, protokoly, prázdné soubory…) a při výběru více položek jen tehdy, jsou-li všechny soubory textové. Vypnuto: zobrazí se u všech souborů.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

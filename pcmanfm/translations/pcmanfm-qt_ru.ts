@@ -6319,6 +6319,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Submenu</source>
         <translation>Подменю</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Показывать &amp;только для совместимых файлов</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Вкл.: пункт показывается только для текстовых файлов (обычный текст, код, скрипты, JSON, XML, SVG, журналы, пустые файлы…), а при выборе нескольких элементов — только если все файлы текстовые. Выкл.: показывается для всех файлов.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

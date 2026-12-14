@@ -6310,6 +6310,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Submenu</source>
         <translation>子功能表</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>僅在相容的檔案上顯示(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>開啟：此項目僅在文字檔（純文字、程式碼、指令碼、JSON、XML、SVG、記錄檔、空白檔案…）上顯示；選取多個項目時，僅當所有檔案都是文字時才顯示。關閉：在所有檔案上顯示。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

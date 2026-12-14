@@ -6313,6 +6313,14 @@ Jos otat käyttöön nyt, nuo muutokset menetetään.</translation>
         <source>Submenu</source>
         <translation>Alivalikko</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Näytä &amp;vain yhteensopivissa tiedostoissa</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Päällä: kohta näkyy vain tekstitiedostoissa (pelkkä teksti, koodi, komentosarjat, JSON, XML, SVG, lokit, tyhjät tiedostot…) ja usean valitun kohteen kanssa vain, jos kaikki tiedostot ovat tekstiä. Pois: kohta näkyy kaikissa tiedostoissa.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

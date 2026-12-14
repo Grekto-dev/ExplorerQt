@@ -6285,6 +6285,14 @@ Ef þú notar núna glatast þessar breytingar.</translation>
         <source>Submenu</source>
         <translation>Undirvalmynd</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Sýna &amp;aðeins á samhæfðum skrám</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Kveikt: færslan birtist aðeins á textaskrám (hreinn texti, kóði, skriftur, JSON, XML, SVG, atvikaskrár, tómar skrár…) og, þegar mörg atriði eru valin, aðeins ef allar skrárnar eru texti. Slökkt: hún birtist á öllum skrám.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

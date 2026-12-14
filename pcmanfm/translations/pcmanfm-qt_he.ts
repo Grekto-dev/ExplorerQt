@@ -6315,6 +6315,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Submenu</source>
         <translation>תפריט משנה</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>הצגה בקבצים תואמים &amp;בלבד</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>מופעל: הפריט מופיע רק בקובצי טקסט (טקסט פשוט, קוד, סקריפטים, JSON, XML, SVG, יומנים, קבצים ריקים…) וכאשר נבחרו כמה פריטים, רק אם כל הקבצים הם טקסט. כבוי: הפריט מופיע בכל הקבצים.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

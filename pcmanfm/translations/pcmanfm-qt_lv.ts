@@ -6298,6 +6298,14 @@ Ja lietosiet tagad, šīs izmaiņas tiks zaudētas.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Rādīt &amp;tikai saderīgiem failiem</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Ieslēgts: ieraksts tiek rādīts tikai teksta failiem (vienkāršs teksts, kods, skripti, JSON, XML, SVG, žurnāli, tukši faili…), bet, ja atlasīti vairāki vienumi, tikai tad, ja visi faili ir teksts. Izslēgts: tiek rādīts visiem failiem.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

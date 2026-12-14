@@ -6316,6 +6316,14 @@ Hvis du anvender nu, går disse ændringer tabt.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Vis &amp;kun på kompatible filer</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Til: punktet vises kun på tekstfiler (almindelig tekst, kode, scripts, JSON, XML, SVG, logfiler, tomme filer…) og, når flere elementer er markeret, kun hvis alle filerne er tekst. Fra: det vises på alle filer.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

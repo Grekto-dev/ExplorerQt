@@ -6316,6 +6316,14 @@ Si apliqueu ara, aquests canvis es perdran.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Mostra &amp;només en fitxers compatibles</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Activat: l'entrada només apareix en fitxers de text (text pla, codi, scripts, JSON, XML, SVG, registres, fitxers buits…) i, amb diversos elements seleccionats, només si tots els fitxers són de text. Desactivat: apareix en tots els fitxers.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

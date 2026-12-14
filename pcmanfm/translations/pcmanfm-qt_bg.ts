@@ -6310,6 +6310,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Submenu</source>
         <translation>Подменю</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Показване &amp;само при съвместими файлове</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Включено: елементът се показва само при текстови файлове (обикновен текст, код, скриптове, JSON, XML, SVG, журнали, празни файлове…), а при няколко избрани елемента – само ако всички файлове са текстови. Изключено: показва се при всички файлове.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuImportDialog</name>
