@@ -7239,10 +7239,6 @@ Kohteilla on eri tilat: mikään ei muutu, ennen kuin valitset tai poistat valin
         <translation>Pystyresoluutio</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bittisyvyys</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nimi</translation>
     </message>
@@ -7251,20 +7247,8 @@ Kohteilla on eri tilat: mikään ei muutu, ennen kuin valitset tai poistat valin
         <translation>Kohteen tyyppi</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Kansion polku</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Luontipäivämäärä</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Muokkauspäivämäärä</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Käyttöpäivämäärä</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9325,20 +9309,20 @@ Haluatko korvata sen?</translation>
         <translation>Tätä ExplorerQt-kopiota ei ole asennettu sovellukseksi: järjestelmässä ei ole käynnistintä %1 (tai se osoittaa olematonta ohjelmaa). Asenna ExplorerQt ja avaa se sieltä.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt avaa ne kansiot, jotka muut sovellukset pyytävät järjestelmää avaamaan. Vain tilisi tiedostoa %1 muutetaan; nykyinen oletus (%2) tallennetaan, jotta sen voi palauttaa. Mitään ei poisteta asennuksesta.
-
-”Näytä kansiossa” joissakin sovelluksissa käyttää toista järjestelmäpalvelua (org.freedesktop.FileManager1), jota ExplorerQt ei vielä tarjoa: se toimii kuten nykyään.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Kirjoittaminen kohteeseen %1 epäonnistui: tiedosto tai sen kansio ei hyväksy muutoksia. Mitään ei muutettu.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Edellisen oletuksen tietoa (%1) ei voitu lukea tai kirjoittaa. Mitään ei muutettu.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt avaa ne kansiot, jotka muut sovellukset pyytävät järjestelmää avaamaan. Vain tilisi tiedostoa %1 muutetaan; nykyinen oletus (%2) tallennetaan, jotta sen voi palauttaa. Mitään ei poisteta asennuksesta.
+
+”Näytä kansiossa” muissa sovelluksissa avaa ExplorerQt:n tiedosto valittuna, kun pyyntö tulee oletustiedostonhallinnalle (Cinnamon-työpöytä toimii näin); ohjelma, joka vastaa itse tähän palveluun (org.freedesktop.FileManager1), toimii kuten nykyään.</translation>
     </message>
 </context>
 <context>

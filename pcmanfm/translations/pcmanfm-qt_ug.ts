@@ -7197,10 +7197,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>بويىغا ئېنىقلىق</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>بىت چوڭقۇرلۇقى</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>ئىسىم</translation>
     </message>
@@ -7209,20 +7205,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>تۈر تىپى</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>قىسقۇچ يولى</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>قۇرۇلغان چېسلا</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>ئۆزگەرتىلگەن چېسلا</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>زىيارەت قىلىنغان چېسلا</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9283,20 +9267,20 @@ Deseja substituí-lo?</source>
         <translation>ExplorerQt نىڭ بۇ نۇسخىسى ئەپ سۈپىتىدە قاچىلانمىغان: سىستېمىدا %1 قوزغاتقۇچ يوق (ياكى ئۇ يوق پروگراممىنى كۆرسىتىدۇ). ExplorerQt نى قاچىلاپ، شۇ يەردىن ئېچىڭ.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt باشقا ئەپلەر سىستېمىدىن ئېچىشنى تەلەپ قىلغان ھۆججەت قىسقۇچلارنى ئاچىدۇ. پەقەت ھېساباتىڭىزدىكى %1 ھۆججىتى ئۆزگىرىدۇ؛ بۈگۈنكى كۆڭۈلدىكى (%2) ئەسلىگە كەلتۈرەلەيدىغان قىلىپ ساقلىنىدۇ. ھېچنېمە ئۆچۈرۈلمەيدۇ.
-
-بەزى ئەپلەردىكى «ھۆججەت قىسقۇچتا كۆرسىتىش» ExplorerQt تېخى تەمىنلىمەيدىغان باشقا سىستېما مۇلازىمىتىنى (org.freedesktop.FileManager1) ئىشلىتىدۇ: ئۇ بۈگۈنكىدەكلا ئىشلەيدۇ.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>%1 غا يېزىش مۇمكىن بولمىدى: ھۆججەت ياكى ئۇنىڭ قىسقۇچى ئۆزگەرتىشنى قوبۇل قىلمايدۇ. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>ئالدىنقى كۆڭۈلدىكىنىڭ خاتىرىسىنى (%1) ئوقۇش ياكى يېزىش مۇمكىن بولمىدى. ھېچنېمە ئۆزگەرتىلمىدى.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt باشقا ئەپلەر سىستېمىدىن ئېچىشنى تەلەپ قىلغان ھۆججەت قىسقۇچلارنى ئاچىدۇ. پەقەت ھېساباتىڭىزدىكى %1 ھۆججىتى ئۆزگىرىدۇ؛ بۈگۈنكى كۆڭۈلدىكى (%2) ئەسلىگە كەلتۈرەلەيدىغان قىلىپ ساقلىنىدۇ. ھېچنېمە ئۆچۈرۈلمەيدۇ.
+
+باشقا ئەپلەردىكى «ھۆججەت قىسقۇچتا كۆرسىتىش» ئىلتىماس كۆڭۈلدىكى ھۆججەت باشقۇرغۇچقا يەتكەندە ExplorerQt نى ھۆججەت تاللانغان ھالەتتە ئاچىدۇ (Cinnamon ئۈستەليۈزى شۇنداق قىلىدۇ)؛ بۇ مۇلازىمەتكە (org.freedesktop.FileManager1) ئۆزى جاۋاب بېرىدىغان پروگرامما بۈگۈنكىدەكلا ئىشلەيدۇ.</translation>
     </message>
 </context>
 <context>

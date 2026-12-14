@@ -7201,10 +7201,6 @@ Los elementos tienen estados distintos: no cambia nada hasta que active o desact
         <translation>Resolución vertical</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Profundidad de bits</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nombre</translation>
     </message>
@@ -7213,20 +7209,8 @@ Los elementos tienen estados distintos: no cambia nada hasta que active o desact
         <translation>Tipo de elemento</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Ruta de la carpeta</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Fecha de creación</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Fecha de modificación</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Fecha de acceso</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9287,20 +9271,20 @@ Deseja substituí-lo?</source>
         <translation>Esta copia de ExplorerQt no está instalada como aplicación: el sistema no tiene el acceso directo %1 (o apunta a un programa que no existe). Instale ExplorerQt y ábralo desde allí.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt abrirá las carpetas que otras aplicaciones pidan abrir al sistema. Solo cambia el archivo %1, de su cuenta; el valor actual (%2) se guarda para que pueda revertirlo. No se desinstala nada.
-
-«Mostrar en la carpeta» en algunas aplicaciones usa otro servicio del sistema (org.freedesktop.FileManager1), que ExplorerQt aún no ofrece: eso sigue funcionando como hoy.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>No se pudo escribir en %1: el archivo o su carpeta no admite cambios. No se cambió nada.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>No se pudo leer ni escribir el registro del valor anterior (%1). No se cambió nada.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt abrirá las carpetas que otras aplicaciones pidan abrir al sistema. Solo cambia el archivo %1, de su cuenta; el valor actual (%2) se guarda para que pueda revertirlo. No se desinstala nada.
+
+«Mostrar en la carpeta» en otras aplicaciones abre ExplorerQt con el archivo seleccionado cuando la solicitud llega al administrador de archivos predeterminado (el escritorio Cinnamon lo hace así); un programa que atiende ese servicio (org.freedesktop.FileManager1) por su cuenta sigue funcionando como hoy.</translation>
     </message>
 </context>
 <context>

@@ -7233,10 +7233,6 @@ Elemente care nu vor fi modificate: %1 din %2 (%3)</translation>
         <translation>Rezoluție verticală</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Adâncime de biți</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nume</translation>
     </message>
@@ -7245,20 +7241,8 @@ Elemente care nu vor fi modificate: %1 din %2 (%3)</translation>
         <translation>Tip element</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Calea folderului</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Data creării</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Data modificării</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Data accesării</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9319,20 +9303,20 @@ Doriți să-l înlocuiți?</translation>
         <translation>Această copie a ExplorerQt nu este instalată ca aplicație: sistemul nu are lansatorul %1 (sau acesta indică un program inexistent). Instalați ExplorerQt și deschideți-l de acolo.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt va deschide dosarele pe care alte aplicații cer sistemului să le deschidă. Se modifică doar fișierul %1 din contul dvs.; valoarea implicită de azi (%2) este păstrată pentru a o putea reveni. Nu se dezinstalează nimic.
-
-„Afișează în dosar” din unele aplicații folosește alt serviciu al sistemului (org.freedesktop.FileManager1), pe care ExplorerQt încă nu îl oferă: acesta funcționează ca astăzi.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Nu s-a putut scrie în %1: fișierul sau dosarul lui nu acceptă modificări. Nu s-a schimbat nimic.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nu s-a putut citi sau scrie înregistrarea valorii implicite anterioare (%1). Nu s-a schimbat nimic.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt va deschide dosarele pe care alte aplicații cer sistemului să le deschidă. Se modifică doar fișierul %1 din contul dvs.; valoarea implicită de azi (%2) este păstrată pentru a o putea reveni. Nu se dezinstalează nimic.
+
+„Afișează în dosar” din alte aplicații deschide ExplorerQt cu fișierul selectat când cererea ajunge la managerul de fișiere implicit (așa face desktopul Cinnamon); un program care răspunde singur acestui serviciu (org.freedesktop.FileManager1) funcționează ca astăzi.</translation>
     </message>
 </context>
 <context>

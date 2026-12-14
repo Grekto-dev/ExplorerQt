@@ -7226,10 +7226,6 @@ Os elementos teñen estados diferentes: non cambia nada ata que marques ou desma
         <translation>Resolución vertical</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Profundidade de bits</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nome</translation>
     </message>
@@ -7238,20 +7234,8 @@ Os elementos teñen estados diferentes: non cambia nada ata que marques ou desma
         <translation>Tipo de elemento</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Ruta do cartafol</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Data de creación</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Data de modificación</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Data de acceso</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9312,20 +9296,20 @@ Desexa substituílo?</translation>
         <translation>Esta copia de ExplorerQt non está instalada como aplicación: o sistema non ten o lanzador %1 (ou apunta a un programa que non existe). Instale ExplorerQt e ábrao desde alí.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt abrirá os cartafoles que outras aplicacións lle pidan abrir ao sistema. Só cambia o ficheiro %1 da súa conta; o predeterminado de hoxe (%2) gárdase para que o poida reverter. Non se desinstala nada.
-
-«Amosar no cartafol» nalgunhas aplicacións usa outro servizo do sistema (org.freedesktop.FileManager1), que ExplorerQt aínda non ofrece: iso segue funcionando como hoxe.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Non se puido escribir en %1: o ficheiro ou o seu cartafol non acepta cambios. Non se cambiou nada.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Non se puido ler nin escribir o rexistro do predeterminado anterior (%1). Non se cambiou nada.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt abrirá os cartafoles que outras aplicacións lle pidan abrir ao sistema. Só cambia o ficheiro %1 da súa conta; o predeterminado de hoxe (%2) gárdase para que o poida reverter. Non se desinstala nada.
+
+«Amosar no cartafol» noutras aplicacións abre ExplorerQt co ficheiro seleccionado cando a solicitude chega ao xestor de ficheiros predeterminado (o escritorio Cinnamon faino así); un programa que atende ese servizo (org.freedesktop.FileManager1) pola súa conta segue funcionando como hoxe.</translation>
     </message>
 </context>
 <context>

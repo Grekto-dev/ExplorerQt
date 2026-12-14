@@ -6613,10 +6613,6 @@ Li elementes have diferent statu: null cose changea til que vu marca o desmarca.
         <translation>Altore</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Profundore de bits</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nómine</translation>
     </message>
@@ -6625,20 +6621,8 @@ Li elementes have diferent statu: null cose changea til que vu marca o desmarca.
         <translation>Tip de element</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Via del folder</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Data de creation</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Data de modification</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Data de acces</translation>
     </message>
     <message>
         <source>Tamanho</source>

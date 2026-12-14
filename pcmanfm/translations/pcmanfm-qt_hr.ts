@@ -7243,10 +7243,6 @@ Neće se promijeniti stavki: %1 od %2 (%3)</translation>
         <translation>Okomita razlučivost</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Dubina boje</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Naziv</translation>
     </message>
@@ -7255,20 +7251,8 @@ Neće se promijeniti stavki: %1 od %2 (%3)</translation>
         <translation>Vrsta stavke</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Putanja mape</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Datum stvaranja</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Datum izmjene</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Datum pristupa</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9329,20 +9313,20 @@ Deseja substituí-lo?</source>
         <translation>Ova kopija ExplorerQt-a nije instalirana kao aplikacija: sustav nema pokretač %1 (ili on upućuje na program koji ne postoji). Instalirajte ExplorerQt i otvorite ga odande.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt će otvarati mape koje druge aplikacije traže od sustava da otvori. Mijenja se samo datoteka %1 vašeg računa; današnje zadano (%2) sprema se kako biste ga mogli vratiti. Ništa se ne deinstalira.
-
-„Prikaži u mapi” u nekim aplikacijama koristi drugu uslugu sustava (org.freedesktop.FileManager1) koju ExplorerQt još ne nudi: to radi kao i danas.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Nije moguće pisati u %1: datoteka ili njezina mapa ne prihvaća promjene. Ništa nije promijenjeno.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nije moguće pročitati ni zapisati zapis prethodnog zadanog (%1). Ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt će otvarati mape koje druge aplikacije traže od sustava da otvori. Mijenja se samo datoteka %1 vašeg računa; današnje zadano (%2) sprema se kako biste ga mogli vratiti. Ništa se ne deinstalira.
+
+„Prikaži u mapi” u drugim aplikacijama otvara ExplorerQt s odabranom datotekom kada zahtjev stigne do zadanog upravitelja datoteka (tako radi radna površina Cinnamon); program koji sam odgovara na tu uslugu (org.freedesktop.FileManager1) radi kao i danas.</translation>
     </message>
 </context>
 <context>

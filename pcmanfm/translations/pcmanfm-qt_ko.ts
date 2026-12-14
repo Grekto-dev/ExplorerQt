@@ -7233,10 +7233,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>세로 해상도</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>비트 수준</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>이름</translation>
     </message>
@@ -7245,20 +7241,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>항목 유형</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>폴더 경로</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>만든 날짜</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>수정한 날짜</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>액세스한 날짜</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9319,20 +9303,20 @@ Deseja substituí-lo?</source>
         <translation>이 ExplorerQt 사본은 앱으로 설치되어 있지 않습니다. 시스템에 실행기 %1이(가) 없습니다(또는 없는 프로그램을 가리킵니다). ExplorerQt를 설치한 뒤 거기서 여세요.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt가 다른 앱이 시스템에 열도록 요청한 폴더를 엽니다. 내 계정의 파일 %1만 변경되며, 현재 기본값(%2)은 되돌릴 수 있도록 저장됩니다. 아무것도 제거되지 않습니다.
-
-일부 앱의 ‘폴더에서 보기’는 다른 시스템 서비스(org.freedesktop.FileManager1)를 사용하며 ExplorerQt는 아직 이를 제공하지 않습니다. 이는 지금처럼 계속 동작합니다.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>%1에 쓸 수 없습니다. 파일 또는 해당 폴더가 변경을 허용하지 않습니다. 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>이전 기본값의 기록(%1)을 읽거나 쓸 수 없습니다. 아무것도 변경되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt가 다른 앱이 시스템에 열도록 요청한 폴더를 엽니다. 내 계정의 파일 %1만 변경되며, 현재 기본값(%2)은 되돌릴 수 있도록 저장됩니다. 아무것도 제거되지 않습니다.
+
+다른 앱의 ‘폴더에서 보기’는 요청이 기본 파일 관리자에 전달되면 파일이 선택된 상태로 ExplorerQt를 엽니다(Cinnamon 데스크톱이 이렇게 합니다). 그 서비스(org.freedesktop.FileManager1)에 직접 응답하는 프로그램은 지금처럼 계속 동작합니다.</translation>
     </message>
 </context>
 <context>

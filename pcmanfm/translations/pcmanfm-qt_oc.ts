@@ -7203,10 +7203,6 @@ Los elements an d'estats diferents : res cambia pas fins a çò que marquetz o d
         <translation>Resolucion verticala</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Prigondor de bits</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nom</translation>
     </message>
@@ -7215,20 +7211,8 @@ Los elements an d'estats diferents : res cambia pas fins a çò que marquetz o d
         <translation>Tipe d'element</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Camin del dossièr</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Data de creacion</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Data de modificacion</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Data d'accès</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9289,20 +9273,20 @@ Volètz lo remplaçar ?</translation>
         <translation>Aquesta còpia d’ExplorerQt es pas installada coma aplicacion : lo sistèma a pas lo lançaire %1 (o assenhala un programa que existís pas). Installatz ExplorerQt e dobrissètz-lo d’aquí.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt dobrirà los dossièrs qu’autras aplicacions demandan al sistèma de dobrir. Sol lo fichièr %1 de vòstre compte es modificat ; la valor per defaut d’uèi (%2) es gardada per que pòscatz la restablir. Res es pas desinstallat.
-
-« Afichar dins lo dossièr » dins unas aplicacions utiliza un autre servici del sistèma (org.freedesktop.FileManager1), qu’ExplorerQt ofrís pas encara : aquò contunha de foncionar coma uèi.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Impossible d’escriure dins %1 : lo fichièr o son dossièr accepta pas de modificacions. Res es pas estat cambiat.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Impossible de legir o d’escriure l’enregistrament de la valor per defaut precedenta (%1). Res es pas estat cambiat.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt dobrirà los dossièrs qu’autras aplicacions demandan al sistèma de dobrir. Sol lo fichièr %1 de vòstre compte es modificat ; la valor per defaut d’uèi (%2) es gardada per que pòscatz la restablir. Res es pas desinstallat.
+
+« Afichar dins lo dossièr » dins d’autras aplicacions dobrís ExplorerQt amb lo fichièr seleccionat quand la demanda arriba al gestionari de fichièrs per defaut (lo burèu Cinnamon fa aital) ; un programa que respond el meteis a aqueste servici (org.freedesktop.FileManager1) contunha de foncionar coma uèi.</translation>
     </message>
 </context>
 <context>

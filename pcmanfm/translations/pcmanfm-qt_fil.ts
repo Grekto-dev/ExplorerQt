@@ -7188,20 +7188,8 @@ May magkakaibang estado ang mga item: walang magbabago hanggang mag-check o mag-
         <translation>Uri ng item</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Path ng folder</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Petsa ng pagkakagawa</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Petsa ng pagbabago</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Petsa ng pag-access</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -7258,10 +7246,6 @@ May magkakaibang estado ang mga item: walang magbabago hanggang mag-check o mag-
     <message>
         <source>Classificação</source>
         <translation>Rating</translation>
-    </message>
-    <message>
-        <source>Profundidade de bits</source>
-        <translation>Bit depth</translation>
     </message>
     <message>
         <source>Origem</source>
@@ -9306,20 +9290,20 @@ Gusto mo bang palitan ito?</translation>
         <translation>Ang kopyang ito ng ExplorerQt ay hindi naka-install bilang app: walang launcher na %1 ang system (o tumuturo ito sa programang wala). I-install ang ExplorerQt at buksan mula roon.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>Bubuksan ng ExplorerQt ang mga folder na hinihiling ng ibang app sa system na buksan. Ang file lang na %1 sa account mo ang binabago; ang default ngayon (%2) ay itinatabi para maibalik mo. Walang ia-uninstall.
-
-Ang “Ipakita sa folder” sa ilang app ay gumagamit ng ibang serbisyo ng system (org.freedesktop.FileManager1) na hindi pa iniaalok ng ExplorerQt: tuloy iyon na gumagana tulad ngayon.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Hindi makasulat sa %1: hindi tumatanggap ng pagbabago ang file o ang folder nito. Walang binago.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Hindi mabasa o maisulat ang tala ng dating default (%1). Walang binago.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>Bubuksan ng ExplorerQt ang mga folder na hinihiling ng ibang app sa system na buksan. Ang file lang na %1 sa account mo ang binabago; ang default ngayon (%2) ay itinatabi para maibalik mo. Walang ia-uninstall.
+
+Ang “Ipakita sa folder” sa ibang app ay nagbubukas ng ExplorerQt na nakapili ang file kapag umabot ang hiling sa default na file manager (ganito ang ginagawa ng Cinnamon desktop); ang program na sumasagot mismo sa serbisyong iyon (org.freedesktop.FileManager1) ay tuloy na gumagana tulad ngayon.</translation>
     </message>
 </context>
 <context>

@@ -7213,10 +7213,6 @@ Ni fydd %1 o %2 eitem yn cael eu newid (%3)</translation>
         <translation>Cydraniad fertigol</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Dyfnder did</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Enw</translation>
     </message>
@@ -7225,20 +7221,8 @@ Ni fydd %1 o %2 eitem yn cael eu newid (%3)</translation>
         <translation>Math o eitem</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Llwybr y ffolder</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Dyddiad creu</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Dyddiad newid</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Dyddiad cyrchu</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9299,20 +9283,20 @@ Hoffech chi ei ddisodli?</translation>
         <translation>Nid yw'r copi hwn o ExplorerQt wedi'i osod fel cymhwysiad: does gan y system ddim lansiwr %1 (neu mae'n pwyntio at raglen nad yw'n bodoli). Gosodwch ExplorerQt a'i agor oddi yno.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>Bydd ExplorerQt yn agor y ffolderi y mae cymwysiadau eraill yn gofyn i'r system eu hagor. Dim ond y ffeil %1 yn eich cyfrif sy'n newid; caiff y rhagosodiad heddiw (%2) ei gadw fel y gallwch ei ddychwelyd. Ni chaiff dim ei ddadosod.
-
-Mae “Dangos yn y ffolder” mewn rhai cymwysiadau yn defnyddio gwasanaeth system arall (org.freedesktop.FileManager1) nad yw ExplorerQt yn ei gynnig eto: mae hwnnw'n parhau i weithio fel heddiw.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Methwyd ysgrifennu i %1: nid yw'r ffeil na'i ffolder yn derbyn newidiadau. Ni newidiwyd dim.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Methwyd darllen nac ysgrifennu cofnod y rhagosodiad blaenorol (%1). Ni newidiwyd dim.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>Bydd ExplorerQt yn agor y ffolderi y mae cymwysiadau eraill yn gofyn i'r system eu hagor. Dim ond y ffeil %1 yn eich cyfrif sy'n newid; caiff y rhagosodiad heddiw (%2) ei gadw fel y gallwch ei ddychwelyd. Ni chaiff dim ei ddadosod.
+
+Mae “Dangos yn y ffolder” mewn cymwysiadau eraill yn agor ExplorerQt gyda'r ffeil wedi'i dewis pan fydd y cais yn cyrraedd y rheolwr ffeiliau rhagosodedig (dyna mae bwrdd gwaith Cinnamon yn ei wneud); mae rhaglen sy'n ateb y gwasanaeth hwnnw (org.freedesktop.FileManager1) ar ei phen ei hun yn parhau i weithio fel heddiw.</translation>
     </message>
 </context>
 <context>

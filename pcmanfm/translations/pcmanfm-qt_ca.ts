@@ -7242,10 +7242,6 @@ Els elements tenen estats diferents: no canvia res fins que marqueu o desmarqueu
         <translation>Resolució vertical</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Profunditat de bits</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nom</translation>
     </message>
@@ -7254,20 +7250,8 @@ Els elements tenen estats diferents: no canvia res fins que marqueu o desmarqueu
         <translation>Tipus d'element</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Camí de la carpeta</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Data de creació</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Data de modificació</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Data d'accés</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9328,20 +9312,20 @@ Voleu substituir-lo?</translation>
         <translation>Aquesta còpia d’ExplorerQt no està instal·lada com a aplicació: el sistema no té el llançador %1 (o apunta a un programa que no existeix). Instal·leu ExplorerQt i obriu-lo des d’allà.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt obrirà les carpetes que altres aplicacions demanin al sistema que obri. Només canvia el fitxer %1 del vostre compte; el valor predeterminat d’avui (%2) es desa perquè el pugueu revertir. No es desinstal·la res.
-
-«Mostra a la carpeta» en algunes aplicacions usa un altre servei del sistema (org.freedesktop.FileManager1), que ExplorerQt encara no ofereix: això continua funcionant com avui.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>No s’ha pogut escriure a %1: el fitxer o la seva carpeta no accepta canvis. No s’ha canviat res.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>No s’ha pogut llegir ni escriure el registre del valor predeterminat anterior (%1). No s’ha canviat res.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt obrirà les carpetes que altres aplicacions demanin al sistema que obri. Només canvia el fitxer %1 del vostre compte; el valor predeterminat d’avui (%2) es desa perquè el pugueu revertir. No es desinstal·la res.
+
+«Mostra a la carpeta» en altres aplicacions obre ExplorerQt amb el fitxer seleccionat quan la sol·licitud arriba al gestor de fitxers predeterminat (l'escriptori Cinnamon ho fa així); un programa que atén aquest servei (org.freedesktop.FileManager1) pel seu compte continua funcionant com avui.</translation>
     </message>
 </context>
 <context>

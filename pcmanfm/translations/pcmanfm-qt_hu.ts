@@ -7217,10 +7217,6 @@ Az elemek állapota eltérő: addig nem változik semmi, amíg be nem jelöli va
         <translation>Függőleges felbontás</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bitmélység</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Név</translation>
     </message>
@@ -7229,20 +7225,8 @@ Az elemek állapota eltérő: addig nem változik semmi, amíg be nem jelöli va
         <translation>Elem típusa</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Mappa elérési útja</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Létrehozás dátuma</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Módosítás dátuma</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Hozzáférés dátuma</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9303,20 +9287,20 @@ Szeretné lecserélni?</translation>
         <translation>Az ExplorerQt ezen másolata nincs alkalmazásként telepítve: a rendszerben nincs %1 indító (vagy nem létező programra mutat). Telepítse az ExplorerQt-t, és onnan nyissa meg.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>Az ExplorerQt megnyitja azokat a mappákat, amelyeket más alkalmazások kérnek a rendszertől. Csak a fiókja %1 fájlja változik; a mostani alapértelmezés (%2) el lesz mentve, hogy visszaállíthassa. Semmi sem lesz eltávolítva.
-
-A „Megjelenítés a mappában” egyes alkalmazásokban másik rendszerszolgáltatást használ (org.freedesktop.FileManager1), amelyet az ExplorerQt még nem kínál: ez úgy működik tovább, mint ma.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Nem sikerült írni ide: %1: a fájl vagy a mappája nem fogad el módosítást. Semmi sem változott.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nem sikerült olvasni vagy írni az előző alapértelmezés feljegyzését (%1). Semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>Az ExplorerQt megnyitja azokat a mappákat, amelyeket más alkalmazások kérnek a rendszertől. Csak a fiókja %1 fájlja változik; a mostani alapértelmezés (%2) el lesz mentve, hogy visszaállíthassa. Semmi sem lesz eltávolítva.
+
+A „Megjelenítés a mappában” más alkalmazásokban kijelölt fájllal nyitja meg az ExplorerQt-t, ha a kérés az alapértelmezett fájlkezelőhöz jut (a Cinnamon asztal így tesz); az a program, amely maga válaszol erre a szolgáltatásra (org.freedesktop.FileManager1), úgy működik tovább, mint ma.</translation>
     </message>
 </context>
 <context>

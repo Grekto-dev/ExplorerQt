@@ -7238,10 +7238,6 @@ De items hebben verschillende statussen: er verandert niets totdat u het selecti
         <translation>Verticale resolutie</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bitdiepte</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Naam</translation>
     </message>
@@ -7250,20 +7246,8 @@ De items hebben verschillende statussen: er verandert niets totdat u het selecti
         <translation>Itemtype</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Mappad</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Aanmaakdatum</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Wijzigingsdatum</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Toegangsdatum</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9324,20 +9308,20 @@ Wilt u het vervangen?</translation>
         <translation>Deze kopie van ExplorerQt is niet als toepassing geïnstalleerd: het systeem heeft geen starter %1 (of die verwijst naar een programma dat niet bestaat). Installeer ExplorerQt en open het vanaf daar.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt opent de mappen die andere toepassingen het systeem laten openen. Alleen het bestand %1 van uw account wordt gewijzigd; de huidige standaard (%2) wordt bewaard zodat u kunt terugzetten. Er wordt niets verwijderd.
-
-‘Weergeven in map’ in sommige toepassingen gebruikt een andere systeemservice (org.freedesktop.FileManager1) die ExplorerQt nog niet aanbiedt: dat blijft werken zoals nu.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Kan niet schrijven naar %1: het bestand of de map staat geen wijzigingen toe. Er is niets gewijzigd.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Kan de registratie van de vorige standaard niet lezen of schrijven (%1). Er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt opent de mappen die andere toepassingen het systeem laten openen. Alleen het bestand %1 van uw account wordt gewijzigd; de huidige standaard (%2) wordt bewaard zodat u kunt terugzetten. Er wordt niets verwijderd.
+
+‘Weergeven in map’ in andere toepassingen opent ExplorerQt met het bestand geselecteerd wanneer het verzoek bij de standaardbestandsbeheerder aankomt (de Cinnamon-desktop doet dat); een programma dat die service (org.freedesktop.FileManager1) zelf beantwoordt, blijft werken zoals nu.</translation>
     </message>
 </context>
 <context>

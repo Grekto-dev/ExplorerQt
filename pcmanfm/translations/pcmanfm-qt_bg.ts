@@ -6812,16 +6812,8 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <translation>Име</translation>
     </message>
     <message>
-        <source>Data de criação</source>
-        <translation>Дата на създаване</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Дата на промяна</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Дата на достъп</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -7162,16 +7154,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Вертикална разделителна способност</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Дълбочина на цвета</translation>
-    </message>
-    <message>
         <source>Tipo de item</source>
         <translation>Тип на елемента</translation>
-    </message>
-    <message>
-        <source>Caminho da pasta</source>
-        <translation>Път на папката</translation>
     </message>
     <message>
         <source>Atributos</source>
@@ -9322,20 +9306,20 @@ Deseja substituí-lo?</source>
         <translation>Това копие на ExplorerQt не е инсталирано като приложение: системата няма пряк път %1 (или той сочи към несъществуваща програма). Инсталирайте ExplorerQt и го отворете оттам.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt ще отваря папките, които други приложения искат от системата да отвори. Променя се само файлът %1 на вашия акаунт; днешната настройка (%2) се запазва, за да можете да я върнете. Нищо не се деинсталира.
-
-„Показване в папката“ в някои приложения използва друга системна услуга (org.freedesktop.FileManager1), която ExplorerQt още не предлага: тя работи както днес.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Не може да се запише в %1: файлът или папката му не приема промени. Нищо не е променено.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Не може да се прочете или запише записът за предишната настройка (%1). Нищо не е променено.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt ще отваря папките, които други приложения искат от системата да отвори. Променя се само файлът %1 на вашия акаунт; днешната настройка (%2) се запазва, за да можете да я върнете. Нищо не се деинсталира.
+
+„Показване в папката“ в други приложения отваря ExplorerQt с избран файл, когато заявката стигне до файловия мениджър по подразбиране (така прави работният плот Cinnamon); програма, която сама отговаря на тази услуга (org.freedesktop.FileManager1), работи както днес.</translation>
     </message>
 </context>
 <context>

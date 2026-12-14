@@ -7242,10 +7242,6 @@ Elementerne har forskellige tilstande: Intet ændres, før du markerer eller fje
         <translation>Lodret opløsning</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bitdybde</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Navn</translation>
     </message>
@@ -7254,20 +7250,8 @@ Elementerne har forskellige tilstande: Intet ændres, før du markerer eller fje
         <translation>Elementtype</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Mappesti</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Oprettelsesdato</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Dato for ændring</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Dato for adgang</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9328,20 +9312,20 @@ Vil du erstatte den?</translation>
         <translation>Denne kopi af ExplorerQt er ikke installeret som program: systemet har ingen genvej %1 (eller den peger på et program, der ikke findes). Installer ExplorerQt, og åbn det derfra.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt åbner de mapper, som andre programmer beder systemet om at åbne. Kun filen %1 på din konto ændres; dagens standard (%2) gemmes, så du kan gendanne den. Intet afinstalleres.
-
-»Vis i mappe« i nogle programmer bruger en anden systemtjeneste (org.freedesktop.FileManager1), som ExplorerQt endnu ikke tilbyder: den virker som i dag.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Kunne ikke skrive til %1: filen eller dens mappe tillader ikke ændringer. Intet blev ændret.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Kunne ikke læse eller skrive posten for den tidligere standard (%1). Intet blev ændret.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt åbner de mapper, som andre programmer beder systemet om at åbne. Kun filen %1 på din konto ændres; dagens standard (%2) gemmes, så du kan gendanne den. Intet afinstalleres.
+
+»Vis i mappe« i andre programmer åbner ExplorerQt med filen markeret, når anmodningen når standardfilhåndteringen (det gør Cinnamon-skrivebordet); et program, der selv besvarer den tjeneste (org.freedesktop.FileManager1), virker som i dag.</translation>
     </message>
 </context>
 <context>

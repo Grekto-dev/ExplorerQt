@@ -7245,10 +7245,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Разрешение по вертикали</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Глубина цвета</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Имя</translation>
     </message>
@@ -7257,20 +7253,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Тип элемента</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Путь к папке</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Дата создания</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Дата изменения</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Дата доступа</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9331,20 +9315,20 @@ Deseja substituí-lo?</source>
         <translation>Эта копия ExplorerQt не установлена как приложение: в системе нет ярлыка %1 (или он указывает на несуществующую программу). Установите ExplorerQt и запускайте его оттуда.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt будет открывать папки, которые другие приложения просят открыть у системы. Меняется только файл %1 вашей учётной записи; сегодняшнее значение (%2) сохраняется, чтобы его можно было вернуть. Ничего не удаляется.
-
-«Показать в папке» в некоторых приложениях использует другую службу системы (org.freedesktop.FileManager1), которой ExplorerQt пока не предлагает: это работает как сейчас.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Не удалось записать в %1: файл или его папка не принимает изменений. Ничего не изменено.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Не удалось прочитать или записать данные о прежнем значении (%1). Ничего не изменено.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt будет открывать папки, которые другие приложения просят открыть у системы. Меняется только файл %1 вашей учётной записи; сегодняшнее значение (%2) сохраняется, чтобы его можно было вернуть. Ничего не удаляется.
+
+«Показать в папке» в других приложениях открывает ExplorerQt с выделенным файлом, когда запрос доходит до файлового менеджера по умолчанию (так делает рабочий стол Cinnamon); программа, которая сама отвечает на эту службу (org.freedesktop.FileManager1), работает как сейчас.</translation>
     </message>
 </context>
 <context>

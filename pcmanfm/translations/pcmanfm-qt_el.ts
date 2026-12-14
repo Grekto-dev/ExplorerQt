@@ -7240,10 +7240,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Κατακόρυφη ανάλυση</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Βάθος bit</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Όνομα</translation>
     </message>
@@ -7252,20 +7248,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Τύπος στοιχείου</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Διαδρομή φακέλου</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Ημερομηνία δημιουργίας</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Ημερομηνία τροποποίησης</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Ημερομηνία πρόσβασης</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9326,20 +9310,20 @@ Deseja substituí-lo?</source>
         <translation>Αυτό το αντίγραφο του ExplorerQt δεν είναι εγκατεστημένο ως εφαρμογή: το σύστημα δεν έχει εκκινητή %1 (ή δείχνει σε πρόγραμμα που δεν υπάρχει). Εγκαταστήστε το ExplorerQt και ανοίξτε το από εκεί.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>Το ExplorerQt θα ανοίγει τους φακέλους που άλλες εφαρμογές ζητούν από το σύστημα να ανοίξει. Αλλάζει μόνο το αρχείο %1 του λογαριασμού σας· η σημερινή προεπιλογή (%2) αποθηκεύεται για να μπορείτε να την επαναφέρετε. Τίποτα δεν απεγκαθίσταται.
-
-Το «Εμφάνιση στον φάκελο» σε ορισμένες εφαρμογές χρησιμοποιεί άλλη υπηρεσία του συστήματος (org.freedesktop.FileManager1) που το ExplorerQt δεν προσφέρει ακόμη: αυτό συνεχίζει να λειτουργεί όπως σήμερα.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Δεν ήταν δυνατή η εγγραφή στο %1: το αρχείο ή ο φάκελός του δεν δέχεται αλλαγές. Δεν άλλαξε τίποτα.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Δεν ήταν δυνατή η ανάγνωση ή εγγραφή της εγγραφής για την προηγούμενη προεπιλογή (%1). Δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>Το ExplorerQt θα ανοίγει τους φακέλους που άλλες εφαρμογές ζητούν από το σύστημα να ανοίξει. Αλλάζει μόνο το αρχείο %1 του λογαριασμού σας· η σημερινή προεπιλογή (%2) αποθηκεύεται για να μπορείτε να την επαναφέρετε. Τίποτα δεν απεγκαθίσταται.
+
+Το «Εμφάνιση στον φάκελο» σε άλλες εφαρμογές ανοίγει το ExplorerQt με επιλεγμένο το αρχείο όταν το αίτημα φτάνει στη διαχείριση αρχείων που είναι προεπιλογή (έτσι κάνει η επιφάνεια εργασίας Cinnamon)· ένα πρόγραμμα που απαντά μόνο του σε αυτή την υπηρεσία (org.freedesktop.FileManager1) συνεχίζει να λειτουργεί όπως σήμερα.</translation>
     </message>
 </context>
 <context>

@@ -7203,10 +7203,6 @@ La eroj havas malsamajn statojn: nenio ŝanĝiĝas ĝis vi markas aŭ malmarkas.
         <translation>Vertikala distingivo</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bitprofundo</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nomo</translation>
     </message>
@@ -7215,20 +7211,8 @@ La eroj havas malsamajn statojn: nenio ŝanĝiĝas ĝis vi markas aŭ malmarkas.
         <translation>Tipo de ero</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Vojo de dosierujo</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Dato de kreo</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Dato de modifo</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Dato de aliro</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9289,20 +9273,20 @@ Deseja substituí-lo?</source>
         <translation>Ĉi tiu kopio de ExplorerQt ne estas instalita kiel aplikaĵo: la sistemo ne havas lanĉilon %1 (aŭ ĝi montras al neekzistanta programo). Instalu ExplorerQt kaj malfermu ĝin de tie.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt malfermos la dosierujojn, kiujn aliaj aplikaĵoj petas al la sistemo malfermi. Ŝanĝiĝas nur la dosiero %1 de via konto; la hodiaŭa implicito (%2) estas konservata por ke vi povu restarigi. Nenio estas malinstalata.
-
-„Montri en dosierujo“ en kelkaj aplikaĵoj uzas alian sisteman servon (org.freedesktop.FileManager1), kiun ExplorerQt ankoraŭ ne ofertas: tio funkcias kiel hodiaŭ.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Ne eblis skribi en %1: la dosiero aŭ ĝia dosierujo ne akceptas ŝanĝojn. Nenio estis ŝanĝita.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Ne eblis legi aŭ skribi la noton pri la antaŭa implicito (%1). Nenio estis ŝanĝita.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt malfermos la dosierujojn, kiujn aliaj aplikaĵoj petas al la sistemo malfermi. Ŝanĝiĝas nur la dosiero %1 de via konto; la hodiaŭa implicito (%2) estas konservata por ke vi povu restarigi. Nenio estas malinstalata.
+
+„Montri en dosierujo“ en aliaj aplikaĵoj malfermas ExplorerQt kun la dosiero elektita, kiam la peto atingas la defaŭltan dosieradministrilon (la labortablo Cinnamon faras tiel); programo, kiu mem respondas al tiu servo (org.freedesktop.FileManager1), funkcias kiel hodiaŭ.</translation>
     </message>
 </context>
 <context>

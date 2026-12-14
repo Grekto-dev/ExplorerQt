@@ -7235,10 +7235,6 @@ Các mục có trạng thái khác nhau: không có gì thay đổi cho đến k
         <translation>Độ phân giải dọc</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Độ sâu bit</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Tên</translation>
     </message>
@@ -7247,20 +7243,8 @@ Các mục có trạng thái khác nhau: không có gì thay đổi cho đến k
         <translation>Loại mục</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Đường dẫn thư mục</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Ngày tạo</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Ngày sửa đổi</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Ngày truy nhập</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9321,20 +9305,20 @@ Bạn có muốn thay thế nó không?</translation>
         <translation>Bản sao ExplorerQt này không được cài đặt như một ứng dụng: hệ thống không có trình khởi chạy %1 (hoặc nó trỏ tới chương trình không tồn tại). Hãy cài đặt ExplorerQt và mở từ đó.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt sẽ mở các thư mục mà ứng dụng khác yêu cầu hệ thống mở. Chỉ tệp %1 trong tài khoản của bạn bị đổi; mặc định hôm nay (%2) được lưu để bạn hoàn nguyên. Không có gì bị gỡ cài đặt.
-
-“Hiện trong thư mục” ở một số ứng dụng dùng một dịch vụ hệ thống khác (org.freedesktop.FileManager1) mà ExplorerQt chưa cung cấp: nó vẫn hoạt động như hôm nay.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Không thể ghi vào %1: tệp hoặc thư mục của nó không chấp nhận thay đổi. Không có gì được thay đổi.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Không thể đọc hoặc ghi bản ghi của mặc định trước đó (%1). Không có gì được thay đổi.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt sẽ mở các thư mục mà ứng dụng khác yêu cầu hệ thống mở. Chỉ tệp %1 trong tài khoản của bạn bị đổi; mặc định hôm nay (%2) được lưu để bạn hoàn nguyên. Không có gì bị gỡ cài đặt.
+
+“Hiện trong thư mục” ở các ứng dụng khác mở ExplorerQt với tệp được chọn khi yêu cầu đến trình quản lý tệp mặc định (màn hình nền Cinnamon làm như vậy); một chương trình tự trả lời dịch vụ đó (org.freedesktop.FileManager1) vẫn hoạt động như hôm nay.</translation>
     </message>
 </context>
 <context>

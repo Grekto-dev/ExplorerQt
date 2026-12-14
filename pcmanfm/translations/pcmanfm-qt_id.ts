@@ -7236,10 +7236,6 @@ Item memiliki status berbeda: tidak ada yang berubah sampai Anda mencentang atau
         <translation>Resolusi vertikal</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Kedalaman bit</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nama</translation>
     </message>
@@ -7248,20 +7244,8 @@ Item memiliki status berbeda: tidak ada yang berubah sampai Anda mencentang atau
         <translation>Jenis item</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Jalur folder</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Tanggal dibuat</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Tanggal dimodifikasi</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Tanggal diakses</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9322,20 +9306,20 @@ Apakah Anda ingin menggantinya?</translation>
         <translation>Salinan ExplorerQt ini tidak terpasang sebagai aplikasi: sistem tidak memiliki peluncur %1 (atau menunjuk ke program yang tidak ada). Pasang ExplorerQt dan buka dari sana.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt akan membuka folder yang diminta aplikasi lain kepada sistem. Hanya berkas %1 di akun Anda yang diubah; bawaan hari ini (%2) disimpan agar Anda dapat mengembalikannya. Tidak ada yang dihapus pemasangannya.
-
-“Tampilkan di folder” pada beberapa aplikasi memakai layanan sistem lain (org.freedesktop.FileManager1) yang belum disediakan ExplorerQt: itu tetap berfungsi seperti hari ini.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Tidak dapat menulis ke %1: berkas atau foldernya tidak menerima perubahan. Tidak ada yang diubah.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Tidak dapat membaca atau menulis catatan bawaan sebelumnya (%1). Tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt akan membuka folder yang diminta aplikasi lain kepada sistem. Hanya berkas %1 di akun Anda yang diubah; bawaan hari ini (%2) disimpan agar Anda dapat mengembalikannya. Tidak ada yang dihapus pemasangannya.
+
+“Tampilkan di folder” pada aplikasi lain membuka ExplorerQt dengan file terpilih saat permintaan sampai ke pengelola file bawaan (desktop Cinnamon melakukannya); program yang menjawab layanan itu (org.freedesktop.FileManager1) sendiri tetap berfungsi seperti hari ini.</translation>
     </message>
 </context>
 <context>

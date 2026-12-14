@@ -7236,10 +7236,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>垂直解析度</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>位元深度</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>名稱</translation>
     </message>
@@ -7248,20 +7244,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>項目類型</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>資料夾路徑</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>建立日期</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>修改日期</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>存取日期</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9322,20 +9306,20 @@ Deseja substituí-lo?</source>
         <translation>此 ExplorerQt 複本未安裝為應用程式：系統中沒有啟動器 %1（或它指向不存在的程式）。請安裝 ExplorerQt 並從那裡開啟。</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt 將開啟其他應用程式要求系統開啟的資料夾。只會變更您帳戶中的檔案 %1；目前的預設值（%2）會被儲存，以便您還原。不會解除安裝任何項目。
-
-某些應用程式中的「在資料夾中顯示」使用另一項系統服務（org.freedesktop.FileManager1），ExplorerQt 尚未提供：它仍會像現在一樣運作。</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>無法寫入 %1：該檔案或其所在資料夾不接受變更。未變更任何項目。</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>無法讀取或寫入先前預設值的記錄（%1）。未變更任何項目。</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt 將開啟其他應用程式要求系統開啟的資料夾。只會變更您帳戶中的檔案 %1；目前的預設值（%2）會被儲存，以便您還原。不會解除安裝任何項目。
+
+當要求送達預設檔案管理員時（Cinnamon 桌面就是這樣做的），其他應用程式中的「在資料夾中顯示」會開啟 ExplorerQt 並選取該檔案；自行回應該服務（org.freedesktop.FileManager1）的程式仍會像現在一樣運作。</translation>
     </message>
 </context>
 <context>

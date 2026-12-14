@@ -7238,10 +7238,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Vertikaalne eraldusvõime</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bitisügavus</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nimi</translation>
     </message>
@@ -7250,20 +7246,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Üksuse tüüp</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Kausta tee</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Loomise kuupäev</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Muutmise kuupäev</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Juurdepääsu kuupäev</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9324,20 +9308,20 @@ Kas soovite selle asendada?</translation>
         <translation>Seda ExplorerQt-i koopiat pole rakendusena installitud: süsteemis pole käivitit %1 (või see viitab olematule programmile). Installige ExplorerQt ja avage see sealt.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt avab kaustad, mida teised rakendused süsteemilt avada paluvad. Muudetakse ainult teie konto faili %1; tänane vaikeväärtus (%2) salvestatakse, et saaksite selle taastada. Midagi ei desinstallita.
-
-Mõnes rakenduses „Kuva kaustas“ kasutab teist süsteemiteenust (org.freedesktop.FileManager1), mida ExplorerQt veel ei paku: see töötab nagu täna.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Faili %1 ei saanud kirjutada: fail või selle kaust ei võta muudatusi vastu. Midagi ei muudetud.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Eelmise vaikeväärtuse kirjet (%1) ei saanud lugeda ega kirjutada. Midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt avab kaustad, mida teised rakendused süsteemilt avada paluvad. Muudetakse ainult teie konto faili %1; tänane vaikeväärtus (%2) salvestatakse, et saaksite selle taastada. Midagi ei desinstallita.
+
+Teistes rakendustes „Kuva kaustas“ avab ExplorerQt valitud failiga, kui päring jõuab vaikimisi failihaldurini (nii teeb Cinnamoni töölaud); programm, mis vastab sellele teenusele (org.freedesktop.FileManager1) ise, töötab nagu täna.</translation>
     </message>
 </context>
 <context>

@@ -7241,10 +7241,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>רזולוציה אנכית</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>עומק סיביות</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>שם</translation>
     </message>
@@ -7253,20 +7249,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>סוג פריט</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>נתיב תיקיה</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>תאריך יצירה</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>תאריך שינוי</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>תאריך גישה</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9327,20 +9311,20 @@ Deseja substituí-lo?</source>
         <translation>עותק זה של ExplorerQt אינו מותקן כאפליקציה: למערכת אין מפעיל %1 (או שהוא מצביע על תוכנה שאינה קיימת). התקן את ExplorerQt ופתח אותו משם.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt יפתח את התיקיות שאפליקציות אחרות מבקשות מהמערכת לפתוח. רק הקובץ %1 בחשבון שלך משתנה; ברירת המחדל של היום (%2) נשמרת כדי שתוכל לשחזר. דבר לא יוסר.
-
-„הצג בתיקייה” בחלק מהאפליקציות משתמש בשירות מערכת אחר (org.freedesktop.FileManager1) ש-ExplorerQt עדיין לא מציע: הוא ממשיך לפעול כמו היום.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>לא ניתן לכתוב אל %1: הקובץ או התיקייה שלו אינם מקבלים שינויים. דבר לא שונה.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>לא ניתן לקרוא או לכתוב את הרשומה של ברירת המחדל הקודמת (%1). דבר לא שונה.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt יפתח את התיקיות שאפליקציות אחרות מבקשות מהמערכת לפתוח. רק הקובץ %1 בחשבון שלך משתנה; ברירת המחדל של היום (%2) נשמרת כדי שתוכל לשחזר. דבר לא יוסר.
+
+„הצג בתיקייה” באפליקציות אחרות פותח את ExplorerQt כשהקובץ נבחר כאשר הבקשה מגיעה למנהל הקבצים ברירת המחדל (כך עושה שולחן העבודה Cinnamon); תוכנה שעונה לשירות הזה (org.freedesktop.FileManager1) בעצמה ממשיכה לפעול כמו היום.</translation>
     </message>
 </context>
 <context>

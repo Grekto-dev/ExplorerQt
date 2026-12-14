@@ -7210,10 +7210,6 @@ Elementuek egoera desberdinak dituzte: ez da ezer aldatzen hautatu edo hautapena
         <translation>Bereizmen bertikala</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bit-sakonera</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Izena</translation>
     </message>
@@ -7222,20 +7218,8 @@ Elementuek egoera desberdinak dituzte: ez da ezer aldatzen hautatu edo hautapena
         <translation>Elementu mota</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Karpeta-bidea</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Sortze-data</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Aldatze-data</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Sarbide-data</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9296,20 +9280,20 @@ Ordezkatu nahi duzu?</translation>
         <translation>ExplorerQt-ren kopia hau ez dago aplikazio gisa instalatuta: sistemak ez du %1 abiarazlerik (edo ez dagoen programa batera eramaten du). Instalatu ExplorerQt eta ireki handik.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt-k beste aplikazioek sistemari irekitzeko eskatzen dizkioten karpetak irekiko ditu. Zure kontuko %1 fitxategia bakarrik aldatzen da; gaurko lehenetsia (%2) gordetzen da leheneratu ahal izateko. Ez da ezer desinstalatzen.
-
-Aplikazio batzuetako «Erakutsi karpetan» sistemako beste zerbitzu bat erabiltzen du (org.freedesktop.FileManager1), ExplorerQt-k oraindik eskaintzen ez duena: hori gaur bezala jarraitzen du.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Ezin izan da %1(e)n idatzi: fitxategiak edo bere karpetak ez ditu aldaketak onartzen. Ez da ezer aldatu.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Ezin izan da aurreko lehenetsiaren erregistroa (%1) irakurri edo idatzi. Ez da ezer aldatu.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt-k beste aplikazioek sistemari irekitzeko eskatzen dizkioten karpetak irekiko ditu. Zure kontuko %1 fitxategia bakarrik aldatzen da; gaurko lehenetsia (%2) gordetzen da leheneratu ahal izateko. Ez da ezer desinstalatzen.
+
+Beste aplikazioetako «Erakutsi karpetan» aukerak ExplorerQt irekitzen du fitxategia hautatuta, eskaera fitxategi-kudeatzaile lehenetsira iristen denean (Cinnamon mahaigainak horrela egiten du); zerbitzu horri (org.freedesktop.FileManager1) bere kabuz erantzuten dion programak gaur bezala jarraitzen du.</translation>
     </message>
 </context>
 <context>

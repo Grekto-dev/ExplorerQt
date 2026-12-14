@@ -7197,10 +7197,6 @@ Los elementos tienen estaos distintos: nun camuda nada hasta que marques o desma
         <translation>Resolución vertical</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Fondura de bits</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nome</translation>
     </message>
@@ -7209,20 +7205,8 @@ Los elementos tienen estaos distintos: nun camuda nada hasta que marques o desma
         <translation>Tipu d'elementu</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Ruta de la carpeta</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Data de creación</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Data de modificación</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Data d'accesu</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9283,20 +9267,20 @@ Deseja substituí-lo?</source>
         <translation>Esta copia d’ExplorerQt nun ta instalada como aplicación: el sistema nun tien el llanzador %1 (o apunta a un programa que nun esiste). Instala ExplorerQt y ábrilu dende ehí.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt abrirá les carpetes que otres aplicaciones-y pidan abrir al sistema. Namái camuda’l ficheru %1 de la to cuenta; el predetermináu d’güei (%2) guárdase p’ayudate a revertilu. Nun se desinstala nada.
-
-«Amosar na carpeta» nalgunes aplicaciones usa otru serviciu del sistema (org.freedesktop.FileManager1), que ExplorerQt entá nun ufre: eso sigue funcionando como güei.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Nun se pudo escribir en %1: el ficheru o la so carpeta nun aceuta cambeos. Nun se camudó nada.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nun se pudo lleer nin escribir el rexistru del predetermináu anterior (%1). Nun se camudó nada.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt abrirá les carpetes que otres aplicaciones-y pidan abrir al sistema. Namái camuda’l ficheru %1 de la to cuenta; el predetermináu d’güei (%2) guárdase p’ayudate a revertilu. Nun se desinstala nada.
+
+«Amosar na carpeta» n'otres aplicaciones abre ExplorerQt col ficheru esbilláu cuando la solicitú llega al xestor de ficheros predetermináu (l'escritoriu Cinnamon fáilo asina); un programa qu'atiende esi serviciu (org.freedesktop.FileManager1) pela so cuenta sigue funcionando como güei.</translation>
     </message>
 </context>
 <context>

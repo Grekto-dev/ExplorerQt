@@ -7235,10 +7235,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>垂直方向の解像度</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>ビットの深さ</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>名前</translation>
     </message>
@@ -7247,20 +7243,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>項目の種類</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>フォルダー パス</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>作成日時</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>更新日時</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>アクセス日時</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9321,20 +9305,20 @@ Deseja substituí-lo?</source>
         <translation>この ExplorerQt のコピーはアプリとしてインストールされていません。システムにランチャー %1 がありません (または存在しないプログラムを指しています)。ExplorerQt をインストールして、そこから開いてください。</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt は、ほかのアプリがシステムに開くよう求めたフォルダーを開きます。変更されるのはアカウントのファイル %1 だけで、現在の既定 (%2) は元に戻せるよう保存されます。何もアンインストールされません。
-
-一部のアプリの「フォルダーで表示」は別のシステム サービス (org.freedesktop.FileManager1) を使います。ExplorerQt はまだ提供していないため、今までどおり動作します。</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>%1 に書き込めませんでした: ファイルまたはそのフォルダーが変更を受け付けません。何も変更されていません。</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>前の既定の記録 (%1) を読み取れないか書き込めませんでした。何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt は、ほかのアプリがシステムに開くよう求めたフォルダーを開きます。変更されるのはアカウントのファイル %1 だけで、現在の既定 (%2) は元に戻せるよう保存されます。何もアンインストールされません。
+
+ほかのアプリの「フォルダーで表示」は、要求が既定のファイル マネージャーに届く場合 (Cinnamon デスクトップはこの方式です)、ファイルを選択した状態で ExplorerQt を開きます。そのサービス (org.freedesktop.FileManager1) に自分で応答するプログラムは、今までどおり動作します。</translation>
     </message>
 </context>
 <context>

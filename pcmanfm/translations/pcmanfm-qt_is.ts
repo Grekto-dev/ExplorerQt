@@ -7211,10 +7211,6 @@ Atriðin eru í mismunandi ástandi: engu er breytt fyrr en þú hakar eða teku
         <translation>Lóðrétt upplausn</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bitadýpt</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Heiti</translation>
     </message>
@@ -7223,20 +7219,8 @@ Atriðin eru í mismunandi ástandi: engu er breytt fyrr en þú hakar eða teku
         <translation>Gerð atriðis</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Slóð möppu</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Stofnað</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Breytingardagsetning</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Aðgangsdagsetning</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9297,20 +9281,20 @@ Viltu skipta því út?</translation>
         <translation>Þetta eintak af ExplorerQt er ekki uppsett sem forrit: kerfið er ekki með ræsinn %1 (eða hann vísar á forrit sem er ekki til). Settu upp ExplorerQt og opnaðu það þaðan.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt opnar möppur sem önnur forrit biðja kerfið að opna. Aðeins skráin %1 á notandanum þínum breytist; núverandi sjálfgefið (%2) er vistað svo þú getir afturkallað. Engu er eytt úr uppsetningu.
-
-„Sýna í möppu“ í sumum forritum notar aðra kerfisþjónustu (org.freedesktop.FileManager1) sem ExplorerQt býður ekki enn: hún virkar áfram eins og í dag.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Ekki tókst að skrifa í %1: skráin eða mappa hennar tekur ekki við breytingum. Engu var breytt.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Ekki tókst að lesa eða skrifa færslu fyrra sjálfgefna gildisins (%1). Engu var breytt.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt opnar möppur sem önnur forrit biðja kerfið að opna. Aðeins skráin %1 á notandanum þínum breytist; núverandi sjálfgefið (%2) er vistað svo þú getir afturkallað. Engu er eytt úr uppsetningu.
+
+„Sýna í möppu“ í öðrum forritum opnar ExplorerQt með skrána valda þegar beiðnin berst sjálfgefna skráastjóranum (Cinnamon-skjáborðið gerir það); forrit sem svarar sjálft þeirri þjónustu (org.freedesktop.FileManager1) virkar áfram eins og í dag.</translation>
     </message>
 </context>
 <context>

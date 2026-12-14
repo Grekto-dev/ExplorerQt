@@ -7234,10 +7234,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>ऊर्ध्वाधर रिज़ॉल्यूशन</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>बिट डेप्थ</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>नाम</translation>
     </message>
@@ -7246,20 +7242,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>आइटम प्रकार</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>फ़ोल्डर पथ</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>बनाए जाने की तारीख़</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>संशोधन की तारीख़</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>एक्सेस की तारीख़</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9320,20 +9304,20 @@ Deseja substituí-lo?</source>
         <translation>ExplorerQt की यह प्रति ऐप के रूप में इंस्टॉल नहीं है: सिस्टम में लॉन्चर %1 नहीं है (या वह किसी ऐसे प्रोग्राम की ओर इशारा करता है जो मौजूद नहीं)। ExplorerQt इंस्टॉल करें और वहीं से खोलें।</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt वे फ़ोल्डर खोलेगा जिन्हें अन्य ऐप सिस्टम से खोलने को कहते हैं। केवल आपके खाते की फ़ाइल %1 बदलती है; आज का डिफ़ॉल्ट (%2) सहेजा जाता है ताकि आप उसे वापस कर सकें। कुछ भी अनइंस्टॉल नहीं होता।
-
-कुछ ऐप में “फ़ोल्डर में दिखाएँ” एक अन्य सिस्टम सेवा (org.freedesktop.FileManager1) का उपयोग करता है जो ExplorerQt अभी नहीं देता: वह आज की तरह चलता रहता है।</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>%1 में नहीं लिखा जा सका: फ़ाइल या उसका फ़ोल्डर बदलाव स्वीकार नहीं करता। कुछ भी नहीं बदला गया।</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>पिछले डिफ़ॉल्ट का रिकॉर्ड (%1) पढ़ा या लिखा नहीं जा सका। कुछ भी नहीं बदला गया।</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt वे फ़ोल्डर खोलेगा जिन्हें अन्य ऐप सिस्टम से खोलने को कहते हैं। केवल आपके खाते की फ़ाइल %1 बदलती है; आज का डिफ़ॉल्ट (%2) सहेजा जाता है ताकि आप उसे वापस कर सकें। कुछ भी अनइंस्टॉल नहीं होता।
+
+अन्य ऐप में “फ़ोल्डर में दिखाएँ” ExplorerQt को फ़ाइल चुनी हुई के साथ खोलता है जब अनुरोध डिफ़ॉल्ट फ़ाइल प्रबंधक तक पहुँचता है (Cinnamon डेस्कटॉप ऐसा करता है); जो प्रोग्राम उस सेवा (org.freedesktop.FileManager1) का उत्तर खुद देता है, वह आज की तरह चलता रहता है।</translation>
     </message>
 </context>
 <context>

@@ -7243,10 +7243,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Вертикальна роздільна здатність</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Глибина кольору</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Ім’я</translation>
     </message>
@@ -7255,20 +7251,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Тип елемента</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Шлях до папки</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Дата створення</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Дата змінення</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Дата доступу</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9329,20 +9313,20 @@ Deseja substituí-lo?</source>
         <translation>Ця копія ExplorerQt не встановлена як програма: у системі немає ярлика %1 (або він вказує на неіснуючу програму). Встановіть ExplorerQt і запускайте його звідти.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt відкриватиме теки, які інші програми просять відкрити в системи. Змінюється лише файл %1 вашого облікового запису; сьогоднішнє значення (%2) зберігається, щоб його можна було повернути. Нічого не видаляється.
-
-«Показати в теці» в деяких програмах використовує іншу службу системи (org.freedesktop.FileManager1), якої ExplorerQt ще не пропонує: це працює як зараз.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Не вдалося записати в %1: файл або його тека не приймає змін. Нічого не змінено.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Не вдалося прочитати або записати дані про попереднє значення (%1). Нічого не змінено.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt відкриватиме теки, які інші програми просять відкрити в системи. Змінюється лише файл %1 вашого облікового запису; сьогоднішнє значення (%2) зберігається, щоб його можна було повернути. Нічого не видаляється.
+
+«Показати в теці» в інших програмах відкриває ExplorerQt із вибраним файлом, коли запит доходить до типового менеджера файлів (так робить стільниця Cinnamon); програма, яка сама відповідає на цю службу (org.freedesktop.FileManager1), працює як зараз.</translation>
     </message>
 </context>
 <context>

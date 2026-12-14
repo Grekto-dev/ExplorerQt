@@ -7223,10 +7223,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>සිරස් විභේදනය</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>බිට් ගැඹුර</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>නම</translation>
     </message>
@@ -7235,20 +7231,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>අයිතම වර්ගය</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>ෆෝල්ඩර මාර්ගය</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>සාදන ලද දිනය</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>වෙනස් කළ දිනය</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>ප්‍රවේශ වූ දිනය</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9309,20 +9293,20 @@ Deseja substituí-lo?</source>
         <translation>ExplorerQt හි මෙම පිටපත යෙදුමක් ලෙස ස්ථාපිත කර නැත: පද්ධතියට %1 දියත්කරණය නැත (නැතහොත් එය නොපවතින වැඩසටහනකට යොමු වේ). ExplorerQt ස්ථාපනය කර එතැනින් විවෘත කරන්න.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>වෙනත් යෙදුම් පද්ධතියෙන් විවෘත කරන්නැයි ඉල්ලන ෆෝල්ඩර ExplorerQt විවෘත කරයි. වෙනස් වන්නේ ඔබේ ගිණුමේ %1 ගොනුව පමණි; අදට පෙරනිමිය (%2) ආපසු හරවා ගත හැකි වන පරිදි සුරකී. කිසිවක් අස්ථාපනය නොකෙරේ.
-
-සමහර යෙදුම්වල “ෆෝල්ඩරයේ පෙන්වන්න” ExplorerQt තවම ලබා නොදෙන වෙනත් පද්ධති සේවාවක් (org.freedesktop.FileManager1) භාවිත කරයි: එය අදට මෙන්ම දිගටම ක්‍රියා කරයි.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>%1 වෙත ලිවීමට නොහැකි විය: ගොනුව හෝ එහි ෆෝල්ඩරය වෙනස්කම් පිළිගන්නේ නැත. කිසිවක් වෙනස් කළේ නැත.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>පෙර පෙරනිමියේ වාර්තාව (%1) කියවීමට හෝ ලිවීමට නොහැකි විය. කිසිවක් වෙනස් කළේ නැත.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>වෙනත් යෙදුම් පද්ධතියෙන් විවෘත කරන්නැයි ඉල්ලන ෆෝල්ඩර ExplorerQt විවෘත කරයි. වෙනස් වන්නේ ඔබේ ගිණුමේ %1 ගොනුව පමණි; අදට පෙරනිමිය (%2) ආපසු හරවා ගත හැකි වන පරිදි සුරකී. කිසිවක් අස්ථාපනය නොකෙරේ.
+
+ඉල්ලීම පෙරනිමි ගොනු කළමනාකරු වෙත ළඟා වූ විට වෙනත් යෙදුම්වල “ෆෝල්ඩරයේ පෙන්වන්න” ගොනුව තෝරා ඇතිව ExplorerQt විවෘත කරයි (Cinnamon ඩෙස්ක්ටොපය එසේ කරයි); එම සේවාවට (org.freedesktop.FileManager1) තනිවම පිළිතුරු දෙන වැඩසටහනක් අදට මෙන්ම දිගටම ක්‍රියා කරයි.</translation>
     </message>
 </context>
 <context>

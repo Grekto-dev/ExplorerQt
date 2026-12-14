@@ -7236,10 +7236,6 @@ Les éléments ont des états différents : rien ne change tant que vous ne coch
         <translation>Résolution verticale</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Profondeur de bits</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nom</translation>
     </message>
@@ -7248,20 +7244,8 @@ Les éléments ont des états différents : rien ne change tant que vous ne coch
         <translation>Type d’élément</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Chemin du dossier</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Date de création</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Date de modification</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Date d’accès</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9322,20 +9306,20 @@ Voulez-vous le remplacer ?</translation>
         <translation>Cette copie d’ExplorerQt n’est pas installée comme application : le système n’a pas le lanceur %1 (ou il pointe vers un programme inexistant). Installez ExplorerQt et ouvrez-le depuis là.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt ouvrira les dossiers que les autres applications demandent d’ouvrir au système. Seul le fichier %1, de votre compte, est modifié ; la valeur actuelle (%2) est conservée pour pouvoir revenir en arrière. Rien n’est désinstallé.
-
-« Afficher dans le dossier » dans certaines applications utilise un autre service du système (org.freedesktop.FileManager1), qu’ExplorerQt ne propose pas encore : cela continue de fonctionner comme aujourd’hui.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Impossible d’écrire dans %1 : le fichier ou son dossier n’accepte pas de modification. Rien n’a été modifié.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Impossible de lire ou d’écrire l’enregistrement de la valeur précédente (%1). Rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt ouvrira les dossiers que les autres applications demandent d’ouvrir au système. Seul le fichier %1, de votre compte, est modifié ; la valeur actuelle (%2) est conservée pour pouvoir revenir en arrière. Rien n’est désinstallé.
+
+« Afficher dans le dossier » dans d’autres applications ouvre ExplorerQt avec le fichier sélectionné quand la demande arrive au gestionnaire de fichiers par défaut (le bureau Cinnamon procède ainsi) ; un programme qui répond lui-même à ce service (org.freedesktop.FileManager1) continue de fonctionner comme aujourd’hui.</translation>
     </message>
 </context>
 <context>

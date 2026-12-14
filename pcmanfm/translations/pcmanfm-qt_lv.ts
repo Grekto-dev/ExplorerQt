@@ -7224,10 +7224,6 @@ Netiks mainīti vienumi: %1 no %2 (%3)</translation>
         <translation>Vertikālā izšķirtspēja</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bitu dziļums</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Nosaukums</translation>
     </message>
@@ -7236,20 +7232,8 @@ Netiks mainīti vienumi: %1 no %2 (%3)</translation>
         <translation>Vienuma tips</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Mapes ceļš</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Izveides datums</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Modificēšanas datums</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Piekļuves datums</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9310,20 +9294,20 @@ Vai vēlaties to aizstāt?</translation>
         <translation>Šī ExplorerQt kopija nav instalēta kā lietotne: sistēmai nav palaidēja %1 (vai tas norāda uz neesošu programmu). Instalējiet ExplorerQt un atveriet to no turienes.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt atvērs mapes, ko citas lietotnes lūdz sistēmai atvērt. Tiek mainīts tikai jūsu konta fails %1; šodienas noklusējums (%2) tiek saglabāts, lai to varētu atjaunot. Nekas netiek atinstalēts.
-
-“Rādīt mapē” dažās lietotnēs izmanto citu sistēmas pakalpojumu (org.freedesktop.FileManager1), ko ExplorerQt vēl nepiedāvā: tas darbojas kā šodien.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Nevarēja ierakstīt vietā %1: fails vai tā mape nepieņem izmaiņas. Nekas netika mainīts.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nevarēja nolasīt vai ierakstīt iepriekšējā noklusējuma ierakstu (%1). Nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt atvērs mapes, ko citas lietotnes lūdz sistēmai atvērt. Tiek mainīts tikai jūsu konta fails %1; šodienas noklusējums (%2) tiek saglabāts, lai to varētu atjaunot. Nekas netiek atinstalēts.
+
+“Rādīt mapē” citās lietotnēs atver ExplorerQt ar atlasītu failu, kad pieprasījums nonāk līdz noklusējuma failu pārvaldniekam (tā dara Cinnamon darbvirsma); programma, kas pati atbild uz šo pakalpojumu (org.freedesktop.FileManager1), darbojas kā šodien.</translation>
     </message>
 </context>
 <context>

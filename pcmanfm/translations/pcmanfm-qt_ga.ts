@@ -7215,10 +7215,6 @@ Ní athrófar míreanna: %1 as %2 (%3)</translation>
         <translation>Taifeach born</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Doimhneacht giotán</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Ainm</translation>
     </message>
@@ -7227,20 +7223,8 @@ Ní athrófar míreanna: %1 as %2 (%3)</translation>
         <translation>Cineál na míre</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Conair an fhillteáin</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Dáta cruthaithe</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Dáta athraithe</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Dáta rochtana</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9301,20 +9285,20 @@ An bhfuil fonn ort é a athsholáthar?</translation>
         <translation>Níl an cóip seo de ExplorerQt suiteáilte mar aip: níl an tosaitheoir %1 ag an gcóras (nó tugann sé le fios clár nach bhfuil ann). Suiteáil ExplorerQt agus oscail as sin é.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>Osclóidh ExplorerQt na fillteáin a iarrann aipeanna eile ar an gcóras a oscailt. Ní athraítear ach an comhad %1 i do chuntas; sábháiltear an réamhshocrú inniu (%2) ionas gur féidir leat é a chur ar ais. Ní dhíshuiteálfar aon rud.
-
-Úsáideann “Taispeáin san fhillteán” i roinnt aipeanna seirbhís chórais eile (org.freedesktop.FileManager1) nach gcuireann ExplorerQt ar fáil go fóill: leanann sé de bheith ag obair mar a bhíonn inniu.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Níorbh fhéidir scríobh chuig %1: ní ghlacann an comhad ná a fhillteán le hathruithe. Níor athraíodh aon rud.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Níorbh fhéidir taifead an réamhshocraithe roimhe seo (%1) a léamh ná a scríobh. Níor athraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>Osclóidh ExplorerQt na fillteáin a iarrann aipeanna eile ar an gcóras a oscailt. Ní athraítear ach an comhad %1 i do chuntas; sábháiltear an réamhshocrú inniu (%2) ionas gur féidir leat é a chur ar ais. Ní dhíshuiteálfar aon rud.
+
+Osclaíonn “Taispeáin san fhillteán” in aipeanna eile ExplorerQt agus an comhad roghnaithe nuair a shroicheann an t-iarratas an bainisteoir comhad réamhshocraithe (is mar sin a dhéanann deasc Cinnamon é); leanann clár a fhreagraíonn an tseirbhís sin (org.freedesktop.FileManager1) leis féin de bheith ag obair mar a bhíonn inniu.</translation>
     </message>
 </context>
 <context>

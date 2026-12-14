@@ -126,5 +126,25 @@
  [
   "PCManFM::MainWindow",
   "Filtro local por nome nesta pasta. Para pesquisa recursiva, use Buscar arquivos no menu avançado."
+ ],
+ [
+  "PCManFM::ExplorerDefaultFmBox",
+  "O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.\n\n\"Mostrar na pasta\" em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje."
+ ],
+ [
+  "PCManFM::ExplorerProperties",
+  "Profundidade de bits"
+ ],
+ [
+  "PCManFM::ExplorerProperties",
+  "Caminho da pasta"
+ ],
+ [
+  "PCManFM::ExplorerProperties",
+  "Data de criação"
+ ],
+ [
+  "PCManFM::ExplorerProperties",
+  "Último acesso"
  ]
 ]

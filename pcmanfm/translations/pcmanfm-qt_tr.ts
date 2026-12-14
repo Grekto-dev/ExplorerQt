@@ -7236,10 +7236,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Dikey çözünürlük</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bit derinliği</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Ad</translation>
     </message>
@@ -7248,20 +7244,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Öğe türü</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Klasör yolu</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Oluşturma tarihi</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Değiştirme tarihi</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Erişim tarihi</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9322,20 +9306,20 @@ Bunu değiştirmek istiyor musunuz?</translation>
         <translation>Bu ExplorerQt kopyası uygulama olarak yüklenmemiş: sistemde %1 başlatıcısı yok (ya da olmayan bir programı gösteriyor). ExplorerQt'u yükleyin ve oradan açın.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt, diğer uygulamaların sistemden açmasını istediği klasörleri açar. Yalnızca hesabınızdaki %1 dosyası değişir; bugünkü varsayılan (%2) geri alabilmeniz için saklanır. Hiçbir şey kaldırılmaz.
-
-Bazı uygulamalardaki “Klasörde göster”, ExplorerQt'un henüz sunmadığı başka bir sistem hizmetini (org.freedesktop.FileManager1) kullanır: o bugünkü gibi çalışmaya devam eder.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>%1 dosyasına yazılamadı: dosya veya klasörü değişiklik kabul etmiyor. Hiçbir şey değiştirilmedi.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Önceki varsayılanın kaydı (%1) okunamadı veya yazılamadı. Hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt, diğer uygulamaların sistemden açmasını istediği klasörleri açar. Yalnızca hesabınızdaki %1 dosyası değişir; bugünkü varsayılan (%2) geri alabilmeniz için saklanır. Hiçbir şey kaldırılmaz.
+
+Diğer uygulamalardaki “Klasörde göster”, istek varsayılan dosya yöneticisine ulaştığında ExplorerQt'u dosya seçili olarak açar (Cinnamon masaüstü böyle yapar); bu hizmete (org.freedesktop.FileManager1) kendisi yanıt veren bir program bugünkü gibi çalışmaya devam eder.</translation>
     </message>
 </context>
 <context>

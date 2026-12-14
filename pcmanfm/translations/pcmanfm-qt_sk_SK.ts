@@ -7243,10 +7243,6 @@ Položky majú rôzne stavy: nič sa nezmení, kým nezaškrtnete alebo neodškr
         <translation>Zvislé rozlíšenie</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bitová hĺbka</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Názov</translation>
     </message>
@@ -7255,20 +7251,8 @@ Položky majú rôzne stavy: nič sa nezmení, kým nezaškrtnete alebo neodškr
         <translation>Typ položky</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Cesta priečinka</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Dátum vytvorenia</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Dátum úpravy</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Dátum prístupu</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9329,20 +9313,20 @@ Chcete ho nahradiť?</translation>
         <translation>Táto kópia ExplorerQt nie je nainštalovaná ako aplikácia: systém nemá odkaz %1 (alebo ukazuje na neexistujúci program). Nainštalujte ExplorerQt a spúšťajte ho odtiaľ.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt bude otvárať priečinky, ktoré iné aplikácie požiadajú systém otvoriť. Mení sa len súbor %1 vášho účtu; dnešné predvolené (%2) sa uloží, aby ste ho mohli vrátiť. Nič sa neodinštaluje.
-
-„Zobraziť v priečinku“ v niektorých aplikáciách používa inú službu systému (org.freedesktop.FileManager1), ktorú ExplorerQt zatiaľ neponúka: to funguje ako dnes.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Nedá sa zapísať do %1: súbor alebo jeho priečinok neprijíma zmeny. Nič sa nezmenilo.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nedá sa prečítať ani zapísať záznam predchádzajúceho predvoleného nastavenia (%1). Nič sa nezmenilo.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt bude otvárať priečinky, ktoré iné aplikácie požiadajú systém otvoriť. Mení sa len súbor %1 vášho účtu; dnešné predvolené (%2) sa uloží, aby ste ho mohli vrátiť. Nič sa neodinštaluje.
+
+„Zobraziť v priečinku“ v iných aplikáciách otvorí ExplorerQt s vybraným súborom, keď požiadavka dorazí k predvolenému správcovi súborov (tak to robí pracovné prostredie Cinnamon); program, ktorý túto službu (org.freedesktop.FileManager1) obsluhuje sám, funguje ako dnes.</translation>
     </message>
 </context>
 <context>

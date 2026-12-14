@@ -7239,10 +7239,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>ვერტიკალური გარჩევადობა</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>ბიტური სიღრმე</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>სახელი</translation>
     </message>
@@ -7251,20 +7247,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>ელემენტის ტიპი</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>საქაღალდის გზა</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>შექმნის თარიღი</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>ცვლილების თარიღი</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>წვდომის თარიღი</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9325,20 +9309,20 @@ Deseja substituí-lo?</source>
         <translation>ExplorerQt-ის ეს ასლი აპლიკაციად დაყენებული არ არის: სისტემას არ აქვს გამშვები %1 (ან ის არარსებულ პროგრამაზე მიუთითებს). დააყენეთ ExplorerQt და იქიდან გახსენით.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt გახსნის საქაღალდეებს, რომელთა გახსნასაც სხვა აპლიკაციები სისტემას სთხოვენ. იცვლება მხოლოდ თქვენი ანგარიშის ფაილი %1; დღევანდელი ნაგულისხმევი (%2) ინახება, რომ დააბრუნოთ. არაფერი წაიშლება.
-
-ზოგიერთ აპლიკაციაში „საქაღალდეში ჩვენება“ სხვა სისტემურ სერვისს (org.freedesktop.FileManager1) იყენებს, რომელსაც ExplorerQt ჯერ არ სთავაზობს: ის ისევ ისე მუშაობს, როგორც დღეს.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>%1-ში ჩაწერა ვერ მოხერხდა: ფაილი ან მისი საქაღალდე ცვლილებებს არ იღებს. არაფერი შეცვლილა.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>წინა ნაგულისხმევის ჩანაწერის (%1) წაკითხვა ან ჩაწერა ვერ მოხერხდა. არაფერი შეცვლილა.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt გახსნის საქაღალდეებს, რომელთა გახსნასაც სხვა აპლიკაციები სისტემას სთხოვენ. იცვლება მხოლოდ თქვენი ანგარიშის ფაილი %1; დღევანდელი ნაგულისხმევი (%2) ინახება, რომ დააბრუნოთ. არაფერი წაიშლება.
+
+სხვა აპლიკაციებში „საქაღალდეში ჩვენება“ ხსნის ExplorerQt-ს მონიშნული ფაილით, როცა მოთხოვნა ნაგულისხმევ ფაილმენეჯერს მიაღწევს (Cinnamon-ის სამუშაო მაგიდა ასე აკეთებს); პროგრამა, რომელიც ამ სერვისს (org.freedesktop.FileManager1) თავად პასუხობს, ისევ ისე მუშაობს, როგორც დღეს.</translation>
     </message>
 </context>
 <context>

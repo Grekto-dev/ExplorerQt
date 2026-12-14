@@ -1,0 +1,389 @@
+{
+ "batch": 25,
+ "what": "p14 (0.3.x): the 'Set as default' confirmation of the default file manager box, reworded by the show-items lot ('Show in folder' of other applications now opens ExplorerQt with the file selected when the request reaches the default file manager); the first paragraph keeps each language's batch-12 text; the old wording is in superseded.json; arn, lg, ie and kab kept in English on purpose",
+ "todo": [
+  {
+   "id": 2262,
+   "context": "PCManFM::ExplorerDefaultFmBox",
+   "source": "O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.\n\n\"Mostrar na pasta\" de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.",
+   "en": "ExplorerQt will open the folders that other applications ask the system to open. It changes only the file %1, in your account; today's default (%2) is kept so you can revert. Nothing is uninstalled.\n\n\"Show in folder\" in other applications opens ExplorerQt with the file selected when the request reaches the default file manager (the Cinnamon desktop does this); a program that answers that service (org.freedesktop.FileManager1) on its own keeps working as it does today.",
+   "numerus": false,
+   "comment": null
+  }
+ ],
+ "out": {
+  "ar": {
+   "2262": "سيفتح ExplorerQt المجلدات التي تطلب تطبيقات أخرى من النظام فتحها. يتغير فقط الملف %1 في حسابك؛ ويُحفظ الافتراضي الحالي (%2) لتتمكن من استعادته. لن يُزال تثبيت أي شيء.\n\n«إظهار في المجلد» في التطبيقات الأخرى يفتح ExplorerQt مع تحديد الملف عندما يصل الطلب إلى مدير الملفات الافتراضي (سطح مكتب Cinnamon يفعل ذلك)؛ أما البرنامج الذي يجيب على تلك الخدمة (org.freedesktop.FileManager1) بنفسه فيستمر كما هو اليوم."
+  },
+  "arn": {
+   "2262": "ExplorerQt will open the folders that other applications ask the system to open. It changes only the file %1, in your account; today's default (%2) is kept so you can revert. Nothing is uninstalled.\n\n\"Show in folder\" in other applications opens ExplorerQt with the file selected when the request reaches the default file manager (the Cinnamon desktop does this); a program that answers that service (org.freedesktop.FileManager1) on its own keeps working as it does today."
+  },
+  "ast": {
+   "2262": "ExplorerQt abrirá les carpetes que otres aplicaciones-y pidan abrir al sistema. Namái camuda’l ficheru %1 de la to cuenta; el predetermináu d’güei (%2) guárdase p’ayudate a revertilu. Nun se desinstala nada.\n\n«Amosar na carpeta» n'otres aplicaciones abre ExplorerQt col ficheru esbilláu cuando la solicitú llega al xestor de ficheros predetermináu (l'escritoriu Cinnamon fáilo asina); un programa qu'atiende esi serviciu (org.freedesktop.FileManager1) pela so cuenta sigue funcionando como güei."
+  },
+  "bg": {
+   "2262": "ExplorerQt ще отваря папките, които други приложения искат от системата да отвори. Променя се само файлът %1 на вашия акаунт; днешната настройка (%2) се запазва, за да можете да я върнете. Нищо не се деинсталира.\n\n„Показване в папката“ в други приложения отваря ExplorerQt с избран файл, когато заявката стигне до файловия мениджър по подразбиране (така прави работният плот Cinnamon); програма, която сама отговаря на тази услуга (org.freedesktop.FileManager1), работи както днес."
+  },
+  "ca": {
+   "2262": "ExplorerQt obrirà les carpetes que altres aplicacions demanin al sistema que obri. Només canvia el fitxer %1 del vostre compte; el valor predeterminat d’avui (%2) es desa perquè el pugueu revertir. No es desinstal·la res.\n\n«Mostra a la carpeta» en altres aplicacions obre ExplorerQt amb el fitxer seleccionat quan la sol·licitud arriba al gestor de fitxers predeterminat (l'escriptori Cinnamon ho fa així); un programa que atén aquest servei (org.freedesktop.FileManager1) pel seu compte continua funcionant com avui."
+  },
+  "cs": {
+   "2262": "ExplorerQt bude otevírat složky, které jiné aplikace požádají systém otevřít. Mění se jen soubor %1 vašeho účtu; dnešní výchozí (%2) se uloží, abyste jej mohli vrátit. Nic se neodinstaluje.\n\n„Zobrazit ve složce“ v jiných aplikacích otevře ExplorerQt s vybraným souborem, když požadavek dorazí k výchozímu správci souborů (tak to dělá pracovní prostředí Cinnamon); program, který tuto službu (org.freedesktop.FileManager1) obsluhuje sám, funguje jako dnes."
+  },
+  "cy": {
+   "2262": "Bydd ExplorerQt yn agor y ffolderi y mae cymwysiadau eraill yn gofyn i'r system eu hagor. Dim ond y ffeil %1 yn eich cyfrif sy'n newid; caiff y rhagosodiad heddiw (%2) ei gadw fel y gallwch ei ddychwelyd. Ni chaiff dim ei ddadosod.\n\nMae “Dangos yn y ffolder” mewn cymwysiadau eraill yn agor ExplorerQt gyda'r ffeil wedi'i dewis pan fydd y cais yn cyrraedd y rheolwr ffeiliau rhagosodedig (dyna mae bwrdd gwaith Cinnamon yn ei wneud); mae rhaglen sy'n ateb y gwasanaeth hwnnw (org.freedesktop.FileManager1) ar ei phen ei hun yn parhau i weithio fel heddiw."
+  },
+  "da": {
+   "2262": "ExplorerQt åbner de mapper, som andre programmer beder systemet om at åbne. Kun filen %1 på din konto ændres; dagens standard (%2) gemmes, så du kan gendanne den. Intet afinstalleres.\n\n»Vis i mappe« i andre programmer åbner ExplorerQt med filen markeret, når anmodningen når standardfilhåndteringen (det gør Cinnamon-skrivebordet); et program, der selv besvarer den tjeneste (org.freedesktop.FileManager1), virker som i dag."
+  },
+  "de": {
+   "2262": "ExplorerQt öffnet künftig die Ordner, die andere Anwendungen vom System öffnen lassen. Geändert wird nur die Datei %1 in Ihrem Konto; der heutige Standard (%2) wird gespeichert, damit Sie ihn wiederherstellen können. Nichts wird deinstalliert.\n\n„Im Ordner anzeigen“ in anderen Anwendungen öffnet ExplorerQt mit ausgewählter Datei, wenn die Anfrage beim Standard-Dateimanager ankommt (so macht es der Cinnamon-Desktop); ein Programm, das diesen Dienst (org.freedesktop.FileManager1) selbst beantwortet, funktioniert weiter wie heute."
+  },
+  "el": {
+   "2262": "Το ExplorerQt θα ανοίγει τους φακέλους που άλλες εφαρμογές ζητούν από το σύστημα να ανοίξει. Αλλάζει μόνο το αρχείο %1 του λογαριασμού σας· η σημερινή προεπιλογή (%2) αποθηκεύεται για να μπορείτε να την επαναφέρετε. Τίποτα δεν απεγκαθίσταται.\n\nΤο «Εμφάνιση στον φάκελο» σε άλλες εφαρμογές ανοίγει το ExplorerQt με επιλεγμένο το αρχείο όταν το αίτημα φτάνει στη διαχείριση αρχείων που είναι προεπιλογή (έτσι κάνει η επιφάνεια εργασίας Cinnamon)· ένα πρόγραμμα που απαντά μόνο του σε αυτή την υπηρεσία (org.freedesktop.FileManager1) συνεχίζει να λειτουργεί όπως σήμερα."
+  },
+  "eo": {
+   "2262": "ExplorerQt malfermos la dosierujojn, kiujn aliaj aplikaĵoj petas al la sistemo malfermi. Ŝanĝiĝas nur la dosiero %1 de via konto; la hodiaŭa implicito (%2) estas konservata por ke vi povu restarigi. Nenio estas malinstalata.\n\n„Montri en dosierujo“ en aliaj aplikaĵoj malfermas ExplorerQt kun la dosiero elektita, kiam la peto atingas la defaŭltan dosieradministrilon (la labortablo Cinnamon faras tiel); programo, kiu mem respondas al tiu servo (org.freedesktop.FileManager1), funkcias kiel hodiaŭ."
+  },
+  "es": {
+   "2262": "ExplorerQt abrirá las carpetas que otras aplicaciones pidan abrir al sistema. Solo cambia el archivo %1, de su cuenta; el valor actual (%2) se guarda para que pueda revertirlo. No se desinstala nada.\n\n«Mostrar en la carpeta» en otras aplicaciones abre ExplorerQt con el archivo seleccionado cuando la solicitud llega al administrador de archivos predeterminado (el escritorio Cinnamon lo hace así); un programa que atiende ese servicio (org.freedesktop.FileManager1) por su cuenta sigue funcionando como hoy."
+  },
+  "es_VE": {
+   "2262": "ExplorerQt abrirá las carpetas que otras aplicaciones pidan abrir al sistema. Solo cambia el archivo %1, de su cuenta; el valor actual (%2) se guarda para que pueda revertirlo. No se desinstala nada.\n\n«Mostrar en la carpeta» en otras aplicaciones abre ExplorerQt con el archivo seleccionado cuando la solicitud llega al administrador de archivos predeterminado (el escritorio Cinnamon lo hace así); un programa que atiende ese servicio (org.freedesktop.FileManager1) por su cuenta sigue funcionando como hoy."
+  },
+  "et": {
+   "2262": "ExplorerQt avab kaustad, mida teised rakendused süsteemilt avada paluvad. Muudetakse ainult teie konto faili %1; tänane vaikeväärtus (%2) salvestatakse, et saaksite selle taastada. Midagi ei desinstallita.\n\nTeistes rakendustes „Kuva kaustas“ avab ExplorerQt valitud failiga, kui päring jõuab vaikimisi failihaldurini (nii teeb Cinnamoni töölaud); programm, mis vastab sellele teenusele (org.freedesktop.FileManager1) ise, töötab nagu täna."
+  },
+  "eu": {
+   "2262": "ExplorerQt-k beste aplikazioek sistemari irekitzeko eskatzen dizkioten karpetak irekiko ditu. Zure kontuko %1 fitxategia bakarrik aldatzen da; gaurko lehenetsia (%2) gordetzen da leheneratu ahal izateko. Ez da ezer desinstalatzen.\n\nBeste aplikazioetako «Erakutsi karpetan» aukerak ExplorerQt irekitzen du fitxategia hautatuta, eskaera fitxategi-kudeatzaile lehenetsira iristen denean (Cinnamon mahaigainak horrela egiten du); zerbitzu horri (org.freedesktop.FileManager1) bere kabuz erantzuten dion programak gaur bezala jarraitzen du."
+  },
+  "fi": {
+   "2262": "ExplorerQt avaa ne kansiot, jotka muut sovellukset pyytävät järjestelmää avaamaan. Vain tilisi tiedostoa %1 muutetaan; nykyinen oletus (%2) tallennetaan, jotta sen voi palauttaa. Mitään ei poisteta asennuksesta.\n\n”Näytä kansiossa” muissa sovelluksissa avaa ExplorerQt:n tiedosto valittuna, kun pyyntö tulee oletustiedostonhallinnalle (Cinnamon-työpöytä toimii näin); ohjelma, joka vastaa itse tähän palveluun (org.freedesktop.FileManager1), toimii kuten nykyään."
+  },
+  "fil": {
+   "2262": "Bubuksan ng ExplorerQt ang mga folder na hinihiling ng ibang app sa system na buksan. Ang file lang na %1 sa account mo ang binabago; ang default ngayon (%2) ay itinatabi para maibalik mo. Walang ia-uninstall.\n\nAng “Ipakita sa folder” sa ibang app ay nagbubukas ng ExplorerQt na nakapili ang file kapag umabot ang hiling sa default na file manager (ganito ang ginagawa ng Cinnamon desktop); ang program na sumasagot mismo sa serbisyong iyon (org.freedesktop.FileManager1) ay tuloy na gumagana tulad ngayon."
+  },
+  "fr": {
+   "2262": "ExplorerQt ouvrira les dossiers que les autres applications demandent d’ouvrir au système. Seul le fichier %1, de votre compte, est modifié ; la valeur actuelle (%2) est conservée pour pouvoir revenir en arrière. Rien n’est désinstallé.\n\n« Afficher dans le dossier » dans d’autres applications ouvre ExplorerQt avec le fichier sélectionné quand la demande arrive au gestionnaire de fichiers par défaut (le bureau Cinnamon procède ainsi) ; un programme qui répond lui-même à ce service (org.freedesktop.FileManager1) continue de fonctionner comme aujourd’hui."
+  },
+  "ga": {
+   "2262": "Osclóidh ExplorerQt na fillteáin a iarrann aipeanna eile ar an gcóras a oscailt. Ní athraítear ach an comhad %1 i do chuntas; sábháiltear an réamhshocrú inniu (%2) ionas gur féidir leat é a chur ar ais. Ní dhíshuiteálfar aon rud.\n\nOsclaíonn “Taispeáin san fhillteán” in aipeanna eile ExplorerQt agus an comhad roghnaithe nuair a shroicheann an t-iarratas an bainisteoir comhad réamhshocraithe (is mar sin a dhéanann deasc Cinnamon é); leanann clár a fhreagraíonn an tseirbhís sin (org.freedesktop.FileManager1) leis féin de bheith ag obair mar a bhíonn inniu."
+  },
+  "gl": {
+   "2262": "ExplorerQt abrirá os cartafoles que outras aplicacións lle pidan abrir ao sistema. Só cambia o ficheiro %1 da súa conta; o predeterminado de hoxe (%2) gárdase para que o poida reverter. Non se desinstala nada.\n\n«Amosar no cartafol» noutras aplicacións abre ExplorerQt co ficheiro seleccionado cando a solicitude chega ao xestor de ficheiros predeterminado (o escritorio Cinnamon faino así); un programa que atende ese servizo (org.freedesktop.FileManager1) pola súa conta segue funcionando como hoxe."
+  },
+  "he": {
+   "2262": "ExplorerQt יפתח את התיקיות שאפליקציות אחרות מבקשות מהמערכת לפתוח. רק הקובץ %1 בחשבון שלך משתנה; ברירת המחדל של היום (%2) נשמרת כדי שתוכל לשחזר. דבר לא יוסר.\n\n„הצג בתיקייה” באפליקציות אחרות פותח את ExplorerQt כשהקובץ נבחר כאשר הבקשה מגיעה למנהל הקבצים ברירת המחדל (כך עושה שולחן העבודה Cinnamon); תוכנה שעונה לשירות הזה (org.freedesktop.FileManager1) בעצמה ממשיכה לפעול כמו היום."
+  },
+  "hi": {
+   "2262": "ExplorerQt वे फ़ोल्डर खोलेगा जिन्हें अन्य ऐप सिस्टम से खोलने को कहते हैं। केवल आपके खाते की फ़ाइल %1 बदलती है; आज का डिफ़ॉल्ट (%2) सहेजा जाता है ताकि आप उसे वापस कर सकें। कुछ भी अनइंस्टॉल नहीं होता।\n\nअन्य ऐप में “फ़ोल्डर में दिखाएँ” ExplorerQt को फ़ाइल चुनी हुई के साथ खोलता है जब अनुरोध डिफ़ॉल्ट फ़ाइल प्रबंधक तक पहुँचता है (Cinnamon डेस्कटॉप ऐसा करता है); जो प्रोग्राम उस सेवा (org.freedesktop.FileManager1) का उत्तर खुद देता है, वह आज की तरह चलता रहता है।"
+  },
+  "hr": {
+   "2262": "ExplorerQt će otvarati mape koje druge aplikacije traže od sustava da otvori. Mijenja se samo datoteka %1 vašeg računa; današnje zadano (%2) sprema se kako biste ga mogli vratiti. Ništa se ne deinstalira.\n\n„Prikaži u mapi” u drugim aplikacijama otvara ExplorerQt s odabranom datotekom kada zahtjev stigne do zadanog upravitelja datoteka (tako radi radna površina Cinnamon); program koji sam odgovara na tu uslugu (org.freedesktop.FileManager1) radi kao i danas."
+  },
+  "hu": {
+   "2262": "Az ExplorerQt megnyitja azokat a mappákat, amelyeket más alkalmazások kérnek a rendszertől. Csak a fiókja %1 fájlja változik; a mostani alapértelmezés (%2) el lesz mentve, hogy visszaállíthassa. Semmi sem lesz eltávolítva.\n\nA „Megjelenítés a mappában” más alkalmazásokban kijelölt fájllal nyitja meg az ExplorerQt-t, ha a kérés az alapértelmezett fájlkezelőhöz jut (a Cinnamon asztal így tesz); az a program, amely maga válaszol erre a szolgáltatásra (org.freedesktop.FileManager1), úgy működik tovább, mint ma."
+  },
+  "id": {
+   "2262": "ExplorerQt akan membuka folder yang diminta aplikasi lain kepada sistem. Hanya berkas %1 di akun Anda yang diubah; bawaan hari ini (%2) disimpan agar Anda dapat mengembalikannya. Tidak ada yang dihapus pemasangannya.\n\n“Tampilkan di folder” pada aplikasi lain membuka ExplorerQt dengan file terpilih saat permintaan sampai ke pengelola file bawaan (desktop Cinnamon melakukannya); program yang menjawab layanan itu (org.freedesktop.FileManager1) sendiri tetap berfungsi seperti hari ini."
+  },
+  "ie": {
+   "2262": "ExplorerQt will open the folders that other applications ask the system to open. It changes only the file %1, in your account; today's default (%2) is kept so you can revert. Nothing is uninstalled.\n\n\"Show in folder\" in other applications opens ExplorerQt with the file selected when the request reaches the default file manager (the Cinnamon desktop does this); a program that answers that service (org.freedesktop.FileManager1) on its own keeps working as it does today."
+  },
+  "is": {
+   "2262": "ExplorerQt opnar möppur sem önnur forrit biðja kerfið að opna. Aðeins skráin %1 á notandanum þínum breytist; núverandi sjálfgefið (%2) er vistað svo þú getir afturkallað. Engu er eytt úr uppsetningu.\n\n„Sýna í möppu“ í öðrum forritum opnar ExplorerQt með skrána valda þegar beiðnin berst sjálfgefna skráastjóranum (Cinnamon-skjáborðið gerir það); forrit sem svarar sjálft þeirri þjónustu (org.freedesktop.FileManager1) virkar áfram eins og í dag."
+  },
+  "it": {
+   "2262": "ExplorerQt aprirà le cartelle che le altre applicazioni chiedono al sistema di aprire. Cambia solo il file %1, del tuo account; il predefinito di oggi (%2) viene conservato per poterlo ripristinare. Nulla viene disinstallato.\n\n«Mostra nella cartella» in altre applicazioni apre ExplorerQt con il file selezionato quando la richiesta arriva al gestore di file predefinito (il desktop Cinnamon fa così); un programma che risponde da sé a quel servizio (org.freedesktop.FileManager1) continua a funzionare come oggi."
+  },
+  "ja": {
+   "2262": "ExplorerQt は、ほかのアプリがシステムに開くよう求めたフォルダーを開きます。変更されるのはアカウントのファイル %1 だけで、現在の既定 (%2) は元に戻せるよう保存されます。何もアンインストールされません。\n\nほかのアプリの「フォルダーで表示」は、要求が既定のファイル マネージャーに届く場合 (Cinnamon デスクトップはこの方式です)、ファイルを選択した状態で ExplorerQt を開きます。そのサービス (org.freedesktop.FileManager1) に自分で応答するプログラムは、今までどおり動作します。"
+  },
+  "ka": {
+   "2262": "ExplorerQt გახსნის საქაღალდეებს, რომელთა გახსნასაც სხვა აპლიკაციები სისტემას სთხოვენ. იცვლება მხოლოდ თქვენი ანგარიშის ფაილი %1; დღევანდელი ნაგულისხმევი (%2) ინახება, რომ დააბრუნოთ. არაფერი წაიშლება.\n\nსხვა აპლიკაციებში „საქაღალდეში ჩვენება“ ხსნის ExplorerQt-ს მონიშნული ფაილით, როცა მოთხოვნა ნაგულისხმევ ფაილმენეჯერს მიაღწევს (Cinnamon-ის სამუშაო მაგიდა ასე აკეთებს); პროგრამა, რომელიც ამ სერვისს (org.freedesktop.FileManager1) თავად პასუხობს, ისევ ისე მუშაობს, როგორც დღეს."
+  },
+  "kab": {
+   "2262": "ExplorerQt will open the folders that other applications ask the system to open. It changes only the file %1, in your account; today's default (%2) is kept so you can revert. Nothing is uninstalled.\n\n\"Show in folder\" in other applications opens ExplorerQt with the file selected when the request reaches the default file manager (the Cinnamon desktop does this); a program that answers that service (org.freedesktop.FileManager1) on its own keeps working as it does today."
+  },
+  "kk": {
+   "2262": "ExplorerQt басқа қолданбалар жүйеден ашуды сұрайтын қалталарды ашады. Тек тіркелгіңіздегі %1 файлы өзгереді; бүгінгі әдепкі (%2) қайтара алуыңыз үшін сақталады. Ешнәрсе жойылмайды.\n\nБасқа қолданбалардағы «Қалтада көрсету» сұраныс әдепкі файл менеджеріне жеткенде ExplorerQt-ті файл таңдалған күйде ашады (Cinnamon жұмыс үстелі солай істейді); ол қызметке (org.freedesktop.FileManager1) өзі жауап беретін бағдарлама бүгінгідей жұмыс істей береді."
+  },
+  "ko": {
+   "2262": "ExplorerQt가 다른 앱이 시스템에 열도록 요청한 폴더를 엽니다. 내 계정의 파일 %1만 변경되며, 현재 기본값(%2)은 되돌릴 수 있도록 저장됩니다. 아무것도 제거되지 않습니다.\n\n다른 앱의 ‘폴더에서 보기’는 요청이 기본 파일 관리자에 전달되면 파일이 선택된 상태로 ExplorerQt를 엽니다(Cinnamon 데스크톱이 이렇게 합니다). 그 서비스(org.freedesktop.FileManager1)에 직접 응답하는 프로그램은 지금처럼 계속 동작합니다."
+  },
+  "lg": {
+   "2262": "ExplorerQt will open the folders that other applications ask the system to open. It changes only the file %1, in your account; today's default (%2) is kept so you can revert. Nothing is uninstalled.\n\n\"Show in folder\" in other applications opens ExplorerQt with the file selected when the request reaches the default file manager (the Cinnamon desktop does this); a program that answers that service (org.freedesktop.FileManager1) on its own keeps working as it does today."
+  },
+  "lt": {
+   "2262": "ExplorerQt atidarys aplankus, kuriuos kitos programos prašo sistemos atidaryti. Keičiamas tik jūsų paskyros failas %1; šiandienė numatytoji (%2) išsaugoma, kad galėtumėte ją grąžinti. Niekas nešalinama.\n\n„Rodyti aplanke“ kitose programose atveria ExplorerQt su pažymėtu failu, kai užklausa pasiekia numatytąją failų tvarkyklę (taip daro Cinnamon darbalaukis); programa, kuri pati atsako į šią tarnybą (org.freedesktop.FileManager1), veikia kaip šiandien."
+  },
+  "lv": {
+   "2262": "ExplorerQt atvērs mapes, ko citas lietotnes lūdz sistēmai atvērt. Tiek mainīts tikai jūsu konta fails %1; šodienas noklusējums (%2) tiek saglabāts, lai to varētu atjaunot. Nekas netiek atinstalēts.\n\n“Rādīt mapē” citās lietotnēs atver ExplorerQt ar atlasītu failu, kad pieprasījums nonāk līdz noklusējuma failu pārvaldniekam (tā dara Cinnamon darbvirsma); programma, kas pati atbild uz šo pakalpojumu (org.freedesktop.FileManager1), darbojas kā šodien."
+  },
+  "nb_NO": {
+   "2262": "ExplorerQt åpner mappene andre apper ber systemet åpne. Bare filen %1 på kontoen din endres; dagens standard (%2) lagres slik at du kan tilbakestille. Ingenting avinstalleres.\n\n«Vis i mappe» i andre apper åpner ExplorerQt med filen merket når forespørselen kommer til standard filbehandler (det gjør Cinnamon-skrivebordet); et program som selv svarer på den tjenesten (org.freedesktop.FileManager1), fungerer som i dag."
+  },
+  "nl": {
+   "2262": "ExplorerQt opent de mappen die andere toepassingen het systeem laten openen. Alleen het bestand %1 van uw account wordt gewijzigd; de huidige standaard (%2) wordt bewaard zodat u kunt terugzetten. Er wordt niets verwijderd.\n\n‘Weergeven in map’ in andere toepassingen opent ExplorerQt met het bestand geselecteerd wanneer het verzoek bij de standaardbestandsbeheerder aankomt (de Cinnamon-desktop doet dat); een programma dat die service (org.freedesktop.FileManager1) zelf beantwoordt, blijft werken zoals nu."
+  },
+  "oc": {
+   "2262": "ExplorerQt dobrirà los dossièrs qu’autras aplicacions demandan al sistèma de dobrir. Sol lo fichièr %1 de vòstre compte es modificat ; la valor per defaut d’uèi (%2) es gardada per que pòscatz la restablir. Res es pas desinstallat.\n\n« Afichar dins lo dossièr » dins d’autras aplicacions dobrís ExplorerQt amb lo fichièr seleccionat quand la demanda arriba al gestionari de fichièrs per defaut (lo burèu Cinnamon fa aital) ; un programa que respond el meteis a aqueste servici (org.freedesktop.FileManager1) contunha de foncionar coma uèi."
+  },
+  "pl": {
+   "2262": "ExplorerQt będzie otwierać foldery, które inne aplikacje każą otworzyć systemowi. Zmienia tylko plik %1 na Twoim koncie; dzisiejsze ustawienie (%2) jest zapamiętane, aby można je przywrócić. Nic nie jest odinstalowywane.\n\n„Pokaż w folderze” w innych aplikacjach otwiera ExplorerQt z zaznaczonym plikiem, gdy żądanie trafia do domyślnego menedżera plików (tak robi pulpit Cinnamon); program, który sam obsługuje tę usługę (org.freedesktop.FileManager1), działa jak dotąd."
+  },
+  "pt": {
+   "2262": "O ExplorerQt vai abrir as pastas que outras aplicações pedirem ao sistema. Só altera o ficheiro %1, da sua conta; a predefinição de hoje (%2) fica guardada para a poder reverter. Nada é desinstalado.\n\n«Mostrar na pasta» noutras aplicações abre o ExplorerQt com o ficheiro selecionado quando o pedido chega ao gestor de ficheiros predefinido (o ambiente de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje."
+  },
+  "ro": {
+   "2262": "ExplorerQt va deschide dosarele pe care alte aplicații cer sistemului să le deschidă. Se modifică doar fișierul %1 din contul dvs.; valoarea implicită de azi (%2) este păstrată pentru a o putea reveni. Nu se dezinstalează nimic.\n\n„Afișează în dosar” din alte aplicații deschide ExplorerQt cu fișierul selectat când cererea ajunge la managerul de fișiere implicit (așa face desktopul Cinnamon); un program care răspunde singur acestui serviciu (org.freedesktop.FileManager1) funcționează ca astăzi."
+  },
+  "ru": {
+   "2262": "ExplorerQt будет открывать папки, которые другие приложения просят открыть у системы. Меняется только файл %1 вашей учётной записи; сегодняшнее значение (%2) сохраняется, чтобы его можно было вернуть. Ничего не удаляется.\n\n«Показать в папке» в других приложениях открывает ExplorerQt с выделенным файлом, когда запрос доходит до файлового менеджера по умолчанию (так делает рабочий стол Cinnamon); программа, которая сама отвечает на эту службу (org.freedesktop.FileManager1), работает как сейчас."
+  },
+  "si": {
+   "2262": "වෙනත් යෙදුම් පද්ධතියෙන් විවෘත කරන්නැයි ඉල්ලන ෆෝල්ඩර ExplorerQt විවෘත කරයි. වෙනස් වන්නේ ඔබේ ගිණුමේ %1 ගොනුව පමණි; අදට පෙරනිමිය (%2) ආපසු හරවා ගත හැකි වන පරිදි සුරකී. කිසිවක් අස්ථාපනය නොකෙරේ.\n\nඉල්ලීම පෙරනිමි ගොනු කළමනාකරු වෙත ළඟා වූ විට වෙනත් යෙදුම්වල “ෆෝල්ඩරයේ පෙන්වන්න” ගොනුව තෝරා ඇතිව ExplorerQt විවෘත කරයි (Cinnamon ඩෙස්ක්ටොපය එසේ කරයි); එම සේවාවට (org.freedesktop.FileManager1) තනිවම පිළිතුරු දෙන වැඩසටහනක් අදට මෙන්ම දිගටම ක්‍රියා කරයි."
+  },
+  "sk_SK": {
+   "2262": "ExplorerQt bude otvárať priečinky, ktoré iné aplikácie požiadajú systém otvoriť. Mení sa len súbor %1 vášho účtu; dnešné predvolené (%2) sa uloží, aby ste ho mohli vrátiť. Nič sa neodinštaluje.\n\n„Zobraziť v priečinku“ v iných aplikáciách otvorí ExplorerQt s vybraným súborom, keď požiadavka dorazí k predvolenému správcovi súborov (tak to robí pracovné prostredie Cinnamon); program, ktorý túto službu (org.freedesktop.FileManager1) obsluhuje sám, funguje ako dnes."
+  },
+  "sl": {
+   "2262": "ExplorerQt bo odpiral mape, ki jih druge aplikacije prosijo sistem, naj odpre. Spremeni se samo datoteka %1 vašega računa; današnje privzeto (%2) se shrani, da ga lahko vrnete. Nič se ne odstrani.\n\n»Pokaži v mapi« v drugih aplikacijah odpre ExplorerQt z izbrano datoteko, ko zahteva pride do privzetega upravitelja datotek (tako dela namizje Cinnamon); program, ki sam odgovarja na to storitev (org.freedesktop.FileManager1), deluje kot danes."
+  },
+  "sv": {
+   "2262": "ExplorerQt öppnar de mappar som andra program ber systemet öppna. Bara filen %1 på ditt konto ändras; dagens standard (%2) sparas så att du kan återställa. Inget avinstalleras.\n\n”Visa i mapp” i andra program öppnar ExplorerQt med filen markerad när begäran når standardfilhanteraren (så gör skrivbordet Cinnamon); ett program som själv svarar på den tjänsten (org.freedesktop.FileManager1) fungerar som idag."
+  },
+  "tr": {
+   "2262": "ExplorerQt, diğer uygulamaların sistemden açmasını istediği klasörleri açar. Yalnızca hesabınızdaki %1 dosyası değişir; bugünkü varsayılan (%2) geri alabilmeniz için saklanır. Hiçbir şey kaldırılmaz.\n\nDiğer uygulamalardaki “Klasörde göster”, istek varsayılan dosya yöneticisine ulaştığında ExplorerQt'u dosya seçili olarak açar (Cinnamon masaüstü böyle yapar); bu hizmete (org.freedesktop.FileManager1) kendisi yanıt veren bir program bugünkü gibi çalışmaya devam eder."
+  },
+  "ug": {
+   "2262": "ExplorerQt باشقا ئەپلەر سىستېمىدىن ئېچىشنى تەلەپ قىلغان ھۆججەت قىسقۇچلارنى ئاچىدۇ. پەقەت ھېساباتىڭىزدىكى %1 ھۆججىتى ئۆزگىرىدۇ؛ بۈگۈنكى كۆڭۈلدىكى (%2) ئەسلىگە كەلتۈرەلەيدىغان قىلىپ ساقلىنىدۇ. ھېچنېمە ئۆچۈرۈلمەيدۇ.\n\nباشقا ئەپلەردىكى «ھۆججەت قىسقۇچتا كۆرسىتىش» ئىلتىماس كۆڭۈلدىكى ھۆججەت باشقۇرغۇچقا يەتكەندە ExplorerQt نى ھۆججەت تاللانغان ھالەتتە ئاچىدۇ (Cinnamon ئۈستەليۈزى شۇنداق قىلىدۇ)؛ بۇ مۇلازىمەتكە (org.freedesktop.FileManager1) ئۆزى جاۋاب بېرىدىغان پروگرامما بۈگۈنكىدەكلا ئىشلەيدۇ."
+  },
+  "uk": {
+   "2262": "ExplorerQt відкриватиме теки, які інші програми просять відкрити в системи. Змінюється лише файл %1 вашого облікового запису; сьогоднішнє значення (%2) зберігається, щоб його можна було повернути. Нічого не видаляється.\n\n«Показати в теці» в інших програмах відкриває ExplorerQt із вибраним файлом, коли запит доходить до типового менеджера файлів (так робить стільниця Cinnamon); програма, яка сама відповідає на цю службу (org.freedesktop.FileManager1), працює як зараз."
+  },
+  "vi": {
+   "2262": "ExplorerQt sẽ mở các thư mục mà ứng dụng khác yêu cầu hệ thống mở. Chỉ tệp %1 trong tài khoản của bạn bị đổi; mặc định hôm nay (%2) được lưu để bạn hoàn nguyên. Không có gì bị gỡ cài đặt.\n\n“Hiện trong thư mục” ở các ứng dụng khác mở ExplorerQt với tệp được chọn khi yêu cầu đến trình quản lý tệp mặc định (màn hình nền Cinnamon làm như vậy); một chương trình tự trả lời dịch vụ đó (org.freedesktop.FileManager1) vẫn hoạt động như hôm nay."
+  },
+  "zh_CN": {
+   "2262": "ExplorerQt 将打开其他应用请求系统打开的文件夹。只会更改你账户中的文件 %1；当前默认值（%2）会被保存，以便你恢复。不会卸载任何内容。\n\n当请求到达默认文件管理器时（Cinnamon 桌面就是这样做的），其他应用中的“在文件夹中显示”会打开 ExplorerQt 并选中该文件；自行响应该服务（org.freedesktop.FileManager1）的程序仍像现在一样工作。"
+  },
+  "zh_TW": {
+   "2262": "ExplorerQt 將開啟其他應用程式要求系統開啟的資料夾。只會變更您帳戶中的檔案 %1；目前的預設值（%2）會被儲存，以便您還原。不會解除安裝任何項目。\n\n當要求送達預設檔案管理員時（Cinnamon 桌面就是這樣做的），其他應用程式中的「在資料夾中顯示」會開啟 ExplorerQt 並選取該檔案；自行回應該服務（org.freedesktop.FileManager1）的程式仍會像現在一樣運作。"
+  }
+ },
+ "meta": {
+  "ar": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "arn": {
+   "confidence": "machine",
+   "notes": "p14 show items: kept in English on purpose (as in batches 18, 20, 21, 22 and 24)"
+  },
+  "ast": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "bg": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "ca": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "cs": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "cy": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "da": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "de": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "el": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "eo": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "es": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "es_VE": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "et": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "eu": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "fi": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "fil": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "fr": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "ga": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "gl": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "he": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "hi": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "hr": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "hu": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "id": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "ie": {
+   "confidence": "machine",
+   "notes": "p14 show items: kept in English on purpose (as in batches 18, 20, 21, 22 and 24)"
+  },
+  "is": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "it": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "ja": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "ka": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "kab": {
+   "confidence": "machine",
+   "notes": "p14 show items: kept in English on purpose (as in batches 18, 20, 21, 22 and 24)"
+  },
+  "kk": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "ko": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "lg": {
+   "confidence": "machine",
+   "notes": "p14 show items: kept in English on purpose (as in batches 18, 20, 21, 22 and 24)"
+  },
+  "lt": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "lv": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "nb_NO": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "nl": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "oc": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "pl": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "pt": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "ro": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "ru": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "si": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "sk_SK": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "sl": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "sv": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "tr": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "ug": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "uk": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "vi": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "zh_CN": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  },
+  "zh_TW": {
+   "confidence": "machine",
+   "notes": "p14 show items (1): the reworded 'Set as default' confirmation of the default file manager box; first paragraph = this language's batch-12 text, second paragraph machine-translated from the English catalogue text"
+  }
+ }
+}

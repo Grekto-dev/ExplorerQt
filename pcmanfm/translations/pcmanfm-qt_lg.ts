@@ -3860,10 +3860,6 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
         <translation>Erinnya</translation>
     </message>
     <message>
-        <source>Data de criação</source>
-        <translation>Olunaku lwe kyakolebwako</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Olunaku lwe kyakyusibwako</translation>
     </message>

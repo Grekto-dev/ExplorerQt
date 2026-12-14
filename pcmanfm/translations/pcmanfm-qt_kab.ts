@@ -4953,10 +4953,6 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Tazrawt tazzigzawt</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Tuzzma n yibitten</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Isem</translation>
     </message>
@@ -4965,20 +4961,8 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Anaw n uferdis</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Abrid n ukaram</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Azemz n tmerna</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Azemz n usnifel</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Azemz n unekcum</translation>
     </message>
     <message>
         <source>Tamanho</source>

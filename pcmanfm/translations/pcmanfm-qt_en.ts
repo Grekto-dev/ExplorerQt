@@ -6618,11 +6618,6 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <translation>Vertical resolution</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Profundidade de bits</source>
-        <translation>Bit depth</translation>
-    </message>
-    <message>
         <location line="+2"/>
         <location line="+8"/>
         <source>Nome</source>
@@ -6635,25 +6630,9 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <translation>Item type</translation>
     </message>
     <message>
-        <location line="-7"/>
-        <location line="+7"/>
-        <source>Caminho da pasta</source>
-        <translation>Folder path</translation>
-    </message>
-    <message>
-        <location line="-6"/>
-        <source>Data de criação</source>
-        <translation>Date created</translation>
-    </message>
-    <message>
         <location line="+1"/>
         <source>Data de modificação</source>
         <translation>Date modified</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Último acesso</source>
-        <translation>Date accessed</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -10552,14 +10531,6 @@ Do you want to replace it?</translation>
     <message>
         <source>Definir o ExplorerQt como gerenciador de arquivos padrão?</source>
         <translation>Set ExplorerQt as the default file manager?</translation>
-    </message>
-    <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt will open the folders that other applications ask the system to open. It changes only the file %1, in your account; today's default (%2) is kept so you can revert. Nothing is uninstalled.
-
-&quot;Show in folder&quot; in some applications uses another system service (org.freedesktop.FileManager1), which ExplorerQt does not offer yet: that keeps working as it does today.</translation>
     </message>
     <message>
         <source>Definir como padrão</source>

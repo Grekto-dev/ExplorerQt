@@ -7244,10 +7244,6 @@ Nebus pakeista elementų: %1 iš %2 (%3)</translation>
         <translation>Vertikalioji skyra</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Bitų gylis</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Pavadinimas</translation>
     </message>
@@ -7256,20 +7252,8 @@ Nebus pakeista elementų: %1 iš %2 (%3)</translation>
         <translation>Elemento tipas</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Aplanko kelias</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Sukūrimo data</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Keitimo data</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Prieigos data</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9330,20 +9314,20 @@ Ar norite jį pakeisti?</translation>
         <translation>Ši ExplorerQt kopija neįdiegta kaip programa: sistema neturi nuorodos %1 (arba ji nurodo neegzistuojančią programą). Įdiekite ExplorerQt ir atidarykite iš ten.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt atidarys aplankus, kuriuos kitos programos prašo sistemos atidaryti. Keičiamas tik jūsų paskyros failas %1; šiandienė numatytoji (%2) išsaugoma, kad galėtumėte ją grąžinti. Niekas nešalinama.
-
-„Rodyti aplanke“ kai kuriose programose naudoja kitą sistemos tarnybą (org.freedesktop.FileManager1), kurios ExplorerQt dar nesiūlo: tai veikia kaip šiandien.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>Nepavyko įrašyti į %1: failas ar jo aplankas nepriima pakeitimų. Niekas nepakeista.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Nepavyko perskaityti ar įrašyti ankstesnės numatytosios įrašo (%1). Niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt atidarys aplankus, kuriuos kitos programos prašo sistemos atidaryti. Keičiamas tik jūsų paskyros failas %1; šiandienė numatytoji (%2) išsaugoma, kad galėtumėte ją grąžinti. Niekas nešalinama.
+
+„Rodyti aplanke“ kitose programose atveria ExplorerQt su pažymėtu failu, kai užklausa pasiekia numatytąją failų tvarkyklę (taip daro Cinnamon darbalaukis); programa, kuri pati atsako į šią tarnybą (org.freedesktop.FileManager1), veikia kaip šiandien.</translation>
     </message>
 </context>
 <context>

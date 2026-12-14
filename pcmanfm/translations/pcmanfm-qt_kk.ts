@@ -7239,10 +7239,6 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Тік ажыратымдылық</translation>
     </message>
     <message>
-        <source>Profundidade de bits</source>
-        <translation>Бит тереңдігі</translation>
-    </message>
-    <message>
         <source>Nome</source>
         <translation>Аты</translation>
     </message>
@@ -7251,20 +7247,8 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <translation>Элемент түрі</translation>
     </message>
     <message>
-        <source>Caminho da pasta</source>
-        <translation>Қалта жолы</translation>
-    </message>
-    <message>
-        <source>Data de criação</source>
-        <translation>Жасалған күні</translation>
-    </message>
-    <message>
         <source>Data de modificação</source>
         <translation>Өзгертілген күні</translation>
-    </message>
-    <message>
-        <source>Último acesso</source>
-        <translation>Қатынау күні</translation>
     </message>
     <message>
         <source>Tamanho</source>
@@ -9325,20 +9309,20 @@ Deseja substituí-lo?</source>
         <translation>ExplorerQt-тің бұл көшірмесі қолданба ретінде орнатылмаған: жүйеде %1 іске қосқышы жоқ (немесе ол жоқ бағдарламаны көрсетеді). ExplorerQt-ті орнатып, сол жерден ашыңыз.</translation>
     </message>
     <message>
-        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
-
-&quot;Mostrar na pasta&quot; em alguns aplicativos usa outro serviço do sistema (org.freedesktop.FileManager1), que o ExplorerQt ainda não oferece: esse continua como hoje.</source>
-        <translation>ExplorerQt басқа қолданбалар жүйеден ашуды сұрайтын қалталарды ашады. Тек тіркелгіңіздегі %1 файлы өзгереді; бүгінгі әдепкі (%2) қайтара алуыңыз үшін сақталады. Ешнәрсе жойылмайды.
-
-Кейбір қолданбалардағы «Қалтада көрсету» басқа жүйелік қызметті (org.freedesktop.FileManager1) пайдаланады, оны ExplorerQt әлі ұсынбайды: ол бүгінгідей жұмыс істей береді.</translation>
-    </message>
-    <message>
         <source>Não foi possível gravar em %1: o arquivo ou a pasta não aceita mudanças. Nada foi alterado.</source>
         <translation>%1 ішіне жазу мүмкін болмады: файл немесе оның қалтасы өзгерістерді қабылдамайды. Ешнәрсе өзгертілмеді.</translation>
     </message>
     <message>
         <source>Não foi possível ler ou gravar o registro do padrão anterior (%1). Nada foi alterado.</source>
         <translation>Алдыңғы әдепкінің жазбасын (%1) оқу не жазу мүмкін болмады. Ешнәрсе өзгертілмеді.</translation>
+    </message>
+    <message>
+        <source>O ExplorerQt passará a abrir as pastas que outros aplicativos pedirem ao sistema. Muda só o arquivo %1, da sua conta; o padrão de hoje (%2) fica guardado para reverter. Nada é desinstalado.
+
+&quot;Mostrar na pasta&quot; de outros aplicativos abre o ExplorerQt com o arquivo selecionado quando o pedido chega ao gerenciador padrão (a área de trabalho Cinnamon faz assim); um programa que atende esse serviço (org.freedesktop.FileManager1) por conta própria continua como hoje.</source>
+        <translation>ExplorerQt басқа қолданбалар жүйеден ашуды сұрайтын қалталарды ашады. Тек тіркелгіңіздегі %1 файлы өзгереді; бүгінгі әдепкі (%2) қайтара алуыңыз үшін сақталады. Ешнәрсе жойылмайды.
+
+Басқа қолданбалардағы «Қалтада көрсету» сұраныс әдепкі файл менеджеріне жеткенде ExplorerQt-ті файл таңдалған күйде ашады (Cinnamon жұмыс үстелі солай істейді); ол қызметке (org.freedesktop.FileManager1) өзі жауап беретін бағдарлама бүгінгідей жұмыс істей береді.</translation>
     </message>
 </context>
 <context>
