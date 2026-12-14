@@ -7278,6 +7278,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>Дозволи для %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Походження</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Камера</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Додаткові відомості про фото</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Мультимедіа</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Аудіо</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Відео</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Вміст</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Люди</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Категорії</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Підзаголовок</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Автори</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Дата зйомки</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Назва програми</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Дата отримання</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Авторське право</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Ідентифікатор зображення</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Глибина кольору</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Стиснення</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Одиниця роздільної здатності</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Подання кольору</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Стиснуті біти/піксель</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Виробник камери</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Модель камери</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Діафрагма</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Витримка</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>Чутливість ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Компенсація експозиції</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Фокусна відстань</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Макс. діафрагма</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Режим вимірювання</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Відстань до об'єкта</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Режим спалаху</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Енергія спалаху</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>Фокусна відстань для 35 мм</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Виробник об'єктива</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Модель об'єктива</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Виробник спалаху</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Модель спалаху</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Серійний номер камери</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Контрастність</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Яскравість</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Джерело світла</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Програма експозиції</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Насиченість</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Різкість</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Баланс білого</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Фотометрична інтерпретація</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Цифрове масштабування</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>Версія EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Широта</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Довгота</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Висота</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Тип</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Шлях до папки</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Дата створення</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Стан доступності</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Доступність</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Автономний стан</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Спільний доступ</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Комп'ютер</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Виконавці</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Виконавець альбому</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Альбом</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Рік</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Дата випуску</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>№</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Жанр</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Тривалість</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Швидкість потоку</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Канали</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Частота дискретизації аудіо</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Розмір вибірки аудіо</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Ширина кадру</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Висота кадру</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Швидкість передавання даних</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Загальна швидкість потоку</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Частота кадрів</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Режисери</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Продюсери</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Сценаристи</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Видавець</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Розповсюджувач вмісту</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Носій створено</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Кодувальник</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>URL-адреса автора</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>URL-адреса реклами</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Вікова категорія</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Причина вікової категорії</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Композитори</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Диригенти</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Опис групи</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Період</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Настрій</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Частина набору</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Початкова тональність</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Ударів на хвилину</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Захищено</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Частина збірки</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Компанія</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Версія файлу</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Вбудовуваність шрифту</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Торговельні марки</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Опис файлу</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Опис ліцензії</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Назва продукту</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Версія продукту</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Мова</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Оригінальне ім'я файлу</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Ким збережено</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Номер редакції</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Керівник</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Вміст створено</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Дата останнього збереження</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Загальний час редагування</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Стан вмісту</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Сторінки</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Кількість слів</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Кількість символів</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Кількість рядків</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Кількість абзаців</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Шаблон</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Слайди</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Примітки</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Кількість прихованих елементів</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Формат презентації</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(кілька значень)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 кадрів/с</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (моно)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (стерео)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Середнє</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Центрозважене</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Багатоточкове</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Шаблон вимірювання</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Часткове</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Спалах, примусово</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Без спалаху, примусово</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Спалах, авто</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Без спалаху, авто</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Спалах</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Без спалаху</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Вручну</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Звичайний</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Пріоритет діафрагми</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Пріоритет витримки</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Низька</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Висока</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Без стиснення</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 с</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>крок %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Авто</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Не відкалібровано</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 пікселів</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Встановлюваний</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Редагований</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Перегляд і друк</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Обмежений</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (цей комп'ютер)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Точкове</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

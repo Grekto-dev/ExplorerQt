@@ -7268,6 +7268,642 @@ Elemente care nu vor fi modificate: %1 din %2 (%3)</translation>
         <source>Permissões para %1</source>
         <translation>Permisiuni pentru %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Origine</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Aparat foto</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Fotografie complexă</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Conținut</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Persoane</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Categorii</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Subtitlu</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Autori</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Data fotografierii</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Nume program</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Data achiziției</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Drepturi de autor</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>ID imagine</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Adâncime de biți</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Comprimare</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Unitate de rezoluție</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Reprezentare culori</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Biți/pixel comprimați</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Producător aparat foto</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Model aparat foto</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Diafragmă</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Timp de expunere</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>Sensibilitate ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Compensare expunere</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Distanță focală</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Diafragmă maximă</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Mod de măsurare</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Distanță față de subiect</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Mod bliț</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Energie bliț</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>Distanță focală 35 mm</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Producător obiectiv</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Model obiectiv</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Producător bliț</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Model bliț</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Număr de serie aparat foto</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Contrast</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Luminozitate</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Sursă de lumină</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Program de expunere</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Saturație</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Claritate</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Balans de alb</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Interpretare fotometrică</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Zoom digital</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>Versiune EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Latitudine</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Longitudine</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Altitudine</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Cale folder</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Data creării</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Stare disponibilitate</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Disponibilitate</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Stare offline</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Partajat cu</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Computer</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Artiști participanți</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Artist album</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Album</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>An</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Data lansării</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Nr.</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Gen</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Durată</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Rată de biți</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Canale</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Rată de eșantionare audio</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Dimensiune eșantion audio</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Lățime cadru</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Înălțime cadru</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Rată de date</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Rată de biți totală</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Rată de cadre</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Regizori</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Producători</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Scenariști</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Distribuitor conținut</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Media creat</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Codificat de</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>URL autor</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>URL promoțional</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Clasificare parentală</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Motiv clasificare parentală</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Compozitori</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Dirijori</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Descriere grup</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Perioadă</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Atmosferă</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Parte din set</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Tonalitate inițială</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Bătăi pe minut</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Protejat</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Parte dintr-o compilație</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Companie</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Versiune fișier</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Încorporare font</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Mărci comerciale</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Descriere fișier</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Descriere licență</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Nume produs</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Versiune produs</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Limbă</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Nume fișier original</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Ultima salvare de către</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Număr revizie</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Manager</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Conținut creat</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Data ultimei salvări</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Timp total de editare</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Stare conținut</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Pagini</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Număr de cuvinte</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Număr de caractere</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Număr de linii</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Număr de paragrafe</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Șablon</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Diapozitive</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Note</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Număr de elemente ascunse</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Format prezentare</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(valori multiple)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 cadre/secundă</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (stereo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Medie</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Medie ponderată central</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Multipunct</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Model</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Parțial</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Bliț, obligatoriu</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Fără bliț, obligatoriu</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Bliț, automat</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Fără bliț, automat</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Bliț</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Fără bliț</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manual</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Prioritate diafragmă</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Prioritate obturator</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Scăzută</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Ridicată</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Necomprimat</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 sec.</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>pas %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Automat</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Necalibrat</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 pixeli</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Instalabil</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Editabil</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Previzualizare/Imprimare</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Restricționat</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (acest PC)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Spot</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

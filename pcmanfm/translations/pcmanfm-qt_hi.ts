@@ -7269,6 +7269,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>%1 के लिए अनुमतियाँ</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>मूल</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>कैमरा</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>उन्नत फ़ोटो</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>मीडिया</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>ऑडियो</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>वीडियो</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>सामग्री</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>लोग</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>श्रेणियाँ</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>उपशीर्षक</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>लेखक</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>लेने की तिथि</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>प्रोग्राम नाम</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>प्राप्ति की तिथि</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>कॉपीराइट</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>छवि ID</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>बिट गहराई</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>संपीड़न</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>रिज़ॉल्यूशन इकाई</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>रंग प्रस्तुति</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>संपीड़ित बिट/पिक्सेल</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>कैमरा निर्माता</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>कैमरा मॉडल</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>F-स्टॉप</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>एक्सपोज़र समय</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO गति</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>एक्सपोज़र बायस</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>फ़ोकल लंबाई</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>अधिकतम एपर्चर</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>मीटरिंग मोड</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>विषय की दूरी</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>फ़्लैश मोड</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>फ़्लैश ऊर्जा</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35mm फ़ोकल लंबाई</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>लेंस निर्माता</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>लेंस मॉडल</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>फ़्लैश निर्माता</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>फ़्लैश मॉडल</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>कैमरा सीरियल नंबर</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>कंट्रास्ट</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>चमक</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>प्रकाश स्रोत</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>एक्सपोज़र प्रोग्राम</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>संतृप्ति</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>तीक्ष्णता</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>श्वेत संतुलन</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>फ़ोटोमेट्रिक व्याख्या</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>डिजिटल ज़ूम</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF संस्करण</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>अक्षांश</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>देशांतर</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>ऊँचाई</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>प्रकार</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>फ़ोल्डर पथ</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>बनाने की तिथि</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>उपलब्धता स्थिति</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>उपलब्धता</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>ऑफ़लाइन स्थिति</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>इनके साथ साझा</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>कंप्यूटर</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>योगदान देने वाले कलाकार</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>एल्बम कलाकार</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>एल्बम</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>वर्ष</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>रिलीज़ तिथि</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>शैली</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>अवधि</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>बिट दर</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>चैनल</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>ऑडियो नमूना दर</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>ऑडियो नमूना आकार</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>फ़्रेम चौड़ाई</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>फ़्रेम ऊँचाई</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>डेटा दर</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>कुल बिट दर</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>फ़्रेम दर</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>निर्देशक</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>निर्माता</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>लेखक (पटकथा)</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>प्रकाशक</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>सामग्री वितरक</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>मीडिया बनाया गया</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>एनकोडकर्ता</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>लेखक URL</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>प्रचार URL</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>अभिभावकीय रेटिंग</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>अभिभावकीय रेटिंग का कारण</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>संगीतकार</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>संचालक</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>समूह विवरण</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>अवधि (काल)</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>मूड</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>सेट का भाग</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>प्रारंभिक कुंजी</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>प्रति मिनट बीट</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>सुरक्षित</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>संकलन का भाग</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>कंपनी</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>फ़ाइल संस्करण</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>फ़ॉन्ट एम्बेड करने योग्यता</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>ट्रेडमार्क</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>फ़ाइल विवरण</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>लाइसेंस विवरण</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>उत्पाद नाम</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>उत्पाद संस्करण</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>भाषा</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>मूल फ़ाइल नाम</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>अंतिम बार सहेजने वाला</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>संशोधन संख्या</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>प्रबंधक</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>सामग्री बनाई गई</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>अंतिम बार सहेजा गया</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>कुल संपादन समय</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>सामग्री स्थिति</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>पृष्ठ</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>शब्द संख्या</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>वर्ण संख्या</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>पंक्ति संख्या</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>अनुच्छेद संख्या</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>टेम्पलेट</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>स्लाइड</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>नोट्स</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>छिपे आइटम की संख्या</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>प्रस्तुति स्वरूप</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(एकाधिक मान)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 फ़्रेम/सेकंड</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (मोनो)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (स्टीरियो)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>औसत</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>केंद्र-भारित औसत</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>बहु-स्पॉट</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>पैटर्न</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>आंशिक</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>फ़्लैश, अनिवार्य</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>फ़्लैश नहीं, अनिवार्य</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>फ़्लैश, स्वचालित</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>फ़्लैश नहीं, स्वचालित</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>फ़्लैश</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>फ़्लैश नहीं</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>मैन्युअल</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>सामान्य</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>एपर्चर प्राथमिकता</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>शटर प्राथमिकता</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>निम्न</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>उच्च</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>असंपीड़ित</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 सेकंड</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 चरण</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>स्वचालित</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>अकैलिब्रेटेड</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 पिक्सेल</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>इंस्टॉल करने योग्य</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>संपादन योग्य</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>पूर्वावलोकन/मुद्रण</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>प्रतिबंधित</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (यह PC)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>स्पॉट</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

@@ -7271,6 +7271,642 @@ Item memiliki status berbeda: tidak ada yang berubah sampai Anda mencentang atau
         <source>Permissões para %1</source>
         <translation>Izin untuk %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Asal</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Foto tingkat lanjut</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Konten</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Orang</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Kategori</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Subjudul</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Penulis</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Tanggal diambil</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Nama program</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Tanggal diperoleh</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Hak cipta</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>ID gambar</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Kedalaman bit</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Kompresi</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Unit resolusi</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Representasi warna</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Bit/piksel terkompresi</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Produsen kamera</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Model kamera</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>F-stop</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Waktu pencahayaan</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>Kecepatan ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Bias pencahayaan</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Panjang fokus</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Bukaan maks.</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Mode pengukuran</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Jarak subjek</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Mode lampu kilat</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Energi lampu kilat</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>Panjang fokus 35mm</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Produsen lensa</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Model lensa</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Produsen lampu kilat</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Model lampu kilat</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Nomor seri kamera</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Kontras</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Kecerahan</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Sumber cahaya</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Program pencahayaan</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Saturasi</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Ketajaman</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Keseimbangan putih</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Interpretasi fotometrik</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Zoom digital</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>Versi EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Lintang</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Bujur</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Ketinggian</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Jenis</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Jalur folder</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Tanggal dibuat</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Status ketersediaan</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Ketersediaan</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Status offline</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Dibagikan dengan</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Komputer</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Artis yang berkontribusi</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Artis album</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Album</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Tahun</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Tanggal rilis</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Genre</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Durasi</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Laju bit</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Saluran</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Laju sampel audio</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Ukuran sampel audio</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Lebar bingkai</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Tinggi bingkai</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Laju data</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Total laju bit</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Laju bingkai</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Sutradara</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Produser</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Penulis naskah</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Penerbit</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Distributor konten</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Media dibuat</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Dienkode oleh</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>URL penulis</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>URL promosi</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Peringkat orang tua</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Alasan peringkat orang tua</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Komposer</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Konduktor</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Deskripsi grup</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Periode</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Suasana hati</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Bagian dari set</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Kunci awal</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Ketukan per menit</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Dilindungi</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Bagian dari kompilasi</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Perusahaan</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Versi file</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Kemampuan penyematan font</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Merek dagang</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Deskripsi file</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Deskripsi lisensi</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Nama produk</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Versi produk</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Bahasa</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Nama file asli</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Terakhir disimpan oleh</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Nomor revisi</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Manajer</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Konten dibuat</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Tanggal terakhir disimpan</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Total waktu pengeditan</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Status konten</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Halaman</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Jumlah kata</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Jumlah karakter</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Jumlah baris</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Jumlah paragraf</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Templat</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Slide</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Catatan</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Jumlah item tersembunyi</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Format presentasi</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(beberapa nilai)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 bingkai/detik</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (stereo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Rata-rata</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Rata-rata berbobot tengah</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Multititik</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Pola</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Parsial</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Lampu kilat, wajib</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Tanpa lampu kilat, wajib</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Lampu kilat, otomatis</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Tanpa lampu kilat, otomatis</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Lampu kilat</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Tanpa lampu kilat</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manual</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Prioritas bukaan</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Prioritas rana</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Rendah</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Tinggi</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Tidak terkompresi</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 dtk.</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>langkah %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Otomatis</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Tidak dikalibrasi</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 piksel</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Dapat diinstal</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Dapat diedit</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Pratinjau/Cetak</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Terbatas</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (PC ini)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Titik</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

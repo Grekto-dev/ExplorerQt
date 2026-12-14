@@ -7278,6 +7278,642 @@ Položky mají různé stavy: nic se nezmění, dokud políčko nezaškrtnete ne
         <source>Permissões para %1</source>
         <translation>Oprávnění pro %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Původ</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Fotoaparát</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Rozšířené informace o fotografii</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Média</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Zvuk</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Obsah</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Lidé</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Kategorie</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Podtitul</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Autoři</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Datum pořízení</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Název programu</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Datum získání</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Autorská práva</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>ID obrázku</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Bitová hloubka</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Komprese</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Jednotka rozlišení</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Reprezentace barev</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Komprimované bity/pixel</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Výrobce fotoaparátu</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Model fotoaparátu</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Clona</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Doba expozice</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>Citlivost ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Kompenzace expozice</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Ohnisková vzdálenost</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Max. clona</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Režim měření</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Vzdálenost objektu</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Režim blesku</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Energie blesku</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>Ohnisková vzdálenost pro 35 mm</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Výrobce objektivu</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Model objektivu</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Výrobce blesku</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Model blesku</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Sériové číslo fotoaparátu</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Kontrast</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Jas</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Zdroj světla</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Program expozice</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Sytost</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Ostrost</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Vyvážení bílé</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Fotometrická interpretace</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Digitální zoom</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>Verze EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Zeměpisná šířka</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Zeměpisná délka</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Nadmořská výška</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Cesta ke složce</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Datum vytvoření</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Stav dostupnosti</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Dostupnost</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Stav offline</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Sdíleno s</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Počítač</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Přispívající interpreti</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Interpret alba</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Album</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Rok</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Datum vydání</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Č.</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Žánr</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Délka</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Přenosová rychlost</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Kanály</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Vzorkovací frekvence zvuku</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Velikost vzorku zvuku</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Šířka snímku</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Výška snímku</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Datová rychlost</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Celková přenosová rychlost</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Snímková frekvence</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Režiséři</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Producenti</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Scenáristé</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Vydavatel</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Distributor obsahu</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Médium vytvořeno</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Kódováno</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>Adresa URL autora</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>Adresa URL propagace</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Hodnocení obsahu</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Důvod hodnocení obsahu</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Skladatelé</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Dirigenti</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Popis skupiny</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Období</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Nálada</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Část sady</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Počáteční tónina</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Úderů za minutu</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Chráněno</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Součást kompilace</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Společnost</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Verze souboru</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Vložitelnost písma</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Ochranné známky</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Popis souboru</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Popis licence</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Název produktu</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Verze produktu</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Jazyk</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Původní název souboru</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Naposledy uložil</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Číslo revize</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Vedoucí</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Obsah vytvořen</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Naposledy uloženo</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Celková doba úprav</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Stav obsahu</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Stránky</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Počet slov</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Počet znaků</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Počet řádků</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Počet odstavců</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Šablona</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Snímky</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Poznámky</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Počet skrytých položek</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Formát prezentace</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(více hodnot)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 snímků/s</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (stereo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Průměr</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Zvýrazněný střed</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Vícebodové</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Vzorek</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Částečné</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Blesk, vynucený</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Bez blesku, vynucené</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Blesk, automatický</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Bez blesku, automatické</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Blesk</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Bez blesku</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Ruční</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normální</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Priorita clony</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Priorita závěrky</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Nízká</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Vysoká</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Nekomprimováno</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>krok %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Automatické</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Nekalibrováno</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 pixelů</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Instalovatelné</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Upravitelné</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Náhled a tisk</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Omezené</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (tento počítač)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Bodové</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

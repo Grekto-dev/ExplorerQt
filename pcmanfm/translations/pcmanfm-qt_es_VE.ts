@@ -7236,6 +7236,642 @@ Los elementos tienen estados distintos: no cambia nada hasta que active o desact
         <source>Permissões para %1</source>
         <translation>Permisos de %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Origen</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Cámara</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Fotografía avanzada</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Multimedia</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Vídeo</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Contenido</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Personas</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Categorías</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Subtítulo</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Autores</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Fecha de captura</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Nombre del programa</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Fecha de adquisición</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Copyright</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Id. de imagen</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Profundidad en bits</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Compresión</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Unidad de resolución</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Representación del color</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Bits/píxel comprimidos</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Fabricante de cámara</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Modelo de cámara</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Diafragma</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Tiempo de exposición</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>Velocidad ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Compensación de exposición</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Distancia focal</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Apertura máxima</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Modo de medición</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Distancia del objeto</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Modo de flash</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Energía del flash</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>Distancia focal de 35 mm</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Fabricante de la lente</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Modelo de la lente</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Fabricante del flash</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Modelo del flash</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Número de serie de la cámara</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Contraste</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Brillo</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Fuente de luz</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Programa de exposición</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Saturación</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Nitidez</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Balance de blancos</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Interpretación fotométrica</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Zoom digital</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>Versión de EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Latitud</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Longitud</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Altitud</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Ruta de acceso</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Fecha de creación</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Estado de disponibilidad</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Disponibilidad</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Estado sin conexión</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Compartido con</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Equipo</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Intérpretes</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Artista del álbum</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Álbum</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Año</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Fecha de lanzamiento</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>N.º</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Género</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Duración</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Velocidad de bits</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Canales</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Velocidad de muestreo de audio</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Tamaño de muestra de audio</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Ancho de fotograma</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Alto de fotograma</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Velocidad de datos</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Velocidad de bits total</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Velocidad de fotogramas</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Directores</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Productores</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Guionistas</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Distribuidor de contenido</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Medio creado</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Codificado por</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>Dirección URL del autor</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>Dirección URL de promoción</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Clasificación parental</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Motivo de la clasificación parental</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Compositores</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Directores de orquesta</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Descripción del grupo</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Período</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Estado de ánimo</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Parte del conjunto</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Clave inicial</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Pulsaciones por minuto</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Protegido</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Parte de una recopilación</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Organización</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Versión del archivo</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Incrustación de fuentes</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Marcas comerciales</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Descripción del archivo</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Descripción de la licencia</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Nombre del producto</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Versión del producto</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Idioma</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Nombre de archivo original</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Guardado por</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Número de revisión</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Administrador</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Contenido creado</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Fecha de último guardado</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Tiempo total de edición</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Estado del contenido</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Páginas</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Número de palabras</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Número de caracteres</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Número de líneas</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Número de párrafos</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Plantilla</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Diapositivas</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Notas</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Número de elementos ocultos</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Formato de presentación</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(varios valores)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 fotogramas/segundo</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (estéreo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Promedio</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Promedio ponderado en el centro</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Multipunto</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Patrón</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Parcial</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Flash, obligatorio</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Sin flash, obligatorio</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Flash, automático</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Sin flash, automático</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Flash</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Sin flash</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manual</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Prioridad de apertura</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Prioridad de obturación</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Baja</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Alta</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Sin comprimir</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 paso</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Sin calibrar</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 píxeles</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Instalable</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Editable</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Vista previa/Imprimir</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Restringida</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (este equipo)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Puntual</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

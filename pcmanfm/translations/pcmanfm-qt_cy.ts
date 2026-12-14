@@ -7248,6 +7248,642 @@ Ni fydd %1 o %2 eitem yn cael eu newid (%3)</translation>
         <source>Permissões para %1</source>
         <translation>Caniatâd ar gyfer %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Tarddiad</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Camera</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Llun uwch</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Cyfryngau</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Sain</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Fideo</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Cynnwys</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Pobl</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Categorïau</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Isdeitl</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Awduron</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Dyddiad tynnu</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Enw'r rhaglen</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Dyddiad caffael</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Hawlfraint</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>ID y ddelwedd</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Dyfnder didau</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Cywasgu</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Uned cydraniad</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Cynrychioli lliw</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Didau/picsel cywasgedig</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Gwneuthurwr y camera</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Model y camera</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Rhif-f</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Amser dinoethi</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>Cyflymder ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Gogwydd dinoethi</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Hyd ffocal</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Agorfa fwyaf</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Modd mesur</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Pellter y gwrthrych</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Modd fflach</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Egni fflach</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>Hyd ffocal 35mm</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Gwneuthurwr y lens</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Model y lens</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Gwneuthurwr y fflach</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Model y fflach</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Rhif cyfresol y camera</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Cyferbyniad</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Disgleirdeb</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Ffynhonnell golau</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Rhaglen dinoethi</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Dirlawnder</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Eglurder</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Cydbwysedd gwyn</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Dehongliad ffotometrig</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Chwyddo digidol</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>Fersiwn EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Lledred</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Hydred</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Uchder</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Math</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Llwybr y ffolder</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Dyddiad creu</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Statws argaeledd</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Argaeledd</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Statws all-lein</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Wedi'i rannu gyda</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Cyfrifiadur</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Artistiaid cyfrannol</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Artist yr albwm</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Albwm</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Blwyddyn</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Dyddiad rhyddhau</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Rhif</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Genre</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Hyd</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Cyfradd didau</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Sianeli</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Cyfradd samplu sain</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Maint sampl sain</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Lled ffrâm</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Uchder ffrâm</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Cyfradd data</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Cyfanswm cyfradd didau</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Cyfradd fframiau</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Cyfarwyddwyr</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Cynhyrchwyr</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Ysgrifenwyr</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Cyhoeddwr</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Dosbarthwr cynnwys</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Cyfrwng wedi'i greu</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Amgodiwyd gan</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>URL yr awdur</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>URL hyrwyddo</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Sgôr rhieni</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Rheswm y sgôr rhieni</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Cyfansoddwyr</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Arweinyddion</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Disgrifiad y grŵp</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Cyfnod</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Naws</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Rhan o set</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Allwedd gychwynnol</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Curiadau y funud</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Wedi'i ddiogelu</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Rhan o gasgliad</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Cwmni</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Fersiwn y ffeil</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Mewnblannu ffont</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Nodau masnach</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Disgrifiad y ffeil</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Disgrifiad y drwydded</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Enw'r cynnyrch</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Fersiwn y cynnyrch</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Iaith</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Enw gwreiddiol y ffeil</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Cadwyd ddiwethaf gan</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Rhif adolygiad</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Rheolwr</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Cynnwys wedi'i greu</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Cadwyd ddiwethaf</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Cyfanswm amser golygu</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Statws y cynnwys</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Tudalennau</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Cyfrif geiriau</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Cyfrif nodau</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Cyfrif llinellau</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Cyfrif paragraffau</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Templed</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Sleidiau</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Nodiadau</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Cyfrif eitemau cudd</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Fformat y cyflwyniad</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(gwerthoedd lluosog)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 ffrâm/eiliad</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (stereo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Cyfartaledd</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Cyfartaledd wedi'i bwysoli i'r canol</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Aml-bwynt</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Patrwm</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Rhannol</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Fflach, gorfodol</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Dim fflach, gorfodol</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Fflach, awtomatig</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Dim fflach, awtomatig</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Fflach</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Dim fflach</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Â llaw</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Arferol</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Blaenoriaeth agorfa</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Blaenoriaeth caead</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Isel</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Uchel</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Heb ei gywasgu</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 eiliad</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>cam %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Awtomatig</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Heb ei raddnodi</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 picsel</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Gellir ei osod</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Gellir ei olygu</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Rhagolwg/Argraffu</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Cyfyngedig</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (y cyfrifiadur hwn)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Pwynt</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

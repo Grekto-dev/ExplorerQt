@@ -7271,6 +7271,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>%1 için izinler</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Kaynak</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Gelişmiş fotoğraf</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Medya</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Ses</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>İçerik</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Kişiler</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Kategoriler</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Alt başlık</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Yazarlar</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Çekim tarihi</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Program adı</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Alınma tarihi</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Telif hakkı</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Görüntü kimliği</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Bit derinliği</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Sıkıştırma</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Çözünürlük birimi</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Renk gösterimi</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Sıkıştırılmış bit/piksel</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Kamera üreticisi</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Kamera modeli</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>F-durağı</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Pozlama süresi</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO hızı</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Pozlama telafisi</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Odak uzaklığı</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>En büyük diyafram</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Ölçüm modu</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Konu uzaklığı</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Flaş modu</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Flaş enerjisi</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35 mm odak uzaklığı</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Lens üreticisi</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Lens modeli</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Flaş üreticisi</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Flaş modeli</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Kamera seri numarası</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Karşıtlık</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Parlaklık</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Işık kaynağı</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Pozlama programı</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Doygunluk</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Keskinlik</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Beyaz dengesi</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Fotometrik yorumlama</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Dijital yakınlaştırma</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF sürümü</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Enlem</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Boylam</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Yükseklik</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tür</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Klasör yolu</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Oluşturma tarihi</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Kullanılabilirlik durumu</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Kullanılabilirlik</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Çevrimdışı durumu</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Paylaşılan</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Bilgisayar</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Katkıda bulunan sanatçılar</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Albüm sanatçısı</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Albüm</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Yıl</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Yayın tarihi</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Tarz</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Uzunluk</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Bit hızı</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Kanallar</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Ses örnekleme hızı</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Ses örneği boyutu</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Kare genişliği</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Kare yüksekliği</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Veri hızı</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Toplam bit hızı</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Kare hızı</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Yönetmenler</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Yapımcılar</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Yazarlar (senaryo)</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Yayımcı</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>İçerik dağıtıcısı</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Medya oluşturma</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Kodlayan</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>Yazar URL'si</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>Tanıtım URL'si</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Ebeveyn derecelendirmesi</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Ebeveyn derecelendirmesi nedeni</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Besteciler</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Şefler</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Grup açıklaması</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Dönem</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Ruh hali</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Setin parçası</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Başlangıç tonu</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Dakikadaki vuruş</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Korumalı</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Derlemenin parçası</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Şirket</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Dosya sürümü</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Yazı tipi katıştırılabilirliği</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Ticari markalar</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Dosya açıklaması</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Lisans açıklaması</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Ürün adı</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Ürün sürümü</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Dil</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Özgün dosya adı</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Son kaydeden</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Düzeltme numarası</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Yönetici</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>İçerik oluşturma</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Son kaydetme tarihi</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Toplam düzenleme süresi</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>İçerik durumu</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Sayfalar</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Sözcük sayısı</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Karakter sayısı</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Satır sayısı</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Paragraf sayısı</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Şablon</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Slaytlar</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Notlar</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Gizli öğe sayısı</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Sunu biçimi</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(birden çok değer)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 kare/saniye</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (stereo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Ortalama</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Merkez ağırlıklı ortalama</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Çok noktalı</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Desen</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Kısmi</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Flaş, zorunlu</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Flaş yok, zorunlu</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Flaş, otomatik</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Flaş yok, otomatik</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Flaş</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Flaş yok</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>El ile</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Diyafram önceliği</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Deklanşör önceliği</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Düşük</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Yüksek</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Sıkıştırılmamış</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 sn.</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 adım</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Otomatik</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Kalibre edilmemiş</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 piksel</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Yüklenebilir</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Düzenlenebilir</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Önizleme/Yazdırma</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Kısıtlı</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (bu bilgisayar)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Nokta</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

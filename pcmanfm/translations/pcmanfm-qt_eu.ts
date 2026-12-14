@@ -7245,6 +7245,642 @@ Elementuek egoera desberdinak dituzte: ez da ezer aldatzen hautatu edo hautapena
         <source>Permissões para %1</source>
         <translation>%1 elementuaren baimenak</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Jatorria</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Argazki aurreratua</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Multimedia</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Audioa</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Bideoa</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Edukia</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Pertsonak</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Kategoriak</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Azpititulua</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Egileak</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Atera zen data</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Programaren izena</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Eskuratze-data</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Copyright</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Irudiaren IDa</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Bit-sakonera</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Konpresioa</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Bereizmen-unitatea</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Kolore-irudikapena</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Bit/pixel konprimituak</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Kameraren fabrikatzailea</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Kameraren modeloa</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>F-zenbakia</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Esposizio-denbora</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO abiadura</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Esposizio-zuzenketa</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Foku-distantzia</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Gehienezko irekidura</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Neurketa modua</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Gaiaren distantzia</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Flash modua</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Flasharen energia</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35 mm-ko foku-distantzia</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Lentearen fabrikatzailea</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Lentearen modeloa</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Flasharen fabrikatzailea</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Flasharen modeloa</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Kameraren serie-zenbakia</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Kontrastea</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Distira</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Argi-iturria</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Esposizio-programa</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Saturazioa</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Zorroztasuna</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Zuri-balantzea</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Interpretazio fotometrikoa</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Zoom digitala</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF bertsioa</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Latitudea</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Longitudea</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Altitudea</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Mota</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Karpetaren bide-izena</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Sortze-data</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Erabilgarritasun-egoera</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Erabilgarritasuna</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Lineaz kanpoko egoera</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Honekin partekatua</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Ordenagailua</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Parte hartzen duten artistak</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Albumaren artista</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Albuma</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Urtea</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Argitaratze-data</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Zk.</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Generoa</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Iraupena</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Bit-tasa</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Kanalak</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Audioaren laginketa-tasa</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Audio-laginaren tamaina</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Fotogramaren zabalera</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Fotogramaren altuera</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Datu-tasa</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Bit-tasa osoa</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Fotograma-tasa</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Zuzendariak</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Ekoizleak</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Gidoilariak</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Argitaratzailea</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Edukiaren banatzailea</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Euskarria sortua</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Kodetzailea</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>Egilearen URLa</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>Sustapen-URLa</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Gurasoen sailkapena</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Gurasoen sailkapenaren arrazoia</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Konpositoreak</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Zuzendariak (orkestra)</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Taldearen deskribapena</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Garaia</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Aldartea</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Multzoaren zatia</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Hasierako tonua</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Taupadak minutuko</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Babestua</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Bilduma baten zatia</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Enpresa</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Fitxategiaren bertsioa</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Letra-tipoaren txertagarritasuna</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Marka erregistratuak</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Fitxategiaren deskribapena</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Lizentziaren deskribapena</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Produktuaren izena</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Produktuaren bertsioa</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Hizkuntza</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Jatorrizko fitxategi-izena</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Azkenekoz gorde zuena</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Berrikuspen-zenbakia</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Arduraduna</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Edukia sortua</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Azkenekoz gordea</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Edizio-denbora osoa</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Edukiaren egoera</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Orriak</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Hitz kopurua</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Karaktere kopurua</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Lerro kopurua</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Paragrafo kopurua</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Txantiloia</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Diapositibak</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Oharrak</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Ezkutuko elementuen kopurua</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Aurkezpenaren formatua</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(hainbat balio)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 fotograma/segundo</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (estereo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Batez bestekoa</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Erdian haztatutako batez bestekoa</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Puntu anitzekoa</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Eredua</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Partziala</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Flasha, derrigorrezkoa</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Flashik gabe, derrigorrezkoa</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Flasha, automatikoa</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Flashik gabe, automatikoa</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Flasha</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Flashik gabe</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Eskuzkoa</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normala</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Irekidura-lehentasuna</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Obturadore-lehentasuna</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Baxua</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Altua</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Konprimitu gabea</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 urrats</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Automatikoa</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Kalibratu gabea</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 pixel</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Instalagarria</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Editagarria</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Aurrebista/Inprimatu</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Mugatua</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (ordenagailu hau)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Puntuala</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

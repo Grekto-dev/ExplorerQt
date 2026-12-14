@@ -7278,6 +7278,642 @@ Neće se promijeniti stavki: %1 od %2 (%3)</translation>
         <source>Permissões para %1</source>
         <translation>Dopuštenja za %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Podrijetlo</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Fotoaparat</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Napredno o fotografiji</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Mediji</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Zvuk</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Videozapis</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Sadržaj</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Osobe</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Kategorije</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Podnaslov</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Autori</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Datum snimanja</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Naziv programa</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Datum pribavljanja</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Autorska prava</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>ID slike</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Dubina boja</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Sažimanje</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Jedinica razlučivosti</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Prikaz boja</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Sažeti bitovi/piksel</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Proizvođač fotoaparata</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Model fotoaparata</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Otvor blende</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Vrijeme ekspozicije</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO osjetljivost</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Kompenzacija ekspozicije</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Žarišna duljina</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Maks. otvor blende</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Način mjerenja</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Udaljenost objekta</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Način bljeskalice</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Energija bljeskalice</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>Žarišna duljina za 35 mm</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Proizvođač objektiva</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Model objektiva</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Proizvođač bljeskalice</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Model bljeskalice</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Serijski broj fotoaparata</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Kontrast</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Svjetlina</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Izvor svjetla</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Program ekspozicije</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Zasićenost</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Oštrina</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Ravnoteža bijele</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Fotometrijska interpretacija</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Digitalno zumiranje</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>Verzija EXIF-a</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Zemljopisna širina</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Zemljopisna dužina</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Nadmorska visina</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Vrsta</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Put mape</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Datum stvaranja</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Status dostupnosti</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Dostupnost</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Izvanmrežni status</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Zajednički s</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Računalo</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Izvođači</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Izvođač albuma</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Album</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Godina</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Datum izdavanja</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Br.</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Žanr</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Trajanje</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Brzina prijenosa</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Kanali</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Brzina uzorkovanja zvuka</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Veličina uzorka zvuka</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Širina okvira</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Visina okvira</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Brzina podataka</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Ukupna brzina prijenosa</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Broj sličica u sekundi</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Redatelji</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Producenti</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Scenaristi</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Izdavač</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Distributer sadržaja</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Medij stvoren</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Kodirao</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>URL autora</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>URL promocije</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Roditeljska ocjena</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Razlog roditeljske ocjene</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Skladatelji</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Dirigenti</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Opis grupe</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Razdoblje</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Raspoloženje</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Dio kompleta</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Početni tonalitet</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Otkucaja u minuti</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Zaštićeno</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Dio kompilacije</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Tvrtka</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Verzija datoteke</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Ugradivost fonta</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Zaštitni znakovi</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Opis datoteke</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Opis licence</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Naziv proizvoda</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Verzija proizvoda</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Jezik</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Izvorni naziv datoteke</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Zadnji spremio</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Broj revizije</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Voditelj</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Sadržaj stvoren</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Zadnje spremljeno</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Ukupno vrijeme uređivanja</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Status sadržaja</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Stranice</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Broj riječi</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Broj znakova</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Broj redaka</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Broj odlomaka</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Predložak</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Slajdovi</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Bilješke</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Broj skrivenih stavki</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Oblik prezentacije</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(više vrijednosti)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 sličica/s</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (stereo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Prosjek</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Prosjek s naglaskom na središte</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Višetočkasto</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Uzorak</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Djelomično</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Bljeskalica, obavezno</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Bez bljeskalice, obavezno</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Bljeskalica, automatski</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Bez bljeskalice, automatski</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Bljeskalica</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Bez bljeskalice</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Ručno</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Uobičajeno</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Prioritet otvora blende</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Prioritet zatvarača</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Niska</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Visoka</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Nesažeto</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>korak %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Automatski</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Nekalibrirano</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 piksela</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Može se instalirati</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Može se uređivati</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Pretpregled/ispis</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Ograničeno</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (ovo računalo)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Točkasto</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

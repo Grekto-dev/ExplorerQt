@@ -7259,6 +7259,642 @@ Netiks mainīti vienumi: %1 no %2 (%3)</translation>
         <source>Permissões para %1</source>
         <translation>Atļaujas priekš %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Izcelsme</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Papildinformācija par fotoattēlu</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Multivide</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Saturs</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Personas</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Kategorijas</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Apakšvirsraksts</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Autori</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Uzņemšanas datums</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Programmas nosaukums</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Iegūšanas datums</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Autortiesības</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Attēla ID</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Bitu dziļums</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Saspiešana</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Izšķirtspējas vienība</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Krāsu attēlojums</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Saspiestie biti/pikselis</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Kameras ražotājs</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Kameras modelis</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Diafragma</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Ekspozīcijas laiks</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO jutība</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Ekspozīcijas korekcija</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Fokusa attālums</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Maks. diafragma</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Mērīšanas režīms</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Attālums līdz objektam</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Zibspuldzes režīms</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Zibspuldzes enerģija</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35 mm fokusa attālums</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Objektīva ražotājs</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Objektīva modelis</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Zibspuldzes ražotājs</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Zibspuldzes modelis</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Kameras sērijas numurs</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Kontrasts</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Spilgtums</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Gaismas avots</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Ekspozīcijas programma</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Piesātinājums</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Asums</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Baltā balanss</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Fotometriskā interpretācija</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Digitālā tālummaiņa</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF versija</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Platums</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Garums</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Augstums</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tips</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Mapes ceļš</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Izveides datums</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Pieejamības statuss</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Pieejamība</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Bezsaistes statuss</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Koplietots ar</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Dators</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Līdzdarbojošies izpildītāji</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Albuma izpildītājs</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Albums</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Gads</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Izdošanas datums</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Nr.</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Žanrs</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Ilgums</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Bitu pārraides ātrums</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Kanāli</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Audio iztveršanas frekvence</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Audio iztveršanas lielums</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Kadra platums</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Kadra augstums</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Datu pārraides ātrums</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Kopējais bitu pārraides ātrums</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Kadru nomaiņas ātrums</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Režisori</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Producenti</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Scenāristi</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Izdevējs</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Satura izplatītājs</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Multivide izveidota</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Kodētājs</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>Autora URL</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>Reklāmas URL</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Vecuma ierobežojums</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Vecuma ierobežojuma iemesls</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Komponisti</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Diriģenti</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Grupas apraksts</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Periods</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Noskaņojums</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Komplekta daļa</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Sākuma tonalitāte</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Sitieni minūtē</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Aizsargāts</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Kompilācijas daļa</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Uzņēmums</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Faila versija</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Fonta iegultība</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Preču zīmes</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Faila apraksts</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Licences apraksts</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Produkta nosaukums</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Produkta versija</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Valoda</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Sākotnējais faila nosaukums</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Pēdējo reizi saglabāja</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Pārskatījuma numurs</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Vadītājs</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Saturs izveidots</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Pēdējoreiz saglabāts</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Kopējais rediģēšanas laiks</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Satura statuss</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Lapas</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Vārdu skaits</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Rakstzīmju skaits</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Rindu skaits</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Rindkopu skaits</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Veidne</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Slaidi</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Piezīmes</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Paslēpto vienumu skaits</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Prezentācijas formāts</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(vairākas vērtības)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 kadri/sekundē</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (stereo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Vidējais</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Centrā svērtais vidējais</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Vairākpunktu</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Paraugs</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Daļējs</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Zibspuldze, obligāti</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Bez zibspuldzes, obligāti</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Zibspuldze, automātiski</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Bez zibspuldzes, automātiski</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Zibspuldze</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Bez zibspuldzes</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manuāli</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Parasts</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Diafragmas prioritāte</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Slēdža prioritāte</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Zems</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Augsts</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Nesaspiests</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>solis %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Automātiski</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Nekalibrēts</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 pikseļi</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Instalējams</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Rediģējams</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Priekšskatījums/drukāšana</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Ierobežots</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (šis dators)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Punktveida</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

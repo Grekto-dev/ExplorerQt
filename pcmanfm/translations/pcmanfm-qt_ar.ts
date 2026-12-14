@@ -7286,6 +7286,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>أذونات %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>الأصل</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>الكاميرا</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>صورة متقدمة</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>الوسائط</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>الصوت</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>الفيديو</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>المحتوى</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>الأشخاص</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>الفئات</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>العنوان الفرعي</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>المؤلفون</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>تاريخ الالتقاط</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>اسم البرنامج</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>تاريخ الحصول</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>حقوق النشر</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>معرّف الصورة</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>عمق البت</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>الضغط</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>وحدة الدقة</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>تمثيل الألوان</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>بت/بكسل مضغوط</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>الشركة المصنعة للكاميرا</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>طراز الكاميرا</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>فتحة العدسة F</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>مدة التعريض</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>سرعة ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>انحياز التعريض</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>البعد البؤري</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>أقصى فتحة</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>وضع القياس</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>بُعد الهدف</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>وضع الفلاش</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>طاقة الفلاش</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>البعد البؤري 35 مم</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>الشركة المصنعة للعدسة</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>طراز العدسة</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>الشركة المصنعة للفلاش</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>طراز الفلاش</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>الرقم التسلسلي للكاميرا</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>التباين</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>السطوع</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>مصدر الضوء</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>برنامج التعريض</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>التشبع</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>الحدة</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>توازن اللون الأبيض</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>التفسير الضوئي</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>التكبير الرقمي</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>إصدار EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>خط العرض</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>خط الطول</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>الارتفاع</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>النوع</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>مسار المجلد</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>تاريخ الإنشاء</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>حالة التوفر</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>التوفر</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>حالة عدم الاتصال</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>مشترك مع</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>الكمبيوتر</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>الفنانون المشاركون</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>فنان الألبوم</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>الألبوم</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>السنة</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>تاريخ الإصدار</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>النوع الموسيقي</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>المدة</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>معدل البت</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>القنوات</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>معدل عينة الصوت</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>حجم عينة الصوت</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>عرض الإطار</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>ارتفاع الإطار</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>معدل البيانات</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>معدل البت الإجمالي</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>معدل الإطارات</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>المخرجون</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>المنتجون</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>الكتّاب</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>الناشر</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>موزع المحتوى</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>تاريخ إنشاء الوسائط</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>الترميز بواسطة</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>عنوان URL للمؤلف</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>عنوان URL الترويجي</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>تصنيف الرقابة الأبوية</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>سبب تصنيف الرقابة الأبوية</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>الملحنون</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>قادة الأوركسترا</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>وصف المجموعة</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>الحقبة</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>الحالة المزاجية</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>جزء من مجموعة</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>المفتاح الأولي</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>نبضات في الدقيقة</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>محمي</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>جزء من مجموعة مختارة</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>الشركة</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>إصدار الملف</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>قابلية تضمين الخط</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>العلامات التجارية</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>وصف الملف</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>وصف الترخيص</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>اسم المنتج</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>إصدار المنتج</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>اللغة</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>اسم الملف الأصلي</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>آخر حفظ بواسطة</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>رقم المراجعة</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>المدير</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>تاريخ إنشاء المحتوى</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>تاريخ آخر حفظ</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>إجمالي وقت التحرير</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>حالة المحتوى</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>الصفحات</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>عدد الكلمات</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>عدد الأحرف</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>عدد الأسطر</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>عدد الفقرات</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>القالب</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>الشرائح</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>الملاحظات</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>عدد العناصر المخفية</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>تنسيق العرض التقديمي</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(قيم متعددة)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 إطار/ثانية</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (أحادي)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (استريو)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>متوسط</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>متوسط مرجّح للمركز</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>متعدد النقاط</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>نمط</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>جزئي</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>فلاش، إلزامي</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>بدون فلاش، إلزامي</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>فلاش، تلقائي</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>بدون فلاش، تلقائي</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>فلاش</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>بدون فلاش</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>يدوي</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>عادي</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>أولوية الفتحة</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>أولوية الغالق</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>منخفض</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>مرتفع</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>غير مضغوط</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 ث</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>خطوة %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>غير معايَر</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 بكسل</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>قابل للتثبيت</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>قابل للتحرير</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>معاينة/طباعة</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>مقيّد</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (هذا الكمبيوتر)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>نقطي</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

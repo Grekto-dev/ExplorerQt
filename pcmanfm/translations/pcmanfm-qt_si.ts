@@ -7258,6 +7258,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>%1 සඳහා අවසර</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>මූලාරම්භය</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>කැමරාව</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>උසස් ඡායාරූපය</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>මාධ්‍ය</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>ශ්‍රව්‍ය</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>වීඩියෝ</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>අන්තර්ගතය</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>පුද්ගලයින්</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>ප්‍රවර්ග</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>උපසිරැසිය</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>කතුවරුන්</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>ගත් දිනය</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>වැඩසටහනේ නම</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>ලබාගත් දිනය</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>ප්‍රකාශන හිමිකම</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>රූප ID</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>බිට් ගැඹුර</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>සම්පීඩනය</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>විභේදන ඒකකය</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>වර්ණ නිරූපණය</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>සම්පීඩිත බිට්/පික්සල</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>කැමරා නිෂ්පාදකයා</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>කැමරා මාදිලිය</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>F-නැවතුම</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>නිරාවරණ කාලය</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO වේගය</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>නිරාවරණ නැඹුරුව</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>නාභීය දුර</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>උපරිම විවරය</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>මිනුම් ප්‍රකාරය</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>විෂයට ඇති දුර</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>ෆ්ලෑෂ් ප්‍රකාරය</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>ෆ්ලෑෂ් ශක්තිය</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35mm නාභීය දුර</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>කාච නිෂ්පාදකයා</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>කාච මාදිලිය</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>ෆ්ලෑෂ් නිෂ්පාදකයා</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>ෆ්ලෑෂ් මාදිලිය</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>කැමරා අනුක්‍රමික අංකය</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>වෙනස</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>දීප්තිය</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>ආලෝක ප්‍රභවය</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>නිරාවරණ වැඩසටහන</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>සන්තෘප්තිය</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>තියුණුබව</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>සුදු සමතුලිතතාවය</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>ප්‍රකාශමිතික අර්ථකථනය</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>ඩිජිටල් විශාලනය</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF අනුවාදය</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>අක්ෂාංශය</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>දේශාංශය</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>උන්නතාංශය</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>වර්ගය</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>ෆෝල්ඩර මාර්ගය</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>සෑදූ දිනය</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>ලබා ගැනීමේ තත්ත්වය</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>ලබා ගැනීමේ හැකියාව</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>නොබැඳි තත්ත්වය</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>සමඟ බෙදාගත්</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>පරිගණකය</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>දායක වූ කලාකරුවන්</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>ඇල්බම කලාකරු</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>ඇල්බමය</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>වර්ෂය</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>නිකුත් කළ දිනය</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>ප්‍රභේදය</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>දිග</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>බිට් අනුපාතය</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>නාලිකා</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>ශ්‍රව්‍ය නියැදි අනුපාතය</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>ශ්‍රව්‍ය නියැදි ප්‍රමාණය</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>රාමු පළල</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>රාමු උස</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>දත්ත අනුපාතය</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>මුළු බිට් අනුපාතය</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>රාමු අනුපාතය</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>අධ්‍යක්ෂවරුන්</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>නිෂ්පාදකයින්</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>ලේඛකයින්</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>ප්‍රකාශක</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>අන්තර්ගත බෙදාහරින්නා</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>මාධ්‍ය සාදන ලදී</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>කේතනය කළේ</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>කතුවරයාගේ URL</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>ප්‍රවර්ධන URL</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>දෙමාපිය ශ්‍රේණිගත කිරීම</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>දෙමාපිය ශ්‍රේණිගත කිරීමේ හේතුව</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>සංගීත නිර්මාපකයින්</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>වාද්‍ය වෘන්ද නායකයින්</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>සමූහ විස්තරය</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>කාල පරිච්ඡේදය</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>මනෝභාවය</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>කට්ටලයේ කොටස</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>ආරම්භක යතුර</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>මිනිත්තුවකට ස්පන්දන</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>ආරක්ෂිත</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>සම්පාදනයක කොටස</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>සමාගම</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>ගොනු අනුවාදය</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>අකුරු කාවැද්දීමේ හැකියාව</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>වෙළඳ ලකුණු</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>ගොනු විස්තරය</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>බලපත්‍ර විස්තරය</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>නිෂ්පාදන නාමය</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>නිෂ්පාදන අනුවාදය</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>භාෂාව</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>මුල් ගොනු නාමය</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>අවසන් වරට සුරැකුවේ</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>සංශෝධන අංකය</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>කළමනාකරු</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>අන්තර්ගතය සාදන ලදී</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>අවසන් වරට සුරැකූ දිනය</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>මුළු සංස්කරණ කාලය</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>අන්තර්ගත තත්ත්වය</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>පිටු</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>වචන ගණන</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>අක්ෂර ගණන</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>පේළි ගණන</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>ඡේද ගණන</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>අච්චුව</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>විනිවිදක</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>සටහන්</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>සැඟවුණු අයිතම ගණන</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>ඉදිරිපත් කිරීමේ ආකෘතිය</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(බහු අගයන්)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 රාමු/තත්පර</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (මොනෝ)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (ස්ටීරියෝ)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>සාමාන්‍යය</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>මධ්‍ය බර තැබූ සාමාන්‍යය</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>බහු ලක්ෂ්‍ය</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>රටාව</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>අර්ධ</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>ෆ්ලෑෂ්, අනිවාර්ය</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>ෆ්ලෑෂ් නැත, අනිවාර්ය</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>ෆ්ලෑෂ්, ස්වයංක්‍රීය</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>ෆ්ලෑෂ් නැත, ස්වයංක්‍රීය</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>ෆ්ලෑෂ්</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>ෆ්ලෑෂ් නැත</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>හස්තීය</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>සාමාන්‍ය</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>විවර ප්‍රමුඛතාව</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>ෂටර ප්‍රමුඛතාව</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>අඩු</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>ඉහළ</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>සම්පීඩනය නොකළ</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>තත්පර %1</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>පියවර %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>ස්වයංක්‍රීය</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>ක්‍රමාංකනය නොකළ</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>පික්සල %1</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>ස්ථාපනය කළ හැකි</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>සංස්කරණය කළ හැකි</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>පෙරදසුන/මුද්‍රණය</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>සීමිත</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (මෙම පරිගණකය)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>ලක්ෂ්‍ය</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

@@ -7232,6 +7232,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>%1 نىڭ ئىجازىتى</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>مەنبە</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>كامېرا</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>ئالىي سۈرەت</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>ۋاسىتە</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>ئۈن</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>سىن</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>مەزمۇن</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>كىشىلەر</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>تۈرلەر</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>تارماق ماۋزۇ</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>ئاپتورلار</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>تارتىلغان ۋاقىت</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>پروگرامما ئاتى</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>ئېرىشكەن ۋاقىت</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>نەشر ھوقۇقى</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>سۈرەت كىملىكى</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>بىت چوڭقۇرلۇقى</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>پرېسلاش</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>ئېنىقلىق بىرلىكى</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>رەڭ ئىپادىسى</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>پرېسلانغان بىت/پىكسېل</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>كامېرا ياسىغۇچى</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>كامېرا تىپى</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>دىئافراگما</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>يورۇتۇش ۋاقتى</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO سۈرئىتى</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>يورۇتۇش تۈزىتىشى</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>فوكۇس ئارىلىقى</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>ئەڭ چوڭ دىئافراگما</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>ئۆلچەش ھالىتى</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>نىشان ئارىلىقى</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>چاقماق ھالىتى</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>چاقماق ئېنېرگىيىسى</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35mm فوكۇس ئارىلىقى</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>لىنزا ياسىغۇچى</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>لىنزا تىپى</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>چاقماق ياسىغۇچى</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>چاقماق تىپى</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>كامېرا تەرتىپ نومۇرى</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>سېلىشتۇرما</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>يورۇقلۇق</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>نۇر مەنبەسى</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>يورۇتۇش پروگراممىسى</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>تويۇنۇش</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>ئۆتكۈرلۈك</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>ئاق تەڭپۇڭلۇق</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>فوتومېتىرىيە چۈشەندۈرۈشى</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>رەقەملىك چوڭايتىش</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF نەشرى</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>كەڭلىك</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>ئۇزۇنلۇق</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>ئېگىزلىك</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>تىپ</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>قىسقۇچ يولى</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>قۇرۇلغان ۋاقىت</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>ئىشلىتىشچانلىق ھالىتى</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>ئىشلىتىشچانلىق</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>توردىن ئۈزۈك ھالەت</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>ھەمبەھىرلەنگەن</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>كومپيۇتېر</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>قاتناشقان سەنئەتكارلار</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>پىلاستىنكا سەنئەتكارى</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>پىلاستىنكا</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>يىل</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>تارقىتىلغان ۋاقىت</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>ئۇسلۇب</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>ئۇزۇنلۇقى</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>بىت نىسبىتى</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>قاناللار</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>ئۈن ئەۋرىشكە نىسبىتى</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>ئۈن ئەۋرىشكە چوڭلۇقى</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>كاندۇك كەڭلىكى</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>كاندۇك ئېگىزلىكى</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>سانلىق مەلۇمات نىسبىتى</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>ئومۇمىي بىت نىسبىتى</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>كاندۇك نىسبىتى</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>رېژىسسورلار</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>ئىشلىگۈچىلەر</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>يازغۇچىلار</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>نەشر قىلغۇچى</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>مەزمۇن تارقاتقۇچى</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>ۋاسىتە قۇرۇلغان</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>كودلىغان</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>ئاپتور URL</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>تەشۋىقات URL</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>ئاتا-ئانا دەرىجىسى</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>ئاتا-ئانا دەرىجىسى سەۋەبى</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>كومپوزىتورلار</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>دىرىژورلار</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>گۇرۇپپا چۈشەندۈرۈشى</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>دەۋر</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>كەيپىيات</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>توپلامنىڭ بىر قىسمى</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>دەسلەپكى ئاچقۇچ</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>مىنۇتتىكى رېتىم</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>قوغدالغان</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>توپلامنىڭ قىسمى</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>شىركەت</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>ھۆججەت نەشرى</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>خەت نۇسخىسى قىستۇرۇشچانلىقى</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>سودا ماركىلىرى</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>ھۆججەت چۈشەندۈرۈشى</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>ئىجازەت چۈشەندۈرۈشى</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>مەھسۇلات ئاتى</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>مەھسۇلات نەشرى</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>تىل</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>ئەسلى ھۆججەت ئاتى</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>ئاخىرقى قېتىم ساقلىغۇچى</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>تۈزىتىش نومۇرى</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>باشقۇرغۇچى</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>مەزمۇن قۇرۇلغان</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>ئاخىرقى ساقلانغان ۋاقىت</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>ئومۇمىي تەھرىرلەش ۋاقتى</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>مەزمۇن ھالىتى</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>بەتلەر</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>سۆز سانى</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>ھەرپ سانى</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>قۇر سانى</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>ئابزاس سانى</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>قېلىپ</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>تام تەسۋىرلەر</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>ئىزاھلار</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>يوشۇرۇن تۈر سانى</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>كۆرسەتمە پىچىمى</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(كۆپ قىممەت)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 كاندۇك/سېكۇنت</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (مونو)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (ستېرېئو)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>ئوتتۇرىچە</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>مەركەزگە ئېغىرلىق بېرىلگەن ئوتتۇرىچە</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>كۆپ نۇقتىلىق</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>ئەندىزە</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>قىسمەن</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>چاقماق، مەجبۇرىي</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>چاقماقسىز، مەجبۇرىي</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>چاقماق، ئاپتوماتىك</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>چاقماقسىز، ئاپتوماتىك</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>چاقماق</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>چاقماقسىز</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>قولدا</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>نورمال</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>دىئافراگما ئالدىنلىقى</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>ئېتىكلىك ئالدىنلىقى</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>تۆۋەن</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>يۇقىرى</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>پرېسلانمىغان</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 سېكۇنت</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>قەدەم %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>ئاپتوماتىك</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>تەڭشەلمىگەن</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 پىكسېل</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>ئورناتقىلى بولىدۇ</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>تەھرىرلىگىلى بولىدۇ</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>ئالدىن كۆزىتىش/بېسىش</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>چەكلەنگەن</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (بۇ كومپيۇتېر)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>نۇقتىلىق</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

@@ -7271,6 +7271,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>%1 的權限</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>來源</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>相機</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>進階相片</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>媒體</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>音訊</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>視訊</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>內容</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>人物</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>類別</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>副標題</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>作者</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>拍攝日期</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>程式名稱</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>取得日期</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>著作權</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>影像識別碼</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>位元深度</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>壓縮</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>解析度單位</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>色彩表示法</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>壓縮位元/像素</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>相機製造商</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>相機型號</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>光圈值</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>曝光時間</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO 感光度</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>曝光補償</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>焦距</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>最大光圈</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>測光模式</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>主體距離</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>閃光燈模式</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>閃光燈能量</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35mm 焦距</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>鏡頭製造商</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>鏡頭型號</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>閃光燈製造商</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>閃光燈型號</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>相機序號</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>對比</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>亮度</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>光源</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>曝光程式</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>飽和度</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>銳利度</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>白平衡</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>測光解譯</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>數位變焦</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF 版本</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>緯度</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>經度</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>高度</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>類型</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>資料夾路徑</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>建立日期</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>可用性狀態</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>可用性</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>離線狀態</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>共用對象</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>電腦</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>參與演出者</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>專輯演出者</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>專輯</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>發行日期</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>類型 (音樂)</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>長度</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>位元速率</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>聲道</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>音訊取樣率</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>音訊取樣大小</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>畫面寬度</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>畫面高度</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>資料速率</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>總位元速率</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>畫面播放速率</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>導演</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>製作人</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>編劇</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>發行者</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>內容散發者</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>媒體建立日期</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>編碼者</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>作者 URL</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>促銷 URL</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>分級</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>分級原因</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>作曲者</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>指揮</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>群組描述</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>時期</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>情緒</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>組合的一部分</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>起始調</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>每分鐘拍數</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>受保護</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>合輯的一部分</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>檔案版本</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>字型可內嵌性</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>商標</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>檔案描述</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>授權描述</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>產品名稱</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>產品版本</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>語言</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>原始檔名</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>上次儲存者</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>修訂編號</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>經理</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>內容建立日期</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>上次儲存日期</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>編輯時間總計</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>內容狀態</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>頁數</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>字數</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>字元數</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>行數</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>段落數</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>範本</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>投影片</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>備忘稿</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>隱藏項目數</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>簡報格式</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(多個值)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 畫面/秒</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (單聲道)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (立體聲)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>平均</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>中央加權平均</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>多點</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>局部</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>閃光燈，強制</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>無閃光燈，強制</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>閃光燈，自動</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>無閃光燈，自動</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>閃光燈</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>無閃光燈</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>手動</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>一般</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>光圈優先</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>快門優先</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>未壓縮</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 階</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>未校正</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 像素</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>可安裝</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>可編輯</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>預覽/列印</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>受限</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (此電腦)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>點</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>
