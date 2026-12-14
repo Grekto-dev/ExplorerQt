@@ -74,7 +74,7 @@ Additional 1× values (pt-BR): `64,0 KB (65.536 bytes)`, `0 bytes`, `sábado, 14
 |---|---|---|
 | General (folder and file) | **implemented** | real functions, below |
 | Security | **implemented as a POSIX equivalent** | list of real Owner / Group / Others; permissions box with Read/Write/Execute (✓ in *Allow* if the bit exists, ✓ in *Deny* if absent); **Editar…** (Edit…) opens a 9-checkbox dialog, asks for confirmation and does `chmod` (never crosses a symlink); disabled if the user is neither owner nor root |
-| Details (file only) | **implemented** | groups Description / Image (images only, via `QImageReader`) / File; fields without a real source stay empty; no "Remover Propriedades…" (Remove Properties…) |
+| Details (files, one or several) | **implemented** | rows per file type as Windows 11 lists them (photo/EXIF/GPS, audio, video, documents, fonts...), values from a worker thread: see [properties-details.md](properties-details.md); no editing, no "Remove Properties…" |
 | Sharing | omitted | there is no real equivalent (SMB/NFS not managed by the app) |
 | Previous Versions | omitted | there are no accessible filesystem snapshots |
 | Digital Signatures | omitted | does not exist on Linux |
@@ -117,7 +117,7 @@ page, not of the window. That is the main pixel difference between the captures.
 * The file window is 363×498 at minimum and widens for the long date (reference 405×508 because of the 5 tabs in one row).
 * The reference's tri-state "Pasta: Somente leitura (arquivos da pasta)" (Folder: Read-only (files in the folder)) is NTFS semantics; here the label is "Somente leitura" (Read-only) and shows the folder's real bit.
 * Security: no "Avançadas…" (Advanced…), no dynamic ACL list; **chown not implemented** (only root could, out of safe scope). The Allow/Deny columns reflect absent bits as "Deny".
-* Details: dates in short format (`ShortFormat`, as Explorer uses on this tab; format **not measured** in the reference); no hairlines under the group titles; duration/audio/video: no bundled library ⇒ not shown; image reads pixels (resolution/depth) only up to 20 MB, on the UI thread.
+* Details: dates in short format (`ShortFormat`, as Explorer uses on this tab); the type rows, their order and formats are measured per type in [properties-details.md](properties-details.md); nothing is read on the UI thread (the old tab decoded images up to 20 MB there).
 * The confirmation/error `QMessageBox` inherits the dialog's light theme, but it is Qt's default style (not replicated pixel by pixel).
 * Dimensions and colors measured only for the light theme/96 dpi; at other dpi/fonts the window scales (`s`) and the text is verified by `tests/textfit` (docs/fidelity/text-fit.md), not compared with Windows.
 * No numeric pixel comparison (SSIM) was done; only measurements and a visual side-by-side comparison.
