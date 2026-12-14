@@ -7265,6 +7265,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>%1 的权限</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>照相机</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>高级照片</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>媒体</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>音频</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>视频</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>内容</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>人物</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>副标题</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>作者</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>拍摄日期</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>程序名称</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>获取日期</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>版权</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>图像 ID</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>位深度</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>压缩</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>分辨率单位</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>颜色表示</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>压缩位/像素</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>照相机制造商</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>照相机型号</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>光圈值</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>曝光时间</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO 速度</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>曝光补偿</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>焦距</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>最大光圈</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>测光模式</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>目标距离</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>闪光灯模式</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>闪光灯能量</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35mm 焦距</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>镜头制造商</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>镜头型号</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>闪光灯制造商</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>闪光灯型号</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>照相机序列号</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>对比度</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>亮度</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>光源</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>曝光程序</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>饱和度</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>清晰度</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>白平衡</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>光度解释</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>数码变焦</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF 版本</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>纬度</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>经度</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>高度</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>文件夹路径</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>创建日期</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>可用性状态</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>可用性</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>脱机状态</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>共享对象</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>计算机</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>参与创作的艺术家</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>唱片集艺术家</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>唱片集</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>发行日期</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>流派</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>长度</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>比特率</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>声道</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>音频采样频率</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>音频样本大小</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>帧宽度</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>帧高度</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>数据速率</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>总比特率</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>帧速率</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>导演</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>制片人</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>编剧</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>发行者</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>内容分发者</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>媒体创建日期</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>编码人员</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>作者 URL</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>促销 URL</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>分级</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>分级原因</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>作曲者</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>指挥</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>组描述</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>时期</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>情绪</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>集的一部分</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>初始调</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>每分钟节拍数</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>受保护</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>合集的一部分</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>公司</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>文件版本</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>字体嵌入性</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>商标</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>文件说明</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>许可证说明</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>产品名称</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>产品版本</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>语言</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>原始文件名</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>上次保存者</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>修订号</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>经理</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>内容创建时间</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>上次保存日期</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>编辑时间总计</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>内容状态</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>页数</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>字数</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>字符数</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>行数</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>段落数</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>幻灯片</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>隐藏项数</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>演示文稿格式</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(多个值)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 帧/秒</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (单声道)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (立体声)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>平均</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>中央重点平均</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>多点</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>局部</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>闪光灯，强制</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>无闪光灯，强制</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>闪光灯，自动</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>无闪光灯，自动</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>闪光灯</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>无闪光灯</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>手动</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>光圈优先</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>快门优先</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>未压缩</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 步</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>未校准</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 像素</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>可安装</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>可编辑</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>预览/打印</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>受限</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (此电脑)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>点</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

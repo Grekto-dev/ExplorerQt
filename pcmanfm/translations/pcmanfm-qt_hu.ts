@@ -7252,6 +7252,642 @@ Az elemek állapota eltérő: addig nem változik semmi, amíg be nem jelöli va
         <source>Permissões para %1</source>
         <translation>%1 engedélyei</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Eredet</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Fényképezőgép</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Speciális fényképadatok</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Média</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Hang</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Videó</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Tartalom</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Személyek</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Kategóriák</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Alcím</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Szerzők</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Felvétel dátuma</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Program neve</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Beszerzés dátuma</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Szerzői jog</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Képazonosító</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Színmélység</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Tömörítés</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Felbontás mértékegysége</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Színábrázolás</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Tömörített bit/képpont</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Fényképezőgép gyártója</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Fényképezőgép típusa</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>F-érték</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Expozíciós idő</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO-érzékenység</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Expozíciókorrekció</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Gyújtótávolság</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Max. rekesznyílás</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Fénymérési mód</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Tárgytávolság</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Vakumód</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Vakuenergia</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35 mm-es gyújtótávolság</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Objektív gyártója</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Objektív típusa</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Vaku gyártója</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Vaku típusa</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Fényképezőgép sorozatszáma</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Kontraszt</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Fényerő</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Fényforrás</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Expozíciós program</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Telítettség</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Élesség</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Fehéregyensúly</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Fotometriai értelmezés</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Digitális nagyítás</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF-verzió</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Szélesség</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Hosszúság</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Magasság</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Típus</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Mappa elérési útja</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Létrehozás dátuma</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Elérhetőség állapota</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Elérhetőség</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Offline állapot</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Megosztva a következővel</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Számítógép</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Közreműködő előadók</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Album előadója</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Album</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Év</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Megjelenés dátuma</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Sorszám</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Műfaj</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Időtartam</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Átviteli sebesség</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Csatornák</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Hang mintavételi gyakorisága</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Hangminta mérete</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Képkocka szélessége</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Képkocka magassága</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Adatsebesség</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Teljes átviteli sebesség</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Képkockasebesség</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Rendezők</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Producerek</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Írók</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Kiadó</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Tartalomterjesztő</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Adathordozó létrehozva</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Kódoló</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>Szerző URL-címe</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>Reklám URL-címe</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Korhatár-besorolás</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Korhatár-besorolás oka</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Zeneszerzők</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Karmesterek</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Csoport leírása</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Korszak</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Hangulat</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Készlet része</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Kezdő hangnem</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Ütés/perc</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Védett</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Válogatás része</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Cég</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Fájlverzió</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Betűtípus beágyazhatósága</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Védjegyek</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Fájl leírása</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Licenc leírása</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Termék neve</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Termék verziója</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Nyelv</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Eredeti fájlnév</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Utoljára mentette</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Változatszám</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Felettes</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Tartalom létrehozva</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Utolsó mentés</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Szerkesztési idő összesen</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Tartalom állapota</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Oldalak</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Szavak száma</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Karakterek száma</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Sorok száma</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Bekezdések száma</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Sablon</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Diák</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Jegyzetek</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Rejtett elemek száma</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Bemutató formátuma</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(több érték)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 képkocka/másodperc</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (monó)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (sztereó)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Átlag</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Középre súlyozott átlag</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Többpontos</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Minta</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Részleges</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Vaku, kötelező</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Nincs vaku, kötelező</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Vaku, automatikus</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Nincs vaku, automatikus</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Vaku</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Nincs vaku</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Kézi</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normál</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Rekeszelőválasztás</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Záridő-előválasztás</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Alacsony</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Magas</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Tömörítetlen</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 mp</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 lépés</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Automatikus</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Nem kalibrált</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 képpont</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Telepíthető</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Szerkeszthető</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Megtekintés/nyomtatás</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Korlátozott</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (ez a számítógép)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Szpot</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

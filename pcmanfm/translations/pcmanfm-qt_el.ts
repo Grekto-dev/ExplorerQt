@@ -7275,6 +7275,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>Δικαιώματα για %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Προέλευση</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Φωτογραφική μηχανή</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Προηγμένες ρυθμίσεις φωτογραφίας</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Πολυμέσα</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Ήχος</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Βίντεο</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Περιεχόμενο</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Άτομα</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Κατηγορίες</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Υπότιτλος</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Συντάκτες</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Ημερομηνία λήψης</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Όνομα προγράμματος</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Ημερομηνία απόκτησης</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Πνευματικά δικαιώματα</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Αναγνωριστικό εικόνας</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Βάθος bit</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Συμπίεση</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Μονάδα ανάλυσης</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Αναπαράσταση χρωμάτων</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Συμπιεσμένα bit/εικονοστοιχείο</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Κατασκευαστής φωτογραφικής μηχανής</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Μοντέλο φωτογραφικής μηχανής</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Διάφραγμα</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Χρόνος έκθεσης</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>Ταχύτητα ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Αντιστάθμιση έκθεσης</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Εστιακή απόσταση</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Μέγιστο διάφραγμα</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Λειτουργία φωτομέτρησης</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Απόσταση θέματος</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Λειτουργία φλας</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Ενέργεια φλας</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>Εστιακή απόσταση 35 mm</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Κατασκευαστής φακού</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Μοντέλο φακού</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Κατασκευαστής φλας</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Μοντέλο φλας</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Σειριακός αριθμός φωτογραφικής μηχανής</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Αντίθεση</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Φωτεινότητα</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Πηγή φωτός</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Πρόγραμμα έκθεσης</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Κορεσμός</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Ευκρίνεια</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Ισορροπία λευκού</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Φωτομετρική ερμηνεία</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Ψηφιακό ζουμ</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>Έκδοση EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Γεωγραφικό πλάτος</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Γεωγραφικό μήκος</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Υψόμετρο</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Τύπος</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Διαδρομή φακέλου</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Ημερομηνία δημιουργίας</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Κατάσταση διαθεσιμότητας</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Διαθεσιμότητα</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Κατάσταση χωρίς σύνδεση</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Κοινή χρήση με</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Υπολογιστής</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Συμμετέχοντες καλλιτέχνες</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Καλλιτέχνης άλμπουμ</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Άλμπουμ</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Έτος</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Ημερομηνία κυκλοφορίας</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Είδος</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Διάρκεια</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Ρυθμός bit</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Κανάλια</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Ρυθμός δειγματοληψίας ήχου</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Μέγεθος δείγματος ήχου</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Πλάτος καρέ</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Ύψος καρέ</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Ρυθμός δεδομένων</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Συνολικός ρυθμός bit</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Ρυθμός καρέ</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Σκηνοθέτες</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Παραγωγοί</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Σεναριογράφοι</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Εκδότης</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Διανομέας περιεχομένου</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Δημιουργία μέσου</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Κωδικοποίηση από</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>URL συντάκτη</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>URL προώθησης</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Γονική διαβάθμιση</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Αιτία γονικής διαβάθμισης</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Συνθέτες</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Μαέστροι</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Περιγραφή ομάδας</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Περίοδος</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Διάθεση</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Μέρος συνόλου</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Αρχική τονικότητα</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Χτύποι ανά λεπτό</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Προστατευμένο</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Μέρος συλλογής</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Εταιρεία</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Έκδοση αρχείου</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Δυνατότητα ενσωμάτωσης γραμματοσειράς</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Εμπορικά σήματα</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Περιγραφή αρχείου</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Περιγραφή άδειας χρήσης</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Όνομα προϊόντος</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Έκδοση προϊόντος</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Γλώσσα</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Αρχικό όνομα αρχείου</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Τελευταία αποθήκευση από</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Αριθμός αναθεώρησης</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Διευθυντής</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Δημιουργία περιεχομένου</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Τελευταία αποθήκευση</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Συνολικός χρόνος επεξεργασίας</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Κατάσταση περιεχομένου</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Σελίδες</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Αριθμός λέξεων</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Αριθμός χαρακτήρων</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Αριθμός γραμμών</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Αριθμός παραγράφων</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Πρότυπο</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Διαφάνειες</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Σημειώσεις</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Αριθμός κρυφών στοιχείων</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Μορφή παρουσίασης</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(πολλές τιμές)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 καρέ/δευτερόλεπτο</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (μονοφωνικό)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (στερεοφωνικό)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Μέσος όρος</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Σταθμισμένος στο κέντρο</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Πολλαπλών σημείων</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Μοτίβο</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Μερική</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Φλας, υποχρεωτικό</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Χωρίς φλας, υποχρεωτικό</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Φλας, αυτόματο</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Χωρίς φλας, αυτόματο</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Φλας</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Χωρίς φλας</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Μη αυτόματο</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Κανονικό</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Προτεραιότητα διαφράγματος</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Προτεραιότητα κλείστρου</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Χαμηλή</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Υψηλή</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Μη συμπιεσμένο</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 δευτ.</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>βήμα %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Αυτόματο</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Χωρίς βαθμονόμηση</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 εικονοστοιχεία</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Δυνατότητα εγκατάστασης</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Δυνατότητα επεξεργασίας</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Προεπισκόπηση/Εκτύπωση</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Περιορισμένη</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (αυτός ο υπολογιστής)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Σημειακή</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

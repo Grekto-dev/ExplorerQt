@@ -7276,6 +7276,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>הרשאות עבור %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>מקור</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>מצלמה</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>תמונה מתקדם</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>מדיה</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>שמע</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>וידאו</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>תוכן</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>אנשים</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>קטגוריות</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>כותרת משנה</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>מחברים</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>תאריך צילום</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>שם תוכנית</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>תאריך רכישה</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>זכויות יוצרים</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>מזהה תמונה</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>עומק סיביות</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>דחיסה</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>יחידת רזולוציה</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>ייצוג צבעים</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>סיביות/פיקסל דחוסות</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>יצרן המצלמה</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>דגם המצלמה</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>מפתח צמצם</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>זמן חשיפה</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>מהירות ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>הטיית חשיפה</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>אורך מוקד</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>צמצם מרבי</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>מצב מדידה</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>מרחק נושא</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>מצב מבזק</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>אנרגיית מבזק</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>אורך מוקד 35 מ&quot;מ</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>יצרן העדשה</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>דגם העדשה</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>יצרן המבזק</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>דגם המבזק</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>מספר סידורי של המצלמה</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>ניגודיות</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>בהירות</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>מקור אור</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>תוכנית חשיפה</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>רוויה</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>חדות</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>איזון לבן</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>פרשנות פוטומטרית</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>זום דיגיטלי</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>גרסת EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>קו רוחב</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>קו אורך</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>גובה</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>סוג</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>נתיב תיקיה</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>תאריך יצירה</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>מצב זמינות</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>זמינות</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>מצב לא מקוון</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>משותף עם</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>מחשב</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>אמנים משתתפים</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>אמן האלבום</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>אלבום</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>שנה</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>תאריך הפצה</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>ז'אנר</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>אורך</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>קצב סיביות</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>ערוצים</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>קצב דגימת שמע</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>גודל דגימת שמע</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>רוחב מסגרת</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>גובה מסגרת</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>קצב נתונים</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>קצב סיביות כולל</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>קצב מסגרות</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>במאים</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>מפיקים</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>כותבים</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>מפרסם</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>מפיץ תוכן</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>מדיה נוצרה</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>קודד על-ידי</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>כתובת URL של המחבר</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>כתובת URL לקידום</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>דירוג הורים</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>סיבת דירוג הורים</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>מלחינים</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>מנצחים</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>תיאור קבוצה</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>תקופה</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>מצב רוח</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>חלק מערכה</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>מפתח התחלתי</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>פעימות לדקה</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>מוגן</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>חלק מאוסף</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>חברה</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>גרסת קובץ</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>הטבעת גופן</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>סימנים מסחריים</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>תיאור קובץ</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>תיאור רישיון</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>שם מוצר</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>גרסת מוצר</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>שפה</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>שם קובץ מקורי</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>נשמר לאחרונה על-ידי</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>מספר מהדורה</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>מנהל</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>תוכן נוצר</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>נשמר לאחרונה</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>זמן עריכה כולל</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>מצב תוכן</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>עמודים</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>מספר מילים</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>מספר תווים</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>מספר שורות</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>מספר פסקאות</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>תבנית</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>שקופיות</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>הערות</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>מספר פריטים מוסתרים</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>תבנית מצגת</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(ערכים מרובים)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 מסגרות/שנייה</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (מונו)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (סטריאו)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>ממוצע</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>ממוצע משוקלל למרכז</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>רב-נקודתי</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>דפוס</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>חלקי</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>מבזק, חובה</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>ללא מבזק, חובה</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>מבזק, אוטומטי</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>ללא מבזק, אוטומטי</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>מבזק</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>ללא מבזק</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>ידני</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>רגיל</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>עדיפות צמצם</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>עדיפות תריס</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>נמוכה</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>גבוהה</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>לא דחוס</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 שנ'</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>צעד %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>אוטומטי</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>לא מכויל</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 פיקסלים</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>ניתן להתקנה</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>ניתן לעריכה</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>תצוגה מקדימה/הדפסה</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>מוגבל</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (מחשב זה)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>נקודתי</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

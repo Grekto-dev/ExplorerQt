@@ -7246,6 +7246,642 @@ Atriðin eru í mismunandi ástandi: engu er breytt fyrr en þú hakar eða teku
         <source>Permissões para %1</source>
         <translation>Heimildir fyrir %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Uppruni</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Myndavél</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Ítarleg mynd</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Miðlar</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Hljóð</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Myndskeið</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Efni</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Fólk</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Flokkar</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Undirtitill</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Höfundar</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Myndataka</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Heiti forrits</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Dagsetning öflunar</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Höfundarréttur</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Auðkenni myndar</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Bitadýpt</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Þjöppun</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Upplausnareining</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Litaframsetning</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Þjappaðir bitar/díll</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Framleiðandi myndavélar</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Gerð myndavélar</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Ljósop f</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Lýsingartími</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO-hraði</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Lýsingarleiðrétting</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Brennivídd</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Hámarksljósop</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Mælingarhamur</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Fjarlægð myndefnis</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Flasshamur</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Flassorka</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35 mm brennivídd</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Framleiðandi linsu</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Gerð linsu</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Framleiðandi flass</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Gerð flass</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Raðnúmer myndavélar</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Birtuskil</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Birtustig</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Ljósgjafi</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Lýsingarforrit</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Litmettun</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Skerpa</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Hvítjöfnun</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Ljósmælingartúlkun</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Stafrænn aðdráttur</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF-útgáfa</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Breiddargráða</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Lengdargráða</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Hæð</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tegund</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Slóð möppu</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Búið til</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Staða tiltækileika</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Tiltækileiki</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Staða ónettengingar</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Deilt með</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Tölva</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Þátttakandi flytjendur</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Flytjandi plötu</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Plata</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Ár</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Útgáfudagur</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Nr.</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Tegund tónlistar</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Lengd</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Bitahraði</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Rásir</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Söfnunartíðni hljóðs</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Sýnastærð hljóðs</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Breidd ramma</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Hæð ramma</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Gagnahraði</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Heildarbitahraði</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Rammatíðni</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Leikstjórar</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Framleiðendur</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Handritshöfundar</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Útgefandi</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Dreifingaraðili efnis</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Miðill búinn til</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Kóðað af</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>Vefslóð höfundar</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>Kynningarvefslóð</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Aldursmat</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Ástæða aldursmats</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Tónskáld</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Stjórnendur</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Lýsing hóps</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Tímabil</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Stemning</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Hluti af setti</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Upphafstóntegund</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Slög á mínútu</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Varið</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Hluti af safni</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Fyrirtæki</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Útgáfa skrár</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Innfelling leturs</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Vörumerki</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Lýsing skrár</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Lýsing leyfis</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Heiti vöru</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Útgáfa vöru</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Tungumál</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Upprunalegt skráarheiti</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Síðast vistað af</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Útgáfunúmer</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Stjórnandi</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Efni búið til</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Síðast vistað</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Heildarbreytingatími</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Staða efnis</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Síður</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Fjöldi orða</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Fjöldi stafa</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Fjöldi lína</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Fjöldi málsgreina</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Sniðmát</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Skyggnur</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Athugasemdir</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Fjöldi falinna atriða</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Snið kynningar</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(mörg gildi)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 rammar/sekúndu</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mónó)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (steríó)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Meðaltal</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Miðjuvegið meðaltal</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Fjölpunkta</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Mynstur</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Að hluta</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Flass, skylda</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Ekkert flass, skylda</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Flass, sjálfvirkt</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Ekkert flass, sjálfvirkt</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Flass</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Ekkert flass</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Handvirkt</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Venjulegt</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Ljósopsforgangur</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Lokaraforgangur</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Lágt</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Hátt</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Óþjappað</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 sek.</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 þrep</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Sjálfvirkt</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Ókvarðað</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 dílar</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Uppsetjanlegt</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Breytanlegt</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Forskoðun/prentun</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Takmarkað</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (þessi tölva)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Punktur</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

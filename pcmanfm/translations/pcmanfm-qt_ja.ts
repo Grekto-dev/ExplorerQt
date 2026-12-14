@@ -7270,6 +7270,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>%1 のアクセス許可</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>ソース</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>カメラ</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>写真の詳細</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>メディア</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>オーディオ</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>ビデオ</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>コンテンツ</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>人物</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>分類項目</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>サブタイトル</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>作成者</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>撮影日時</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>プログラム名</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>取得日時</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>著作権</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>イメージ ID</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>ビットの深さ</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>圧縮</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>解像度の単位</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>色の表現</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>圧縮ビット/ピクセル</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>カメラの製造元</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>カメラのモデル</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>F 値</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>露出時間</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO 速度</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>露出補正</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>焦点距離</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>最大絞り</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>測光モード</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>被写体との距離</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>フラッシュ モード</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>フラッシュ エネルギー</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35mm 焦点距離</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>レンズの製造元</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>レンズのモデル</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>フラッシュの製造元</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>フラッシュのモデル</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>カメラのシリアル番号</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>コントラスト</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>明るさ</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>光源</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>露出プログラム</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>彩度</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>シャープネス</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>ホワイト バランス</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>測光の解釈</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>デジタル ズーム</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF バージョン</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>緯度</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>経度</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>高度</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>種類</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>フォルダーのパス</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>作成日時</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>使用可能状態</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>使用可能</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>オフラインの状態</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>共有先</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>コンピューター</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>参加アーティスト</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>アルバムのアーティスト</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>アルバム</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>リリース日</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>ジャンル</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>長さ</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>ビット レート</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>チャンネル</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>オーディオ サンプル レート</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>オーディオ サンプル サイズ</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>フレーム幅</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>フレーム高</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>データ速度</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>総ビット レート</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>フレーム率</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>監督</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>プロデューサー</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>脚本家</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>発行元</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>コンテンツ配布元</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>メディアの作成日時</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>エンコード者</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>作成者の URL</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>プロモーションの URL</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>保護者による制限</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>保護者による制限の理由</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>作曲者</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>指揮者</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>グループの説明</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>時代</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>ムード</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>セットの一部</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>イニシャル キー</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>1 分あたりの拍数</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>保護</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>コンピレーションの一部</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>会社</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>ファイル バージョン</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>フォントの埋め込み</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>商標</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>ファイルの説明</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>ライセンスの説明</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>製品名</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>製品バージョン</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>言語</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>元のファイル名</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>前回保存者</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>改訂番号</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>上司</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>コンテンツの作成日時</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>前回保存日時</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>総編集時間</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>コンテンツの状態</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>ページ数</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>単語数</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>文字数</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>行数</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>段落数</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>テンプレート</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>スライド</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>メモ</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>非表示の項目数</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>プレゼンテーションの形式</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(複数の値)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 フレーム/秒</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (モノラル)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (ステレオ)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>平均</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>中央重点平均</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>マルチスポット</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>パターン</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>部分</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>フラッシュ、強制</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>フラッシュなし、強制</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>フラッシュ、自動</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>フラッシュなし、自動</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>フラッシュ</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>フラッシュなし</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>手動</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>標準</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>絞り優先</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>シャッター優先</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>非圧縮</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 ステップ</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>未調整</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 ピクセル</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>インストール可能</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>編集可能</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>プレビュー/印刷</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>制限付き</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (この PC)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>スポット</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

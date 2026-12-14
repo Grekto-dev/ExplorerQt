@@ -7299,6 +7299,10 @@ The items have different states: nothing changes until you check or uncheck.</tr
         <source>%1 (este computador)</source>
         <translation>%1 (this PC)</translation>
     </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Spot</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

@@ -2157,4 +2157,5 @@ add('PCManFM::ExplorerProperties', [  # p14 Details tab by file type (en-US Wind
     ("Visualizar/Imprimir", "Preview/Print"),
     ("Restrita", "Restricted"),
     ("%1 (este computador)", "%1 (this PC)"),
+    ("Ponto único", "Spot"),
 ])

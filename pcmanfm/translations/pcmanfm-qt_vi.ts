@@ -7270,6 +7270,642 @@ Các mục có trạng thái khác nhau: không có gì thay đổi cho đến k
         <source>Permissões para %1</source>
         <translation>Quyền của %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Nguồn gốc</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Máy ảnh</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Ảnh nâng cao</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Phương tiện</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Âm thanh</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Nội dung</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Người</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Thể loại</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Phụ đề</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Tác giả</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Ngày chụp</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Tên chương trình</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Ngày thu nhận</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Bản quyền</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>ID hình ảnh</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Độ sâu bit</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Nén</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Đơn vị độ phân giải</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Biểu diễn màu</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Bit/điểm ảnh đã nén</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Nhà sản xuất máy ảnh</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Kiểu máy ảnh</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Khẩu độ F</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Thời gian phơi sáng</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>Tốc độ ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Bù phơi sáng</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Tiêu cự</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Khẩu độ tối đa</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Chế độ đo sáng</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Khoảng cách tới chủ thể</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Chế độ đèn flash</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Năng lượng đèn flash</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>Tiêu cự 35mm</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Nhà sản xuất ống kính</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Kiểu ống kính</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Nhà sản xuất đèn flash</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Kiểu đèn flash</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Số sê-ri máy ảnh</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Độ tương phản</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Độ sáng</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Nguồn sáng</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Chương trình phơi sáng</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Độ bão hòa</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Độ sắc nét</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Cân bằng trắng</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Diễn giải trắc quang</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Thu phóng kỹ thuật số</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>Phiên bản EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Vĩ độ</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Kinh độ</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Độ cao</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Loại</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Đường dẫn thư mục</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Ngày tạo</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Trạng thái sẵn có</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Tính sẵn có</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Trạng thái ngoại tuyến</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Được chia sẻ với</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Máy tính</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Nghệ sĩ tham gia</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Nghệ sĩ album</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Album</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Năm</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Ngày phát hành</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Thể loại nhạc</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Độ dài</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Tốc độ bit</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Kênh</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Tần số lấy mẫu âm thanh</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Kích thước mẫu âm thanh</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Chiều rộng khung hình</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Chiều cao khung hình</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Tốc độ dữ liệu</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Tổng tốc độ bit</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Tốc độ khung hình</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Đạo diễn</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Nhà sản xuất</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Biên kịch</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Nhà xuất bản</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Nhà phân phối nội dung</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Ngày tạo phương tiện</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Được mã hóa bởi</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>URL tác giả</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>URL quảng cáo</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Xếp loại của cha mẹ</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Lý do xếp loại của cha mẹ</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Nhà soạn nhạc</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Nhạc trưởng</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Mô tả nhóm</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Thời kỳ</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Tâm trạng</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Một phần của bộ</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Khóa ban đầu</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Số nhịp mỗi phút</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Được bảo vệ</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Một phần của tuyển tập</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Công ty</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Phiên bản tệp</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Khả năng nhúng phông</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Nhãn hiệu</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Mô tả tệp</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Mô tả giấy phép</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Tên sản phẩm</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Phiên bản sản phẩm</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Ngôn ngữ</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Tên tệp gốc</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Lưu lần cuối bởi</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Số bản sửa đổi</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Người quản lý</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Ngày tạo nội dung</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Ngày lưu lần cuối</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Tổng thời gian chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Trạng thái nội dung</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Trang</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Số từ</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Số ký tự</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Số dòng</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Số đoạn</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Mẫu</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Trang chiếu</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Ghi chú</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Số mục ẩn</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Định dạng bản trình bày</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(nhiều giá trị)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 khung hình/giây</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (đơn âm)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (âm thanh nổi)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Trung bình</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Trung bình trọng tâm ở giữa</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Đa điểm</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Mẫu đo</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Một phần</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Đèn flash, bắt buộc</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Không đèn flash, bắt buộc</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Đèn flash, tự động</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Không đèn flash, tự động</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Đèn flash</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Không đèn flash</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Thủ công</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Bình thường</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Ưu tiên khẩu độ</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Ưu tiên màn trập</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Thấp</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Cao</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Không nén</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 giây</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>bước %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Tự động</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Chưa hiệu chỉnh</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 điểm ảnh</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Có thể cài đặt</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Có thể chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Xem trước/In</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Bị hạn chế</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (PC này)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Điểm</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

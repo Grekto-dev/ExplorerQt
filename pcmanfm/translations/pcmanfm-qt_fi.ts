@@ -7274,6 +7274,642 @@ Kohteilla on eri tilat: mikään ei muutu, ennen kuin valitset tai poistat valin
         <source>Permissões para %1</source>
         <translation>Oikeudet: %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Alkuperä</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Kuvan lisätiedot</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Ääni</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Sisältö</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Henkilöt</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Luokat</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Alaotsikko</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Tekijät</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Kuvauspäivä</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Ohjelman nimi</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Hankintapäivä</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Tekijänoikeudet</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Kuvan tunnus</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Bittisyvyys</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Pakkaus</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Tarkkuuden yksikkö</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Värien esitys</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Pakatut bitit/kuvapiste</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Kameran valmistaja</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Kameran malli</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Aukko</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Valotusaika</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO-herkkyys</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Valotuksen korjaus</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Polttoväli</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Suurin aukko</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Mittaustila</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Kohteen etäisyys</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Salaman tila</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Salaman energia</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35 mm:n polttoväli</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Objektiivin valmistaja</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Objektiivin malli</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Salaman valmistaja</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Salaman malli</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Kameran sarjanumero</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Kontrasti</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Kirkkaus</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Valonlähde</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Valotusohjelma</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Kylläisyys</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Terävyys</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Valkotasapaino</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Fotometrinen tulkinta</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Digitaalinen zoom</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF-versio</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Leveysaste</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Pituusaste</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Korkeus</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tyyppi</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Kansion polku</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Luontipäivämäärä</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Saatavuuden tila</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Saatavuus</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Offline-tila</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Jaettu</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Tietokone</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Osallistuvat artistit</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Albumin artisti</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Albumi</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Vuosi</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Julkaisupäivä</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Nro</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Lajityyppi</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Kesto</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Bittinopeus</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Kanavat</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Äänen näytteenottotaajuus</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Äänen näytteen koko</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Kuvan leveys</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Kuvan korkeus</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Tiedonsiirtonopeus</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Kokonaisbittinopeus</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Kuvataajuus</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Ohjaajat</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Tuottajat</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Käsikirjoittajat</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Julkaisija</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Sisällön jakelija</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Media luotu</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Koodaaja</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>Tekijän URL-osoite</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>Mainoksen URL-osoite</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Ikärajaluokitus</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Ikärajaluokituksen syy</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Säveltäjät</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Kapellimestarit</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Ryhmän kuvaus</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Aikakausi</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Tunnelma</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Osa kokoelmaa</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Alkusävellaji</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Iskua minuutissa</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Suojattu</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Osa kokoelmalevyä</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Yritys</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Tiedostoversio</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Fontin upotettavuus</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Tavaramerkit</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Tiedoston kuvaus</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Käyttöoikeuden kuvaus</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Tuotenimi</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Tuoteversio</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Kieli</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Alkuperäinen tiedostonimi</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Viimeksi tallentanut</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Versionumero</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Esimies</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Sisältö luotu</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Viimeksi tallennettu</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Muokkausaika yhteensä</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Sisällön tila</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Sivut</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Sanamäärä</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Merkkimäärä</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Rivimäärä</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Kappalemäärä</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Malli</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Diat</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Muistiinpanot</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Piilotettujen kohteiden määrä</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Esitysmuoto</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(useita arvoja)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 kuvaa/sekunti</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (stereo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Keskiarvo</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Keskustapainotteinen keskiarvo</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Monipiste</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Kuvio</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Osittainen</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Salama, pakotettu</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Ei salamaa, pakotettu</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Salama, automaattinen</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Ei salamaa, automaattinen</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Salama</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Ei salamaa</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manuaalinen</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normaali</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Aukon esivalinta</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Suljinajan esivalinta</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Matala</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Korkea</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Pakkaamaton</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 askel</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Automaattinen</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Kalibroimaton</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 kuvapistettä</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Asennettava</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Muokattava</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Esikatselu/tulostus</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Rajoitettu</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (tämä tietokone)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Piste</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

@@ -7268,6 +7268,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>%1에 대한 권한</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>원본</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>카메라</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>고급 사진</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>미디어</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>오디오</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>비디오</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>콘텐츠</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>사람</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>범주</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>부제목</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>만든 이</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>찍은 날짜</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>프로그램 이름</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>얻은 날짜</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>저작권</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>이미지 ID</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>비트 수준</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>압축</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>해상도 단위</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>색 표시</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>압축 비트/픽셀</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>카메라 제조업체</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>카메라 모델</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>F-스톱</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>노출 시간</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO 감도</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>노출 바이어스</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>초점 거리</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>최대 조리개</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>측광 모드</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>대상 거리</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>플래시 모드</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>플래시 에너지</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35mm 초점 거리</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>렌즈 제조업체</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>렌즈 모델</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>플래시 제조업체</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>플래시 모델</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>카메라 일련 번호</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>대비</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>밝기</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>광원</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>노출 프로그램</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>채도</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>선명도</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>화이트 밸런스</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>측광 해석</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>디지털 확대/축소</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF 버전</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>위도</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>경도</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>고도</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>유형</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>폴더 경로</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>만든 날짜</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>가용성 상태</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>가용성</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>오프라인 상태</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>공유 대상</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>컴퓨터</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>참여 음악가</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>앨범 음악가</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>앨범</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>연도</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>릴리스 날짜</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>장르</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>길이</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>비트 전송률</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>채널</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>오디오 샘플 속도</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>오디오 샘플 크기</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>프레임 너비</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>프레임 높이</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>데이터 속도</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>총 비트 전송률</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>프레임 속도</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>감독</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>제작자</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>작가</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>게시자</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>콘텐츠 배포자</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>미디어 작성 날짜</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>인코딩한 사람</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>만든 이 URL</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>프로모션 URL</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>자녀 보호 등급</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>자녀 보호 등급 이유</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>작곡가</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>지휘자</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>그룹 설명</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>시대</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>분위기</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>세트의 일부</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>첫 키</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>분당 비트 수</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>보호됨</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>편집 앨범의 일부</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>회사</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>파일 버전</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>글꼴 포함 가능성</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>상표</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>파일 설명</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>라이선스 설명</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>제품 이름</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>제품 버전</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>언어</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>원래 파일 이름</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>마지막으로 저장한 사람</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>수정 번호</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>관리자</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>콘텐츠 작성 날짜</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>마지막으로 저장한 날짜</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>총 편집 시간</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>콘텐츠 상태</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>페이지</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>단어 수</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>문자 수</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>줄 수</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>단락 수</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>서식 파일</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>슬라이드</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>메모</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>숨겨진 항목 수</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>프레젠테이션 형식</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(여러 값)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1프레임/초</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1(모노)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2(스테레오)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>평균</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>중앙 중점 평균</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>다중 스폿</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>패턴</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>부분</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>플래시, 강제</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>플래시 없음, 강제</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>플래시, 자동</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>플래시 없음, 자동</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>플래시</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>플래시 없음</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>수동</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>보통</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>조리개 우선</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>셔터 우선</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>낮음</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>높음</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>압축 안 됨</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1초</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1단계</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>자동</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>보정 안 됨</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1픽셀</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>설치 가능</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>편집 가능</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>미리 보기/인쇄</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>제한됨</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1(이 PC)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>스폿</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

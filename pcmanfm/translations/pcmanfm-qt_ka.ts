@@ -7274,6 +7274,642 @@ Os itens têm estados diferentes: nada muda até você marcar ou desmarcar.</sou
         <source>Permissões para %1</source>
         <translation>უფლებები: %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>წარმოშობა</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>კამერა</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>ფოტოს დამატებითი ინფორმაცია</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>მედია</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>აუდიო</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>ვიდეო</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>შიგთავსი</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>ადამიანები</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>კატეგორიები</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>ქვესათაური</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>ავტორები</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>გადაღების თარიღი</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>პროგრამის სახელი</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>მიღების თარიღი</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>საავტორო უფლება</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>გამოსახულების ID</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>ბიტური სიღრმე</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>შეკუმშვა</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>გარჩევადობის ერთეული</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>ფერის წარმოდგენა</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>შეკუმშული ბიტი/პიქსელი</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>კამერის მწარმოებელი</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>კამერის მოდელი</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>დიაფრაგმა</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>ექსპოზიციის დრო</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO სიჩქარე</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>ექსპოზიციის კორექცია</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>ფოკუსური მანძილი</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>მაქს. დიაფრაგმა</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>გაზომვის რეჟიმი</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>ობიექტამდე მანძილი</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>ციმციმის რეჟიმი</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>ციმციმის ენერგია</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35 მმ ფოკუსური მანძილი</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>ობიექტივის მწარმოებელი</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>ობიექტივის მოდელი</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>ციმციმის მწარმოებელი</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>ციმციმის მოდელი</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>კამერის სერიული ნომერი</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>კონტრასტი</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>სიკაშკაშე</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>სინათლის წყარო</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>ექსპოზიციის პროგრამა</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>გაჯერება</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>სიმკვეთრე</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>თეთრის ბალანსი</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>ფოტომეტრიული ინტერპრეტაცია</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>ციფრული მასშტაბი</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF ვერსია</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>განედი</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>გრძედი</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>სიმაღლე</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>ტიპი</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>საქაღალდის ბილიკი</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>შექმნის თარიღი</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>ხელმისაწვდომობის სტატუსი</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>ხელმისაწვდომობა</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>ხაზგარეშე სტატუსი</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>გაზიარებულია</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>კომპიუტერი</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>მონაწილე შემსრულებლები</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>ალბომის შემსრულებელი</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>ალბომი</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>წელი</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>გამოშვების თარიღი</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>#</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>ჟანრი</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>ხანგრძლივობა</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>ბიტური სიჩქარე</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>არხები</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>აუდიოს დისკრეტიზაციის სიხშირე</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>აუდიოს ნიმუშის ზომა</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>კადრის სიგანე</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>კადრის სიმაღლე</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>მონაცემთა სიჩქარე</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>ჯამური ბიტური სიჩქარე</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>კადრების სიხშირე</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>რეჟისორები</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>პროდიუსერები</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>სცენარისტები</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>გამომცემელი</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>შიგთავსის დისტრიბუტორი</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>მედია შეიქმნა</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>დაშიფრა</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>ავტორის URL</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>რეკლამის URL</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>ასაკობრივი რეიტინგი</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>ასაკობრივი რეიტინგის მიზეზი</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>კომპოზიტორები</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>დირიჟორები</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>ჯგუფის აღწერა</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>პერიოდი</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>განწყობა</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>კომპლექტის ნაწილი</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>საწყისი ტონალობა</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>დარტყმა წუთში</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>დაცულია</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>კრებულის ნაწილი</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>კომპანია</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>ფაილის ვერსია</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>შრიფტის ჩაშენებადობა</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>სავაჭრო ნიშნები</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>ფაილის აღწერა</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>ლიცენზიის აღწერა</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>პროდუქტის სახელი</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>პროდუქტის ვერსია</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>ენა</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>ფაილის საწყისი სახელი</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>ბოლოს შეინახა</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>რევიზიის ნომერი</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>მენეჯერი</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>შიგთავსი შეიქმნა</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>ბოლოს შენახვის თარიღი</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>რედაქტირების საერთო დრო</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>შიგთავსის სტატუსი</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>გვერდები</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>სიტყვების რაოდენობა</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>სიმბოლოების რაოდენობა</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>ხაზების რაოდენობა</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>აბზაცების რაოდენობა</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>შაბლონი</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>სლაიდები</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>შენიშვნები</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>დამალული ელემენტების რაოდენობა</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>პრეზენტაციის ფორმატი</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(რამდენიმე მნიშვნელობა)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 კადრი/წამში</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (მონო)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (სტერეო)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>საშუალო</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>ცენტრზე შეწონილი საშუალო</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>მრავალწერტილოვანი</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>ნიმუში</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>ნაწილობრივი</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>ციმციმი, სავალდებულო</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>ციმციმის გარეშე, სავალდებულო</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>ციმციმი, ავტომატური</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>ციმციმის გარეშე, ავტომატური</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>ციმციმი</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>ციმციმის გარეშე</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>ხელით</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>ჩვეულებრივი</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>დიაფრაგმის პრიორიტეტი</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>ჩამკეტის პრიორიტეტი</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>დაბალი</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>მაღალი</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>შეუკუმშავი</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 წმ</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>ბიჯი %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>ავტომატური</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>დაუკალიბრებელი</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 პიქსელი</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>დაინსტალირებადი</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>რედაქტირებადი</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>გადახედვა/ბეჭდვა</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>შეზღუდული</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (ეს კომპიუტერი)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>წერტილოვანი</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

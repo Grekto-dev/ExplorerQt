@@ -7277,6 +7277,642 @@ Elementerne har forskellige tilstande: Intet ændres, før du markerer eller fje
         <source>Permissões para %1</source>
         <translation>Tilladelser for %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Oprindelse</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Avanceret foto</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Medier</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Lyd</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Indhold</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Personer</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Kategorier</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Undertitel</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Forfattere</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Optagelsesdato</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Programnavn</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Anskaffelsesdato</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Copyright</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Billed-id</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Bitdybde</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Komprimering</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Opløsningsenhed</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Farvegengivelse</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Komprimerede bit/pixel</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Kameraproducent</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Kameramodel</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>F-stop</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Eksponeringstid</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO-hastighed</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Eksponeringskompensation</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Brændvidde</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Maks. blænde</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Lysmålingstilstand</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Motivafstand</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Blitztilstand</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Blitzenergi</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35 mm brændvidde</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Objektivproducent</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Objektivmodel</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Blitzproducent</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Blitzmodel</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Kameraets serienummer</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Kontrast</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Lysstyrke</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Lyskilde</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Eksponeringsprogram</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Mætning</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Skarphed</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Hvidbalance</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Fotometrisk fortolkning</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Digital zoom</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF-version</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Breddegrad</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Længdegrad</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Højde over havet</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Mappesti</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Oprettelsesdato</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Tilgængelighedsstatus</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Tilgængelighed</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Offlinestatus</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Delt med</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Computer</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Medvirkende kunstnere</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Albumkunstner</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Album</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>År</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Udgivelsesdato</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Nr.</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Genre</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Længde</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Bithastighed</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Kanaler</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Lydsamplingfrekvens</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Lydsamplestørrelse</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Billedbredde</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Billedhøjde</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Datahastighed</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Samlet bithastighed</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Billedhastighed</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Instruktører</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Producenter</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Forfattere (manus)</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Udgiver</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Indholdsdistributør</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Medie oprettet</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Kodet af</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>Forfatter-URL</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>Kampagne-URL</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Aldersklassificering</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Årsag til aldersklassificering</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Komponister</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Dirigenter</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Gruppebeskrivelse</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Periode</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Stemning</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Del af sæt</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Starttoneart</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Slag pr. minut</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Beskyttet</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Del af en opsamling</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Firma</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Filversion</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Indlejring af skrifttype</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Varemærker</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Filbeskrivelse</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Licensbeskrivelse</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Produktnavn</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Produktversion</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Sprog</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Oprindeligt filnavn</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Senest gemt af</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Revisionsnummer</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Leder</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Indhold oprettet</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Senest gemt</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Samlet redigeringstid</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Indholdsstatus</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Sider</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Antal ord</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Antal tegn</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Antal linjer</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Antal afsnit</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Skabelon</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Dias</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Noter</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Antal skjulte elementer</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Præsentationsformat</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(flere værdier)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 billeder/sekund</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (stereo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Gennemsnit</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Centervægtet gennemsnit</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Flere punkter</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Mønster</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Delvis</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Blitz, obligatorisk</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Ingen blitz, obligatorisk</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Blitz, automatisk</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Ingen blitz, automatisk</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Blitz</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Ingen blitz</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manuel</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Blændeprioritet</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Lukkerprioritet</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Lav</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Høj</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Ukomprimeret</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 sek.</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 trin</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Automatisk</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Ikke kalibreret</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 pixel</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Kan installeres</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Kan redigeres</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Vis/udskriv</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Begrænset</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (denne pc)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Spot</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

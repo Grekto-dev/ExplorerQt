@@ -7279,6 +7279,642 @@ Nebus pakeista elementų: %1 iš %2 (%3)</translation>
         <source>Permissões para %1</source>
         <translation>%1 leidimai</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Kilmė</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Fotoaparatas</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Išsami informacija apie nuotrauką</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Medija</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Garsas</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Vaizdo įrašas</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Turinys</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Žmonės</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Kategorijos</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Paantraštė</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Autoriai</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Fotografavimo data</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Programos pavadinimas</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Įsigijimo data</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Autorių teisės</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Vaizdo ID</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Bitų gylis</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Glaudinimas</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Skyros vienetas</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Spalvų atvaizdavimas</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Suglaudinti bitai/pikselis</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Fotoaparato gamintojas</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Fotoaparato modelis</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Diafragma</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Išlaikymas</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>ISO jautrumas</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Ekspozicijos korekcija</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Židinio nuotolis</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Didžiausia diafragma</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Matavimo režimas</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Atstumas iki objekto</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Blykstės režimas</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Blykstės energija</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35 mm židinio nuotolis</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Objektyvo gamintojas</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Objektyvo modelis</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Blykstės gamintojas</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Blykstės modelis</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Fotoaparato serijos numeris</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Kontrastas</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Ryškumas</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Šviesos šaltinis</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Ekspozicijos programa</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Sotis</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Aštrumas</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Baltos spalvos balansas</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Fotometrinė interpretacija</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Skaitmeninis mastelis</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>EXIF versija</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Platuma</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Ilguma</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Aukštis</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Tipas</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Aplanko kelias</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Sukūrimo data</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Pasiekiamumo būsena</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Pasiekiamumas</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Autonominė būsena</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Bendrinama su</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Kompiuteris</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Atlikėjai</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Albumo atlikėjas</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Albumas</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Metai</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Išleidimo data</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Nr.</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Žanras</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Trukmė</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Pralaidumas</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Kanalai</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Garso diskretizavimo dažnis</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Garso imties dydis</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Kadro plotis</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Kadro aukštis</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Duomenų sparta</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Bendrasis pralaidumas</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Kadrų dažnis</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Režisieriai</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Prodiuseriai</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Scenaristai</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Leidėjas</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Turinio platintojas</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Laikmena sukurta</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Užkodavo</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>Autoriaus URL</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>Reklamos URL</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Amžiaus cenzas</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Amžiaus cenzo priežastis</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Kompozitoriai</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Dirigentai</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Grupės aprašas</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Laikotarpis</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Nuotaika</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Rinkinio dalis</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Pradinė tonacija</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Dūžių per minutę</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Apsaugota</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Rinktinės dalis</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Įmonė</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Failo versija</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Šrifto įdėjimas</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Prekių ženklai</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Failo aprašas</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Licencijos aprašas</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Produkto pavadinimas</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Produkto versija</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Kalba</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Pradinis failo vardas</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Paskutinį kartą įrašė</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Peržiūros numeris</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Vadovas</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Turinys sukurtas</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Paskutinį kartą įrašyta</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Bendras redagavimo laikas</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Turinio būsena</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Puslapiai</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Žodžių skaičius</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Simbolių skaičius</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Eilučių skaičius</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Pastraipų skaičius</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Šablonas</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Skaidrės</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Pastabos</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Paslėptų elementų skaičius</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Pateikties formatas</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(kelios reikšmės)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 kadrų/s</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (mono)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (stereo)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Vidurkis</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Centruotas vidurkis</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Daugiataškis</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Šablonas (matavimas)</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Dalinis</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Blykstė, privaloma</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Be blykstės, privaloma</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Blykstė, automatinė</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Be blykstės, automatinė</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Blykstė</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Be blykstės</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Rankinis</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Įprastas</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Diafragmos pirmenybė</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Užrakto pirmenybė</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Maža</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Didelė</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Neglaudinta</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>žingsnis %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Automatinis</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Nekalibruota</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 pikselių</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Įdiegiamas</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Redaguojamas</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Peržiūra / spausdinimas</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Ribotas</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (šis kompiuteris)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Taškinis</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

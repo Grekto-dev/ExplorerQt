@@ -7250,6 +7250,642 @@ Ní athrófar míreanna: %1 as %2 (%3)</translation>
         <source>Permissões para %1</source>
         <translation>Ceadanna do %1</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Bunús</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Ceamara</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Grianghraf casta</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Meáin</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Fuaim</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Físeán</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Ábhar</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Daoine</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Catagóirí</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Fotheideal</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Údair</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Dáta tógála</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Ainm an ríomhchláir</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Dáta faighte</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Cóipcheart</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>Aitheantas íomhá</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Doimhneacht giotán</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Comhbhrú</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Aonad taifigh</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Léiriú datha</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Giotáin/picteilín comhbhrúite</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Déantóir an cheamara</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Samhail an cheamara</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>Stad-F</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Am nochta</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>Luas ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Claonadh nochta</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Fad fócasach</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Cró uasta</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Mód tomhais</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Fad an ábhair</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Mód splanc</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Fuinneamh splaince</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>Fad fócasach 35mm</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Déantóir an lionsa</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Samhail an lionsa</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Déantóir an splaince</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Samhail an splaince</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Sraithuimhir an cheamara</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Codarsnacht</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Gile</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Foinse solais</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Clár nochta</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Sáithiú</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Géire</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Cothromaíocht bhán</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Léirmhíniú fótaiméadrach</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Súmáil dhigiteach</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>Leagan EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Domhanleithead</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Domhanfhad</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Airde</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Cineál</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Conair an fhillteáin</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Dáta cruthaithe</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Stádas infhaighteachta</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Infhaighteacht</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Stádas as líne</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Comhroinnte le</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Ríomhaire</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Ealaíontóirí rannpháirteacha</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Ealaíontóir an albaim</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Albam</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Bliain</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Dáta eisiúna</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Uimh.</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Seánra</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Fad</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Ráta giotán</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Cainéil</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Ráta samplála fuaime</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Méid samplach fuaime</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Leithead an fhráma</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Airde an fhráma</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Ráta sonraí</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Ráta giotán iomlán</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Ráta frámaí</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Stiúrthóirí</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Léiritheoirí</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Scríbhneoirí</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Foilsitheoir</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Dáileoir ábhair</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Meán cruthaithe</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Ionchódaithe ag</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>URL an údair</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>URL bolscaireachta</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Rátáil tuismitheoirí</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Cúis le rátáil tuismitheoirí</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Cumadóirí</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Stiúrthóirí ceoil</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Cur síos ar an ngrúpa</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Tréimhse</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Giúmar</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Cuid de thacar</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Eochair tosaigh</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Buillí sa nóiméad</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Cosanta</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Cuid de chnuasach</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Comhlacht</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Leagan an chomhaid</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Leabaitheacht cló</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Trádmharcanna</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Cur síos ar an gcomhad</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Cur síos ar an gceadúnas</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Ainm an táirge</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Leagan an táirge</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Teanga</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Bunainm an chomhaid</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Sábháilte go deireanach ag</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Uimhir athbhreithnithe</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Bainisteoir</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Ábhar cruthaithe</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Sábháilte go deireanach</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Am eagarthóireachta iomlán</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Stádas an ábhair</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Leathanaigh</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Líon focal</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Líon carachtar</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Líon línte</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Líon alt</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Teimpléad</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Sleamhnáin</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Nótaí</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Líon míreanna folaithe</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Formáid na láithreoireachta</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(luachanna iolracha)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 fráma/soicind</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (monafónach)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (steiréafónach)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Meán</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Meán ualaithe sa lár</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Ilphointe</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Patrún</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Páirteach</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Splanc, éigeantach</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Gan splanc, éigeantach</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Splanc, uathoibríoch</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Gan splanc, uathoibríoch</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Splanc</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Gan splanc</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>De láimh</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Gnáth</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Tosaíocht cró</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Tosaíocht comhla</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Íseal</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Ard</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Gan chomhbhrú</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 soic.</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>céim %1</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Uathoibríoch</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Gan calabrú</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 picteilín</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Is féidir a shuiteáil</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Is féidir a chur in eagar</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Réamhamharc/Priontáil</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Srianta</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (an ríomhaire seo)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Spota</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>

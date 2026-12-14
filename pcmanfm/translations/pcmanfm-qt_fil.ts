@@ -7255,6 +7255,642 @@ May magkakaibang estado ang mga item: walang magbabago hanggang mag-check o mag-
         <source>Profundidade de bits</source>
         <translation>Bit depth</translation>
     </message>
+    <message>
+        <source>Origem</source>
+        <translation>Pinagmulan</translation>
+    </message>
+    <message>
+        <source>Câmera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <source>Foto avançada</source>
+        <translation>Advanced na larawan</translation>
+    </message>
+    <message>
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <source>Mídia</source>
+        <translation>Midya</translation>
+    </message>
+    <message>
+        <source>Áudio</source>
+        <translation>Odyo</translation>
+    </message>
+    <message>
+        <source>Vídeo</source>
+        <translation>Bidyo</translation>
+    </message>
+    <message>
+        <source>Conteúdo</source>
+        <translation>Nilalaman</translation>
+    </message>
+    <message>
+        <source>Pessoas</source>
+        <translation>Mga tao</translation>
+    </message>
+    <message>
+        <source>Categorias</source>
+        <translation>Mga kategorya</translation>
+    </message>
+    <message>
+        <source>Legenda</source>
+        <translation>Subtitulo</translation>
+    </message>
+    <message>
+        <source>Autores</source>
+        <translation>Mga may-akda</translation>
+    </message>
+    <message>
+        <source>Tirada Em</source>
+        <translation>Petsa ng pagkuha</translation>
+    </message>
+    <message>
+        <source>Nome do programa</source>
+        <translation>Pangalan ng program</translation>
+    </message>
+    <message>
+        <source>Data da aquisição</source>
+        <translation>Petsa ng pagkuha (acquired)</translation>
+    </message>
+    <message>
+        <source>Direitos autorais</source>
+        <translation>Karapatang-ari</translation>
+    </message>
+    <message>
+        <source>Identificação de Imagem</source>
+        <translation>ID ng larawan</translation>
+    </message>
+    <message>
+        <source>Intensidade de bits</source>
+        <translation>Lalim ng bit</translation>
+    </message>
+    <message>
+        <source>Compactação</source>
+        <translation>Kompresyon</translation>
+    </message>
+    <message>
+        <source>Unidade de resolução</source>
+        <translation>Unit ng resolution</translation>
+    </message>
+    <message>
+        <source>Representação de cores</source>
+        <translation>Representasyon ng kulay</translation>
+    </message>
+    <message>
+        <source>Bits/pixel compactados</source>
+        <translation>Naka-compress na bit/pixel</translation>
+    </message>
+    <message>
+        <source>Fabricante da câmera</source>
+        <translation>Gumawa ng camera</translation>
+    </message>
+    <message>
+        <source>Modelo da câmera</source>
+        <translation>Modelo ng camera</translation>
+    </message>
+    <message>
+        <source>Escala de número f</source>
+        <translation>F-stop (siwang)</translation>
+    </message>
+    <message>
+        <source>Tempo de exposição</source>
+        <translation>Oras ng exposure</translation>
+    </message>
+    <message>
+        <source>Velocidade ISO</source>
+        <translation>Bilis ng ISO</translation>
+    </message>
+    <message>
+        <source>Ajuste de exposição</source>
+        <translation>Pagkiling ng exposure</translation>
+    </message>
+    <message>
+        <source>Distância focal</source>
+        <translation>Haba ng pokus</translation>
+    </message>
+    <message>
+        <source>Abertura máxima</source>
+        <translation>Max na aperture</translation>
+    </message>
+    <message>
+        <source>Modo de medição</source>
+        <translation>Mode ng metering</translation>
+    </message>
+    <message>
+        <source>Distância do objeto</source>
+        <translation>Layo ng subject</translation>
+    </message>
+    <message>
+        <source>Modo do flash</source>
+        <translation>Mode ng flash</translation>
+    </message>
+    <message>
+        <source>Energia do flash</source>
+        <translation>Enerhiya ng flash</translation>
+    </message>
+    <message>
+        <source>Distância focal de 35 mm</source>
+        <translation>35mm na focal length</translation>
+    </message>
+    <message>
+        <source>Fabricante da lente</source>
+        <translation>Gumawa ng lens</translation>
+    </message>
+    <message>
+        <source>Modelo da lente</source>
+        <translation>Modelo ng lens</translation>
+    </message>
+    <message>
+        <source>Fabricante do flash</source>
+        <translation>Gumawa ng flash</translation>
+    </message>
+    <message>
+        <source>Modelo do flash</source>
+        <translation>Modelo ng flash</translation>
+    </message>
+    <message>
+        <source>Número de série da câmera</source>
+        <translation>Serial number ng camera</translation>
+    </message>
+    <message>
+        <source>Contraste</source>
+        <translation>Kontrast</translation>
+    </message>
+    <message>
+        <source>Brilho</source>
+        <translation>Liwanag</translation>
+    </message>
+    <message>
+        <source>Fonte de luz</source>
+        <translation>Pinagmulan ng ilaw</translation>
+    </message>
+    <message>
+        <source>Modo de exposição</source>
+        <translation>Program ng exposure</translation>
+    </message>
+    <message>
+        <source>Saturação</source>
+        <translation>Saturasyon</translation>
+    </message>
+    <message>
+        <source>Nitidez</source>
+        <translation>Talas</translation>
+    </message>
+    <message>
+        <source>Balanço de branco</source>
+        <translation>Balanse ng puti</translation>
+    </message>
+    <message>
+        <source>Interpretação fotométrica</source>
+        <translation>Photometric na interpretasyon</translation>
+    </message>
+    <message>
+        <source>Zoom Digital</source>
+        <translation>Digital na pag-zoom</translation>
+    </message>
+    <message>
+        <source>Versão de EXIF</source>
+        <translation>Bersyon ng EXIF</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Latitud</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Longhitud</translation>
+    </message>
+    <message>
+        <source>Altitude</source>
+        <translation>Altitud</translation>
+    </message>
+    <message>
+        <source>Tipo</source>
+        <translation>Uri</translation>
+    </message>
+    <message>
+        <source>Local do arquivo</source>
+        <translation>Path ng folder</translation>
+    </message>
+    <message>
+        <source>Data da criação</source>
+        <translation>Petsa ng paggawa</translation>
+    </message>
+    <message>
+        <source>Status de disponibilidade</source>
+        <translation>Status ng availability</translation>
+    </message>
+    <message>
+        <source>Disponibilidade</source>
+        <translation>Pagkakaroon</translation>
+    </message>
+    <message>
+        <source>Status Offline</source>
+        <translation>Offline na status</translation>
+    </message>
+    <message>
+        <source>Compartilhado com</source>
+        <translation>Ibinahagi kay</translation>
+    </message>
+    <message>
+        <source>Computador</source>
+        <translation>Kompyuter</translation>
+    </message>
+    <message>
+        <source>Artistas participantes</source>
+        <translation>Mga nag-ambag na artist</translation>
+    </message>
+    <message>
+        <source>Artista do Álbum</source>
+        <translation>Artist ng album</translation>
+    </message>
+    <message>
+        <source>Álbum</source>
+        <translation>Album ng musika</translation>
+    </message>
+    <message>
+        <source>Ano</source>
+        <translation>Taon</translation>
+    </message>
+    <message>
+        <source>Data de lançamento</source>
+        <translation>Petsa ng paglabas</translation>
+    </message>
+    <message>
+        <source>Número</source>
+        <translation>Blg.</translation>
+    </message>
+    <message>
+        <source>Gênero</source>
+        <translation>Uri ng musika</translation>
+    </message>
+    <message>
+        <source>Comprimento</source>
+        <translation>Haba</translation>
+    </message>
+    <message>
+        <source>Taxa de bits</source>
+        <translation>Bilis ng bit</translation>
+    </message>
+    <message>
+        <source>Canais</source>
+        <translation>Mga channel</translation>
+    </message>
+    <message>
+        <source>Taxa de amostragem de áudio</source>
+        <translation>Sample rate ng audio</translation>
+    </message>
+    <message>
+        <source>Tamanho da amostra de áudio</source>
+        <translation>Laki ng sample ng audio</translation>
+    </message>
+    <message>
+        <source>Largura do quadro</source>
+        <translation>Lapad ng frame</translation>
+    </message>
+    <message>
+        <source>Altura do quadro</source>
+        <translation>Taas ng frame</translation>
+    </message>
+    <message>
+        <source>Taxa de dados</source>
+        <translation>Bilis ng data</translation>
+    </message>
+    <message>
+        <source>Taxa de bits total</source>
+        <translation>Kabuuang bitrate</translation>
+    </message>
+    <message>
+        <source>Taxa de quadros</source>
+        <translation>Bilis ng frame</translation>
+    </message>
+    <message>
+        <source>Diretores</source>
+        <translation>Mga direktor</translation>
+    </message>
+    <message>
+        <source>Produtores</source>
+        <translation>Mga producer</translation>
+    </message>
+    <message>
+        <source>Escritores</source>
+        <translation>Mga manunulat</translation>
+    </message>
+    <message>
+        <source>Fornecedor</source>
+        <translation>Tagapaglathala</translation>
+    </message>
+    <message>
+        <source>Provedor de Conteúdo</source>
+        <translation>Distributor ng nilalaman</translation>
+    </message>
+    <message>
+        <source>Mídia criada</source>
+        <translation>Ginawa ang media</translation>
+    </message>
+    <message>
+        <source>Codificado por</source>
+        <translation>Na-encode ni</translation>
+    </message>
+    <message>
+        <source>URL do autor</source>
+        <translation>URL ng may-akda</translation>
+    </message>
+    <message>
+        <source>URL da promoção</source>
+        <translation>URL ng promosyon</translation>
+    </message>
+    <message>
+        <source>Classificação de Controle dos Pais</source>
+        <translation>Rating para sa magulang</translation>
+    </message>
+    <message>
+        <source>Motivo da classificação de controle dos pais</source>
+        <translation>Dahilan ng parental rating</translation>
+    </message>
+    <message>
+        <source>Compositores</source>
+        <translation>Mga kompositor</translation>
+    </message>
+    <message>
+        <source>Maestro</source>
+        <translation>Mga konduktor</translation>
+    </message>
+    <message>
+        <source>Descrição do grupo</source>
+        <translation>Paglalarawan ng grupo</translation>
+    </message>
+    <message>
+        <source>Ponto</source>
+        <translation>Panahon</translation>
+    </message>
+    <message>
+        <source>Tom</source>
+        <translation>Damdamin</translation>
+    </message>
+    <message>
+        <source>Parte do Conjunto</source>
+        <translation>Bahagi ng set</translation>
+    </message>
+    <message>
+        <source>Tecla inicial</source>
+        <translation>Unang key</translation>
+    </message>
+    <message>
+        <source>Batidas por minuto</source>
+        <translation>Beats bawat minuto</translation>
+    </message>
+    <message>
+        <source>Protegido</source>
+        <translation>Protektado</translation>
+    </message>
+    <message>
+        <source>Parte de uma compilação</source>
+        <translation>Bahagi ng compilation</translation>
+    </message>
+    <message>
+        <source>Empresa</source>
+        <translation>Kumpanya</translation>
+    </message>
+    <message>
+        <source>Versão do arquivo</source>
+        <translation>Bersyon ng file</translation>
+    </message>
+    <message>
+        <source>Inserção de fonte</source>
+        <translation>Pag-embed ng font</translation>
+    </message>
+    <message>
+        <source>Marcas registradas</source>
+        <translation>Mga trademark</translation>
+    </message>
+    <message>
+        <source>Descrição do arquivo</source>
+        <translation>Paglalarawan ng file</translation>
+    </message>
+    <message>
+        <source>Descrição da licença</source>
+        <translation>Paglalarawan ng lisensya</translation>
+    </message>
+    <message>
+        <source>Nome do produto</source>
+        <translation>Pangalan ng produkto</translation>
+    </message>
+    <message>
+        <source>Versão do produto</source>
+        <translation>Bersyon ng produkto</translation>
+    </message>
+    <message>
+        <source>Idioma</source>
+        <translation>Wika</translation>
+    </message>
+    <message>
+        <source>Nome do arquivo original</source>
+        <translation>Orihinal na filename</translation>
+    </message>
+    <message>
+        <source>Salvo por</source>
+        <translation>Huling na-save ni</translation>
+    </message>
+    <message>
+        <source>Número da revisão</source>
+        <translation>Numero ng rebisyon</translation>
+    </message>
+    <message>
+        <source>Gerente</source>
+        <translation>Tagapamahala</translation>
+    </message>
+    <message>
+        <source>Conteúdo Criado</source>
+        <translation>Ginawa ang nilalaman</translation>
+    </message>
+    <message>
+        <source>Salvo em</source>
+        <translation>Petsa ng huling pag-save</translation>
+    </message>
+    <message>
+        <source>Tempo total de edição</source>
+        <translation>Kabuuang oras ng pag-edit</translation>
+    </message>
+    <message>
+        <source>Status do conteúdo</source>
+        <translation>Status ng nilalaman</translation>
+    </message>
+    <message>
+        <source>Páginas</source>
+        <translation>Mga pahina</translation>
+    </message>
+    <message>
+        <source>Contagem de palavras</source>
+        <translation>Bilang ng salita</translation>
+    </message>
+    <message>
+        <source>Contagem de caracteres</source>
+        <translation>Bilang ng character</translation>
+    </message>
+    <message>
+        <source>Contagem de linhas</source>
+        <translation>Bilang ng linya</translation>
+    </message>
+    <message>
+        <source>Contagem de parágrafos</source>
+        <translation>Bilang ng talata</translation>
+    </message>
+    <message>
+        <source>Modelo</source>
+        <translation>Padron</translation>
+    </message>
+    <message>
+        <source>Slides</source>
+        <translation>Mga slide</translation>
+    </message>
+    <message>
+        <source>Anotações</source>
+        <translation>Mga tala</translation>
+    </message>
+    <message>
+        <source>Contagem de itens ocultos</source>
+        <translation>Bilang ng nakatago</translation>
+    </message>
+    <message>
+        <source>Formato da apresentação</source>
+        <translation>Format ng presentasyon</translation>
+    </message>
+    <message>
+        <source>(diversos valores)</source>
+        <translation>(maraming value)</translation>
+    </message>
+    <message>
+        <source>%1 quadros/segundo</source>
+        <translation>%1 frame/segundo</translation>
+    </message>
+    <message>
+        <source>1 (mono)</source>
+        <translation>1 (iisang tunog)</translation>
+    </message>
+    <message>
+        <source>2 (estéreo)</source>
+        <translation>2 (dalawang tunog)</translation>
+    </message>
+    <message>
+        <source>Média</source>
+        <translation>Karaniwan</translation>
+    </message>
+    <message>
+        <source>Média ponderada no centro</source>
+        <translation>Karaniwang may bigat sa gitna</translation>
+    </message>
+    <message>
+        <source>Multiponto</source>
+        <translation>Maraming punto</translation>
+    </message>
+    <message>
+        <source>Padrão</source>
+        <translation>Disenyo</translation>
+    </message>
+    <message>
+        <source>Parcial</source>
+        <translation>Bahagya</translation>
+    </message>
+    <message>
+        <source>Flash, obrigatório</source>
+        <translation>Flash, sapilitan</translation>
+    </message>
+    <message>
+        <source>Sem flash, obrigatório</source>
+        <translation>Walang flash, sapilitan</translation>
+    </message>
+    <message>
+        <source>Flash, automático</source>
+        <translation>Flash, awtomatiko</translation>
+    </message>
+    <message>
+        <source>Sem flash, automático</source>
+        <translation>Walang flash, awtomatiko</translation>
+    </message>
+    <message>
+        <source>Flash</source>
+        <translation>Kislap (flash)</translation>
+    </message>
+    <message>
+        <source>Sem flash</source>
+        <translation>Walang flash</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Mano-mano</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Karaniwang ayos</translation>
+    </message>
+    <message>
+        <source>Prioridade de abertura</source>
+        <translation>Priyoridad ng aperture</translation>
+    </message>
+    <message>
+        <source>Prioridade do obturador</source>
+        <translation>Priyoridad ng shutter</translation>
+    </message>
+    <message>
+        <source>Baixa</source>
+        <translation>Mababa</translation>
+    </message>
+    <message>
+        <source>Alta</source>
+        <translation>Mataas</translation>
+    </message>
+    <message>
+        <source>Não compactado</source>
+        <translation>Hindi naka-compress</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 seg.</translation>
+    </message>
+    <message>
+        <source>etapa %1</source>
+        <translation>%1 hakbang</translation>
+    </message>
+    <message>
+        <source>Automático</source>
+        <translation>Awtomatiko</translation>
+    </message>
+    <message>
+        <source>Não calibrado</source>
+        <translation>Hindi naka-calibrate</translation>
+    </message>
+    <message>
+        <source>%1 pixels</source>
+        <translation>%1 pixel</translation>
+    </message>
+    <message>
+        <source>Instalável</source>
+        <translation>Mai-install</translation>
+    </message>
+    <message>
+        <source>Editável</source>
+        <translation>Mae-edit</translation>
+    </message>
+    <message>
+        <source>Visualizar/Imprimir</source>
+        <translation>Silipin/I-print</translation>
+    </message>
+    <message>
+        <source>Restrita</source>
+        <translation>Pinaghihigpitan</translation>
+    </message>
+    <message>
+        <source>%1 (este computador)</source>
+        <translation>%1 (ang PC na ito)</translation>
+    </message>
+    <message>
+        <source>Ponto único</source>
+        <translation>Iisang punto</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerProps::AttrDialog</name>
