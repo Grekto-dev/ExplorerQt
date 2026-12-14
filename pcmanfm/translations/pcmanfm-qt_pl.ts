@@ -6317,6 +6317,14 @@ Jeśli zastosujesz teraz, te zmiany zostaną utracone.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Pokazuj &amp;tylko przy zgodnych plikach</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Włączone: pozycja pojawia się tylko przy plikach tekstowych (zwykły tekst, kod, skrypty, JSON, XML, SVG, dzienniki, puste pliki…), a przy kilku zaznaczonych elementach tylko wtedy, gdy wszystkie pliki są tekstem. Wyłączone: pojawia się przy wszystkich plikach.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

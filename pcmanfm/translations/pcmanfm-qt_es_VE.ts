@@ -6275,6 +6275,14 @@ Si aplica ahora, esos cambios se perderán.</translation>
         <source>Submenu</source>
         <translation>Submenú</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Mostrar &amp;solo en archivos compatibles</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Activado: la entrada solo aparece en archivos de texto (texto sin formato, código, scripts, JSON, XML, SVG, registros, archivos vacíos…) y, con varios elementos seleccionados, solo si todos los archivos son de texto. Desactivado: aparece en todos los archivos.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

@@ -73,6 +73,8 @@ struct Entry {
     QString label;              // custom / submenu; '&' marks the accelerator like any Qt label
     QString icon;               // icon THEME name, optional
     bool enabled = true;        // custom / submenu: false keeps it in the list but never shows it
+    bool onlyCompatible = true; // built-in "editor" only: show it only when every selected file is text (isTextEditableMime); false = on every
+                                // file, as before the option existed. JSON key "onlyCompatibleFiles", written only when false (absent = true)
     Command command;            // custom
     Filter filter;              // custom / submenu
     QList<Entry> children;      // submenu
@@ -111,6 +113,15 @@ bool isFactorySeparatorId(const QString& id);
 // Does the configuration change the menu of this surface at all? False for exactly the factory layout (no custom entry, no user separator, factory
 // order): then nothing has to be computed about the selection. True otherwise.
 bool changesMenu(const Config& c, Surface s);
+// "Editar no editor de texto" (built-in "editor" of the item menu): is the option "only on compatible files" on? True when the entry is absent too.
+inline constexpr const char* kEditorId = "editor";
+bool editorOnlyCompatible(const Config& c);
+void setEditorOnlyCompatible(Config* c, bool on);
+// A file of this MIME type is worth opening in a text editor: the type is text/plain or inherits from it (source code, scripts, JSON, XML and
+// +xml types such as SVG, YAML, TOML, .desktop, subtitles, logs, CSV, HTML...), or it is an empty file (application/x-zerosize: an empty .txt
+// is typed that way by GIO). Not: images, audio, video, PDF, office documents, archives, executables, application/octet-stream. Decided only
+// from the type the file information already carries (no read, no stat).
+bool isTextEditableMime(const char* mime);
 // Does any entry of this surface filter by MIME type (a pattern with '/')? Only then does the selection need its MIME types.
 bool filtersByMime(const Config& c, Surface s);
 // True when the sequence of built-in entries and factory separators at the ROOT equals the factory one (custom entries and the user's own

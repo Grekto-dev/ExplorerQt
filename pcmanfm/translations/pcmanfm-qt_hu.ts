@@ -6291,6 +6291,14 @@ Ha most alkalmazza, ezek a módosítások elvesznek.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Megjelenítés &amp;csak kompatibilis fájloknál</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Be: a bejegyzés csak szövegfájloknál jelenik meg (egyszerű szöveg, kód, parancsfájlok, JSON, XML, SVG, naplók, üres fájlok…), és több kijelölt elemnél csak akkor, ha minden fájl szöveg. Ki: minden fájlnál megjelenik.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

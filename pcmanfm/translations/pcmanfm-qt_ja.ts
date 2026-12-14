@@ -6309,6 +6309,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Submenu</source>
         <translation>サブメニュー</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>互換性のあるファイルでのみ表示(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>オン: この項目はテキスト ファイル (プレーン テキスト、コード、スクリプト、JSON、XML、SVG、ログ、空のファイル…) でのみ表示され、複数の項目を選択したときは、すべてのファイルがテキストの場合にのみ表示されます。オフ: すべてのファイルで表示されます。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

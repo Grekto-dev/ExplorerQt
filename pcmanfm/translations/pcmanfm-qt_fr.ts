@@ -6310,6 +6310,14 @@ Si vous appliquez maintenant, ces modifications seront perdues.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Afficher &amp;uniquement pour les fichiers compatibles</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Activé : l'entrée n'apparaît que pour les fichiers texte (texte brut, code, scripts, JSON, XML, SVG, journaux, fichiers vides…) et, si plusieurs éléments sont sélectionnés, seulement si tous les fichiers sont du texte. Désactivé : elle apparaît pour tous les fichiers.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

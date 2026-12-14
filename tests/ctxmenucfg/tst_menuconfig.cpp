@@ -153,6 +153,95 @@ private Q_SLOTS:
         QVERIFY2(r.ok(), qPrintable(allErrors(r)));
         QVERIFY(r.config == EMC::defaultConfig());
     }
+    // ---- "Editar no editor de texto": the option "only on compatible files" (built-in "editor", key onlyCompatibleFiles) ---------------------------
+    void editorOptionIsOnByDefaultAndInOldFilesWithoutTheKey() {
+        QVERIFY(EMC::editorOnlyCompatible(EMC::defaultConfig()));
+        const QByteArray factory = EMC::toJson(EMC::defaultConfig());
+        QVERIFY2(!factory.contains("onlyCompatibleFiles"), "the default value is never written: files stay what older versions wrote");
+        // a file of an older version (no key at all) and one whose layout lacks the entry: both mean ON
+        const EMC::ParseResult r = EMC::parseJson(factory, true);
+        QVERIFY2(r.ok(), qPrintable(allErrors(r)));
+        QVERIFY(EMC::editorOnlyCompatible(r.config));
+        Config noEditor = EMC::defaultConfig();
+        noEditor.item.removeIf([](const Entry& e) { return e.kind == Kind::Builtin && e.id == S("editor"); });
+        QVERIFY(EMC::editorOnlyCompatible(noEditor));
+        EMC::normalize(&noEditor);
+        QVERIFY(EMC::editorOnlyCompatible(noEditor));
+        // the same through the store: a context-menu.json written before the option existed
+        QTemporaryDir dir;
+        const QString file = dir.filePath(S("context-menu.json"));
+        { QFile f(file); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(factory); }
+        Store::setFilePathOverride(file);
+        Store::invalidate();
+        QVERIFY(EMC::editorOnlyCompatible(Store::current()));
+        QVERIFY(Store::currentWarnings().isEmpty());
+        Store::setFilePathOverride(QString());
+        Store::invalidate();
+    }
+    void editorOptionOffRoundTripsAndPersists() {
+        Config c = EMC::defaultConfig();
+        EMC::setEditorOnlyCompatible(&c, false);
+        QVERIFY(!EMC::editorOnlyCompatible(c));
+        QVERIFY(c != EMC::defaultConfig());                  // the editor sees a change (Apply enabled, Restore defaults turns it back on)
+        QVERIFY2(!EMC::changesMenu(c, Surface::Item), "the option alone must not send every right click through the customisation engine");
+        const QByteArray json = EMC::toJson(c);
+        QVERIFY(json.contains("\"onlyCompatibleFiles\": false"));
+        const EMC::ParseResult r = EMC::parseJson(json);
+        QVERIFY2(r.ok(), qPrintable(allErrors(r)));
+        QVERIFY(r.config == c);
+        QVERIFY(!EMC::editorOnlyCompatible(r.config));
+        EMC::setEditorOnlyCompatible(&c, true);
+        QVERIFY(c == EMC::defaultConfig());
+        // written by the store and read back by a fresh cache (what another window/process sees)
+        QTemporaryDir dir;
+        Store::setFilePathOverride(dir.filePath(S("context-menu.json")));
+        Store::invalidate();
+        QVERIFY(EMC::editorOnlyCompatible(Store::current()));
+        Config off = EMC::defaultConfig();
+        EMC::setEditorOnlyCompatible(&off, false);
+        QString err;
+        QVERIFY2(Store::setCurrent(off, &err), qPrintable(err));
+        Store::invalidate();
+        QVERIFY(!EMC::editorOnlyCompatible(Store::current()));
+        QVERIFY(Store::isCustomized());
+        QVERIFY(Store::setCurrent(EMC::defaultConfig(), &err));
+        Store::invalidate();
+        QVERIFY(EMC::editorOnlyCompatible(Store::current()));
+        Store::setFilePathOverride(QString());
+        Store::invalidate();
+    }
+    void editorOptionBelongsToTheEditorEntryAlone() {
+        // the key on another standard entry is an unknown key (strict schema); a wrong value type is an error
+        QByteArray json = EMC::toJson(EMC::defaultConfig());
+        QByteArray other = json;
+        other.replace("\"id\": \"copyPath\",", "\"id\": \"copyPath\", \"onlyCompatibleFiles\": false,");
+        QVERIFY(other != json);
+        QVERIFY(!EMC::parseJson(other).ok());
+        QByteArray wrongType = json;
+        wrongType.replace("\"id\": \"editor\",", "\"id\": \"editor\", \"onlyCompatibleFiles\": \"no\",");
+        QVERIFY(wrongType != json);
+        QVERIFY(!EMC::parseJson(wrongType).ok());
+        // normalize keeps the flag on the editor only
+        Config c = EMC::defaultConfig();
+        for(Entry& e : c.item) if(e.kind == Kind::Builtin) e.onlyCompatible = false;
+        EMC::normalize(&c);
+        for(const Entry& e : c.item) if(e.kind == Kind::Builtin) QCOMPARE(e.onlyCompatible, e.id != S("editor"));
+    }
+    void textEditableMimeRule_data() {
+        QTest::addColumn<QString>("mime"); QTest::addColumn<bool>("text");
+        for(const char* m : {"text/plain", "application/json", "application/xml", "image/svg+xml", "application/x-shellscript", "application/x-desktop", "text/x-python",
+                             "text/x-csrc", "application/javascript", "application/toml", "application/yaml", "application/x-subrip", "text/x-log", "text/x-makefile",
+                             "text/markdown", "text/csv", "text/html", "application/x-zerosize"})
+            QTest::newRow(m) << S(m) << true;
+        for(const char* m : {"image/jpeg", "image/png", "audio/mpeg", "video/mp4", "application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                             "application/vnd.oasis.opendocument.text", "application/zip", "application/x-compressed-tar", "application/x-executable",
+                             "application/x-pie-executable", "application/x-sharedlib", "application/octet-stream", "inode/directory", ""})
+            QTest::newRow(m[0] ? m : "(empty)") << S(m) << false;
+    }
+    void textEditableMimeRule() {
+        QFETCH(QString, mime); QFETCH(bool, text);
+        QCOMPARE(EMC::isTextEditableMime(mime.toUtf8().constData()), text);
+    }
     void customOnlyExportLeavesStandardEntriesOut() {
         Config c = withItem({custom(S("custom.a"), S("A"), S("true"))});
         const QByteArray json = EMC::toJson(c, EMC::ExportScope::CustomOnly);

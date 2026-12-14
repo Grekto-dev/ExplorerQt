@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
+#include <gio/gio.h>   // first: before Qt's `signals` keyword (g_content_type_is_a for isTextEditableMime)
 #include "explorermenuconfig.h"
 #include <QCoreApplication>
 #include <functional>
@@ -190,6 +191,7 @@ QJsonObject entryToJson(const Entry& e) {
     QJsonObject o;
     o.insert(QStringLiteral("id"), e.id);
     o.insert(QStringLiteral("type"), kindId(e.kind));
+    if(e.kind == Kind::Builtin && !e.onlyCompatible) o.insert(QStringLiteral("onlyCompatibleFiles"), false);   // only the non-default value is written
     if(e.kind == Kind::Builtin || e.kind == Kind::Separator) return o;
     o.insert(QStringLiteral("label"), e.label);
     if(!e.icon.isEmpty()) o.insert(QStringLiteral("icon"), e.icon);
@@ -333,6 +335,12 @@ public:
         e->kind = kind;
         switch(kind) {
         case Kind::Builtin:
+            // "Editar no editor de texto" has one option; a file without the key (every file written before it existed) means "on"
+            if(e->id == QLatin1String(kEditorId)) {
+                keys(o, {L("id"), L("type"), L("onlyCompatibleFiles")}, ptr);
+                boolean(o, QStringLiteral("onlyCompatibleFiles"), ptr, &e->onlyCompatible);
+            } else keys(o, {L("id"), L("type")}, ptr);
+            break;
         case Kind::Separator:
             keys(o, {L("id"), L("type")}, ptr);
             break;
@@ -715,8 +723,8 @@ bool operator==(const Filter& a, const Filter& b) {
            && a.classic == b.classic && a.modern == b.modern;
 }
 bool operator==(const Entry& a, const Entry& b) {
-    return a.id == b.id && a.kind == b.kind && a.label == b.label && a.icon == b.icon && a.enabled == b.enabled && a.command == b.command
-           && a.filter == b.filter && a.children == b.children;
+    return a.id == b.id && a.kind == b.kind && a.label == b.label && a.icon == b.icon && a.enabled == b.enabled && a.onlyCompatible == b.onlyCompatible
+           && a.command == b.command && a.filter == b.filter && a.children == b.children;
 }
 bool operator==(const Config& a, const Config& b) { return a.schemaVersion == b.schemaVersion && a.item == b.item && a.background == b.background; }
 
@@ -744,7 +752,32 @@ Config defaultConfig() {
     c.background = defaultLayout(Surface::Background);
     return c;
 }
-bool changesMenu(const Config& c, Surface s) { return c.layout(s) != defaultLayout(s); }
+bool changesMenu(const Config& c, Surface s) {
+    // The editor's "only on compatible files" option is decided where that entry is made (explorercontextmenu.cpp), not by the engine: switching it
+    // off alone must not send every right click through the customisation engine.
+    const QList<Entry>& have = c.layout(s);
+    const QList<Entry> want = defaultLayout(s);
+    if(have.size() != want.size()) return true;
+    for(qsizetype i = 0; i < have.size(); ++i) {
+        if(have.at(i).kind == Kind::Builtin && have.at(i).onlyCompatible != want.at(i).onlyCompatible) {
+            Entry a = have.at(i);
+            a.onlyCompatible = want.at(i).onlyCompatible;
+            if(a != want.at(i)) return true;
+        } else if(have.at(i) != want.at(i)) return true;
+    }
+    return false;
+}
+bool editorOnlyCompatible(const Config& c) {
+    for(const Entry& e : c.item) if(e.kind == Kind::Builtin && e.id == QLatin1String(kEditorId)) return e.onlyCompatible;
+    return true;
+}
+void setEditorOnlyCompatible(Config* c, bool on) {
+    for(Entry& e : c->item) if(e.kind == Kind::Builtin && e.id == QLatin1String(kEditorId)) e.onlyCompatible = on;
+}
+bool isTextEditableMime(const char* mime) {
+    if(!mime || !*mime) return false;
+    return g_content_type_is_a(mime, "text/plain") || qstrcmp(mime, "application/x-zerosize") == 0;
+}
 bool filtersByMime(const Config& c, Surface s) {
     std::function<bool(const QList<Entry>&)> any = [&](const QList<Entry>& l) {
         for(const Entry& e : l) {
@@ -1085,6 +1118,7 @@ QStringList normalize(Config* c) {
                     if(!atRoot) { notes << tr("«%1» é um item padrão e voltou ao nível raiz.").arg(labelOf(e.id)); list.removeAt(i); continue; }
                     if(seenBuiltin.contains(e.id)) { notes << tr("«%1» estava repetido; a cópia foi ignorada.").arg(labelOf(e.id)); list.removeAt(i); continue; }
                     seenBuiltin.insert(e.id);
+                    if(s != Surface::Item || e.id != QLatin1String(kEditorId)) e.onlyCompatible = true;   // the option belongs to the editor alone
                     ++i;
                     continue;
                 }

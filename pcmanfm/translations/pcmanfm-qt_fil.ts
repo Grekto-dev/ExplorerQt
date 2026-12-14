@@ -6294,6 +6294,14 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
         <source>Submenu</source>
         <translation>Submenu</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Ipakita &amp;lang sa mga compatible na file</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Naka-on: lumalabas lang ang entry sa mga text file (plain text, code, script, JSON, XML, SVG, log, walang lamang file…) at, kapag maraming item ang napili, kung text lang ang lahat ng file. Naka-off: lumalabas ito sa lahat ng file.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

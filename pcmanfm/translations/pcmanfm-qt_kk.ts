@@ -6313,6 +6313,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Submenu</source>
         <translation>Қосалқы мәзір</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>&amp;Тек үйлесімді файлдарда көрсету</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Қосулы: жазба тек мәтіндік файлдарда көрсетіледі (қарапайым мәтін, код, скрипттер, JSON, XML, SVG, журналдар, бос файлдар…), ал бірнеше элемент таңдалғанда барлық файл мәтін болса ғана. Сөндірулі: барлық файлдарда көрсетіледі.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

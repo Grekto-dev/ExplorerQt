@@ -210,7 +210,8 @@ class CtxModernListTest : public QObject {
             if(cond.isEmpty() || cond == u"openWith"_s || cond == u"pin"_s || cond == u"terminal"_s || cond == u"create"_s || cond == u"view"_s || cond == u"copyPath"_s) return true;
             if(cond == u"sendTo"_s) return !trash && !kind.contains(u"mixed"_s) && !kind.contains(u"folder"_s);   // files only, local
             if(cond == u"compress"_s) return !trash;
-            if(cond == u"editor"_s) return textEditorConfigured();
+            // the reference's photo row is the Windows (Notepad on every file); here it is the option "only on compatible files", on by default
+            if(cond == u"editor"_s) return textEditorConfigured() && (kind != u"jpg"_s || !PCManFM::ExplorerMenuConfig::editorOnlyCompatible(PCManFM::ExplorerMenuStore::current()));
             if(cond == u"rotate"_s) return PCManFM::ExplorerImageRotate::anySupported({QByteArray("image/jpeg")});
             if(cond == u"wallpaper"_s) return PCManFM::ExplorerWallpaper::capability().available && PCManFM::ExplorerWallpaper::mimeSupported(QByteArray("image/jpeg"));
             return false;
@@ -285,6 +286,24 @@ private Q_SLOTS:
     // Allocations of the main thread while one menu is built (libfm menu + icon row + list + customisation), after the first popup of the process has
     // filled the caches. Measured on the shipped code: txt 3711, jpg 5982, folder 3632, background 1319 (eager Send to / Compress to / View, the editor
     // looked up twice, the wallpaper probe at every click: 5023, 7429, 4056, 1331); the budget is the measure + 12 %.
+    // "Editar no editor de texto" in the Windows 11 list follows the option "only on compatible files": on (default) = text only, off = every file
+    void editorRowFollowsTheCompatibleFilesOption() {
+        if(!textEditorConfigured()) QSKIP("no default text editor in this environment");
+        namespace EMC = PCManFM::ExplorerMenuConfig;
+        const auto set = [](bool on) { EMC::Config c = PCManFM::ExplorerMenuStore::current(); EMC::setEditorOnlyCompatible(&c, on); return PCManFM::ExplorerMenuStore::setCurrent(c); };
+        const auto restore = qScopeGuard([&] { set(true); });
+        for(const bool only : {true, false}) {
+            QVERIFY(set(only));
+            for(const QString kind : {u"txt"_s, u"jpg"_s, u"mixed"_s}) {
+                Case c; build(c, kind, false); QMenu& menu = *c.shown(); show(menu);
+                bool has = false;
+                for(const Row& r : rowsOf(menu)) has = has || r.label == u"Editar no editor de texto"_s;
+                menu.close();
+                const bool want = kind != u"jpg"_s || !only;
+                QVERIFY2(has == want, qPrintable(u"%1, option %2: %3"_s.arg(kind, only ? u"on"_s : u"off"_s, has ? u"shown"_s : u"missing"_s)));
+            }
+        }
+    }
     void popupBuildBudget_data() {
         QTest::addColumn<QString>("kind"); QTest::addColumn<int>("maxMallocs"); QTest::addColumn<int>("lazySubmenus");
         QTest::newRow("txt") << u"txt"_s << 4160 << 2; QTest::newRow("jpg") << u"jpg"_s << 6700 << 2;

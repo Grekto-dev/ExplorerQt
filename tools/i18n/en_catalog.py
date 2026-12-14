@@ -2160,3 +2160,7 @@ add('PCManFM::ExplorerProperties', [  # p14 Details tab by file type (en-US Wind
     ("%1 (este computador)", "%1 (this PC)"),
     ("Ponto único", "Spot"),
 ])
+add('PCManFM::ExplorerMenuEditor', [
+    ('Mostrar s&omente em arquivos compatíveis', 'Show &only on compatible files'),
+    ('Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.', 'On: the entry appears only on text files (plain text, code, scripts, JSON, XML, SVG, logs, empty files…) and, with several items selected, only if every file is text. Off: it appears on every file.'),
+])

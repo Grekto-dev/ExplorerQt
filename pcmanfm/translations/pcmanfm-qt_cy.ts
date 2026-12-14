@@ -6287,6 +6287,14 @@ Os byddwch yn gweithredu nawr, bydd y newidiadau hynny'n cael eu colli.</transla
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Dangos ar ffeiliau cydnaws yn &amp;unig</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Ymlaen: mae'r cofnod yn ymddangos ar ffeiliau testun yn unig (testun plaen, cod, sgriptiau, JSON, XML, SVG, logiau, ffeiliau gwag…) a, gyda sawl eitem wedi'u dewis, dim ond os yw pob ffeil yn destun. I ffwrdd: mae'n ymddangos ar bob ffeil.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

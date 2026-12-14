@@ -5437,6 +5437,14 @@ If you apply now, those changes will be lost.</translation>
         <source>Separador</source>
         <translation>Separator</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Show &amp;only on compatible files</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>On: the entry appears only on text files (plain text, code, scripts, JSON, XML, SVG, logs, empty files…) and, with several items selected, only if every file is text. Off: it appears on every file.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

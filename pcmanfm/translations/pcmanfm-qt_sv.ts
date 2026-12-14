@@ -6313,6 +6313,14 @@ Om du tillämpar nu går de ändringarna förlorade.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Visa &amp;bara för kompatibla filer</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>På: posten visas bara för textfiler (ren text, kod, skript, JSON, XML, SVG, loggar, tomma filer…) och, när flera objekt är markerade, bara om alla filer är text. Av: den visas för alla filer.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

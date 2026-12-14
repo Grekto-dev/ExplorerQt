@@ -254,6 +254,7 @@ bool ExplorerMenuTree::simulateDrop(const QString& id, const QPoint& viewportPos
 struct ExplorerMenuEditor::Panel {
     QWidget* page = nullptr;
     QLabel* note = nullptr;
+    QCheckBox* onlyCompatible = nullptr;   // the built-in "Editar no editor de texto" only: "only on compatible files"
     QGroupBox *general = nullptr, *command = nullptr, *filter = nullptr;
     QLineEdit *label = nullptr, *icon = nullptr, *program = nullptr, *workDir = nullptr, *include = nullptr, *exclude = nullptr;
     QPlainTextEdit* args = nullptr;
@@ -678,6 +679,24 @@ void ExplorerMenuEditor::buildPanel(QWidget* page) {
     P.note->setObjectName(QStringLiteral("menuEditorNote"));
     P.note->setWordWrap(true);
     v->addWidget(P.note);
+    // The one standard entry with an option, shown on its own row: "Editar no editor de texto" on text files only (on by default) or on every file.
+    P.onlyCompatible = new QCheckBox(tr("Mostrar s&omente em arquivos compatíveis"), page);
+    P.onlyCompatible->setObjectName(QStringLiteral("menuEditorEditorOnlyCompatible"));
+    P.onlyCompatible->setToolTip(tr("Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) "
+                                    "e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos."));
+    P.onlyCompatible->setVisible(false);
+    v->addWidget(P.onlyCompatible);
+    connect(P.onlyCompatible, &QCheckBox::toggled, this, [this](bool on) {
+        if(loadingPanel_ || closing_) return;
+        Loc l;
+        const QString id = selectedId();
+        if(id.isEmpty() || !locate(rootList(), id, &l)) return;
+        Entry& cur = (*l.list)[l.index];
+        if(cur.kind != Kind::Builtin || cur.id != QLatin1String(EMC::kEditorId) || cur.onlyCompatible == on) return;
+        cur.onlyCompatible = on;
+        commit();
+        refreshPreview();
+    });
 
     P.general = new QGroupBox(tr("Entrada"), page);
     auto* gf = new QFormLayout(P.general);
@@ -1473,11 +1492,15 @@ void ExplorerMenuEditor::refreshPanel() {
     P.filter->setVisible(editable);
     P.error->setVisible(editable);
     P.note->setVisible(!editable);
+    const bool editorOption = e && e->kind == Kind::Builtin && surface_ == Surface::Item && e->id == QLatin1String(EMC::kEditorId);
+    P.onlyCompatible->setVisible(editorOption);
+    if(editorOption) P.onlyCompatible->setChecked(e->onlyCompatible);
     if(!e) P.note->setText(tr("Selecione uma entrada na lista, ou use Adicionar entrada."));
     else if(e->kind == Kind::Builtin) {
         const auto* info = EMC::builtinInfo(surface_, e->id);
         P.note->setText(tr("«%1» é um item padrão do menu de contexto. Ele pode ser movido (Subir, Descer, arrastar), mas não pode ser removido, renomeado nem alterado.")
                             .arg(info ? plainLabel(QCoreApplication::translate("PCManFM::ExplorerMenuEditor", info->label)) : e->id));
+        if(editorOption) P.note->setText(P.note->text() + QLatin1Char('\n') + P.onlyCompatible->toolTip());
     } else if(e->kind == Kind::Separator) P.note->setText(tr("Separador: uma linha entre grupos de entradas. Pode ser movido, duplicado ou removido."));
     if(editable) {
         P.label->setText(e->label);
@@ -1618,6 +1641,11 @@ void ExplorerMenuEditor::refreshPreview() {
             const bool isArchive = !ctx.items.isEmpty() && archive.match(ctx.items.first().mimes.value(0)).hasMatch();
             if((e.id == QLatin1String("extractTo") || e.id == QLatin1String("extractHere")) && !isArchive) continue;
             if(e.id == QLatin1String("editor") && isArchive) continue;
+            if(e.id == QLatin1String(EMC::kEditorId) && EMC::editorOnlyCompatible(working_)) {   // the same rule as the real menu, on the sample's type
+                bool text = true;
+                for(const EMC::Item& it : std::as_const(ctx.items)) text = text && EMC::isTextEditableMime(it.mimes.value(0).toUtf8().constData());
+                if(!text) continue;
+            }
         }
         base << e.id;
     }

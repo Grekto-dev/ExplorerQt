@@ -6289,6 +6289,14 @@ Má chuireann tú i bhfeidhm anois, caillfear na hathruithe sin.</translation>
         <source>Submenu</source>
         <translation>Fo-roghchlár</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Taispeáin ar chomhaid chomhoiriúnacha &amp;amháin</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Ar siúl: ní thaispeántar an iontráil ach ar chomhaid téacs (gnáth-théacs, cód, scripteanna, JSON, XML, SVG, logaí, comhaid fholmha…) agus, nuair a roghnaítear roinnt míreanna, ach amháin más téacs iad na comhaid go léir. As: taispeántar í ar gach comhad.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

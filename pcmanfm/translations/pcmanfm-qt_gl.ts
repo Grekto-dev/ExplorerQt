@@ -6300,6 +6300,14 @@ Se aplicas agora, eses cambios perderanse.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Amosar &amp;só en ficheiros compatibles</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Activado: a entrada só aparece en ficheiros de texto (texto simple, código, scripts, JSON, XML, SVG, rexistros, ficheiros baleiros…) e, con varios elementos seleccionados, só se todos os ficheiros son de texto. Desactivado: aparece en todos os ficheiros.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

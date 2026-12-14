@@ -6307,6 +6307,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Submenu</source>
         <translation>하위 메뉴</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>호환되는 파일에서만 표시(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>켜짐: 이 항목은 텍스트 파일(일반 텍스트, 코드, 스크립트, JSON, XML, SVG, 로그, 빈 파일…)에서만 표시되며, 여러 항목을 선택한 경우 모든 파일이 텍스트일 때만 표시됩니다. 꺼짐: 모든 파일에서 표시됩니다.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

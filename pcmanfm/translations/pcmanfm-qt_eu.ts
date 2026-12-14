@@ -6284,6 +6284,14 @@ Orain aplikatzen baduzu, aldaketa horiek galduko dira.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Erakutsi fitxategi bateragarrietan &amp;soilik</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Aktibatuta: sarrera testu-fitxategietan soilik agertzen da (testu arrunta, kodea, script-ak, JSON, XML, SVG, erregistroak, fitxategi hutsak…) eta, hainbat elementu hautatuta daudenean, fitxategi guztiak testua badira soilik. Desaktibatuta: fitxategi guztietan agertzen da.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

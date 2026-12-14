@@ -281,6 +281,21 @@ bool launchInTextEditor(const QStringList& paths) {
     return ok;
 }
 
+// "Editar no editor de texto" on these files (native, not folders, not archives)? With the entry's option "only on compatible files" (on by default,
+// context-menu.json) every file must be text (EMC::isTextEditableMime on the type libfm already has: nothing is read or stat'ed); a selection that
+// mixes text with an image or a binary gets no entry. Folders never count (the entry opens the files only). The menu configuration is consulted
+// only when a non-text file is there, so a text file costs no lookup at all. Off: every file, as before the option existed.
+bool editorFitsFiles(const Fm::FileInfoList& files) {
+    const Fm::MimeType* known = nullptr;   // a selection of one type asks GIO once
+    for(const auto& f : files) {
+        const auto& mt = f->mimeType();
+        if(mt && mt.get() == known) continue;
+        if(!mt || !ExplorerMenuConfig::isTextEditableMime(mt->name())) return !ExplorerMenuConfig::editorOnlyCompatible(ExplorerMenuStore::current());
+        known = mt.get();
+    }
+    return true;
+}
+
 bool isArchiveMime(const Fm::FileInfoPtr& f) {
     auto* archiver = Fm::Archiver::defaultArchiver();
     return archiver && f->mimeType() && archiver->isMimeTypeSupported(f->mimeType()->name());
@@ -1183,9 +1198,10 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
         });
         pin->setObjectName(QStringLiteral("explorerClassicPin"));
     }
-    // "Editar no Bloco de Notas" -> the default text editor, only when one is really configured (reference: txt, jpg, mp3, multi; not zip).
+    // "Editar no Bloco de Notas" -> the default text editor, only when one is really configured (reference: txt, jpg, mp3, multi; not zip). The
+    // Windows offers it on a photo too; here it is shown only on text files unless the user switched the entry's option off (editorFitsFiles).
     QAction* editor = nullptr;
-    if(!trash && !plainFiles.empty() && !defaultTextEditorName().isEmpty()) {
+    if(!trash && !plainFiles.empty() && !defaultTextEditorName().isEmpty() && editorFitsFiles(plainFiles)) {
         QStringList paths;
         for(const auto& f : plainFiles) paths << nativePath(f->path());
         editor = makeAction(menu, QObject::tr("Editar no e&ditor de texto"), [paths] { launchInTextEditor(paths); });

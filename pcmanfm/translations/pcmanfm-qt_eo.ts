@@ -6277,6 +6277,14 @@ Se vi aplikas nun, tiuj ŝanĝoj perdiĝos.</translation>
         <source>Submenu</source>
         <translation>Submenuo</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Montri &amp;nur ĉe kongruaj dosieroj</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Ŝaltita: la ero aperas nur ĉe tekstaj dosieroj (simpla teksto, kodo, skriptoj, JSON, XML, SVG, protokoloj, malplenaj dosieroj…) kaj, kun pluraj elektitaj eroj, nur se ĉiuj dosieroj estas tekstaj. Malŝaltita: ĝi aperas ĉe ĉiuj dosieroj.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

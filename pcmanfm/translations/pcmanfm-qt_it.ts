@@ -6312,6 +6312,14 @@ Se applichi ora, quelle modifiche andranno perse.</translation>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Mostra &amp;solo sui file compatibili</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Attivo: la voce compare solo sui file di testo (testo semplice, codice, script, JSON, XML, SVG, log, file vuoti…) e, con più elementi selezionati, solo se tutti i file sono di testo. Disattivo: compare su tutti i file.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

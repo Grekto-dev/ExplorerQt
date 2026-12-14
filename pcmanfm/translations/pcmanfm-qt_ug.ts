@@ -6271,6 +6271,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>ماس ھۆججەتلەردىلا كۆرسەت(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>ئوچۇق: بۇ تۈر پەقەت تېكىست ھۆججەتلىرىدە كۆرۈنىدۇ (ساپ تېكىست، كود، قوليازما، JSON، XML، SVG، خاتىرە، قۇرۇق ھۆججەت…)، بىر قانچە تۈر تاللانغاندا بارلىق ھۆججەتلەر تېكىست بولغاندىلا كۆرۈنىدۇ. تاقاق: بارلىق ھۆججەتلەردە كۆرۈنىدۇ.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

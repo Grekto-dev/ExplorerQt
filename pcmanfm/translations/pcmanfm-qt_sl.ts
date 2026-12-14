@@ -6293,6 +6293,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Prikaži &amp;samo pri združljivih datotekah</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Vklopljeno: vnos se prikaže samo pri besedilnih datotekah (navadno besedilo, koda, skripti, JSON, XML, SVG, dnevniki, prazne datoteke…), pri več izbranih elementih pa samo, če so vse datoteke besedilne. Izklopljeno: prikaže se pri vseh datotekah.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

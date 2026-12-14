@@ -6,6 +6,8 @@
 #include "explorericons.h"
 #include "explorerasyncsave.h"
 #include "explorerfolderoptions.h"
+#include "explorermenuconfig.h"
+#include "explorermenustore.h"
 #include "explorernewmenu.h"
 #include "explorertokens.h"
 #include "mainwindow.h"
@@ -438,11 +440,18 @@ private Q_SLOTS:
         QFETCH(QStringList, reference);
         QFETCH(QStringList, linuxExtra);
         settings().setClassicContextMenu(true);
+        // The Windows shows "Editar no Bloco de Notas" on a photo and a song too: that is the option "only on compatible files" OFF. With it ON (the
+        // default) the entry stays only where every file is text.
+        const bool allText = names == QStringList{QStringLiteral("a.txt")};
+        const auto restore = qScopeGuard([] { setEditorOnlyCompatible(true); });
+        for(const bool onlyCompatible : {false, true})
         for(const bool dark : {true, false}) {
+            setEditorOnlyCompatible(onlyCompatible);
             dark ? useDark() : useLight();
             MainWindow w(path(root_->path()));
             w.show();
             QStringList expected = expectedFromReference(reference, keptFileItems(), fileRenames());
+            if(onlyCompatible && !allText) expected.removeAll(QStringLiteral("Editar no editor de texto"));
             if(names == QStringList{QStringLiteral("pacote.zip")}) {   // the Windows treats .zip as a folder (kWindowsOnlyOmitted): no new tab/window for a file
                 expected.removeAll(QStringLiteral("Abrir em nova janela"));
                 expected.removeAll(QStringLiteral("Abrir em nova guia"));
@@ -461,6 +470,121 @@ private Q_SLOTS:
             QVERIFY(!QTest::currentTestFailed());
             QApplication::setPalette(savedPalette_);
         }
+    }
+
+    // ---- "Editar no editor de texto": only on compatible (text) files while the entry's option is on (the default); off = every file ----------------
+    static void setEditorOnlyCompatible(bool on) {
+        PCManFM::ExplorerMenuConfig::Config c = PCManFM::ExplorerMenuStore::current();
+        PCManFM::ExplorerMenuConfig::setEditorOnlyCompatible(&c, on);
+        QString error;
+        QVERIFY2(PCManFM::ExplorerMenuStore::setCurrent(c, &error), qPrintable(error));
+    }
+    void makeEditorFixtures() {
+        const auto file = [&](const char* name, const QByteArray& bytes) {
+            QFile b(root_->filePath(QString::fromUtf8(name)));
+            QVERIFY(b.open(QIODevice::WriteOnly)); b.write(bytes); b.close();
+        };
+        file("dados.json", "{\"a\": [1, 2]}\n");
+        file("script.sh", "#!/bin/sh\necho ok\n");
+        file("desenho.svg", "<?xml version=\"1.0\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4\" height=\"4\"/>\n");
+        file("vazio.txt", QByteArray());
+        file("LEIAME", "Leia isto antes de instalar.\nSegunda linha de texto.\n");
+        file("video.mp4", QByteArray("\0\0\0\x18" "ftypmp42\0\0\0\0mp42isom\0\0\0\x08" "free", 32));
+        file("manual.pdf", "%PDF-1.4\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n");
+        file("carta.docx", QByteArray("PK\x03\x04\x14\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\x13\0\0\0[Content_Types].xml", 49));
+        QFile elf(QStringLiteral("/bin/true"));
+        QVERIFY(elf.open(QIODevice::ReadOnly));
+        file("programa", elf.readAll());
+    }
+    void editorEntryOnlyOnCompatibleFiles_data() {
+        QTest::addColumn<QStringList>("names");
+        QTest::addColumn<bool>("onlyCompatible");
+        QTest::addColumn<bool>("shown");
+        const auto row = [](const char* tag, const QStringList& names, bool only, bool shown) { QTest::newRow(tag) << names << only << shown; };
+        // ON (default): text and things that inherit from text/plain, empty files; nothing else; several files: every one must be text
+        row("on txt", {QStringLiteral("a.txt")}, true, true);
+        row("on json", {QStringLiteral("dados.json")}, true, true);
+        row("on sh", {QStringLiteral("script.sh")}, true, true);
+        row("on svg", {QStringLiteral("desenho.svg")}, true, true);
+        row("on empty txt", {QStringLiteral("vazio.txt")}, true, true);
+        row("on text without extension", {QStringLiteral("LEIAME")}, true, true);
+        row("on several text", {QStringLiteral("a.txt"), QStringLiteral("dados.json"), QStringLiteral("LEIAME")}, true, true);
+        row("on folder + text", {QStringLiteral("Documentos"), QStringLiteral("a.txt")}, true, true);   // folders do not count: the entry opens the files
+        row("on jpg", {QStringLiteral("foto.jpg")}, true, false);
+        row("on mp3", {QStringLiteral("musica.mp3")}, true, false);
+        row("on mp4", {QStringLiteral("video.mp4")}, true, false);
+        row("on pdf", {QStringLiteral("manual.pdf")}, true, false);
+        row("on docx", {QStringLiteral("carta.docx")}, true, false);
+        row("on zip", {QStringLiteral("pacote.zip")}, true, false);
+        row("on ELF", {QStringLiteral("programa")}, true, false);
+        row("on text + jpg", {QStringLiteral("a.txt"), QStringLiteral("foto.jpg")}, true, false);
+        // OFF: every file, as before the option existed
+        row("off txt", {QStringLiteral("a.txt")}, false, true);
+        row("off jpg", {QStringLiteral("foto.jpg")}, false, true);
+        row("off mp3", {QStringLiteral("musica.mp3")}, false, true);
+        row("off mp4", {QStringLiteral("video.mp4")}, false, true);
+        row("off pdf", {QStringLiteral("manual.pdf")}, false, true);
+        row("off ELF", {QStringLiteral("programa")}, false, true);
+        row("off text + jpg", {QStringLiteral("a.txt"), QStringLiteral("foto.jpg")}, false, true);
+    }
+    void editorEntryOnlyOnCompatibleFiles() {
+        QFETCH(QStringList, names);
+        QFETCH(bool, onlyCompatible);
+        QFETCH(bool, shown);
+        makeEditorFixtures();
+        const auto restore = qScopeGuard([] { setEditorOnlyCompatible(true); });
+        setEditorOnlyCompatible(onlyCompatible);
+        for(const bool classic : {true, false}) {
+            settings().setClassicContextMenu(classic);
+            MainWindow w(path(root_->path()));
+            w.show();
+            rightClickMany(w, names, [&](QMenu* m) {
+                // classic: a row of this menu; Windows 11 list: the same action, adopted by the list (objectName kept)
+                bool found = false;
+                for(QAction* a : m->findChildren<QAction*>()) if(a->objectName() == QLatin1String("explorerClassicEditor") && a->isVisible()) found = true;
+                QVERIFY2(found == shown, qPrintable(QStringLiteral("%1 menu on %2: editor entry %3").arg(classic ? QStringLiteral("classic") : QStringLiteral("modern"),
+                         names.join(QLatin1Char(',')), found ? QStringLiteral("shown") : QStringLiteral("missing"))));
+                m->close();
+            });
+            QVERIFY(!QTest::currentTestFailed());
+        }
+        settings().setClassicContextMenu(true);
+    }
+    void editorOptionTakesEffectAtOnceAndOldConfigMeansOn() {
+        settings().setClassicContextMenu(true);
+        const auto restore = qScopeGuard([] { setEditorOnlyCompatible(true); });
+        // a context-menu.json of an older version: the factory layout with no option key -> ON
+        {
+            const QString file = PCManFM::ExplorerMenuStore::filePath();
+            QDir().mkpath(QFileInfo(file).absolutePath());
+            QSaveFile f(file);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            const QByteArray old = PCManFM::ExplorerMenuConfig::toJson(PCManFM::ExplorerMenuConfig::defaultConfig());
+            QVERIFY(!old.contains("onlyCompatibleFiles"));
+            f.write(old);
+            QVERIFY(f.commit());
+            PCManFM::ExplorerMenuStore::invalidate();
+        }
+        MainWindow w(path(root_->path()));
+        w.show();
+        const auto editorIn = [](QMenu* m) { return find(m, QStringLiteral("Editar no editor de texto")) != nullptr; };
+        bool has = true;
+        rightClick(w, QStringLiteral("foto.jpg"), [&](QMenu* m) { has = editorIn(m); });
+        QVERIFY2(!has, "an old configuration without the key must behave as ON");
+        // switched off (what the menu editor's Apply does): the SAME window shows it on the next right click, and the file says so
+        setEditorOnlyCompatible(false);
+        rightClick(w, QStringLiteral("foto.jpg"), [&](QMenu* m) { has = editorIn(m); });
+        QVERIFY2(has, "off: the entry is back on a photo at once");
+        {
+            QFile f(PCManFM::ExplorerMenuStore::filePath());
+            QVERIFY(f.open(QIODevice::ReadOnly));
+            QVERIFY(f.readAll().contains("\"onlyCompatibleFiles\": false"));
+        }
+        setEditorOnlyCompatible(true);
+        rightClick(w, QStringLiteral("foto.jpg"), [&](QMenu* m) { has = editorIn(m); });
+        QVERIFY(!has);
+        rightClick(w, QStringLiteral("a.txt"), [&](QMenu* m) { has = editorIn(m); });
+        QVERIFY(has);
     }
 
     void editorEntryRunsTheDefaultTextEditorOnRegularFiles() {

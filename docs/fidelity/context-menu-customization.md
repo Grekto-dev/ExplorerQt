@@ -90,6 +90,9 @@ With the factory configuration the menu stays **bit for bit** as before (the eng
   `menus`, `filter.selection{min,max}`) is **migrated** (warning). A `migrate*` chain remains for future versions.
 * **Nothing is executed on import or load** (the test `importNeverExecutesAnything` and the import capture check the proof file).
 * Export: "All" or "only custom entries" (without default items and without factory separators).
+* **The one option of a default item**: `{"id": "editor", "type": "builtin", "onlyCompatibleFiles": false}`. The key is accepted on the
+  `editor` item of `item` only (anywhere else it is an unknown key), it is written only when `false`, and a file without it (every file written
+  before the option existed) means `true`. See "Edit in text editor: only on compatible files" below.
 
 ## Persistence
 
@@ -134,6 +137,29 @@ next menu of **all** windows, without restarting. The editor's geometry is kept 
   commands** (location, label, command line; shell ones in red) and the checkbox "Entendo que estes comandos poderão ser executados…" (I understand that these commands may be executed…), without
   which the **Import** button stays disabled. Modes **Merge** (appends; the order of the defaults stays; ids renewed on collision) and **Replace**
   (uses the file; the defaults remain). The import only changes the editor's working copy (undoable) — nothing goes to disk before Apply.
+
+## Edit in text editor: only on compatible files
+
+The default item **Edit in text editor** has a check box on its own row of the editor: select the row and the right pane shows
+**Show only on compatible files** (`menuEditorEditorOnlyCompatible`), on by default for new and existing profiles. It lives there, not in
+Folder Options, because that is where the user already arranges this entry and because it is stored with the menu (`context-menu.json`,
+`onlyCompatibleFiles`): Apply takes effect for the next menu of every window, Undo/Redo and Restore Defaults include it, and the preview of the editor
+follows the same rule for its sample name.
+
+* **On**: the entry appears only when **every selected file** is text: its MIME type is `text/plain` or inherits from it (GIO
+  `g_content_type_is_a`: source code, scripts, JSON, XML and `+xml` types such as SVG, YAML, TOML, `.desktop`, subtitles, logs, CSV, HTML, and
+  `.conf`/`.ini`/`Dockerfile`/files without extension whose content GIO sniffs as text), or it is an **empty file** (`application/x-zerosize`, the
+  type GIO gives an empty `.txt`). Not text: images (raster), audio, video, PDF, office documents, archives, executables,
+  `application/octet-stream`, backup files (`application/x-trash`). Folders in the selection do not count (the entry opens the files only, as
+  before); one non-text file hides the entry for the whole selection.
+* **Off**: the entry appears on every regular, local, non-archive file, as before the option existed (the Windows shows "Edit in Notepad" on a
+  photo or a song too).
+* **Cost**: the decision uses the MIME type the file information already carries (no read, no `stat`), asks GIO once per distinct type of the
+  selection, and reads the menu configuration only when a non-text file is selected. The option alone does not make the menus go through the
+  customisation engine (`changesMenu` ignores it). Same rule in the classic menu, the Windows 11 list and the editor's preview.
+* Tests: `menu-config-model` (`editorOption*`, `textEditableMimeRule`), `menu-config-editor` (`editorEntryHasTheOnlyCompatibleFilesOption`),
+  `explorer-ctxmenu` (`editorEntryOnlyOnCompatibleFiles`, `editorOptionTakesEffectAtOnceAndOldConfigMeansOn`, the reference order in both
+  states), `explorer-ctxmenu-modernlist` (`editorRowFollowsTheCompatibleFilesOption`).
 
 ## Editor window
 

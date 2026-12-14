@@ -6314,6 +6314,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Εμφάνιση &amp;μόνο σε συμβατά αρχεία</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Ενεργό: η καταχώριση εμφανίζεται μόνο σε αρχεία κειμένου (απλό κείμενο, κώδικας, σενάρια, JSON, XML, SVG, αρχεία καταγραφής, κενά αρχεία…) και, με πολλά επιλεγμένα στοιχεία, μόνο αν όλα τα αρχεία είναι κείμενο. Ανενεργό: εμφανίζεται σε όλα τα αρχεία.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

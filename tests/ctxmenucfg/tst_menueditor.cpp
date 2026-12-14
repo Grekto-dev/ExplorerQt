@@ -842,6 +842,55 @@ private Q_SLOTS:
         target->setCurrentIndex(0);
         QVERIFY(texts().contains(S("Só pastas")));
     }
+    // "Editar no editor de texto": its row of the list carries the option "only on compatible files" (on by default). Toggling it is an edit like any other
+    // (undo, Apply), the preview follows at once, Apply writes the key and the menus read it; the other standard rows have no such box.
+    void editorEntryHasTheOnlyCompatibleFilesOption() {
+        open();   // no file: the factory menu
+        auto* box = child<QCheckBox>(ed_.data(), "menuEditorEditorOnlyCompatible");
+        QVERIFY(box);
+        auto* pv = child<QTreeWidget>(ed_.data(), "menuEditorPreview");
+        const auto previewHasEditor = [&] { for(QTreeWidgetItemIterator it(pv); *it; ++it) if((*it)->text(0) == S("Editar no editor de texto")) return true; return false; };
+        QVERIFY(ed_->selectEntry(S("copyPath")));
+        QVERIFY(box->isHidden());
+        QVERIFY(ed_->selectEntry(S("editor")));
+        QVERIFY(!box->isHidden());
+        QVERIFY(box->isChecked());                      // default ON
+        QVERIFY(!box->text().isEmpty());
+        QVERIFY(!ed_->dirty());
+        edit(child<QLineEdit>(ed_.data(), "menuEditorPreviewName"), S("foto.jpg"));
+        QVERIFY2(!previewHasEditor(), "on: not on a photo");
+        edit(child<QLineEdit>(ed_.data(), "menuEditorPreviewName"), S("dados.json"));
+        QVERIFY2(previewHasEditor(), "on: JSON is text");
+        edit(child<QLineEdit>(ed_.data(), "menuEditorPreviewName"), S("foto.jpg"));
+        box->click();                                   // OFF
+        QVERIFY(!box->isChecked());
+        QVERIFY(ed_->dirty());
+        QVERIFY(!EMC::editorOnlyCompatible(ed_->config()));
+        QVERIFY2(previewHasEditor(), "off: every file");
+        ed_->undo();
+        QVERIFY(EMC::editorOnlyCompatible(ed_->config()));
+        QVERIFY(box->isChecked());
+        ed_->redo();
+        QVERIFY(!box->isChecked());
+        QVERIFY(ed_->apply());
+        Store::invalidate();
+        QVERIFY(!EMC::editorOnlyCompatible(Store::current()));
+        { QFile f(storePath()); QVERIFY(f.open(QIODevice::ReadOnly)); QVERIFY(f.readAll().contains("\"onlyCompatibleFiles\": false")); }
+        // a new window reads it back; Restore defaults turns it on again
+        open();
+        box = child<QCheckBox>(ed_.data(), "menuEditorEditorOnlyCompatible");
+        QVERIFY(ed_->selectEntry(S("editor")));
+        QVERIFY(!box->isChecked());
+        ed_->restoreDefaults(true);
+        QVERIFY(ed_->selectEntry(S("editor")));
+        QVERIFY(box->isChecked());
+        QVERIFY(ed_->apply());
+        Store::invalidate();
+        QVERIFY(EMC::editorOnlyCompatible(Store::current()));
+        // the background surface has no editor entry and no box
+        ed_->setSurface(Surface::Background);
+        QVERIFY(box->isHidden());
+    }
 };
 
 QTEST_MAIN(TstMenuEditor)

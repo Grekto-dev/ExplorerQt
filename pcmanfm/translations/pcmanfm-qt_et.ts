@@ -6312,6 +6312,14 @@ Kui rakendate nüüd, lähevad need muudatused kaduma.</translation>
         <source>Submenu</source>
         <translation>Alammenüü</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>Kuva &amp;ainult ühilduvate failide puhul</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>Sees: kirje kuvatakse ainult tekstifailide puhul (lihttekst, kood, skriptid, JSON, XML, SVG, logid, tühjad failid…) ja mitme valitud üksuse korral ainult siis, kui kõik failid on tekst. Väljas: kirje kuvatakse kõigi failide puhul.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>

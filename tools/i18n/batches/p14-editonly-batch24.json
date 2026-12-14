@@ -1,0 +1,450 @@
+{
+ "batch": 24,
+ "what": "p14 (0.3.x): context-menu editor, 'Edit in text editor' entry: the 'Show only on compatible files' checkbox and its tooltip (on = text files only, off = every file); arn, lg, ie and kab kept in English on purpose",
+ "todo": [
+  {
+   "id": 2260,
+   "context": "PCManFM::ExplorerMenuEditor",
+   "source": "Mostrar s&omente em arquivos compatíveis",
+   "en": "Show &only on compatible files",
+   "numerus": false,
+   "comment": null
+  },
+  {
+   "id": 2261,
+   "context": "PCManFM::ExplorerMenuEditor",
+   "source": "Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.",
+   "en": "On: the entry appears only on text files (plain text, code, scripts, JSON, XML, SVG, logs, empty files…) and, with several items selected, only if every file is text. Off: it appears on every file.",
+   "numerus": false,
+   "comment": null
+  }
+ ],
+ "out": {
+  "ar": {
+   "2260": "الإظهار في الملفات المتوافقة &فقط",
+   "2261": "عند التشغيل: يظهر الإدخال في الملفات النصية فقط (نص عادي، تعليمات برمجية، برامج نصية، JSON، XML، SVG، سجلات، ملفات فارغة…)، وعند تحديد عدة عناصر، فقط إذا كانت كل الملفات نصية. عند الإيقاف: يظهر في كل الملفات."
+  },
+  "arn": {
+   "2260": "Show &only on compatible files",
+   "2261": "On: the entry appears only on text files (plain text, code, scripts, JSON, XML, SVG, logs, empty files…) and, with several items selected, only if every file is text. Off: it appears on every file."
+  },
+  "ast": {
+   "2260": "Amosar &namái en ficheros compatibles",
+   "2261": "Activáu: la entrada apaez namái en ficheros de testu (testu planu, códigu, scripts, JSON, XML, SVG, rexistros, ficheros baleros…) y, con dellos elementos esbillaos, namái si tolos ficheros son de testu. Desactiváu: apaez en tolos ficheros."
+  },
+  "bg": {
+   "2260": "Показване &само при съвместими файлове",
+   "2261": "Включено: елементът се показва само при текстови файлове (обикновен текст, код, скриптове, JSON, XML, SVG, журнали, празни файлове…), а при няколко избрани елемента – само ако всички файлове са текстови. Изключено: показва се при всички файлове."
+  },
+  "ca": {
+   "2260": "Mostra &només en fitxers compatibles",
+   "2261": "Activat: l'entrada només apareix en fitxers de text (text pla, codi, scripts, JSON, XML, SVG, registres, fitxers buits…) i, amb diversos elements seleccionats, només si tots els fitxers són de text. Desactivat: apareix en tots els fitxers."
+  },
+  "cs": {
+   "2260": "Zobrazit &pouze u kompatibilních souborů",
+   "2261": "Zapnuto: položka se zobrazí jen u textových souborů (prostý text, kód, skripty, JSON, XML, SVG, protokoly, prázdné soubory…) a při výběru více položek jen tehdy, jsou-li všechny soubory textové. Vypnuto: zobrazí se u všech souborů."
+  },
+  "cy": {
+   "2260": "Dangos ar ffeiliau cydnaws yn &unig",
+   "2261": "Ymlaen: mae'r cofnod yn ymddangos ar ffeiliau testun yn unig (testun plaen, cod, sgriptiau, JSON, XML, SVG, logiau, ffeiliau gwag…) a, gyda sawl eitem wedi'u dewis, dim ond os yw pob ffeil yn destun. I ffwrdd: mae'n ymddangos ar bob ffeil."
+  },
+  "da": {
+   "2260": "Vis &kun på kompatible filer",
+   "2261": "Til: punktet vises kun på tekstfiler (almindelig tekst, kode, scripts, JSON, XML, SVG, logfiler, tomme filer…) og, når flere elementer er markeret, kun hvis alle filerne er tekst. Fra: det vises på alle filer."
+  },
+  "de": {
+   "2260": "&Nur bei kompatiblen Dateien anzeigen",
+   "2261": "Ein: Der Eintrag erscheint nur bei Textdateien (Klartext, Code, Skripte, JSON, XML, SVG, Protokolle, leere Dateien…) und bei mehreren ausgewählten Elementen nur, wenn alle Dateien Text sind. Aus: Er erscheint bei allen Dateien."
+  },
+  "el": {
+   "2260": "Εμφάνιση &μόνο σε συμβατά αρχεία",
+   "2261": "Ενεργό: η καταχώριση εμφανίζεται μόνο σε αρχεία κειμένου (απλό κείμενο, κώδικας, σενάρια, JSON, XML, SVG, αρχεία καταγραφής, κενά αρχεία…) και, με πολλά επιλεγμένα στοιχεία, μόνο αν όλα τα αρχεία είναι κείμενο. Ανενεργό: εμφανίζεται σε όλα τα αρχεία."
+  },
+  "eo": {
+   "2260": "Montri &nur ĉe kongruaj dosieroj",
+   "2261": "Ŝaltita: la ero aperas nur ĉe tekstaj dosieroj (simpla teksto, kodo, skriptoj, JSON, XML, SVG, protokoloj, malplenaj dosieroj…) kaj, kun pluraj elektitaj eroj, nur se ĉiuj dosieroj estas tekstaj. Malŝaltita: ĝi aperas ĉe ĉiuj dosieroj."
+  },
+  "es": {
+   "2260": "Mostrar &solo en archivos compatibles",
+   "2261": "Activado: la entrada solo aparece en archivos de texto (texto sin formato, código, scripts, JSON, XML, SVG, registros, archivos vacíos…) y, con varios elementos seleccionados, solo si todos los archivos son de texto. Desactivado: aparece en todos los archivos."
+  },
+  "es_VE": {
+   "2260": "Mostrar &solo en archivos compatibles",
+   "2261": "Activado: la entrada solo aparece en archivos de texto (texto sin formato, código, scripts, JSON, XML, SVG, registros, archivos vacíos…) y, con varios elementos seleccionados, solo si todos los archivos son de texto. Desactivado: aparece en todos los archivos."
+  },
+  "et": {
+   "2260": "Kuva &ainult ühilduvate failide puhul",
+   "2261": "Sees: kirje kuvatakse ainult tekstifailide puhul (lihttekst, kood, skriptid, JSON, XML, SVG, logid, tühjad failid…) ja mitme valitud üksuse korral ainult siis, kui kõik failid on tekst. Väljas: kirje kuvatakse kõigi failide puhul."
+  },
+  "eu": {
+   "2260": "Erakutsi fitxategi bateragarrietan &soilik",
+   "2261": "Aktibatuta: sarrera testu-fitxategietan soilik agertzen da (testu arrunta, kodea, script-ak, JSON, XML, SVG, erregistroak, fitxategi hutsak…) eta, hainbat elementu hautatuta daudenean, fitxategi guztiak testua badira soilik. Desaktibatuta: fitxategi guztietan agertzen da."
+  },
+  "fi": {
+   "2260": "Näytä &vain yhteensopivissa tiedostoissa",
+   "2261": "Päällä: kohta näkyy vain tekstitiedostoissa (pelkkä teksti, koodi, komentosarjat, JSON, XML, SVG, lokit, tyhjät tiedostot…) ja usean valitun kohteen kanssa vain, jos kaikki tiedostot ovat tekstiä. Pois: kohta näkyy kaikissa tiedostoissa."
+  },
+  "fil": {
+   "2260": "Ipakita &lang sa mga compatible na file",
+   "2261": "Naka-on: lumalabas lang ang entry sa mga text file (plain text, code, script, JSON, XML, SVG, log, walang lamang file…) at, kapag maraming item ang napili, kung text lang ang lahat ng file. Naka-off: lumalabas ito sa lahat ng file."
+  },
+  "fr": {
+   "2260": "Afficher &uniquement pour les fichiers compatibles",
+   "2261": "Activé : l'entrée n'apparaît que pour les fichiers texte (texte brut, code, scripts, JSON, XML, SVG, journaux, fichiers vides…) et, si plusieurs éléments sont sélectionnés, seulement si tous les fichiers sont du texte. Désactivé : elle apparaît pour tous les fichiers."
+  },
+  "ga": {
+   "2260": "Taispeáin ar chomhaid chomhoiriúnacha &amháin",
+   "2261": "Ar siúl: ní thaispeántar an iontráil ach ar chomhaid téacs (gnáth-théacs, cód, scripteanna, JSON, XML, SVG, logaí, comhaid fholmha…) agus, nuair a roghnaítear roinnt míreanna, ach amháin más téacs iad na comhaid go léir. As: taispeántar í ar gach comhad."
+  },
+  "gl": {
+   "2260": "Amosar &só en ficheiros compatibles",
+   "2261": "Activado: a entrada só aparece en ficheiros de texto (texto simple, código, scripts, JSON, XML, SVG, rexistros, ficheiros baleiros…) e, con varios elementos seleccionados, só se todos os ficheiros son de texto. Desactivado: aparece en todos os ficheiros."
+  },
+  "he": {
+   "2260": "הצגה בקבצים תואמים &בלבד",
+   "2261": "מופעל: הפריט מופיע רק בקובצי טקסט (טקסט פשוט, קוד, סקריפטים, JSON, XML, SVG, יומנים, קבצים ריקים…) וכאשר נבחרו כמה פריטים, רק אם כל הקבצים הם טקסט. כבוי: הפריט מופיע בכל הקבצים."
+  },
+  "hi": {
+   "2260": "केवल संगत फ़ाइलों पर दिखाएँ(&O)",
+   "2261": "चालू: प्रविष्टि केवल टेक्स्ट फ़ाइलों पर दिखती है (सादा टेक्स्ट, कोड, स्क्रिप्ट, JSON, XML, SVG, लॉग, खाली फ़ाइलें…) और कई आइटम चुने होने पर केवल तभी, जब सभी फ़ाइलें टेक्स्ट हों। बंद: यह सभी फ़ाइलों पर दिखती है।"
+  },
+  "hr": {
+   "2260": "Prikaži &samo na kompatibilnim datotekama",
+   "2261": "Uključeno: stavka se prikazuje samo na tekstnim datotekama (običan tekst, kôd, skripte, JSON, XML, SVG, zapisnici, prazne datoteke…), a s više odabranih stavki samo ako su sve datoteke tekstne. Isključeno: prikazuje se na svim datotekama."
+  },
+  "hu": {
+   "2260": "Megjelenítés &csak kompatibilis fájloknál",
+   "2261": "Be: a bejegyzés csak szövegfájloknál jelenik meg (egyszerű szöveg, kód, parancsfájlok, JSON, XML, SVG, naplók, üres fájlok…), és több kijelölt elemnél csak akkor, ha minden fájl szöveg. Ki: minden fájlnál megjelenik."
+  },
+  "id": {
+   "2260": "Tampilkan &hanya pada berkas yang kompatibel",
+   "2261": "Aktif: entri hanya muncul pada berkas teks (teks biasa, kode, skrip, JSON, XML, SVG, log, berkas kosong…) dan, jika beberapa item dipilih, hanya bila semua berkas berupa teks. Nonaktif: entri muncul pada semua berkas."
+  },
+  "ie": {
+   "2260": "Show &only on compatible files",
+   "2261": "On: the entry appears only on text files (plain text, code, scripts, JSON, XML, SVG, logs, empty files…) and, with several items selected, only if every file is text. Off: it appears on every file."
+  },
+  "is": {
+   "2260": "Sýna &aðeins á samhæfðum skrám",
+   "2261": "Kveikt: færslan birtist aðeins á textaskrám (hreinn texti, kóði, skriftur, JSON, XML, SVG, atvikaskrár, tómar skrár…) og, þegar mörg atriði eru valin, aðeins ef allar skrárnar eru texti. Slökkt: hún birtist á öllum skrám."
+  },
+  "it": {
+   "2260": "Mostra &solo sui file compatibili",
+   "2261": "Attivo: la voce compare solo sui file di testo (testo semplice, codice, script, JSON, XML, SVG, log, file vuoti…) e, con più elementi selezionati, solo se tutti i file sono di testo. Disattivo: compare su tutti i file."
+  },
+  "ja": {
+   "2260": "互換性のあるファイルでのみ表示(&O)",
+   "2261": "オン: この項目はテキスト ファイル (プレーン テキスト、コード、スクリプト、JSON、XML、SVG、ログ、空のファイル…) でのみ表示され、複数の項目を選択したときは、すべてのファイルがテキストの場合にのみ表示されます。オフ: すべてのファイルで表示されます。"
+  },
+  "ka": {
+   "2260": "&მხოლოდ თავსებად ფაილებზე ჩვენება",
+   "2261": "ჩართული: ჩანაწერი ჩანს მხოლოდ ტექსტურ ფაილებზე (უბრალო ტექსტი, კოდი, სკრიპტები, JSON, XML, SVG, ჟურნალები, ცარიელი ფაილები…), ხოლო რამდენიმე მონიშნული ელემენტისას მხოლოდ მაშინ, თუ ყველა ფაილი ტექსტურია. გამორთული: ჩანს ყველა ფაილზე."
+  },
+  "kab": {
+   "2260": "Show &only on compatible files",
+   "2261": "On: the entry appears only on text files (plain text, code, scripts, JSON, XML, SVG, logs, empty files…) and, with several items selected, only if every file is text. Off: it appears on every file."
+  },
+  "kk": {
+   "2260": "&Тек үйлесімді файлдарда көрсету",
+   "2261": "Қосулы: жазба тек мәтіндік файлдарда көрсетіледі (қарапайым мәтін, код, скрипттер, JSON, XML, SVG, журналдар, бос файлдар…), ал бірнеше элемент таңдалғанда барлық файл мәтін болса ғана. Сөндірулі: барлық файлдарда көрсетіледі."
+  },
+  "ko": {
+   "2260": "호환되는 파일에서만 표시(&O)",
+   "2261": "켜짐: 이 항목은 텍스트 파일(일반 텍스트, 코드, 스크립트, JSON, XML, SVG, 로그, 빈 파일…)에서만 표시되며, 여러 항목을 선택한 경우 모든 파일이 텍스트일 때만 표시됩니다. 꺼짐: 모든 파일에서 표시됩니다."
+  },
+  "lg": {
+   "2260": "Show &only on compatible files",
+   "2261": "On: the entry appears only on text files (plain text, code, scripts, JSON, XML, SVG, logs, empty files…) and, with several items selected, only if every file is text. Off: it appears on every file."
+  },
+  "lt": {
+   "2260": "Rodyti &tik suderinamiems failams",
+   "2261": "Įjungta: įrašas rodomas tik tekstiniams failams (paprastas tekstas, kodas, scenarijai, JSON, XML, SVG, žurnalai, tušti failai…), o pažymėjus kelis elementus – tik jei visi failai yra tekstiniai. Išjungta: rodomas visiems failams."
+  },
+  "lv": {
+   "2260": "Rādīt &tikai saderīgiem failiem",
+   "2261": "Ieslēgts: ieraksts tiek rādīts tikai teksta failiem (vienkāršs teksts, kods, skripti, JSON, XML, SVG, žurnāli, tukši faili…), bet, ja atlasīti vairāki vienumi, tikai tad, ja visi faili ir teksts. Izslēgts: tiek rādīts visiem failiem."
+  },
+  "nb_NO": {
+   "2260": "Vis &bare på kompatible filer",
+   "2261": "På: oppføringen vises bare på tekstfiler (ren tekst, kode, skript, JSON, XML, SVG, logger, tomme filer…) og, når flere elementer er merket, bare hvis alle filene er tekst. Av: den vises på alle filer."
+  },
+  "nl": {
+   "2260": "&Alleen bij compatibele bestanden tonen",
+   "2261": "Aan: het item verschijnt alleen bij tekstbestanden (platte tekst, code, scripts, JSON, XML, SVG, logboeken, lege bestanden…) en, met meerdere geselecteerde items, alleen als alle bestanden tekst zijn. Uit: het verschijnt bij alle bestanden."
+  },
+  "oc": {
+   "2260": "Afichar &sonque pels fichièrs compatibles",
+   "2261": "Activat: l'entrada apareis sonque pels fichièrs de tèxt (tèxt brut, còdi, scripts, JSON, XML, SVG, jornals, fichièrs voids…) e, amb mantun element seleccionat, sonque se totes los fichièrs son de tèxt. Desactivat: apareis per totes los fichièrs."
+  },
+  "pl": {
+   "2260": "Pokazuj &tylko przy zgodnych plikach",
+   "2261": "Włączone: pozycja pojawia się tylko przy plikach tekstowych (zwykły tekst, kod, skrypty, JSON, XML, SVG, dzienniki, puste pliki…), a przy kilku zaznaczonych elementach tylko wtedy, gdy wszystkie pliki są tekstem. Wyłączone: pojawia się przy wszystkich plikach."
+  },
+  "pt": {
+   "2260": "Mostrar &apenas em ficheiros compatíveis",
+   "2261": "Ligado: a entrada aparece apenas em ficheiros de texto (texto simples, código, scripts, JSON, XML, SVG, registos, ficheiros vazios…) e, com vários itens selecionados, apenas se todos os ficheiros forem de texto. Desligado: aparece em todos os ficheiros."
+  },
+  "ro": {
+   "2260": "Afișează &doar pentru fișierele compatibile",
+   "2261": "Activat: intrarea apare doar pentru fișierele text (text simplu, cod, scripturi, JSON, XML, SVG, jurnale, fișiere goale…) și, cu mai multe elemente selectate, doar dacă toate fișierele sunt text. Dezactivat: apare pentru toate fișierele."
+  },
+  "ru": {
+   "2260": "Показывать &только для совместимых файлов",
+   "2261": "Вкл.: пункт показывается только для текстовых файлов (обычный текст, код, скрипты, JSON, XML, SVG, журналы, пустые файлы…), а при выборе нескольких элементов — только если все файлы текстовые. Выкл.: показывается для всех файлов."
+  },
+  "si": {
+   "2260": "ගැළපෙන ගොනු මත &පමණක් පෙන්වන්න",
+   "2261": "සක්‍රිය: ඇතුළත් කිරීම පෙන්වන්නේ පාඨ ගොනු මත පමණි (සරල පාඨ, කේත, ස්ක්‍රිප්ට්, JSON, XML, SVG, ලොග, හිස් ගොනු…), සහ අයිතම කිහිපයක් තෝරා ඇති විට, සියලු ගොනු පාඨ නම් පමණි. අක්‍රිය: එය සියලු ගොනු මත පෙන්වයි."
+  },
+  "sk_SK": {
+   "2260": "Zobraziť &len pri kompatibilných súboroch",
+   "2261": "Zapnuté: položka sa zobrazí len pri textových súboroch (obyčajný text, kód, skripty, JSON, XML, SVG, denníky, prázdne súbory…) a pri výbere viacerých položiek len vtedy, ak sú všetky súbory textové. Vypnuté: zobrazí sa pri všetkých súboroch."
+  },
+  "sl": {
+   "2260": "Prikaži &samo pri združljivih datotekah",
+   "2261": "Vklopljeno: vnos se prikaže samo pri besedilnih datotekah (navadno besedilo, koda, skripti, JSON, XML, SVG, dnevniki, prazne datoteke…), pri več izbranih elementih pa samo, če so vse datoteke besedilne. Izklopljeno: prikaže se pri vseh datotekah."
+  },
+  "sv": {
+   "2260": "Visa &bara för kompatibla filer",
+   "2261": "På: posten visas bara för textfiler (ren text, kod, skript, JSON, XML, SVG, loggar, tomma filer…) och, när flera objekt är markerade, bara om alla filer är text. Av: den visas för alla filer."
+  },
+  "tr": {
+   "2260": "&Yalnızca uyumlu dosyalarda göster",
+   "2261": "Açık: öğe yalnızca metin dosyalarında görünür (düz metin, kod, betikler, JSON, XML, SVG, günlükler, boş dosyalar…) ve birden çok öğe seçiliyken yalnızca tüm dosyalar metinse görünür. Kapalı: tüm dosyalarda görünür."
+  },
+  "ug": {
+   "2260": "ماس ھۆججەتلەردىلا كۆرسەت(&O)",
+   "2261": "ئوچۇق: بۇ تۈر پەقەت تېكىست ھۆججەتلىرىدە كۆرۈنىدۇ (ساپ تېكىست، كود، قوليازما، JSON، XML، SVG، خاتىرە، قۇرۇق ھۆججەت…)، بىر قانچە تۈر تاللانغاندا بارلىق ھۆججەتلەر تېكىست بولغاندىلا كۆرۈنىدۇ. تاقاق: بارلىق ھۆججەتلەردە كۆرۈنىدۇ."
+  },
+  "uk": {
+   "2260": "Показувати &лише для сумісних файлів",
+   "2261": "Увімк.: пункт показується лише для текстових файлів (звичайний текст, код, скрипти, JSON, XML, SVG, журнали, порожні файли…), а якщо вибрано кілька елементів — лише коли всі файли текстові. Вимк.: показується для всіх файлів."
+  },
+  "vi": {
+   "2260": "&Chỉ hiển thị trên tệp tương thích",
+   "2261": "Bật: mục chỉ xuất hiện trên tệp văn bản (văn bản thuần, mã, tập lệnh, JSON, XML, SVG, nhật ký, tệp trống…) và, khi chọn nhiều mục, chỉ khi mọi tệp đều là văn bản. Tắt: mục xuất hiện trên mọi tệp."
+  },
+  "zh_CN": {
+   "2260": "仅在兼容的文件上显示(&O)",
+   "2261": "开启：此项仅在文本文件（纯文本、代码、脚本、JSON、XML、SVG、日志、空文件…）上显示；选中多个项目时，仅当所有文件都是文本时才显示。关闭：在所有文件上显示。"
+  },
+  "zh_TW": {
+   "2260": "僅在相容的檔案上顯示(&O)",
+   "2261": "開啟：此項目僅在文字檔（純文字、程式碼、指令碼、JSON、XML、SVG、記錄檔、空白檔案…）上顯示；選取多個項目時，僅當所有檔案都是文字時才顯示。關閉：在所有檔案上顯示。"
+  }
+ },
+ "meta": {
+  "ar": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "arn": {
+   "confidence": "machine",
+   "notes": "p14 editor option: kept in English on purpose (as in batches 18, 20, 21 and 22)"
+  },
+  "ast": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "bg": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "ca": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "cs": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "cy": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "da": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "de": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "el": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "eo": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "es": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "es_VE": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "et": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "eu": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "fi": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "fil": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "fr": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "ga": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "gl": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "he": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "hi": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "hr": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "hu": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "id": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "ie": {
+   "confidence": "machine",
+   "notes": "p14 editor option: kept in English on purpose (as in batches 18, 20, 21 and 22)"
+  },
+  "is": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "it": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "ja": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "ka": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "kab": {
+   "confidence": "machine",
+   "notes": "p14 editor option: kept in English on purpose (as in batches 18, 20, 21 and 22)"
+  },
+  "kk": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "ko": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "lg": {
+   "confidence": "machine",
+   "notes": "p14 editor option: kept in English on purpose (as in batches 18, 20, 21 and 22)"
+  },
+  "lt": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "lv": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "nb_NO": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "nl": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "oc": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "pl": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "pt": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "ro": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "ru": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "si": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "sk_SK": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "sl": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "sv": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "tr": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "ug": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "uk": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "vi": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "zh_CN": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  },
+  "zh_TW": {
+   "confidence": "machine",
+   "notes": "p14 editor option (2): 'show only on compatible files' checkbox of the context-menu editor and its tooltip, machine-translated from the English catalogue text"
+  }
+ }
+}

@@ -6325,6 +6325,14 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
         <source>Submenu</source>
         <translation>قائمة فرعية</translation>
     </message>
+    <message>
+        <source>Mostrar s&amp;omente em arquivos compatíveis</source>
+        <translation>الإظهار في الملفات المتوافقة &amp;فقط</translation>
+    </message>
+    <message>
+        <source>Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.</source>
+        <translation>عند التشغيل: يظهر الإدخال في الملفات النصية فقط (نص عادي، تعليمات برمجية، برامج نصية، JSON، XML، SVG، سجلات، ملفات فارغة…)، وعند تحديد عدة عناصر، فقط إذا كانت كل الملفات نصية. عند الإيقاف: يظهر في كل الملفات.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuEngine</name>
