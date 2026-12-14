@@ -535,7 +535,7 @@ QString meteringText(int v) {
     switch(v) {
     case 1: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Média"));
     case 2: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Média ponderada no centro"));
-    case 3: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Ponto"));
+    case 3: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Ponto único"));   // "Spot" (INFERRED; "Ponto" is the measured label of Music.Period)
     case 4: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Multiponto"));
     case 5: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Padrão"));
     case 6: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Parcial"));
