@@ -5,6 +5,7 @@
 #include "application.h"
 #include "explorerfiledetails.h"
 #include "explorerproperties.h"
+#include "explorerdetailspane.h"
 
 #include <libfm-qt6/core/folderconfig.h>
 
@@ -281,11 +282,11 @@ private Q_SLOTS:
         QCOMPARE(valueOf(t, u"Câmera"_s, u"Fabricante da câmera"_s), QString());   // shown empty, like Windows
     }
     void gifHasTheShortImageList() {
-        QImage img(320, 240, QImage::Format_Indexed8);
-        img.setColorCount(2);
-        img.fill(0);
-        QVERIFY(img.save(p("anim.gif")) || QImageWriter::supportedImageFormats().contains("gif") == false);
-        if(!QFile::exists(p("anim.gif"))) QSKIP("no GIF writer in this Qt");
+        // a hand-made 320x240 GIF89a (Qt has no GIF writer): header, 2-colour table, one image descriptor, a tiny LZW block
+        QByteArray gif("GIF89a", 6);
+        gif += QByteArray("\x40\x01\xF0\x00\x80\x00\x00", 7) + QByteArray("\x00\x00\x00\xFF\xFF\xFF", 6);
+        gif += QByteArray("\x2C\x00\x00\x00\x00\x40\x01\xF0\x00\x00", 10) + QByteArray("\x02\x02\x44\x01\x00\x3B", 6);
+        QVERIFY(write(p("anim.gif"), gif));
         auto* t = openAndWait({p("anim.gif")});
         QCOMPARE(groupsOf(t), (QStringList{u"Imagem"_s, u"Arquivo"_s}));
         QCOMPARE(rowsOf(t, u"Imagem"_s), (QStringList{u"Dimensões"_s, u"Largura"_s, u"Altura"_s, u"Intensidade de bits"_s}));
@@ -397,7 +398,7 @@ private Q_SLOTS:
         QCOMPARE(valueOf(t, u"Origem"_s, u"Tirada Em"_s), u"17/05/2024 14:23"_s);   // measured: the one date wins
         QCOMPARE(valueOf(t, u"Arquivo"_s, u"Nome"_s), u"(diversos valores)"_s);
         const qint64 sum = QFileInfo(p("m1.jpg")).size() + QFileInfo(p("m2.png")).size();
-        QCOMPARE(valueOf(t, u"Arquivo"_s, u"Tamanho"_s), formatSize(sum, QLocale(QLocale::Portuguese, QLocale::Brazil)));
+        QCOMPARE(valueOf(t, u"Arquivo"_s, u"Tamanho"_s), ExplorerDetails::formatSize(sum, QLocale(QLocale::Portuguese, QLocale::Brazil)));
     }
 
     // ---- robustness
@@ -409,7 +410,7 @@ private Q_SLOTS:
         auto* t = openAndWait({p("x.mp4")});
         QVERIFY(t);
         QCOMPARE(valueOf(t, u"Vídeo"_s, u"Comprimento"_s), QString());   // shown empty, like the corrupt MP4 on the VM
-        QCOMPARE(valueOf(t, u"Arquivo"_s, u"Tamanho"_s), u"4,00 KB"_s);
+        QCOMPARE(valueOf(t, u"Arquivo"_s, u"Tamanho"_s), u"4,00 KB"_s);   // the Details size format (no byte count)
         auto* d = openAndWait({p("x.pdf")});
         QVERIFY(d);
         QCOMPARE(groupsOf(d), QStringList{u"Arquivo"_s});

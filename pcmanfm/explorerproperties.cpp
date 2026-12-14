@@ -12,6 +12,7 @@
 #include "explorersafetext.h"
 #include "explorerframeddialog.h"
 #include "explorerfiledetails.h"
+#include "explorerdetailspane.h"
 
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermenu.h>
@@ -1896,7 +1897,7 @@ private:
             if(st.btime >= 0) { v.insert(QStringLiteral("DateCreated"), shortDate(st.btime)); v.insert(QStringLiteral("DateCreated@t"), QString::number(st.btime)); }
             v.insert(QStringLiteral("DateModified"), shortDate(st.mtime));
             v.insert(QStringLiteral("DateModified@t"), QString::number(st.mtime));
-            v.insert(QStringLiteral("Size"), formatSize(st.size, locale_));
+            v.insert(QStringLiteral("Size"), ExplorerDetails::formatSize(st.size, locale_));   // the Details format: "366 KB", no byte count
             v.insert(QStringLiteral("Size@bytes"), QString::number(st.size));
             v.insert(QStringLiteral("FileAttributes"), FD::windowsAttributes(isReadOnlyMode(st.mode), fi->displayName().startsWith(QLatin1Char('.'))));
             v.insert(QStringLiteral("FileOwner"), ownerName(st.uid));
@@ -1904,7 +1905,7 @@ private:
             fileValues << v;
         }
         FD::Values values = FD::merge(fileValues);
-        if(values.contains(QStringLiteral("Size@sum"))) values.insert(QStringLiteral("Size"), formatSize(values.take(QStringLiteral("Size@sum")).toULongLong(), locale_));
+        if(values.contains(QStringLiteral("Size@sum"))) values.insert(QStringLiteral("Size"), ExplorerDetails::formatSize(values.take(QStringLiteral("Size@sum")).toULongLong(), locale_));
         const QList<FD::Line> lines = single_ ? FD::profile(kinds.front()) : FD::commonProfile(kinds);
         QTreeWidgetItem* g = nullptr;
         QStringList labels;
@@ -1959,7 +1960,7 @@ private:
                     all << v;
                 }
                 FD::Values merged = FD::merge(all);
-                if(merged.contains(QStringLiteral("Size@sum"))) merged.insert(QStringLiteral("Size"), formatSize(merged.take(QStringLiteral("Size@sum")).toULongLong(), locale_));
+                if(merged.contains(QStringLiteral("Size@sum"))) merged.insert(QStringLiteral("Size"), ExplorerDetails::formatSize(merged.take(QStringLiteral("Size@sum")).toULongLong(), locale_));
                 applyDetailValues(guard, merged);
                 guard->setProperty("explorerDetailsPending", false);
             });

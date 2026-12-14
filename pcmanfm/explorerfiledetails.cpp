@@ -275,7 +275,7 @@ QString ext(const QString& fileName) {
     return dot < 0 ? QString() : fileName.mid(dot + 1).toLower();
 }
 
-QString tr(const char* s) { return QCoreApplication::translate(kCtx, s); }
+QString trc(const char* s) { return QCoreApplication::translate(kCtx, s); }
 
 qint64 monotonicMs() {
     timespec ts{};
@@ -362,7 +362,7 @@ QList<Line> commonProfile(const QList<Kind>& kinds) {
     return cleaned;
 }
 
-QString multipleValuesText() { return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "(diversos valores)")); }
+QString multipleValuesText() { return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "(diversos valores)")); }
 
 bool isDateKey(const QString& key) {
     return key == QLatin1String("DateCreated") || key == QLatin1String("DateModified") || key == QLatin1String("Photo.DateTaken") ||
@@ -419,11 +419,11 @@ QString formatDuration(qint64 ms) {
 QString formatKbps(qint64 bps) { return QStringLiteral("%1kbps").arg(qRound64(bps / 1000.0)); }
 QString formatSampleRate(int hz) { return QStringLiteral("%1 kHz").arg(QString::number(hz / 1000.0, 'f', 3)); }
 QString formatFrameRate(double fps) {
-    return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "%1 quadros/segundo")).arg(QString::number(fps, 'f', 2));
+    return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "%1 quadros/segundo")).arg(QString::number(fps, 'f', 2));
 }
 QString formatChannels(int channels) {
-    if(channels == 1) return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "1 (mono)"));
-    if(channels == 2) return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "2 (estéreo)"));
+    if(channels == 1) return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "1 (mono)"));
+    if(channels == 2) return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "2 (estéreo)"));
     return QString::number(channels);
 }
 QString windowsAttributes(bool readOnly, bool hidden) {
@@ -533,39 +533,39 @@ QString exifDate(const QString& s) {   // "2024:05:17 14:23:05" -> the short dat
 
 QString meteringText(int v) {
     switch(v) {
-    case 1: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Média"));
-    case 2: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Média ponderada no centro"));
-    case 3: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Ponto"));
-    case 4: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Multiponto"));
-    case 5: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Padrão"));
-    case 6: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Parcial"));
+    case 1: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Média"));
+    case 2: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Média ponderada no centro"));
+    case 3: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Ponto"));
+    case 4: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Multiponto"));
+    case 5: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Padrão"));
+    case 6: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Parcial"));
     default: return QString::number(v);
     }
 }
 QString flashText(int v) {
     const bool fired = v & 1;
     const int mode = (v >> 3) & 3;
-    if(mode == 2) return fired ? tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Flash, obrigatório"))
-                               : tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Sem flash, obrigatório"));
-    if(mode == 3) return fired ? tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Flash, automático"))
-                               : tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Sem flash, automático"));
-    if(mode == 1) return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Flash, obrigatório"));
-    return fired ? tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Flash")) : tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Sem flash"));
+    if(mode == 2) return fired ? trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Flash, obrigatório"))
+                               : trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Sem flash, obrigatório"));
+    if(mode == 3) return fired ? trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Flash, automático"))
+                               : trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Sem flash, automático"));
+    if(mode == 1) return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Flash, obrigatório"));
+    return fired ? trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Flash")) : trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Sem flash"));
 }
 QString programText(int v) {
     switch(v) {
-    case 1: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Manual"));
-    case 2: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Normal"));
-    case 3: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Prioridade de abertura"));
-    case 4: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Prioridade do obturador"));
+    case 1: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Manual"));
+    case 2: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Normal"));
+    case 3: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Prioridade de abertura"));
+    case 4: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Prioridade do obturador"));
     default: return QString::number(v);
     }
 }
 QString levelText(int v) {   // contrast / saturation / sharpness: 0 normal, 1 low/soft, 2 high/hard
     switch(v) {
-    case 0: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Normal"));
-    case 1: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Baixa"));
-    case 2: return tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Alta"));
+    case 0: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Normal"));
+    case 1: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Baixa"));
+    case 2: return trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Alta"));
     default: return QString::number(v);
     }
 }
@@ -607,7 +607,7 @@ void parseTiff(const QByteArray& d, qsizetype base, Values& v, bool tiffFile) {
     if(ok) put("Image.ResolutionUnit", QString::number(int(unit)));
     if(tiffFile) {
         const double comp = real(ifd0, 0x0103, &ok);
-        if(ok) put("Image.Compression", int(comp) == 1 ? tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Não compactado")) : QString::number(int(comp)));
+        if(ok) put("Image.Compression", int(comp) == 1 ? trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Não compactado")) : QString::number(int(comp)));
         const double photometric = real(ifd0, 0x0106, &ok);
         if(ok) put("Photo.PhotometricInterpretation", int(photometric) == 2 ? QStringLiteral("RGB") : QString::number(int(photometric)));
         const double w = real(ifd0, 0x0100, &ok), h = real(ifd0, 0x0101);
@@ -625,11 +625,11 @@ void parseTiff(const QByteArray& d, qsizetype base, Values& v, bool tiffFile) {
         if(ex.contains(0x829D)) put("Photo.FNumber", QStringLiteral("f/%1").arg(num(real(ex, 0x829D), 1)));
         if(ex.contains(0x829A)) {
             const double e = real(ex, 0x829A);
-            put("Photo.ExposureTime", e > 0 && e < 1 ? tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "%1 s")).arg(QStringLiteral("1/%1").arg(qRound(1 / e)))
-                                                     : tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "%1 s")).arg(num(e, 1)));
+            put("Photo.ExposureTime", e > 0 && e < 1 ? trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "%1 s")).arg(QStringLiteral("1/%1").arg(qRound(1 / e)))
+                                                     : trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "%1 s")).arg(num(e, 1)));
         }
         if(ex.contains(0x8827)) put("Photo.ISOSpeed", QStringLiteral("ISO-%1").arg(int(real(ex, 0x8827))));
-        if(ex.contains(0x9204)) put("Photo.ExposureBias", tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "etapa %1")).arg(num(real(ex, 0x9204), 1)));
+        if(ex.contains(0x9204)) put("Photo.ExposureBias", trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "etapa %1")).arg(num(real(ex, 0x9204), 1)));
         if(ex.contains(0x920A)) put("Photo.FocalLength", QStringLiteral("%1 mm").arg(num(real(ex, 0x920A), 1)));
         if(ex.contains(0x9205)) put("Photo.MaxAperture", num(real(ex, 0x9205), 2));
         if(ex.contains(0x9207)) put("Photo.MeteringMode", meteringText(int(real(ex, 0x9207))));
@@ -647,13 +647,13 @@ void parseTiff(const QByteArray& d, qsizetype base, Values& v, bool tiffFile) {
         if(ex.contains(0x8822)) put("Photo.ExposureProgram", programText(int(real(ex, 0x8822))));
         if(ex.contains(0xA409)) put("Photo.Saturation", levelText(int(real(ex, 0xA409))));
         if(ex.contains(0xA40A)) put("Photo.Sharpness", levelText(int(real(ex, 0xA40A))));
-        if(ex.contains(0xA403)) put("Photo.WhiteBalance", int(real(ex, 0xA403)) == 0 ? tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Automático"))
-                                                                                  : tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Manual")));
+        if(ex.contains(0xA403)) put("Photo.WhiteBalance", int(real(ex, 0xA403)) == 0 ? trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Automático"))
+                                                                                  : trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Manual")));
         if(ex.contains(0xA404)) put("Photo.DigitalZoom", num(real(ex, 0xA404), 1));
         if(ex.contains(0x9000)) put("Photo.EXIFVersion", tagString(t, ex[0x9000]).left(4));
         if(ex.contains(0xA001)) {
             const int cs = int(real(ex, 0xA001));
-            put("Image.ColorSpace", cs == 1 ? QStringLiteral("sRGB") : cs == 0xFFFF ? tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Não calibrado")) : QString::number(cs));
+            put("Image.ColorSpace", cs == 1 ? QStringLiteral("sRGB") : cs == 0xFFFF ? trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Não calibrado")) : QString::number(cs));
         }
         if(ex.contains(0x9102)) put("Image.CompressedBitsPerPixel", num(real(ex, 0x9102), 2));
     }
@@ -740,8 +740,8 @@ void imageValues(const QByteArray& path, Kind kind, Values& v) {
     v.remove(QStringLiteral("@h"));
     if(size.isValid()) {
         v.insert(QStringLiteral("Image.Dimensions"), QStringLiteral("%1 x %2").arg(size.width()).arg(size.height()));
-        v.insert(QStringLiteral("Image.HorizontalSize"), tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "%1 pixels")).arg(size.width()));
-        v.insert(QStringLiteral("Image.VerticalSize"), tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "%1 pixels")).arg(size.height()));
+        v.insert(QStringLiteral("Image.HorizontalSize"), trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "%1 pixels")).arg(size.width()));
+        v.insert(QStringLiteral("Image.VerticalSize"), trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "%1 pixels")).arg(size.height()));
     }
     if(depth > 0) v.insert(QStringLiteral("Image.BitDepth"), QString::number(depth));
     if(kind != Kind::BasicImage) {
@@ -898,7 +898,7 @@ void mediaValues(const QByteArray& path, Kind kind, Values& v, const std::atomic
     // measured: the Media Foundation handler (mp3, m4a, wma, mp4, mov) reports "Protegido: Não"
     static const QStringList mf{QStringLiteral("mp3"), QStringLiteral("m4a"), QStringLiteral("wma"), QStringLiteral("aac"), QStringLiteral("mp4"),
                                 QStringLiteral("m4v"), QStringLiteral("mov"), QStringLiteral("3gp"), QStringLiteral("wmv")};
-    if(mf.contains(e)) put("DRM.IsProtected", tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Não")));
+    if(mf.contains(e)) put("DRM.IsProtected", trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Não")));
 }
 
 // ------------------------------------------------------------------ documents
@@ -924,6 +924,16 @@ void xmlValues(const QByteArray& xml, Values& v, bool odf) {
             put("Document.ParagraphCount", a.value(QLatin1String("meta:paragraph-count")).toString());
             continue;
         }
+        static const QStringList leaves{QStringLiteral("title"), QStringLiteral("subject"), QStringLiteral("keywords"), QStringLiteral("keyword"),
+                                        QStringLiteral("description"), QStringLiteral("category"), QStringLiteral("contentStatus"),
+                                        QStringLiteral("lastModifiedBy"), QStringLiteral("revision"), QStringLiteral("editing-cycles"),
+                                        QStringLiteral("created"), QStringLiteral("creation-date"), QStringLiteral("modified"), QStringLiteral("date"),
+                                        QStringLiteral("initial-creator"), QStringLiteral("creator"), QStringLiteral("generator"),
+                                        QStringLiteral("Application"), QStringLiteral("Company"), QStringLiteral("Manager"), QStringLiteral("Template"),
+                                        QStringLiteral("Pages"), QStringLiteral("Words"), QStringLiteral("Characters"), QStringLiteral("Lines"),
+                                        QStringLiteral("Paragraphs"), QStringLiteral("Slides"), QStringLiteral("Notes"), QStringLiteral("HiddenSlides"),
+                                        QStringLiteral("PresentationFormat"), QStringLiteral("TotalTime")};
+        if(!leaves.contains(n)) continue;   // containers (the root, office:meta, vectors) are walked into, never read whole
         const QString text = r.readElementText(QXmlStreamReader::SkipChildElements);
         if(n == QLatin1String("title")) put("Title", text);
         else if(n == QLatin1String("subject")) put("Subject", text);
@@ -1009,10 +1019,10 @@ void fontValues(const QByteArray& path, Values& v) {
         if(os2.size() >= 10) {
             const int fsType = (uchar(os2[8]) << 8 | uchar(os2[9])) & 0xF;
             v.insert(QStringLiteral("Fonts.FontEmbeddability"),
-                     fsType == 0 ? tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Instalável"))
-                     : (fsType & 8) ? tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Editável"))
-                     : (fsType & 4) ? tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Visualizar/Imprimir"))
-                                    : tr(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Restrita")));
+                     fsType == 0 ? trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Instalável"))
+                     : (fsType & 8) ? trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Editável"))
+                     : (fsType & 4) ? trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Visualizar/Imprimir"))
+                                    : trc(QT_TRANSLATE_NOOP("PCManFM::ExplorerProperties", "Restrita")));
         }
     }
     if(!nameOff || nameLen < 6 || nameLen > 512 * 1024) return;
