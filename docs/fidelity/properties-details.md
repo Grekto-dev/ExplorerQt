@@ -75,9 +75,9 @@ Over 64 selected files, no type extraction.
 | `docProps/core.xml` + `app.xml` (OOXML), `meta.xml` (ODF) via QZipReader | title, subject, tags, comments, authors, last saved by, revision, program, company, dates, pages/words/characters/lines/paragraphs/slides/notes | a part over 1 MB is not inflated |
 | TrueType/OpenType `name` + `OS/2` tables | font title, company, version, copyright, trademarks, description, license, embeddability | |
 
-Cost measured on one core (Debug build, CPU time of the GUI thread, `guiThreadCostOfBigFiles`): opening Properties of a 4K JPEG costs
-0.8 ms more than a text file and of a 1 GB MP4 0.3 ms more (the old tab decoded the 4K JPEG on the GUI thread: +33 ms); the values of the
-1 GB MP4 arrived about 55 ms after the dialog opened (ffprobe).
+Cost measured on one core (`taskset -c 0`, Debug build, CPU time of the GUI thread, best of 3, `guiThreadCostOfBigFiles`): opening
+Properties of a 4K JPEG costs 0.8 ms more than a text file (10.0 vs 9.2 ms) and of a 1 GB MP4 1.2 ms more; the values of the 1 GB MP4
+arrive about 56 ms after the dialog opened (ffprobe). The old tab decoded the 4K JPEG on the GUI thread: +33 ms.
 
 ## Not done
 
