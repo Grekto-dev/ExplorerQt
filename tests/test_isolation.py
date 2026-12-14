@@ -23,12 +23,24 @@ class IsolationContracts(unittest.TestCase):
         self.assertIn('"explorerqt"', app)
         self.assertNotIn('"org.pcmanfm.PCManFM"', app)
 
-    def test_filemanager1_service_is_not_registered_or_queued(self):
+    def test_filemanager1_is_only_asked_for_while_explorerqt_is_the_default_and_never_queued(self):
+        # docs/fidelity/show-items.md: the name lives in one module, is asked for only when GIO says ExplorerQt is the default for
+        # folders, with REPLACE_EXISTING|DO_NOT_QUEUE (ReplaceExistingService) and ALLOW_REPLACEMENT; never queued, never activated.
         app = text("pcmanfm/application.cpp")
+        module = text("pcmanfm/explorerfilemanager1.cpp")
         self.assertNotIn("org.freedesktop.FileManager1", app)
-        self.assertNotIn("ApplicationAdaptorFreeDesktopFileManager", app)
         self.assertNotIn("QueueService", app)
+        self.assertNotIn("QueueService", module.replace("ReplaceExistingService", ""))
+        self.assertIn("QDBusConnectionInterface::ReplaceExistingService", module)
+        self.assertIn("QDBusConnectionInterface::AllowReplacement", module)
+        self.assertIn("if(!isDefault) {\n        return Claim::NotDefault;", module)
+        self.assertIn('g_app_info_get_default_for_type("inode/directory"', module)
+        self.assertIn("QDBusConnection::ExportScriptableSlots", module)
+        self.assertNotIn("ApplicationAdaptorFreeDesktopFileManager", app)
         self.assertNotIn("applicationadaptorfreedesktopfilemanager", text("pcmanfm/CMakeLists.txt"))
+        for path in ROOT.joinpath("packaging").rglob("*"):
+            if path.is_file() and path.suffix in (".service", ".in", ".desktop", ".sh"):
+                self.assertNotIn("org.freedesktop.FileManager1", path.read_text(errors="replace"), str(path))
 
     def test_desktop_and_wallpaper_cli_operations_are_rejected(self):
         app = text("pcmanfm/application.cpp")

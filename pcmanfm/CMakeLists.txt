@@ -56,6 +56,8 @@ set(pcmanfm_CORE_SRCS
     explorerdefaultfm.h
     explorerdefaultfmbox.cpp
     explorerdefaultfmbox.h
+    explorerfilemanager1.cpp
+    explorerfilemanager1.h
     explorerportaloptin.cpp
     explorerportaloptin.h
     explorerportalelevate.cpp

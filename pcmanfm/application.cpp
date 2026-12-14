@@ -83,6 +83,8 @@
 #include "xdgdir.h"
 #include "explorermemtrim.h"
 #include "explorerasyncsave.h"
+#include "explorerdefaultfm.h"
+#include "explorerfilemanager1.h"
 #include "connectserverdialog.h"
 
 #include <X11/Xlib.h>
@@ -218,6 +220,11 @@ Application::Application(int& argc, char** argv):
 
         new ApplicationAdaptor(this);
         dbus.registerObject(QStringLiteral("/Application"), this);
+        // FileManager1 service object: created here, its name is asked for in exec() and only while ExplorerQt is the default for folders
+        fileManager1_ = new ExplorerFileManager1({
+            [this](const QStringList& uris) { ShowItems(uris, QString()); },
+            [this](const QStringList& uris) { ShowFolders(uris, QString()); },
+            [this](const QStringList& uris) { ShowItemProperties(uris, QString()); }}, this);
 
         connect(this, &Application::aboutToQuit, this, &Application::onAboutToQuit);
         // aboutToQuit() is not signalled on SIGTERM, install signal handler
@@ -600,6 +607,10 @@ int Application::exec() {
         setQuitOnLastWindowClosed(false);
     }
 
+    if(fileManager1_) {   // "Show in folder" of other programs (docs/fidelity/show-items.md): looked up off the GUI thread
+        fileManager1_->claimWhenDefaultAsync(QDBusConnection::sessionBus(), ExplorerDefaultFm::Environment::fromEnvironment().appId);
+    }
+
     return QCoreApplication::exec();
 }
 
@@ -610,6 +621,10 @@ void Application::onUserDirsChanged() {
 
 void Application::onAboutToQuit() {
     qDebug("aboutToQuit");
+    if(fileManager1_) {   // the name goes back to the program that had it before (when it allowed the replacement and still runs)
+        fileManager1_->waitForLookup();
+        fileManager1_->release();
+    }
 
     ExplorerAsyncSave::waitIdle();   // w28 (B6): a deferred write of the debounce is on disk before the final (synchronous) one
     settings_.save();
@@ -969,6 +984,7 @@ void Application::launchFiles(const QString& cwd, const QStringList& paths, bool
 
 void Application::doLaunchFiles(const QString& cwd, const QStringList& paths, bool inNewWindow, bool reopenLastTabs) {
     Fm::FilePathList pathList;
+    Fm::FilePathList itemsToShow;   // files (not folders) named explicitly: shown selected in their folder
     auto _paths = paths;
     bool menuRefused = false;
 
@@ -1018,7 +1034,18 @@ void Application::doLaunchFiles(const QString& cwd, const QStringList& paths, bo
             menuRefused = true; // FileInfoJob would query it (lookup_sync); the launcher must never see it
             continue;
         }
-        pathList.push_back(filePathFromArgument(arg, cwd));
+        Fm::FilePath path = filePathFromArgument(arg, cwd);
+        if(!openingLastTabs_ && isItemToShow(path)) {
+            itemsToShow.push_back(std::move(path));
+            continue;
+        }
+        pathList.push_back(std::move(path));
+    }
+    if(!itemsToShow.empty()) {
+        showItemPaths(itemsToShow);
+        if(pathList.empty() && !menuRefused) {
+            return;   // only items were asked for: no folder window (and never the last session's tabs) on top of them
+        }
     }
     if(menuRefused) {
         Launcher::showMenuUnavailableMessage(MainWindow::lastActive());
@@ -1223,19 +1250,30 @@ void Application::ShowFolders(const QStringList& uriList, const QString& startup
  * or tabs for each folder, highlighting all listed items within each.
  */
 void Application::ShowItems(const QStringList& uriList, const QString& startupId __attribute__((unused))) {
+    Fm::FilePathList items;
+    for(const auto& u : uriList) {
+        // file:///a%20b, file:///Relat%C3%B3rio and plain absolute paths: g_file_parse_name() decodes the URI form
+        if(auto path = Fm::FilePath::fromPathStr(u.toStdString().c_str())) {
+            items.push_back(std::move(path));
+        }
+    }
+    showItemPaths(items);
+}
+
+// "Show in folder" (docs/fidelity/show-items.md): each item's parent folder opens in a tab with the item selected and scrolled into view.
+// Nothing is ever opened or run; an item that does not exist (any more) just leaves its folder open without a selection.
+void Application::showItemPaths(const Fm::FilePathList& items) {
     std::unordered_map<Fm::FilePath, Fm::FilePathList, Fm::FilePathHash> groups;
     Fm::FilePathList folders; // used only for keeping the original order
-    for(const auto& u : uriList) {
-        if(auto path = Fm::FilePath::fromPathStr(u.toStdString().c_str())) {
-            if(auto parent = path.parent()) {
-                auto paths = groups[parent];
-                if(std::find(paths.cbegin(), paths.cend(), path) == paths.cend()) {
-                    groups[parent].push_back(std::move(path));
-                }
-                // also remember the order of parent folders
-                if(std::find(folders.cbegin(), folders.cend(), parent) == folders.cend()) {
-                    folders.push_back(std::move(parent));
-                }
+    for(const auto& path : items) {
+        if(auto parent = path.parent()) {
+            auto& paths = groups[parent];
+            if(std::find(paths.cbegin(), paths.cend(), path) == paths.cend()) {
+                paths.push_back(path);
+            }
+            // also remember the order of parent folders
+            if(std::find(folders.cbegin(), folders.cend(), parent) == folders.cend()) {
+                folders.push_back(std::move(parent));
             }
         }
     }
@@ -1269,6 +1307,21 @@ void Application::ShowItems(const QStringList& uriList, const QString& startupId
     window->show();
     window->raise();
     window->activateWindow();
+}
+
+// An explicit argument that names a local item which is not a folder (a downloaded file, a program, a dangling link): shown in its
+// folder, never run. The Cinnamon desktop process answers FileManager1.ShowItems by starting the default application
+// for folders with the FILE as its argument (docs/fidelity/show-items.md), so this is what "Show in folder" of a browser reaches.
+bool Application::isItemToShow(const Fm::FilePath& path) {
+    if(!path || !path.isNative()) {
+        return false;
+    }
+    const QString local = QString::fromUtf8(path.localPath().get());
+    if(local.isEmpty()) {
+        return false;
+    }
+    const QFileInfo info(local);   // follows links: a link to a folder is opened as that folder
+    return info.exists() ? !info.isDir() : info.isSymLink();
 }
 
 /* This method receives a list of file:// URIs from DBus and

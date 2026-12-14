@@ -641,7 +641,7 @@ private Q_SLOTS:
         QCOMPARE(seen.objectName, u"defaultFmConfirm"_s);
         QCOMPARE(seen.defaultButton, u"Cancelar"_s);   // Enter never changes the system
         QVERIFY2(seen.info.contains(mimeapps()) && seen.info.contains(u"Auto FM"_s) && seen.info.contains(u"Nada é desinstalado"_s), qPrintable(seen.info));
-        QVERIFY2(seen.info.contains(u"FileManager1"_s) && seen.info.contains(u"ainda não oferece"_s), qPrintable(seen.info));   // what does NOT change is said
+        QVERIFY2(seen.info.contains(u"FileManager1"_s) && seen.info.contains(u"com o arquivo selecionado"_s) && seen.info.contains(u"continua como hoje"_s), qPrintable(seen.info));   // what does NOT change is said
         settle(u"explorerqt.desktop"_s);
         QCOMPARE(Dfm::status(env()).state, Dfm::State::DefaultSetHere);
         QCOMPARE(toggle(h.box)->text(), u"Reverter ao gerenciador anterior"_s);

@@ -46,6 +46,9 @@ class QFileSystemWatcher;
 
 namespace PCManFM {
 
+class ExplorerFileManager1;
+
+
 class MainWindow;
 class DesktopWindow;
 class PreferencesDialog;
@@ -167,6 +170,12 @@ public:
     void ShowFolders(const QStringList& uriList, const QString& startupId);
     void ShowItems(const QStringList& uriList, const QString& startupId);
     void ShowItemProperties(const QStringList& uriList, const QString& startupId);
+    // "Show in folder": each item's parent folder in a tab, the item selected; nothing is opened or run (docs/fidelity/show-items.md).
+    void showItemPaths(const Fm::FilePathList& items);
+    // True for a local item that is not a folder (or a dangling link): an explicit argument of that kind is shown, not launched.
+    static bool isItemToShow(const Fm::FilePath& path);
+    // org.freedesktop.FileManager1 of the primary instance (null in a second instance or without a session bus).
+    ExplorerFileManager1* fileManager1() const { return fileManager1_; }
     void connectToServer();
 
     bool desktopManagerEnabled() {
@@ -239,6 +248,7 @@ private:
     int exitCode_ = 0;
 
     bool isPrimaryInstance;
+    ExplorerFileManager1* fileManager1_ = nullptr;
     Fm::LibFmQt libFm_;
     Settings settings_;
     QString profileName_;
