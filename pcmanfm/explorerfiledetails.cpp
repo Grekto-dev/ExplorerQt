@@ -22,6 +22,7 @@
 #include <private/qzipreader_p.h>
 
 #include <cerrno>
+#include <functional>
 #include <cmath>
 #include <csignal>
 #include <cstring>
@@ -804,9 +805,379 @@ QString tagOf(const QJsonObject& tags, std::initializer_list<const char*> names)
     return {};
 }
 
+// ------------------------------------------------------------------ own media header parsers (no ffprobe needed)
+// Bounded reads only (a few KB of headers, at most kMaxMoov of an MP4 'moov' box, 256 KB of a Matroska head, 64 KB of an Ogg tail);
+// nothing is decoded. Each fills what its container states: length, frame size/rate, channels, sample rate (and the bit rate where Windows
+// reports the overall one). Every offset comes from the file, so every read is bounds-checked (a corrupt file gives fewer rows, never a crash).
+struct Bytes {
+    const QByteArray& d;
+    quint64 u(qsizetype o, int n, bool le = false) const {
+        if(o < 0 || n <= 0 || o + n > d.size()) return 0;
+        quint64 r = 0;
+        for(int i = 0; i < n; ++i) r = le ? r | quint64(uchar(d[o + i])) << (8 * i) : (r << 8) | uchar(d[o + i]);
+        return r;
+    }
+};
+constexpr qint64 kMaxMoov = 16 * 1024 * 1024;
+
+qint64 fileSize(const QByteArray& path) {
+    struct stat st{};
+    return ::stat(path.constData(), &st) == 0 && S_ISREG(st.st_mode) ? qint64(st.st_size) : -1;
+}
+
+void wavNative(const QByteArray& path, Values& v) {
+    const QByteArray head = readHead(path, 4096);
+    if(!(head.startsWith("RIFF") && head.mid(8, 4) == "WAVE")) return;
+    Bytes b{head};
+    qsizetype o = 12;
+    quint32 byteRate = 0;
+    for(int guard = 0; guard < 64 && o + 8 <= head.size(); ++guard) {
+        const QByteArray id = head.mid(o, 4);
+        const quint32 len = quint32(b.u(o + 4, 4, true));
+        if(id == "fmt " && o + 24 <= head.size()) {
+            const int ch = int(b.u(o + 10, 2, true));
+            const quint32 rate = quint32(b.u(o + 12, 4, true));
+            byteRate = quint32(b.u(o + 16, 4, true));
+            const int bits = int(b.u(o + 22, 2, true));
+            if(ch > 0) v.insert(QStringLiteral("Audio.ChannelCount"), formatChannels(ch));
+            if(rate > 0) v.insert(QStringLiteral("Audio.SampleRate"), formatSampleRate(int(rate)));
+            if(bits > 0) v.insert(QStringLiteral("Audio.SampleSize"), QStringLiteral("%1 bit").arg(bits));
+            if(byteRate > 0) v.insert(QStringLiteral("Audio.EncodingBitrate"), formatKbps(qint64(byteRate) * 8));
+        } else if(id == "data") {
+            if(byteRate > 0) v.insert(QStringLiteral("Media.Duration"), formatDuration(qint64(len) * 1000 / byteRate));
+            break;
+        }
+        o += 8 + qsizetype(len) + (len & 1);
+    }
+}
+
+// ISO BMFF (mp4/m4v/mov/m4a/3gp): top-level boxes are walked by their sizes (pread of 16 bytes each, a 1 GB 'mdat' is skipped, not read),
+// then only 'moov' is read: mvhd (length), per trak: hdlr (vide/soun), tkhd (frame size), mdhd + stts (frame rate), stsd (channels, rate).
+void mp4Native(const QByteArray& path, Values& v) {
+    const qint64 size = fileSize(path);
+    if(size < 16) return;
+    qint64 off = 0;
+    QByteArray moov;
+    for(int guard = 0; guard < 64 && off + 8 <= size; ++guard) {
+        const QByteArray h = readHead(path, 16, off);
+        if(h.size() < 8) return;
+        Bytes b{h};
+        qint64 len = qint64(b.u(0, 4));
+        int hdr = 8;
+        if(len == 1) { len = qint64(b.u(8, 8)); hdr = 16; }
+        else if(len == 0) len = size - off;
+        if(len < hdr) return;
+        if(guard == 0 && h.mid(4, 4) != "ftyp" && h.mid(4, 4) != "moov" && h.mid(4, 4) != "wide" && h.mid(4, 4) != "mdat" && h.mid(4, 4) != "free")
+            return;   // not an ISO media file
+        if(h.mid(4, 4) == "moov") {
+            if(len - hdr > kMaxMoov) return;
+            moov = readHead(path, len - hdr, off + hdr);
+            break;
+        }
+        off += len;
+    }
+    if(moov.isEmpty()) return;
+    Bytes m{moov};
+    // children of [from, to): calls fn(type, contentStart, contentEnd)
+    auto each = [&](qsizetype from, qsizetype to, const std::function<void(const QByteArray&, qsizetype, qsizetype)>& fn) {
+        qsizetype o = from;
+        for(int guard = 0; guard < 512 && o + 8 <= to; ++guard) {
+            qint64 len = qint64(m.u(o, 4));
+            int hdr = 8;
+            if(len == 1) { len = qint64(m.u(o + 8, 8)); hdr = 16; }
+            else if(len == 0) len = to - o;
+            if(len < hdr || o + len > to) return;
+            fn(moov.mid(o + 4, 4), o + hdr, o + len);
+            o += len;
+        }
+    };
+    double movieSeconds = 0;
+    bool video = false, audio = false;
+    each(0, moov.size(), [&](const QByteArray& t, qsizetype a, qsizetype z) {
+        if(t == "mvhd" && z - a >= 32) {
+            const int ver = int(m.u(a, 1));
+            const quint64 scale = ver == 1 ? m.u(a + 20, 4) : m.u(a + 12, 4);
+            const quint64 dur = ver == 1 ? m.u(a + 24, 8) : m.u(a + 16, 4);
+            if(scale > 0) movieSeconds = double(dur) / double(scale);
+        } else if(t == "trak") {
+            QByteArray handler;
+            double width = 0, height = 0, fps = 0;
+            int channels = 0, rate = 0;
+            each(a, z, [&](const QByteArray& t2, qsizetype a2, qsizetype z2) {
+                if(t2 == "tkhd" && z2 - a2 >= 84) {
+                    const qsizetype w = m.u(a2, 1) == 1 ? a2 + 88 : a2 + 76;
+                    if(w + 8 <= z2) { width = m.u(w, 4) / 65536.0; height = m.u(w + 4, 4) / 65536.0; }
+                } else if(t2 == "mdia") {
+                    quint64 mdScale = 0, mdDur = 0;
+                    each(a2, z2, [&](const QByteArray& t3, qsizetype a3, qsizetype z3) {
+                        if(t3 == "mdhd" && z3 - a3 >= 24) {
+                            const int ver = int(m.u(a3, 1));
+                            mdScale = ver == 1 ? m.u(a3 + 20, 4) : m.u(a3 + 12, 4);
+                            mdDur = ver == 1 ? m.u(a3 + 24, 8) : m.u(a3 + 16, 4);
+                        } else if(t3 == "hdlr" && z3 - a3 >= 12) {
+                            handler = moov.mid(a3 + 8, 4);
+                        } else if(t3 == "minf") {
+                            each(a3, z3, [&](const QByteArray& t4, qsizetype a4, qsizetype z4) {
+                                if(t4 != "stbl") return;
+                                each(a4, z4, [&](const QByteArray& t5, qsizetype a5, qsizetype z5) {
+                                    if(t5 == "stsd" && z5 - a5 >= 8 + 36) {
+                                        const qsizetype e = a5 + 8;   // first sample entry (size, type, 6 reserved, data ref index)
+                                        if(handler == "soun") {
+                                            channels = int(m.u(e + 24, 2));
+                                            rate = int(m.u(e + 32, 2));   // 16.16 fixed point: the integer part
+                                        }
+                                    } else if(t5 == "stts" && z5 - a5 >= 8) {
+                                        const quint64 n = m.u(a5 + 4, 4);
+                                        quint64 frames = 0;
+                                        for(quint64 i = 0; i < n && i < 100000 && a5 + 8 + qsizetype(i) * 8 + 8 <= z5; ++i) frames += m.u(a5 + 8 + qsizetype(i) * 8, 4);
+                                        if(handler == "vide" && mdScale > 0 && mdDur > 0) fps = double(frames) * double(mdScale) / double(mdDur);
+                                    }
+                                });
+                            });
+                        }
+                    });
+                }
+            });
+            if(handler == "vide" && !video && width >= 1 && height >= 1) {
+                video = true;
+                v.insert(QStringLiteral("Video.FrameWidth"), QString::number(qRound(width)));
+                v.insert(QStringLiteral("Video.FrameHeight"), QString::number(qRound(height)));
+                if(fps > 0 && fps < 1000) v.insert(QStringLiteral("Video.FrameRate"), formatFrameRate(fps));
+            } else if(handler == "soun" && !audio) {
+                audio = true;
+                if(channels > 0 && channels < 64) v.insert(QStringLiteral("Audio.ChannelCount"), formatChannels(channels));
+                if(rate > 0) v.insert(QStringLiteral("Audio.SampleRate"), formatSampleRate(rate));
+            }
+        }
+    });
+    if(movieSeconds > 0 && movieSeconds < 1e7) v.insert(QStringLiteral("Media.Duration"), formatDuration(qint64(movieSeconds * 1000)));
+}
+
+// Matroska / WebM: EBML elements of the head only (Segment > Info: TimecodeScale + Duration; Tracks > TrackEntry: type, DefaultDuration,
+// Video PixelWidth/Height, Audio SamplingFrequency/Channels). Stops at the first Cluster.
+void mkvNative(const QByteArray& path, Values& v) {
+    const QByteArray d = readHead(path, 256 * 1024);
+    Bytes b{d};
+    if(b.u(0, 4) != 0x1A45DFA3) return;
+    auto vint = [&](qsizetype o, bool keepMarker, int* len) -> quint64 {
+        if(o >= d.size()) { *len = 0; return 0; }
+        const uchar first = uchar(d[o]);
+        int n = 1;
+        while(n <= 8 && !(first & (0x80 >> (n - 1)))) ++n;
+        if(n > 8 || o + n > d.size()) { *len = 0; return 0; }
+        quint64 val = keepMarker ? first : (first & (0xFF >> n));
+        for(int i = 1; i < n; ++i) val = (val << 8) | uchar(d[o + i]);
+        *len = n;
+        return val;
+    };
+    auto flt = [&](qsizetype o, qsizetype n) -> double {
+        if(n == 4) { const quint32 x = quint32(b.u(o, 4)); float f; std::memcpy(&f, &x, 4); return f; }
+        if(n == 8) { const quint64 x = b.u(o, 8); double f; std::memcpy(&f, &x, 8); return f; }
+        return 0;
+    };
+    quint64 scale = 1000000;
+    double duration = -1;
+    bool video = false, audio = false;
+    int budget = 4096;
+    std::function<void(qsizetype, qsizetype, int)> walk = [&](qsizetype from, qsizetype to, int depth) {
+        qsizetype o = from;
+        while(o < to && --budget > 0) {
+            int il = 0, sl = 0;
+            const quint64 id = vint(o, true, &il);
+            if(!il) return;
+            quint64 size = vint(o + il, false, &sl);
+            if(!sl) return;
+            const qsizetype a = o + il + sl;
+            const bool unknown = size == (quint64(1) << (7 * sl)) - 1;
+            const qsizetype z = unknown || size > quint64(d.size()) ? d.size() : qMin<qsizetype>(d.size(), a + qsizetype(size));
+            if(id == 0x1F43B675) return;   // Cluster: the head is over
+            if(depth < 4 && (id == 0x18538067 || id == 0x1549A966 || id == 0x1654AE6B)) walk(a, z, depth + 1);
+            else if(id == 0x2AD7B1) scale = b.u(a, int(qMin<qsizetype>(8, z - a)));
+            else if(id == 0x4489) duration = flt(a, z - a);
+            else if(id == 0xAE && depth < 4) {
+                int type = 0, width = 0, height = 0, channels = 0;
+                double rate = 0, fps = 0;
+                qsizetype q = a;
+                for(int g = 0; g < 256 && q < z; ++g) {
+                    int l1 = 0, l2 = 0;
+                    const quint64 cid = vint(q, true, &l1);
+                    if(!l1) break;
+                    const quint64 cs = vint(q + l1, false, &l2);
+                    if(!l2) break;
+                    const qsizetype ca = q + l1 + l2, cz = qMin<qsizetype>(z, ca + qsizetype(qMin<quint64>(cs, quint64(d.size()))));
+                    if(cid == 0x83) type = int(b.u(ca, int(qMin<qsizetype>(8, cz - ca))));
+                    else if(cid == 0x23E383) { const quint64 ns = b.u(ca, int(qMin<qsizetype>(8, cz - ca))); if(ns) fps = 1e9 / double(ns); }
+                    else if(cid == 0xE0 || cid == 0xE1) {
+                        qsizetype r = ca;
+                        for(int h = 0; h < 64 && r < cz; ++h) {
+                            int m1 = 0, m2 = 0;
+                            const quint64 gid = vint(r, true, &m1);
+                            if(!m1) break;
+                            const quint64 gs = vint(r + m1, false, &m2);
+                            if(!m2) break;
+                            const qsizetype ga = r + m1 + m2, gn = qsizetype(qMin<quint64>(gs, 8));
+                            if(gid == 0xB0) width = int(b.u(ga, int(gn)));
+                            else if(gid == 0xBA) height = int(b.u(ga, int(gn)));
+                            else if(gid == 0xB5) rate = flt(ga, gn);
+                            else if(gid == 0x9F) channels = int(b.u(ga, int(gn)));
+                            if(gs > quint64(d.size())) break;
+                            r = ga + qsizetype(gs);
+                        }
+                    }
+                    if(cs > quint64(d.size())) break;
+                    q = ca + qsizetype(cs);
+                }
+                if(type == 1 && !video && width > 0 && height > 0) {
+                    video = true;
+                    v.insert(QStringLiteral("Video.FrameWidth"), QString::number(width));
+                    v.insert(QStringLiteral("Video.FrameHeight"), QString::number(height));
+                    if(fps > 0 && fps < 1000) v.insert(QStringLiteral("Video.FrameRate"), formatFrameRate(fps));
+                } else if(type == 2 && !audio) {
+                    audio = true;
+                    if(channels > 0 && channels < 64) v.insert(QStringLiteral("Audio.ChannelCount"), formatChannels(channels));
+                    if(rate >= 1 && rate < 1e7) v.insert(QStringLiteral("Audio.SampleRate"), formatSampleRate(int(rate)));
+                }
+            }
+            if(unknown || size > quint64(d.size()) || a + qsizetype(size) > d.size()) return;   // runs past the head: done (its children were walked above)
+            o = a + qsizetype(size);
+        }
+    };
+    int hl = 0, hs = 0;
+    vint(0, true, &hl);
+    const quint64 headerSize = vint(hl, false, &hs);
+    if(!hs || headerSize > quint64(d.size())) return;
+    walk(hl + hs + qsizetype(headerSize), d.size(), 0);
+    if(duration > 0 && scale > 0) {
+        const double ms = duration * double(scale) / 1e6;
+        if(ms < 1e10) v.insert(QStringLiteral("Media.Duration"), formatDuration(qint64(ms)));
+    }
+}
+
+// MP3: skip an ID3v2 tag, read the first frame header; Xing/Info or VBRI gives the frame count (exact length, average rate), else CBR.
+void mp3Native(const QByteArray& path, Values& v) {
+    const qint64 size = fileSize(path);
+    QByteArray d = readHead(path, 64 * 1024);
+    qint64 base = 0;
+    if(d.startsWith("ID3") && d.size() >= 10) {
+        const qint64 tag = (qint64(d[6] & 0x7F) << 21) | (qint64(d[7] & 0x7F) << 14) | (qint64(d[8] & 0x7F) << 7) | qint64(d[9] & 0x7F);
+        base = 10 + tag + ((d[5] & 0x10) ? 10 : 0);
+        d = readHead(path, 64 * 1024, base);
+    }
+    Bytes b{d};
+    static const int kRates[3][16] = {{0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0},     // MPEG-1 layer III
+                                      {0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0},       // MPEG-2/2.5 layer III
+                                      {0, 32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 0}}; // layer II (MPEG-1)
+    static const int kHz[3] = {44100, 48000, 32000};
+    for(qsizetype o = 0; o + 4 <= d.size() && o < 16384; ++o) {
+        const quint32 h = quint32(b.u(o, 4));
+        if((h & 0xFFE00000) != 0xFFE00000) continue;
+        const int ver = (h >> 19) & 3, layer = (h >> 17) & 3, bri = (h >> 12) & 15, sri = (h >> 10) & 3, mode = (h >> 6) & 3;
+        if(ver == 1 || layer == 0 || bri == 0 || bri == 15 || sri == 3) continue;
+        const bool mpeg1 = ver == 3;
+        const int table = layer == 1 ? (mpeg1 ? 0 : 1) : layer == 2 ? (mpeg1 ? 2 : 1) : -1;
+        if(table < 0) continue;   // layer I: not handled
+        const int kbps = kRates[table][bri];
+        const int hz = kHz[sri] >> (ver == 3 ? 0 : ver == 2 ? 1 : 2);
+        const int channels = mode == 3 ? 1 : 2;
+        const int samplesPerFrame = layer == 1 && !mpeg1 ? 576 : 1152;
+        const qsizetype side = mpeg1 ? (channels == 1 ? 17 : 32) : (channels == 1 ? 9 : 17);
+        qint64 frames = 0, bytes = 0;
+        const qsizetype x = o + 4 + side;
+        if(d.mid(x, 4) == "Xing" || d.mid(x, 4) == "Info") {
+            const quint32 flags = quint32(b.u(x + 4, 4));
+            qsizetype q = x + 8;
+            if(flags & 1) { frames = qint64(b.u(q, 4)); q += 4; }
+            if(flags & 2) bytes = qint64(b.u(q, 4));
+        } else if(d.mid(o + 36, 4) == "VBRI") {
+            bytes = qint64(b.u(o + 36 + 10, 4));
+            frames = qint64(b.u(o + 36 + 14, 4));
+        }
+        double seconds = 0;
+        qint64 avg = qint64(kbps) * 1000;
+        if(frames > 0) {
+            seconds = double(frames) * samplesPerFrame / hz;
+            if(bytes > 0 && seconds > 0 && d.mid(x, 4) != "Info") avg = qint64(bytes * 8 / seconds);
+        } else if(size > 0 && kbps > 0) {
+            seconds = double(size - base - o) * 8 / (kbps * 1000.0);
+        }
+        v.insert(QStringLiteral("Audio.ChannelCount"), formatChannels(channels));
+        v.insert(QStringLiteral("Audio.SampleRate"), formatSampleRate(hz));
+        if(avg > 0) v.insert(QStringLiteral("Audio.EncodingBitrate"), formatKbps(avg));
+        if(seconds > 0 && seconds < 1e7) v.insert(QStringLiteral("Media.Duration"), formatDuration(qint64(seconds * 1000)));
+        return;
+    }
+}
+
+// FLAC: STREAMINFO (always the first metadata block). Windows shows the overall rate as the bit rate (measured 101kbps).
+void flacNative(const QByteArray& path, Values& v) {
+    QByteArray d = readHead(path, 64 * 1024);
+    qsizetype o = 0;
+    if(d.startsWith("ID3") && d.size() >= 10) o = 10 + ((d[6] & 0x7F) << 21 | (d[7] & 0x7F) << 14 | (d[8] & 0x7F) << 7 | (d[9] & 0x7F));
+    if(d.mid(o, 4) != "fLaC" || (d.size() < o + 8 + 34) || (uchar(d[o + 4]) & 0x7F) != 0) return;
+    Bytes b{d};
+    const qsizetype s = o + 8;
+    const quint64 x = b.u(s + 10, 8);
+    const int rate = int(x >> 44), channels = int((x >> 41) & 7) + 1, bits = int((x >> 36) & 31) + 1;
+    const quint64 total = x & 0xFFFFFFFFFULL;
+    if(rate <= 0) return;
+    v.insert(QStringLiteral("Audio.ChannelCount"), formatChannels(channels));
+    v.insert(QStringLiteral("Audio.SampleRate"), formatSampleRate(rate));
+    v.insert(QStringLiteral("Audio.SampleSize"), QStringLiteral("%1 bit").arg(bits));
+    if(total > 0) {
+        const double seconds = double(total) / rate;
+        v.insert(QStringLiteral("Media.Duration"), formatDuration(qint64(seconds * 1000)));
+        const qint64 size = fileSize(path);
+        if(size > 0) v.insert(QStringLiteral("Audio.EncodingBitrate"), formatKbps(qint64(size * 8 / seconds)));
+    }
+}
+
+// Ogg Vorbis / Opus: the identification header of the first page; the length is the granule position of the last page (read from the tail).
+void oggNative(const QByteArray& path, Values& v) {
+    const QByteArray d = readHead(path, 4096);
+    if(!d.startsWith("OggS") || d.size() < 28) return;
+    Bytes b{d};
+    const int segs = uchar(d[26]);
+    const qsizetype p = 27 + segs;
+    int rate = 0, channels = 0, preSkip = 0;
+    if(d.mid(p, 7) == QByteArray("\x01vorbis", 7) && p + 16 <= d.size()) {
+        channels = uchar(d[p + 11]);
+        rate = int(b.u(p + 12, 4, true));
+    } else if(d.mid(p, 8) == "OpusHead" && p + 16 <= d.size()) {
+        channels = uchar(d[p + 9]);
+        preSkip = int(b.u(p + 10, 2, true));
+        rate = 48000;   // Opus always decodes at 48 kHz (measured: "48.000 kHz")
+    } else {
+        return;
+    }
+    if(channels > 0) v.insert(QStringLiteral("Audio.ChannelCount"), formatChannels(channels));
+    if(rate > 0) v.insert(QStringLiteral("Audio.SampleRate"), formatSampleRate(rate));
+    const qint64 size = fileSize(path);
+    if(size <= 0 || rate <= 0) return;
+    const qint64 from = qMax<qint64>(0, size - 65536);
+    const QByteArray tail = readHead(path, size - from, from);
+    const qsizetype last = tail.lastIndexOf("OggS");
+    if(last < 0 || last + 14 > tail.size()) return;
+    Bytes t{tail};
+    const qint64 granule = qint64(t.u(last + 6, 8, true));
+    if(granule > preSkip) v.insert(QStringLiteral("Media.Duration"), formatDuration((granule - preSkip) * 1000 / rate));
+}
+
+void nativeMediaValues(const QByteArray& path, Values& v) {
+    const QByteArray head = readHead(path, 12);
+    if(head.size() < 12) return;
+    if(head.startsWith("RIFF") && head.mid(8, 4) == "WAVE") wavNative(path, v);
+    else if(head.mid(4, 4) == "ftyp" || head.mid(4, 4) == "moov" || head.mid(4, 4) == "wide" || head.mid(4, 4) == "mdat" || head.mid(4, 4) == "free") mp4Native(path, v);
+    else if(head.startsWith("\x1A\x45\xDF\xA3")) mkvNative(path, v);
+    else if(head.startsWith("OggS")) oggNative(path, v);
+    else if(head.startsWith("fLaC")) flacNative(path, v);
+    else if(head.startsWith("ID3")) { flacNative(path, v); if(v.isEmpty()) mp3Native(path, v); }
+    else if(uchar(head[0]) == 0xFF && (uchar(head[1]) & 0xE0) == 0xE0) mp3Native(path, v);
+}
+
 void mediaValues(const QByteArray& path, Kind kind, Values& v, const std::atomic<bool>& cancel) {
     const QString e = ext(QFile::decodeName(path));
     auto put = [&](const char* key, const QString& value) { if(!value.isEmpty()) v.insert(QLatin1String(key), value); };
+    nativeMediaValues(path, v);   // own header parsers first (no tool needed); ffprobe, when installed, refines and adds the rest
     const QByteArray json = runTool(QStringLiteral("ffprobe"), {"-v", "quiet", "-print_format", "json", "-show_format", "-show_streams", path}, cancel);
     const QJsonObject root = QJsonDocument::fromJson(json).object();
     if(!root.isEmpty()) {
@@ -868,32 +1239,6 @@ void mediaValues(const QByteArray& path, Kind kind, Values& v, const std::atomic
         put("Media.EncodedBy", tagOf(tags, {"encoded_by", "TENC"}));
         if(kind == Kind::Flac || kind == Kind::Ogg) put("Media.EncodedBy", tagOf(tags, {"encoder"}));
         put("Keywords", tagOf(tags, {"keywords"}));
-    } else if(kind == Kind::Wav) {
-        // no ffprobe: the RIFF header gives the audio rows
-        const QByteArray head = readHead(path, 4096);
-        if(head.startsWith("RIFF") && head.mid(8, 4) == "WAVE") {
-            auto le32 = [&](qsizetype o) { return quint32(uchar(head[o])) | quint32(uchar(head[o + 1])) << 8 | quint32(uchar(head[o + 2])) << 16 | quint32(uchar(head[o + 3])) << 24; };
-            qsizetype o = 12;
-            quint32 byteRate = 0;
-            while(o + 8 <= head.size()) {
-                const QByteArray id = head.mid(o, 4);
-                const quint32 len = le32(o + 4);
-                if(id == "fmt " && o + 24 <= head.size()) {
-                    const int ch = uchar(head[o + 10]) | uchar(head[o + 11]) << 8;
-                    const quint32 rate = le32(o + 12);
-                    byteRate = le32(o + 16);
-                    const int bits = uchar(head[o + 22]) | uchar(head[o + 23]) << 8;
-                    if(ch > 0) put("Audio.ChannelCount", formatChannels(ch));
-                    if(rate > 0) put("Audio.SampleRate", formatSampleRate(int(rate)));
-                    if(bits > 0) put("Audio.SampleSize", QStringLiteral("%1 bit").arg(bits));
-                    if(byteRate > 0) put("Audio.EncodingBitrate", formatKbps(qint64(byteRate) * 8));
-                } else if(id == "data") {
-                    if(byteRate > 0) put("Media.Duration", formatDuration(qint64(len) * 1000 / byteRate));
-                    break;
-                }
-                o += 8 + len + (len & 1);
-            }
-        }
     }
     // measured: the Media Foundation handler (mp3, m4a, wma, mp4, mov) reports "Protegido: Não"
     static const QStringList mf{QStringLiteral("mp3"), QStringLiteral("m4a"), QStringLiteral("wma"), QStringLiteral("aac"), QStringLiteral("mp4"),

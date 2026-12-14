@@ -195,6 +195,7 @@ class FileDetailsTest : public QObject {
     Q_OBJECT
     QTemporaryDir dir_;
     QString p(const char* rel) const { return dir_.filePath(QString::fromUtf8(rel)); }
+    QString p(const QString& rel) const { return dir_.filePath(rel); }
     QString ffmpeg_ = QStandardPaths::findExecutable(QStringLiteral("ffmpeg"));
     bool ff(const QStringList& args) {
         if(ffmpeg_.isEmpty()) return false;
@@ -382,6 +383,80 @@ private Q_SLOTS:
         QCOMPARE(valueOf(t, u"Descrição"_s, u"Título"_s), u"DejaVu Sans"_s);
         QCOMPARE(valueOf(t, u"Descrição"_s, u"Inserção de fonte"_s), u"Instalável"_s);
         QVERIFY(!valueOf(t, u"Descrição"_s, u"Versão do arquivo"_s).isEmpty());
+    }
+
+    // ---- without ffprobe: the own header parsers still give the frame size, length, channels and sample rate (owner's example: videos show
+    // their dimensions). Fixtures made by ffmpeg (skips without it); the values are those ffprobe/Windows report for the same files.
+    void ownParsersWithoutFfprobe() {
+        if(ffmpeg_.isEmpty()) QSKIP("ffmpeg not installed (fixtures)");
+        const QStringList v{u"-f"_s, u"lavfi"_s, u"-i"_s, u"testsrc=size=320x240:rate=30000/1001:duration=2"_s};
+        const QStringList a{u"-f"_s, u"lavfi"_s, u"-i"_s, u"sine=frequency=440:sample_rate=44100:duration=2"_s, u"-ac"_s, u"2"_s};
+        const QStringList a3{u"-f"_s, u"lavfi"_s, u"-i"_s, u"sine=frequency=440:sample_rate=44100:duration=3"_s, u"-ac"_s, u"2"_s};
+        const QStringList x264{u"-c:v"_s, u"libx264"_s, u"-preset"_s, u"ultrafast"_s};
+        QVERIFY(ff(v + a + x264 + QStringList{u"-c:a"_s, u"aac"_s, p("n.mp4")}));
+        QVERIFY(ff(v + a + x264 + QStringList{u"-c:a"_s, u"aac"_s, p("n.mov")}));
+        QVERIFY(ff(v + a + x264 + QStringList{u"-c:a"_s, u"aac"_s, p("n.mkv")}));
+        QVERIFY(ff(QStringList{u"-f"_s, u"lavfi"_s, u"-i"_s, u"testsrc=size=320x240:rate=25:duration=2"_s} + a +
+                   QStringList{u"-c:v"_s, u"libvpx"_s, u"-b:v"_s, u"200k"_s, u"-c:a"_s, u"libvorbis"_s, p("n.webm")}));
+        QVERIFY(ff(a3 + QStringList{u"-c:a"_s, u"aac"_s, u"-b:a"_s, u"128k"_s, p("n.m4a")}));
+        QVERIFY(ff(a3 + QStringList{u"-c:a"_s, u"libmp3lame"_s, u"-b:a"_s, u"128k"_s, u"-metadata"_s, u"title=T"_s, p("n.mp3")}));
+        QVERIFY(ff(a3 + QStringList{u"-c:a"_s, u"flac"_s, p("n.flac")}));
+        QVERIFY(ff(a3 + QStringList{u"-c:a"_s, u"libvorbis"_s, p("n.ogg")}));
+        QVERIFY(ff(QStringList{u"-f"_s, u"lavfi"_s, u"-i"_s, u"sine=frequency=440:sample_rate=48000:duration=3"_s, u"-ac"_s, u"1"_s, u"-c:a"_s, u"libopus"_s, p("n.opus")}));
+        FD::setToolPath(QStringLiteral("ffprobe"), QString());
+        std::atomic<bool> cancel{false};
+        auto x = [&](const char* name) { return FD::extract(QFile::encodeName(p(name)), FD::kindFor(QString::fromUtf8(name)), cancel); };
+        const QString st = u"2 (estéreo)"_s, k44 = u"44.100 kHz"_s;
+        struct Want { const char* file; const char* key; QString value; };
+        const QList<Want> want{
+            {"n.mp4", "Video.FrameWidth", u"320"_s}, {"n.mp4", "Video.FrameHeight", u"240"_s}, {"n.mp4", "Media.Duration", u"00:00:02"_s},
+            {"n.mp4", "Video.FrameRate", u"29.97 quadros/segundo"_s}, {"n.mp4", "Audio.ChannelCount", st}, {"n.mp4", "Audio.SampleRate", k44},
+            {"n.mov", "Video.FrameWidth", u"320"_s}, {"n.mov", "Media.Duration", u"00:00:02"_s}, {"n.mov", "Audio.SampleRate", k44},
+            {"n.mkv", "Video.FrameWidth", u"320"_s}, {"n.mkv", "Video.FrameHeight", u"240"_s}, {"n.mkv", "Media.Duration", u"00:00:02"_s},
+            {"n.mkv", "Audio.ChannelCount", st}, {"n.mkv", "Audio.SampleRate", k44},
+            {"n.webm", "Video.FrameWidth", u"320"_s}, {"n.webm", "Video.FrameHeight", u"240"_s}, {"n.webm", "Media.Duration", u"00:00:02"_s},
+            {"n.m4a", "Media.Duration", u"00:00:03"_s}, {"n.m4a", "Audio.ChannelCount", st}, {"n.m4a", "Audio.SampleRate", k44},
+            {"n.mp3", "Media.Duration", u"00:00:03"_s}, {"n.mp3", "Audio.EncodingBitrate", u"128kbps"_s}, {"n.mp3", "Audio.ChannelCount", st},
+            {"n.mp3", "Audio.SampleRate", k44},
+            {"n.flac", "Media.Duration", u"00:00:03"_s}, {"n.flac", "Audio.ChannelCount", st}, {"n.flac", "Audio.SampleRate", k44},
+            {"n.ogg", "Media.Duration", u"00:00:03"_s}, {"n.ogg", "Audio.ChannelCount", st}, {"n.ogg", "Audio.SampleRate", k44},
+            {"n.opus", "Media.Duration", u"00:00:03"_s}, {"n.opus", "Audio.ChannelCount", u"1 (mono)"_s}, {"n.opus", "Audio.SampleRate", u"48.000 kHz"_s}};
+        QStringList bad;
+        QHash<QString, FD::Values> cache;
+        for(const auto& w : want) {
+            const QString f = QString::fromUtf8(w.file);
+            if(!cache.contains(f)) cache.insert(f, x(w.file));
+            const QString got = cache[f].value(QString::fromUtf8(w.key));
+            if(got != w.value) bad << f + u' ' + QString::fromUtf8(w.key) + u": want "_s + w.value + u" got "_s + got;
+        }
+        QVERIFY2(bad.isEmpty(), qPrintable(bad.join(u'\n')));
+        // the dialog shows them too (Vídeo group of an MP4 with no ffprobe)
+        auto* t = openAndWait({p("n.mp4")});
+        QVERIFY(t);
+        QCOMPARE(valueOf(t, u"Vídeo"_s, u"Largura do quadro"_s), u"320"_s);
+        QCOMPARE(valueOf(t, u"Vídeo"_s, u"Comprimento"_s), u"00:00:02"_s);
+        // light fuzz of the own parsers: bit flips in the headers and cuts, every container
+        QRandomGenerator rng(77);
+        QElapsedTimer clock;
+        clock.start();
+        for(const char* name : {"n.mp4", "n.mkv", "n.webm", "n.m4a", "n.mp3", "n.flac", "n.ogg", "n.opus"}) {
+            QFile f(p(name));
+            QVERIFY(f.open(QIODevice::ReadOnly));
+            const QByteArray good = f.readAll();
+            const QString ext = QFileInfo(f).suffix();
+            for(int i = 0; i < 60; ++i) {
+                QByteArray b = good;
+                const int flips = 1 + int(rng.bounded(12));
+                for(int k = 0; k < flips; ++k) {
+                    const qsizetype at = rng.bounded(2) ? qsizetype(rng.bounded(qMin<qsizetype>(b.size(), 4096))) : qsizetype(rng.bounded(b.size()));
+                    b[at] = char(rng.bounded(256));
+                }
+                if(i % 4 == 0) b.truncate(qsizetype(rng.bounded(b.size())));
+                QVERIFY(write(p("fz.") + ext, b));
+                FD::extract(QFile::encodeName(p("fz.") + ext), FD::kindFor(u"fz."_s + ext), cancel);
+            }
+        }
+        QVERIFY2(clock.elapsed() < 60000, "the parser fuzz took too long");
     }
 
     // ---- several files: the common rows, "(diversos valores)"
