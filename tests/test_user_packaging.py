@@ -1391,6 +1391,10 @@ class DebPackage(unittest.TestCase):
             self.assertIn('poppler-utils', recommends)   # pdftotext: the search reads the text of PDFs with it, and finds PDFs by name only without it
             self.assertNotIn('poppler-utils', depends)
             self.assertEqual(sorted(recommends), sorted(['libgtk-3-0t64', 'libjpeg-turbo8', 'gvfs', 'zip', 'poppler-utils']))
+            # ffprobe (package ffmpeg) fills the audio/video rows of Properties > Details; it pulls ~100 MB of codec libraries, so it is only
+            # suggested (apt does not install Suggests by default): without it those rows stay empty (WAV still reads its own header)
+            self.assertEqual(names('Suggests'), ['ffmpeg'])
+            self.assertNotIn('ffmpeg', recommends + depends)
             for n in recommends:
                 self.assertIn(n, self.ALLOWED | {'zip', 'poppler-utils'}, f'{n} is not in the verified allow-list')
                 if shutil.which('apt-cache'):
