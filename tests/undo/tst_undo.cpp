@@ -243,7 +243,9 @@ private Q_SLOTS:
         const auto r = ExplorerRename::createEntry(ExplorerRename::CreateKind::Folder, fp(A));
         QVERIFY(r.ok());
         const QString made = QString::fromUtf8(r.path.localPath().get());
-        QCOMPARE(ExplorerUndo::undoText(A), u"&Desfazer Novo"_s);
+        // the entry of a creation is recorded at the end of the event-loop turn (renames of one turn are one entry); under a loaded
+        // machine the previous slot's redo can still be finishing, so wait for the row instead of reading it in the same turn
+        QTRY_COMPARE_WITH_TIMEOUT(ExplorerUndo::undoText(A), u"&Desfazer Novo"_s, 10000);
         QVERIFY(ExplorerUndo::undo(A, nullptr));
         QTRY_VERIFY_WITH_TIMEOUT(!exists(made), 10000);
         QTRY_VERIFY_WITH_TIMEOUT(ExplorerUndo::canRedo(A), 10000);
