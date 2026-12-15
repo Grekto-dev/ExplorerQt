@@ -13,6 +13,7 @@ Patch release: the arrows of the address bar list the sub-folders of remote and 
 ### Changed
 
 - **A click on an earlier crumb of the address bar drops the crumbs ahead.** The bar now ends at the folder you clicked, as it already did after Back, Forward, Up or a typed path; a click or Space on a crumb changes the bar right away, before the folder has been listed. Windows keeps the crumbs of the folder you left after such a click (measured); the owner asked for this behavior, and [docs/fidelity/address-bar-behavior.md](docs/fidelity/address-bar-behavior.md) records the difference (D11).
+- **Tests and origin statistics:** 399 CTest entries (337 in a Release configuration), 1 more than 0.3.5; measured again for this release, 68.8 % of the original PCManFM-Qt lines are still present and 85.2 % of today's application code is new ([ORIGIN.md](docs/ORIGIN.md)).
 
 ### Fixed
 

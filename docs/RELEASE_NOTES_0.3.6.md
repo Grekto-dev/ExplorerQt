@@ -30,6 +30,11 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 - **The Undo and Redo rows of the command bar's "···" menu had no glyph.** They show the Fluent "Arrow Undo" and "Arrow Redo" icons now, light and dark. Introduced in 0.3.4 with those rows; the same code was in 0.3.5.
 - **Documentation:** the context-menu **Customize...** button is on the **View** tab of Folder Options; the 0.3.5 notes and changelog said General (both corrected).
 
+### Tests and origin
+
+- **399 CTest entries** (337 in a Release configuration, which does not compile the test hooks), 1 more than 0.3.5: `openwith` (in both configurations, in a private home with hand-made `.desktop` files: GIO alone misses the applications of a folder without a current index, the chooser lists every application that declares the type, the "Open with" submenu shows them and opening one starts it with the file, and the lookup only reads the folders that need it). The rest are new or changed functions of existing tests: `explorer-addressbar-flyout` (a FUSE folder's arrow lists its sub-folders, GIO locations are listed on the worker, a slow remote folder shows "Loading…" at once and then fills, a hung one says it timed out, closing the list leaves no thread behind, local folders keep their rules), `explorer-addressbar` and `explorer-chrome` (a click or Space on an earlier crumb drops the crumbs ahead, and the bar follows the click before the folder is listed), `showitems` and `cli-boundary` (a missing file argument opens its folder only when the folder exists), `properties-filedetails` (a tool installed while the app runs is used at the next opening), `undo` (the glyphs of the "···" rows at three pixel ratios, light and dark) and `public-docs`. Both figures were counted with `ctest -N` in configurations of this source that were configured only, not built.
+- **Origin of the code, measured again:** 68.8 % of the original PCManFM-Qt lines are still present (the same as at 0.3.5) and 85.2 % of today's application code (69,342 of 81,417 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+
 ## What to check
 
 - Mount a remote folder (an rclone or sshfs mount, or a share opened through the sidebar) and open it: the arrow after its name and after each folder inside it shows "Loading…" and then the sub-folders.
