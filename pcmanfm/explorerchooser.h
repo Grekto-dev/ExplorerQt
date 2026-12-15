@@ -114,6 +114,9 @@ QString mimeDescription(const QString& mimeName);
 Result choose(QWidget* parent, const QString& mimeName, const QString& extension, ExplorerAppChooser::Mode mode, bool multiple = false);
 // Applications that declare support for the MIME type (the preferred first) and every other installed application, as GIO reports them.
 QList<AppPtr> appsForType(const QString& mimeName);
+// Applications that declare the type in a .desktop file of an applications/ folder whose mimeinfo.cache is missing or older than the folder:
+// GIO does not list those for the type (appsForType adds them after GIO's own).
+QList<AppPtr> unindexedAppsForType(const QString& mimeName);
 QList<AppPtr> otherApps(const QString& mimeName, const QList<AppPtr>& already);
 // A throwaway application for an executable the user picked ("Escolha um aplicativo no seu PC"); null on failure.
 AppPtr appFromExecutable(const QString& path);

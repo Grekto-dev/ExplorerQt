@@ -18,6 +18,7 @@
 #include <QImageWriter>
 #include <QProcess>
 #include <QRandomGenerator>
+#include <QScopeGuard>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
@@ -26,6 +27,8 @@
 #include <private/qzipwriter_p.h>
 #include <sys/stat.h>
 #include <time.h>
+
+#include <limits>
 
 using namespace PCManFM;
 using namespace PCManFM::ExplorerProps;
@@ -304,6 +307,46 @@ private Q_SLOTS:
         QCOMPARE(valueOf(t, u"Áudio"_s, u"Canais"_s), u"2 (estéreo)"_s);
         QCOMPARE(valueOf(t, u"Áudio"_s, u"Taxa de amostragem de áudio"_s), u"44.100 kHz"_s);
         QCOMPARE(valueOf(t, u"Áudio"_s, u"Tamanho da amostra de áudio"_s), u"16 bit"_s);
+    }
+    // Clean-system test of 0.3.5: with the app open, installing ffmpeg did not bring the tags/rates until a restart (the PATH lookup was
+    // kept for the life of the process). Private PATH: no ffprobe -> the header values only; a (fake) ffprobe appears -> the next opening uses it.
+    void aToolInstalledWhileRunningIsUsedAtTheNextOpening() {
+        const QByteArray oldPath = qgetenv("PATH");
+        const auto restore = qScopeGuard([oldPath] { qputenv("PATH", oldPath); FD::resetToolPath(QStringLiteral("ffprobe")); });
+        const QString bin = p("p15-bin");
+        QVERIFY(QDir().mkpath(bin));
+        qputenv("PATH", QFile::encodeName(bin));
+        FD::resetToolPath(QStringLiteral("ffprobe"));
+        QVERIFY(write(p("p15-musica.wav"), wav(2, 44100, 2, 16)));
+        auto* t = openAndWait({p("p15-musica.wav")});
+        QVERIFY(t);
+        QCOMPARE(valueOf(t, u"Mídia"_s, u"Comprimento"_s), u"00:00:02"_s);   // the own header reader answers without the tool
+        QVERIFY(valueOf(t, u"Descrição"_s, u"Título"_s) != u"Instalado agora"_s);
+        for(auto* w : QApplication::topLevelWidgets()) if(w->objectName() == QLatin1String("explorerProperties")) delete w;
+        // "apt install ffmpeg" while the app runs: a tool that answers with one tag
+        QVERIFY(write(bin + u"/ffprobe"_s, "#!/bin/sh\necho '{\"format\":{\"tags\":{\"title\":\"Instalado agora\"}}}'\n"));
+        QVERIFY(QFile::setPermissions(bin + u"/ffprobe"_s, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+        t = openAndWait({p("p15-musica.wav")});
+        QVERIFY(t);
+        QCOMPARE(valueOf(t, u"Descrição"_s, u"Título"_s), u"Instalado agora"_s);
+        // ...and removed again: the next opening stops asking it
+        for(auto* w : QApplication::topLevelWidgets()) if(w->objectName() == QLatin1String("explorerProperties")) delete w;
+        QVERIFY(QFile::remove(bin + u"/ffprobe"_s));
+        FD::forgetResolvedTools();
+        QVERIFY(FD::toolPath(QStringLiteral("ffprobe")).isEmpty());
+        // cost of the lookup made again at each opening (CPU time of this thread, best of 3 x 200 lookups, the real PATH)
+        qputenv("PATH", oldPath);
+        qint64 best = std::numeric_limits<qint64>::max();
+        for(int round = 0; round < 3; ++round) {
+            timespec a{}, b{};
+            clock_gettime(CLOCK_THREAD_CPUTIME_ID, &a);
+            for(int i = 0; i < 200; ++i) { FD::forgetResolvedTools(); (void)FD::toolPath(QStringLiteral("ffprobe")); (void)FD::toolPath(QStringLiteral("pdfinfo")); }
+            clock_gettime(CLOCK_THREAD_CPUTIME_ID, &b);
+            best = qMin<qint64>(best, (b.tv_sec - a.tv_sec) * 1000000000LL + (b.tv_nsec - a.tv_nsec));
+        }
+        qInfo("p15: PATH lookup of ffprobe + pdfinfo per opening: %.1f us CPU (%d PATH entries)", best / 200.0 / 1000.0,
+              int(QString::fromLocal8Bit(oldPath).split(u':', Qt::SkipEmptyParts).size()));
+        QVERIFY2(best / 200 < 2000000, "the lookup must stay far below a frame (2 ms) per opening");
     }
     void mp4StreamsThroughFfprobe() {
         if(FD::toolPath(QStringLiteral("ffprobe")).isEmpty() || ffmpeg_.isEmpty()) QSKIP("ffmpeg/ffprobe not installed");

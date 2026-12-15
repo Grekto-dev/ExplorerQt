@@ -29,10 +29,12 @@ Files used (sha256 and origin of each one are pinned in manifest.json; scripts/f
   ic_fluent_arrow_clockwise_24_regular.svg
   ic_fluent_arrow_download_24_filled.svg
   ic_fluent_arrow_left_24_regular.svg
+  ic_fluent_arrow_redo_24_regular.svg
   ic_fluent_arrow_right_24_regular.svg
   ic_fluent_arrow_sort_24_regular.svg
   ic_fluent_arrow_sort_down_24_regular.svg
   ic_fluent_arrow_sort_up_24_regular.svg
+  ic_fluent_arrow_undo_24_regular.svg
   ic_fluent_arrow_up_24_regular.svg
   ic_fluent_cd_16_filled.svg
   ic_fluent_chevron_double_down_20_regular.svg

@@ -56,6 +56,14 @@ copying 1000 files through libfm's job costs the same process CPU with and witho
 context menu needs 1.81-1.85 ms of GUI-thread CPU from the right click to Show with an empty history and 1.93-2.20 ms with the undo row
 present (one more row; minima 1.65-1.70 vs 1.70-1.74 ms).
 
+### Glyphs of the "···" rows
+
+The Undo/Redo rows of "···" carry a glyph, as measured. The Windows icon package (Hayden) has no undo/redo glyph and the project's redraw
+has none either, so both icon themes answer with the Fluent "Arrow Undo" / "Arrow Redo" (24 regular, MIT, pinned in
+`icons/fluent/manifest.json`; roles `undo`/`redo`, aliases `edit-undo`/`edit-redo`) through `ExplorerIcons::icon`, the engine of the
+other rows (same size, light/dark at every paint, DPR 1/1.5/2). Up to 0.3.5 they used `QIcon::fromTheme("edit-undo")`, which is null in the
+app's own themes, so the rows had no icon. Not done: a redrawn undo/redo glyph for the Windows theme (it falls back to Fluent).
+
 ## Tests
 
 `tests/undo/tst_undo.cpp` (CTest `undo`): every operation undone and redone on real files with libfm's jobs and the private Lixeira of the

@@ -6,6 +6,7 @@
 // is ever overwritten; one history for every window; Ctrl+Z in a text field (address / search box) does not touch files.
 #include "application.h"
 #include "explorerfileprompts.h"
+#include "explorericons.h"
 #include "explorerrenameprompts.h"
 #include "explorerundo.h"
 #include "explorerzip.h"
@@ -34,6 +35,9 @@
 #include <QAbstractItemView>
 #include <QItemSelectionModel>
 #include <QToolButton>
+#include <QStyle>
+#include <QIcon>
+#include <QImage>
 #include <memory>
 #include <QContextMenuEvent>
 #include <algorithm>
@@ -110,6 +114,43 @@ class UndoTest : public QObject {
         ExplorerUndo::clear();
     }
     void waitUndoCount(int n) { QTRY_COMPARE_WITH_TIMEOUT(ExplorerUndo::undoCount(), n, 15000); }
+    static int inkOf(const QImage& image, double* meanLuma = nullptr) {
+        int ink = 0;
+        double luma = 0;
+        const QImage img = image.convertToFormat(QImage::Format_ARGB32);
+        for(int y = 0; y < img.height(); ++y)
+            for(int x = 0; x < img.width(); ++x) {
+                const QRgb c = img.pixel(x, y);
+                if(qAlpha(c) > 128) { ++ink; luma += 0.299 * qRed(c) + 0.587 * qGreen(c) + 0.114 * qBlue(c); }
+            }
+        if(meanLuma) *meanLuma = ink ? luma / ink : 0;
+        return ink;
+    }
+    // Clean-system test of 0.3.4: the Desfazer/Refazer rows of "···" had no glyph (QIcon::fromTheme("edit-undo") is null in the app's themes);
+    // Windows draws one (docs/fidelity/undo.md). The row's icon must paint ink at DPR 1/1.5/2, at the same size as the menu's other rows,
+    // with the light and dark artwork of the same role.
+    void checkRowGlyph(QMenu* menu, QAction* row, const QString& role) {
+        QVERIFY2(!row->icon().isNull(), qPrintable(row->text() + u": no icon"_s));
+        const int s = menu->style()->pixelMetric(QStyle::PM_SmallIconSize, nullptr, menu);
+        for(const double dpr : {1.0, 1.5, 2.0}) {
+            const QPixmap px = row->icon().pixmap(QSize(s, s), dpr);
+            QCOMPARE(px.size(), QSize(qRound(s * dpr), qRound(s * dpr)));
+            QVERIFY2(inkOf(px.toImage()) > int(4 * dpr * dpr), qPrintable(u"%1 at DPR %2: an empty glyph"_s.arg(row->text()).arg(dpr)));
+        }
+        int compared = 0;
+        for(QAction* other : menu->actions()) {
+            if(other == row || other->isSeparator() || other->icon().isNull()) continue;
+            QCOMPARE(row->icon().actualSize(QSize(s, s)), other->icon().actualSize(QSize(s, s)));
+            ++compared;
+        }
+        QVERIFY2(compared >= 3, "no neighbour row with an icon to compare with");
+        const QString light = PCManFM::ExplorerIcons::resourcePath(role, false), dark = PCManFM::ExplorerIcons::resourcePath(role, true);
+        QVERIFY2(!light.isEmpty() && !dark.isEmpty() && light != dark, qPrintable(role));
+        double lightLuma = 0, darkLuma = 0;
+        QVERIFY(inkOf(QIcon(light).pixmap(QSize(s, s), 2.0).toImage(), &lightLuma) > 20);
+        QVERIFY(inkOf(QIcon(dark).pixmap(QSize(s, s), 2.0).toImage(), &darkLuma) > 20);
+        QVERIFY2(lightLuma < 100 && darkLuma > 155, qPrintable(u"light ink %1, dark ink %2"_s.arg(lightLuma).arg(darkLuma)));
+    }
 private Q_SLOTS:
     void init() { fresh(); }
     void cleanupTestCase() { delete root_; }
@@ -202,7 +243,9 @@ private Q_SLOTS:
         const auto r = ExplorerRename::createEntry(ExplorerRename::CreateKind::Folder, fp(A));
         QVERIFY(r.ok());
         const QString made = QString::fromUtf8(r.path.localPath().get());
-        QCOMPARE(ExplorerUndo::undoText(A), u"&Desfazer Novo"_s);
+        // the entry of a creation is recorded at the end of the event-loop turn (renames of one turn are one entry); under a loaded
+        // machine the previous slot's redo can still be finishing, so wait for the row instead of reading it in the same turn
+        QTRY_COMPARE_WITH_TIMEOUT(ExplorerUndo::undoText(A), u"&Desfazer Novo"_s, 10000);
         QVERIFY(ExplorerUndo::undo(A, nullptr));
         QTRY_VERIFY_WITH_TIMEOUT(!exists(made), 10000);
         QTRY_VERIFY_WITH_TIMEOUT(ExplorerUndo::canRedo(A), 10000);
@@ -340,6 +383,7 @@ private Q_SLOTS:
         QVERIFY(!more->actions().isEmpty());
         QCOMPARE(more->actions().first()->text(), u"Desfazer"_s);
         QVERIFY(more->actions().at(1)->isSeparator());
+        checkRowGlyph(more, more->actions().first(), u"undo"_s);
         // address box
         QVERIFY(QMetaObject::invokeMethod(w.get(), "focusPathEntry"));
         QTRY_VERIFY(qobject_cast<QLineEdit*>(QApplication::focusWidget()));
@@ -370,6 +414,9 @@ private Q_SLOTS:
         QTest::keyClick(view, Qt::Key_Z, Qt::ControlModifier);
         QTRY_VERIFY2(exists(A + u"/a.txt"_s), "Ctrl+Z in the list did not undo");
         QVERIFY(!exists(A + u"/b.txt"_s));
+        Q_EMIT more->aboutToShow();   // now only "Refazer" leads the menu
+        QCOMPARE(more->actions().first()->text(), u"Refazer"_s);
+        checkRowGlyph(more, more->actions().first(), u"redo"_s);
         QTest::keyClick(view, Qt::Key_Y, Qt::ControlModifier);
         QTRY_VERIFY(exists(A + u"/b.txt"_s));
         w->close();

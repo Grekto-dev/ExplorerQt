@@ -73,9 +73,12 @@ QString formatFrameRate(double fps);                 // "29.97 quadros/segundo"
 QString formatChannels(int channels);                // "2 (estéreo)"
 QString windowsAttributes(bool readOnly, bool hidden); // "R", "H", "RH", ""
 
-// Program resolution (ffprobe, pdfinfo); an empty path = the tool is absent. The first call resolves from PATH.
+// Program resolution (ffprobe, pdfinfo); an empty path = the tool is absent. Resolved from PATH again (once) after each forgetResolvedTools(),
+// which Run::start calls: a tool installed while the app runs is used from the next Properties dialog on.
 QString toolPath(const QString& name);
-void setToolPath(const QString& name, const QString& path);
+void setToolPath(const QString& name, const QString& path);   // a fixed answer (tests; empty = absent) until resetToolPath()
+void resetToolPath(const QString& name);                      // back to the PATH lookup
+void forgetResolvedTools();
 
 // One asynchronous extraction for a dialog: one detached worker thread (nice 10) walks the files and posts ONE result to `receiver`
 // on its thread. cancel() (the dialog's destructor) stops the walk, kills a running tool and guarantees `done` is never called after it.

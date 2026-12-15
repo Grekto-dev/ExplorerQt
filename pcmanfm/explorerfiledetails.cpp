@@ -754,8 +754,10 @@ void imageValues(const QByteArray& path, Kind kind, Values& v) {
 
 // ------------------------------------------------------------------ external tools (argv, no shell; bounded output; killed on cancel / timeout)
 QMutex g_toolMutex;
-QHash<QString, QString> g_tools;
-QHash<QString, bool> g_toolsResolved;
+QHash<QString, QString> g_tools;            // the last PATH lookup of each tool
+QHash<QString, quint64> g_toolsResolvedAt;  // ...and the dialog opening (g_toolGeneration) it was made for
+QHash<QString, QString> g_toolOverrides;    // setToolPath(): a fixed answer instead of PATH
+quint64 g_toolGeneration = 1;
 
 QByteArray runTool(const QString& name, const QList<QByteArray>& args, const std::atomic<bool>& cancel, int timeoutMs = 4000, qint64 maxBytes = 512 * 1024) {
     const QByteArray program = QFile::encodeName(toolPath(name));
@@ -1410,18 +1412,31 @@ std::atomic<int> g_delayMs{0};
 std::atomic<int> g_workers{0};
 }  // namespace
 
+// A tool installed (or removed) while the app runs is seen at the next opening of a Properties dialog: the PATH lookup is made again, once
+// per tool, for each Run (the dialog's details pass), on the worker thread. It used to be made once for the life of the process, so
+// installing ffmpeg with the app open showed no tags/rates until a restart. Cost: one stat() per PATH entry per tool and opening.
 QString toolPath(const QString& name) {
     QMutexLocker lock(&g_toolMutex);
-    if(!g_toolsResolved.value(name)) {
+    const auto pinned = g_toolOverrides.constFind(name);
+    if(pinned != g_toolOverrides.constEnd()) return pinned.value();
+    if(g_toolsResolvedAt.value(name) != g_toolGeneration) {
         g_tools.insert(name, QStandardPaths::findExecutable(name));
-        g_toolsResolved.insert(name, true);
+        g_toolsResolvedAt.insert(name, g_toolGeneration);
     }
     return g_tools.value(name);
 }
 void setToolPath(const QString& name, const QString& path) {
     QMutexLocker lock(&g_toolMutex);
-    g_tools.insert(name, path);
-    g_toolsResolved.insert(name, true);
+    g_toolOverrides.insert(name, path);
+}
+void resetToolPath(const QString& name) {
+    QMutexLocker lock(&g_toolMutex);
+    g_toolOverrides.remove(name);
+    g_toolsResolvedAt.remove(name);
+}
+void forgetResolvedTools() {
+    QMutexLocker lock(&g_toolMutex);
+    ++g_toolGeneration;
 }
 
 Values extract(const QByteArray& path, Kind kind, const std::atomic<bool>& cancel) {
@@ -1474,6 +1489,7 @@ void* worker(void* arg) {
 }  // namespace
 
 std::shared_ptr<Run> Run::start(const QList<QByteArray>& paths, const QList<Kind>& kinds, QObject* receiver, Done done) {
+    forgetResolvedTools();   // the worker looks ffprobe/pdfinfo up again (at most once each) for this opening
     auto run = std::shared_ptr<Run>(new Run);
     run->state_ = std::make_shared<State>();
     run->state_->receiver = receiver;

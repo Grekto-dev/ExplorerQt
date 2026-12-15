@@ -1088,6 +1088,34 @@
     "application-x-unknown"
    ],
    "approximate": false
+  },
+  {
+   "name": "undo",
+   "category": "action",
+   "context": "actions",
+   "fluent": "Arrow Undo",
+   "style": "regular",
+   "size": 24,
+   "file": "ic_fluent_arrow_undo_24_regular.svg",
+   "upstream_path": "assets/Arrow Undo/SVG/ic_fluent_arrow_undo_24_regular.svg",
+   "aliases": [
+    "edit-undo"
+   ],
+   "approximate": false
+  },
+  {
+   "name": "redo",
+   "category": "action",
+   "context": "actions",
+   "fluent": "Arrow Redo",
+   "style": "regular",
+   "size": 24,
+   "file": "ic_fluent_arrow_redo_24_regular.svg",
+   "upstream_path": "assets/Arrow Redo/SVG/ic_fluent_arrow_redo_24_regular.svg",
+   "aliases": [
+    "edit-redo"
+   ],
+   "approximate": false
   }
  ]
 }

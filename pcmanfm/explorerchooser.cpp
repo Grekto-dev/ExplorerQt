@@ -22,6 +22,9 @@
 #include <QStyledItemDelegate>
 #include <libfm-qt6/core/iconinfo.h>
 #include <libfm-qt6/core/gioptrs.h>
+#include <gio/gdesktopappinfo.h>
+#include <QDir>
+#include <QFileInfo>
 #include <algorithm>
 
 namespace {
@@ -415,6 +418,44 @@ QString headingFor(ExplorerAppChooser::Mode mode, const QString& extension, bool
                             : QCoreApplication::translate("ExplorerAppChooser", "Selecione um aplicativo para abrir este %1 arquivo").arg(dotted);
 }
 
+// GIO maps a MIME type to applications through the mimeinfo.cache index of each applications/ folder (written by update-desktop-database,
+// usually by a package's install script). A .desktop file put by hand in a folder that has no index, or one added after the index was
+// written, is invisible to g_app_info_get_all_for_type() (GLib 2.80: measured, also when mimeapps.list names it the default; `gio mime`
+// does not list it either), so "Abrir com" offered only "Outros aplicativos". Those folders, and only those, are read here: their files'
+// own MimeType= key (a supertype counts, as in GIO). Normal case (every folder indexed and current): two stat() per data folder.
+QList<AppPtr> unindexedAppsForType(const QString& mimeName) {
+    QList<AppPtr> out;
+    if(mimeName.isEmpty()) return out;
+    const QByteArray type = mimeName.toUtf8();
+    QStringList dataDirs{QString::fromUtf8(g_get_user_data_dir())};
+    for(const char* const* d = g_get_system_data_dirs(); d && *d; ++d) dataDirs << QString::fromUtf8(*d);
+    QSet<QString> seenIds;
+    for(const QString& data : std::as_const(dataDirs)) {
+        const QString apps = data + QStringLiteral("/applications");
+        const QFileInfo folder(apps);
+        if(!folder.isDir()) continue;
+        const QFileInfo index(apps + QStringLiteral("/mimeinfo.cache"));
+        // an index written by update-desktop-database is renamed into place after the scan: give the folder's own mtime a second of slack
+        if(index.exists() && index.lastModified().addSecs(1) >= folder.lastModified()) continue;
+        const QStringList files = QDir(apps).entryList({QStringLiteral("*.desktop")}, QDir::Files | QDir::Readable, QDir::Name);
+        for(const QString& file : files) {
+            if(seenIds.contains(file)) continue;   // the folder earlier in the search order wins, as in GIO
+            seenIds.insert(file);
+            // by desktop id: GIO answers with the file it would use for that id (Hidden=, NoDisplay=, TryExec= and a missing Exec program refused)
+            GDesktopAppInfo* info = g_desktop_app_info_new(file.toUtf8().constData());
+            if(!info) continue;
+            AppPtr app = wrap(G_APP_INFO(info), true);
+            if(!g_app_info_should_show(app.get())) continue;
+            bool declares = false;
+            for(const char* const* t = g_app_info_get_supported_types(app.get()); t && *t && !declares; ++t) {
+                declares = g_content_type_is_a(type.constData(), *t);
+            }
+            if(declares) out.push_back(app);
+        }
+    }
+    return out;
+}
+
 QList<AppPtr> appsForType(const QString& mimeName) {
     QList<AppPtr> out;
     if(mimeName.isEmpty()) return out;
@@ -429,6 +470,12 @@ QList<AppPtr> appsForType(const QString& mimeName) {
         out.push_back(wrap(app, false));
     }
     g_list_free_full(all, g_object_unref);
+    for(const AppPtr& app : unindexedAppsForType(mimeName)) {
+        const QString id = idOf(app.get());
+        if(id.isEmpty() || seen.contains(id)) continue;
+        seen.insert(id);
+        out.push_back(app);
+    }
     return out;
 }
 

@@ -44,6 +44,10 @@ Chrome opened the downloaded **program/file itself** instead of its folder.
   - an owner that did not (the Cinnamon desktop process) keeps the name; ExplorerQt does not queue and logs one line;
   - nobody owns it: ExplorerQt takes it while it runs.
   The *Default file manager* button asks for the name right after *Set as default* and gives it back after *Revert*.
+- **A missing file argument opens its folder.** `explorerqt '/D/nao existe.exe'` (a download deleted since, a moved program) used to
+  fail with "no such file or directory" (rc 1) and open nothing. When the folder exists, it opens without a selection, as `ShowItems` does
+  with a missing item (rc 0, one line on stderr). A `file://` URI counts as a file whatever its name (programs pass items that way); a plain
+  path only when its last component has an extension, so a mistyped folder (`~/Downlods`) keeps its error. No folder either: the error stays.
 - `ShowItems`: items are grouped by parent folder, one window (a tab per folder, in the order given), items selected; a missing item
   leaves its folder open without a selection. `ShowFolders` opens the folders. Nothing is ever run.
 - The confirmation of the *Default file manager* button no longer says that ExplorerQt does not offer the service.

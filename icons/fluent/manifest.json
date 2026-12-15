@@ -32,6 +32,11 @@
    "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
    "upstream_path": "assets/Arrow Left/SVG/ic_fluent_arrow_left_24_regular.svg"
   },
+  "ic_fluent_arrow_redo_24_regular.svg": {
+   "sha256": "021fdb11d7300395b8426c4793cbc702f36fa32b96008cc67f2702219ce823a3",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Arrow Redo/SVG/ic_fluent_arrow_redo_24_regular.svg"
+  },
   "ic_fluent_arrow_right_24_regular.svg": {
    "sha256": "4f415858d01fce575cf40c9a17f336ea848017b5697ccb464f6e0789116d60e3",
    "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
@@ -51,6 +56,11 @@
    "sha256": "98e37dd55ad090250d560b1b4e307d3d514790c52f86539b924bfa94f994e19e",
    "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
    "upstream_path": "assets/Arrow Sort Up/SVG/ic_fluent_arrow_sort_up_24_regular.svg"
+  },
+  "ic_fluent_arrow_undo_24_regular.svg": {
+   "sha256": "2508592007082dd399d1031d43453dac7d343e01a2f0b4cdbacafc1858407e2f",
+   "origin": "fluentui-system-icons@67e6dec1ee956af3ab4c746a2b3bb6a2e5520a44",
+   "upstream_path": "assets/Arrow Undo/SVG/ic_fluent_arrow_undo_24_regular.svg"
   },
   "ic_fluent_arrow_up_24_regular.svg": {
    "sha256": "588b480f9fff053221c9288bfbe8a9a4f063ba2c27e06366e8ad804e4b11d309",

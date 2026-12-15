@@ -117,6 +117,22 @@ class RunningInstance(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0, result.stderr)
             self.assertIn('does-not-exist-p4', result.stderr)
 
+    # Clean-system test of 0.3.5: a missing FILE whose folder exists ('nao existe.exe', also as a file:// URI) failed with rc=1 and opened
+    # nothing; its folder opens now (rc 0). With no folder either, the error stays.
+    def test_second_instance_missing_file_in_an_existing_folder_succeeds(self):
+        with tempfile.TemporaryDirectory(prefix='explorer-p15-') as home:
+            env = self.start_primary(home)
+            os.makedirs(home + '/D')
+            for argument in (home + '/D/nao existe.exe', 'file://' + home.replace(' ', '%20') + '/D/nao%20existe.exe'):
+                with self.subTest(argument=argument):
+                    result, elapsed = self.second(env, [argument])
+                    self.assertLess(elapsed, 5, result.stderr)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertNotIn('no such file or directory', result.stderr)
+            result, _ = self.second(env, [home + '/no-folder-p15/nao existe.exe'])
+            self.assertNotEqual(result.returncode, 0, result.stderr)
+            self.assertIn('no such file or directory', result.stderr)
+
     def test_tilde_is_expanded_on_the_command_line(self):
         with tempfile.TemporaryDirectory(prefix='explorer-p4-') as home:
             env = self.start_primary(home)
