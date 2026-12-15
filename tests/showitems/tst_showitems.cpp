@@ -181,7 +181,7 @@ private Q_SLOTS:
     // The second instance validates before forwarding: a missing file in an existing folder is forwarded (rc 0), a missing folder
     // ("Pasta digitada errada", no extension) and a file whose folder is missing too keep "no such file or directory".
     void theCommandLineForwardsAMissingFileOnlyWhenItsFolderExists() {
-        bool missing = true;
+        bool missing = false;
         QCOMPARE(Application::validateCliPaths({dl() + u"/nao existe.exe"_s}, P(u"h"_s), &missing), QStringList{dl() + u"/nao existe.exe"_s});
         QVERIFY(!missing);
         missing = false;

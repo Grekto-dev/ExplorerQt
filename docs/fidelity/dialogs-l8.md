@@ -35,6 +35,19 @@ What is left of libfm: the «Personalizar» (Customize) of the `Fm::AppChooserCo
 (guarded since D-02). **Declared gap:** the chooser does not replace that point.
 
 The chooser lists only through GIO (`g_app_info_get_all_for_type`, `g_app_info_get_all`); libmenu-cache (which aborted without `menu-cached`) no longer takes part.
+
+**Applications of unindexed folders.** GIO maps a type to applications through the `mimeinfo.cache` index of each `applications/`
+folder (written by `update-desktop-database`). A `.desktop` file put by hand in `~/.local/share/applications` (no index there), or added to a
+folder after its index was written, is not returned by `g_app_info_get_all_for_type`; measured with GLib 2.80 and `gio mime text/plain` in a
+private HOME: the two hand-made text/plain handlers of the clean-system test are missing from "Registered applications" (even the one
+`mimeapps.list` names as the default) and appear as soon as `update-desktop-database` writes the index. The cause is the environment, and
+GIO alone does not list them; the app no longer depends on the index: `ExplorerChooser::unindexedAppsForType` reads the `MimeType=` key of the
+files of those folders only (missing index, or index older than the folder by more than 1 s), through `g_desktop_app_info_new` (so
+`Hidden`/`NoDisplay`/`TryExec` and a missing program are refused as GIO does), and a subtype counts (`g_content_type_is_a`). The chooser's
+first page and the «Abrir com» submenu (rows added above the divider of «Outros aplicativos», `Launcher::guardFileMenu`) list them. With
+every folder indexed and current the cost is two `stat()` per data folder. Windows lists the programs registered for the type in the same two places
+(submenu and first page of "How do you want to open this file?"), as described above; it has no equivalent of the missing index.
+Test: `openwith`.
 `Launcher::showNoAppMessage` (the English box «No application associated») and `pickApplicationWithoutMenuCache` are gone.
 
 | element | value | status |

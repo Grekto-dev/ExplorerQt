@@ -72,6 +72,11 @@ Over 64 selected files, no type extraction.
 | own MP4/MOV/M4A (`moov`: mvhd, tkhd, mdhd, stts, stsd), Matroska/WebM (EBML head), MP3 (frame header + Xing/Info/VBRI), FLAC (STREAMINFO), Ogg Vorbis/Opus (id header + last page), WAV (RIFF) parsers | Length, Frame width/height, Frame rate, Channels, Audio sample rate (and the bit rate of MP3/FLAC/WAV) | work without any tool; at most 16 MB of an MP4 `moov`, 256 KB of a Matroska head, 64 KB of an Ogg tail |
 | `ffprobe` (package ffmpeg, **Suggests**) | everything above plus the bit rates of video, the tags (title, artist, album, year, track, genre, composer...) | argv, no shell, 4 s timeout, 512 KB output cap; absent: the own parsers' rows only |
 | `pdfinfo` (poppler-utils, Recommends) | PDF title, subject, authors, keywords, program, dates, pages | absent: File group only |
+
+The two programs are looked up in `PATH` again at every opening of a Properties dialog (`ExplorerFileDetails::Run::start` ->
+`forgetResolvedTools`; the lookup itself runs on the worker thread, at most once per tool and opening): installing ffmpeg or poppler-utils
+while the app runs takes effect at the next opening, no restart. Until 0.3.5 the first answer was kept for the life of the process.
+Measured cost of the repeated lookup: see `properties-filedetails` (`aToolInstalledWhileRunningIsUsedAtTheNextOpening` prints it).
 | `docProps/core.xml` + `app.xml` (OOXML), `meta.xml` (ODF) via QZipReader | title, subject, tags, comments, authors, last saved by, revision, program, company, dates, pages/words/characters/lines/paragraphs/slides/notes | a part over 1 MB is not inflated |
 | TrueType/OpenType `name` + `OS/2` tables | font title, company, version, copyright, trademarks, description, license, embeddability | |
 

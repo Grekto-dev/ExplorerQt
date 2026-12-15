@@ -476,7 +476,7 @@ QList<QAction*> moreMenuRows(QMenu* menu, const Fm::FilePath& folderPath) {
         // measured: both rows carry the undo/redo glyph. The Windows icon package (Hayden) has no such glyph and the redraw has none
         // either, so both themes answer with the Fluent "Arrow Undo"/"Arrow Redo" (ExplorerIcons: same engine, size and colours as the
         // other rows of the menu, light/dark at every paint). QIcon::fromTheme("edit-undo") was null in the app's own themes.
-        auto* a = new QAction(ExplorerIcons::icon(isUndo ? QStringLiteral("undo") : QStringLiteral("redo")),
+        auto* a = new QAction(PCManFM::ExplorerIcons::icon(isUndo ? QStringLiteral("undo") : QStringLiteral("redo")),
                               isUndo ? QCoreApplication::translate("ExplorerUndo", "Desfazer") : QCoreApplication::translate("ExplorerUndo", "Refazer"), menu);
         a->setObjectName(isUndo ? QStringLiteral("explorerMoreUndo") : QStringLiteral("explorerMoreRedo"));
         QObject::connect(a, &QAction::triggered, menu, [owner, folder, isUndo] {

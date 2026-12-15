@@ -144,7 +144,7 @@ class UndoTest : public QObject {
             ++compared;
         }
         QVERIFY2(compared >= 3, "no neighbour row with an icon to compare with");
-        const QString light = ExplorerIcons::resourcePath(role, false), dark = ExplorerIcons::resourcePath(role, true);
+        const QString light = PCManFM::ExplorerIcons::resourcePath(role, false), dark = PCManFM::ExplorerIcons::resourcePath(role, true);
         QVERIFY2(!light.isEmpty() && !dark.isEmpty() && light != dark, qPrintable(role));
         double lightLuma = 0, darkLuma = 0;
         QVERIFY(inkOf(QIcon(light).pixmap(QSize(s, s), 2.0).toImage(), &lightLuma) > 20);

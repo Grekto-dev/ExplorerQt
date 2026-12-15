@@ -123,18 +123,34 @@ private Q_SLOTS:
         QCOMPARE(QString::fromUtf8(marker.readAll()).trimmed(), file);
     }
 
-    // Cost in the common case (every folder indexed and current): only the stat() of each data folder, measured as CPU time.
-    void theLookupIsCheapWhenEveryFolderIsIndexed() {
-        timespec a{}, b{};
+    // Cost per menu/chooser opening, CPU time of this thread: with the fixture's two unindexed folders (7 files read), then with every folder
+    // indexed and current (the common case: only the stat() of each data folder).
+    static qint64 bestCpuNs(int calls) {
         qint64 best = std::numeric_limits<qint64>::max();
         for(int round = 0; round < 3; ++round) {
+            timespec a{}, b{};
             clock_gettime(CLOCK_THREAD_CPUTIME_ID, &a);
-            for(int i = 0; i < 100; ++i) (void)ExplorerChooser::unindexedAppsForType(u"image/png"_s);
+            for(int i = 0; i < calls; ++i) (void)ExplorerChooser::unindexedAppsForType(u"image/png"_s);
             clock_gettime(CLOCK_THREAD_CPUTIME_ID, &b);
             best = qMin<qint64>(best, (b.tv_sec - a.tv_sec) * 1000000000LL + (b.tv_nsec - a.tv_nsec));
         }
-        qInfo("p15: unindexedAppsForType with 2 unindexed folders (5 + 1 files), 1 indexed: %.1f us CPU per call", best / 100.0 / 1000.0);
-        QVERIFY(best / 100 < 20000000);   // far below one frame on this machine even in Debug (20 ms is the failure line)
+        return best / calls;
+    }
+    void theLookupCostIsSmallAndOnlyPaidForUnindexedFolders() {
+        const qint64 unindexed = bestCpuNs(100);
+        const QString userIndex = P(u"h/.local/share/applications/mimeinfo.cache"_s), staleIndex = P(u"sys2/applications/mimeinfo.cache"_s);
+        QVERIFY(writeFile(userIndex, "[MIME Cache]\n"));
+        QVERIFY(writeFile(staleIndex, "[MIME Cache]\n"));   // now newer than its folder
+        QTest::qWait(1100);
+        QVERIFY(writeFile(userIndex, "[MIME Cache]\n"));
+        QVERIFY(writeFile(staleIndex, "[MIME Cache]\n"));
+        QVERIFY(ExplorerChooser::unindexedAppsForType(u"text/plain"_s).isEmpty());   // every folder indexed: nothing is read
+        const qint64 indexed = bestCpuNs(1000);
+        QFile::remove(userIndex);
+        qInfo("p15: unindexedAppsForType per opening: %.1f us CPU with 2 unindexed folders (7 files), %.1f us with every folder indexed",
+              unindexed / 1000.0, indexed / 1000.0);
+        QVERIFY(unindexed < 20000000);   // 20 ms: the failure line (Debug, loaded machine)
+        QVERIFY(indexed < 1000000);
     }
 };
 
