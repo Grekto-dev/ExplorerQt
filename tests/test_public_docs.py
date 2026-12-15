@@ -11,15 +11,15 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PUBLIC_FILES = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md', 'docs/RELEASE_NOTES_0.3.5.md',
+PUBLIC_FILES = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md', 'docs/RELEASE_NOTES_0.3.5.md', 'docs/RELEASE_NOTES_0.3.6.md',
                 'LICENSE', 'AUTHORS', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.md',
                 '.github/ISSUE_TEMPLATE/feature_request.md', '.github/ISSUE_TEMPLATE/config.yml', '.gitattributes', '.editorconfig',
                 'docs/INSTALL.md', 'docs/ARCHITECTURE.md']
 # No local path or other machine detail in what a visitor reads first.
-NO_LOCAL_PATHS = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md', 'docs/RELEASE_NOTES_0.3.5.md',
+NO_LOCAL_PATHS = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md', 'docs/RELEASE_NOTES_0.3.5.md', 'docs/RELEASE_NOTES_0.3.6.md',
                   'docs/INSTALL.md', 'docs/ARCHITECTURE.md']
 # Documents that must be written in English (the repository is public and English is the default language of the application).
-ENGLISH_FILES = ['README.md', 'CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md', 'docs/RELEASE_NOTES_0.3.5.md', 'docs/ORIGIN.md', 'docs/PUBLISHING_AUDIT.md', 'docs/perf/release-0.2.0-bench.md']
+ENGLISH_FILES = ['README.md', 'CHANGELOG.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md', 'docs/RELEASE_NOTES_0.3.5.md', 'docs/RELEASE_NOTES_0.3.6.md', 'docs/ORIGIN.md', 'docs/PUBLISHING_AUDIT.md', 'docs/perf/release-0.2.0-bench.md']
 PORTUGUESE_WORDS = re.compile(r'\b(para|uma|dos|das|você|não|são|também|arquivo|arquivos|pasta|janela|Lixeira|Início|Origem)\b')
 ALLOWED_ACCENTED = {'Luís'}   # a name in the list of upstream authors
 LINK = re.compile(r'(?<!\!)\[[^\]]*\]\(([^)\s]+)\)|!\[[^\]]*\]\(([^)\s]+)\)')
@@ -138,12 +138,13 @@ class PublicDocs(unittest.TestCase):
         self.assertRegex(changelog, r'(?m)^## \[0\.3\.3\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.3\.4\] - \d{4}-\d{2}-\d{2}$')
         self.assertRegex(changelog, r'(?m)^## \[0\.3\.5\] - \d{4}-\d{2}-\d{2}$')
-        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.3\.5\]')   # an Unreleased section (empty or with its entries) right above the current release
-        self.assertRegex(changelog, r'(?m)^## \[0\.3\.5\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.3\.4\]')   # and the current release right above the previous one
-        for version in ('0.1.0', '0.2.0', '0.2.1', '0.2.2', '0.2.3', '0.2.4', '0.2.5', '0.3.0', '0.3.1', '0.3.2', '0.3.3', '0.3.4', '0.3.5'):
+        self.assertRegex(changelog, r'(?m)^## \[0\.3\.6\] - \d{4}-\d{2}-\d{2}$')
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.3\.6\]')   # an Unreleased section (empty or with its entries) right above the current release
+        self.assertRegex(changelog, r'(?m)^## \[0\.3\.6\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.3\.5\]')   # and the current release right above the previous one
+        for version in ('0.1.0', '0.2.0', '0.2.1', '0.2.2', '0.2.3', '0.2.4', '0.2.5', '0.3.0', '0.3.1', '0.3.2', '0.3.3', '0.3.4', '0.3.5', '0.3.6'):
             self.assertTrue((ROOT / f'docs/RELEASE_NOTES_{version}.md').is_file(), version)
         current = re.search(r'set\(EXPLORERQT_VERSION "([^"]+)"\)', text('CMakeLists.txt')).group(1)
-        self.assertEqual(current, '0.3.5')
+        self.assertEqual(current, '0.3.6')
         self.assertIn(f'## [{current}]', changelog)
         self.assertIn(f'explorerqt_{current}_amd64.deb', text('README.md'))
         self.assertIn(f'version **{current}**', text('README.md'))   # the status line
@@ -188,7 +189,7 @@ class PublicDocs(unittest.TestCase):
             return label.replace('&&{ ', '\0').replace('& } ;', '').replace('\0', '&').strip().rstrip('.…: ').strip()
         labels = {norm(pt) for pt, en in pairs.items() if len(norm(pt)) >= 8 and '%' not in pt and '\n' not in pt and norm(pt).lower() != norm(en).lower()}
         self.assertGreater(len(labels), 500)   # the parse really found the catalogue
-        user_docs = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md', 'docs/RELEASE_NOTES_0.3.5.md', 'docs/INSTALL.md',
+        user_docs = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/RELEASE_NOTES_0.1.0.md', 'docs/RELEASE_NOTES_0.2.0.md', 'docs/RELEASE_NOTES_0.2.1.md', 'docs/RELEASE_NOTES_0.2.2.md', 'docs/RELEASE_NOTES_0.2.3.md', 'docs/RELEASE_NOTES_0.2.4.md', 'docs/RELEASE_NOTES_0.2.5.md', 'docs/RELEASE_NOTES_0.3.0.md', 'docs/RELEASE_NOTES_0.3.1.md', 'docs/RELEASE_NOTES_0.3.2.md', 'docs/RELEASE_NOTES_0.3.3.md', 'docs/RELEASE_NOTES_0.3.4.md', 'docs/RELEASE_NOTES_0.3.5.md', 'docs/RELEASE_NOTES_0.3.6.md', 'docs/INSTALL.md',
                      'docs/PACKAGING.md', 'docs/BUILDING.md', 'docs/ARCHITECTURE.md', 'docs/TESTING_BY_HAND.md', 'packaging/THIRD_PARTY_NOTICES.md',
                      'explorerqt.1.in', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.md', '.github/ISSUE_TEMPLATE/feature_request.md']
         for rel in user_docs:
@@ -587,7 +588,7 @@ class PublicDocs(unittest.TestCase):
 
     def test_the_0_3_5_changelog_entry_is_dated_organised_by_category_and_says_what_was_measured(self):
         changelog = text('CHANGELOG.md')
-        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n## \[0\.3\.5\]')   # everything that was waiting is in the release: Unreleased is empty
+        self.assertRegex(changelog, r'(?m)^## \[0\.3\.6\] - \d{4}-\d{2}-\d{2}\n\n(?:(?!## ).*\n)*## \[0\.3\.5\]')   # the 0.3.5 section sits right below the 0.3.6 one
         entry = changelog[changelog.index('## [0.3.5]'):changelog.index('## [0.3.4]')]
         self.assertTrue(entry.startswith('## [0.3.5] - 2026-12-14\n\nPatch release: '))
         for heading in ('### Added', '### Changed', '### Fixed', '### Known limitations'):
@@ -600,7 +601,7 @@ class PublicDocs(unittest.TestCase):
                        'on a worker thread', 'more than 64 selected files get the File rows only',
                        'MP4/MOV/M4A, Matroska/WebM, MP3, FLAC, Ogg/Opus and WAV', 'Debug build, one CPU core', '0.8 ms more than a text file (10.0 vs 9.2 ms)',
                        '1.2 ms more', 'about 56 ms after the window opened',
-                       '**Show only on compatible files**', '**Edit in text editor**', 'Folder Options > General > Customize...', '`onlyCompatibleFiles`',
+                       '**Show only on compatible files**', '**Edit in text editor**', 'Folder Options > View > Customize...', '`onlyCompatibleFiles`',
                        '**Edit in text editor appears only on text files by default.**', 'also for existing menu configurations', '`text/plain`', 'an empty file',
                        'To get the old behavior back', 'untick **Show only on compatible files**', 'no file read and no `stat`',
                        '**ExplorerQt answers `org.freedesktop.FileManager1` while it is the default file manager**', 'never queues for it and installs no activation file',
@@ -646,11 +647,79 @@ class PublicDocs(unittest.TestCase):
         other = 'ne' + 'mo'   # built from fragments: the desktop is named by its desktop, never by its file manager's program (tests/test_naming.py)
         self.assertNotRegex(notes, r'(?i)(?<![A-Za-z])' + other + r'(?![a-z])')
         readme = text('README.md')
-        self.assertIn('docs/RELEASE_NOTES_0.3.5.md#known-limitations', readme)   # the README points at the notes of the current release
-        self.assertIn('[Release notes 0.3.5](docs/RELEASE_NOTES_0.3.5.md)', readme)
-        self.assertIn('the thirteenth tagged release (0.3.4, 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it)', readme)
+        self.assertIn('[0.3.5](docs/RELEASE_NOTES_0.3.5.md)', readme)   # the README still links the notes of the previous release
         self.assertNotIn('it does not implement `org.freedesktop.FileManager1`', readme)   # 0.3.5 serves the name while it is the default
         self.assertIn('only while it is the default does it ask for `org.freedesktop.FileManager1`', readme)
+
+    def test_the_0_3_6_changelog_entry_is_dated_organised_by_category_and_says_since_when(self):
+        changelog = text('CHANGELOG.md')
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n## \[0\.3\.6\]')   # everything that was waiting is in the release: Unreleased is empty
+        entry = changelog[changelog.index('## [0.3.6]'):changelog.index('## [0.3.5]')]
+        self.assertTrue(entry.startswith('## [0.3.6] - 2026-12-14\n\nPatch release: '))
+        for heading in ('### Changed', '### Fixed', '### Known limitations'):
+            self.assertIn(heading, entry)
+        self.assertLess(entry.index('### Changed'), entry.index('### Fixed'))
+        self.assertLess(entry.index('### Fixed'), entry.index('### Known limitations'))
+        for needle in ('**A click on an earlier crumb of the address bar drops the crumbs ahead.**', 'Windows keeps the crumbs of the folder you left after such a click (measured)',
+                       'the owner asked for this behavior', 'docs/fidelity/address-bar-behavior.md', '(D11)',
+                       '**The arrow after a folder of a remote or user-space mount did nothing.**', 'rclone', 'sshfs', '`smb://`', '`sftp://`', '`mtp://`',
+                       '"Loading…" at once', 'never by the window', 'under 50 ms over a folder that takes 700 ms to answer',
+                       '"The folder did not respond (timed out)" after 6 seconds', 'Closing the list cancels the read',
+                       '**A missing file given on the command line opened nothing.**', 'exit code 1', 'the folder now opens without a selection',
+                       'a mistyped folder name keeps its error', 'docs/fidelity/show-items.md',
+                       '**Properties > Details did not see `ffprobe` or `pdfinfo` installed while the app was running.**', 'at every opening of a Properties dialog',
+                       'docs/fidelity/properties-details.md',
+                       '**"Open with" missed applications whose `.desktop` file sits in a folder without a current `mimeinfo.cache`**', '`update-desktop-database`',
+                       '`MimeType=` keys', 'two `stat()` calls per data folder',
+                       '**The Undo and Redo rows of the command bar\'s "···" menu had no glyph.**', '"Arrow Undo"', 'docs/fidelity/undo.md',
+                       'the context-menu **Customize...** button is on the **View** tab of Folder Options', 'docs/RELEASE_NOTES_0.3.6.md#known-limitations'):
+            self.assertIn(needle, entry, needle)
+        # since when, checked in the tags: the remote rule and the GIO-only listing (appsForType) are identical in v0.1.0, the missing-path error
+        # too; the ffprobe lookup came with the Details tab (0.3.5) and the glyph-less rows with Undo (0.3.4)
+        self.assertEqual(entry.count('Found in 0.3.5; every earlier release had the same rule'), 1)
+        self.assertEqual(entry.count('Found in 0.3.5; the same code was in every earlier release.'), 1)
+        self.assertEqual(entry.count('Found in 0.3.5; earlier releases refused a missing path the same way.'), 1)
+        self.assertEqual(entry.count('Found in 0.3.5, where the Details tab was introduced.'), 1)
+        self.assertEqual(entry.count('Introduced in 0.3.4 with those rows; the same code was in 0.3.5.'), 1)
+        self.assertNotIn('Folder Options > General > Customize', changelog)   # the 0.3.5 entry is corrected too
+        self.assertEqual(len(list((ROOT / 'patches/libfm-qt').glob('*.patch'))), 12)
+
+    def test_the_0_3_6_release_notes_have_their_sections_and_the_honest_limits(self):
+        notes = text('docs/RELEASE_NOTES_0.3.6.md')
+        for heading in ('## Download', '## What changed', '### Changed', '### Fixed', '### Tests and origin', '## What to check', '## Known limitations', '## Licenses and attribution'):
+            self.assertIn(heading, notes)
+        self.assertTrue(notes.startswith('# ExplorerQt 0.3.6 - release notes\n\nPatch release of ExplorerQt'))
+        self.assertIn('Released 2026-12-14', notes)
+        self.assertIn('- `explorerqt_0.3.6_amd64.deb` for Ubuntu 24.04 (amd64): `sudo apt install ./explorerqt_0.3.6_amd64.deb`', notes)
+        self.assertNotIn('explorerqt_0.3.5_amd64.deb', notes)
+        self.assertIn('repository tag `v0.3.6`', notes)
+        self.assertIn('`SHA256SUMS` file attached to the release', notes)
+        self.assertIn('sha256sum -c SHA256SUMS', notes)
+        self.assertIn('Linux Mint 22 is based on it but was not tested directly', notes)
+        self.assertIn('Ubuntu 22.04 does not install', notes)
+        self.assertIn('[RELEASE_NOTES_0.3.5.md](RELEASE_NOTES_0.3.5.md)', notes)
+        self.assertIn('12 patches', notes)
+        for needle in ('under 50 ms over a folder that takes 700 ms to answer', 'after 6 seconds', 'two `stat()` calls per data folder', '(D11)',
+                       'Found in 0.3.5; every earlier release had the same rule', 'Found in 0.3.5; the same code was in every earlier release.',
+                       'Found in 0.3.5; earlier releases refused a missing path the same way.', 'Found in 0.3.5, where the Details tab was introduced.',
+                       'Introduced in 0.3.4 with those rows; the same code was in 0.3.5.'):
+            self.assertIn(needle, notes, needle)
+        self.assertIn('Larry Ewing', notes)
+        limits = notes[notes.index('## Known limitations'):notes.index('## Licenses and attribution')]
+        for needle in ('**The sub-folder lists of remote folders were not tested against real smb, sftp or mtp servers, nor clicked in the window on a real rclone mount.**',
+                       'up to 30 seconds old', 'This rule is not covered by a test',
+                       '**The Open / Save dialog lists the sub-folders of a remote folder in its address bar but still refuses to enter remote folders**',
+                       '**A click on an earlier crumb drops the crumbs ahead, unlike Windows**',
+                       '**The Undo and Redo glyphs are the Fluent ones in the Windows icon theme too**', 'only when every selected file has the same type',
+                       'Context menus do not fade, unlike Windows', 'Wayland', 'X11 only', 'machine-generated', 'this release adds no new messages',
+                       '[0.3.5](RELEASE_NOTES_0.3.5.md#known-limitations)'):
+            self.assertIn(needle, limits, needle)
+        other = 'ne' + 'mo'   # built from fragments: the desktop is named by its desktop, never by its file manager's program (tests/test_naming.py)
+        self.assertNotRegex(notes, r'(?i)(?<![A-Za-z])' + other + r'(?![a-z])')
+        readme = text('README.md')
+        self.assertIn('docs/RELEASE_NOTES_0.3.6.md#known-limitations', readme)   # the README points at the notes of the current release
+        self.assertIn('[Release notes 0.3.6](docs/RELEASE_NOTES_0.3.6.md)', readme)
+        self.assertIn('the fourteenth tagged release (0.3.5, 0.3.4, 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it)', readme)
 
     def test_the_0_2_4_changelog_entry_is_dated_and_says_what_moved_and_what_is_recommended(self):
         changelog = text('CHANGELOG.md')
@@ -748,20 +817,20 @@ class PublicDocs(unittest.TestCase):
         import json
         s = json.loads(text('docs/origin-stats.json'))
         changelog = text('CHANGELOG.md')
-        current = changelog[changelog.index('## [0.3.5]'):changelog.index('## [0.3.4]')]   # the release the measurement belongs to
-        for rel, body in (('CHANGELOG.md [0.3.5]', current), ('docs/RELEASE_NOTES_0.3.5.md', text('docs/RELEASE_NOTES_0.3.5.md'))):
+        current = changelog[changelog.index('## [0.3.6]'):changelog.index('## [0.3.5]')]   # the release the measurement belongs to
+        for rel, body in (('CHANGELOG.md [0.3.6]', current), ('docs/RELEASE_NOTES_0.3.6.md', text('docs/RELEASE_NOTES_0.3.6.md'))):
             self.assertTrue(f"{s['ctest_entries']} CTest entries" in body, f'{rel} must quote the measured number of CTest entries')
             m = re.search(r'([\d.]+) % of the original PCManFM-Qt lines are still present', body)
             self.assertTrue(m, rel)
             self.assertEqual(m.group(1), f"{s['pct_base_surviving']:.1f}", rel)
-        m = re.search(r"([\d.]+) % of today's application code \(([\d,]+) of ([\d,]+) lines\) was written after the fork", text('docs/RELEASE_NOTES_0.3.5.md'))
+        m = re.search(r"([\d.]+) % of today's application code \(([\d,]+) of ([\d,]+) lines\) was written after the fork", text('docs/RELEASE_NOTES_0.3.6.md'))
         self.assertTrue(m)
         self.assertEqual(m.groups(), (f"{s['pct_new_lines']:.1f}", f"{s['new_lines']:,}", f"{s['head_lines']:,}"))
-        m = re.search(r"\((\d+) in a Release configuration", text('docs/RELEASE_NOTES_0.3.5.md'))
+        m = re.search(r"\((\d+) in a Release configuration", text('docs/RELEASE_NOTES_0.3.6.md'))
         self.assertTrue(m)
         self.assertLess(int(m.group(1)), s['ctest_entries'])
-        quoted = {rel: re.search(r'\((\d+) in a Release configuration', body) for rel, body in (('README.md', text('README.md')), ('CHANGELOG.md [0.3.5]', current),
-                                                                                              ('docs/RELEASE_NOTES_0.3.5.md', text('docs/RELEASE_NOTES_0.3.5.md')))}
+        quoted = {rel: re.search(r'\((\d+) in a Release configuration', body) for rel, body in (('README.md', text('README.md')), ('CHANGELOG.md [0.3.6]', current),
+                                                                                              ('docs/RELEASE_NOTES_0.3.6.md', text('docs/RELEASE_NOTES_0.3.6.md')))}
         self.assertTrue(all(quoted.values()), quoted)
         self.assertEqual(len({v.group(1) for v in quoted.values()}), 1, 'README, changelog and release notes quote the same Release count')
 
@@ -849,7 +918,7 @@ class PublicDocs(unittest.TestCase):
         self.assertEqual(page, 'viewPage')
         self.assertIn('tabs_->addTab(viewPage(), tr("Modo de Exibição"));', source)
         wrong = re.compile(r'General\s*(?:▸|>)\s*(?:`?Personalizar|Customi[sz]e)')
-        for rel in sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'docs').rglob('*.md')) + ['README.md']:
+        for rel in sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'docs').rglob('*.md')) + ['README.md', 'CHANGELOG.md']:
             for n, line in enumerate(text(rel).splitlines(), 1):
                 if wrong.search(line) and 'then' not in line:
                     self.fail(f'{rel}:{n} places "Customize..." on the General tab')
