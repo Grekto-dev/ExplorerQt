@@ -877,6 +877,37 @@ bool Application::isLocalPathArgument(const QString& path) {
     return !schemeRe.match(path).hasMatch();
 }
 
+// A command-line item that does not exist (any more) but whose folder does: the folder is shown without a selection, the way
+// FileManager1.ShowItems treats a missing item, instead of an error. Which missing names count as a FILE: every file:// URI (programs
+// pass items that way, e.g. the desktop process answering "Show in folder" for a download that was deleted since), and a plain path only
+// when its last component has an extension ("setup.exe"), so a mistyped FOLDER ("~/Downlods") keeps its "no such file or directory".
+static bool isMissingItemInExistingFolder(const QString& absoluteLocalPath, bool fromUri) {
+    if(absoluteLocalPath.isEmpty() || !absoluteLocalPath.startsWith(QLatin1Char('/'))) {
+        return false;
+    }
+    const QFileInfo info(absoluteLocalPath);
+    if(info.exists() || info.isSymLink()) {
+        return false;
+    }
+    const QString name = info.fileName();
+    if(name.isEmpty() || name == QLatin1String(".") || name == QLatin1String("..")) {
+        return false;
+    }
+    if(!fromUri && (info.suffix().isEmpty() || info.completeBaseName().isEmpty())) {
+        return false;   // "Downlods", ".config": no extension, may well have been a folder
+    }
+    const QFileInfo parent(info.absolutePath());
+    return parent.isDir();
+}
+
+static bool isMissingItemToShow(const Fm::FilePath& path, bool fromUri) {
+    if(!path || !path.isNative()) {
+        return false;
+    }
+    const auto local = path.localPath();
+    return local && isMissingItemInExistingFolder(QString::fromUtf8(local.get()), fromUri);
+}
+
 // Environment rule (review 3): "~" and "$VAR" are expanded exactly once, by the process that
 // received the argument from the user (the second instance, in the caller's environment), and the
 // primary instance receives the final, ABSOLUTE local path (or URI). A forwarded local path never
@@ -902,6 +933,12 @@ QStringList Application::validateCliPaths(const QStringList& raw, const QString&
         if(isLocalPathArgument(expanded)) {
             const QString absolute = QDir(cwd).absoluteFilePath(expanded);
             const QFileInfo info(absolute);
+            if(!info.exists() && !info.isSymLink() && isMissingItemInExistingFolder(absolute, false)) {
+                // a file that is gone (deleted download, moved program): its folder opens, nothing selected (as FileManager1.ShowItems does)
+                qWarning().noquote() << QStringLiteral("explorerqt: '%1' does not exist; opening its folder").arg(expanded);
+                valid.push_back(absolute);
+                continue;
+            }
             if(!info.exists() && !info.isSymLink()) {
                 qCritical().noquote() << QStringLiteral("explorerqt: cannot open '%1': no such file or directory").arg(expanded);
                 if(anyMissing) {
@@ -1035,7 +1072,7 @@ void Application::doLaunchFiles(const QString& cwd, const QStringList& paths, bo
             continue;
         }
         Fm::FilePath path = filePathFromArgument(arg, cwd);
-        if(!openingLastTabs_ && isItemToShow(path)) {
+        if(!openingLastTabs_ && (isItemToShow(path) || isMissingItemToShow(path, !isLocalPathArgument(arg)))) {
             itemsToShow.push_back(std::move(path));
             continue;
         }
@@ -1323,6 +1360,7 @@ bool Application::isItemToShow(const Fm::FilePath& path) {
     const QFileInfo info(local);   // follows links: a link to a folder is opened as that folder
     return info.exists() ? !info.isDir() : info.isSymLink();
 }
+
 
 /* This method receives a list of file:// URIs from DBus and
  * for each valid URI opens a property dialog showing its information

@@ -14,9 +14,11 @@
 #include <QDBusMessage>
 #include <QDBusPendingCall>
 #include <QDBusReply>
+#include <QDialog>
 #include <QDir>
 #include <QFile>
 #include <QTemporaryDir>
+#include <QTimer>
 #include <QUrl>
 #include <QtTest>
 
@@ -115,6 +117,8 @@ private Q_SLOTS:
     void init() { QFile::remove(marker()); closeAllWindows(); }
     void cleanup() {
         if(auto* fm = app()->fileManager1()) fm->release();
+        for(QWidget* w : QApplication::topLevelWidgets())
+            if(auto* d = qobject_cast<QDialog*>(w); d && d->isVisible()) d->reject();
         closeAllWindows();
         QVERIFY2(!QFile::exists(marker()), "a file was opened by the test");
     }
@@ -145,6 +149,47 @@ private Q_SLOTS:
         app()->launchFiles(P(u"h"_s), {uri(other())}, false, false);
         QTRY_VERIFY_WITH_TIMEOUT(pageFor(other()) != nullptr, 10000);
         QVERIFY(selectedNames(pageFor(other())).isEmpty());
+    }
+
+    // Clean-system test of 0.3.5: `explorerqt '/root/D/nao existe.exe'` (or its file:// URI) ended in "no such file or directory" and opened
+    // nothing. A missing FILE whose folder exists opens that folder without a selection, as ShowItems does with a missing item; nothing runs.
+    void aMissingFileArgumentOpensItsFolderWithoutSelection_data() {
+        QTest::addColumn<QString>("argument");
+        QTest::newRow("uri with %20 (.exe)") << u"@uri:nao existe.exe"_s;
+        QTest::newRow("uri without an extension") << u"@uri:sumiu"_s;
+        QTest::newRow("absolute path (.exe)") << u"@path:nao existe.exe"_s;
+    }
+    void aMissingFileArgumentOpensItsFolderWithoutSelection() {
+        QFETCH(QString, argument);
+        const QString local = dl() + u'/' + argument.section(u':', 1);
+        QVERIFY(!QFileInfo::exists(local));
+        const QString arg = argument.startsWith(u"@uri:"_s) ? uri(local) : local;
+        QTimer::singleShot(6000, qApp, [] {   // an error box (the old behaviour) must not hold the slot in its own loop
+            for(QWidget* w : QApplication::topLevelWidgets())
+                if(auto* d = qobject_cast<QDialog*>(w); d && d->isVisible()) d->reject();
+        });
+        app()->launchFiles(P(u"h"_s), {arg}, false, false);
+        QTRY_VERIFY_WITH_TIMEOUT(pageFor(dl()) != nullptr, 10000);
+        QTest::qWait(300);
+        QVERIFY(selectedNames(pageFor(dl())).isEmpty());
+        QVERIFY2(!pageFor(local), "the missing item itself was opened as a location");
+        for(QWidget* w : QApplication::topLevelWidgets()) {
+            QVERIFY2(!(qobject_cast<QDialog*>(w) && w->isVisible()), qPrintable(u"an error box opened: "_s + w->windowTitle()));
+        }
+        assertViewerNeverRan();
+    }
+    // The second instance validates before forwarding: a missing file in an existing folder is forwarded (rc 0), a missing folder
+    // ("Pasta digitada errada", no extension) and a file whose folder is missing too keep "no such file or directory".
+    void theCommandLineForwardsAMissingFileOnlyWhenItsFolderExists() {
+        bool missing = true;
+        QCOMPARE(Application::validateCliPaths({dl() + u"/nao existe.exe"_s}, P(u"h"_s), &missing), QStringList{dl() + u"/nao existe.exe"_s});
+        QVERIFY(!missing);
+        missing = false;
+        QVERIFY(Application::validateCliPaths({P(u"h/sem-pasta/nao existe.exe"_s)}, P(u"h"_s), &missing).isEmpty());
+        QVERIFY(missing);
+        missing = false;
+        QVERIFY(Application::validateCliPaths({dl() + u"/Pasta digitada errada"_s}, P(u"h"_s), &missing).isEmpty());
+        QVERIFY(missing);
     }
 
     void defaultForFoldersIsWhatGioAnswers() {

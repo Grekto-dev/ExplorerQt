@@ -53,6 +53,9 @@
 #include "explorerterminal.h"
 #include <QCoreApplication>
 #include <libfm-qt6/core/filepath.h>
+#include <libfm-qt6/core/iconinfo.h>
+#include <QMenu>
+#include <QSet>
 
 namespace PCManFM {
 
@@ -483,6 +486,60 @@ Fm::GAppInfoPtr Launcher::chooseWithExplorerChooser(QWidget* parent, const Fm::F
     return Fm::GAppInfoPtr{G_APP_INFO(g_object_ref(result.app.get())), false};
 }
 
+// libfm-qt fills the "Abrir com" submenu from g_app_info_get_all_for_type(), which misses applications whose .desktop file sits in a
+// folder without a current mimeinfo.cache (a hand-made ~/.local/share/applications entry: ExplorerChooser::unindexedAppsForType). They are
+// added above the divider of "Outros aplicativos", for a selection of one MIME type, and open the files like libfm's own rows.
+static void addUnindexedOpenWithApps(Fm::FileMenu* menu, QWidget* parent) {
+    QAction* openWith = menu->openWithAction();
+    QMenu* sub = menu->openWithMenuAction() ? menu->openWithMenuAction()->menu() : nullptr;
+    if(!openWith || !sub) {
+        return;
+    }
+    const Fm::FileInfoList targets = menu->files();
+    QString mime;
+    for(const auto& f : targets) {
+        if(!f->mimeType() || f->isDir()) {
+            return;
+        }
+        const QString m = QString::fromUtf8(f->mimeType()->name());
+        if(!mime.isEmpty() && m != mime) {
+            return;   // several types: libfm keeps only the common rows; the unindexed lookup is per type
+        }
+        mime = m;
+    }
+    const auto extra = ExplorerChooser::unindexedAppsForType(mime);
+    if(extra.isEmpty()) {
+        return;
+    }
+    QSet<QString> listed;
+    for(QAction* a : sub->actions()) {
+        listed.insert(QString(a->text()).remove(QLatin1Char('&')));
+    }
+    const QList<QAction*> rows = sub->actions();
+    const qsizetype at = rows.indexOf(openWith);
+    QAction* before = at > 0 && rows.at(at - 1)->isSeparator() ? rows.at(at - 1) : openWith;
+    QPointer<QWidget> owner(parent);
+    for(const auto& app : extra) {
+        const QString name = QString::fromUtf8(g_app_info_get_name(app.get()));
+        if(name.isEmpty() || listed.contains(name)) {
+            continue;
+        }
+        listed.insert(name);
+        QIcon icon;
+        if(GIcon* gicon = g_app_info_get_icon(app.get())) {
+            icon = Fm::IconInfo::fromGIcon(gicon)->qicon();
+        }
+        auto* row = new QAction(icon, name, sub);
+        row->setObjectName(QStringLiteral("explorerOpenWithUnindexed"));
+        row->setProperty("explorerDesktopId", QString::fromUtf8(g_app_info_get_id(app.get())));
+        const Fm::FilePathList paths = targets.paths();
+        QObject::connect(row, &QAction::triggered, row, [owner, app, paths] {
+            Launcher(nullptr).launchWithApp(owner.data(), app.get(), paths);
+        });
+        sub->insertAction(before, row);
+    }
+}
+
 void Launcher::guardFileMenu(Fm::FileMenu* menu, QWidget* parent) {
     if(!menu) {
         return;
@@ -507,8 +564,10 @@ void Launcher::guardFileMenu(Fm::FileMenu* menu, QWidget* parent) {
                 Launcher(nullptr).launchWithApp(owner.data(), app.get(), targets.paths());
             }
         });
+        addUnindexedOpenWithApps(menu, parent);
     }
 }
+
 
 Fm::GAppInfoPtr Launcher::chooseApp(const Fm::FileInfoList& fileInfos, const char* mimeType, Fm::GErrorPtr& /*err*/) {
     // Double click on a file nothing is associated with: the same chooser as "Abrir com" ("Sempre" / "Só uma vez"). Not libfm-qt's

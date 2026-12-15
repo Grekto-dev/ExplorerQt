@@ -474,6 +474,7 @@ add_subdirectory(filedialog)
 add_subdirectory(dialogtheme)
 add_subdirectory(defaultfm)
 add_subdirectory(showitems)
+add_subdirectory(openwith)
 # the page tests inject a stand-in for pkexec and fake the signals through the test hooks (EXPLORER_TEST_HOOKS): not built in a distributable (Release) configuration
 if(EXPLORER_TEST_HOOKS)
     add_subdirectory(portalprefs)
