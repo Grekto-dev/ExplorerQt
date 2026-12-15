@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // The breadcrumb flyout's disk access and keyboard/accessibility behaviour (review findings of docs/fidelity/address-bar-behavior.md §9):
-// every directory read runs on a worker thread, the list is cached by (path, mtime), remote file systems are never touched, the flyout
-// survives (and cancels on) navigation / tab switch / window close, and it is a List of ListItems usable from the keyboard.
+// every directory read runs on a worker thread, the list is cached by (path, mtime), remote file systems (FUSE such as rclone/sshfs, gvfs, and the
+// GIO locations smb://, sftp://...) are listed on the worker only when the user opens their flyout (never probed), the flyout survives (and cancels on)
+// navigation / tab switch / window close, and it is a List of ListItems usable from the keyboard.
 #include "application.h"
 #include "explorerbreadcrumb.h"
 #include "explorertokens.h"
@@ -13,6 +14,7 @@
 #include <QElapsedTimer>
 #include <QProcess>
 #include <QTranslator>
+#include <QUrl>
 #include <QSignalSpy>
 #include <QThread>
 #include <QScrollArea>
@@ -98,12 +100,32 @@ class AddressFlyoutTest : public QObject {
         QTest::mouseClick(seg, Qt::LeftButton, {}, chevronPoint(seg));
     }
     static Fm::FilePath pathOf(const QString& p) { return Fm::FilePath::fromLocalPath(u8(p).constData()); }
+    // The mount table of a machine with the drive folder mounted by rclone (what /proc/self/mountinfo says for /mnt/google-drive).
+    QByteArray fuseTable() const {
+        return "1 0 0:1 / / rw - ext4 /dev/x rw\n2 1 0:50 / " + u8(dir(QStringLiteral("drive"))) + " rw,nosuid,nodev,relatime - fuse.rclone gdrive: rw,user_id=1000\n";
+    }
+    void useFuseTable() {
+        setMountInfoForTests(fuseTable());
+        refreshMountTableNowForTests();
+        // a refresh of the real table started by an earlier test may still be reading /proc: let it land, then install the text again
+        QTest::qWait(200);
+        refreshMountTableNowForTests();
+        QVERIFY(isRemoteMountCached(u8(dir(QStringLiteral("drive/Em Cheio")))));
+        QVERIFY(!isRemoteMountCached(u8(dir(QStringLiteral("Alfa")))));
+    }
+    static QToolButton* segNamed(PCManFM::MainWindow* w, const QString& text) {
+        for(auto* b : segmentsOf(barOf(w))) if(!b->isHidden() && b->text().remove(QLatin1Char('&')) == text) return b;
+        return nullptr;
+    }
+    static int taskCount() { return int(QDir(QStringLiteral("/proc/self/task")).entryList(QDir::Dirs | QDir::NoDotAndDotDot).size()); }
 
 private Q_SLOTS:
     void initTestCase() {
         qRegisterMetaType<PCManFM::CrumbIO::Listing>();
         QVERIFY(root_.isValid());
-        for(const char* n : {"Alfa", "Alfa/sub1", "Alfa/Sub2", "vazia", "outra", "gvfs/sub"}) mk(dir(QString::fromUtf8(n)));
+        for(const char* n : {"Alfa", "Alfa/sub1", "Alfa/Sub2", "vazia", "outra", "gvfs/sub/x"}) mk(dir(QString::fromUtf8(n)));
+        // a stand-in for the owner's Google Drive (rclone, fuse.rclone): the mount table says the folder "drive" is a FUSE mount
+        for(const char* n : {"drive/Em Cheio/09_Ads/OAB848", "drive/Em Cheio/Outra", "drive/Em Cheio/.oculta", "drive/Raiz2"}) mk(dir(QString::fromUtf8(n)));
         for(int i = 0; i < 15; ++i) mk(dir(QStringLiteral("muitas/pasta-%1").arg(i, 2, 10, QLatin1Char('0'))));
     }
     void cleanup() {
@@ -277,7 +299,7 @@ private Q_SLOTS:
         QTRY_VERIFY(!isRemoteMountCached("/mnt/x/a"));
         QVERIFY(mountTableParseCount() <= before + 3);
     }
-    void aLinkToARemoteMountIsRemoteAndIsNeverListed() {
+    void aLinkToARemoteMountIsListedOnTheWorkerAndSaysItIsRemote() {
         const QString real = QFileInfo(dir(QStringLiteral("Alfa"))).canonicalFilePath();
         QVERIFY(QFile::link(real, dir(QStringLiteral("lnk-alfa"))));
         const QByteArray link = u8(dir(QStringLiteral("lnk-alfa")));
@@ -285,13 +307,45 @@ private Q_SLOTS:
         const Listing ok = scan(link, -1, false, 100, [] { return false; });
         QVERIFY(!ok.remote && !ok.unreadable);
         QCOMPARE(ok.entries.size(), 2);
-        // the TEXT of the path says nothing, the real place is a NFS mount: judged on the worker, nothing is read
+        // the TEXT of the path says nothing, the real place is a NFS mount: judged on the worker, which lists it (the owner wants the flyout of
+        // remote folders; it runs here, under the watchdog, never on the GUI thread) and says the place is remote
         clearMountInfoForTests();
         setMountInfoForTests("1 0 0:1 / / rw - ext4 /dev/x rw\n2 1 0:2 / " + u8(real) + " rw - nfs4 s:/ rw\n");
         const Listing r = scan(link, -1, false, 100, [] { return false; });
         QVERIFY(r.remote);
-        QVERIFY(r.entries.isEmpty() && !r.unreadable);
+        QVERIFY(!r.unreadable && !r.timedOut);
+        QCOMPARE(r.entries.size(), 2);
         QVERIFY(!isRemoteMount(link, QByteArray()));   // (this is why the text is not enough)
+        // a folder whose own text is on the FUSE mount is listed the same way (its sub-folders, dot folders flagged hidden)
+        useFuseTable();
+        const Listing f = scan(u8(dir(QStringLiteral("drive/Em Cheio"))), -1, false, 100, [] { return false; });
+        QVERIFY(f.remote && !f.unreadable && !f.timedOut);
+        QStringList names; for(const auto& e : f.entries) if(!e.hidden) names << e.name;
+        QCOMPARE(names, QStringList({QStringLiteral("09_Ads"), QStringLiteral("Outra")}));
+    }
+    // The GIO locations (smb://, sftp://, mtp://... through gvfs) are listed by GIO on the worker; the virtual places are not folders to list.
+    void gioLocationsAreListedOnTheWorker() {
+        QVERIFY(isListableRemoteUri("smb://server/share/pasta"));
+        QVERIFY(isListableRemoteUri("sftp://u@host/home/u"));
+        QVERIFY(isListableRemoteUri("mtp://Phone_123/Internal"));
+        QVERIFY(isListableRemoteUri("dav://host/x") && isListableRemoteUri("ftp://host/") && isListableRemoteUri("google-drive://u@gmail.com/x"));
+        QVERIFY(!isListableRemoteUri("trash:///") && !isListableRemoteUri("computer:///") && !isListableRemoteUri("network:///"));
+        QVERIFY(!isListableRemoteUri("home:///") && !isListableRemoteUri("recent:///") && !isListableRemoteUri("menu://applications/"));
+        QVERIFY(!isListableRemoteUri("file:///tmp") && !isListableRemoteUri("/tmp"));
+        // the GIO branch of the worker (file:// stands in for a gvfs backend: the same GFile calls)
+        const QByteArray uri = "file://" + QUrl::toPercentEncoding(dir(QStringLiteral("drive/Em Cheio")), "/");
+        const Listing r = scan(uri, -1, false, 100, [] { return false; });
+        QVERIFY(r.remote && !r.unreadable && !r.timedOut);
+        QStringList names; for(const auto& e : r.entries) names << e.name + (e.hidden ? QStringLiteral("(h)") : QString());
+        QCOMPARE(names, QStringList({QStringLiteral(".oculta(h)"), QStringLiteral("09_Ads"), QStringLiteral("Outra")}));
+        QVERIFY(r.mtimeNs > 0);
+        const Listing again = scan(uri, r.mtimeNs, false, 100, [] { return false; });
+        QVERIFY(again.unchanged && again.entries.isEmpty());
+        const Listing missing = scan(QByteArray(uri).append("/nao-existe"), -1, false, 100, [] { return false; });
+        QVERIFY(missing.unreadable);
+        int calls = 0;
+        const Listing cancelled = scan(uri, -1, false, 100, [&calls] { return ++calls > 1; });
+        QVERIFY(cancelled.entries.size() < 3);
     }
 
     // ---- a hung folder (dead NFS/FUSE behind a symlink: invisible to the textual check) cannot starve the worker pool -----------------
@@ -934,17 +988,152 @@ private Q_SLOTS:
         const Fm::FilePath want = pathOf(base).child(bad.constData());
         QTRY_VERIFY2(w->currentPage()->path() == want, w->currentPage()->path().toString().get());
     }
-    void gvfsLikePathsAreRemoteNoChevronNoFlyoutNoProbe() {
+    // Owner's request (differs from D9's first rule, "remote ones keep the separator without a flyout"): the chevron of a folder of a FUSE / gvfs mount opens
+    // its sub-folders like a local one. The last crumb of a remote folder keeps the separator (D9: it is never probed) and lists on demand.
+    void gvfsLikePathsOpenTheirFlyoutAndAreNeverProbed() {
+        std::atomic<int> lastScans{0};
+        const QByteArray last = u8(dir(QStringLiteral("gvfs/sub")));
+        setScanHookForTests([&lastScans, last](const QByteArray& d) { if(d == last) ++lastScans; });
         auto w = openAt(dir(QStringLiteral("gvfs/sub")));
         QTest::qWait(300);
         auto segs = segmentsOf(barOf(w.get()));
         QVERIFY(segs.size() >= 3);
-        auto* last = segs.last(); auto* gvfs = segs[segs.size() - 2];
-        QVERIFY2(!last->property("explorerChevronActive").toBool(), "a remote last crumb is never probed and has no flyout");
-        QVERIFY2(!gvfs->property("explorerChevronActive").toBool(), "the chevron is painted but inactive on a remote crumb");
+        auto* lastSeg = segs.last(); auto* gvfs = segs[segs.size() - 2];
+        QVERIFY2(lastSeg->property("explorerChevron").toBool(), "a remote last crumb keeps its separator (D9)");
+        QCOMPARE(lastScans.load(), 0);   // ... and is never probed
+        QVERIFY2(gvfs->property("explorerChevronActive").toBool(), "the chevron of a remote crumb must open its flyout");
         openChevron(gvfs);
-        QTest::qWait(200);
+        QTRY_VERIFY_WITH_TIMEOUT(flyout() && !itemsOf(flyout()).isEmpty(), 3000);
+        QCOMPARE(itemsOf(flyout()), QStringList({QStringLiteral("sub")}));
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        QTRY_VERIFY(!flyout());
+        QTest::mouseMove(lastSeg, QPoint(1, 1)); QTest::qWait(30);
+        QVERIFY(lastSeg->property("explorerChevronActive").toBool());
+        openChevron(lastSeg);
+        QTRY_VERIFY_WITH_TIMEOUT(flyout() && itemsOf(flyout()) == QStringList({QStringLiteral("x")}), 3000);
+        QCOMPARE(lastScans.load(), 1);   // the one listing the user asked for
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+    }
+    // The owner's case: /mnt/google-drive (rclone) > Em Cheio > 09_Ads > ... - the chevrons after "google-drive" and "Em Cheio" did nothing.
+    void theChevronsOfAFuseMountOpenTheirSubFolders() {
+        useFuseTable();
+        auto w = openAt(dir(QStringLiteral("drive/Em Cheio/09_Ads/OAB848")));
+        auto* drive = segNamed(w.get(), QStringLiteral("drive"));
+        auto* emCheio = segNamed(w.get(), QStringLiteral("Em Cheio"));
+        auto* ads = segNamed(w.get(), QStringLiteral("09_Ads"));
+        QVERIFY(drive && emCheio && ads);
+        const QList<QPair<QToolButton*, QStringList>> want = {
+            {drive, {QStringLiteral("Em Cheio"), QStringLiteral("Raiz2")}},
+            {emCheio, {QStringLiteral("09_Ads"), QStringLiteral("Outra")}},   // .oculta: hidden folders follow "show hidden" (off)
+            {ads, {QStringLiteral("OAB848")}},
+        };
+        for(const auto& [seg, items] : want) {
+            QVERIFY2(seg->property("explorerChevronActive").toBool(), qPrintable(seg->text()));
+            QTest::mouseMove(seg, QPoint(1, 1)); QTest::qWait(30);
+            openChevron(seg);
+            QVERIFY2(flyout(), qPrintable(QStringLiteral("no flyout under the chevron of %1").arg(seg->text())));
+            QTRY_VERIFY_WITH_TIMEOUT(!itemsOf(flyout()).isEmpty(), 3000);
+            QCOMPARE(itemsOf(flyout()), items);
+            QTest::keyClick(flyout(), Qt::Key_Escape);
+            QTRY_VERIFY(!flyout());
+        }
+        // choosing a row navigates into it
+        QTest::mouseMove(emCheio, QPoint(1, 1)); QTest::qWait(30);
+        openChevron(emCheio);
+        QTRY_VERIFY_WITH_TIMEOUT(flyout() && itemsOf(flyout()).size() == 2, 3000);
+        QTest::keyClick(flyout(), Qt::Key_Home);
+        QTest::keyClick(flyout(), Qt::Key_Down);
+        QTest::keyClick(flyout(), Qt::Key_Return);
+        QTRY_VERIFY(w->currentPage()->path() == pathOf(dir(QStringLiteral("drive/Em Cheio/Outra"))));
+    }
+    // A slow remote folder (rclone asks the server, ~1 s): the flyout is there at once with "Carregando…" and fills when the list arrives.
+    void aSlowRemoteFolderShowsLoadingAtOnceThenFills() {
+        useFuseTable();
+        const QByteArray slow = u8(dir(QStringLiteral("drive/Em Cheio")));
+        setEntriesHookForTests([slow](const QByteArray& d) { if(d == slow) QThread::msleep(700); });
+        auto w = openAt(dir(QStringLiteral("drive/Em Cheio/09_Ads")));
+        auto* emCheio = segNamed(w.get(), QStringLiteral("Em Cheio"));
+        QVERIFY(emCheio);
+        QTest::mouseMove(emCheio, QPoint(1, 1)); QTest::mouseMove(emCheio, chevronPoint(emCheio)); QTest::qWait(20);
+        QElapsedTimer t; t.start();
+        QTest::mouseClick(emCheio, Qt::LeftButton, {}, chevronPoint(emCheio));
+        const qint64 clickMs = t.elapsed();
+        QVERIFY2(flyoutObj(), "no flyout right after the click");
+        QVERIFY(flyoutObj()->isLoading());
+        QCOMPARE(flyout()->property("explorerMessage").toString(), QStringLiteral("Carregando…"));
+        qInfo() << "remote flyout visible" << clickMs << "ms after the click";
+        QVERIFY2(clickMs < 50, qPrintable(QStringLiteral("the flyout took %1 ms to appear").arg(clickMs)));
+        // the GUI keeps running while the worker waits
+        int ticks = 0; qint64 worst = 0, prev = t.elapsed();
+        QTimer tick; tick.setInterval(16);
+        connect(&tick, &QTimer::timeout, [&] { const qint64 now = t.elapsed(); worst = qMax(worst, now - prev); prev = now; ++ticks; });
+        tick.start();
+        QTRY_VERIFY_WITH_TIMEOUT(!itemsOf(flyout()).isEmpty(), 5000);
+        tick.stop();
+        QCOMPARE(itemsOf(flyout()), QStringList({QStringLiteral("09_Ads"), QStringLiteral("Outra")}));
+        qInfo() << "list after" << t.elapsed() << "ms, worst 16 ms-timer gap" << worst << "ms over" << ticks << "ticks";
+        QVERIFY2(t.elapsed() >= 600, "the slow listing did not take its time (the hook is not in the path)");
+        QVERIFY2(worst < 200, qPrintable(QStringLiteral("the GUI stalled for %1 ms while the remote folder was read").arg(worst)));
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+    }
+    // A mount that does not answer: the wait ends with the message of a hung folder, and the worker leaves when the mount comes back.
+    void aRemoteFolderThatDoesNotAnswerSaysSo() {
+        useFuseTable();
+        const QByteArray drive = u8(dir(QStringLiteral("drive")));
+        gate().close({}, {drive});
+        setScanHookForTests([](const QByteArray& d) { gate().wait(d); });
+        setScanTimeoutForTests(400);
+        auto w = openAt(dir(QStringLiteral("drive/Em Cheio/09_Ads")));
+        auto* emCheio = segNamed(w.get(), QStringLiteral("Em Cheio"));
+        QVERIFY(emCheio);
+        openChevron(emCheio);
+        QVERIFY(flyoutObj() && flyoutObj()->isLoading());
+        QTRY_VERIFY_WITH_TIMEOUT(flyoutObj() && !flyoutObj()->isLoading(), 4000);
+        QVERIFY2(flyout()->property("explorerMessage").toString().contains(QStringLiteral("não respondeu")), qPrintable(flyout()->property("explorerMessage").toString()));
+        QVERIFY(itemsOf(flyout()).isEmpty());
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        QTRY_VERIFY(!flyout());
+        QCOMPARE(stuckWorkerCount(), 1);
+        gate().release();
+        QTRY_COMPARE_WITH_TIMEOUT(stuckWorkerCount(), 0, 4000);
+        QTRY_COMPARE_WITH_TIMEOUT(hungPlaceCount(), 0, 2000);
+    }
+    // Closing the flyout of a slow remote folder in the middle: no crash, nothing shown later, the worker thread ends.
+    void closingARemoteFlyoutWhileLoadingLeavesNoThreadBehind() {
+        useFuseTable();
+        const QByteArray slow = u8(dir(QStringLiteral("drive/Em Cheio")));
+        auto w = openAt(dir(QStringLiteral("drive/Em Cheio/09_Ads")));
+        QTest::qWait(300);
+        const int before = taskCount();
+        setEntriesHookForTests([slow](const QByteArray& d) { if(d == slow) QThread::msleep(500); });
+        auto* emCheio = segNamed(w.get(), QStringLiteral("Em Cheio"));
+        QVERIFY(emCheio);
+        openChevron(emCheio);
+        QVERIFY(flyoutObj() && flyoutObj()->isLoading());
+        QTest::qWait(100);
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+        QTRY_VERIFY(!flyout());
+        QTest::qWait(900);   // the worker comes back: nothing resurrects, nothing is cached from a cancelled read
         QVERIFY(!flyout());
+        QCOMPARE(stuckWorkerCount(), 0);
+        QTRY_VERIFY2_WITH_TIMEOUT(taskCount() <= before, qPrintable(QStringLiteral("%1 threads before, %2 after").arg(before).arg(taskCount())), 3000);
+        // and the next open reads it again (whole)
+        setEntriesHookForTests({});
+        QTest::mouseMove(emCheio, QPoint(1, 1)); QTest::qWait(30);
+        openChevron(emCheio);
+        QTRY_VERIFY_WITH_TIMEOUT(flyout() && itemsOf(flyout()) == QStringList({QStringLiteral("09_Ads"), QStringLiteral("Outra")}), 3000);
+        QTest::keyClick(flyout(), Qt::Key_Escape);
+    }
+    // Regression: the local flyout and the local last-crumb rule (D9) are untouched by the remote ones.
+    void localFoldersKeepTheirFlyoutAndTheLastCrumbRule() {
+        useFuseTable();
+        auto w = openAt(dir(QStringLiteral("vazia")));
+        QTest::qWait(300);
+        QTRY_VERIFY(!lastSeg(w.get())->property("explorerChevron").toBool());   // an empty local folder: no chevron (D9)
+        auto w2 = openAt(dir(QStringLiteral("Alfa/sub1")));
+        openChevron(parentSeg(w2.get()));
+        QTRY_VERIFY_WITH_TIMEOUT(flyout() && itemsOf(flyout()) == QStringList({QStringLiteral("sub1"), QStringLiteral("Sub2")}), 3000);
+        QTest::keyClick(flyout(), Qt::Key_Escape);
     }
     void aListCutAtTheLimitSaysSo() {
         BreadcrumbBehavior::setScanLimitForTests(6);

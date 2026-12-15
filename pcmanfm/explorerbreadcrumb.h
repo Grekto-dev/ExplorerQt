@@ -29,7 +29,8 @@ namespace Fm { class PathBar; }
 namespace PCManFM {
 
 // Everything that touches the disk for the breadcrumb lives here and runs on a worker thread (never on the GUI thread): the
-// sub-folder listing of a flyout and the "has a sub-folder" probe of the last crumb. Pure functions are exposed for the tests.
+// sub-folder listing of a flyout (local folders, folders of remote / user-space mounts such as rclone, sshfs, gvfs, NFS, and the GIO locations
+// smb://, sftp://, mtp://...) and the "has a sub-folder" probe of the last crumb (local folders only). Pure functions are exposed for the tests.
 namespace CrumbIO {
 struct Entry {
     QByteArray raw;    // the file name exactly as the file system stores it (may not be UTF-8)
@@ -41,7 +42,7 @@ struct Listing {
     QList<Entry> entries;       // sorted in Explorer's order
     qint64 mtimeNs = -1;        // directory mtime when it was read (the cache key besides the path)
     bool unchanged = false;     // the mtime still equals the one the caller already has: `entries` is empty, keep the cached ones
-    bool remote = false;        // FUSE / gvfs / sshfs / nfs...: never listed from here
+    bool remote = false;        // FUSE / gvfs / sshfs / nfs / a GIO location: listed all the same (on the worker), never probed by the UI
     bool timedOut = false;      // the worker did not answer in time (a hung mount behind a link) or too many workers are stuck: nothing was read
     bool unreadable = false;
     bool truncated = false;     // the scan stopped at the limit
@@ -68,6 +69,9 @@ private:
 // Whether `path` lies on a file system that must not be touched from the UI (FUSE, gvfs, sshfs, nfs, cifs...), given /proc/self/mountinfo.
 // Interprets the text on every call: for tests and one-off use; the UI uses isRemoteMountCached().
 bool isRemoteMount(const QByteArray& path, const QByteArray& mountInfo);
+// A GIO location whose folders can be listed (smb://, sftp://, ftp://, dav://, afp://, nfs://, mtp://, gphoto2://, google-drive://...); not the virtual
+// places (trash:///, computer:///, network:///, recent:///...) nor file:// (a local path). Text only.
+bool isListableRemoteUri(const QByteArray& uri);
 // GUI side: the same question answered from the shared, expiring, already-interpreted table. Never reads /proc and never blocks: until a
 // worker has read the table (and when it is stale) only the gvfs path shape is known; a stale table is refreshed off the GUI thread.
 bool isRemoteMountCached(const QByteArray& path);
@@ -125,7 +129,8 @@ Q_SIGNALS:
     void arrived(const QByteArray& dir, bool probeOnly, const PCManFM::CrumbIO::Listing& listing);
 };
 LateResults& lateResults();
-// The directory's sub-folders (symlinks to folders included). `probeOnly` stops at the first one. Runs off the GUI thread.
+// The directory's sub-folders (symlinks to folders included). `probeOnly` stops at the first one. Runs off the GUI thread. `dir` is a local path
+// or the URI of a GIO location (then read through GFile).
 // `touching` (optional) is told every path before it is touched (each step of the link resolution, then the folder; an EMPTY path says the
 // folder is open and its entries are being read: a slow listing is not a mount that does not answer): it records where the
 // worker is for the watchdog, and returning false (that place is known to hang) ends the scan with `timedOut` before any IO.
@@ -249,6 +254,7 @@ private:
     void cancelListing();
     void requestProbe(const QByteArray& dir);
     bool looksRemote(const QByteArray& dir) const;
+    static QByteArray crumbDir(const Fm::FilePath& path);   // what the crumb's flyout lists (local path or GIO URI); empty: nothing
     void turnChevron(QToolButton* segment, double to, int ms);
     QList<QToolButton*> segments() const;
     Fm::FilePath segmentPath(QToolButton* segment) const;

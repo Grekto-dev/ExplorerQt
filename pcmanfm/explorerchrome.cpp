@@ -1573,9 +1573,6 @@ protected:
             }
             else if(event->type() == QEvent::Resize || event->type() == QEvent::Show) scheduleRtlLayoutReveal();
         }
-        // A crumb is hooked as soon as libfm shows it (not at the next sync): a click may come before that sync.
-        if(event->type() == QEvent::ChildPolished && watched == area_->widget())
-            if(auto* segment = qobject_cast<QToolButton*>(static_cast<QChildEvent*>(event)->child())) noteActivationOf(segment);
         switch(event->type()) {
         case QEvent::ChildAdded:
         case QEvent::LayoutRequest:
@@ -1664,19 +1661,11 @@ private:
     }
 
     // libfm's PathBar keeps the crumbs that were ahead of the current one whenever the path goes to an ancestor, whatever made it go (Back, Up,
-    // a typed path, the navigation pane...): the bar went on showing the sub-folder that had just been left (found in 0.2.4). Windows keeps
-    // them only when the user clicked (or activated by the keyboard) an earlier crumb of the bar itself: the bar then still reads
-    // "pedro > Downloads >" with pedro active (docs/fidelity/address-bar-behavior.md, f84). So a crumb that is activated notes itself
-    // (`clicked` is emitted by a click, Space and click(), never by setChecked() from PathBar::setPath, which is what every other
-    // navigation uses), and the sync that follows the change of the checked crumb keeps what is ahead only for that crumb. The note is used up
-    // by that sync, so a later navigation (Up after the click, Back) shows only the path it reaches. What goes is hidden now and deleted
-    // once the layout is done with it.
-    void noteActivationOf(QToolButton* segment) {
-        if(segment->property("explorerActivationNoted").toBool()) return;
-        segment->setProperty("explorerActivationNoted", true);
-        connect(segment, &QAbstractButton::clicked, this, [this, button = QPointer<QToolButton>(segment)] { activated_ = button; });
-    }
-
+    // a typed path, the navigation pane, a click on an earlier crumb...): the bar went on showing the sub-folder that had just been left (found
+    // in 0.2.4). The sync that follows a change of the checked crumb drops them, for EVERY navigation. Windows keeps them after a click on an
+    // earlier crumb of the bar itself ("pedro > Downloads >" with pedro active, docs/fidelity/address-bar-behavior.md D11, f84); the owner chose
+    // the bar to end at the clicked folder (D11: owner's choice, differs from Windows). This runs from the event loop turn right after the click,
+    // not after the folder's listing. What goes is hidden now and deleted once the layout is done with it.
     void dropCrumbsAfterTheCurrentOne(QLayout* layout) {
         QToolButton* checked = nullptr;
         int checkedIndex = -1;
@@ -1686,10 +1675,8 @@ private:
         }
         if(!checked) return;
         const bool moved = checked != checkedBefore_;
-        const bool activatedByTheUser = checked == activated_;
         checkedBefore_ = checked;
-        activated_ = nullptr;
-        if(!moved || activatedByTheUser) return;
+        if(!moved) return;
         for(int i = checkedIndex + 1; i < layout->count(); ++i) {
             auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
             if(!segment || segment->isHidden()) continue;
@@ -1712,7 +1699,6 @@ private:
             auto* segment = qobject_cast<QToolButton*>(layout->itemAt(i)->widget());
             if(!segment) continue;
             segment->installEventFilter(this);
-            noteActivationOf(segment);
             behavior_->adopt(segment);
             // The first crumb carries the Windows-style monochrome root silhouette of the current location (house, picture,
             // globe+monitor, monitor): pcmanfm/exploreraddressicon.cpp, docs/fidelity/icons-clean-d7.md.
@@ -1736,7 +1722,6 @@ private:
     QPointer<QWidget> endSlot_;
     QPointer<QToolButton> end_;
     QPointer<QToolButton> checkedBefore_;   // the crumb that was checked at the last sync
-    QPointer<QToolButton> activated_;       // the crumb the user has just clicked/activated, until the sync that follows it
     bool pending_ = false;
     bool rtlRevealPending_ = false;
     int lastValue_ = 0, lastMax_ = 0;   // the scroll bar before the range changes (see the constructor)

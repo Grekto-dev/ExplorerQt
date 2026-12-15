@@ -1619,9 +1619,9 @@ private Q_SLOTS:
         QCOMPARE(scroll->value(), start);
         QVERIFY(w.currentPage()->path() == path);
 
-        // Activating an earlier crumb of the bar itself (what Space/Enter on it or a click does: `clicked`) leaves the forward segments after it, as
-        // Windows does (docs/fidelity/address-bar-behavior.md, f84). A program-made chdir to the same ancestor would drop them (tst_addressbar
-        // aProgrammaticChdirToAnAncestorLeavesNoLaterCrumbs), so this test has to go through the crumb.
+        // Activating an earlier crumb of the bar itself (what Space/Enter on it or a click does: `clicked`) drops the forward segments after it, like
+        // every other navigation (owner's choice, differs from Windows, which keeps them: docs/fidelity/address-bar-behavior.md D11): the bar ends at
+        // that crumb, so there is nothing left to scroll to and the end scroller goes.
         auto parent = path;
         for(int i = 0; i < 5; ++i) parent = parent.parent();
         auto* crumbs = area->widget()->layout();
@@ -1629,10 +1629,10 @@ private Q_SLOTS:
         QVERIFY(ancestorCrumb && !ancestorCrumb->isChecked());
         ancestorCrumb->click();
         QTRY_VERIFY(w.currentPage()->path() == parent && bar->path() == parent);
-        QTRY_VERIFY(end->isVisible() && end->isEnabled());
-        shot(&w, QStringLiteral("breadcrumb-history-scroller"));
-        scroll->setValue(scroll->maximum());
+        QTRY_VERIFY(crumbs->itemAt(crumbs->count() - 2)->widget() == ancestorCrumb);   // the forward crumbs are gone (hidden, then deleted)
+        QTRY_COMPARE(scroll->value(), scroll->maximum());
         QTRY_VERIFY(!end->isVisible());
+        shot(&w, QStringLiteral("breadcrumb-history-scroller"));
     }
     void breadcrumbOverflowKeepsPartialAndWholeAncestorsInteractive() {
         const QString deep = folder_.filePath(QStringLiteral("reference-path-with-long-ancestors/private-fixture/Public/ExplorerFidelityPhase5/task-owned/mk-ref"));
@@ -1742,9 +1742,10 @@ private Q_SLOTS:
             QCOMPARE(bounds(target).intersected(viewport->rect()), bounds(target));
             QVERIFY(bar.path() == deep && current->isChecked());
         }
+        QPointer<QToolButton> forward = current;
         QTest::keyClick(bar.windowHandle(), Qt::Key_Space);
         QTRY_VERIFY(bar.path() == ancestor && target->isChecked());
-        QVERIFY(current->isVisible() && !current->isChecked()); // forward crumb retained
+        QTRY_VERIFY(!forward || forward->isHidden()); // forward crumbs dropped (D11: owner's choice, differs from Windows)
         QVERIFY(viewport->rect().contains(bounds(target)));
     }
     void breadcrumbOverflowListsHiddenAncestorsAndNavigatesWithHistory() {
