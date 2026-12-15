@@ -11,6 +11,11 @@
 #include "exploreranimation.h"
 #include "view.h"
 #include <QtTest>
+#include <libfm-qt6/core/folder.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <QTimer>
+#include <QElapsedTimer>
 #include <QAbstractItemView>
 #include <QDir>
 #include <QLineEdit>
@@ -574,15 +579,14 @@ private Q_SLOTS:
         QCOMPARE(shows(w.get(), outer), QString());
         QVERIFY2(crumbs(w.get()).endsWith(tail(outer, 1)), qPrintable(crumbs(w.get())));
     }
-    // Clicking (or activating by the keyboard) an earlier crumb of the bar itself is the one way that KEEPS the crumbs ahead: Windows leaves
-    // "pedro > Downloads >" on the bar with pedro the active crumb (docs/fidelity/address-bar-behavior.md, f84). Whatever navigates afterwards
-    // (Up, Back) shows only the path it reaches.
-    void clickingAnEarlierCrumbKeepsTheLaterCrumbs_data() {
+    // Owner's choice (differs from Windows, which keeps "pedro > Downloads >" on the bar after a click on pedro, f84, D11): a click (or Space) on an
+    // earlier crumb leaves the bar ending at the clicked folder, like every other way of reaching an ancestor. Up afterwards shows the folder it reaches.
+    void clickingAnEarlierCrumbDropsTheLaterCrumbs_data() {
         QTest::addColumn<QString>("activateBy");
         QTest::newRow("mouse") << QStringLiteral("mouse");
         QTest::newRow("space") << QStringLiteral("space");
     }
-    void clickingAnEarlierCrumbKeepsTheLaterCrumbs() {
+    void clickingAnEarlierCrumbDropsTheLaterCrumbs() {
         QFETCH(QString, activateBy);
         auto w = openAt(lightPalette(), dir(QStringLiteral("Alfa")));
         w->activateWindow();
@@ -600,21 +604,67 @@ private Q_SLOTS:
         QCOMPARE(alfa->text(), QStringLiteral("Alfa"));
         activate(alfa);
         QTRY_VERIFY(w->currentPage()->path() == Fm::FilePath::fromLocalPath(outer.toUtf8().constData()));
+        QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), outer), QString(), 3000);
         QTest::qWait(300);
-        segs = segmentsOf(bar);
-        QVERIFY2(segs.size() >= 3 && segs.last()->text() == QStringLiteral("sub1") && segs[segs.size() - 2] == alfa, qPrintable(crumbs(w.get())));   // sub1 stays after Alfa
-        QVERIFY(alfa->isChecked() && !segs.last()->isChecked());
-        QVERIFY(bar->path() == Fm::FilePath::fromLocalPath(outer.toUtf8().constData()));
-        QCOMPARE(w->currentPage()->title(), QStringLiteral("Alfa"));
-        // ... and a second click on the crumb that is already the active one does not make the next navigation keep them either
+        QCOMPARE(shows(w.get(), outer), QString());   // the last crumb is Alfa, checked: sub1 is gone
+        QVERIFY2(crumbs(w.get()).endsWith(tail(outer, 1)), qPrintable(crumbs(w.get())));
+        QVERIFY(segmentsOf(bar).last() == alfa && alfa->isChecked());
+        // a second click on the crumb that is already the active one changes nothing
         activate(alfa);
         QTest::qWait(100);
-        // Up (a navigation that did not come from a crumb) shows only the folder it reaches
+        QCOMPARE(shows(w.get(), outer), QString());
+        // Up shows only the folder it reaches
         QTest::keyClick(w.get(), Qt::Key_Up, Qt::AltModifier);
         const QString root = root_.path();
         QTRY_COMPARE_WITH_TIMEOUT(shows(w.get(), root), QString(), 3000);
         QTest::qWait(300);
         QCOMPARE(shows(w.get(), root), QString());
+    }
+    // The bar follows the click AT ONCE: it reads the clicked folder before that folder's listing is over (the owner's rclone folder lists for ~1 s with
+    // an empty view; the crumbs must not wait for it), and the GUI keeps ticking (16 ms timer) while the big folder loads.
+    void theBarFollowsACrumbClickBeforeTheFolderIsListed() {
+        const QString big = dir(QStringLiteral("grande")), inner = dir(QStringLiteral("grande/dentro"));
+        if(!QDir(inner).exists()) {
+            QVERIFY(QDir().mkpath(inner));
+            for(int i = 0; i < 6000; ++i) {
+                const QByteArray f = QFile::encodeName(big + QStringLiteral("/arquivo-%1.txt").arg(i));
+                const int fd = ::open(f.constData(), O_CREAT | O_WRONLY, 0644);
+                QVERIFY(fd >= 0);
+                ::close(fd);
+            }
+        }
+        auto w = openAt(lightPalette(), inner);
+        w->activateWindow();
+        QTRY_COMPARE(shows(w.get(), inner), QString());
+        auto* bar = barOf(w.get());
+        auto segs = segmentsOf(bar);
+        QToolButton* grande = segs[segs.size() - 2];
+        QCOMPARE(grande->text(), QStringLiteral("grande"));
+        QElapsedTimer t; t.start();
+        qint64 worst = 0, prev = 0, barAt = -1;
+        bool listedWhenTheBarChanged = true;
+        QTimer tick; tick.setInterval(16);
+        connect(&tick, &QTimer::timeout, [&] {
+            const qint64 now = t.elapsed(); worst = qMax(worst, now - prev); prev = now;
+            if(barAt < 0 && segmentsOf(bar).last() == grande) {
+                barAt = now;
+                auto* page = w->currentPage();
+                const Fm::FilePath want = Fm::FilePath::fromLocalPath(big.toUtf8().constData());
+                listedWhenTheBarChanged = page && page->folder() && page->folder()->path() == want && page->folder()->isLoaded();
+            }
+        });
+        tick.start();
+        t.restart(); prev = 0;
+        QTest::mouseClick(grande, Qt::LeftButton, {}, labelPoint(grande));
+        QTRY_VERIFY_WITH_TIMEOUT(barAt >= 0, 3000);
+        auto* page = w->currentPage();
+        QTRY_VERIFY_WITH_TIMEOUT(page->folder() && page->folder()->isLoaded(), 20000);
+        const qint64 loadedAt = t.elapsed();
+        tick.stop();
+        qInfo() << "crumbs dropped" << barAt << "ms after the click; folder listed at" << loadedAt << "ms; worst 16 ms-timer gap" << worst << "ms";
+        QVERIFY2(barAt < 200, qPrintable(QStringLiteral("the bar changed %1 ms after the click").arg(barAt)));
+        QVERIFY2(!listedWhenTheBarChanged, "the bar waited for the folder's listing");
+        QCOMPARE(shows(w.get(), big), QString());
     }
     // Clicking a crumb and then Back: Back goes to where the view was (the sub-folder) and the bar names exactly that, then back again.
     void clickingACrumbThenBackLeavesOnlyTheCurrentPath() {

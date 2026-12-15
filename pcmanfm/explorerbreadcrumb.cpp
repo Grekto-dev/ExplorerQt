@@ -49,6 +49,7 @@
 #include <cstdlib>
 #include <dirent.h>
 #include <sys/stat.h>
+#include <gio/gio.h>
 
 namespace PCManFM {
 namespace {
@@ -360,6 +361,15 @@ bool isRemoteMountCached(const QByteArray& path) {
     return table && table->isRemote(path);
 }
 
+bool isListableRemoteUri(const QByteArray& uri) {
+    // GIO locations whose folders are real folders on another machine / device (gvfs backends). The virtual places (trash, computer, network,
+    // recent, menu, home...) are not, and file:// is a local path (handled as one).
+    static const QList<QByteArray> schemes = {"smb", "sftp", "ssh", "ftp", "ftps", "dav", "davs", "afp", "nfs", "mtp", "gphoto2", "afc",
+                                              "google-drive", "onedrive", "webdav", "webdavs"};
+    const qsizetype colon = uri.indexOf("://");
+    return colon > 0 && schemes.contains(uri.left(colon).toLower());
+}
+
 QByteArray mountPointOfCached(const QByteArray& path) {
     if(path.contains("/gvfs/") || path.endsWith("/gvfs") || path.contains("/.gvfs")) return QByteArray();
     const auto table = guiMountTable();
@@ -426,18 +436,89 @@ RealPlace realPlaceOfCached(const QByteArray& path) {
     return r;
 }
 
+namespace {
+// A GIO location (smb://, sftp://, mtp://... served by gvfs): the same listing through GFile calls. Runs on the worker like the rest; a
+// server that does not answer is the watchdog's business (the place is scheme://host).
+Listing scanUri(const QByteArray& uri, qint64 knownMtimeNs, bool probeOnly, int limit, const std::function<bool()>& canceled,
+                const std::function<bool(const QByteArray&)>& touching) {
+    Listing r;
+    r.remote = true;
+    if(touching && !touching(uri)) { r.timedOut = true; return r; }
+    std::function<void(const QByteArray&)> hook;
+    { QMutexLocker l(&g_hookMutex); hook = g_scanHook; }
+    if(hook) hook(uri);
+    GFile* file = g_file_new_for_uri(uri.constData());
+    if(GFileInfo* info = g_file_query_info(file, G_FILE_ATTRIBUTE_TIME_MODIFIED "," G_FILE_ATTRIBUTE_TIME_MODIFIED_USEC "," G_FILE_ATTRIBUTE_STANDARD_TYPE,
+                                           G_FILE_QUERY_INFO_NONE, nullptr, nullptr)) {
+        if(g_file_info_has_attribute(info, G_FILE_ATTRIBUTE_TIME_MODIFIED))
+            r.mtimeNs = qint64(g_file_info_get_attribute_uint64(info, G_FILE_ATTRIBUTE_TIME_MODIFIED)) * 1000000000LL
+                      + qint64(g_file_info_get_attribute_uint32(info, G_FILE_ATTRIBUTE_TIME_MODIFIED_USEC)) * 1000LL;
+        g_object_unref(info);
+    }
+    // (a backend without a folder mtime is always read again: -1 never vouches for a cached list)
+    if(r.mtimeNs >= 0 && knownMtimeNs == r.mtimeNs) { r.unchanged = true; g_object_unref(file); return r; }
+    for(int waited = 0; waited < g_workerDelayMs.load() && !canceled(); waited += 5) QThread::msleep(5);
+    GFileEnumerator* en = g_file_enumerate_children(file, G_FILE_ATTRIBUTE_STANDARD_NAME "," G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME ","
+                                                    G_FILE_ATTRIBUTE_STANDARD_TYPE "," G_FILE_ATTRIBUTE_STANDARD_IS_HIDDEN,
+                                                    G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+    g_object_unref(file);
+    if(!en) { r.unreadable = true; return r; }
+    if(touching) touching(QByteArray());   // the server answered: from here on a delay is a slow listing
+    {
+        std::function<void(const QByteArray&)> entriesHook;
+        { QMutexLocker l(&g_hookMutex); entriesHook = g_entriesHook; }
+        if(entriesHook) entriesHook(uri);
+    }
+    while(!canceled()) {
+        GFileInfo* info = g_file_enumerator_next_file(en, nullptr, nullptr);
+        if(!info) break;
+        const GFileType type = g_file_info_get_file_type(info);
+        if(type == G_FILE_TYPE_DIRECTORY || type == G_FILE_TYPE_MOUNTABLE) {
+            const char* name = g_file_info_get_name(info);
+            const bool dot = name && name[0] == '.';
+            const bool hidden = dot || g_file_info_get_is_hidden(info);
+            if(probeOnly) {
+                (hidden ? r.hasHiddenSubfolder : r.hasSubfolder) = true;
+                if(!hidden) { g_object_unref(info); break; }
+            }
+            else if(name && r.entries.size() >= limit) { r.truncated = true; g_object_unref(info); break; }
+            else if(name) {
+                Entry e;
+                e.raw = QByteArray(name);
+                const char* display = g_file_info_get_display_name(info);
+                e.name = QString::fromUtf8(display ? display : name);
+                e.hidden = hidden;
+                e.key = foldKey(e.name);
+                r.entries.append(std::move(e));
+            }
+        }
+        g_object_unref(info);
+    }
+    g_file_enumerator_close(en, nullptr, nullptr);
+    g_object_unref(en);
+    std::sort(r.entries.begin(), r.entries.end(), [](const Entry& a, const Entry& b) {
+        if(const int c = compareKeys(a.key, b.key)) return c < 0;
+        return a.raw < b.raw;
+    });
+    return r;
+}
+}  // namespace
+
 Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int limit, const std::function<bool()>& canceled,
              const std::function<bool(const QByteArray&)>& touching) {
+    if(dir.contains("://")) return scanUri(dir, knownMtimeNs, probeOnly, limit, canceled, touching);
     Listing r;
     const auto table = workerMountTable();
-    if(table->isRemote(dir)) { r.remote = true; return r; }
+    // A remote place (FUSE such as rclone/sshfs, gvfs, NFS, CIFS...) is listed too - only here, on a worker that the watchdog can abandon, and
+    // only when the user asked (its flyout; it is never probed). Its links are left to the kernel: no lstat() per component on the server.
+    QByteArray target = dir;
+    if(table->isRemote(dir)) r.remote = true;
     // The text of the path can hide a remote mount (a link to a NFS/FUSE folder): judge the real place. Resolving it may have to ask a hung
     // server; that is why this runs on a worker that the watchdog can abandon, never on the GUI thread.
-    QByteArray target = dir;
-    if(dir.startsWith('/')) {
+    else if(dir.startsWith('/')) {
         switch(resolveReal(dir, *table, touching, target)) {
         case Resolved::Ok: break;
-        case Resolved::Remote: r.remote = true; return r;
+        case Resolved::Remote: r.remote = true; target = dir; break;
         case Resolved::Failed: r.unreadable = true; return r;
         case Resolved::Vetoed: r.timedOut = true; return r;
         }
@@ -445,7 +526,7 @@ Listing scan(const QByteArray& dir, qint64 knownMtimeNs, bool probeOnly, int lim
     else if(char* real = ::realpath(dir.constData(), nullptr)) {
         target = QByteArray(real);
         ::free(real);
-        if(target != dir && table->isRemote(target)) { r.remote = true; return r; }
+        if(target != dir && table->isRemote(target)) r.remote = true;
     }
     if(touching && !touching(target)) { r.timedOut = true; return r; }
     std::function<void(const QByteArray&)> hook;
@@ -522,11 +603,20 @@ struct ScanJob {
 bool pathUnder(const QByteArray& path, const QByteArray& base) {
     return path == base || (path.size() > base.size() && path.startsWith(base) && path[base.size()] == '/');
 }
+// The "mount" a path belongs to for the scheduler: its mount point, or for a GIO location its scheme://host root (one server = one place).
+QByteArray placeOf(const QByteArray& path, const MountTable* table) {
+    const qsizetype colon = path.indexOf("://");
+    if(colon > 0) {
+        const qsizetype slash = path.indexOf('/', colon + 3);
+        return slash < 0 ? path : path.left(slash);
+    }
+    return table ? table->mountPointOf(path) : QByteArray();
+}
 // Is `path` in a place that is known to hang (the path or an ancestor was marked, or its mount point was)? Needs the mutex.
 bool hungHit(const SchedState& st, const QByteArray& path, const MountTable* table) {
     for(auto it = st.hungText.cbegin(); it != st.hungText.cend(); ++it) if(pathUnder(path, it.key())) return true;
-    if(table && !st.hungMount.isEmpty()) {
-        const QByteArray mp = table->mountPointOf(path);
+    if(!st.hungMount.isEmpty()) {
+        const QByteArray mp = placeOf(path, table);
         if(!mp.isEmpty() && st.hungMount.contains(mp)) return true;
     }
     return false;
@@ -570,7 +660,7 @@ void pumpLocked(SchedState& st) {
         const auto job = *it;
         if(job->state.load() != 0) { it = st.queue.erase(it); continue; }
         if(job->promise.isCanceled()) { job->state = 1; it = st.queue.erase(it); job->promise.finish(); continue; }
-        if(!job->mountKnown && table) { job->mountPoint = table->mountPointOf(job->dir); job->mountKnown = true; }   // (known once the table has been read)
+        if(!job->mountKnown && (table || job->dir.contains("://"))) { job->mountPoint = placeOf(job->dir, table.data()); job->mountKnown = true; }   // (known once the table has been read)
         if(hungHit(st, job->dir, table.data())) { job->state = 1; it = st.queue.erase(it); complete(job, timedOutListing()); continue; }
         if(st.runningDir.value(job->dir) > 0 || (limitedMount(*job) && st.runningMount.value(job->mountPoint) >= kMaxScansPerMount)) { ++it; continue; }
         it = st.queue.erase(it);
@@ -611,7 +701,7 @@ void armWatchdog(const std::shared_ptr<ScanJob>& job) {
             }
             // The mount is marked only when the worker was stuck BEFORE the folder answered (link resolution, stat, opendir). One that is
             // slow inside the entries is a big or slow folder on a mount that works: marking the mount would refuse every other folder on it.
-            const QByteArray mp = table && !job->readingEntries ? table->mountPointOf(where) : QByteArray();
+            const QByteArray mp = !job->readingEntries ? placeOf(where, table.data()) : QByteArray();
             if(!mp.isEmpty() && mp != "/") { ++st.hungMount[mp]; job->marks.push_back({true, mp}); }
             pumpLocked(st);
             lock.unlock();
@@ -653,7 +743,7 @@ void runJob(const std::shared_ptr<ScanJob>& job) {
     job->marks.clear();
     lock.unlock();
     // Nobody is waiting on the promise any more, but a valid answer (a slow, healthy folder) is still worth showing / caching.
-    if(r.timedOut || r.unreadable || r.remote || r.unchanged) return;
+    if(r.timedOut || r.unreadable || r.unchanged) return;
     // Cancelled while it was away: what it brings is the part of the folder it read before it noticed, never the folder.
     if(sawCancel.load()) return;
     postToGui([dir = job->dir, probe = job->probeOnly, r] { Q_EMIT lateResults().arrived(dir, probe, r); });
@@ -703,23 +793,30 @@ QFuture<Listing> startScan(const QByteArray& dir, qint64 known, bool probeOnly) 
 
 namespace {
 // Listings by (directory, mtime): a re-open shows the cached list at once and a worker only revalidates it. Bounded by entry count.
+// A remote folder's mtime is only trusted for kRemoteTrustMs (a FUSE/gvfs server may keep a folder's mtime while its content changes on the other
+// side): after that the cached list is still shown at once, but the worker reads the folder again.
+constexpr qint64 kRemoteTrustMs = 30000;
 struct Cache {
-    QList<QPair<QByteArray, QSharedPointer<const CrumbIO::Listing>>> lru;   // most recent first
+    struct Item { QByteArray dir; QSharedPointer<const CrumbIO::Listing> listing; QElapsedTimer age; };
+    QList<Item> lru;   // most recent first
     qint64 total = 0;
-    QSharedPointer<const CrumbIO::Listing> get(const QByteArray& dir) {
+    QSharedPointer<const CrumbIO::Listing> get(const QByteArray& dir, qint64* ageMs = nullptr) {
         for(int i = 0; i < lru.size(); ++i) {
-            if(lru[i].first != dir) continue;
-            auto hit = lru[i].second;
+            if(lru[i].dir != dir) continue;
+            auto hit = lru[i].listing;
+            if(ageMs) *ageMs = lru[i].age.elapsed();
             lru.move(i, 0);
             return hit;
         }
         return {};
     }
     void put(const QByteArray& dir, const CrumbIO::Listing& l) {
-        for(int i = 0; i < lru.size(); ++i) if(lru[i].first == dir) { total -= lru[i].second->entries.size(); lru.removeAt(i); break; }
-        lru.prepend({dir, QSharedPointer<const CrumbIO::Listing>::create(l)});
+        for(int i = 0; i < lru.size(); ++i) if(lru[i].dir == dir) { total -= lru[i].listing->entries.size(); lru.removeAt(i); break; }
+        Item item{dir, QSharedPointer<const CrumbIO::Listing>::create(l), QElapsedTimer()};
+        item.age.start();
+        lru.prepend(std::move(item));
         total += l.entries.size();
-        while(lru.size() > 1 && (total > 200000 || lru.size() > 24)) { total -= lru.last().second->entries.size(); lru.removeLast(); }
+        while(lru.size() > 1 && (total > 200000 || lru.size() > 24)) { total -= lru.last().listing->entries.size(); lru.removeLast(); }
     }
 };
 Cache& cache() { static Cache c; return c; }
@@ -1168,7 +1265,16 @@ bool BreadcrumbBehavior::chevronActive(const QToolButton* segment) const {
 // Whether the folder lives where the UI thread must not go (FUSE, gvfs, sshfs, nfs...). Decided from the mount table a worker read
 // (and the gvfs path shape); never reads /proc or the folder here.
 bool BreadcrumbBehavior::looksRemote(const QByteArray& dir) const {
-    return CrumbIO::isRemoteMountCached(dir);
+    return dir.contains("://") || CrumbIO::isRemoteMountCached(dir);
+}
+
+// What a crumb's flyout lists: the local path of a folder of the file system (local or a FUSE/gvfs/NFS mount), or the URI of a GIO location whose
+// folders are real folders (smb://, sftp://, mtp://...). Empty: nothing to list (the virtual places: Recycle Bin, This PC, Network...).
+QByteArray BreadcrumbBehavior::crumbDir(const Fm::FilePath& path) {
+    if(!path.isValid()) return QByteArray();
+    if(path.isNative()) return QByteArray(path.localPath().get());
+    const QByteArray uri(path.uri().get());
+    return CrumbIO::isListableRemoteUri(uri) ? uri : QByteArray();
 }
 
 void BreadcrumbBehavior::refresh() {
@@ -1181,12 +1287,11 @@ void BreadcrumbBehavior::refresh() {
     if(flyout_ && !(bar_->path() == barPathAtOpen_)) closeFlyout();
     for(int i = 0; i < segs.size(); ++i) {
         QToolButton* segment = segs[i];
-        const Fm::FilePath path = segmentPath(segment);
-        const QByteArray dir = path.isValid() && path.isNative() ? QByteArray(path.localPath().get()) : QByteArray();
+        const QByteArray dir = crumbDir(segmentPath(segment));
         const bool native = !dir.isEmpty() && !looksRemote(dir);
         // Every crumb with another crumb after it has a sub-folder by construction; the last one only if it really does (f1: the
-        // empty Downloads has no chevron) - asked of a worker thread (until the answer arrives: no chevron). Remote locations keep the
-        // separator but no flyout and are never probed.
+        // empty Downloads has no chevron) - asked of a worker thread (until the answer arrives: no chevron). Remote locations (FUSE such as
+        // rclone/sshfs, gvfs, smb://...) keep the separator and are never probed; their flyout lists on demand (owner's request).
         bool painted = true;
         if(i == segs.size() - 1 && native) {
             requestProbe(dir);
@@ -1195,7 +1300,7 @@ void BreadcrumbBehavior::refresh() {
         // Home, Recycle Bin, Network: no chevron after the name (Windows). Not when a crumb follows it: inside the Recycle Bin (and after Up, libfm keeps the
         // crumbs that were ahead) the chevron separates the name from the next one.
         if(segment->property("explorerNoChevron").toBool() && i == segs.size() - 1) painted = false;
-        const bool active = painted && native;
+        const bool active = painted && !dir.isEmpty();
         segment->setProperty("explorerChevronActive", active);
         if(!segment->property("explorerChevron").isValid() || segment->property("explorerChevron").toBool() != painted) {
             segment->setProperty("explorerChevron", painted);
@@ -1593,9 +1698,9 @@ void BreadcrumbBehavior::toggleFlyout(QToolButton* segment, bool byKeyboard) {
         return;
     }
     const Fm::FilePath path = segmentPath(segment);
-    if(!path.isValid() || !path.isNative()) return;
-    const QByteArray dir(path.localPath().get());
-    if(looksRemote(dir)) return;
+    const QByteArray dir = crumbDir(path);
+    if(dir.isEmpty()) return;
+    const bool remote = looksRemote(dir);   // (the cached table: no IO here; the listing itself runs on a worker)
     auto* flyout = new CrumbFlyout(bar_->window());
     flyout_ = flyout;
     openLead_ = turningLead_ = false;
@@ -1618,7 +1723,8 @@ void BreadcrumbBehavior::toggleFlyout(QToolButton* segment, bool byKeyboard) {
         QTimer::singleShot(0, this, [this, target] { Q_EMIT bar_->chdir(target); });
     });
     // The list: from the cache at once when there is one (a worker only revalidates it by mtime), else a "Carregando…" line.
-    const auto cached = cache().get(dir);
+    qint64 cachedAgeMs = 0;
+    const auto cached = cache().get(dir, &cachedAgeMs);
     bool shown = false;
     if(cached && !cached->entries.isEmpty()) shown = fillFlyout(*cached);
     if(!shown) flyout->setMessage(tr("Carregando…"));
@@ -1642,7 +1748,8 @@ void BreadcrumbBehavior::toggleFlyout(QToolButton* segment, bool byKeyboard) {
         watcher->deleteLater();
         if(answered && generation == generation_) listingArrived(dir, r);
     });
-    watcher->setFuture(CrumbIO::startScan(dir, cached && !cached->entries.isEmpty() ? cached->mtimeNs : -1, false));
+    const bool trustMtime = cached && !cached->entries.isEmpty() && (!remote || cachedAgeMs < kRemoteTrustMs);
+    watcher->setFuture(CrumbIO::startScan(dir, trustMtime ? cached->mtimeNs : -1, false));
 }
 
 // Shows `listing` (minus dot folders unless "show hidden" is on). False when there is nothing to show.
@@ -1667,7 +1774,6 @@ bool BreadcrumbBehavior::fillFlyout(const CrumbIO::Listing& listing) {
 
 void BreadcrumbBehavior::listingArrived(const QByteArray& dir, const CrumbIO::Listing& listing) {
     if(!flyout_ || dir != flyoutDir_) return;
-    if(listing.remote) { closeFlyout(); return; }
     if(listing.unreadable) {
         flyout_->setMessage(tr("Não foi possível abrir a pasta"), false);
         return;
