@@ -6,6 +6,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-14
+
+Patch release: the arrows of the address bar list the sub-folders of remote and user-space mounts too, a click on an earlier crumb now drops the crumbs ahead (at the owner's request; Windows keeps them), and five defects found while testing 0.3.5 are fixed. The [release notes](docs/RELEASE_NOTES_0.3.6.md) list what is known not to work.
+
+### Changed
+
+- **A click on an earlier crumb of the address bar drops the crumbs ahead.** The bar now ends at the folder you clicked, as it already did after Back, Forward, Up or a typed path; a click or Space on a crumb changes the bar right away, before the folder has been listed. Windows keeps the crumbs of the folder you left after such a click (measured); the owner asked for this behavior, and [docs/fidelity/address-bar-behavior.md](docs/fidelity/address-bar-behavior.md) records the difference (D11).
+
+### Fixed
+
+- **The arrow after a folder of a remote or user-space mount did nothing.** Folders of FUSE mounts (an rclone Google Drive, sshfs, gvfs), of NFS and CIFS shares and network locations such as `smb://`, `sftp://` and `mtp://` had a separator without a sub-folder list; only local folders had one. Their arrow now opens the list like a local one: "Loading…" at once, the sub-folders when the folder answers (read on a background thread, never by the window; in the tests the list opens in under 50 ms over a folder that takes 700 ms to answer), and "The folder did not respond (timed out)" after 6 seconds for a mount that hangs. Closing the list cancels the read. Hidden folders are listed only when hidden items are shown; the last crumb of a remote folder is still never probed in advance. Found in 0.3.5; every earlier release had the same rule, which kept remote folders without a list to protect the window from hung mounts.
+- **A missing file given on the command line opened nothing.** `explorerqt /path/setup.exe` (or its `file://` URI) for a file that no longer exists failed with "no such file or directory" (exit code 1). When its folder exists, the folder now opens without a selection, as `org.freedesktop.FileManager1` `ShowItems` already did with a missing item ([docs/fidelity/show-items.md](docs/fidelity/show-items.md)). A `file://` URI counts as a file whatever its name; a plain path only when its last part has an extension, so a mistyped folder name keeps its error; with no folder either, the error stays. Found in 0.3.5; earlier releases refused a missing path the same way.
+- **Properties > Details did not see `ffprobe` or `pdfinfo` installed while the app was running.** The lookup of the two programs in `PATH` was made once for the life of the process, so installing `ffmpeg` with the app open gave no tags or bit rates until a restart. The lookup is made again, on the worker thread and at most once per program, at every opening of a Properties dialog ([docs/fidelity/properties-details.md](docs/fidelity/properties-details.md)). Found in 0.3.5, where the Details tab was introduced.
+- **"Open with" missed applications whose `.desktop` file sits in a folder without a current `mimeinfo.cache`** (an entry added by hand to `~/.local/share/applications`, for example): GIO does not return them for a type until `update-desktop-database` writes the index, so the submenu showed only "Other Applications" and the chooser found no application for the type. Those folders, and only those, are now read for their `MimeType=` keys, and the submenu (for a selection of one type) and the first page of the chooser list such applications; with every folder indexed the extra cost is two `stat()` calls per data folder. Found in 0.3.5; the same code was in every earlier release.
+- **The Undo and Redo rows of the command bar's "···" menu had no glyph.** They now show the Fluent "Arrow Undo" and "Arrow Redo" icons, light and dark, at the size of the other rows ([docs/fidelity/undo.md](docs/fidelity/undo.md)). Introduced in 0.3.4 with those rows; the same code was in 0.3.5.
+- **Documentation:** the context-menu **Customize...** button is on the **View** tab of Folder Options, not on General as the 0.3.5 notes and changelog said (both corrected).
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.3.6.md](docs/RELEASE_NOTES_0.3.6.md#known-limitations).
+
 ## [0.3.5] - 2026-12-14
 
 Patch release: Properties > Details lists the rows Windows 11 shows for each kind of file, **Edit in text editor** appears only on text files by default, and "Show in folder" from other programs opens the folder with the file selected instead of opening the file. The [release notes](docs/RELEASE_NOTES_0.3.5.md) list what is known not to work.
@@ -19,7 +40,7 @@ Patch release: Properties > Details lists the rows Windows 11 shows for each kin
   - Selecting several files now also gives a Details tab: the rows every file has, with "(multiple values)" where they differ.
   - The values are read from the file headers on a worker thread: the tab opens at once with the File rows and the other values arrive after it. Files on network or FUSE file systems and more than 64 selected files get the File rows only. With `ffprobe` (package `ffmpeg`, see Changed) the audio and video rows also get the tags and the video bit rates; without it the app's own parsers of MP4/MOV/M4A, Matroska/WebM, MP3, FLAC, Ogg/Opus and WAV give the length, frame size and rate, channels and sample rate.
   - Measured (Debug build, one CPU core, interface-thread CPU, best of 3): opening the Properties of a 4K JPEG costs 0.8 ms more than a text file (10.0 vs 9.2 ms), of a 1 GB MP4 1.2 ms more; the values of the 1 GB MP4 arrive about 56 ms after the window opened (with `ffprobe`).
-- **Show only on compatible files**, a check box on the row of **Edit in text editor** in the context-menu editor (Folder Options > General > Customize...). It is stored with the menu (`onlyCompatibleFiles` in `context-menu.json`), takes effect at the next menu of every window after Apply, and follows Undo/Redo and **Restore default** of the editor.
+- **Show only on compatible files**, a check box on the row of **Edit in text editor** in the context-menu editor (Folder Options > View > Customize...). It is stored with the menu (`onlyCompatibleFiles` in `context-menu.json`), takes effect at the next menu of every window after Apply, and follows Undo/Redo and **Restore default** of the editor.
 
 ### Changed
 
