@@ -20,7 +20,7 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 ### Added
 
 - **Properties > Details by file type**, with the groups, order and value formats measured on Windows 11 ([docs/fidelity/properties-details.md](fidelity/properties-details.md)): photos get Description, Origin, Image, Camera, Advanced photo and GPS (from EXIF); videos get frame size, frame rate, length and the audio stream; music gets length, bit rate, channels, sample rate and its tags; PDF, Office Open XML and OpenDocument files get title, authors, pages and word counts when the file states them; fonts get their name, version, copyright and embedding rights; every other file gets the File group. Several selected files also get a Details tab, with "(multiple values)" where they differ. The values are read from the file headers on a worker thread, so the window opens at once and the values arrive after it. Measured (Debug build, one CPU core, interface-thread CPU, best of 3): the Properties of a 4K JPEG cost 0.8 ms more than those of a text file (10.0 vs 9.2 ms), of a 1 GB MP4 1.2 ms more; the values of the 1 GB MP4 arrive about 56 ms after the window opened.
-- **Show only on compatible files**, a check box on the row of **Edit in text editor** in the context-menu editor (Folder Options > General > Customize...), stored with the menu and applied to every window after Apply.
+- **Show only on compatible files**, a check box on the row of **Edit in text editor** in the context-menu editor (Folder Options > View > Customize...), stored with the menu and applied to every window after Apply.
 
 ### Changed
 

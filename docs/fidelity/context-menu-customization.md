@@ -1,10 +1,11 @@
 # Context menu customization
 
-Request (Wave 5, item C): in Folder Options ▸ General, a setting to customize the context menu (right button): a dedicated window,
+Request (Wave 5, item C): in Folder Options ▸ General (the row moved to the **View** tab in 0.2.4), a setting to customize the context menu (right button): a dedicated window,
 reordering, entries and sub-entries with their own commands, for which file types they appear, export/import JSON. The default
 items the menu already had **cannot be deleted, only rearranged**.
 
-Access: **Folder Options ▸ General ▸ `Personalizar…`** (Customize…) (tooltip and accessible name: "Personalizar menu de contexto…" (Customize context menu…)). It applies to both the classic
+Access: **Folder Options ▸ View ▸ `Personalizar…`** (Customize…), on the row of "Use classic context menus" (`explorerfolderoptions.cpp`,
+`buildContextMenuStyleRow`, called from the View page) (tooltip and accessible name: "Personalizar menu de contexto…" (Customize context menu…)). It applies to both the classic
 menu and the modern one, and to the folder background, files, folders and the drives of "This PC".
 
 ## Modules
@@ -247,7 +248,7 @@ Verification (double build, private `HOME/XDG/TMPDIR` environment, offscreen, in
   `explorer-props*`, `explorer-windowshape*`, `explorer-navmenu*`, `explorer-p8int*`, `bars-*`.
 * Mutation: removing the line that reinserts a default in `normalize()` makes 5 `tst_menuconfig` tests fail.
 * Captures in the real application (own Xephyr, private HOME/XDG/DBus, fixture and seeded configuration, light and dark): the file's classic menu
-  with "Registrar nome (imagens)" (Register name (images)) and the "Ferramentas" (Tools) submenu open in the same style; Folder Options ▸ General with "Personalizar…"; the editor window
+  with "Registrar nome (imagens)" (Register name (images)) and the "Ferramentas" (Tools) submenu open in the same style; Folder Options ▸ General with "Personalizar…" (the row was on that tab then; it is on View since 0.2.4); the editor window
   (properties of a command, preview, dark); the import dialog with the warning, the command list (the shell one in red) and
   "Import" disabled until the checkbox is ticked. Finding in the capture: the editor, opened from inside the Options (modal), stayed blocked behind them;
   it is now a child window of the dialog while it exists and becomes independent when it closes (test
