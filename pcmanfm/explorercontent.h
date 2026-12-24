@@ -90,6 +90,8 @@ QRect explorerCellPlateRect(const QListView* list, const QModelIndex& index);
 QModelIndex explorerItemAt(QAbstractItemView* view, const QPoint& pos);
 // A point of `index` that libfm's own precise indexAt() (icon + label) also answers with that item: the centre of the icon.
 QPoint explorerLibfmHitPoint(const QListView* list, const QModelIndex& index);
+// The selection rectangle (marquee) of the app, same colours in the light and dark themes: the content views (CE_RubberBand) and This PC draw it.
+void explorerPaintRubberBand(QPainter* painter, const QRect& rect);
 // Rubber band of an icon-mode view: QListView selects every item whose CELL the band touches, Windows only those whose plate it touches.
 // The view's selection model is replaced by this one (View does it, with libfm's selection connection made again); while a band is being
 // dragged (beginBand .. endBand, driven by the viewport's mouse events) every band selection is narrowed to the items whose plate

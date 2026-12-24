@@ -938,6 +938,274 @@ private Q_SLOTS:
         QVERIFY(page->tileRect(page->currentId()).bottom() <= page->viewport()->height());
     }
 
+    // ---- rubber band (marquee): real mouse events through the window system path ------------------------------------------
+    QPoint inWindow(const QPoint& vp) const { return page->viewport()->mapTo(page->window(), vp); }
+    void press(const QPoint& vp, Qt::KeyboardModifiers mods = Qt::NoModifier, Qt::MouseButton b = Qt::LeftButton) {
+        QTest::mousePress(page->windowHandle(), b, mods, inWindow(vp));
+    }
+    void moveTo(const QPoint& vp) { QTest::mouseMove(page->windowHandle(), inWindow(vp)); }
+    void release(const QPoint& vp, Qt::KeyboardModifiers mods = Qt::NoModifier, Qt::MouseButton b = Qt::LeftButton) {
+        QTest::mouseRelease(page->windowHandle(), b, mods, inWindow(vp));
+    }
+    void drag(const QPoint& from, const QPoint& to, Qt::KeyboardModifiers mods = Qt::NoModifier) { press(from, mods); moveTo(to); release(to, mods); }
+    static bool near(const QColor& a, const QColor& b) {
+        return std::abs(a.red() - b.red()) <= 1 && std::abs(a.green() - b.green()) <= 1 && std::abs(a.blue() - b.blue()) <= 1;
+    }
+    QTimer* bandTimer() const { return page->findChild<QTimer*>(QStringLiteral("explorerComputerBandTimer")); }
+    static QStringList ids(const char* s) { return QString::fromLatin1(s).split(QLatin1Char(' '), Qt::SkipEmptyParts); }
+
+    void aDragOnEmptySpaceSelectsWhatTheRectangleTouchesLive() {
+        show(true);   // tiles: c (14,34 250x52), d (268,34), z (14,117)
+        QSignalSpy status(page, &ExplorerComputerPage::statusChanged);
+        press({600, 300});
+        QVERIFY(page->selectionBandRect().isNull());
+        moveTo({500, 80});
+        QCOMPARE(page->selectionBandRect(), QRect(QPoint(500, 80), QPoint(600, 300)));
+        QCOMPARE(page->selectedIds(), ids("d"));
+        QCOMPARE(page->selectionStatusText(), QStringLiteral("1 item selecionado"));
+        moveTo({200, 60});
+        QCOMPARE(page->selectedIds(), ids("c d z"));
+        QCOMPARE(page->selectionStatusText(), QStringLiteral("3 itens selecionados"));
+        moveTo({264, 60});                        // c ends at x263: one pixel short
+        QCOMPARE(page->selectedIds(), ids("d"));
+        moveTo({263, 60});                        // ... and one pixel is enough
+        QCOMPARE(page->selectedIds(), ids("c d z"));
+        moveTo({300, 60});
+        QCOMPARE(page->selectedIds(), ids("d"));
+        const int signalsSoFar = status.count();
+        moveTo({301, 61});                        // same items: no status churn
+        QCOMPARE(status.count(), signalsSoFar);
+        release({301, 61});
+        QVERIFY(page->selectionBandRect().isNull());
+        QCOMPARE(page->selectedIds(), ids("d"));
+        QVERIFY(!bandTimer()->isActive());
+        moveTo({100, 60});                        // no button: nothing follows any more
+        QCOMPARE(page->selectedIds(), ids("d"));
+    }
+    void theRectangleHasTheFileViewColours_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::addColumn<QColor>("over");
+        QTest::newRow("dark") << true << QColor(17, 51, 85);      // (0,102,204,85) over (25,25,25)
+        QTest::newRow("light") << false << QColor(170, 204, 238); // ... over white (the measured reference pixel)
+    }
+    void theRectangleHasTheFileViewColours() {
+        QFETCH(bool, dark);
+        QFETCH(QColor, over);
+        show(dark);
+        const QColor bg = dark ? QColor(25, 25, 25) : QColor(255, 255, 255);
+        press({900, 500});
+        moveTo({600, 300});
+        QImage img = grab();
+        QVERIFY2(near(px(img, 750, 400), over), qPrintable(px(img, 750, 400).name()));
+        for(const QPoint& p : {QPoint(600, 400), QPoint(900, 400), QPoint(750, 300), QPoint(750, 500)})
+            QVERIFY2(near(px(img, p.x(), p.y()), QColor(0, 120, 212)), qPrintable(px(img, p.x(), p.y()).name()));
+        QVERIFY(near(px(img, 598, 400), bg));
+        release({600, 300});
+        img = grab();
+        QVERIFY(near(px(img, 750, 400), bg));
+        QVERIFY(near(px(img, 600, 400), bg));
+    }
+    // Windows 11 (dark): of several selected tiles only the current one is (80,80,80) + (195,195,195); the others are (98,98,98) + (96,205,255),
+    // and the rectangle is painted over them (#416385)
+    void theOtherSelectedTilesHaveTheAccentBorder() {
+        show(true);
+        press({900, 80});
+        moveTo({240, 40});                                   // over d and the right end of c; the pointer is on c, which gets the focus
+        QImage img = grab();
+        const QRect c = page->tileRect(QStringLiteral("c")), d = page->tileRect(QStringLiteral("d"));
+        QCOMPARE(page->currentId(), QStringLiteral("c"));
+        QCOMPARE(px(img, c.x(), c.y() + 20), QColor(195, 195, 195));
+        QVERIFY(near(px(img, c.x() + 2, c.y() + 20), QColor(80, 80, 80)));
+        QCOMPARE(px(img, d.x(), c.y() + 2), QColor(96, 205, 255));                  // above the rectangle
+        QCOMPARE(px(img, d.x(), c.y() + 20), QColor(64, 171, 238));                  // accent border under the rectangle
+        QVERIFY2(near(px(img, d.x() + 2, d.y() + 45), QColor(65, 99, 133)), qPrintable(px(img, d.x() + 2, d.y() + 45).name()));
+        release({240, 40});
+        img = grab();
+        QCOMPARE(px(img, d.x(), d.y() + 20), QColor(96, 205, 255));
+        QCOMPARE(px(img, d.x() + 2, d.y() + 20), QColor(98, 98, 98));
+        QCOMPARE(px(img, c.x() + 2, c.y() + 20), QColor(80, 80, 80));
+    }
+    void controlTogglesAndShiftAddsToTheSelection() {
+        show(true);
+        clickTile(QStringLiteral("c"));
+        press({600, 60}, Qt::ControlModifier);
+        moveTo({100, 60});                                   // over c and d
+        QCOMPARE(page->selectedIds(), ids("d"));
+        moveTo({550, 62});                                   // left them again: back to the previous selection
+        QCOMPARE(page->selectedIds(), ids("c"));
+        release({550, 62}, Qt::ControlModifier);
+        drag({600, 140}, {100, 140}, Qt::ShiftModifier);     // over z: added
+        QCOMPARE(page->selectedIds(), ids("c z"));
+        drag({600, 60}, {100, 60}, Qt::ShiftModifier);       // over c (selected) and d: nothing is removed
+        QCOMPARE(page->selectedIds(), ids("c d z"));
+        for(Qt::KeyboardModifier m : {Qt::ControlModifier, Qt::ShiftModifier}) {
+            QTest::mouseClick(page->viewport(), Qt::LeftButton, m, QPoint(900, 500));
+            QCOMPARE(page->selectedIds(), ids("c d z"));     // Ctrl / Shift + click on nothing keeps it
+        }
+        drag({600, 140}, {100, 140});                        // a plain drag replaces
+        QCOMPARE(page->selectedIds(), ids("z"));
+    }
+    void escapeCancelsAndRestoresThePreviousSelection() {
+        show(true);
+        clickTile(QStringLiteral("z"));
+        press({600, 60});
+        moveTo({100, 60});
+        QCOMPARE(page->selectedIds(), ids("c d"));
+        QTest::keyClick(page->windowHandle(), Qt::Key_Down);  // other keys wait for the end of the drag
+        QCOMPARE(page->selectedIds(), ids("c d"));
+        QTest::keyClick(page->windowHandle(), Qt::Key_Escape);
+        QCOMPARE(page->selectedIds(), ids("z"));
+        QCOMPARE(page->currentId(), QStringLiteral("z"));
+        QVERIFY(page->selectionBandRect().isNull());
+        moveTo({50, 60});                                    // the button is still held: the band does not come back
+        QVERIFY(page->selectionBandRect().isNull());
+        release({50, 60});
+        QCOMPARE(page->selectedIds(), ids("z"));
+    }
+    void theRectangleWorksInEveryViewModeWithAndWithoutGroups() {
+        show(true);
+        const QPoint empty(page->viewport()->width() - 30, page->viewport()->height() - 30);
+        for(const bool grouped : {true, false}) {
+            page->setGrouped(grouped);
+            for(const char* mode : {"xl", "l", "m", "s", "list", "details", "tiles", "content"}) {
+                QVERIFY(page->setModeId(mode));
+                page->clearSelection();
+                QVERIFY2(page->hit(empty, nullptr, nullptr) == ExplorerComputerPage::HitKind::None, mode);
+                press(empty);
+                moveTo(page->tileRect(QStringLiteral("c")).topLeft() + QPoint(3, 3));
+                QVERIFY2(!page->selectionBandRect().isNull(), mode);
+                QStringList got = page->selectedIds();   // display order (ungrouped: by name)
+                got.sort();
+                QVERIFY2(got == ids("c d z"), qPrintable(QLatin1String(mode) + QStringLiteral(": ") + got.join(QLatin1Char(' '))));
+                moveTo(empty - QPoint(20, 0));
+                QVERIFY2(page->selectedIds().isEmpty(), mode);
+                release(empty - QPoint(20, 0));
+            }
+        }
+        page->setGrouped(true);
+        page->setGroupCollapsed(0, true);                    // hidden items are not selected
+        drag(empty, {20, 35});
+        QCOMPARE(page->selectedIds(), ids("z"));
+    }
+    void aPressOnAnItemOrAHeaderDrawsNoRectangle() {
+        show(true);
+        press(page->tileRect(QStringLiteral("c")).center());
+        moveTo({600, 300});
+        QVERIFY(page->selectionBandRect().isNull());
+        QCOMPARE(page->selectedIds(), ids("c"));
+        release({600, 300});
+        press(page->groupHeaderRect(1).center());
+        moveTo({600, 300});
+        QVERIFY(page->selectionBandRect().isNull());
+        QCOMPARE(page->selectedIds(), ids("z"));
+        release({600, 300});
+        press({600, 300});                                   // a jitter smaller than the drag distance is a click
+        moveTo({601, 300});
+        QVERIFY(page->selectionBandRect().isNull());
+        release({601, 300});
+    }
+    void inDetailsTheRectangleStartsOutsideTheNameColumnAndTheHeaderStillResizes() {
+        show(true);
+        page->setModeId("details");
+        const QRect c = page->tileRect(QStringLiteral("c"));
+        press({c.x() + 40, c.center().y()});                 // Name column: a press on the item
+        moveTo({800, 400});
+        QVERIFY(page->selectionBandRect().isNull());
+        release({800, 400});
+        press({c.x() + 300, c.center().y()});                // another column: the rectangle, as in the file views
+        QCOMPARE(page->selectedIds(), ids("c"));
+        moveTo({c.x() + 300, 400});
+        QVERIFY(!page->selectionBandRect().isNull());
+        QCOMPARE(page->selectedIds(), ids("c d z"));
+        release({c.x() + 300, 400});
+        const int name = page->columnWidths().value(0);
+        drag({14 + name, 12}, {14 + name + 40, 12});         // the divider of the column header
+        QCOMPARE(page->columnWidths().value(0), name + 40);
+        QVERIFY(page->selectionBandRect().isNull());
+        press({900, 12});                                    // the column header is not empty space
+        moveTo({20, 200});
+        QVERIFY(page->selectionBandRect().isNull());
+        release({20, 200});
+    }
+    void theViewScrollsWhileTheRectangleIsDraggedAtAnEdge() {
+        for(int i = 0; i < 20; ++i) source->list << make(QStringLiteral("v%1").arg(i), QStringLiteral("Volume %1").arg(i, 2, 10, QLatin1Char('0')), ExplorerDriveEntry::Removable, 10, 0.3);
+        Q_EMIT source->changed();
+        show(true, QSize(400, 300));                         // one column, empty space at x > 263
+        QScrollBar* bar = page->verticalScrollBar();
+        QVERIFY(bar->maximum() > 0 && !bandTimer()->isActive());
+        press({350, 100});
+        moveTo({100, 150});
+        QVERIFY(!bandTimer()->isActive());                   // away from the edges: no timer
+        const int shown = page->selectedCount();
+        moveTo({100, 297});
+        QVERIFY(bandTimer()->isActive());
+        QTRY_COMPARE(bar->value(), bar->maximum());
+        QTRY_VERIFY(!bandTimer()->isActive());               // nothing left to scroll
+        QVERIFY(page->selectedCount() > shown);
+        QCOMPARE(page->selectedCount(), page->itemCount() - 1);   // all but c, above the anchor
+        QVERIFY(page->selectionBandRect().top() < 0);        // the anchor scrolled out with the content
+        bar->setValue(0);                                    // wheel: the selection follows under the still pointer
+        QCOMPARE(page->selectionBandRect().bottom(), 297);
+        QVERIFY(page->selectedCount() < page->itemCount() - 1);
+        bar->setValue(bar->maximum());
+        moveTo({100, -20});                                  // above the view: back up
+        QVERIFY(bandTimer()->isActive());
+        QTRY_COMPARE(bar->value(), 0);
+        moveTo({100, 297});
+        QVERIFY(bandTimer()->isActive());
+        release({100, 297});
+        QVERIFY(!bandTimer()->isActive());
+        QVERIFY(page->selectionBandRect().isNull());
+    }
+    void aLostReleaseNeverLeavesTheRectangleBehind() {
+        show(true);
+        int menus = 0;
+        page->setMenuExecutor([&](QMenu* m, const QPoint&) { ++menus; delete m; });
+        const auto start = [&] { page->setFocus(); press({600, 60}); moveTo({100, 60}); };
+        const auto over = [&](const char* what) {
+            QVERIFY2(page->selectionBandRect().isNull(), what);
+            QVERIFY2(!bandTimer()->isActive(), what);
+            QCOMPARE(page->selectedIds(), ids("c d"));       // what was selected stays
+            release({100, 60});
+            QCOMPARE(page->selectedIds(), ids("c d"));
+        };
+        start();
+        release({-500, -500});                               // released outside the window
+        QVERIFY(page->selectionBandRect().isNull());
+        start();
+        QMouseEvent buttonless(QEvent::MouseMove, QPointF(120, 60), page->viewport()->mapToGlobal(QPointF(120, 60)), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+        QApplication::sendEvent(page->viewport(), &buttonless);
+        over("move without a button");
+        start();
+        QEvent ungrab(QEvent::UngrabMouse);
+        QApplication::sendEvent(page->viewport(), &ungrab);
+        over("grab lost");
+        start();
+        page->clearFocus();
+        over("focus lost");
+        start();
+        page->hide();
+        QVERIFY(page->selectionBandRect().isNull());
+        page->show();
+        QVERIFY(QTest::qWaitForWindowExposed(page));
+        release({100, 60});
+        start();
+        page->setModeId("list");
+        QVERIFY(page->selectionBandRect().isNull());
+        release({100, 60});
+        page->setModeId("tiles");
+        start();                                             // the right button during a drag: no menu, nothing changes
+        press({100, 60}, Qt::NoModifier, Qt::RightButton);
+        QContextMenuEvent context(QContextMenuEvent::Mouse, QPoint(100, 60), page->viewport()->mapToGlobal(QPoint(100, 60)));
+        QApplication::sendEvent(page->viewport(), &context);
+        release({100, 60}, Qt::NoModifier, Qt::RightButton);
+        QCOMPARE(menus, 0);
+        QVERIFY(!page->selectionBandRect().isNull());
+        QCOMPARE(page->selectedIds(), ids("c d"));
+        release({100, 60});
+        QVERIFY(page->selectionBandRect().isNull());
+    }
+
     // ---- device pixel ratio ------------------------------------------------------------------------------------------------
     void geometryAndPixelsHoldAtTheCurrentDevicePixelRatio() {
         show(true);
@@ -1081,6 +1349,34 @@ private Q_SLOTS:
         QTRY_COMPARE(QString::fromUtf8(tab->path().toString().get()), fixture.path());
         w.addTab(Fm::FilePath::fromUri("computer:///"));
         QTRY_VERIFY(w.currentPage() != tab && w.currentPage()->isComputerPage());
+    }
+    void theRectangleUpdatesTheStatusBarAndEjetarAndOwnsEscapeWhileDragged() {
+        MainWindow w(Fm::FilePath::fromUri("computer:///"));
+        w.resize(1200, 700);
+        w.show();
+        w.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&w));
+        TabPage* tab = w.currentPage();
+        QTRY_VERIFY(tab->isComputerPage());
+        ExplorerComputerPage* page = tab->computerPage();
+        QTRY_VERIFY(page->isVisible());
+        auto* eject = w.findChild<QToolButton*>(QStringLiteral("explorerEject"));
+        QVERIFY(eject);
+        QVERIFY(!eject->isVisible());
+        const auto at = [&](const QPoint& p) { return page->viewport()->mapTo(&w, p); };
+        const QRect d = page->tileRect(QStringLiteral("d"));
+        const QPoint from(d.right() + 40, d.center().y()), to = d.center();
+        QTest::mousePress(w.windowHandle(), Qt::LeftButton, Qt::NoModifier, at(from));
+        QTest::mouseMove(w.windowHandle(), at(to));
+        QCOMPARE(page->selectedIds(), QStringList{QStringLiteral("d")});
+        QCOMPARE(tab->statusText(TabPage::StatusTextSelectedFiles), QStringLiteral("1 item selecionado"));
+        QTRY_VERIFY(eject->isVisible());                       // the CD can be ejected
+        QTest::keyClick(w.windowHandle(), Qt::Key_Escape);     // the window's Esc shortcut must not take it
+        QVERIFY(page->selectedIds().isEmpty());
+        QVERIFY(page->selectionBandRect().isNull());
+        QCOMPARE(tab->statusText(TabPage::StatusTextSelectedFiles), QString());
+        QTRY_VERIFY(!eject->isVisible());
+        QTest::mouseRelease(w.windowHandle(), Qt::LeftButton, Qt::NoModifier, at(to));
     }
     void theVisualizarMenuSwitchesTheModesOfThePage() {
         MainWindow w(Fm::FilePath::fromUri("computer:///"));

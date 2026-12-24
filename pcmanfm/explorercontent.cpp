@@ -713,17 +713,21 @@ void ExplorerContentStyle::drawPrimitive(PrimitiveElement element, const QStyleO
     QProxyStyle::drawPrimitive(element, option, painter, widget);
 }
 
+void explorerPaintRubberBand(QPainter* painter, const QRect& rect) {
+    painter->save();
+    // SourceOver inferred from held/released reference pixels: white
+    // -> (170,204,238), black -> (0,34,68). Keep backing text/icons.
+    painter->fillRect(rect, QColor(0, 102, 204, 85));
+    painter->setPen(QColor(0, 120, 212));
+    painter->setBrush(Qt::NoBrush);
+    painter->drawRect(rect.adjusted(0, 0, -1, -1));
+    painter->restore();
+}
+
 void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOption* option, QPainter* painter,
                                        const QWidget* widget) const {
     if(element == CE_RubberBand && option) {
-        painter->save();
-        // SourceOver inferred from held/released reference pixels: white
-        // -> (170,204,238), black -> (0,34,68). Keep backing text/icons.
-        painter->fillRect(option->rect, QColor(0, 102, 204, 85));
-        painter->setPen(QColor(0, 120, 212));
-        painter->setBrush(Qt::NoBrush);
-        painter->drawRect(option->rect.adjusted(0, 0, -1, -1));
-        painter->restore();
+        explorerPaintRubberBand(painter, option->rect);
         return;
     }
     const auto* header = qobject_cast<const QHeaderView*>(widget);

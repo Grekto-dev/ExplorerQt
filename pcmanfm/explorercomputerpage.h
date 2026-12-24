@@ -236,6 +236,8 @@ public:
     std::function<void(const QString& uri)> showProperties;   // native mounted entries only
 
     HitKind hit(const QPoint& viewportPos, QString* id, int* group) const;
+    // The selection rectangle being dragged, in viewport coordinates (it may reach outside the viewport); null when there is none.
+    QRect selectionBandRect() const;
     QSize sizeHint() const override { return QSize(900, 480); }
 
     // Wave 26: the widths of the Details columns (0 Name, 1 Type, 2 Total Size, 3 Free space) in logical px, user-resizable (divider drag,
@@ -269,6 +271,8 @@ protected:
     void focusOutEvent(QFocusEvent* event) override;
     bool viewportEvent(QEvent* event) override;
     void changeEvent(QEvent* event) override;
+    void hideEvent(QHideEvent* event) override;
+    bool event(QEvent* event) override;
 
 private:
     struct Item {
@@ -289,6 +293,23 @@ private:
         int key = 0;          // 0 devices, 1 network
     };
     struct Tokens;
+    // A marquee drag: armed by the left press, active once the pointer moved the drag distance.
+    struct Band {
+        bool armed = false, active = false;
+        Qt::KeyboardModifiers mods;                   // at the press: Ctrl toggles, Shift adds
+        QPoint anchor;                                // content coordinates (stays with the items while scrolling)
+        QPoint press, pointer;                        // viewport coordinates
+        QSet<QString> before;                         // the selection before the press (Esc; base of Ctrl / Shift)
+        QString currentBefore, anchorBefore;
+    };
+
+    void armBand(const QPoint& viewportPos, Qt::KeyboardModifiers mods, const QSet<QString>& before, const QString& current, const QString& anchor);
+    void moveBand(const QPoint& viewportPos);
+    void updateBandSelection();
+    void endBand();                     // keeps the selection
+    void cancelBand();                  // restores the selection of before the press
+    QRect bandContentRect() const;
+    QPoint bandScrollStep() const;      // auto-scroll per tick for the pointer position; null away from the edges
 
     void reload();                      // takes the entries from the source
     void rebuild();                     // order, groups, layout, scroll range
@@ -347,6 +368,8 @@ private:
     int contentWidth_ = 0;
     QString lastError_;
     int pressedItem_ = -1;
+    Band band_;
+    QTimer bandScrollTimer_;       // runs only while a band is dragged at an edge that can still scroll
     QString typeAhead_;
     QTimer typeAheadTimer_;
     std::function<void(QMenu*, const QPoint&)> menuExec_;

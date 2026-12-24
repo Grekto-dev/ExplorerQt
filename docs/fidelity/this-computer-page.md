@@ -66,8 +66,29 @@ Texts and order as in Windows; the style is the app's (`ExplorerContextMenu::app
 * **Background**: Exibir ▸ (View; the eight rows of Visualizar), Classificar por ▸ (Sort by), Agrupar por ▸ (Group by), Atualizar (Refresh) | Colar (Paste; disabled, as in Windows) | Adicionar um local de rede (Add a network location; opens the existing "Conectar ao servidor" (Connect to server) dialog).
 * **Tile**: **Abrir** (Open; bold), Abrir em nova guia (Open in new tab), Abrir em nova janela (Open in new window), Fixar no Acesso rápido / Desafixar (Pin to / Unpin from Quick access; only a mounted drive with a local path), Ejetar (Eject; CD/removable) or Desconectar-se (Disconnect; network) | Propriedades (Properties; only a mounted local drive: opens the existing `showExplorerProperties` dialog on the root).
 * **Omitted (the app cannot do them on Linux)**: Ligar BitLocker (Turn on BitLocker), Verificar com o Microsoft Defender (Scan with Microsoft Defender), Conceder acesso a ▸ (Give access to), Restaurar versões anteriores (Restore previous versions), Fixar em Iniciar (Pin to Start), Formatar… (Format…), Copiar (Copy; the drive is not a copyable file), Criar atalho (Create shortcut), Renomear (Rename; renaming a label requires udisks/privilege), background Propriedades (system properties). "Fixar no Acesso rápido" does not appear for an unmounted/network drive (there is no path to pin).
-* Mouse: click selects, Ctrl/Shift extend, click on an empty area clears the selection (focus stays), double click/Enter opens, middle button and Ctrl+Enter open in a new tab, the mouse Back/Forward buttons navigate, right button inside the selection keeps it.
+* Mouse: click selects, Ctrl/Shift extend, click on an empty area clears the selection (focus stays; with Ctrl or Shift it is kept), dragging draws the selection rectangle (below), double click/Enter opens, middle button and Ctrl+Enter open in a new tab, the mouse Back/Forward buttons navigate, right button inside the selection keeps it.
 * Keyboard: arrows (also between groups), Home/End, PgUp/PgDn, Ctrl+A, Ctrl+Space, Esc, Enter, Menu/Shift+F10, typing (type-ahead). F2 (rename) and Del **do not apply** (renaming/deleting a drive is not done here).
+
+## Selection rectangle (drag to select)
+
+A left drag that starts on the empty background draws the rectangle and selects, live, every item whose highlight rectangle it touches (one
+pixel is enough), in all eight modes, grouped or not; items of a collapsed group are never selected. Colours and border are those of the file
+views (`explorerPaintRubberBand`, the same in light and dark: fill `(0,102,204)` at alpha 85, 1 px `(0,120,212)`).
+
+* Plain drag replaces the selection; Ctrl toggles against the selection of before the press; Shift adds to it (Ctrl wins when both are held).
+* Esc cancels and restores the previous selection (the window's Esc shortcut does not get it while dragging); other keys wait.
+* A drag starts on an item only in Details, on a column other than Name (as in the file views). A press on an item elsewhere, on a group header
+  or on the column header draws nothing.
+* Near an edge that can still scroll (16 px), or past it, the view scrolls every 50 ms; the timer only exists while dragging there.
+* A release outside the window ends the drag; a lost grab, lost focus, deactivation, hidden page or mode change end it keeping the selection.
+
+Measured on Windows 11 (26100, dark, Tiles): the rectangle (1 px `#0078D4`, `#113355` over the background, square corners), selection by any
+overlap, plain/Ctrl/Shift, no rectangle from a tile or a group header (the header selects its group), the rectangle crossing headers and the
+status bar following live. Windows also drags the drive itself when the press is on a tile; that is not implemented. In a multi-selection only
+the current tile keeps `(80,80,80)`/`(195,195,195)`; the others are `(98,98,98)` with a `(96,205,255)` border (light: not measured, unchanged).
+
+The status bar and the command bar ("Ejetar") follow the selection during the drag. Tests: `explorer-computer` (real mouse events, rectangle
+pixels). **NOT MEASURED** on Windows: Details and List, auto-scroll, Esc, Ctrl+Shift, a drag starting in the gap between tiles, light theme.
 
 ## Review (phase 8, wave 3): mounting, navigation and leaks
 
