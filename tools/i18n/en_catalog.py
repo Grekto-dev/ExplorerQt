@@ -2159,3 +2159,32 @@ add('PCManFM::ExplorerMenuEditor', [
     ('Mostrar s&omente em arquivos compatíveis', 'Show &only on compatible files'),
     ('Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.', 'On: the entry appears only on text files (plain text, code, scripts, JSON, XML, SVG, logs, empty files…) and, with several items selected, only if every file is text. Off: it appears on every file.'),
 ])
+add('PCManFM::ExplorerComputerPage', [
+    ('Propriedades de %1', '%1 Properties'),
+    ('Nome:', 'Name:'),
+    ('Tipo:', 'Type:'),
+    ('Sistema de arquivos:', 'File system:'),
+    ('Dispositivo:', 'Device:'),
+    ('Capacidade:', 'Capacity:'),
+    ('Estado:', 'Status:'),
+    ('Não montado', 'Not mounted'),
+    ('&Renomear', 'Rena&me'),
+    ('Abrir no &Terminal', 'Open in &Terminal'),
+    ('Forma&tar…', 'Forma&t…'),
+    ('Criar atal&ho', 'Create &shortcut'),
+    ('&Propriedades', 'P&roperties'),
+    ('Não foi possível criar o atalho.', 'The shortcut could not be created.'),
+    ('Não foi possível abrir a ferramenta de discos.', 'The disk tool could not be opened.'),
+    ('Não foi possível renomear o volume.', 'The volume could not be renamed.'),
+])
+add('PCManFM::ExplorerNav', [
+    ('Renomear', 'Rename'),
+    ('Novo nome do volume:', 'New volume name:'),
+    ('Não foi possível renomear o volume.', 'The volume could not be renamed.'),
+])
+add('PCManFM::ExplorerVolume', [
+    ('Não é possível renomear este volume.', 'This volume cannot be renamed.'),
+    ('O nome é longo demais para este sistema de arquivos.', 'The name is too long for this file system.'),
+    ('A unidade não está mais disponível.', 'The drive is no longer available.'),
+    ('A Área de Trabalho não está disponível.', 'The Desktop is not available.'),
+])
