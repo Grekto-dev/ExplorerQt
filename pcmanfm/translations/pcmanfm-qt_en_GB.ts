@@ -3294,6 +3294,70 @@ Do you still want to merge this folder</translation>
         <source>Espaço livre</source>
         <translation>Free space</translation>
     </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 Properties</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Type:</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>File system:</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Device:</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Capacity:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Status:</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Not mounted</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Rena&amp;me</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Open in &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>Forma&amp;t…</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Create &amp;shortcut</translation>
+    </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>P&amp;roperties</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>The shortcut could not be created.</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>The disk tool could not be opened.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>The volume could not be renamed.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -5781,6 +5845,18 @@ If you apply now, those changes will be lost.</translation>
     <message>
         <source>Downloads</source>
         <translation>Downloads</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Rename</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>New volume name:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>The volume could not be renamed.</translation>
     </message>
 </context>
 <context>
@@ -10764,6 +10840,25 @@ Do you want to replace it?</translation>
     <message>
         <source>Refazer</source>
         <translation>Redo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>This volume cannot be renamed.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>The name is too long for this file system.</translation>
+    </message>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>The drive is no longer available.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>The Desktop is not available.</translation>
     </message>
 </context>
 </TS>

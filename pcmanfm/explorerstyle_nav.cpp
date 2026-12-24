@@ -7,6 +7,8 @@
 #include "explorercontextmenu.h"
 #include "explorercomputerpage.h"
 #include "explorernavmenu.h"
+#include "explorersafetext.h"
+#include "explorervolumeactions.h"
 #include "explorerfileprompts.h"
 #include "explorertransient.h"
 #include "explorerproperties.h"
@@ -23,6 +25,9 @@
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/fileinfo.h>
 #include <gio/gio.h>
+#include <QMessageBox>
+#include <QLineEdit>
+#include <QInputDialog>
 #include <QApplication>
 #include <QClipboard>
 #include <QContextMenuEvent>
@@ -678,7 +683,39 @@ private:
             else if(item->type() == Fm::PlacesModelItem::Mount) c.canEject = true;
         }
         if(c.kind == Kind::Trash) c.trashEmpty = trashIsEmpty(item);
+        if(c.kind == Kind::LocalDrive && item && item->type() == Fm::PlacesModelItem::Volume) {
+            const ExplorerVolume::Facts facts = volumeFacts(item);
+            c.volumeLabel = !facts.device.isEmpty();
+            c.canRename = ExplorerVolume::canRename(facts);
+            c.canFormat = ExplorerVolume::canFormat(facts);
+        }
         return c;
+    }
+
+    // The volume of a drive node as the This PC menus see it (text files only: no query of the mount point).
+    static ExplorerVolume::Facts volumeFacts(Fm::PlacesModelItem* item) {
+        if(!item || item->type() != Fm::PlacesModelItem::Volume) return {};
+        auto* vol = static_cast<Fm::PlacesModelVolumeItem*>(item);
+        QString device;
+        if(char* dev = g_volume_get_identifier(vol->volume(), G_VOLUME_IDENTIFIER_KIND_UNIX_DEVICE)) { device = QString::fromUtf8(dev); g_free(dev); }
+        return ExplorerVolume::probe(device, vol->isMounted() ? localPathOf(item->path()) : QString());
+    }
+    void renameVolume(const ExplorerVolume::Facts& facts) {
+        auto* box = new QInputDialog(window());
+        box->setObjectName(QStringLiteral("explorerNavRenameVolume"));
+        box->setAttribute(Qt::WA_DeleteOnClose);
+        box->setWindowTitle(QCoreApplication::translate("PCManFM::ExplorerNav", "Renomear"));
+        box->setLabelText(QCoreApplication::translate("PCManFM::ExplorerNav", "Novo nome do volume:"));
+        box->setTextValue(facts.label);
+        if(auto* edit = box->findChild<QLineEdit*>()) edit->setMaxLength(ExplorerVolume::labelLimit(facts.fsType));
+        connect(box, &QInputDialog::textValueSelected, this, [this, facts](const QString& text) {
+            if(text.trimmed() == facts.label) return;
+            ExplorerVolume::rename(facts, text.trimmed(), this, [this](bool ok, const QString& error) {
+                if(!ok && !error.isEmpty()) QMessageBox::warning(window(), QCoreApplication::translate("PCManFM::ExplorerNav", "Renomear"),
+                    QCoreApplication::translate("PCManFM::ExplorerNav", "Não foi possível renomear o volume.") + QLatin1Char('\n') + explorerSafeText(error));
+            });
+        });
+        box->open();
     }
 
     // Executes a command of the menu on the node it was opened for (the node may be gone by now: nothing happens then).
@@ -705,7 +742,9 @@ private:
         case Cmd::NewFolder: if(sp && path) Q_EMIT sp->createNewFolderRequested(path); break;
         case Cmd::Properties: if(const auto info = fileInfoOf(path)) showExplorerProperties(info, window()); break;
         case Cmd::Delete: if(path) QTimer::singleShot(0, this, [path, w = QPointer<QWidget>(window())] { ExplorerFilePrompts::trashFiles(Fm::FilePathList{path}, true, w); }); break;
-        case Cmd::Rename: if(const auto info = fileInfoOf(path)) QTimer::singleShot(0, this, [info, w = QPointer<QWidget>(window())] { Fm::renameFile(info, w); }); break;
+        case Cmd::Format: ExplorerVolume::openFormatTool(volumeFacts(item)); break;
+        case Cmd::Rename: if(ctx.kind == ExplorerNavMenu::Kind::LocalDrive) { renameVolume(volumeFacts(item)); break; }
+            if(const auto info = fileInfoOf(path)) QTimer::singleShot(0, this, [info, w = QPointer<QWidget>(window())] { Fm::renameFile(info, w); }); break;
         case Cmd::Mount: if(item && item->type() == Fm::PlacesModelItem::Volume) mountOp([v = static_cast<Fm::PlacesModelVolumeItem*>(item)->volume()](Fm::MountOperation* op) { op->mount(v); }, ExplorerNetErrors::Operation::Mount); break;
         case Cmd::Eject:
             if(item && item->type() == Fm::PlacesModelItem::Volume) {

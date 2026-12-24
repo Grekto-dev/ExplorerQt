@@ -303,6 +303,19 @@ private Q_SLOTS:
         QVERIFY(NM::entries(c).first().enabled && NM::entries(c).first().bold);
         for(const NM::Entry& e : NM::entries(c)) if(!e.isSeparator() && e.cmd != C::Expand) QVERIFY(!e.bold);
     }
+    // the drive rows that have a real action: Formatar (disk tool, not the system) and Renomear (volume label), as in This PC
+    void aDiskVolumeOffersFormatAndRenameLikeThisPC() {
+        NM::Context c = ctxOf(K::LocalDrive); c.native = true;
+        c.volumeLabel = true; c.canRename = true; c.canFormat = true;
+        QVERIFY(appTexts(c).contains(QStringLiteral("Formatar...")));
+        QVERIFY(appTexts(c).contains(QStringLiteral("Renomear")));
+        for(const NM::Entry& e : NM::entries(c)) if(e.cmd == C::Rename) QVERIFY(e.enabled);
+        c.canRename = false; c.canFormat = false;   // the system disk, a volume in fstab
+        QVERIFY(!appTexts(c).contains(QStringLiteral("Formatar...")));
+        bool greyed = false;
+        for(const NM::Entry& e : NM::entries(c)) if(e.cmd == C::Rename) greyed = !e.enabled;
+        QVERIFY(greyed);
+    }
     void anUnmountedVolumeKeepsItsMountRowAndOnlyThat() {
         NM::Context c = ctxOf(K::LocalDrive); c.unmounted = true; c.openable = false;
         QCOMPARE(appTexts(c), rowsOf("Expandir | Montar"));

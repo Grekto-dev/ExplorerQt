@@ -155,8 +155,16 @@ void relabelFolderMenu(Fm::FolderMenu* menu);
 void customizeModernFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts);
 void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, const Fm::FilePath& folder);
 
+// Rows of the menus the application builds itself (the drive menus of This PC) in the look of the Windows 11 list: the "Mostrar mais
+// opções" row (also Shift+F10; `open` gets the point the menu was opened at) and the style with the shortcut column (the rows carry their
+// text in the "explorerShortcut" property).
+QAction* addShowMoreRow(QMenu* menu, std::function<void(const QPoint& globalPos)> open);
+void useModernListStyle(QMenu* menu);
+
 // The menus of the This Computer page (a drive row, or the empty area); the standard actions are found by their object names.
-void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive);
+// `drives` = (name, URI) of each selected drive; empty = the menu of the empty area.
+void customizeComputerMenu(QMenu* menu, const QList<std::pair<QString, QString>>& drives, bool classic);
+void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive);   // one drive, the configured style
 
 // The submenus of the modern list (Send to, Compress to, View) make their rows when they are about to open. These run the pending ones by hand
 // (a test, or a caller that wants to read the rows) / count the ones still waiting.

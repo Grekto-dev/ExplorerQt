@@ -66,6 +66,9 @@ struct Context {
     bool removable = false;        // a removable drive that is not optical (unmeasured on Windows: the local-drive table plus Ejetar)
     bool canEject = false;
     bool canDisconnect = false;
+    bool volumeLabel = false;      // a disk volume with a block device: "Renomear" is in the menu ...
+    bool canRename = false;        // ... enabled when the label can be changed (ExplorerVolume::canRename)
+    bool canFormat = false;        // the system's disk tool can be opened on it (ExplorerVolume::canFormat)
     bool expandAllChecked = false;       // background menu marks
     bool expandToCurrentChecked = true;
 };

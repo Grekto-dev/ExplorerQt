@@ -17,6 +17,7 @@
 #include <QPointer>
 #include <QSet>
 #include <QIcon>
+#include <QLineEdit>
 #include <QString>
 #include <QStringList>
 #include <QTimer>
@@ -45,6 +46,7 @@ struct ExplorerDriveEntry {
     bool native = true;         // the root has a local path (pin to Quick access is possible)
     bool canEject = false;      // optical/removable media: "Ejetar"
     bool canDisconnect = false; // network mount: "Desconectar-se"
+    QString device;             // block device of the volume ("/dev/sdb1"); empty: none (network share)
     QString typeText() const;   // "Disco Local", "Unidade de CD", ... (Details mode)
     // A usable capacity: mounted, connected, a non-zero total and a known free space. THE condition for every space text / bar / row
     // (tiles, Content and Details modes, the details pane): a mounted entry with total 0 or free -1 must not read "0 bytes".
@@ -142,6 +144,7 @@ public:
     int queriesStarted(const QString& id) const;   // capacity queries started for an entry since the source was created (tests)
     struct Private;
 private:
+    void ejectDrive(const QString& id);
     Private* d;
 };
 
@@ -223,7 +226,14 @@ public:
     QString statusText() const;                     // "3 itens"
     QString selectionStatusText() const;            // "1 item selecionado"
     QString lastOpenError() const { return lastError_; }
-    QMenu* buildContextMenu(const QString& id);     // id empty = background menu; caller owns it
+    // The right-click menu (explorercomputermenu.cpp); id empty = background menu; caller owns it. An id that is part of a selection of
+    // several items builds the menu of the whole selection. `classic` = "Mostrar mais opções" / the classic-menus option; `shift` = the
+    // menu was asked for with Shift (adds "Abrir no Terminal").
+    QMenu* buildContextMenu(const QString& id);
+    QMenu* buildContextMenu(const QString& id, bool classic, bool shift = false);
+    // In-place rename of a volume label (F2 / Renomear); false when the volume cannot be renamed.
+    bool startRename(const QString& id);
+    QLineEdit* renameEditor() const { return editor_; }
     // Opens the entry (mounting through the source only now, on user action).
     void openEntry(const QString& id, OpenTarget target = OpenTarget::Here);
     // Test seam: do not exec() menus
@@ -234,6 +244,7 @@ public:
     std::function<bool(const QString& uri)> isPinned;
     std::function<void(const QString& uri)> togglePin;
     std::function<void(const QString& uri)> showProperties;   // native mounted entries only
+    std::function<void(const QString& uri)> openTerminal;              // unset = no "Abrir no Terminal"
 
     HitKind hit(const QPoint& viewportPos, QString* id, int* group) const;
     // The selection rectangle being dragged, in viewport coordinates (it may reach outside the viewport); null when there is none.
@@ -270,9 +281,10 @@ protected:
     void focusInEvent(QFocusEvent* event) override;
     void focusOutEvent(QFocusEvent* event) override;
     bool viewportEvent(QEvent* event) override;
+    bool event(QEvent* event) override;
     void changeEvent(QEvent* event) override;
     void hideEvent(QHideEvent* event) override;
-    bool event(QEvent* event) override;
+    bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:
     struct Item {
@@ -332,7 +344,18 @@ private:
     void moveCurrent(int dx, int dy);
     void select(int itemIndex, Qt::KeyboardModifiers mods);
     void notifyStatus();
-    void showMenuFor(int itemIndex, const QPoint& globalPos);
+    void showMenuFor(int itemIndex, const QPoint& globalPos, bool shift = false);
+    void showMenu(const QString& id, const QPoint& globalPos, bool classic, bool shift = false);
+    QMenu* buildItemMenu(const QList<ExplorerDriveEntry>& targets, const QString& clicked, bool classic, bool shift);
+    QMenu* buildBackgroundMenu(bool classic);
+    QList<ExplorerDriveEntry> menuTargets(const QString& id) const;
+    int indexOfEntry(const QString& id) const;   // into entries_, shown entries only; -1 = gone
+    void copyDrives(const QStringList& uris);
+    void createShortcuts(const QStringList& ids);
+    void formatEntry(const QString& id);
+    void propertiesOf(const QString& id);
+    void finishRename(bool commit);
+    void placeRenameEditor();
     QFont textFont() const;
     QFont headerFont() const;
     void paintTile(QPainter& p, const Item& it, const QRect& r, const Tokens& t);
@@ -375,6 +398,8 @@ private:
     std::function<void(QMenu*, const QPoint&)> menuExec_;
     QSet<QString> opening_;        // ids with a mount in flight (a second double click does nothing)
     bool active_ = true;
+    QPointer<QLineEdit> editor_;   // in-place rename
+    QString editingId_, editingLabel_;
     quint64 openGeneration_ = 0;   // bumped when the page is left: a mount finishing later must not navigate nor complain
 };
 

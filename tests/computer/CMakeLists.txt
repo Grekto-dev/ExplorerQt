@@ -22,3 +22,16 @@ endforeach()
 add_executable(computer_shot computer_shot.cpp)
 target_include_directories(computer_shot PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(computer_shot PRIVATE pcmanfm-core)
+
+# Right-click menus of This PC per kind of item and their actions, against stand-ins only (fake source, fake /etc + /sys, fake disk tool,
+# fake UDisks2 on the private session bus).
+add_executable(tst_volumemenu tst_volumemenu.cpp)
+target_compile_options(tst_volumemenu PRIVATE -fexceptions)
+target_include_directories(tst_volumemenu PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_link_libraries(tst_volumemenu PRIVATE pcmanfm-core Qt6::Test Qt6::DBus)
+if(EXPLORER_TEST_HOOKS)
+    add_test(NAME explorer-volumemenu COMMAND tst_volumemenu)
+    set_tests_properties(explorer-volumemenu PROPERTIES TIMEOUT 120 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=1;${_computer_env}")
+else()
+    set_target_properties(tst_volumemenu PROPERTIES EXCLUDE_FROM_ALL ON)
+endif()

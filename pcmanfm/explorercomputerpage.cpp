@@ -146,6 +146,8 @@ ExplorerComputerPage::ExplorerComputerPage(ExplorerComputerSource* source, QWidg
     typeAheadTimer_.setInterval(1000);
     connect(&typeAheadTimer_, &QTimer::timeout, this, [this] { typeAhead_.clear(); });
     connect(verticalScrollBar(), &QScrollBar::valueChanged, viewport(), qOverload<>(&QWidget::update));
+    connect(verticalScrollBar(), &QScrollBar::valueChanged, this, [this] { placeRenameEditor(); });
+    connect(horizontalScrollBar(), &QScrollBar::valueChanged, this, [this] { placeRenameEditor(); });
     connect(horizontalScrollBar(), &QScrollBar::valueChanged, viewport(), qOverload<>(&QWidget::update));
     for(QScrollBar* bar : {verticalScrollBar(), horizontalScrollBar()})   // the band follows a scroll (wheel or auto-scroll) under a still pointer
         connect(bar, &QScrollBar::valueChanged, this, [this] { if(band_.active) updateBandSelection(); });
@@ -165,7 +167,9 @@ ExplorerComputerPage::ExplorerComputerPage(ExplorerComputerSource* source, QWidg
     reload();
 }
 
-ExplorerComputerPage::~ExplorerComputerPage() = default;
+ExplorerComputerPage::~ExplorerComputerPage() {
+    if(editor_) editor_->removeEventFilter(this);   // the editor dies with the viewport: its focus-out must not rename
+}
 
 QFont ExplorerComputerPage::textFont() const {
     QFont f = font();
@@ -334,6 +338,7 @@ void ExplorerComputerPage::rebuild() {
     horizontalScrollBar()->setRange(0, std::max(0, contentWidth_ - width));
     horizontalScrollBar()->setPageStep(width);
     horizontalScrollBar()->setSingleStep(kPitchX / 2);
+    placeRenameEditor();
     if(band_.active) updateBandSelection();   // the items moved under the rectangle (resize, volume added / removed)
     viewport()->update();
 }
@@ -882,12 +887,28 @@ void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
         return;
     }
     case Qt::Key_Return: case Qt::Key_Enter: {
-        if(event->modifiers() & Qt::AltModifier) break;   // Alt+Enter: no Properties for drives (omitted, see docs)
+        if(event->modifiers() & Qt::AltModifier) {   // Alt+Enter: Properties
+            // like the menu: a selection of several items has no Properties
+            if(!currentId_.isEmpty() && menuTargets(currentId_).size() == 1) propertiesOf(currentId_);
+            return;
+        }
         if(!currentId_.isEmpty()) openEntry(currentId_, (mods & Qt::ControlModifier) ? OpenTarget::NewTab : OpenTarget::Here);
         return;
     }
     case Qt::Key_Space:
         if((mods & Qt::ControlModifier) && !currentId_.isEmpty()) { select(indexOfId(entries_, visible_, currentId_), Qt::ControlModifier); return; }
+        break;
+    case Qt::Key_F2:
+        if(!currentId_.isEmpty()) startRename(currentId_);
+        return;
+    case Qt::Key_C:
+        if(mods & Qt::ControlModifier) {
+            QStringList uris;
+            // never the root of the running system (see the menu's "Copiar")
+            for(const ExplorerDriveEntry& e : selectedEntries()) if(!e.system && e.mounted && e.native && !e.uri.isEmpty()) uris << e.uri;
+            copyDrives(uris);
+            return;
+        }
         break;
     case Qt::Key_A:
         if(mods & Qt::ControlModifier) { selectAll(); return; }
@@ -1015,11 +1036,18 @@ void ExplorerComputerPage::hideEvent(QHideEvent* event) {
     QAbstractScrollArea::hideEvent(event);
 }
 
+// The window binds Esc (clear the search), F2, Ctrl+C and Alt+Enter to its own actions (the file list has no rows here): on This PC
+// F2, Ctrl+C and Alt+Enter are the page's, and so is Esc while the rectangle is being dragged.
 bool ExplorerComputerPage::event(QEvent* event) {
-    // the window has its own Esc shortcut (clear the search): while dragging, Esc belongs to the rectangle
-    if(event->type() == QEvent::ShortcutOverride && band_.active && static_cast<QKeyEvent*>(event)->key() == Qt::Key_Escape) {
-        event->accept();
-        return true;
+    if(event->type() == QEvent::ShortcutOverride) {
+        const auto* key = static_cast<QKeyEvent*>(event);
+        const Qt::KeyboardModifiers mods = key->modifiers() & ~Qt::KeypadModifier;
+        if((band_.active && key->key() == Qt::Key_Escape) || (key->key() == Qt::Key_F2 && mods == Qt::NoModifier)
+           || (key->key() == Qt::Key_C && mods == Qt::ControlModifier)
+           || ((key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) && mods == Qt::AltModifier)) {
+            event->accept();
+            return true;
+        }
     }
     return QAbstractScrollArea::event(event);
 }
@@ -1174,7 +1202,7 @@ void ExplorerComputerPage::contextMenuEvent(QContextMenuEvent* event) {
     int group = -1;
     const HitKind kind = hit(event->pos(), &id, &group);
     const int i = kind == HitKind::Tile ? indexOfId(entries_, visible_, id) : -1;
-    showMenuFor(i, event->globalPos());
+    showMenuFor(i, event->globalPos(), event->reason() == QContextMenuEvent::Mouse && (event->modifiers() & Qt::ShiftModifier));
     event->accept();
 }
 
@@ -1189,6 +1217,7 @@ void ExplorerComputerPage::setActive(bool active) {
     if(active == active_) return;
     active_ = active;
     if(!active) {
+        finishRename(false);
         ++openGeneration_;   // a mount that ends from now on belongs to a page nobody is looking at: it must not navigate nor complain
         viewport()->unsetCursor();
         endBand();
@@ -1224,140 +1253,6 @@ void ExplorerComputerPage::openEntry(const QString& id, OpenTarget target) {
         }
         Q_EMIT self->openRequested(uri, int(target));
     });
-}
-
-// Entries of the Windows menus that this page cannot do on Linux are not shown; documented in docs/fidelity/this-computer-page.md.
-QMenu* ExplorerComputerPage::buildContextMenu(const QString& id) {
-    auto* menu = new QMenu(this);
-    menu->setObjectName(QStringLiteral("explorerComputerMenu"));
-    const int vi = id.isEmpty() ? -1 : indexOfId(entries_, visible_, id);
-    ExplorerDriveEntry driveEntry;   // the entry the menu is for (customisation context)
-    bool isDrive = false;
-    if(vi >= 0) {
-        const ExplorerDriveEntry e = entries_.at(visible_.at(vi));
-        driveEntry = e;
-        isDrive = true;
-        QAction* open = menu->addAction(tr("&Abrir"));
-        QFont bold = open->font();
-        bold.setBold(true);
-        open->setFont(bold);
-        open->setObjectName(QStringLiteral("explorerComputerOpen"));
-        connect(open, &QAction::triggered, this, [this, id] { openEntry(id, OpenTarget::Here); });
-        QAction* tab = menu->addAction(tr("Abrir em nova &guia"));
-        tab->setObjectName(QStringLiteral("explorerComputerNewTab"));
-        connect(tab, &QAction::triggered, this, [this, id] { openEntry(id, OpenTarget::NewTab); });
-        QAction* win = menu->addAction(tr("Abrir em nova jan&ela"));
-        win->setObjectName(QStringLiteral("explorerComputerNewWindow"));
-        connect(win, &QAction::triggered, this, [this, id] { openEntry(id, OpenTarget::NewWindow); });
-        if(e.mounted && e.native && !e.uri.isEmpty() && togglePin) {
-            const bool pinned = isPinned && isPinned(e.uri);
-            QAction* pin = menu->addAction(pinned ? tr("&Desafixar do Acesso rápido") : tr("Fixar no &Acesso rápido"));
-            pin->setObjectName(QStringLiteral("explorerComputerPin"));
-            const QString uri = e.uri;
-            connect(pin, &QAction::triggered, this, [this, uri] { if(togglePin) togglePin(uri); });
-        }
-        if(e.canEject || e.canDisconnect) {
-            menu->addSeparator();
-            QAction* eject = menu->addAction(e.canDisconnect ? tr("&Desconectar-se") : tr("&Ejetar"));
-            eject->setObjectName(QStringLiteral("explorerComputerEject"));
-            connect(eject, &QAction::triggered, this, [this, id] { if(source_) source_->eject(id); });
-        }
-        if(e.mounted && e.native && !e.uri.isEmpty() && showProperties) {
-            menu->addSeparator();
-            QAction* props = menu->addAction(tr("Pro&priedades"));
-            props->setObjectName(QStringLiteral("explorerComputerProperties"));
-            const QString uri = e.uri;
-            connect(props, &QAction::triggered, this, [this, uri] { if(showProperties) showProperties(uri); });
-        }
-    } else {
-        QMenu* view = menu->addMenu(tr("E&xibir"));
-        view->setObjectName(QStringLiteral("explorerComputerView"));
-        if(fillViewMenu) fillViewMenu(view);
-        else {
-            auto* group = new QActionGroup(view);
-            static const struct { const char* id; const char* label; } rows[] = {
-                {"xl", QT_TR_NOOP("Ícones extra grandes")}, {"l", QT_TR_NOOP("Ícones grandes")}, {"m", QT_TR_NOOP("Ícones médios")}, {"s", QT_TR_NOOP("Ícones pequenos")},
-                {"list", QT_TR_NOOP("Lista")}, {"details", QT_TR_NOOP("Detalhes")}, {"tiles", QT_TR_NOOP("Blocos")}, {"content", QT_TR_NOOP("Conteúdo")}};
-            for(const auto& r : rows) {
-                QAction* a = view->addAction(tr(r.label));
-                a->setCheckable(true);
-                a->setActionGroup(group);
-                a->setChecked(QByteArray(r.id) == currentModeId());
-                const QByteArray mid = r.id;
-                connect(a, &QAction::triggered, this, [this, mid] { setModeId(mid); });
-            }
-        }
-        QMenu* sort = menu->addMenu(tr("&Classificar por"));
-        sort->setObjectName(QStringLiteral("explorerComputerSort"));
-        {
-            auto* keys = new QActionGroup(sort);
-            const struct { Sort s; const char* label; } rows[] = {{Sort::Name, QT_TR_NOOP("Nome")}, {Sort::Type, QT_TR_NOOP("Tipo")}, {Sort::TotalSize, QT_TR_NOOP("Tamanho Total")}, {Sort::FreeSpace, QT_TR_NOOP("Espaço livre")}};
-            for(const auto& r : rows) {
-                QAction* a = sort->addAction(tr(r.label));
-                a->setCheckable(true);
-                a->setActionGroup(keys);
-                a->setChecked(sort_ == r.s);
-                const Sort s = r.s;
-                connect(a, &QAction::triggered, this, [this, s] { setSort(s, order_); });
-            }
-            sort->addSeparator();
-            auto* dirs = new QActionGroup(sort);
-            QAction* asc = sort->addAction(tr("Crescente"));   // wording NOT measured (the submenu was not captured)
-            QAction* desc = sort->addAction(tr("Decrescente"));
-            for(QAction* a : {asc, desc}) { a->setCheckable(true); a->setActionGroup(dirs); }
-            asc->setChecked(order_ == Qt::AscendingOrder);
-            desc->setChecked(order_ == Qt::DescendingOrder);
-            connect(asc, &QAction::triggered, this, [this] { setSort(sort_, Qt::AscendingOrder); });
-            connect(desc, &QAction::triggered, this, [this] { setSort(sort_, Qt::DescendingOrder); });
-        }
-        QMenu* group = menu->addMenu(tr("&Agrupar por"));
-        group->setObjectName(QStringLiteral("explorerComputerGroup"));
-        {
-            auto* g = new QActionGroup(group);
-            QAction* type = group->addAction(tr("Tipo"));
-            QAction* none = group->addAction(tr("(Nenhum)"));   // wording NOT measured
-            for(QAction* a : {type, none}) { a->setCheckable(true); a->setActionGroup(g); }
-            type->setChecked(grouped_);
-            none->setChecked(!grouped_);
-            connect(type, &QAction::triggered, this, [this] { setGrouped(true); });
-            connect(none, &QAction::triggered, this, [this] { setGrouped(false); });
-        }
-        QAction* refreshAction = menu->addAction(tr("Atuali&zar"));
-        refreshAction->setObjectName(QStringLiteral("explorerComputerRefresh"));
-        connect(refreshAction, &QAction::triggered, this, [this] { refresh(); });
-        menu->addSeparator();
-        QAction* paste = menu->addAction(tr("C&olar"));
-        paste->setObjectName(QStringLiteral("explorerComputerPaste"));
-        paste->setEnabled(false);   // measured: disabled
-        menu->addSeparator();
-        QAction* net = menu->addAction(tr("Adicionar u&m local de rede"));
-        net->setObjectName(QStringLiteral("explorerComputerAddNetwork"));
-        connect(net, &QAction::triggered, this, [this] { if(addNetworkLocation) addNetworkLocation(); });
-    }
-    // User customisation (docs/fidelity/context-menu-customization.md): order + custom entries; the standard entries stay.
-    ExplorerContextMenu::customizeComputerMenu(menu, isDrive ? driveEntry.name : QString(), isDrive ? driveEntry.uri : QString(), isDrive);
-    ExplorerNavMenu::uniqueAccessKeys(menu);   // "Abrir em nova jan&ela"/"&Ejetar", "&Abrir"/"Fixar no &Acesso rápido"...: one key per row
-    if(ExplorerContextMenu::classicEnabled()) ExplorerContextMenu::applyClassicStyle(menu);
-    else if(isDrive && driveEntry.mounted && driveEntry.native && !driveEntry.uri.isEmpty()) {
-        // The modern drive menu has an icon row (measured: Copiar + Renomear). A volume cannot be renamed from here (no filesystem-label operation
-        // without privileges), so only Copiar exists: it puts the drive's folder on the clipboard, as copying a folder does.
-        // "Copiar" already exists in the QObject context of every catalogue (the icon row of the file menu uses it): no new string
-        const QString label = QCoreApplication::translate("QObject", "Copiar");
-        auto* copy = new QAction(label, menu);
-        const QByteArray uri = driveEntry.uri.toUtf8();
-        connect(copy, &QAction::triggered, copy, [uri] { Fm::copyFilesToClipboard(Fm::FilePathList{Fm::FilePath::fromUri(uri.constData())}); });
-        explorerInstallMenuIconRow(menu, {ExplorerMenuRowButton{copy, QStringLiteral("menuCopy"), QStringLiteral("copy"), label, label + QStringLiteral(" (") + QKeySequence(QKeySequence::Copy).toString(QKeySequence::NativeText) + QLatin1Char(')'), true}});
-    }
-    else ExplorerAnimation::styleContextMenu(menu);
-    return menu;
-}
-
-void ExplorerComputerPage::showMenuFor(int itemIndex, const QPoint& globalPos) {
-    const QString id = itemIndex >= 0 ? entries_.at(items_.at(itemIndex).entry).id : QString();
-    QMenu* menu = buildContextMenu(id);
-    menu->setAttribute(Qt::WA_DeleteOnClose, true);
-    if(menuExec_) { menuExec_(menu, globalPos); }
-    else menu->popup(globalPos);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

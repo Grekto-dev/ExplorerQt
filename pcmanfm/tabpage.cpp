@@ -1825,6 +1825,9 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
                 showExplorerProperties(info, window());
             }
         };
+        if(auto* app = qobject_cast<Application*>(QCoreApplication::instance()); app && !app->settings().terminal().isEmpty()) {
+            computerPage_->openTerminal = [app](const QString& uri) { app->openFolderInTerminal(Fm::FilePath::fromUri(uri.toUtf8().constData())); };
+        }
         computerPage_->togglePin = [](const QString& uri) {
             const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
             auto bookmarks = Fm::Bookmarks::globalInstance();

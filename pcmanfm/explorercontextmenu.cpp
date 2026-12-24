@@ -1045,6 +1045,16 @@ QString modernChevronImage(const QColor& ink) {
 
 QString modernBulletImage(const QColor& ink) { return bulletImage(ink); }
 
+void useModernListStyle(QMenu* menu) { useModernStyle(menu); }
+
+QAction* addShowMoreRow(QMenu* menu, std::function<void(const QPoint&)> open) {
+    ModernListHooks hooks;
+    hooks.showMore = std::move(open);
+    QAction* more = showMoreRow(menu, hooks);
+    if(more) { menu->addSeparator(); menu->addAction(more); }
+    return more;
+}
+
 void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks* modern);
 
 void styleModernFileList(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks& hooks) {
@@ -1382,39 +1392,6 @@ void relabelFolderMenu(Fm::FolderMenu* menu) {
     }
 }
 
-void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive) {
-    if(!menu || menu->property("explorerCustomized").toBool()) return;
-    menu->setProperty("explorerCustomized", true);
-    static const QHash<QString, QString> names = {
-        {QStringLiteral("explorerComputerOpen"), QStringLiteral("open")}, {QStringLiteral("explorerComputerNewTab"), QStringLiteral("openNewTab")},
-        {QStringLiteral("explorerComputerNewWindow"), QStringLiteral("openNewWindow")}, {QStringLiteral("explorerComputerPin"), QStringLiteral("pin")},
-        {QStringLiteral("explorerComputerEject"), QStringLiteral("eject")}, {QStringLiteral("explorerComputerProperties"), QStringLiteral("properties")},
-        {QStringLiteral("explorerComputerView"), QStringLiteral("view")}, {QStringLiteral("explorerComputerSort"), QStringLiteral("sort")},
-        {QStringLiteral("explorerComputerGroup"), QStringLiteral("group")}, {QStringLiteral("explorerComputerRefresh"), QStringLiteral("refresh")},
-        {QStringLiteral("explorerComputerPaste"), QStringLiteral("paste")}, {QStringLiteral("explorerComputerAddNetwork"), QStringLiteral("addNetwork")}};
-    QHash<QString, QAction*> actions;
-    for(QAction* a : menu->actions()) {
-        const QString key = a->menu() ? a->menu()->objectName() : a->objectName();
-        if(names.contains(key)) actions.insert(names.value(key), a);
-    }
-    EMC::Item it;
-    it.name = driveName;
-    it.type = drive ? EMC::TargetType::Drive : EMC::TargetType::Background;
-    if(drive) {
-        it.url = driveUri;
-        it.path = driveUri.startsWith(QLatin1String("file:")) ? QUrl(driveUri).toLocalFile() : QString();
-        it.mimes << QStringLiteral("inode/directory");
-    } else {
-        it.name = QObject::tr("Este Computador");
-        it.url = QStringLiteral("computer:///");
-    }
-    EMC::Context ctx;
-    ctx.surface = drive ? EMC::Surface::Item : EMC::Surface::Background;
-    ctx.items.push_back(it);
-    ctx.folder = it.path;
-    customizeMenu(menu, actions, ctx, classicEnabled());
-}
-
 namespace {
 // A configured order or a custom entry may land after the bridge: "Mostrar mais opções" is always the last row, in a group of its own.
 void keepShowMoreLast(QMenu* menu) {
@@ -1459,6 +1436,53 @@ template<class Run> void withForeignRowsKept(QMenu* menu, const QHash<QString, Q
     }
 }
 }  // namespace
+
+void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive) {
+    QList<std::pair<QString, QString>> drives;
+    if(drive) drives.append({driveName, driveUri});
+    customizeComputerMenu(menu, drives, classicEnabled());
+}
+
+void customizeComputerMenu(QMenu* menu, const QList<std::pair<QString, QString>>& drives, bool classic) {
+    if(!menu || menu->property("explorerCustomized").toBool()) return;
+    menu->setProperty("explorerCustomized", true);
+    static const QHash<QString, QString> names = {
+        {QStringLiteral("explorerComputerOpen"), QStringLiteral("open")}, {QStringLiteral("explorerComputerNewTab"), QStringLiteral("openNewTab")},
+        {QStringLiteral("explorerComputerNewWindow"), QStringLiteral("openNewWindow")}, {QStringLiteral("explorerComputerPin"), QStringLiteral("pin")},
+        {QStringLiteral("explorerComputerEject"), QStringLiteral("eject")}, {QStringLiteral("explorerComputerProperties"), QStringLiteral("properties")},
+        {QStringLiteral("explorerComputerTerminal"), QStringLiteral("terminal")}, {QStringLiteral("explorerComputerCopy"), QStringLiteral("copy")},
+        {QStringLiteral("explorerComputerShortcut"), QStringLiteral("shortcut")}, {QStringLiteral("explorerComputerRename"), QStringLiteral("rename")},
+        {QStringLiteral("explorerComputerView"), QStringLiteral("view")}, {QStringLiteral("explorerComputerSort"), QStringLiteral("sort")},
+        {QStringLiteral("explorerComputerGroup"), QStringLiteral("group")}, {QStringLiteral("explorerComputerRefresh"), QStringLiteral("refresh")},
+        {QStringLiteral("explorerComputerPaste"), QStringLiteral("paste")}, {QStringLiteral("explorerComputerAddNetwork"), QStringLiteral("addNetwork")}};
+    QHash<QString, QAction*> actions;
+    for(QAction* a : menu->actions()) {
+        const QString key = a->menu() ? a->menu()->objectName() : a->objectName();
+        if(names.contains(key)) actions.insert(names.value(key), a);
+    }
+    EMC::Context ctx;
+    ctx.surface = drives.isEmpty() ? EMC::Surface::Background : EMC::Surface::Item;
+    for(const auto& [name, uri] : drives) {
+        EMC::Item it;
+        it.type = EMC::TargetType::Drive;
+        it.name = name;
+        it.url = uri;
+        it.path = uri.startsWith(QLatin1String("file:")) ? QUrl(uri).toLocalFile() : QString();
+        it.mimes << QStringLiteral("inode/directory");
+        ctx.items.push_back(it);
+    }
+    if(drives.isEmpty()) {
+        EMC::Item it;
+        it.type = EMC::TargetType::Background;
+        it.name = QObject::tr("Este Computador");
+        it.url = QStringLiteral("computer:///");
+        ctx.items.push_back(it);
+    }
+    ctx.folder = ctx.items.first().path;
+    // the rows the engine does not know ("Formatar", "Mostrar mais opções") stay beside the standard entry they followed
+    withForeignRowsKept(menu, actions, ctx.surface, [&] { customizeMenu(menu, actions, ctx, classic); });
+    keepShowMoreLast(menu);
+}
 
 void customizeModernFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts) {
     if(!menu || menu->property("explorerCustomized").toBool()) return;

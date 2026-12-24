@@ -188,6 +188,8 @@ struct ExplorerGioComputerSource::Private {
             e.system = true;
             e.mounted = true;
             e.uri = QStringLiteral("file:///");
+            const auto rootMount = mounts.constFind(QByteArrayLiteral("/"));
+            if(rootMount != mounts.cend() && rootMount->source.startsWith("/dev/")) e.device = QString::fromUtf8(rootMount->source);
             list << e;
         }
         QSet<QString> seenMounts;
@@ -209,6 +211,7 @@ struct ExplorerGioComputerSource::Private {
                 g_object_unref(d);
             }
             e.canEject = g_volume_can_eject(v);
+            if(char* dev = g_volume_get_identifier(v, G_VOLUME_IDENTIFIER_KIND_UNIX_DEVICE)) { e.device = fromC(dev); g_free(dev); }
             GMount* mount = g_volume_get_mount(v);
             // A removable drive (USB disk, card) may answer can_eject = false and still be \"Ejetar\" on Windows: GIO only says can_unmount (a USB HDD in
             // an enclosure without power-off reports can_eject = can_stop = 0 with is_removable = 1). Ejecting such a drive is unmounting it (flush, then
@@ -246,6 +249,8 @@ struct ExplorerGioComputerSource::Private {
             g_free(dn);
             e.name = QCoreApplication::translate("ExplorerComputer", "Unidade de CD");
             e.kind = ExplorerDriveEntry::Optical;
+            if(char* dev = g_drive_get_identifier(d, G_DRIVE_IDENTIFIER_KIND_UNIX_DEVICE)) { e.device = fromC(dev); g_free(dev); }
+            e.canEject = g_drive_can_eject(d);
             list << e;
         }
         g_list_free_full(drives, g_object_unref);
@@ -369,6 +374,11 @@ void ExplorerGioComputerSource::eject(const QString& id) {
     connect(op, &Fm::MountOperation::finished, this, [self, id, name = nameOfEntry(id)](GError* error) {
         if(error && self) self->reportFailure(error->domain, error->code, QString::fromUtf8(error->message), ExplorerNetErrors::Operation::Eject, name, [self, id] { if(self) self->eject(id); });
     });
+    if(!vol && id.startsWith(QLatin1String("drv:"))) {   // an optical drive without a disc: only the tray
+        ejectDrive(id);
+        delete op;
+        return;
+    }
     if(vol) {
         GMount* m = g_volume_get_mount(vol);
         bool network = false;
@@ -388,6 +398,29 @@ void ExplorerGioComputerSource::eject(const QString& id) {
     }
     g_list_free_full(mountList, g_object_unref);
     delete op;
+}
+
+void ExplorerGioComputerSource::ejectDrive(const QString& id) {
+    struct Request { QPointer<ExplorerGioComputerSource> source; QString id, name; };
+    GList* drives = g_volume_monitor_get_connected_drives(d->monitor);
+    for(GList* l = drives; l; l = l->next) {
+        GDrive* drive = G_DRIVE(l->data);
+        char* dn = g_drive_get_name(drive);
+        const bool wanted = QStringLiteral("drv:") + fromC(dn) == id && g_drive_can_eject(drive);
+        g_free(dn);
+        if(!wanted) continue;
+        g_drive_eject_with_operation(drive, G_MOUNT_UNMOUNT_NONE, nullptr, d->cancel, [](GObject* object, GAsyncResult* result, gpointer user) {
+            std::unique_ptr<Request> request(static_cast<Request*>(user));
+            GError* error = nullptr;
+            if(!g_drive_eject_with_operation_finish(G_DRIVE(object), result, &error) && error) {
+                if(request->source && !g_error_matches(error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+                    request->source->reportFailure(error->domain, error->code, QString::fromUtf8(error->message), ExplorerNetErrors::Operation::Eject, request->name, {});
+                g_error_free(error);
+            }
+        }, new Request{this, id, nameOfEntry(id)});
+        break;
+    }
+    g_list_free_full(drives, g_object_unref);
 }
 
 QString ExplorerGioComputerSource::nameOfEntry(const QString& id) const {

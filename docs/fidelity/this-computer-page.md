@@ -59,15 +59,56 @@ View menu: the six existing rows + "Blocos" (Tiles) and "Conteúdo" (Content), w
 | Tiles | (default mode, above) | same |
 | Content | rows 49 px, pitch 48, icon 32, name 15 px, bar 588×13 (fill 492 px = 84%), file system and space in a column at +687 | same |
 
-## Menus (scenes `pcbg`, `pc-c`, `pc-cd`, `pc-net`)
+## Menus: one layout per kind of item
 
-Texts and order as in Windows; the style is the app's (`ExplorerContextMenu::applyClassicStyle` when the classic menu is enabled in the options, otherwise `ExplorerAnimation::styleMenu`).
+Measured on Windows 11 (build 26100, pt-BR, dark, 96 dpi), modern menu and "Show more options", for the system disk, a fixed data disk, a
+removable drive (without a file system), a CD with and without a disc, a mapped network drive (connected and not), a network location and a
+selection of two disks. Implementation: `pcmanfm/explorercomputermenu.cpp`; actions: `pcmanfm/explorervolumeactions.cpp`.
 
-* **Background**: Exibir ▸ (View; the eight rows of Visualizar), Classificar por ▸ (Sort by), Agrupar por ▸ (Group by), Atualizar (Refresh) | Colar (Paste; disabled, as in Windows) | Adicionar um local de rede (Add a network location; opens the existing "Conectar ao servidor" (Connect to server) dialog).
-* **Tile**: **Abrir** (Open; bold), Abrir em nova guia (Open in new tab), Abrir em nova janela (Open in new window), Fixar no Acesso rápido / Desafixar (Pin to / Unpin from Quick access; only a mounted drive with a local path), Ejetar (Eject; CD/removable) or Desconectar-se (Disconnect; network) | Propriedades (Properties; only a mounted local drive: opens the existing `showExplorerProperties` dialog on the root).
-* **Omitted (the app cannot do them on Linux)**: Ligar BitLocker (Turn on BitLocker), Verificar com o Microsoft Defender (Scan with Microsoft Defender), Conceder acesso a ▸ (Give access to), Restaurar versões anteriores (Restore previous versions), Fixar em Iniciar (Pin to Start), Formatar… (Format…), Copiar (Copy; the drive is not a copyable file), Criar atalho (Create shortcut), Renomear (Rename; renaming a label requires udisks/privilege), background Propriedades (system properties). "Fixar no Acesso rápido" does not appear for an unmounted/network drive (there is no path to pin).
+**Modern menu**: icon row (Copy, Rename), then the list, a separator and "Mostrar mais opções" (Show more options).
+
+| Item | Icon row | List |
+|---|---|---|
+| System disk | Copy (greyed), Rename (greyed) | Open, Open in new tab, Open in new window, Pin to Quick access, Properties |
+| Data disk | Copy, Rename | Open, new tab, new window, Format…, (Eject), Pin, Properties |
+| Removable | Copy, Rename | Open, new tab, new window, Format…, Eject, Pin, Properties |
+| CD with a disc | Copy | Open, new tab, new window, Eject, Pin, Properties |
+| CD without a disc | — | Eject |
+| Network share | Copy | Open, new tab, new window, Disconnect, Pin, Properties |
+| Several items | none | Open, Open in new window, Pin |
+
+**Classic menu** ("Show more options", or the classic-menus option):
+Open, new tab, new window, Pin | Format…, Eject / Disconnect | Copy | Create shortcut, Rename | Properties.
+Several items: Open, new window, Pin | Create shortcut. **Shift + right click** opens the classic menu directly and adds "Abrir no Terminal"
+(Open in Terminal) after Pin, where Windows has "Open PowerShell window here".
+
+What the rows do:
+
+* **Copy**: the mounted root goes to the clipboard as a file URL. Never the root of the running system (pasting it would copy the whole file
+  system): the button is shown greyed and Ctrl+C ignores it.
+* **Rename** (also F2, edited in place on the tile): sets the volume label with UDisks2 `Filesystem.SetLabel` over D-Bus, asynchronously;
+  polkit decides. Greyed for the system disk, volumes named in `/etc/fstab`, unknown file systems, and file systems that are only relabelled
+  unmounted (FAT, exFAT, NTFS, XFS, …) while mounted.
+* **Format…**: opens `gnome-disks --block-device DEV --format-device`, only when it is installed; never for the system disk or an fstab
+  volume. This program formats nothing.
+* **Create shortcut**: a `Type=Link` desktop entry on the Desktop; an existing file is never replaced.
+* **Properties** (also Alt+Enter, one item): the file properties of the mounted root; a small read-only box (name, type, file system, device,
+  capacity) for an unmounted volume. A network share that is not a local path has none.
+* The user's `context-menu.json` applies to these menus, with every selected drive in the context.
+
+**Left out** (Windows-only, or no Linux equivalent): Turn on BitLocker, Scan with Microsoft Defender, Give access to, Restore previous
+versions, Include in library, Pin to Start, Open AutoPlay, Open as portable device, Open in new process, Cut of a removable drive (a mount
+point cannot be moved), Rename of a mapped network drive, the menu of a Windows "network location" (this page lists mounted shares, not
+folder shortcuts), and the empty CD drive's Open/Copy/Pin/Properties (there is no path until a disc is in).
+
+Not measured: a removable drive with a file system (only one without it was available), a selection mixing other kinds than two disks, and
+the empty area's submenu wording (below).
+
+* **Empty area**: unchanged — View, Sort by, Group by, Refresh, Paste (disabled), Add a network location.
 * Mouse: click selects, Ctrl/Shift extend, click on an empty area clears the selection (focus stays; with Ctrl or Shift it is kept), dragging draws the selection rectangle (below), double click/Enter opens, middle button and Ctrl+Enter open in a new tab, the mouse Back/Forward buttons navigate, right button inside the selection keeps it.
-* Keyboard: arrows (also between groups), Home/End, PgUp/PgDn, Ctrl+A, Ctrl+Space, Esc, Enter, Menu/Shift+F10, typing (type-ahead). F2 (rename) and Del **do not apply** (renaming/deleting a drive is not done here).
+* Keyboard: arrows (also between groups), Home/End, PgUp/PgDn, Ctrl+A, Ctrl+C, Ctrl+Space, F2, Alt+Enter, Esc, Enter, Menu/Shift+F10,
+  typing (type-ahead). Del does not apply.
+* The navigation pane's drive menu (its own measured table) now offers Format… and Rename for disk volumes under the same rules.
 
 ## Selection rectangle (drag to select)
 
