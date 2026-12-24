@@ -1893,6 +1893,10 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <source>Reiniciar depois</source>
         <translation>Taaskäivita hiljem</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Teegid</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4614,6 +4618,70 @@ Kas soovite selle kausta ikkagi ühendada</translation>
         <source>Espaço livre</source>
         <translation>Vaba ruum</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Atribuudid</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Nimeta &amp;ümber</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ava &amp;terminalis</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Mahutavus:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Loo &amp;otsetee</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Seade:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Olek:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Vorminda…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nimi:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Kettatööriista ei saanud avada.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Otseteed ei saanud luua.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Köidet ei saanud ümber nimetada.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Pole haagitud</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 atribuudid</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Failisüsteem:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tüüp:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6585,6 +6653,18 @@ Kui rakendate nüüd, lähevad need muudatused kaduma.</translation>
     <message>
         <source>Downloads</source>
         <translation>Allalaadimised</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Köite uus nimi:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Köidet ei saanud ümber nimetada.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Nimeta ümber</translation>
     </message>
 </context>
 <context>
@@ -9617,6 +9697,146 @@ Teistes rakendustes „Kuva kaustas“ avab ExplorerQt valitud failiga, kui pär
     <message>
         <source>Refazer</source>
         <translation>Tee uuesti</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>“%1” avamine nurjus: asukoht ei vastanud.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Faili ei saanud lugeda.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Fail pole sobiv SVG-, PNG- ega ICO-pilt (PNG ja ICO kuni 2048 × 2048 pikslit).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Fail on liiga suur (piirang on 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>A&amp;sukoht...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>Taasta vai&amp;kimisi</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Ikoon...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Muudatus jõustub nupuga OK või Rakenda. Ühtegi faili ei teisaldata ega kustutata.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Teek</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Valitud teek</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Teegid</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Vali %1 asukoht</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Vali ikoon</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Asukoht</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Asukoht:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Nihuta a&amp;lla</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Nihuta ü&amp;les</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Navigeerimispaani kaustad. Muudatused kehtivad ainult ExplorerQt-s: ühtegi faili ei teisaldata ja süsteemikaustad jäävad samaks.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Taasta</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Taasta &amp;see teek</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Kas taastada kõigi teekide asukoht, nähtavus, järjestus ja ikoonid?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Taasta vaikimisi</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Kõik failid (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Stan&amp;dardikoon</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Ikoonist keelduti</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Ikoon:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Ikoonid (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Draiv pole enam saadaval.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Töölaud pole saadaval.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Seda köidet ei saa ümber nimetada.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Nimi on selle failisüsteemi jaoks liiga pikk.</translation>
     </message>
 </context>
 </TS>

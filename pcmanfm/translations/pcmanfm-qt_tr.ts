@@ -1894,6 +1894,10 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <source>Reiniciar depois</source>
         <translation>Daha sonra yeniden başlat</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Kitaplıklar</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4612,6 +4616,70 @@ Bu klasörü yine de birleştirmek istiyor musunuz</translation>
         <source>Espaço livre</source>
         <translation>Boş alan</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>Ö&amp;zellikler</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Yeniden a&amp;dlandır</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;Terminalde aç</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Kapasite:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;Kısayol oluştur</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Aygıt:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Durum:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Biçimlendir…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Disk aracı açılamadı.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Kısayol oluşturulamadı.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Birim yeniden adlandırılamadı.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Bağlı değil</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 Özellikleri</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Dosya sistemi:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tür:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6583,6 +6651,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>İndirilenler</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Yeni birim adı:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Birim yeniden adlandırılamadı.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Yeniden adlandır</translation>
     </message>
 </context>
 <context>
@@ -9615,6 +9695,146 @@ Diğer uygulamalardaki “Klasörde göster”, istek varsayılan dosya yönetic
     <message>
         <source>Refazer</source>
         <translation>Yinele</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>“%1” açılamadı: konum yanıt vermedi.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Dosya okunamadı.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Dosya geçerli bir SVG, PNG veya ICO resmi değil (PNG ve ICO en fazla 2048 × 2048 piksel).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Dosya çok büyük (sınır 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Konum...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Varsayılanları geri yükle</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Simge...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Değişiklik Tamam veya Uygula ile geçerli olur. Hiçbir dosya taşınmaz veya silinmez.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Kitaplık</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Seçili kitaplık</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Kitaplıklar</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>%1 için konum seçin</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Simge seçin</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Konum</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Konum:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>&amp;Aşağı taşı</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Y&amp;ukarı taşı</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Gezinti bölmesinin klasörleri. Değişiklikler yalnızca ExplorerQt için geçerlidir: hiçbir dosya taşınmaz ve sistem klasörleri olduğu gibi kalır.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Geri yükle</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Bu ki&amp;taplığı geri yükle</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Tüm kitaplıkların konumu, görünürlüğü, sırası ve simgeleri geri yüklensin mi?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Varsayılanları geri yükle</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Tüm dosyalar (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Stan&amp;dart simge</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Simge reddedildi</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Simge:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Simgeler (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Sürücü artık kullanılamıyor.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Masaüstü kullanılamıyor.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Bu birim yeniden adlandırılamaz.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Ad bu dosya sistemi için çok uzun.</translation>
     </message>
 </context>
 </TS>

@@ -1873,6 +1873,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>Berrabiarazi geroago</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Liburutegiak</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4586,6 +4590,70 @@ Nahi duzu hala ere karpeta hau bateratu</translation>
         <source>Espaço livre</source>
         <translation>Toki librea</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>P&amp;ropietateak</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Aldatu ize&amp;na</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ireki &amp;terminalean</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Edukiera:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Sortu la&amp;sterbidea</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Gailua:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Egoera:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>Forma&amp;teatu…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Izena:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Ezin izan da diskoen tresna ireki.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Ezin izan da lasterbidea sortu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Ezin izan da bolumenaren izena aldatu.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Muntatu gabe</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 - Propietateak</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Fitxategi-sistema:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Mota:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6557,6 +6625,18 @@ Orain aplikatzen baduzu, aldaketa horiek galduko dira.</translation>
     <message>
         <source>Downloads</source>
         <translation>Deskargak</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Bolumenaren izen berria:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Ezin izan da bolumenaren izena aldatu.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Aldatu izena</translation>
     </message>
 </context>
 <context>
@@ -9589,6 +9669,146 @@ Beste aplikazioetako «Erakutsi karpetan» aukerak ExplorerQt irekitzen du fitxa
     <message>
         <source>Refazer</source>
         <translation>Berregin</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Ezin izan da “%1” ireki: kokalekuak ez du erantzun.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Ezin izan da fitxategia irakurri.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Fitxategia ez da baliozko SVG, PNG edo ICO irudia (PNG eta ICO, gehienez 2048 × 2048 pixel).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Fitxategia handiegia da (muga 1 MB da).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Kokalekua...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>Leh&amp;eneratu balio lehenetsiak</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Ikonoa...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Aldaketa Ados edo Aplikatu sakatzean gauzatzen da. Ez da fitxategirik mugitzen edo ezabatzen.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Liburutegia</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Hautatutako liburutegia</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Liburutegiak</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Aukeratu %1 elementuaren kokalekua</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Aukeratu ikono bat</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Kokalekua</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Kokalekua:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Eraman &amp;behera</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Eraman &amp;gora</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Nabigazio-paneleko karpetak. Aldaketak ExplorerQt-ri soilik aplikatzen zaizkio: ez da fitxategirik mugitzen eta sistemaren karpetak dauden bezala geratzen dira.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Leheneratu</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Leheneratu liburutegi hau (&amp;T)</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Liburutegi guztien kokalekua, ikusgaitasuna, ordena eta ikonoak leheneratu nahi dituzu?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Leheneratu balio lehenetsiak</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Fitxategi guztiak (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Ikono e&amp;standarra</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Ikonoa baztertu da</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Ikonoa:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Ikonoak (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Unitatea ez dago erabilgarri dagoeneko.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Mahaigaina ez dago erabilgarri.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Ezin da bolumen honen izena aldatu.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Izena luzeegia da fitxategi-sistema honetarako.</translation>
     </message>
 </context>
 </TS>

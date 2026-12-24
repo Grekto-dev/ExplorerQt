@@ -1893,6 +1893,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>बाद में पुनः आरंभ करें</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>लाइब्रेरी</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4610,6 +4614,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>खाली जगह</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;गुण</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>नाम &amp;बदलें</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;टर्मिनल में खोलें</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>क्षमता:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;शॉर्टकट बनाएँ</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>डिवाइस:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>स्थिति:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;फ़ॉर्मेट करें…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>नाम:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>डिस्क टूल खोला नहीं जा सका।</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>शॉर्टकट नहीं बनाया जा सका।</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>वॉल्यूम का नाम नहीं बदला जा सका।</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>माउंट नहीं है</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 के गुण</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>फ़ाइल सिस्टम:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>प्रकार:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6581,6 +6649,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>डाउनलोड</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>वॉल्यूम का नया नाम:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>वॉल्यूम का नाम नहीं बदला जा सका।</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>नाम बदलें</translation>
     </message>
 </context>
 <context>
@@ -9613,6 +9693,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>फिर से करें</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>“%1” खोला नहीं जा सका: स्थान से कोई जवाब नहीं मिला।</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>फ़ाइल पढ़ी नहीं जा सकी।</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>यह फ़ाइल मान्य SVG, PNG या ICO चित्र नहीं है (PNG और ICO अधिकतम 2048 × 2048 पिक्सेल)।</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>फ़ाइल बहुत बड़ी है (सीमा 1 MB है)।</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;स्थान...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;डिफ़ॉल्ट पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;आइकन...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>परिवर्तन ठीक या लागू करें दबाने पर प्रभावी होता है। कोई फ़ाइल न तो ले जाई जाती है और न ही हटाई जाती है।</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>लाइब्रेरी</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>चयनित लाइब्रेरी</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>लाइब्रेरी</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>%1 का स्थान चुनें</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>कोई आइकन चुनें</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>स्थान</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>स्थान:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>&amp;नीचे ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>&amp;ऊपर ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>नेविगेशन फलक के फ़ोल्डर। परिवर्तन केवल ExplorerQt पर लागू होते हैं: कोई फ़ाइल नहीं ले जाई जाती और सिस्टम फ़ोल्डर वैसे ही रहते हैं।</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>यह लाइब्रेरी &amp;पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>सभी लाइब्रेरी का स्थान, दृश्यता, क्रम और आइकन पुनर्स्थापित करें?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>डिफ़ॉल्ट पुनर्स्थापित करें</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>सभी फ़ाइलें (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;मानक आइकन</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>आइकन अस्वीकृत</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>आइकन:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>आइकन (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>ड्राइव अब उपलब्ध नहीं है।</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>डेस्कटॉप उपलब्ध नहीं है।</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>इस वॉल्यूम का नाम नहीं बदला जा सकता।</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>इस फ़ाइल सिस्टम के लिए नाम बहुत लंबा है।</translation>
     </message>
 </context>
 </TS>

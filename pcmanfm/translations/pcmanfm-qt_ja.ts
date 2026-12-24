@@ -1893,6 +1893,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>後で再起動</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>ライブラリ</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4611,6 +4615,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>空き領域</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>プロパティ(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>名前の変更(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>ターミナルで開く(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>容量:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>ショートカットの作成(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>デバイス:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>状態:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>フォーマット(&amp;A)…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>名前:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>ディスク ツールを開けませんでした。</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>ショートカットを作成できませんでした。</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>ボリュームの名前を変更できませんでした。</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>マウントされていません</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 のプロパティ</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>ファイル システム:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>種類:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6582,6 +6650,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>ダウンロード</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>新しいボリューム名:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>ボリュームの名前を変更できませんでした。</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>名前の変更</translation>
     </message>
 </context>
 <context>
@@ -9614,6 +9694,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>やり直し</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>“%1” を開けませんでした: 場所が応答しませんでした。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>ファイルを読み取れませんでした。</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>このファイルは有効な SVG、PNG、ICO 画像ではありません (PNG と ICO は 2048 × 2048 ピクセルまで)。</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>ファイルが大きすぎます (上限は 1 MB です)。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>場所(&amp;L)...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>既定値に戻す(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>アイコン(&amp;I)...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>変更は [OK] または [適用] で反映されます。ファイルは移動も削除もされません。</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>ライブラリ</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>選択中のライブラリ</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>ライブラリ</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>%1 の場所を選択</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>アイコンの選択</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>場所</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>場所:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>下へ移動(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>上へ移動(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>ナビゲーション ウィンドウのフォルダーです。変更は ExplorerQt にのみ適用されます。ファイルは移動されず、システム フォルダーは変わりません。</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>元に戻す</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>このライブラリを元に戻す(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>すべてのライブラリの場所、表示設定、順序、アイコンを元に戻しますか?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>既定値に戻す</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>標準アイコン(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>アイコンは使用できません</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>アイコン:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>アイコン (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>ドライブは使用できなくなりました。</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>デスクトップは使用できません。</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>このボリュームの名前は変更できません。</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>このファイル システムには名前が長すぎます。</translation>
     </message>
 </context>
 </TS>

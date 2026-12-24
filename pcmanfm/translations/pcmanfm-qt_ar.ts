@@ -1891,6 +1891,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>إعادة التشغيل لاحقًا</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>المكتبات</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4627,6 +4631,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>المساحة الحرة</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>خ&amp;صائص</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>إعادة ت&amp;سمية</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>فتح في ال&amp;طرفية</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>السعة:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>إنشاء ا&amp;ختصار</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>الجهاز:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>الحالة:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>ت&amp;هيئة…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>تعذّر فتح أداة الأقراص.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>تعذّر إنشاء الاختصار.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>تعذّرت إعادة تسمية وحدة التخزين.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>غير مضموم</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>خصائص %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>نظام الملفات:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>النوع:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6598,6 +6666,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>التنزيلات</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>اسم وحدة التخزين الجديد:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>تعذّرت إعادة تسمية وحدة التخزين.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>إعادة تسمية</translation>
     </message>
 </context>
 <context>
@@ -9630,6 +9710,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>إعادة</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>تعذّر فتح “%1”: لم يستجب الموقع.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>تعذّرت قراءة الملف.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>الملف ليس صورة SVG أو PNG أو ICO صالحة (PNG وICO حتى 2048 × 2048 بكسل).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>الملف كبير جدًا (الحد 1 ميغابايت).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>ال&amp;موقع...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>ا&amp;ستعادة الإعدادات الافتراضية</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>أي&amp;قونة...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>يسري التغيير عند النقر على “موافق” أو “تطبيق”. لن يُنقل أي ملف أو يُحذف.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>المكتبة</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>المكتبة المحددة</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>المكتبات</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>إلغاء الأمر</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>اختر موقع %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>اختيار أيقونة</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>الموقع</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>الموقع:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>نقل لأس&amp;فل</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>نقل لأ&amp;على</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>مجلدات جزء التنقل. تسري التغييرات على ExplorerQt فقط: لا يُنقل أي ملف وتبقى مجلدات النظام كما هي.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>استعادة</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>استعادة ه&amp;ذه المكتبة</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>هل تريد استعادة موقع كل المكتبات وظهورها وترتيبها وأيقوناتها؟</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>استعادة الإعدادات الافتراضية</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>كل الملفات (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>أيقونة قياس&amp;ية</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>تم رفض الأيقونة</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>الأيقونة:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>الأيقونات (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>محرك الأقراص لم يعد متاحًا.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>سطح المكتب غير متاح.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>لا يمكن إعادة تسمية وحدة التخزين هذه.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>الاسم طويل جدًا بالنسبة إلى نظام الملفات هذا.</translation>
     </message>
 </context>
 </TS>

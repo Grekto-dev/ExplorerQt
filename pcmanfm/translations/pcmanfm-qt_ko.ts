@@ -1891,6 +1891,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>나중에 다시 시작</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>라이브러리</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4609,6 +4613,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>사용 가능한 공간</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>속성(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>이름 바꾸기(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>터미널에서 열기(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>용량:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>바로 가기 만들기(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>장치:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>상태:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>포맷(&amp;A)…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>디스크 도구를 열 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>바로 가기를 만들 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>볼륨 이름을 바꿀 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>마운트되지 않음</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 속성</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>파일 시스템:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>유형:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6580,6 +6648,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>다운로드</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>새 볼륨 이름:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>볼륨 이름을 바꿀 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>이름 바꾸기</translation>
     </message>
 </context>
 <context>
@@ -9612,6 +9692,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>다시 실행</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>“%1”을(를) 열 수 없습니다. 위치에서 응답이 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>파일을 읽을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>파일이 올바른 SVG, PNG 또는 ICO 그림이 아닙니다(PNG 및 ICO는 최대 2048 × 2048픽셀).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>파일이 너무 큽니다(제한은 1MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>위치(&amp;L)...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>기본값 복원(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>아이콘(&amp;I)...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>변경 내용은 [확인] 또는 [적용]을 누르면 적용됩니다. 파일은 이동되거나 삭제되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>라이브러리</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>선택한 라이브러리</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>라이브러리</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>%1의 위치 선택</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>아이콘 선택</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>위치</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>위치:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>아래로 이동(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>위로 이동(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>탐색 창의 폴더입니다. 변경 내용은 ExplorerQt에만 적용됩니다. 파일은 이동되지 않으며 시스템 폴더는 그대로 유지됩니다.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>복원</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>이 라이브러리 복원(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>모든 라이브러리의 위치, 표시 여부, 순서 및 아이콘을 복원하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>기본값 복원</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>모든 파일 (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>표준 아이콘(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>아이콘이 거부됨</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>아이콘:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>아이콘 (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>드라이브를 더 이상 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>바탕 화면을 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>이 볼륨의 이름은 바꿀 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>이 파일 시스템에서 사용하기에는 이름이 너무 깁니다.</translation>
     </message>
 </context>
 </TS>

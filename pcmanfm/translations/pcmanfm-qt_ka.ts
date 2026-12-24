@@ -1893,6 +1893,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>მოგვიანებით გადატვირთვა</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>ბიბლიოთეკები</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4615,6 +4619,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>თავისუფალი ადგილი</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;თვისებები</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>გადარქ&amp;მევა</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;ტერმინალში გახსნა</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>ტევადობა:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>მალსახმობის &amp;შექმნა</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>მოწყობილობა:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>მდგომარეობა:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;ფორმატირება…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>სახელი:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>დისკების ხელსაწყო ვერ გაიხსნა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>მალსახმობი ვერ შეიქმნა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>ტომს სახელი ვერ გადაერქვა.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>არ არის მიმაგრებული</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 — თვისებები</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>ფაილური სისტემა:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>ტიპი:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6586,6 +6654,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>ჩამოტვირთვები</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>ტომის ახალი სახელი:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>ტომს სახელი ვერ გადაერქვა.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>სახელის გადარქმევა</translation>
     </message>
 </context>
 <context>
@@ -9618,6 +9698,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>გამეორება</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>“%1” ვერ გაიხსნა: მდებარეობამ არ უპასუხა.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>ფაილის წაკითხვა ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>ფაილი არ არის სწორი SVG, PNG ან ICO სურათი (PNG და ICO მაქსიმუმ 2048 × 2048 პიქსელი).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>ფაილი ძალიან დიდია (ზღვარია 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;მდებარეობა...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>ნაგულისხმევის &amp;აღდგენა</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;ხატულა...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>ცვლილება ძალაში შედის OK-ზე ან „გამოყენებაზე“ დაჭერისას. არცერთი ფაილი არ გადაადგილდება და არ წაიშლება.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>ბიბლიოთეკა</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>არჩეული ბიბლიოთეკა</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>ბიბლიოთეკები</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>აირჩიეთ %1-ის მდებარეობა</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>აირჩიეთ ხატულა</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>მდებარეობა</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>მდებარეობა:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>&amp;ქვემოთ გადატანა</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>&amp;ზემოთ გადატანა</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>ნავიგაციის არის საქაღალდეები. ცვლილებები მხოლოდ ExplorerQt-ზე ვრცელდება: არცერთი ფაილი არ გადაადგილდება და სისტემური საქაღალდეები უცვლელი რჩება.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>აღდგენა</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>ა&amp;მ ბიბლიოთეკის აღდგენა</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>აღდგეს ყველა ბიბლიოთეკის მდებარეობა, ხილვადობა, მიმდევრობა და ხატულები?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>ნაგულისხმევის აღდგენა</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>ყველა ფაილი (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;სტანდარტული ხატულა</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>ხატულა უარყოფილია</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>ხატულა:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>ხატულები (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>დისკი აღარ არის ხელმისაწვდომი.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>სამაგიდო მიუწვდომელია.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>ამ ტომისთვის სახელის გადარქმევა შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>სახელი ძალიან გრძელია ამ ფაილური სისტემისთვის.</translation>
     </message>
 </context>
 </TS>

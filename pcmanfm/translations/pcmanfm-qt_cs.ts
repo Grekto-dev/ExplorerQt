@@ -1893,6 +1893,10 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
         <source>Reiniciar depois</source>
         <translation>Restartovat později</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Knihovny</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4619,6 +4623,70 @@ Chcete přesto tuto složku sloučit</translation>
         <source>Espaço livre</source>
         <translation>Volné místo</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Vlastnosti</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Přej&amp;menovat</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Otevřít v &amp;terminálu</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Kapacita:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Vytvořit &amp;zástupce</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Zařízení:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Stav:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Formátovat…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Název:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Nástroj pro disky se nepodařilo otevřít.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Zástupce se nepodařilo vytvořit.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Svazek se nepodařilo přejmenovat.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Nepřipojeno</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 – vlastnosti</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Systém souborů:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Typ:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6590,6 +6658,18 @@ Pokud použijete nyní, tyto změny se ztratí.</translation>
     <message>
         <source>Downloads</source>
         <translation>Stažené soubory</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Nový název svazku:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Svazek se nepodařilo přejmenovat.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Přejmenovat</translation>
     </message>
 </context>
 <context>
@@ -9622,6 +9702,146 @@ Chcete jej nahradit?</translation>
     <message>
         <source>Refazer</source>
         <translation>Znovu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Nelze otevřít „%1“: umístění neodpovědělo.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Soubor se nepodařilo přečíst.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Soubor není platný obrázek SVG, PNG ani ICO (PNG a ICO do 2048 × 2048 pixelů).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Soubor je příliš velký (limit je 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Umístění...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Obnovit výchozí</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Ikona...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Změna se projeví po stisknutí OK nebo Použít. Žádný soubor se nepřesune ani neodstraní.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Knihovna</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Vybraná knihovna</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Knihovny</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Storno</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Zvolte umístění knihovny %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Zvolte ikonu</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Umístění</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Umístění:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Přesunout &amp;dolů</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Přesunout &amp;nahoru</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Složky navigačního podokna. Změny platí pouze pro ExplorerQt: žádný soubor se nepřesune a systémové složky zůstanou, jak jsou.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Obnovit</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Obnovi&amp;t tuto knihovnu</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Obnovit umístění, viditelnost, pořadí a ikony všech knihoven?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Obnovit výchozí</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Všechny soubory (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;Standardní ikona</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Ikona odmítnuta</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Ikona:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Ikony (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Jednotka již není k dispozici.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Plocha není k dispozici.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Tento svazek nelze přejmenovat.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Název je pro tento systém souborů příliš dlouhý.</translation>
     </message>
 </context>
 </TS>

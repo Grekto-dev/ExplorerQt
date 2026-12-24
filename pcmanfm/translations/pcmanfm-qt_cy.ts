@@ -1866,6 +1866,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>Ailgychwyn yn nes ymlaen</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Llyfrgelloedd</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4589,6 +4593,70 @@ Ydych chi dal eisiau cyfuno'r ffolder hon</translation>
         <source>Espaço livre</source>
         <translation>Lle rhydd</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Priodweddau</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>&amp;Ailenwi</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Agor yn y &amp;Derfynell</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Cynhwysedd:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Creu &amp;llwybr byr</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Dyfais:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Statws:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>Fforma&amp;tio…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Enw:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Methwyd agor yr offeryn disgiau.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Methwyd creu'r llwybr byr.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Methwyd ailenwi'r gyfrol.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Heb ei mowntio</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Priodweddau %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>System ffeiliau:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Math:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6560,6 +6628,18 @@ Os byddwch yn gweithredu nawr, bydd y newidiadau hynny'n cael eu colli.</transla
     <message>
         <source>Downloads</source>
         <translation>Lawrlwythiadau</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Enw newydd y gyfrol:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Methwyd ailenwi'r gyfrol.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ailenwi</translation>
     </message>
 </context>
 <context>
@@ -9592,6 +9672,146 @@ Mae “Dangos yn y ffolder” mewn cymwysiadau eraill yn agor ExplorerQt gyda'r 
     <message>
         <source>Refazer</source>
         <translation>Ailwneud</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Methwyd agor “%1”: ni ymatebodd y lleoliad.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Methwyd darllen y ffeil.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Nid yw'r ffeil yn llun SVG, PNG neu ICO dilys (PNG ac ICO hyd at 2048 × 2048 picsel).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Mae'r ffeil yn rhy fawr (y terfyn yw 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Lleoliad...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>Adfer y &amp;rhagosodiadau</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Eicon...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Daw'r newid i rym gydag Iawn neu Gweithredu. Does dim ffeil yn cael ei symud na'i dileu.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Llyfrgell</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Llyfrgell a ddewiswyd</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Llyfrgelloedd</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Dewis lleoliad %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Dewis eicon</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Lleoliad</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Lleoliad:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Symud i &amp;lawr</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Symud i &amp;fyny</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Ffolderi'r cwarel llywio. Mae'r newidiadau'n berthnasol i ExplorerQt yn unig: does dim ffeil yn cael ei symud ac mae ffolderi'r system yn aros fel y maen nhw.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Adfer</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Ad&amp;fer y llyfrgell hon</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Adfer lleoliad, gwelededd, trefn ac eiconau pob llyfrgell?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Adfer y rhagosodiadau</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Pob ffeil (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Eicon &amp;safonol</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Gwrthodwyd yr eicon</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Eicon:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Eiconau (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Nid yw'r gyriant ar gael mwyach.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Nid yw'r Penbwrdd ar gael.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Does dim modd ailenwi'r gyfrol hon.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Mae'r enw'n rhy hir i'r system ffeiliau hon.</translation>
     </message>
 </context>
 </TS>

@@ -1893,6 +1893,10 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
         <source>Reiniciar depois</source>
         <translation>Ponovno pokreni poslije</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Biblioteke</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4619,6 +4623,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>Slobodan prostor</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Svojstva</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Prei&amp;menuj</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Otvori u &amp;terminalu</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Kapacitet:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Izradi pre&amp;čac</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Uređaj:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Status:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Formatiraj…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Naziv:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Nije moguće otvoriti alat za diskove.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Nije moguće izraditi prečac.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Nije moguće preimenovati volumen.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Nije montirano</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Svojstva za %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Datotečni sustav:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Vrsta:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6590,6 +6658,18 @@ Ako sada primijenite, te će se promjene izgubiti.</translation>
     <message>
         <source>Downloads</source>
         <translation>Preuzimanja</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Novi naziv volumena:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Nije moguće preimenovati volumen.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Preimenuj</translation>
     </message>
 </context>
 <context>
@@ -9622,6 +9702,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>Ponovi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Nije moguće otvoriti “%1”: lokacija nije odgovorila.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Nije moguće pročitati datoteku.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Datoteka nije valjana SVG, PNG ili ICO slika (PNG i ICO do 2048 × 2048 piksela).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Datoteka je prevelika (ograničenje je 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Lokacija...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Vrati zadano</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Ikona...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Promjena se primjenjuje pritiskom na U redu ili Primijeni. Nijedna se datoteka ne premješta niti briše.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Biblioteka</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Odabrana biblioteka</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Biblioteke</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Odustani</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Odaberite lokaciju za %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Odaberite ikonu</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Lokacija</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Lokacija:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Pomakni &amp;dolje</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Pomakni &amp;gore</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Mape navigacijskog okna. Promjene se primjenjuju samo na ExplorerQt: nijedna se datoteka ne premješta, a mape sustava ostaju kakve jesu.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Vrati</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Vra&amp;ti ovu biblioteku</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Vratiti lokaciju, vidljivost, redoslijed i ikone svih biblioteka?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Vrati zadano</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Sve datoteke (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;Standardna ikona</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Ikona je odbijena</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Ikona:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Ikone (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Pogon više nije dostupan.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Radna površina nije dostupna.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Ovaj volumen nije moguće preimenovati.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Naziv je predug za ovaj datotečni sustav.</translation>
     </message>
 </context>
 </TS>

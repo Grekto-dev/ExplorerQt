@@ -3115,6 +3115,34 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
         <source>Espaço livre</source>
         <translation>Ekifo ekisigadde</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>E&amp;bikwata ku</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Kyusa e&amp;rinnya</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ggulawo mu &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Kola &amp;ekkubo ettono</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Erinnya:</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Ebikwata ku %1</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Ekika:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -3578,6 +3606,10 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
         <source>%1 livres</source>
         <translation>%1 ebisigadde</translation>
     </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Kyusa erinnya</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerNavMenu</name>
@@ -3980,6 +4012,25 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
         <source>&amp;Tipo:</source>
         <comment>Save dialog: the list of file types (Windows pt-BR says Tipo:, English says Save as type:)</comment>
         <translation>Files of &amp;type:</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Ekifo:</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Zzaawo</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Kafaananyi:</translation>
     </message>
 </context>
 </TS>

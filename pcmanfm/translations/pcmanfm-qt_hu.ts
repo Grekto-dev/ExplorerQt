@@ -1885,6 +1885,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>Újraindítás később</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Könyvtárak</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4593,6 +4597,70 @@ Még mindig egyesíteni szeretné ezt a mappát</translation>
         <source>Espaço livre</source>
         <translation>Szabad hely</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Tulajdonságok</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Át&amp;nevezés</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Megnyitás a &amp;terminálban</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Kapacitás:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;Parancsikon létrehozása</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Eszköz:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Állapot:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Formázás…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Név:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>A lemezeszköz nem nyitható meg.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>A parancsikont nem sikerült létrehozni.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>A kötetet nem sikerült átnevezni.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Nincs csatolva</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 tulajdonságai</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Fájlrendszer:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Típus:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6564,6 +6632,18 @@ Ha most alkalmazza, ezek a módosítások elvesznek.</translation>
     <message>
         <source>Downloads</source>
         <translation>Letöltések</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>A kötet új neve:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>A kötetet nem sikerült átnevezni.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Átnevezés</translation>
     </message>
 </context>
 <context>
@@ -9596,6 +9676,146 @@ A „Megjelenítés a mappában” más alkalmazásokban kijelölt fájllal nyit
     <message>
         <source>Refazer</source>
         <translation>Ismétlés</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>A(z) “%1” nem nyitható meg: a hely nem válaszolt.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>A fájl nem olvasható.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>A fájl nem érvényes SVG-, PNG- vagy ICO-kép (PNG és ICO legfeljebb 2048 × 2048 képpont).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>A fájl túl nagy (a korlát 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Hely...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>Alapértelmezett &amp;visszaállítása</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Ikon...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>A módosítás az OK vagy az Alkalmaz gombbal lép érvénybe. Egyetlen fájl sem lesz áthelyezve vagy törölve.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Könyvtár</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Kijelölt könyvtár</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Könyvtárak</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>%1 helyének kiválasztása</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Ikon választása</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Hely</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Hely:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Mozgatás &amp;le</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Mozgatás &amp;fel</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>A navigációs ablaktábla mappái. A módosítások csak az ExplorerQt programra vonatkoznak: egyetlen fájl sem lesz áthelyezve, és a rendszermappák változatlanok maradnak.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Visszaállítás</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>E könyv&amp;tár visszaállítása</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Visszaállítja az összes könyvtár helyét, láthatóságát, sorrendjét és ikonját?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Alapértelmezett visszaállítása</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Alapér&amp;telmezett ikon</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Az ikon elutasítva</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Ikon:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Ikonok (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>A meghajtó már nem érhető el.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Az Asztal nem érhető el.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Ez a kötet nem nevezhető át.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>A név túl hosszú ehhez a fájlrendszerhez.</translation>
     </message>
 </context>
 </TS>

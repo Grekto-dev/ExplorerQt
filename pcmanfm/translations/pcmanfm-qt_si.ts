@@ -1887,6 +1887,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>පසුව නැවත ආරම්භ කරන්න</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>පුස්තකාල</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4599,6 +4603,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>නිදහස් ඉඩ</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;ගුණාංග</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>&amp;නැවත නම් කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;ටර්මිනලයේ විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>ධාරිතාව:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;කෙටිමඟ සාදන්න</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>උපාංගය:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>තත්ත්වය:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;ෆෝමැට් කරන්න…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>නම:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>තැටි මෙවලම විවෘත කළ නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>කෙටිමඟ සෑදිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>වෙළුම නැවත නම් කළ නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>සවි කර නැත</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 ගුණාංග</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>ගොනු පද්ධතිය:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>වර්ගය:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6570,6 +6638,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>බාගැනීම්</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>නව වෙළුම් නම:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>වෙළුම නැවත නම් කළ නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>නැවත නම් කරන්න</translation>
     </message>
 </context>
 <context>
@@ -9602,6 +9682,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>යළි කරන්න</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>“%1” විවෘත කළ නොහැකි විය: ස්ථානය ප්‍රතිචාර නොදැක්විය.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>ගොනුව කියවිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>ගොනුව වලංගු SVG, PNG හෝ ICO පින්තූරයක් නොවේ (PNG සහ ICO පික්සල 2048 × 2048 දක්වා).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>ගොනුව විශාල වැඩිය (සීමාව 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;ස්ථානය...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;පෙරනිමි යළි ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;අයිකනය...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>වෙනස OK හෝ “යොදන්න” සමඟ බලපැවැත්වේ. කිසිදු ගොනුවක් ගෙන යාම හෝ මැකීම සිදු නොවේ.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>පුස්තකාලය</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>තෝරාගත් පුස්තකාලය</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>පුස්තකාල</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>%1 හි ස්ථානය තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>අයිකනයක් තෝරන්න</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>ස්ථානය</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>ස්ථානය:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>&amp;පහළට ගෙන යන්න</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>&amp;ඉහළට ගෙන යන්න</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>සංචලන කවුළුවේ ෆෝල්ඩර. වෙනස්කම් ExplorerQt සඳහා පමණක් අදාළ වේ: කිසිදු ගොනුවක් ගෙන නොයන අතර පද්ධති ෆෝල්ඩර එලෙසම පවතී.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>යළි ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>&amp;මෙම පුස්තකාලය යළි ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>සියලු පුස්තකාලවල ස්ථානය, දෘශ්‍යතාව, අනුපිළිවෙළ සහ අයිකන යළි ස්ථාපනය කරන්නද?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>පෙරනිමි යළි ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>සියලු ගොනු (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;සම්මත අයිකනය</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>අයිකනය ප්‍රතික්ෂේප විය</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>අයිකනය:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>අයිකන (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>ධාවකය තවදුරටත් ලබා ගත නොහැක.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>ඩෙස්ක්ටොප් ලබා ගත නොහැක.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>මෙම වෙළුම නැවත නම් කළ නොහැක.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>මෙම ගොනු පද්ධතියට නම දිග වැඩිය.</translation>
     </message>
 </context>
 </TS>

@@ -1893,6 +1893,10 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <source>Reiniciar depois</source>
         <translation>Khởi động lại sau</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Thư viện</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4611,6 +4615,70 @@ Bạn vẫn muốn gộp thư mục này</translation>
         <source>Espaço livre</source>
         <translation>Dung lượng trống</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>Thuộc tín&amp;h</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Đổi tê&amp;n</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Mở trong &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Dung lượng:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Tạo &amp;lối tắt</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Thiết bị:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Trạng thái:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>Đ&amp;ịnh dạng…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Không thể mở công cụ ổ đĩa.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Không thể tạo lối tắt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Không thể đổi tên ổ đĩa.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Chưa được nạp</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Thuộc tính của %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Hệ thống tệp:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Kiểu:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6582,6 +6650,18 @@ Nếu bạn áp dụng bây giờ, các thay đổi đó sẽ bị mất.</trans
     <message>
         <source>Downloads</source>
         <translation>Tải xuống</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Tên ổ đĩa mới:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Không thể đổi tên ổ đĩa.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Đổi tên</translation>
     </message>
 </context>
 <context>
@@ -9614,6 +9694,146 @@ Bạn có muốn thay thế nó không?</translation>
     <message>
         <source>Refazer</source>
         <translation>Làm lại</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Không thể mở “%1”: vị trí không phản hồi.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Không thể đọc tệp.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Tệp không phải là ảnh SVG, PNG hoặc ICO hợp lệ (PNG và ICO tối đa 2048 × 2048 điểm ảnh).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Tệp quá lớn (giới hạn là 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Vị trí...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Khôi phục mặc định</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Biểu tượng...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Thay đổi có hiệu lực khi bấm OK hoặc Áp dụng. Không tệp nào bị di chuyển hay xóa.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Thư viện</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Thư viện đã chọn</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Thư viện</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Chọn vị trí của %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Chọn biểu tượng</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Vị trí</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Vị trí:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Chuyển &amp;xuống</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Chuyển &amp;lên</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Các thư mục của ngăn dẫn hướng. Thay đổi chỉ áp dụng cho ExplorerQt: không tệp nào bị di chuyển và các thư mục hệ thống giữ nguyên.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Khôi phục</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Khôi phục th&amp;ư viện này</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Khôi phục vị trí, trạng thái hiển thị, thứ tự và biểu tượng của tất cả thư viện?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Khôi phục mặc định</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Tất cả tệp (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Biểu tượng &amp;chuẩn</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Biểu tượng bị từ chối</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Biểu tượng:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Biểu tượng (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Ổ đĩa không còn khả dụng.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Màn hình nền không khả dụng.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Không thể đổi tên ổ đĩa này.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Tên quá dài đối với hệ thống tệp này.</translation>
     </message>
 </context>
 </TS>

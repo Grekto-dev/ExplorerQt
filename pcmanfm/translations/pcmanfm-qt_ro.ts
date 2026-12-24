@@ -1893,6 +1893,10 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <source>Reiniciar depois</source>
         <translation>Repornește mai târziu</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Biblioteci</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4609,6 +4613,70 @@ Doriți totuși să îmbinați acest folder</translation>
         <source>Espaço livre</source>
         <translation>Spațiu liber</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>P&amp;roprietăți</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Re&amp;denumire</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Deschidere în &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Capacitate:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Creare &amp;comandă rapidă</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Dispozitiv:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Stare:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>Forma&amp;tare…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nume:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Nu s-a putut deschide instrumentul pentru discuri.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Nu s-a putut crea comanda rapidă.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Volumul nu a putut fi redenumit.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Nemontat</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Proprietăți pentru %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Sistem de fișiere:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tip:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6580,6 +6648,18 @@ Dacă aplicați acum, acele modificări se vor pierde.</translation>
     <message>
         <source>Downloads</source>
         <translation>Descărcări</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Nume nou pentru volum:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Volumul nu a putut fi redenumit.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Redenumire</translation>
     </message>
 </context>
 <context>
@@ -9612,6 +9692,146 @@ Doriți să-l înlocuiți?</translation>
     <message>
         <source>Refazer</source>
         <translation>Refacere</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Nu s-a putut deschide „%1”: locația nu a răspuns.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Fișierul nu a putut fi citit.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Fișierul nu este o imagine SVG, PNG sau ICO validă (PNG și ICO de cel mult 2048 × 2048 pixeli).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Fișierul este prea mare (limita este de 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Locație...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Restabilire valori implicite</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Pictogramă...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Modificarea se aplică la OK sau Aplicare. Niciun fișier nu este mutat sau șters.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Bibliotecă</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Biblioteca selectată</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Biblioteci</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Alegeți locația pentru %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Alegeți o pictogramă</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Locație</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Locație:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Mutare în &amp;jos</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Mutare în &amp;sus</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Folderele din panoul de navigare. Modificările se aplică numai în ExplorerQt: niciun fișier nu este mutat, iar folderele de sistem rămân neschimbate.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restabilire</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Res&amp;tabilire această bibliotecă</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Restabiliți locația, vizibilitatea, ordinea și pictogramele tuturor bibliotecilor?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restabilire valori implicite</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Toate fișierele (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Pictogramă &amp;standard</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Pictogramă refuzată</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Pictogramă:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Pictograme (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Unitatea nu mai este disponibilă.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Desktopul nu este disponibil.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Acest volum nu poate fi redenumit.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Numele este prea lung pentru acest sistem de fișiere.</translation>
     </message>
 </context>
 </TS>

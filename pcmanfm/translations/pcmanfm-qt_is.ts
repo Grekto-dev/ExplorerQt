@@ -1876,6 +1876,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>Endurræsa síðar</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Söfn</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4587,6 +4591,70 @@ Viltu samt sameina þessa möppu</translation>
         <source>Espaço livre</source>
         <translation>Laust pláss</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Eiginleikar</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>&amp;Endurnefna</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Opna í &amp;útstöð</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Rýmd:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Búa til &amp;flýtivísun</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Tæki:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Staða:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>Fors&amp;níða…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nafn:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Ekki tókst að opna diskaverkfærið.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Ekki tókst að búa til flýtivísunina.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Ekki tókst að endurnefna diskhlutann.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Ekki tengt</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Eiginleikar: %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Skráakerfi:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Gerð:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6558,6 +6626,18 @@ Ef þú notar núna glatast þessar breytingar.</translation>
     <message>
         <source>Downloads</source>
         <translation>Niðurhal</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Nýtt heiti diskhlutans:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Ekki tókst að endurnefna diskhlutann.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Endurnefna</translation>
     </message>
 </context>
 <context>
@@ -9590,6 +9670,146 @@ Viltu skipta því út?</translation>
     <message>
         <source>Refazer</source>
         <translation>Endurgera</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Ekki tókst að opna „%1“: staðsetningin svaraði ekki.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Ekki tókst að lesa skrána.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Skráin er ekki gild SVG-, PNG- eða ICO-mynd (PNG og ICO allt að 2048 × 2048 dílar).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Skráin er of stór (hámarkið er 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Staðsetning...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Endurheimta sjálfgefið</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Tákn...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Breytingin tekur gildi með Í lagi eða Nota. Engin skrá er færð eða henni eytt.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Safn</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Valið safn</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Söfn</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Hætta við</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Velja staðsetningu fyrir %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Velja tákn</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Staðsetning</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Staðsetning:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Færa &amp;niður</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Færa &amp;upp</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Möppur í yfirlitsrúðunni. Breytingarnar gilda aðeins í ExplorerQt: engin skrá er færð og kerfismöppurnar haldast óbreyttar.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Endurheimta</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Endurheimta &amp;þetta safn</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Endurheimta staðsetningu, sýnileika, röð og tákn allra safna?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Endurheimta sjálfgefið</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Allar skrár (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;Staðlað tákn</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Tákni hafnað</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Tákn:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Tákn (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Drifið er ekki lengur tiltækt.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Skjáborðið er ekki tiltækt.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Ekki er hægt að endurnefna þennan diskhluta.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Heitið er of langt fyrir þetta skráakerfi.</translation>
     </message>
 </context>
 </TS>

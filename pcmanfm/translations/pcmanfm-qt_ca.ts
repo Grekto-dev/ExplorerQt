@@ -1894,6 +1894,10 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
         <source>Reiniciar depois</source>
         <translation>Reinicia més tard</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Biblioteques</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4618,6 +4622,70 @@ Encara voleu combinar aquesta carpeta</translation>
         <source>Espaço livre</source>
         <translation>Espai lliure</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>P&amp;ropietats</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Canvia el no&amp;m</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Obre al &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Capacitat:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Crea una drecera (&amp;S)</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Dispositiu:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Estat:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>Forma&amp;ta…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nom:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>No s’ha pogut obrir l’eina de discos.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>No s’ha pogut crear la drecera.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>No s’ha pogut canviar el nom del volum.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>No muntat</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Propietats de %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Sistema de fitxers:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tipus:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6589,6 +6657,18 @@ Si apliqueu ara, aquests canvis es perdran.</translation>
     <message>
         <source>Downloads</source>
         <translation>Baixades</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Nom nou del volum:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>No s’ha pogut canviar el nom del volum.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Canvia el nom</translation>
     </message>
 </context>
 <context>
@@ -9621,6 +9701,146 @@ Voleu substituir-lo?</translation>
     <message>
         <source>Refazer</source>
         <translation>Refés</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>No s’ha pogut obrir “%1”: la ubicació no ha respost.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>No s’ha pogut llegir el fitxer.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>El fitxer no és una imatge SVG, PNG o ICO vàlida (PNG i ICO de fins a 2048 × 2048 píxels).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>El fitxer és massa gran (el límit és 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Ubicació...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Restaura els valors predeterminats</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Icona...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>El canvi s’aplica amb D’acord o Aplica. No es mou ni se suprimeix cap fitxer.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Biblioteca</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Biblioteca seleccionada</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Biblioteques</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Trieu la ubicació de %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Trieu una icona</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Ubicació</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Ubicació:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Mou a&amp;vall</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Mou a&amp;munt</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Carpetes de la subfinestra de navegació. Els canvis només s’apliquen a l’ExplorerQt: no es mou cap fitxer i les carpetes del sistema es queden com estan.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restaura</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Res&amp;taura aquesta biblioteca</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Voleu restaurar la ubicació, la visibilitat, l’ordre i les icones de totes les biblioteques?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restaura els valors predeterminats</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Tots els fitxers (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Icona e&amp;stàndard</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Icona rebutjada</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Icona:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Icones (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>La unitat ja no està disponible.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>L’Escriptori no està disponible.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>No es pot canviar el nom d’aquest volum.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>El nom és massa llarg per a aquest sistema de fitxers.</translation>
     </message>
 </context>
 </TS>

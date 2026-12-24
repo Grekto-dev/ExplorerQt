@@ -1894,6 +1894,10 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <source>Reiniciar depois</source>
         <translation>Mulai ulang nanti</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Pustaka</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4612,6 +4616,70 @@ Apakah Anda tetap ingin menggabungkan folder ini</translation>
         <source>Espaço livre</source>
         <translation>Ruang bebas</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>P&amp;roperti</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Ganti na&amp;ma</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Buka di &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Kapasitas:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Buat &amp;pintasan</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Perangkat:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Status:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>Forma&amp;t…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nama:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Alat disk tidak dapat dibuka.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Pintasan tidak dapat dibuat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Nama volume tidak dapat diganti.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Tidak dipasang</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Properti %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Sistem file:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tipe:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6583,6 +6651,18 @@ Jika Anda menerapkan sekarang, perubahan tersebut akan hilang.</translation>
     <message>
         <source>Downloads</source>
         <translation>Unduhan</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Nama volume baru:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Nama volume tidak dapat diganti.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Ganti nama</translation>
     </message>
 </context>
 <context>
@@ -9615,6 +9695,146 @@ Apakah Anda ingin menggantinya?</translation>
     <message>
         <source>Refazer</source>
         <translation>Ulangi</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Tidak dapat membuka “%1”: lokasi tidak merespons.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>File tidak dapat dibaca.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>File bukan gambar SVG, PNG, atau ICO yang valid (PNG dan ICO hingga 2048 × 2048 piksel).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>File terlalu besar (batasnya 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Lokasi...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>Pulihkan &amp;default</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Ikon...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Perubahan berlaku setelah OK atau Terapkan. Tidak ada file yang dipindahkan atau dihapus.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Pustaka</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Pustaka yang dipilih</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Pustaka</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Pilih lokasi %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Pilih ikon</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Lokasi</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Lokasi:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Pindah ke &amp;bawah</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Pindah ke &amp;atas</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Folder pada panel navigasi. Perubahan hanya berlaku untuk ExplorerQt: tidak ada file yang dipindahkan dan folder sistem tetap seperti semula.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Pulihkan</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Pulihkan pus&amp;taka ini</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Pulihkan lokasi, visibilitas, urutan, dan ikon semua pustaka?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Pulihkan default</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Semua file (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Ikon &amp;standar</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Ikon ditolak</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Ikon:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Ikon (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Drive tidak lagi tersedia.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Desktop tidak tersedia.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Nama volume ini tidak dapat diganti.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Nama terlalu panjang untuk sistem file ini.</translation>
     </message>
 </context>
 </TS>

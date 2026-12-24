@@ -1893,6 +1893,10 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
         <source>Reiniciar depois</source>
         <translation>Käynnistä uudelleen myöhemmin</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Kirjastot</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4615,6 +4619,70 @@ Haluatko silti yhdistää tämän kansion</translation>
         <source>Espaço livre</source>
         <translation>Vapaa tila</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Ominaisuudet</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>&amp;Nimeä uudelleen</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Avaa &amp;päätteessä</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Kapasiteetti:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Luo pika&amp;kuvake</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Laite:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Tila:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Alusta…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nimi:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Levytyökalua ei voitu avata.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Pikakuvaketta ei voitu luoda.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Taltiota ei voitu nimetä uudelleen.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Ei liitetty</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Ominaisuudet: %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Tiedostojärjestelmä:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tyyppi:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6586,6 +6654,18 @@ Jos otat käyttöön nyt, nuo muutokset menetetään.</translation>
     <message>
         <source>Downloads</source>
         <translation>Lataukset</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Taltion uusi nimi:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Taltiota ei voitu nimetä uudelleen.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Nimeä uudelleen</translation>
     </message>
 </context>
 <context>
@@ -9618,6 +9698,146 @@ Haluatko korvata sen?</translation>
     <message>
         <source>Refazer</source>
         <translation>Tee uudelleen</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Kohdetta ”%1” ei voitu avata: sijainti ei vastannut.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Tiedostoa ei voitu lukea.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Tiedosto ei ole kelvollinen SVG-, PNG- tai ICO-kuva (PNG ja ICO enintään 2048 × 2048 kuvapistettä).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Tiedosto on liian suuri (raja on 1 Mt).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Sijainti...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Palauta oletukset</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Kuvake...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Muutos tulee voimaan, kun valitset OK tai Käytä. Mitään tiedostoa ei siirretä tai poisteta.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Kirjasto</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Valittu kirjasto</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Kirjastot</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Peruuta</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Valitse kohteen %1 sijainti</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Valitse kuvake</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Sijainti</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Sijainti:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Siirrä &amp;alas</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Siirrä &amp;ylös</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Siirtymisruudun kansiot. Muutokset koskevat vain ExplorerQt:tä: tiedostoja ei siirretä ja järjestelmäkansiot pysyvät ennallaan.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Palauta</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Palauta &amp;tämä kirjasto</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Palautetaanko kaikkien kirjastojen sijainti, näkyvyys, järjestys ja kuvakkeet?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Palauta oletukset</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Kaikki tiedostot (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;Vakiokuvake</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Kuvake hylätty</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Kuvake:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Kuvakkeet (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Asema ei ole enää käytettävissä.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Työpöytä ei ole käytettävissä.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Tätä taltiota ei voi nimetä uudelleen.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Nimi on liian pitkä tälle tiedostojärjestelmälle.</translation>
     </message>
 </context>
 </TS>

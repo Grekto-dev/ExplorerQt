@@ -1892,6 +1892,10 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <source>Reiniciar depois</source>
         <translation>Later opnieuw starten</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotheken</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4614,6 +4618,70 @@ Wilt u deze map nog steeds samenvoegen</translation>
         <source>Espaço livre</source>
         <translation>Vrije ruimte</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Eigenschappen</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Naa&amp;m wijzigen</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Openen in &amp;terminal</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Capaciteit:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;Snelkoppeling maken</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Apparaat:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Status:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Formatteren…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Naam:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Het schijfhulpprogramma kan niet worden geopend.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>De snelkoppeling kan niet worden gemaakt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>De naam van het volume kan niet worden gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Niet aangekoppeld</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Eigenschappen van %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Bestandssysteem:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Type:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6585,6 +6653,18 @@ Als u nu toepast, gaan die wijzigingen verloren.</translation>
     <message>
         <source>Downloads</source>
         <translation>Downloads</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Nieuwe volumenaam:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>De naam van het volume kan niet worden gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Naam wijzigen</translation>
     </message>
 </context>
 <context>
@@ -9617,6 +9697,146 @@ Wilt u het vervangen?</translation>
     <message>
         <source>Refazer</source>
         <translation>Opnieuw</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Kan “%1” niet openen: de locatie reageerde niet.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Het bestand kan niet worden gelezen.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Het bestand is geen geldige SVG-, PNG- of ICO-afbeelding (PNG en ICO tot 2048 × 2048 pixels).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Het bestand is te groot (de limiet is 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Locatie...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Standaardwaarden herstellen</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Pictogram...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>De wijziging wordt van kracht met OK of Toepassen. Er worden geen bestanden verplaatst of verwijderd.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Bibliotheek</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Geselecteerde bibliotheek</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotheken</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>De locatie van %1 kiezen</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Een pictogram kiezen</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Locatie</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Locatie:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>O&amp;mlaag</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Omhoo&amp;g</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Mappen in het navigatiedeelvenster. De wijzigingen gelden alleen voor ExplorerQt: er worden geen bestanden verplaatst en de systeemmappen blijven zoals ze zijn.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Herstellen</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Deze bibliotheek hers&amp;tellen</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>De locatie, zichtbaarheid, volgorde en pictogrammen van alle bibliotheken herstellen?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Standaardwaarden herstellen</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Alle bestanden (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Standaardp&amp;ictogram</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Pictogram geweigerd</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Pictogram:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Pictogrammen (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Het station is niet meer beschikbaar.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Het bureaublad is niet beschikbaar.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>De naam van dit volume kan niet worden gewijzigd.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>De naam is te lang voor dit bestandssysteem.</translation>
     </message>
 </context>
 </TS>

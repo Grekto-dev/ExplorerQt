@@ -1893,6 +1893,10 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <source>Reiniciar depois</source>
         <translation>Paleisti iš naujo vėliau</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotekos</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4620,6 +4624,70 @@ Ar vis tiek norite sujungti šį aplanką</translation>
         <source>Espaço livre</source>
         <translation>Laisva vieta</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>Sav&amp;ybės</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Pe&amp;rvardyti</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Atverti &amp;terminale</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Talpa:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Sukurti &amp;nuorodą</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Įrenginys:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Būsena:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>Forma&amp;tuoti…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Pavadinimas:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Nepavyko atverti diskų įrankio.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Nepavyko sukurti nuorodos.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Nepavyko pervardyti tomo.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Neprijungta</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 – savybės</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Failų sistema:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tipas:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6591,6 +6659,18 @@ Jei pritaikysite dabar, tie pakeitimai bus prarasti.</translation>
     <message>
         <source>Downloads</source>
         <translation>Atsisiuntimai</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Naujas tomo pavadinimas:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Nepavyko pervardyti tomo.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pervardyti</translation>
     </message>
 </context>
 <context>
@@ -9623,6 +9703,146 @@ Ar norite jį pakeisti?</translation>
     <message>
         <source>Refazer</source>
         <translation>Kartoti veiksmą</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Nepavyko atverti “%1”: vieta neatsakė.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Nepavyko perskaityti failo.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Failas nėra tinkamas SVG, PNG ar ICO paveikslas (PNG ir ICO iki 2048 × 2048 pikselių).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Failas per didelis (riba – 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Vieta...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>At&amp;kurti numatytuosius</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Piktograma...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Pakeitimas įsigalios paspaudus „Gerai“ arba „Taikyti“. Joks failas neperkeliamas ir neištrinamas.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Biblioteka</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Pasirinkta biblioteka</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotekos</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Pasirinkite %1 vietą</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Pasirinkite piktogramą</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Vieta</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Vieta:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Perkelti že&amp;myn</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Perkelti a&amp;ukštyn</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Naršymo srities aplankai. Pakeitimai taikomi tik „ExplorerQt“: joks failas neperkeliamas, o sistemos aplankai lieka tokie, kokie yra.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Atkurti</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>A&amp;tkurti šią biblioteką</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Atkurti visų bibliotekų vietą, matomumą, tvarką ir piktogramas?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Atkurti numatytuosius</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Visi failai (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;Standartinė piktograma</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Piktograma atmesta</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Piktograma:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Piktogramos (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Diskas nebepasiekiamas.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Darbalaukis nepasiekiamas.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Šio tomo pervardyti negalima.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Pavadinimas per ilgas šiai failų sistemai.</translation>
     </message>
 </context>
 </TS>

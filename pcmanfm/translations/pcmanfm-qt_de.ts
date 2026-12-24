@@ -1895,6 +1895,10 @@ Sie könnten nützlich sein, wenn diese Ordner erneut erstellt werden.</translat
         <source>Reiniciar depois</source>
         <translation>Später neu starten</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotheken</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4619,6 +4623,70 @@ Möchten Sie diesen Ordner trotzdem zusammenführen</translation>
         <source>Espaço livre</source>
         <translation>Freier Speicherplatz</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Eigenschaften</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Umbe&amp;nennen</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Im &amp;Terminal öffnen</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Kapazität:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;Verknüpfung erstellen</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Gerät:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Status:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Formatieren…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Das Datenträgertool konnte nicht geöffnet werden.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Die Verknüpfung konnte nicht erstellt werden.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Das Volume konnte nicht umbenannt werden.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Nicht eingebunden</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Eigenschaften von %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Dateisystem:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Typ:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6590,6 +6658,18 @@ Wenn Sie jetzt übernehmen, gehen diese Änderungen verloren.</translation>
     <message>
         <source>Downloads</source>
         <translation>Downloads</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Neuer Volumename:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Das Volume konnte nicht umbenannt werden.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Umbenennen</translation>
     </message>
 </context>
 <context>
@@ -9622,6 +9702,146 @@ Möchten Sie die Datei ersetzen?</translation>
     <message>
         <source>Refazer</source>
         <translation>Wiederholen</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>“%1” konnte nicht geöffnet werden: Der Speicherort antwortet nicht.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Die Datei konnte nicht gelesen werden.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Die Datei ist kein gültiges SVG-, PNG- oder ICO-Bild (PNG und ICO bis 2048 × 2048 Pixel).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Die Datei ist zu groß (maximal 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Ort...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>Standard &amp;wiederherstellen</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Symbol...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Die Änderung wird mit „OK“ oder „Übernehmen“ wirksam. Es werden keine Dateien verschoben oder gelöscht.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Bibliothek</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Ausgewählte Bibliothek</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotheken</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Speicherort von %1 wählen</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Symbol wählen</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Speicherort</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Speicherort:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Nach &amp;unten</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Nach o&amp;ben</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Ordner im Navigationsbereich. Die Änderungen gelten nur für ExplorerQt: Keine Datei wird verschoben, und die Systemordner bleiben unverändert.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Wiederherstellen</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Bibliothek &amp;zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Ort, Sichtbarkeit, Reihenfolge und Symbole aller Bibliotheken wiederherstellen?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Standard wiederherstellen</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Alle Dateien (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Stan&amp;dardsymbol</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Symbol abgelehnt</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Symbol:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Symbole (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Das Laufwerk ist nicht mehr verfügbar.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Der Desktop ist nicht verfügbar.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Dieses Volume kann nicht umbenannt werden.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Der Name ist zu lang für dieses Dateisystem.</translation>
     </message>
 </context>
 </TS>

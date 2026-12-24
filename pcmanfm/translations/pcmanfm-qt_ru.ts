@@ -1895,6 +1895,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>Перезапустить позже</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Библиотеки</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4621,6 +4625,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>Свободно</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Свойства</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Переи&amp;меновать</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Открыть в &amp;терминале</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Емкость:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Создать &amp;ярлык</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Устройство:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Состояние:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Форматировать…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Имя:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Не удалось открыть программу управления дисками.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Не удалось создать ярлык.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Не удалось переименовать том.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Не подключен</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Свойства: %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Файловая система:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Тип:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6592,6 +6660,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>Загрузки</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Новое имя тома:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Не удалось переименовать том.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Переименовать</translation>
     </message>
 </context>
 <context>
@@ -9624,6 +9704,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>Повторить</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Не удалось открыть “%1”: расположение не отвечает.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Не удалось прочитать файл.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Файл не является допустимым изображением SVG, PNG или ICO (PNG и ICO — до 2048 × 2048 пикселей).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Файл слишком большой (ограничение — 1 МБ).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Расположение...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>Восстановить значения по &amp;умолчанию</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>З&amp;начок...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Изменение вступит в силу после нажатия кнопки «ОК» или «Применить». Файлы не перемещаются и не удаляются.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Библиотека</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Выбранная библиотека</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Библиотеки</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Выбор расположения для %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Выбор значка</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Расположение</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Расположение:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Переместить вни&amp;з</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Переместить в&amp;верх</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Папки области навигации. Изменения действуют только в ExplorerQt: файлы не перемещаются, а системные папки остаются без изменений.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Восстановить</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Восс&amp;тановить эту библиотеку</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Восстановить расположение, видимость, порядок и значки всех библиотек?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Восстановить значения по умолчанию</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Все файлы (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;Стандартный значок</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Значок отклонен</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Значок:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Значки (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Диск больше недоступен.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Рабочий стол недоступен.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Этот том нельзя переименовать.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Имя слишком длинное для этой файловой системы.</translation>
     </message>
 </context>
 </TS>

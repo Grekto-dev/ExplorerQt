@@ -1744,6 +1744,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>Relansar plu tard</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotecas</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4203,6 +4207,70 @@ Esque vu vole tamen fusionar ti folder</translation>
         <source>Espaço livre</source>
         <translation>Líber spacie</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Proprietás</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Re&amp;nominar</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Aperter in &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Capacitá:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Crear &amp;ligament</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Aparate:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Statu:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Formatar…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nómine:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>On ne posset aperter li utensile de discos.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>On ne posset crear li ligament.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>On ne posset renominar li volúmine.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Ne montet</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Proprietás de %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Sistema de files:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tip:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6001,6 +6069,18 @@ Si vu applica nu, ti changes va esser perdit.</translation>
         <source>1 item</source>
         <translation>1 element</translation>
     </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Nov nómine del volúmine:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>On ne posset renominar li volúmine.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Renominar</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerNavMenu</name>
@@ -7463,6 +7543,146 @@ Contenta vu remplazzar it?</translation>
     <message>
         <source>O pedido ainda pode estar em andamento: ele já passou da janela de senha e não pode mais ser interrompido por aqui. Ele termina sozinho; reabra a página para ver o estado dos arquivos.</source>
         <translation>Li demande posse esser ancor in curse: it ja ha passat li fenestre del passa-parol e ne posse plu esser interrupt de ci. It va finir se self; reaperte li págine por vider li statu del files.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>On ne posset aperter “%1”: li loc ne respondet.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>On ne posset leer li file.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Li file ne es un valid image SVG, PNG o ICO (PNG e ICO til 2048 × 2048 pixeles).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Li file es tro grand (li límite es 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Localisation...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Restituer standards</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Icone...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Li change va valer pos OK o Applicar. Null file es movet o deletet.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Biblioteca</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Selectet biblioteca</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotecas</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anullar</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Selecter li loc de %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Selecter un icone</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Loc</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Loc:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Mover in &amp;ju</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Mover in &amp;su</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Folderes del panel de navigation. Li changes vale solmen por ExplorerQt: null file es movet e li folderes del sistema resta sin change.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restituer</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Restituer &amp;ti biblioteca</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Restituer li loc, visibilitá, órdine e icones de omni bibliotecas?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restituer standards</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Omni files (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Icone stan&amp;dard</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Icone refusat</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Icone:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Icones (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Li unité ne es plu disponibil.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Li Pupitre ne es disponibil.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Ti volúmine ne posse esser renominat.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Li nómine es tro long por ti sistema de files.</translation>
     </message>
 </context>
 </TS>

@@ -1893,6 +1893,10 @@ De kan være nyttige hvis mapperne bliver oprettet igen.</translation>
         <source>Reiniciar depois</source>
         <translation>Genstart senere</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Biblioteker</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4618,6 +4622,70 @@ Vil du stadig flette denne mappe</translation>
         <source>Espaço livre</source>
         <translation>Ledig plads</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>Eg&amp;enskaber</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Om&amp;døb</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Åbn i &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Kapacitet:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Opret &amp;genvej</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Enhed:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Status:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Formater…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Navn:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Diskværktøjet kunne ikke åbnes.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Genvejen kunne ikke oprettes.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Diskenheden kunne ikke omdøbes.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Ikke monteret</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Egenskaber for %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Filsystem:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Type:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6589,6 +6657,18 @@ Hvis du anvender nu, går disse ændringer tabt.</translation>
     <message>
         <source>Downloads</source>
         <translation>Overførsler</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Nyt navn på diskenheden:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Diskenheden kunne ikke omdøbes.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Omdøb</translation>
     </message>
 </context>
 <context>
@@ -9621,6 +9701,146 @@ Vil du erstatte den?</translation>
     <message>
         <source>Refazer</source>
         <translation>Annuller Fortryd</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Kunne ikke åbne “%1”: placeringen svarede ikke.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Filen kunne ikke læses.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Filen er ikke et gyldigt SVG-, PNG- eller ICO-billede (PNG og ICO op til 2048 × 2048 pixel).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Filen er for stor (grænsen er 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Placering...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>Gendan &amp;standarder</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Ikon...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Ændringen træder i kraft med OK eller Anvend. Ingen filer flyttes eller slettes.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Bibliotek</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Valgt bibliotek</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Biblioteker</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Annuller</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Vælg placeringen af %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Vælg et ikon</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Placering</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Placering:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Flyt &amp;ned</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Flyt &amp;op</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Mapper i navigationsruden. Ændringerne gælder kun for ExplorerQt: ingen filer flyttes, og systemmapperne forbliver, som de er.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Gendan</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Gendan de&amp;tte bibliotek</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Vil du gendanne placering, synlighed, rækkefølge og ikoner for alle biblioteker?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Gendan standarder</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Alle filer (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Stan&amp;dardikon</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Ikonet blev afvist</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Ikon:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Ikoner (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Drevet er ikke længere tilgængeligt.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Skrivebordet er ikke tilgængeligt.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Denne diskenhed kan ikke omdøbes.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Navnet er for langt til dette filsystem.</translation>
     </message>
 </context>
 </TS>

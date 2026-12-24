@@ -1894,6 +1894,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>稍後重新啟動</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>媒體櫃</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4612,6 +4616,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>可用空間</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>內容(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>重新命名(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>在終端機中開啟(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>容量：</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>建立捷徑(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>裝置：</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>狀態：</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>格式化(&amp;A)…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>名稱：</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>無法開啟磁碟工具。</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>無法建立捷徑。</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>無法重新命名磁碟區。</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>未掛載</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 - 內容</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>檔案系統：</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>類型：</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6583,6 +6651,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>下載</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>新的磁碟區名稱：</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>無法重新命名磁碟區。</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>重新命名</translation>
     </message>
 </context>
 <context>
@@ -9615,6 +9695,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>取消復原</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>無法開啟“%1”：該位置沒有回應。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>無法讀取檔案。</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>此檔案不是有效的 SVG、PNG 或 ICO 圖片 (PNG 和 ICO 最大為 2048 × 2048 像素)。</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>檔案太大 (上限為 1 MB)。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>位置(&amp;L)...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>還原預設值(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>圖示(&amp;I)...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>按下 [確定] 或 [套用] 後變更才會生效。不會移動或刪除任何檔案。</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>媒體櫃</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>選取的媒體櫃</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>媒體櫃</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>選擇 %1 的位置</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>選擇圖示</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>位置：</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>下移(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>上移(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>導覽窗格的資料夾。這些變更僅套用於 ExplorerQt：不會移動任何檔案，系統資料夾保持原狀。</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>還原</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>還原此媒體櫃(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>要還原所有媒體櫃的位置、可見性、順序和圖示嗎？</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>還原預設值</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>所有檔案 (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>標準圖示(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>圖示遭到拒絕</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>圖示：</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>圖示 (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>磁碟機已無法使用。</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>桌面無法使用。</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>無法重新命名此磁碟區。</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>名稱對此檔案系統而言太長。</translation>
     </message>
 </context>
 </TS>

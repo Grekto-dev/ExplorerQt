@@ -1893,6 +1893,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>הפעל מחדש מאוחר יותר</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>ספריות</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4617,6 +4621,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>שטח פנוי</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;מאפיינים</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>ש&amp;נה שם</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>פתח ב&amp;טרמינל</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>קיבולת:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>צור &amp;קיצור דרך</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>התקן:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>מצב:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>את&amp;חל…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>שם:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>לא ניתן היה לפתוח את כלי הדיסקים.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>לא ניתן היה ליצור את קיצור הדרך.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>לא ניתן היה לשנות את שם אמצעי האחסון.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>לא מעוגן</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>מאפיינים של %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>מערכת קבצים:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>סוג:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6588,6 +6656,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>הורדות</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>שם חדש לאמצעי האחסון:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>לא ניתן היה לשנות את שם אמצעי האחסון.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>שנה שם</translation>
     </message>
 </context>
 <context>
@@ -9620,6 +9700,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>ביצוע חוזר</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>לא ניתן לפתוח את “%1”: המיקום לא הגיב.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>לא ניתן היה לקרוא את הקובץ.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>הקובץ אינו תמונת SVG,‏ PNG או ICO תקינה (PNG ו-ICO עד 2048 × 2048 פיקסלים).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>הקובץ גדול מדי (המגבלה היא 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;מיקום...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;שחזר ברירות מחדל</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;סמל...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>השינוי ייכנס לתוקף בלחיצה על אישור או החל. שום קובץ לא יועבר או יימחק.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>ספרייה</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>הספרייה שנבחרה</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>ספריות</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>ביטול</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>בחר את המיקום של %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>בחר סמל</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>מיקום</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>מיקום:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>הזז למ&amp;טה</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>הזז למ&amp;עלה</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>התיקיות של חלונית הניווט. השינויים חלים על ExplorerQt בלבד: שום קובץ לא מועבר ותיקיות המערכת נשארות כפי שהן.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>שחזר</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>שחזר ספרייה &amp;זו</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>לשחזר את המיקום, הנראות, הסדר והסמלים של כל הספריות?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>שחזר ברירות מחדל</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>כל הקבצים (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>סמל &amp;רגיל</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>הסמל נדחה</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>סמל:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>סמלים (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>הכונן אינו זמין עוד.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>שולחן העבודה אינו זמין.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>לא ניתן לשנות את השם של אמצעי אחסון זה.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>השם ארוך מדי עבור מערכת קבצים זו.</translation>
     </message>
 </context>
 </TS>

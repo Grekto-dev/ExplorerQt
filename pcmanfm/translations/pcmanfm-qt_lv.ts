@@ -1884,6 +1884,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>Pārstartēt vēlāk</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotēkas</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4600,6 +4604,70 @@ Vai tomēr vēlaties apvienot šo mapi</translation>
         <source>Espaço livre</source>
         <translation>Brīvā vieta</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Rekvizīti</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Pār&amp;saukt</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Atvērt &amp;terminālī</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Ietilpība:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Izveidot saīs&amp;ni</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Ierīce:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Statuss:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Formatēt…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nosaukums:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Disku rīku neizdevās atvērt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Saīsni neizdevās izveidot.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Sējumu neizdevās pārsaukt.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Nav pievienots</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 rekvizīti</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Failu sistēma:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tips:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6571,6 +6639,18 @@ Ja lietosiet tagad, šīs izmaiņas tiks zaudētas.</translation>
     <message>
         <source>Downloads</source>
         <translation>Lejupielādes</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Jaunais sējuma nosaukums:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Sējumu neizdevās pārsaukt.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Pārsaukt</translation>
     </message>
 </context>
 <context>
@@ -9603,6 +9683,146 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <source>Refazer</source>
         <translation>Atkārtot</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Nevarēja atvērt “%1”: atrašanās vieta neatbildēja.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Failu neizdevās nolasīt.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Fails nav derīgs SVG, PNG vai ICO attēls (PNG un ICO līdz 2048 × 2048 pikseļiem).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Fails ir pārāk liels (ierobežojums ir 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Atrašanās vieta...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>Atjaunot &amp;noklusējumus</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Ikona...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Izmaiņas stājas spēkā, nospiežot Labi vai Lietot. Neviens fails netiek pārvietots vai dzēsts.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Bibliotēka</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Atlasītā bibliotēka</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotēkas</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Izvēlieties %1 atrašanās vietu</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Izvēlieties ikonu</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Atrašanās vieta</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Atrašanās vieta:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Pārvietot le&amp;jup</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Pārvietot a&amp;ugšup</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Navigācijas rūts mapes. Izmaiņas attiecas tikai uz ExplorerQt: neviens fails netiek pārvietots, un sistēmas mapes paliek nemainītas.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Atjaunot</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Atjaunot šo &amp;bibliotēku</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Vai atjaunot visu bibliotēku atrašanās vietu, redzamību, secību un ikonas?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Atjaunot noklusējumus</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Visi faili (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;Standarta ikona</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Ikona noraidīta</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Ikona:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Ikonas (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Disks vairs nav pieejams.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Darbvirsma nav pieejama.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Šo sējumu nevar pārsaukt.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Nosaukums šai failu sistēmai ir pārāk garš.</translation>
     </message>
 </context>
 </TS>

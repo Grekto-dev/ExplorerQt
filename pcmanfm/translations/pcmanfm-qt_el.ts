@@ -1895,6 +1895,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>Επανεκκίνηση αργότερα</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Βιβλιοθήκες</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4616,6 +4620,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>Ελεύθερος χώρος</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>Ι&amp;διότητες</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Μετονο&amp;μασία</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Άνοιγμα στο &amp;Τερματικό</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Χωρητικότητα:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Δημιουργία &amp;συντόμευσης</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Συσκευή:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Κατάσταση:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Διαμόρφωση…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Όνομα:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Δεν ήταν δυνατό το άνοιγμα του εργαλείου δίσκων.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Δεν ήταν δυνατή η δημιουργία της συντόμευσης.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Δεν ήταν δυνατή η μετονομασία του τόμου.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Δεν έχει προσαρτηθεί</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Ιδιότητες: %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Σύστημα αρχείων:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Τύπος:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6587,6 +6655,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>Λήψεις</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Νέο όνομα τόμου:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Δεν ήταν δυνατή η μετονομασία του τόμου.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Μετονομασία</translation>
     </message>
 </context>
 <context>
@@ -9619,6 +9699,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>Επανάληψη</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Δεν ήταν δυνατό το άνοιγμα του “%1”: η τοποθεσία δεν ανταποκρίθηκε.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Δεν ήταν δυνατή η ανάγνωση του αρχείου.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Το αρχείο δεν είναι έγκυρη εικόνα SVG, PNG ή ICO (PNG και ICO έως 2048 × 2048 pixel).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Το αρχείο είναι πολύ μεγάλο (το όριο είναι 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Θέση...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Επαναφορά προεπιλογών</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>Ει&amp;κονίδιο...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Η αλλαγή ισχύει με το OK ή την Εφαρμογή. Κανένα αρχείο δεν μετακινείται ή διαγράφεται.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Βιβλιοθήκη</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Επιλεγμένη βιβλιοθήκη</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Βιβλιοθήκες</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Άκυρο</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Επιλέξτε τη θέση για: %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Επιλέξτε ένα εικονίδιο</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Θέση</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Θέση:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Μετακίνηση &amp;κάτω</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Μετακίνηση ε&amp;πάνω</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Φάκελοι του παραθύρου περιήγησης. Οι αλλαγές ισχύουν μόνο για το ExplorerQt: κανένα αρχείο δεν μετακινείται και οι φάκελοι συστήματος παραμένουν ως έχουν.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Επαναφορά</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Επαναφορά αυ&amp;τής της βιβλιοθήκης</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Να γίνει επαναφορά της θέσης, της ορατότητας, της σειράς και των εικονιδίων όλων των βιβλιοθηκών;</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Επαναφορά προεπιλογών</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Όλα τα αρχεία (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;Τυπικό εικονίδιο</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Το εικονίδιο απορρίφθηκε</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Εικονίδιο:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Εικονίδια (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Η μονάδα δίσκου δεν είναι πλέον διαθέσιμη.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Η Επιφάνεια εργασίας δεν είναι διαθέσιμη.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Δεν είναι δυνατή η μετονομασία αυτού του τόμου.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Το όνομα είναι πολύ μεγάλο για αυτό το σύστημα αρχείων.</translation>
     </message>
 </context>
 </TS>

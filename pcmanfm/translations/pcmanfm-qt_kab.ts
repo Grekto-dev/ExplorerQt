@@ -1635,6 +1635,10 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
         <source>Seguir o sistema</source>
         <translation>Ḍfer anagraw</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Tilbaditin</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -3621,6 +3625,62 @@ lxsudo dbus-run-session -- %s</translation>
         <source>Espaço livre</source>
         <translation>Tallunt tilelli</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Iraten</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>&amp;Beddel isem</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ldi deg &amp;tdiwent</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Snulfu &amp;anegzum</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Allal:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Addad:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Fermet…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Isem:</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Ur izmir ara ad yettwasnulfu unegzum.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Ur izmir ara ad yettwabeddel yisem n wableɣ.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Ur yettwaserkeb ara</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Iraten n %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Anagraw n yifuyla:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Anaw:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -4527,6 +4587,18 @@ lxsudo dbus-run-session -- %s</translation>
         <source>Downloads</source>
         <translation>Isidar</translation>
     </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Isem amaynut n wableɣ:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Ur izmir ara ad yettwabeddel yisem n wableɣ.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Snifel isem</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerNavMenu</name>
@@ -5276,6 +5348,119 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Cancelar</source>
         <translation>Sefsex</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Ur izmir ara ad yettwɣer ufaylu.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Afaylu meqqer aṭas (talast d 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Adig...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Err-d ayen yellan s wudem amezwer</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Tignit...</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Tamkarḍit</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Tamkarḍit yettwafernen</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Tilbaditin</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Fren adig n %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Fren tignit</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Adig</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Adig:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Smutti d akessa&amp;r</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Smutti d asawe&amp;n</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Err-d</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Err-d tam&amp;karḍit-a</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Err-d ayen yellan s wudem amezwer</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Akk ifuyla (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Tignit ta&amp;mezwert</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Tignit:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Tignitin (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Aɣenjaw ulac-it yakan.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Tanarit ulac-itt.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Ur izmir ara ad yettwabeddel yisem n wableɣ-a.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Isem ɣezzif aṭas i unagraw-a n yifuyla.</translation>
     </message>
 </context>
 </TS>

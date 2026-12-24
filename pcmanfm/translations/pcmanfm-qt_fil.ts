@@ -1884,6 +1884,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>I-restart mamaya</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Mga Library</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4596,6 +4600,70 @@ Gusto mo pa rin bang pagsamahin ang folder na ito</translation>
         <source>Espaço livre</source>
         <translation>Libreng espasyo</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>Mga P&amp;roperty</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Palitan ang pa&amp;ngalan</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Buksan sa &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Kapasidad:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Gumawa ng &amp;shortcut</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Device:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Status:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>I-forma&amp;t…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Pangalan:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Hindi mabuksan ang tool para sa disk.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Hindi nagawa ang shortcut.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Hindi napalitan ang pangalan ng volume.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Hindi naka-mount</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Mga Property ng %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>File system:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Uri:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6567,6 +6635,18 @@ Kung maglalapat ka ngayon, mawawala ang mga pagbabagong iyon.</translation>
     <message>
         <source>Downloads</source>
         <translation>Mga Download</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Bagong pangalan ng volume:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Hindi napalitan ang pangalan ng volume.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Palitan ang pangalan</translation>
     </message>
 </context>
 <context>
@@ -9599,6 +9679,146 @@ Ang “Ipakita sa folder” sa ibang app ay nagbubukas ng ExplorerQt na nakapili
     <message>
         <source>Refazer</source>
         <translation>I-redo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Hindi mabuksan ang “%1”: hindi sumagot ang lokasyon.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Hindi mabasa ang file.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Ang file ay hindi wastong larawang SVG, PNG o ICO (PNG at ICO hanggang 2048 × 2048 pixel).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Masyadong malaki ang file (1 MB ang limitasyon).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Lokasyon...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Ibalik ang mga default</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Icon...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Magkakabisa ang pagbabago sa OK o Ilapat. Walang file na ililipat o buburahin.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Library</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Napiling library</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Mga Library</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Piliin ang lokasyon ng %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Pumili ng icon</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Lokasyon</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Lokasyon:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Ilipat pa&amp;baba</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Ilipat pa&amp;taas</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Mga folder ng navigation pane. Sa ExplorerQt lang nalalapat ang mga pagbabago: walang file na ililipat at mananatili sa dati ang mga folder ng system.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Ibalik</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Ibalik ang library na i&amp;to</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Ibalik ang lokasyon, visibility, pagkakasunod-sunod at mga icon ng lahat ng library?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Ibalik ang mga default</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Lahat ng file (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Karaniwang icon (&amp;S)</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Tinanggihan ang icon</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Icon:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Mga icon (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Hindi na available ang drive.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Hindi available ang Desktop.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Hindi mapapalitan ang pangalan ng volume na ito.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Masyadong mahaba ang pangalan para sa file system na ito.</translation>
     </message>
 </context>
 </TS>

@@ -1876,6 +1876,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>Atosaigh ar ball</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Leabharlanna</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4591,6 +4595,70 @@ An mian leat an fillteán seo a chumasc fós</translation>
         <source>Espaço livre</source>
         <translation>Spás saor</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Airíonna</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Athain&amp;mnigh</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Oscail sa &amp;Teirminéal</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Toilleadh:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Cruthaigh &amp;aicearra</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Gléas:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Stádas:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Formáidigh…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Ainm:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Níorbh fhéidir an uirlis diosca a oscailt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Níorbh fhéidir an t-aicearra a chruthú.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Níorbh fhéidir an t-imleabhar a athainmniú.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Gan feistiú</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Airíonna %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Córas comhad:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Cineál:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6562,6 +6630,18 @@ Má chuireann tú i bhfeidhm anois, caillfear na hathruithe sin.</translation>
     <message>
         <source>Downloads</source>
         <translation>Íoslódálacha</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Ainm nua an imleabhair:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Níorbh fhéidir an t-imleabhar a athainmniú.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Athainmnigh</translation>
     </message>
 </context>
 <context>
@@ -9594,6 +9674,146 @@ Osclaíonn “Taispeáin san fhillteán” in aipeanna eile ExplorerQt agus an c
     <message>
         <source>Refazer</source>
         <translation>Athdhéan</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Níorbh fhéidir “%1” a oscailt: níor fhreagair an suíomh.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Níorbh fhéidir an comhad a léamh.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Ní pictiúr bailí SVG, PNG ná ICO é an comhad (PNG agus ICO suas le 2048 × 2048 picteilín).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Tá an comhad rómhór (is é 1 MB an teorainn).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Suíomh...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>Athchuir an &amp;réamhshocrú</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>Í&amp;ocón...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Cuirtear an t-athrú i bhfeidhm le OK nó Cuir i bhFeidhm. Ní bhogtar ná ní scriostar aon chomhad.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Leabharlann</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>An leabharlann roghnaithe</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Leabharlanna</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Roghnaigh suíomh %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Roghnaigh íocón</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Suíomh</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Suíomh:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Bog sío&amp;s</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Bog s&amp;uas</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Fillteáin an phána nascleanúna. Baineann na hathruithe le ExplorerQt amháin: ní bhogtar aon chomhad agus fanann fillteáin an chórais mar atá.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Athchuir</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>A&amp;thchuir an leabharlann seo</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>An bhfuil fonn ort suíomh, infheictheacht, ord agus íocóin na leabharlann go léir a athchur?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Athchuir an réamhshocrú</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Gach comhad (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>Íocón &amp;caighdeánach</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Diúltaíodh don íocón</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Íocón:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Íocóin (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Níl an tiomántán ar fáil a thuilleadh.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Níl an Deasc ar fáil.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Ní féidir an t-imleabhar seo a athainmniú.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Tá an t-ainm rófhada don chóras comhad seo.</translation>
     </message>
 </context>
 </TS>

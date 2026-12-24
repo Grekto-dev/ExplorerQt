@@ -1868,6 +1868,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>Restartigi poste</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotekoj</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4579,6 +4583,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>Libera spaco</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Ecoj</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>&amp;Alinomi</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Malfermi en &amp;Terminalo</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Kapacito:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Krei &amp;ŝparvojon</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Aparato:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Stato:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;Formati…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nomo:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Ne eblis malfermi la diskan ilon.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Ne eblis krei la ŝparvojon.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Ne eblis alinomi la datumportilon.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Ne muntita</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Atributoj de %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Dosiersistemo:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Tipo:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6550,6 +6618,18 @@ Se vi aplikas nun, tiuj ŝanĝoj perdiĝos.</translation>
     <message>
         <source>Downloads</source>
         <translation>Elŝutoj</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Nova nomo de la datumportilo:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Ne eblis alinomi la datumportilon.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Alinomi</translation>
     </message>
 </context>
 <context>
@@ -9582,6 +9662,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>Refari</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Ne eblis malfermi «%1»: la loko ne respondis.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Ne eblis legi la dosieron.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>La dosiero ne estas valida bildo SVG, PNG aŭ ICO (PNG kaj ICO ĝis 2048 × 2048 bilderoj).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>La dosiero estas tro granda (la limo estas 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Loko...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Restarigi implicitojn</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Piktogramo...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>La ŝanĝo efektiviĝas per Bone aŭ Apliki. Neniu dosiero estas movata aŭ forigata.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Biblioteko</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Elektita biblioteko</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotekoj</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Elektu la lokon de %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Elektu piktogramon</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Loko</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Loko:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Movi &amp;malsupren</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Movi s&amp;upren</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Dosierujoj de la navigada panelo. La ŝanĝoj validas nur por ExplorerQt: neniu dosiero estas movata kaj la sistemaj dosierujoj restas senŝanĝaj.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restaŭri</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Restaŭri ĉi &amp;tiun bibliotekon</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Ĉu restarigi la lokon, videblecon, ordon kaj piktogramojn de ĉiuj bibliotekoj?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restarigi implicitojn</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Ĉiuj dosieroj (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;Norma piktogramo</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Piktogramo rifuzita</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Piktogramo:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Piktogramoj (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>La diskingo ne plu disponeblas.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>La labortablo ne disponeblas.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Ĉi tiu datumportilo ne povas esti alinomita.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>La nomo estas tro longa por ĉi tiu dosiersistemo.</translation>
     </message>
 </context>
 </TS>

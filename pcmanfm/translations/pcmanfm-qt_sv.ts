@@ -1893,6 +1893,10 @@ Det kan vara bra att behålla dom om mapparna återskapas.</translation>
         <source>Reiniciar depois</source>
         <translation>Starta om senare</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotek</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4615,6 +4619,70 @@ Vill du ändå sammanfoga den här mappen</translation>
         <source>Espaço livre</source>
         <translation>Ledigt utrymme</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;Egenskaper</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>Byt &amp;namn</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Öppna i &amp;Terminal</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>Kapacitet:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>Skapa &amp;genväg</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>Enhet:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>Status:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>Forma&amp;tera…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Namn:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>Det gick inte att öppna diskverktyget.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>Det gick inte att skapa genvägen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Det gick inte att byta namn på volymen.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>Inte monterad</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>Egenskaper för %1</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>Filsystem:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Typ:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6586,6 +6654,18 @@ Om du tillämpar nu går de ändringarna förlorade.</translation>
     <message>
         <source>Downloads</source>
         <translation>Hämtade filer</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>Nytt volymnamn:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>Det gick inte att byta namn på volymen.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>Byt namn</translation>
     </message>
 </context>
 <context>
@@ -9618,6 +9698,146 @@ Vill du ersätta den?</translation>
     <message>
         <source>Refazer</source>
         <translation>Gör om</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Det gick inte att öppna ”%1”: platsen svarade inte.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>Det gick inte att läsa filen.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>Filen är inte en giltig SVG-, PNG- eller ICO-bild (PNG och ICO upp till 2048 × 2048 bildpunkter).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>Filen är för stor (gränsen är 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Plats...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Återställ standardvärden</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Ikon...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>Ändringen börjar gälla med OK eller Verkställ. Inga filer flyttas eller tas bort.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Bibliotek</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Markerat bibliotek</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Bibliotek</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Välj plats för %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Välj en ikon</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Plats</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Plats:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Flytta &amp;ned</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>Flytta &amp;upp</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Mappar i navigeringsfönstret. Ändringarna gäller endast ExplorerQt: inga filer flyttas och systemmapparna förblir som de är.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Återställ</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Återställ de&amp;tta bibliotek</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Vill du återställa plats, synlighet, ordning och ikoner för alla bibliotek?</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Återställ standardvärden</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>Alla filer (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;Standardikon</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Ikonen avvisades</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Ikon:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Ikoner (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>Enheten är inte längre tillgänglig.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>Skrivbordet är inte tillgängligt.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>Det går inte att byta namn på den här volymen.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>Namnet är för långt för det här filsystemet.</translation>
     </message>
 </context>
 </TS>

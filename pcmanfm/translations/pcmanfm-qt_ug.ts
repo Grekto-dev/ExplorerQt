@@ -1866,6 +1866,10 @@ They might be useful if those folders are created again.</source>
         <source>Reiniciar depois</source>
         <translation>كېيىن قايتا قوزغات</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>ئامبارلار</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -4573,6 +4577,70 @@ Ainda deseja mesclar esta pasta</source>
         <source>Espaço livre</source>
         <translation>بوش ئورۇن</translation>
     </message>
+    <message>
+        <source>&amp;Propriedades</source>
+        <translation>&amp;خاسلىق</translation>
+    </message>
+    <message>
+        <source>&amp;Renomear</source>
+        <translation>ئاتىنى &amp;ئۆزگەرت</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;تېرمىنالدا ئاچ</translation>
+    </message>
+    <message>
+        <source>Capacidade:</source>
+        <translation>سىغىمى:</translation>
+    </message>
+    <message>
+        <source>Criar atal&amp;ho</source>
+        <translation>&amp;تېزلەتمە قۇر</translation>
+    </message>
+    <message>
+        <source>Dispositivo:</source>
+        <translation>ئۈسكۈنە:</translation>
+    </message>
+    <message>
+        <source>Estado:</source>
+        <translation>ھالىتى:</translation>
+    </message>
+    <message>
+        <source>Forma&amp;tar…</source>
+        <translation>&amp;فورماتلاش…</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>ئاتى:</translation>
+    </message>
+    <message>
+        <source>Não foi possível abrir a ferramenta de discos.</source>
+        <translation>دىسكا قورالىنى ئاچقىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar o atalho.</source>
+        <translation>تېزلەتمىنى قۇرغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>ئاۋازنىڭ ئاتىنى ئۆزگەرتكىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Não montado</source>
+        <translation>يۈكلەنمىگەن</translation>
+    </message>
+    <message>
+        <source>Propriedades de %1</source>
+        <translation>%1 نىڭ خاسلىقى</translation>
+    </message>
+    <message>
+        <source>Sistema de arquivos:</source>
+        <translation>ھۆججەت سىستېمىسى:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>تىپى:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerContextMenu</name>
@@ -6544,6 +6612,18 @@ Se você aplicar agora, essas alterações serão perdidas.</source>
     <message>
         <source>Downloads</source>
         <translation>چۈشۈرۈلگەنلەر</translation>
+    </message>
+    <message>
+        <source>Novo nome do volume:</source>
+        <translation>يېڭى ئاۋاز ئاتى:</translation>
+    </message>
+    <message>
+        <source>Não foi possível renomear o volume.</source>
+        <translation>ئاۋازنىڭ ئاتىنى ئۆزگەرتكىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Renomear</source>
+        <translation>ئاتىنى ئۆزگەرت</translation>
     </message>
 </context>
 <context>
@@ -9576,6 +9656,146 @@ Deseja substituí-lo?</source>
     <message>
         <source>Refazer</source>
         <translation>قايتا قىلىش</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>“%1” نى ئاچقىلى بولمىدى: ئورۇن ئىنكاس قايتۇرمىدى.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>ھۆججەتنى ئوقۇغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>بۇ ھۆججەت ئىناۋەتلىك SVG، PNG ياكى ICO رەسىمى ئەمەس (PNG ۋە ICO ئەڭ چوڭ 2048 × 2048 پىكسېل).</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>ھۆججەت بەك چوڭ (چەك 1 MB).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;ئورنى...</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;كۆڭۈلدىكىنى ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;سىنبەلگە...</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>ئۆزگەرتىش OK ياكى «قوللان» بېسىلغاندا كۈچكە ئىگە بولىدۇ. ھېچقانداق ھۆججەت يۆتكەلمەيدۇ ياكى ئۆچۈرۈلمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>ئامبار</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>تاللانغان ئامبار</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>ئامبارلار</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>%1 نىڭ ئورنىنى تاللاڭ</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>سىنبەلگە تاللاڭ</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>ئورنى</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>ئورنى:</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>&amp;تۆۋەنگە يۆتكە</translation>
+    </message>
+    <message>
+        <source>Mover para ci&amp;ma</source>
+        <translation>&amp;ئۈستىگە يۆتكە</translation>
+    </message>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>يېتەكلەش تاختىسىدىكى قىسقۇچلار. ئۆزگەرتىشلەر پەقەت ExplorerQt غىلا قوللىنىلىدۇ: ھېچقانداق ھۆججەت يۆتكەلمەيدۇ، سىستېما قىسقۇچلىرى ئۆزگەرمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>&amp;بۇ ئامبارنى ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>بارلىق ئامبارلارنىڭ ئورنى، كۆرۈنۈشچانلىقى، تەرتىپى ۋە سىنبەلگىلىرى ئەسلىگە كەلتۈرۈلسۇنمۇ؟</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>كۆڭۈلدىكىنى ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>بارلىق ھۆججەتلەر (*)</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;ئۆلچەملىك سىنبەلگە</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>سىنبەلگە رەت قىلىندى</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>سىنبەلگە:</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>سىنبەلگىلەر (*.svg *.png *.ico)</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerVolume</name>
+    <message>
+        <source>A unidade não está mais disponível.</source>
+        <translation>قوزغاتقۇچ ئەمدى ئىشلەتكىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>A Área de Trabalho não está disponível.</source>
+        <translation>ئۈستەل يۈزىنى ئىشلەتكىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Não é possível renomear este volume.</source>
+        <translation>بۇ ئاۋازنىڭ ئاتىنى ئۆزگەرتكىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>O nome é longo demais para este sistema de arquivos.</source>
+        <translation>ئات بۇ ھۆججەت سىستېمىسى ئۈچۈن بەك ئۇزۇن.</translation>
     </message>
 </context>
 </TS>
