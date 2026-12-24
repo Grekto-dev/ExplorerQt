@@ -835,7 +835,7 @@ class PublicDocs(unittest.TestCase):
         import json
         s = json.loads(text('docs/origin-stats.json'))
         changelog = text('CHANGELOG.md')
-        current = changelog[changelog.index('## [0.4.0]'):changelog.index('## [0.4.0]')]   # the release the measurement belongs to
+        current = changelog[changelog.index('## [0.4.0]'):changelog.index('## [0.3.6]')]   # the release the measurement belongs to
         for rel, body in (('CHANGELOG.md [0.4.0]', current), ('docs/RELEASE_NOTES_0.4.0.md', text('docs/RELEASE_NOTES_0.4.0.md'))):
             self.assertTrue(f"{s['ctest_entries']} CTest entries" in body, f'{rel} must quote the measured number of CTest entries')
             m = re.search(r'([\d.]+) % of the original PCManFM-Qt lines are still present', body)
