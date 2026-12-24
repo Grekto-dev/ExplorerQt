@@ -90,6 +90,8 @@ private:
     void publish();
     static QString directory();
     static State normalized(State state);
+    static State stored(const QString& folder);
+    static State merged(State disk, const State& before, const State& after);
 
     State state_;
     QString loadedFrom_;

@@ -35,6 +35,7 @@
 #include <memory>
 
 #include <fcntl.h>
+#include <sys/file.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -466,8 +467,14 @@ void ExplorerLibraries::load() {
     ExplorerAsyncSave::waitIdle();   // a write still queued is what must be read
     loadedProfile_ = profileOfThisProcess();
     loadedFrom_ = directory();
+    state_ = stored(loadedFrom_);
+    publish();
+}
+
+// What the file of the folder says now (a missing or damaged one: the standard libraries).
+ExplorerLibraries::State ExplorerLibraries::stored(const QString& folder) {
     State state;
-    const QByteArray text = readBounded(loadedFrom_ + QStringLiteral("/libraries.json"), kMaxStateBytes);
+    const QByteArray text = readBounded(folder + QStringLiteral("/libraries.json"), kMaxStateBytes);
     const QJsonObject root = QJsonDocument::fromJson(text).object();
     QList<Id> order;
     const QJsonArray orderArray = root.value(QStringLiteral("order")).toArray();
@@ -483,8 +490,20 @@ void ExplorerLibraries::load() {
         const QString icon = o.value(QStringLiteral("icon")).toString();
         if(safeIconName(icon)) library.icon = icon;
     }
-    state_ = normalized(state);
-    publish();
+    return normalized(state);
+}
+
+// Another program of the same profile (a second process) writes the same file: only what changed here goes over what is there.
+ExplorerLibraries::State ExplorerLibraries::merged(State disk, const State& before, const State& after) {
+    for(int i = 0; i < kCount; ++i) {
+        const Library& was = before.libraries[i];
+        const Library& is = after.libraries[i];
+        if(is.path != was.path) disk.libraries[i].path = is.path;
+        if(is.shown != was.shown) disk.libraries[i].shown = is.shown;
+        if(is.icon != was.icon) disk.libraries[i].icon = is.icon;
+    }
+    if(after.order != before.order) disk.order = after.order;
+    return disk;
 }
 
 // The paths for every thread and the pictures, read once here: no paint ever opens a file.
@@ -531,6 +550,7 @@ void ExplorerLibraries::apply(const State& requested, const QStringList& unhide)
         }
     }
     const bool stateChanged = next != state_;
+    const State before = state_;
     state_ = next;
     QList<QPair<QString, QByteArray>> pictures;
     for(const Library& library : std::as_const(state_.libraries))
@@ -540,8 +560,13 @@ void ExplorerLibraries::apply(const State& requested, const QStringList& unhide)
     // lasts as long as that dialog, as the hidden places do.
     if(stateChanged && (qobject_cast<Application*>(QCoreApplication::instance()) || !sDirectoryOverride.isEmpty())) {
         const QString folder = loadedFrom_;
-        const State written = state_;
-        ExplorerAsyncSave::run([folder, written, pictures] {
+        const State after = state_;
+        ExplorerAsyncSave::run([folder, before, after, pictures] {
+            // read, merge and write under a lock of the folder, so that two processes never write over each other
+            QDir().mkpath(folder);
+            const int lock = ::open(QFile::encodeName(folder).constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+            if(lock >= 0) ::flock(lock, LOCK_EX);
+            const State written = merged(stored(folder), before, after);
             const QString json = folder + QStringLiteral("/libraries.json");
             const QString icons = iconFolder(folder);
             QStringList used;
@@ -553,13 +578,13 @@ void ExplorerLibraries::apply(const State& requested, const QStringList& unhide)
             }
             if(written == State()) QFile::remove(json);   // standard libraries: no file, like a profile that never had one
             else {
-                QDir().mkpath(folder);
                 QSaveFile f(json);
                 if(f.open(QIODevice::WriteOnly)) { f.write(toJson(written)); f.commit(); }
             }
             const QStringList stored = QDir(icons).entryList(QDir::Files);
             for(const QString& file : stored) if(safeIconName(file) && !used.contains(file)) QFile::remove(icons + u'/' + file);
             if(used.isEmpty()) QDir().rmdir(icons);
+            if(lock >= 0) ::close(lock);   // releases the lock
         });
     }
     if(!places.isEmpty()) {

@@ -913,6 +913,42 @@ private Q_SLOTS:
         QCOMPARE(L::path(L::Music), xdg("fx/Musicas2"));
     }
 
+    // Two programs of one profile (two primary processes): what this one writes keeps what the other one chose since it started.
+    void aWriteKeepsWhatAnotherProcessChose() {
+        const QString dir = xdg("fx/two-profile"), other = xdg("fx/two-other");
+        QDir(dir).removeRecursively();
+        QDir(other).removeRecursively();
+        QDir().mkpath(dir);
+        const auto restore = qScopeGuard([&] { ExplorerLibraries::setDirectoryForTests(QString()); });
+        using L = ExplorerLibraries;
+        L::setDirectoryForTests(dir);   // this process has read the (empty) profile
+        // the other process: a moved library with a picture of its own, a new order (written as that process would)
+        put(dir + u"/library-icons/icon-0123456789ab.svg"_s, svgOf("#ff0000"));
+        put(dir + u"/libraries.json"_s, "{\"version\":1,\"order\":[\"videos\",\"downloads\",\"documents\",\"pictures\",\"music\",\"desktop\"],"
+                                        "\"libraries\":{\"downloads\":{\"path\":\"" + QFile::encodeName(xdg("fx/Baixados")) + "\",\"icon\":\"icon-0123456789ab.svg\"}}}");
+        L::instance()->setShown(L::Music, false);
+        L::State next = L::instance()->state();
+        next.libraries[L::Documents].path = xdg("fx/Outra");
+        L::instance()->apply(next);
+        const auto check = [&] {
+            L::setDirectoryForTests(dir);
+            const L::State s = L::instance()->state();
+            QCOMPARE(L::path(L::Downloads), xdg("fx/Baixados"));
+            QCOMPARE(L::path(L::Documents), xdg("fx/Outra"));
+            QCOMPARE(s.libraries[L::Music].shown, std::optional<bool>(false));
+            QCOMPARE(s.order.first(), L::Videos);
+            QVERIFY2(!L::customIcon(L::Downloads).isNull(), "the picture the other process stored was deleted");
+        };
+        check();
+        // back to the standard Documents folder here: the file stays, with what the other one has in it
+        next = L::instance()->state();
+        next.libraries[L::Documents].path.clear();
+        L::instance()->apply(next);
+        L::setDirectoryForTests(dir);
+        QCOMPARE(L::path(L::Documents), xdg("Documents"));
+        QCOMPARE(L::path(L::Downloads), xdg("fx/Baixados"));
+    }
+
     void capturesAndTextFit() {
         put(xdg("fx/red.svg"), svgOf("#c62828"));
         openPrefs();
