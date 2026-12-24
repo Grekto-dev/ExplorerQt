@@ -23,6 +23,8 @@
 #include <QTimer>
 #include <functional>
 #include "explorerneterrors.h"
+#include "explorervolumeactions.h"
+#include <memory>
 
 class QMenu;
 namespace Fm { class FilePath; }
@@ -352,7 +354,7 @@ private:
     int indexOfEntry(const QString& id) const;   // into entries_, shown entries only; -1 = gone
     void copyDrives(const QStringList& uris);
     void createShortcuts(const QStringList& ids);
-    void formatEntry(const QString& id);
+    void formatVolume(const ExplorerVolume::Facts& facts);   // `facts` of when the menu was opened
     void propertiesOf(const QString& id);
     void finishRename(bool commit);
     void placeRenameEditor();
@@ -400,6 +402,7 @@ private:
     bool active_ = true;
     QPointer<QLineEdit> editor_;   // in-place rename
     QString editingId_, editingLabel_;
+    std::shared_ptr<const ExplorerVolume::Facts> editingFacts_;   // the volume the editor was opened on
     quint64 openGeneration_ = 0;   // bumped when the page is left: a mount finishing later must not navigate nor complain
 };
 

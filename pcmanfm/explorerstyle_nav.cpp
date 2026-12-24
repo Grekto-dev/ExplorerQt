@@ -448,7 +448,7 @@ public:
 
     void applyStyle(bool dark) { setStyleSheet(explorerNavStyleSheet(dark)); viewport()->update(); }
     // Test seam (explorerNavRunCommand): the same execute() the menu rows call, on a chosen node.
-    void runCommand(ExplorerNavMenu::Cmd cmd, const QModelIndex& node) { execute(cmd, QPersistentModelIndex(node), contextFor(node, false)); }
+    void runCommand(ExplorerNavMenu::Cmd cmd, const QModelIndex& node) { execute(cmd, QPersistentModelIndex(node), contextFor(node, false), volumeFacts(itemOf(node))); }
 
 protected:
     void drawBranches(QPainter*, const QRect&, const QModelIndex&) const override {}
@@ -523,7 +523,9 @@ protected:
         ExplorerNavMenu::Context ctx = node.isValid() ? contextFor(node, shift) : backgroundContext();
         const QPersistentModelIndex target(node);
         ExplorerNavMenu::Hooks hooks;
-        hooks.run = [this, target, ctx](ExplorerNavMenu::Cmd cmd) { execute(cmd, target, ctx); };
+        // the drive as it is while the menu opens: what Rename and Format act on, or nothing if another one took its place
+        const ExplorerVolume::Facts volume = ctx.kind == ExplorerNavMenu::Kind::LocalDrive ? volumeFacts(itemOf(node)) : ExplorerVolume::Facts();
+        hooks.run = [this, target, ctx, volume](ExplorerNavMenu::Cmd cmd) { execute(cmd, target, ctx, volume); };
         hooks.sendTo = [this, target](QMenu* parent) -> QMenu* {
             const auto info = pathOnlyInfoOf(pathOf(target));
             if(!info) return nullptr;
@@ -745,7 +747,7 @@ private:
     }
 
     // Executes a command of the menu on the node it was opened for (the node may be gone by now: nothing happens then).
-    void execute(ExplorerNavMenu::Cmd cmd, const QPersistentModelIndex& target, const ExplorerNavMenu::Context& ctx) {
+    void execute(ExplorerNavMenu::Cmd cmd, const QPersistentModelIndex& target, const ExplorerNavMenu::Context& ctx, const ExplorerVolume::Facts& volume) {
         using ExplorerNavMenu::Cmd;
         const QModelIndex node(target);
         Fm::SidePane* sp = pane();
@@ -768,8 +770,8 @@ private:
         case Cmd::NewFolder: if(sp && path) Q_EMIT sp->createNewFolderRequested(path); break;
         case Cmd::Properties: if(const auto info = fileInfoOf(path)) showExplorerProperties(info, window()); break;
         case Cmd::Delete: if(path) QTimer::singleShot(0, this, [path, w = QPointer<QWidget>(window())] { ExplorerFilePrompts::trashFiles(Fm::FilePathList{path}, true, w); }); break;
-        case Cmd::Format: ExplorerVolume::openFormatTool(volumeFacts(item)); break;
-        case Cmd::Rename: if(ctx.kind == ExplorerNavMenu::Kind::LocalDrive) { renameVolume(volumeFacts(item)); break; }
+        case Cmd::Format: ExplorerVolume::openFormatTool(volume); break;
+        case Cmd::Rename: if(ctx.kind == ExplorerNavMenu::Kind::LocalDrive) { renameVolume(volume); break; }
             if(const auto info = fileInfoOf(path)) QTimer::singleShot(0, this, [info, w = QPointer<QWidget>(window())] { Fm::renameFile(info, w); }); break;
         case Cmd::Mount: if(item && item->type() == Fm::PlacesModelItem::Volume) mountOp([v = static_cast<Fm::PlacesModelVolumeItem*>(item)->volume()](Fm::MountOperation* op) { op->mount(v); }, ExplorerNetErrors::Operation::Mount); break;
         case Cmd::Eject:

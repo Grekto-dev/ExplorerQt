@@ -185,7 +185,7 @@ QMenu* ExplorerComputerPage::buildItemMenu(const QList<ExplorerDriveEntry>& targ
         case Row::Format: {
             if(!single || !volumeKind || !ExplorerVolume::canFormat(facts)) return nullptr;
             QAction* a = make(tr("Forma&tar…"), "explorerComputerFormat");
-            connect(a, &QAction::triggered, this, [this, id = first.id] { formatEntry(id); });
+            connect(a, &QAction::triggered, this, [this, facts] { formatVolume(facts); });
             return a;
         }
         case Row::Eject: {
@@ -396,11 +396,8 @@ void ExplorerComputerPage::createShortcuts(const QStringList& ids) {
     report(page, make());
 }
 
-void ExplorerComputerPage::formatEntry(const QString& id) {
-    const int i = indexOfEntry(id);
-    if(i < 0) return;
-    // asked again now: the menu may be old
-    if(!ExplorerVolume::openFormatTool(factsOf(entries_.at(i)))) Q_EMIT errorOccurred(tr("Não foi possível abrir a ferramenta de discos."));
+void ExplorerComputerPage::formatVolume(const ExplorerVolume::Facts& facts) {
+    if(!ExplorerVolume::openFormatTool(facts)) Q_EMIT errorOccurred(tr("Não foi possível abrir a ferramenta de discos."));
 }
 
 void ExplorerComputerPage::propertiesOf(const QString& id) {
@@ -447,6 +444,7 @@ bool ExplorerComputerPage::startRename(const QString& id) {
     editor_ = editor;
     editingId_ = id;
     editingLabel_ = facts.label;
+    editingFacts_ = std::make_shared<const ExplorerVolume::Facts>(facts);
     placeRenameEditor();
     editor->show();
     editor->setFocus(Qt::OtherFocusReason);
@@ -503,10 +501,8 @@ void ExplorerComputerPage::finishRename(bool commit) {
     editingId_.clear();
     viewport()->update();
     if(hadFocus) setFocus(Qt::OtherFocusReason);
-    if(!commit || text == editingLabel_) return;
-    const int i = indexOfEntry(id);
-    if(i < 0) return;
-    const ExplorerVolume::Facts facts = factsOf(entries_.at(i));
+    if(!commit || text == editingLabel_ || !editingFacts_) return;
+    const ExplorerVolume::Facts facts = *editingFacts_;   // not asked anew: rename() checks that this is still the volume there
     ExplorerVolume::rename(facts, text, this, [this](bool ok, const QString& error) {
         if(ok) { if(source_) source_->refresh(); return; }
         if(!error.isEmpty()) Q_EMIT errorOccurred(tr("Não foi possível renomear o volume.") + QLatin1Char('\n') + explorerSafeText(error));

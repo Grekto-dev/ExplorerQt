@@ -18,6 +18,7 @@
 #include <QDBusConnectionInterface>
 #include <QDBusMessage>
 #include <QDBusObjectPath>
+#include <QDBusVariant>
 #include <QDBusVirtualObject>
 #include <QDialog>
 #include <QDir>
@@ -60,6 +61,7 @@ class FakeUDisks : public QDBusVirtualObject {
 public:
     QStringList calls;       // "ResolveDevice /dev/sdb1", "SetLabel /org/.../sdb1 NEW"
     QString error;           // D-Bus error name SetLabel answers with (empty: success)
+    QString uuid;            // what Block.IdUUID answers (empty: the fixture's "uuid-<device>")
     bool interactive = false;
     QString introspect(const QString&) const override { return QString(); }
     bool handleMessage(const QDBusMessage& m, const QDBusConnection& c) override {
@@ -70,6 +72,11 @@ public:
             calls << QStringLiteral("ResolveDevice ") + device;
             const QList<QDBusObjectPath> found{QDBusObjectPath(QStringLiteral("/org/freedesktop/UDisks2/block_devices/") + device.section(QLatin1Char('/'), -1))};
             c.send(m.createReply(QVariant::fromValue(found)));
+            return true;
+        }
+        if(m.member() == QLatin1String("Get") && m.arguments().value(1).toString() == QLatin1String("IdUUID")) {
+            const QString id = uuid.isEmpty() ? QStringLiteral("uuid-") + m.path().section(QLatin1Char('/'), -1) : uuid;
+            c.send(m.createReply(QVariant::fromValue(QDBusVariant(id))));
             return true;
         }
         if(m.member() == QLatin1String("SetLabel")) {
@@ -235,6 +242,10 @@ class VolumeMenuTest : public QObject {
         for(int i = 0; i < ids.size(); ++i)
             QTest::mouseClick(page->viewport(), Qt::LeftButton, i ? Qt::ControlModifier : Qt::NoModifier, page->tileRect(ids.at(i)).center());
     }
+    // another stick in the same slot: /dev/sdb1 is now a different file system
+    void swapDisk(const QString& uuid) {
+        writeFile(root() + QStringLiteral("/run/udev/data/b8:17"), "E:ID_FS_TYPE=ext4\nE:ID_FS_LABEL_ENC=Dados\nE:ID_FS_UUID=" + uuid.toLatin1() + "\n");
+    }
     static bool haveBus() { return QDBusConnection::sessionBus().isConnected(); }
 
     // real mouse events through the window system path (the click gives the focus, as in the application)
@@ -280,6 +291,8 @@ private Q_SLOTS:
         QFile::remove(toolLog());
         udisks_.calls.clear();
         udisks_.error.clear();
+        udisks_.uuid.clear();
+        swapDisk(QStringLiteral("uuid-sdb1"));
         pinned_.clear(); terminals_.clear(); properties_.clear();
         source = new FakeSource;
         source->list = fixture();
@@ -777,6 +790,45 @@ private Q_SLOTS:
         edit.selectAll();
         const double ratio = selectionContrast(&edit);
         QVERIFY2(ratio >= 4.0, qPrintable(QStringLiteral("selected text contrast %1:1").arg(ratio)));
+    }
+
+    // The name is applied to the volume that was being renamed, never to whatever holds its device name by then.
+    void renameChecksTheVolumeIsStillTheSameOne_data() {
+        QTest::addColumn<bool>("udevKnows");
+        QTest::newRow("swapped: udev says so") << true;
+        QTest::newRow("swapped: only UDisks says so") << false;
+    }
+    void renameChecksTheVolumeIsStillTheSameOne() {
+        if(!haveBus()) QSKIP("no private session bus (run under dbus-run-session)");
+        QFETCH(bool, udevKnows);
+        QSignalSpy errors(page, &ExplorerComputerPage::errorOccurred);
+        select({QStringLiteral("data")});
+        typeNewLabel("data", QStringLiteral("Fotos"));
+        if(udevKnows) swapDisk(QStringLiteral("another"));
+        else udisks_.uuid = QStringLiteral("another");
+        QTest::keyClick(page->renameEditor(), Qt::Key_Return);
+        QTRY_COMPARE_WITH_TIMEOUT(errors.size(), 1, 3000);
+        QCOMPARE(setLabelCalls(), QStringList());
+        // the pane asks with the facts it read when its box opened: the same check
+        swapDisk(QStringLiteral("uuid-sdb1"));
+        const ExplorerVolume::Facts facts = ExplorerVolume::probe(QStringLiteral("/dev/sdb1"), QStringLiteral("/tmp/p17m/data"));
+        swapDisk(QStringLiteral("another"));
+        udisks_.uuid = QStringLiteral("another");
+        QString said;
+        bool done = false;
+        ExplorerVolume::rename(facts, QStringLiteral("Fotos"), this, [&](bool ok, const QString& error) { done = true; said = ok ? QString() : error; });
+        QTRY_VERIFY(done);
+        QVERIFY(!said.isEmpty());
+        QCOMPARE(setLabelCalls(), QStringList());
+    }
+    void formatChecksTheVolumeIsStillTheSameOne() {
+        QSignalSpy errors(page, &ExplorerComputerPage::errorOccurred);
+        const auto opened = menu("data", false);   // the menu is up while the disk is swapped
+        swapDisk(QStringLiteral("another"));
+        row(opened.get(), "explorerComputerFormat")->trigger();
+        QTest::qWait(300);
+        QVERIFY2(!QFile::exists(toolLog()), "the disk tool was opened on another volume");
+        QCOMPARE(errors.size(), 1);
     }
 
     void theSystemDiskAndFstabVolumesCannotBeRenamed() {

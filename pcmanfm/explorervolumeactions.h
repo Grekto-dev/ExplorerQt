@@ -21,6 +21,7 @@ struct Facts {
     QString mountPoint;     // empty while unmounted
     QString fsType;         // udev ID_FS_TYPE ("vfat", "ntfs", "ext4"); empty = unknown
     QString label;          // the file system label (may be empty)
+    QString uuid, partUuid; // identity of the file system and of its partition (udev; may be empty)
     qint64 size = -1;       // bytes of the block device (sysfs)
     bool system = false;    // holds the running system (/, /boot, /home, ...)
     bool inFstab = false;   // managed by /etc/fstab
@@ -41,6 +42,9 @@ QString formatTool();
 bool canFormat(const Facts& facts);
 // Opens the disk tool on the device (its own window asks what to do; nothing is formatted by this program). False when refused or not started.
 bool openFormatTool(const Facts& facts);
+// `facts` were read when the menu or the name box opened; asked again now, the device name may hold another volume. rename() and
+// openFormatTool() ask this themselves.
+bool isStillTheSame(const Facts& facts);
 
 // Sets the file system label through UDisks2. `done(ok, error)` runs once, unless `context` dies first; ok = false with an empty error
 // means the authentication was cancelled.

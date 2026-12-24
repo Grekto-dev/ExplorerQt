@@ -10,6 +10,7 @@
 #include <QDBusObjectPath>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
+#include <QDBusVariant>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -141,6 +142,8 @@ Facts probe(const QString& device, const QString& mountPoint, bool isSystemVolum
     const Udev u = udevOf(name);
     f.fsType = u.type;
     f.label = u.label;
+    f.uuid = u.uuid;
+    f.partUuid = u.partUuid;
     bool ok = false;
     const qint64 sectors = readSmall(QStringLiteral("/sys/class/block/%1/size").arg(name)).trimmed().toLongLong(&ok);
     if(ok && sectors > 0) f.size = sectors * 512;
@@ -175,17 +178,26 @@ bool canRename(const Facts& facts) {
     return facts.mountPoint.isEmpty() || isOnlineLabelFs(facts.fsType);
 }
 
+bool isStillTheSame(const Facts& facts) {
+    const Facts now = probe(facts.device, facts.mountPoint, facts.system);
+    if(now.device != facts.device || now.fsType != facts.fsType || now.size != facts.size || now.uuid != facts.uuid || now.partUuid != facts.partUuid)
+        return false;
+    if(facts.uuid.isEmpty() && now.label != facts.label) return false;   // nothing else tells two such volumes apart
+    return !isManagedBySystem(now);
+}
+
 QString formatTool() { return explorerResolveProgram(QStringLiteral("gnome-disks")); }
 
 bool canFormat(const Facts& facts) { return !facts.device.isEmpty() && !isManagedBySystem(facts) && !formatTool().isEmpty(); }
 
 bool openFormatTool(const Facts& facts) {
-    if(!canFormat(facts)) return false;
+    if(!canFormat(facts) || !isStillTheSame(facts)) return false;
     return QProcess::startDetached(formatTool(), {QStringLiteral("--block-device"), facts.device, QStringLiteral("--format-device")});
 }
 
 void rename(const Facts& facts, const QString& newLabel, QObject* context, std::function<void(bool, const QString&)> done) {
     if(!canRename(facts)) { done(false, tr("Não é possível renomear este volume.")); return; }
+    if(!isStillTheSame(facts)) { done(false, tr("A unidade não está mais disponível.")); return; }
     // ext* tools cut a long label silently: refuse it here instead
     if(newLabel.toUtf8().size() > labelLimit(facts.fsType) && (facts.fsType.startsWith(QLatin1String("ext")) || facts.fsType == QLatin1String("xfs"))) {
         done(false, tr("O nome é longo demais para este sistema de arquivos."));
@@ -199,19 +211,34 @@ void rename(const Facts& facts, const QString& newLabel, QObject* context, std::
     QDBusMessage resolve = udisksCall(QStringLiteral("/org/freedesktop/UDisks2/Manager"), "org.freedesktop.UDisks2.Manager", "ResolveDevice");
     resolve << QVariantMap{{QStringLiteral("path"), facts.device}} << QVariantMap();
     auto* first = new QDBusPendingCallWatcher(bus().asyncCall(resolve), context);
-    QObject::connect(first, &QDBusPendingCallWatcher::finished, context, [context, newLabel, done, failed](QDBusPendingCallWatcher* watcher) {
-        watcher->deleteLater();
-        const QDBusPendingReply<QList<QDBusObjectPath>> reply = *watcher;
-        if(reply.isError()) { failed(reply.error()); return; }
-        if(reply.value().size() != 1) { done(false, tr("A unidade não está mais disponível.")); return; }
-        QDBusMessage set = udisksCall(reply.value().first().path(), "org.freedesktop.UDisks2.Filesystem", "SetLabel");
+    const auto setLabel = [context, newLabel, done, failed](const QString& object) {
+        QDBusMessage set = udisksCall(object, "org.freedesktop.UDisks2.Filesystem", "SetLabel");
         set << newLabel << QVariantMap();
-        auto* second = new QDBusPendingCallWatcher(bus().asyncCall(set, kAuthTimeoutMs), context);
-        QObject::connect(second, &QDBusPendingCallWatcher::finished, context, [done, failed](QDBusPendingCallWatcher* w) {
+        auto* call = new QDBusPendingCallWatcher(bus().asyncCall(set, kAuthTimeoutMs), context);
+        QObject::connect(call, &QDBusPendingCallWatcher::finished, context, [done, failed](QDBusPendingCallWatcher* w) {
             w->deleteLater();
             const QDBusPendingReply<> result = *w;
             if(result.isError()) failed(result.error());
             else done(true, QString());
+        });
+    };
+    QObject::connect(first, &QDBusPendingCallWatcher::finished, context, [context, uuid = facts.uuid, done, failed, setLabel](QDBusPendingCallWatcher* watcher) {
+        watcher->deleteLater();
+        const QDBusPendingReply<QList<QDBusObjectPath>> reply = *watcher;
+        if(reply.isError()) { failed(reply.error()); return; }
+        if(reply.value().size() != 1) { done(false, tr("A unidade não está mais disponível.")); return; }
+        const QString object = reply.value().first().path();
+        if(uuid.isEmpty()) { setLabel(object); return; }
+        // the object UDisks holds for that device must be the file system that was being renamed
+        QDBusMessage get = udisksCall(object, "org.freedesktop.DBus.Properties", "Get");
+        get << QStringLiteral("org.freedesktop.UDisks2.Block") << QStringLiteral("IdUUID");
+        auto* check = new QDBusPendingCallWatcher(bus().asyncCall(get), context);
+        QObject::connect(check, &QDBusPendingCallWatcher::finished, context, [object, uuid, done, failed, setLabel](QDBusPendingCallWatcher* w) {
+            w->deleteLater();
+            const QDBusPendingReply<QDBusVariant> answer = *w;
+            if(answer.isError()) failed(answer.error());
+            else if(answer.value().variant().toString().compare(uuid, Qt::CaseInsensitive) != 0) done(false, tr("A unidade não está mais disponível."));
+            else setLabel(object);
         });
     });
 }
