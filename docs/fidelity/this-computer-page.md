@@ -91,7 +91,8 @@ What the rows do:
   unmounted (FAT, exFAT, NTFS, XFS, …) while mounted.
 * **Format…**: opens `gnome-disks --block-device DEV --format-device`, only when it is installed; never for the system disk or an fstab
   volume. This program formats nothing.
-* **Create shortcut**: a `Type=Link` desktop entry on the Desktop; an existing file is never replaced.
+* **Create shortcut**: a `Type=Link` desktop entry on the Desktop of the libraries (which can be moved in Preferences); an existing file is
+  never replaced. It opens without the "Open or execute?" question: a link only names a place.
 * **Properties** (also Alt+Enter, one item): the file properties of the mounted root; a small read-only box (name, type, file system, device,
   capacity) for an unmounted volume. A network share that is not a local path has none.
 * The user's `context-menu.json` applies to these menus, with every selected drive in the context.
@@ -108,6 +109,10 @@ the empty area's submenu wording (below).
 * Mouse: click selects, Ctrl/Shift extend, click on an empty area clears the selection (focus stays; with Ctrl or Shift it is kept), dragging draws the selection rectangle (below), double click/Enter opens, middle button and Ctrl+Enter open in a new tab, the mouse Back/Forward buttons navigate, right button inside the selection keeps it.
 * Keyboard: arrows (also between groups), Home/End, PgUp/PgDn, Ctrl+A, Ctrl+C, Ctrl+Space, F2, Alt+Enter, Esc, Enter, Menu/Shift+F10,
   typing (type-ahead). Del does not apply.
+* Keys act on what is selected: after a click on the empty area the focus rectangle stays on a tile, and F2, Enter, Alt+Enter and Ctrl+C do
+  nothing to it (the Menu key shows the background menu). F2 needs exactly one selected drive.
+* The rename box stands on the name (the old name is not drawn while it is open). Leaving it, changing tabs or closing the tab confirms.
+  Before the label is written, and before the disk tool is opened, the volume is checked to be still the one the box or menu was opened for.
 * The navigation pane's drive menu (its own measured table) now offers Format… and Rename for disk volumes under the same rules.
 
 ## Selection rectangle (drag to select)
