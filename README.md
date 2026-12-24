@@ -86,7 +86,7 @@ English is the default language: the app opens in English whatever the system lo
 
 ## Known limitations
 
-The full list, with the reasons, is in the [0.3.6 release notes](docs/RELEASE_NOTES_0.3.6.md#known-limitations). The ones that matter most:
+The full list, with the reasons, is in the [0.4.0 release notes](docs/RELEASE_NOTES_0.4.0.md#known-limitations). The ones that matter most:
 
 - X11 only; Wayland is untested.
 - The translations are machine-generated and unreviewed.
@@ -104,7 +104,7 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 - **85.2 %** of the current application code (69,342 of 81,417 lines) was written after the fork, and 14.8 % of today's lines still come from PCManFM-Qt;
 - **68.8 %** of the original PCManFM-Qt 2.4.1 lines (12,075 of 17,542) are still present. The other 31.2 % are gone: 25.2 % (4,422 lines) were in 10 upstream files that were removed whole (PCManFM-Qt's desktop-manager mode, which ExplorerQt never compiled, and its old About page) and 6.0 % (1,054 lines) were removed or rewritten inside files that remain. Earlier versions of this file said 94.6 %, a measurement taken before that dead code and the desktop mode were removed; [docs/ORIGIN.md](docs/ORIGIN.md) explains the drop file by file. ExplorerQt remains a derivative of PCManFM-Qt and the attribution above is unchanged;
-- 204 test files with 104,143 lines, 399 CTest entries (337 in a Release configuration, which does not compile the test hooks; upstream had no automated tests at the fork point).
+- 204 test files with 104,143 lines, 402 CTest entries (339 in a Release configuration, which does not compile the test hooks; upstream had no automated tests at the fork point).
 
 ## License
 
@@ -113,4 +113,4 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 ## More documentation
 
-[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.3.6](docs/RELEASE_NOTES_0.3.6.md) ([0.3.5](docs/RELEASE_NOTES_0.3.5.md), [0.3.4](docs/RELEASE_NOTES_0.3.4.md), [0.3.3](docs/RELEASE_NOTES_0.3.3.md), [0.3.2](docs/RELEASE_NOTES_0.3.2.md), [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.5](docs/RELEASE_NOTES_0.2.5.md), [0.2.4](docs/RELEASE_NOTES_0.2.4.md), [0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
+[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.4.0](docs/RELEASE_NOTES_0.4.0.md) ([0.3.6](docs/RELEASE_NOTES_0.3.6.md), [0.3.5](docs/RELEASE_NOTES_0.3.5.md), [0.3.4](docs/RELEASE_NOTES_0.3.4.md), [0.3.3](docs/RELEASE_NOTES_0.3.3.md), [0.3.2](docs/RELEASE_NOTES_0.3.2.md), [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.5](docs/RELEASE_NOTES_0.2.5.md), [0.2.4](docs/RELEASE_NOTES_0.2.4.md), [0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).

@@ -6,6 +6,46 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
+Minor release: a selection rectangle and the Windows 11 right-click menus in This PC, and a new Libraries page in Preferences. The [release notes](docs/RELEASE_NOTES_0.4.0.md) list what is known not to work.
+
+### Added
+- This PC: drag on the empty area to select several drives with a selection rectangle, in every view mode. Ctrl toggles, Shift adds, Esc cancels
+  and the view scrolls when the drag reaches an edge.
+- This PC: right-click menus for each kind of item (system disk, data disk, removable drive, optical drive, network share, several items),
+  modern and classic, in the order of Windows 11. New rows: Copy, Rename (volume label through UDisks2, also F2), Format… (opens the
+  system's disk tool), Create shortcut, Properties for unmounted volumes, Open in Terminal (Shift + right click).
+- Navigation pane: Format… and Rename for disk volumes.
+- Preferences has a new **Libraries** page for the six user folders of the navigation pane: change the location of each one (in ExplorerQt
+  only; no file is moved and the system folders are not changed), show or hide it, reorder it (buttons or drag and drop), give it your own
+  icon (SVG, PNG or ICO) and restore one library or everything to the defaults. The changes apply to every open window.
+
+### Changed
+- This PC (dark theme): in a multi-selection, the selected tiles other than the current one now use the accent border, as Windows 11 does.
+
+### Fixed
+- This PC: F2, Ctrl+C and Alt+Enter were taken by the window's file-list actions and never reached the drives.
+- A library moved to a mount that no longer answers froze the application while it was starting at This PC, and again from the navigation
+  pane, "Send to", shortcuts, Preferences and when it was opened. None of these waits on it now; a chosen folder that does not answer is
+  reported instead of opened.
+- This PC: F2 after a click on the empty area renamed the drive that only had the focus rectangle. F2 needs exactly one selected drive, and
+  Enter, Alt+Enter and the Menu key ignore an unselected one.
+- This PC: the rename box now sits on the drive's name in every view mode (it covered the usage bar) and its selected text can be read.
+  Selected text in other text boxes of the window can be read in the light theme too.
+- This PC: the shortcut of a drive opens it at once (it asked whether to open or execute it) and is made on the Desktop of the libraries.
+- With a moved library at the root of a disk, "Pin to Quick access" on that disk added a second row.
+- A library icon that names other files or expands without end (SVG) froze the application; such pictures are refused.
+- Renaming or formatting a volume checks that it is still the same volume, not another one under the same device name.
+- Two running processes of one profile no longer erase each other's library choices.
+- Preferences, Libraries: Alt+C no longer means both "Move up" and Cancel.
+- This PC: closing a tab with the rename box open confirms the name, as changing tabs does.
+- **Tests and origin statistics:** 402 CTest entries (339 in a Release configuration); 68.8 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.4.0.md](docs/RELEASE_NOTES_0.4.0.md#known-limitations).
+
 ## [0.3.6] - 2026-12-14
 
 Patch release: the arrows of the address bar list the sub-folders of remote and user-space mounts too, a click on an earlier crumb now drops the crumbs ahead (at the owner's request; Windows keeps them), and five defects found while testing 0.3.5 are fixed. The [release notes](docs/RELEASE_NOTES_0.3.6.md) list what is known not to work.
