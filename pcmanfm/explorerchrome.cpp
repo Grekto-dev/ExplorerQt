@@ -12,6 +12,7 @@
 #include "explorerpopupmotion.h"
 #include "exploreranimation.h"
 #include "explorerchrome.h"
+#include "explorerlibraries.h"
 #include "explorercontextmenu.h"
 #include "explorerbreadcrumb.h"
 #include "explorertransient.h"
@@ -1531,6 +1532,8 @@ public:
         });
         // Hover/press/flyout/cursor behaviour of the segments (docs/fidelity/address-bar-behavior.md).
         behavior_ = new BreadcrumbBehavior(bar, area, this);
+        // a library given another picture or folder: the glyph of the first crumb is decided again
+        connect(ExplorerLibraries::instance(), &ExplorerLibraries::changed, this, [this] { scheduleUpdate(); });
         // Size the existing root before the first PathBar layout and popup.
         sync();
         show();

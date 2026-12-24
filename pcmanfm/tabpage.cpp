@@ -19,6 +19,7 @@
 
 
 #include "tabpage.h"
+#include "explorerlibraries.h"
 #include "startupguard.h"
 #include "explorercontent.h"
 #include <QHeaderView>
@@ -50,7 +51,6 @@
 #include <QLabel>
 #include <QToolTip>
 #include <QDir>
-#include <QStandardPaths>
 #include "settings.h"
 #include "application.h"
 #include "desktopentrydialog.h"
@@ -500,9 +500,27 @@ void TabPage::localizeTitle(const Fm::FilePath& path) {
             }
         }
     }
-    else if(QString::fromUtf8(path.toString().get()) ==
-            QStandardPaths::writableLocation(QStandardPaths::DesktopLocation)) {
+    else if(QString::fromUtf8(path.toString().get()) == ExplorerLibraries::path(ExplorerLibraries::Desktop)) {
         title_ = tr("Desktop");
+    }
+    else {
+        // a library moved to a folder of another name keeps its own name
+        const QString local = QString::fromUtf8(path.toString().get());
+        for(const ExplorerLibraries::Id id : ExplorerLibraries::instance()->state().order) {
+            if(ExplorerLibraries::isCustomPath(id) && local == ExplorerLibraries::path(id)) {
+                title_ = ExplorerLibraries::name(id);
+                break;
+            }
+        }
+    }
+}
+
+void TabPage::refreshTitle() {
+    if(!folder_) return;   // the virtual pages (This PC, Home) are no library
+    if(const auto fi = folder_->info()) {
+        title_ = fi->displayName();
+        localizeTitle(folder_->path());
+        Q_EMIT titleChanged();
     }
 }
 

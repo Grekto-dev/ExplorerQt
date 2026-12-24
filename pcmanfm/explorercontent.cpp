@@ -5,6 +5,7 @@
 //  - header: 25 px tall dividers #e5e5e5, text #6d6d6d, hover fill #d9ebf9, sort chevron 8x5 at the top edge
 //  - type/date/size text #6d6d6d when unselected, black when selected; names black
 #include "explorercontent.h"
+#include "explorerlibraries.h"
 #include "explorersearchmodel.h"
 #include "explorersafetext.h"
 #include "explorerdatetime.h"
@@ -307,6 +308,11 @@ ExplorerFolderProxy::ExplorerFolderProxy(QObject* parent) : Fm::ProxyFolderModel
     });
     // ... and so does the Type column when the application of a type got a name (or another one): the text, and the order by it, follow without F5
     connect(ExplorerAppIcons::notifier(), &ExplorerAppIcons::Notifier::namesChanged, this, [this] { onAppNamesChanged(); });
+    // ... and the folders that are libraries with a picture of their own (explorerlibraries.h)
+    connect(ExplorerLibraries::instance(), &ExplorerLibraries::changed, this, [this] {
+        const int rows = rowCount();
+        if(rows > 0) Q_EMIT dataChanged(index(0, 0), index(rows - 1, 0), {Qt::DecorationRole});
+    });
 }
 
 void ExplorerFolderProxy::onAppNamesChanged() {
@@ -378,6 +384,13 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
     // thumbnail (a QImage) is not an icon and stays as libfm made it.
     if(role == Qt::DecorationRole && col == 0 && base.metaType() == QMetaType::fromType<QIcon>()) {
         if(auto info = fileInfoFromIndex(index)) {
+            // the own picture of a library folder; nobody who never chose one pays more than this test
+            if(ExplorerLibraries::hasCustomIcons() && info->isDir()) {
+                if(const auto local = info->path().localPath()) {
+                    const QIcon own = ExplorerLibraries::iconForPath(QString::fromUtf8(local.get()));
+                    if(!own.isNull()) return own;
+                }
+            }
             const QIcon app = ExplorerAppIcons::forFile(*info);   // the default application of the type, once per type (explorerappicons.h)
             if(!app.isNull()) return app;
             const QIcon icon = ExplorerFileIcon::fromInfo(info->icon());

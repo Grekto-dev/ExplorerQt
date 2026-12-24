@@ -4,6 +4,7 @@
 #include "explorerhomestore.h"
 #include "explorersafetext.h"
 #include "explorerbreadcrumb.h"
+#include "explorerlibraries.h"
 
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/filepath.h>
@@ -68,14 +69,14 @@ void noteStat(const QString& path) {
     if(hook) hook(path);
 }
 
-struct KnownFolder { QStandardPaths::StandardLocation loc; const char* role; const char* name; };
+struct KnownFolder { ExplorerLibraries::Id id; const char* role; const char* name; };
 const KnownFolder kKnown[] = {
-    {QStandardPaths::DesktopLocation, "desktop", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Área de Trabalho")},
-    {QStandardPaths::DownloadLocation, "downloads", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Downloads")},
-    {QStandardPaths::DocumentsLocation, "documents", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Documentos")},
-    {QStandardPaths::PicturesLocation, "pictures", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Imagens")},
-    {QStandardPaths::MusicLocation, "music", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Músicas")},
-    {QStandardPaths::MoviesLocation, "videos", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Vídeos")},
+    {ExplorerLibraries::Desktop, "desktop", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Área de Trabalho")},
+    {ExplorerLibraries::Downloads, "downloads", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Downloads")},
+    {ExplorerLibraries::Documents, "documents", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Documentos")},
+    {ExplorerLibraries::Pictures, "pictures", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Imagens")},
+    {ExplorerLibraries::Music, "music", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Músicas")},
+    {ExplorerLibraries::Videos, "videos", QT_TRANSLATE_NOOP("PCManFM::ExplorerHome", "Vídeos")},
 };
 }  // namespace
 
@@ -83,7 +84,7 @@ QString explorerHomeLocationText(const QString& localDir) {
     const QString dir = QDir::cleanPath(localDir);
     const QString home = QDir::cleanPath(QDir::homePath());
     for(const KnownFolder& k : kKnown) {
-        const QString p = QDir::cleanPath(QStandardPaths::writableLocation(k.loc));
+        const QString p = QDir::cleanPath(ExplorerLibraries::path(k.id));
         if(!p.isEmpty() && p != home && p == dir) return QCoreApplication::translate("PCManFM::ExplorerHome", k.name);
     }
     const QString user = QFileInfo(home).fileName();
@@ -216,7 +217,7 @@ ExplorerHomeSnapshot explorerBuildHomeSnapshot(const ExplorerHomeInput& in) {
             const QFileInfo fi(pin.path);
             if(budget.mayStat(pin.path)) {
                 noteStat(pin.path);
-                if(!fi.isDir()) continue;
+                if(!fi.isDir() && !pin.keepMissing) continue;
             }
             f.uri = uriOfLocal(fi.absoluteFilePath());
             if(f.name.isEmpty()) f.name = fi.fileName();
@@ -399,6 +400,7 @@ ExplorerGioHomeSource::ExplorerGioHomeSource(QObject* parent) : ExplorerHomeSour
     connect(d->bookmarks.get(), &Fm::Bookmarks::changed, this, [this] { d->debounce.start(); });
     d->syncXbelWatch();
     connect(ExplorerHomeStore::instance(), &ExplorerHomeStore::changed, this, [this] { d->debounce.start(); });
+    connect(ExplorerLibraries::instance(), &ExplorerLibraries::changed, this, [this] { d->debounce.start(); });
     refresh();
 }
 
@@ -440,11 +442,12 @@ void ExplorerGioHomeSource::refresh() {
     const QString home = QDir::cleanPath(QDir::homePath());
     QSet<QString> known;
     for(const KnownFolder& k : kKnown) {
-        const QString dir = QDir::cleanPath(QStandardPaths::writableLocation(k.loc));
-        if(dir.isEmpty() || dir == home || known.contains(dir)) continue;
+        const QString dir = QDir::cleanPath(ExplorerLibraries::path(k.id));
+        const bool chosen = ExplorerLibraries::isCustomPath(k.id);   // a chosen folder stays on the page even while it is missing
+        if(dir.isEmpty() || (dir == home && !chosen) || known.contains(dir)) continue;
         known.insert(dir);
         if(store->isKnownUnpinned(uriOfLocal(dir))) continue;   // "Desafixar do Acesso rápido" of a known folder (it can come back as a frequent one)
-        in.pins.append({dir, QCoreApplication::translate("PCManFM::ExplorerHome", k.name), QString::fromLatin1(k.role), true});
+        in.pins.append({dir, QCoreApplication::translate("PCManFM::ExplorerHome", k.name), QString::fromLatin1(k.role), true, chosen});
     }
     d->pinnedUris.clear();
     for(const auto& item : d->bookmarks->items()) {

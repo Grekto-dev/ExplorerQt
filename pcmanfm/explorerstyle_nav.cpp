@@ -12,6 +12,7 @@
 #include "explorerproperties.h"
 #include "explorerdetailspane.h"
 #include "explorericons.h"
+#include "explorerlibraries.h"
 #include "exploreranimation.h"
 #include <libfm-qt6/sidepane.h>
 #include <libfm-qt6/placesview.h>
@@ -41,7 +42,6 @@
 #include <QPainterPath>
 #include <QPointer>
 #include <QSplitter>
-#include <QStandardPaths>
 #include <QDrag>
 #include <QFileInfo>
 #include "explorerdragdrop.h"
@@ -69,6 +69,7 @@ namespace {
 constexpr int kRoleKey = Qt::UserRole + 100;     // semantic icon role we attach to items we create/rename
 constexpr int kPinnedKey = Qt::UserRole + 101;   // bool: show the pin glyph
 constexpr int kTrashFullKey = Qt::UserRole + 104;   // bool, on the node of the Recycle Bin: it holds something (libfm's own count, refreshed live)
+constexpr int kLibraryKey = Qt::UserRole + 105;    // on an item of the PlacesModel: the library it is ("downloads", ...), explorerlibraries.h
 constexpr int kIconLeft = 36;                    // measured: icon box starts at x=37 in the crop (pane at x=1)
 constexpr int kTextLeft = 55;                    // measured: label ink starts at x~56 in the crop
 constexpr int kLabelRightPad = 4;
@@ -212,7 +213,12 @@ public:
         // The Recycle Bin is the one row whose picture depends on what is inside it (Windows: empty / full bin), decided at every paint
         // like the theme: our tree keeps the state on the node, libfm's own view asks the item.
         const QVariant full = index.data(kTrashFullKey);
-        const QIcon icon = role == QLatin1String("trash") ? ExplorerIcons::trashIcon(full.isValid() ? full.toBool() : !trashIsEmpty(placesItem(index))) : ExplorerIcons::icon(role);
+        QIcon icon = role == QLatin1String("trash") ? ExplorerIcons::trashIcon(full.isValid() ? full.toBool() : !trashIsEmpty(placesItem(index))) : ExplorerIcons::icon(role);
+        if(ExplorerLibraries::hasCustomIcons()) {   // a library the user gave its own picture
+            if(const int library = ExplorerLibraries::idOfKey(role); library >= 0) {
+                if(const QIcon own = ExplorerLibraries::customIcon(ExplorerLibraries::Id(library)); !own.isNull()) icon = own;
+            }
+        }
         const QRect iconRect(kIconLeft + off, row.top() + (kExplorerNavItemHeight - kExplorerNavIconSize) / 2, kExplorerNavIconSize, kExplorerNavIconSize);
         if(!icon.isNull()) icon.paint(p, iconRect, Qt::AlignCenter, QIcon::Normal);
         const bool pinned = index.data(kPinnedKey).toBool();
@@ -391,6 +397,21 @@ public:
         // content moving under a still pointer changes what it is over
         connect(verticalScrollBar(), &QScrollBar::valueChanged, this, [this] { if(viewport()->underMouse()) updateCursor(viewport()->mapFromGlobal(QCursor::pos())); });
         applyStyle(ExplorerAnimation::darkMode());
+        // Libraries changed in Preferences: the model follows by itself (installItems); here the pictures, the current row and the
+        // places that had been unpinned and are asked for again.
+        connect(ExplorerLibraries::instance(), &ExplorerLibraries::changed, this, [this] {
+            viewport()->update();
+            QTimer::singleShot(0, this, [this] {
+                Fm::SidePane* sp = pane();
+                if(places_ && sp && sp->currentPath()) places_->setCurrentPath(sp->currentPath());
+                syncSelection();
+            });
+        });
+        connect(ExplorerLibraries::instance(), &ExplorerLibraries::placesShown, this, [this](const QStringList& places) {
+            Fm::PlacesProxyModel* pm = proxy();
+            if(!pm) return;
+            for(const QString& place : places) if(pm->isHidden(place)) { pm->setHidden(place, false); Q_EMIT places_->hiddenItemSet(place, false); }
+        });
     }
 
     // The six proxy signals (and the selection sync) are connected once per PlacesView: the connections are kept and cut when the
@@ -755,15 +776,34 @@ private:
     void pin(const Fm::FilePath& path) {
         const QString uri = uriOf(path);
         if(Fm::PlacesProxyModel* pm = proxy(); pm && pm->isHidden(uri) && places_) { pm->setHidden(uri, false); Q_EMIT places_->hiddenItemSet(uri, false); return; }
+        // a library switched off comes back as the library, not as a second (bookmark) row
+        const ExplorerLibraries::State& state = ExplorerLibraries::instance()->state();
+        for(int i = 0; i < ExplorerLibraries::kCount; ++i) {
+            const auto library = ExplorerLibraries::Id(i);
+            if(state.libraries[i].shown == std::optional<bool>(false) && localPathOf(path) == ExplorerLibraries::path(library)) {
+                ExplorerLibraries::instance()->setShown(library, true);
+                return;
+            }
+        }
         addBookmark(path);
     }
     void unpin(Fm::PlacesModelItem* item, const Fm::FilePath& path) {
         // Everything is read before the bookmark is removed: libfm rebuilds the places synchronously and `item` may be gone afterwards.
         const bool generated = item && item->type() != Fm::PlacesModelItem::Bookmark;
+        const int library = generated ? ExplorerLibraries::idOfKey(item->data(kLibraryKey).toString()) : -1;
         const QString uri = uriOf(path);
         QPointer<Fm::PlacesView> view = places_;
         Fm::PlacesProxyModel* pm = proxy();
         if(bookmarked(path)) removeBookmarks(path);
+        if(library >= 0) {
+            // A library that was moved or set in Preferences is switched off as a library (its folder may be another place's too, the
+            // personal folder for one); an untouched one is hidden as before.
+            const auto id = ExplorerLibraries::Id(library);
+            if(ExplorerLibraries::instance()->state().libraries[id].shown.has_value() || ExplorerLibraries::isCustomPath(id)) {
+                ExplorerLibraries::instance()->setShown(id, false);
+                return;
+            }
+        }
         if(generated && view && pm) { pm->setHidden(uri, true); Q_EMIT view->hiddenItemSet(uri, true); }
     }
 
@@ -1124,7 +1164,75 @@ NavTree* navTreeOf(QWidget* pane) {     // no Q_OBJECT here: look it up by name 
     return pane ? static_cast<NavTree*>(pane->findChild<QTreeView*>(QStringLiteral("explorerNavTree"), Qt::FindDirectChildrenOnly)) : nullptr;
 }
 
-struct Pinned { QStandardPaths::StandardLocation loc; const char* role; const char* label; };
+// The libraries of the pane, right after "Início": which ones, in which order and in which folder comes from ExplorerLibraries. The desktop
+// is libfm's own item (moved and retargeted), the others are items added here. The model is left alone when it already is as wanted.
+void applyLibraries(Fm::PlacesModel* model) {
+    QStandardItem* root = model->item(0);
+    if(!root) return;
+    const ExplorerLibraries::State& state = ExplorerLibraries::instance()->state();
+    QList<QStandardItem*> present;                 // the library items, as the model has them
+    Fm::PlacesModelItem* desktop = nullptr;
+    for(int i = 0; i < root->rowCount(); ++i) {
+        QStandardItem* it = root->child(i, 0);
+        if(!it || !it->data(kLibraryKey).isValid()) continue;
+        present << it;
+        if(it->data(kLibraryKey).toString() == QLatin1String(ExplorerLibraries::key(ExplorerLibraries::Desktop))) desktop = static_cast<Fm::PlacesModelItem*>(it);
+    }
+    const auto pathOfItem = [](QStandardItem* it) {
+        const Fm::FilePath& p = static_cast<Fm::PlacesModelItem*>(it)->path();
+        return p && p.isNative() ? QDir::cleanPath(QString::fromUtf8(p.localPath().get())) : QString();
+    };
+    struct Want { ExplorerLibraries::Id id; QString dir; bool shown; };
+    QList<Want> wanted;
+    const QString home = QDir::cleanPath(QDir::homePath());
+    for(const ExplorerLibraries::Id id : state.order) {
+        const bool shown = state.libraries[id].shown.value_or(true);   // a place unpinned on the pane stays hidden by the proxy
+        const QString dir = ExplorerLibraries::path(id);
+        if(id == ExplorerLibraries::Desktop) {
+            if(desktop) wanted.append({id, dir, shown});
+            continue;
+        }
+        if(!shown) continue;
+        // A standard folder needs to exist and not be the personal folder itself. A folder the user chose is shown as it is, never
+        // looked at here (a dead mount must not stop the window): opening it reports what is wrong.
+        if(!ExplorerLibraries::isCustomPath(id)) {
+            const bool there = std::any_of(present.cbegin(), present.cend(), [&](QStandardItem* it) {
+                return it->data(kLibraryKey).toString() == QLatin1String(ExplorerLibraries::key(id)) && pathOfItem(it) == dir;
+            });
+            if(!there && (dir.isEmpty() || dir == home || !QDir(dir).exists())) continue;
+        }
+        wanted.append({id, dir, true});
+    }
+    std::stable_partition(wanted.begin(), wanted.end(), [](const Want& w) { return w.shown; });
+    const auto roleOf = [](const Want& w) { return w.shown ? QLatin1String(ExplorerLibraries::key(w.id)) : QLatin1String("hidden"); };
+    bool same = present.size() == wanted.size();
+    for(int i = 0; same && i < wanted.size(); ++i) {
+        same = present[i]->row() == i + 1 && present[i]->data(kLibraryKey).toString() == QLatin1String(ExplorerLibraries::key(wanted[i].id))
+               && pathOfItem(present[i]) == wanted[i].dir && present[i]->data(kRoleKey).toString() == roleOf(wanted[i]);
+    }
+    if(same) return;
+    QList<QStandardItem*> desktopRow;
+    for(int i = root->rowCount() - 1; i >= 0; --i) {
+        QStandardItem* it = root->child(i, 0);
+        if(!it || !it->data(kLibraryKey).isValid()) continue;
+        if(it == desktop) desktopRow = root->takeRow(i);
+        else root->removeRow(i);
+    }
+    int at = 1;
+    for(const Want& w : std::as_const(wanted)) {
+        const Fm::FilePath path = Fm::FilePath::fromLocalPath(QFile::encodeName(w.dir).constData());
+        if(w.id == ExplorerLibraries::Desktop) {
+            desktop->setPath(path);
+            desktop->setData(roleOf(w), kRoleKey);
+            root->insertRow(at++, desktopRow);
+            continue;
+        }
+        auto* item = new Fm::PlacesModelItem(QIcon(), ExplorerLibraries::name(w.id), path);
+        item->setData(QString(roleOf(w)), kRoleKey); item->setData(true, kPinnedKey);
+        item->setData(QLatin1String(ExplorerLibraries::key(w.id)), kLibraryKey);
+        root->insertRow(at++, item);
+    }
+}
 
 void installItems(Fm::PlacesModel* model) {
     QStandardItem* root = model->item(0);
@@ -1140,38 +1248,16 @@ void installItems(Fm::PlacesModel* model) {
         else if(uri == QLatin1String("computer:///")) { item->setText(QCoreApplication::translate("PCManFM::ExplorerNav", "Este Computador")); item->setData(QStringLiteral("computer"), kRoleKey); }
         else if(uri == QLatin1String("network:///")) { item->setText(QCoreApplication::translate("PCManFM::ExplorerNav", "Rede")); item->setData(QStringLiteral("network"), kRoleKey); }
         else if(uri.startsWith(QLatin1String("menu:"))) { item->setData(QStringLiteral("hidden"), kRoleKey); }
-        else if(!local.isEmpty() && local == QStandardPaths::writableLocation(QStandardPaths::DesktopLocation)) {
-            item->setText(QCoreApplication::translate("PCManFM::ExplorerNav", "Área de Trabalho")); item->setData(QStringLiteral("desktop"), kRoleKey); item->setData(true, kPinnedKey);
+        else if(!local.isEmpty() && QDir::cleanPath(local) == ExplorerLibraries::defaultPath(ExplorerLibraries::Desktop)) {
+            item->setText(ExplorerLibraries::name(ExplorerLibraries::Desktop)); item->setData(QStringLiteral("desktop"), kRoleKey); item->setData(true, kPinnedKey);
+            item->setData(QStringLiteral("desktop"), kLibraryKey);
         }
     }
-    // pinned XDG folders (only those that exist and are not the home itself), right after "Início"
-    static const Pinned pins[] = {
-        {QStandardPaths::DownloadLocation, "downloads", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Downloads")}, {QStandardPaths::DocumentsLocation, "documents", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Documentos")},
-        {QStandardPaths::PicturesLocation, "pictures", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Imagens")}, {QStandardPaths::MusicLocation, "music", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Músicas")},
-        {QStandardPaths::MoviesLocation, "videos", QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Vídeos")}};
-    const QString home = QDir::homePath();
-    int at = 1;
-    for(const Pinned& pin : pins) {
-        const QString dir = QStandardPaths::writableLocation(pin.loc);
-        if(dir.isEmpty() || dir == home || !QDir(dir).exists()) continue;
-        bool have = false;
-        for(int i = 0; i < root->rowCount(); ++i) {
-            QStandardItem* it = root->child(i, 0);
-            if(it && it->data(kRoleKey).toString() == QLatin1String(pin.role)) { have = true; break; }
-        }
-        if(have) { ++at; continue; }
-        auto* item = new Fm::PlacesModelItem(QIcon(), QCoreApplication::translate("PCManFM::ExplorerNav", pin.label), Fm::FilePath::fromLocalPath(dir.toLocal8Bit().constData()));
-        item->setData(QString::fromLatin1(pin.role), kRoleKey); item->setData(true, kPinnedKey);
-        root->insertRow(at++, item);
-    }
-    // the desktop is pinned after the XDG folders
-    for(int i = 0; i < root->rowCount(); ++i) {
-        QStandardItem* it = root->child(i, 0);
-        if(it && it->data(kRoleKey).toString() == QLatin1String("desktop") && i != at && at < root->rowCount()) {
-            const QList<QStandardItem*> row = root->takeRow(i);
-            root->insertRow(at, row);
-            break;
-        }
+    applyLibraries(model);
+    // one follower per model, for as long as it lives: every pane of every window shares it
+    if(!model->property("explorerLibraries").toBool()) {
+        model->setProperty("explorerLibraries", true);
+        QObject::connect(ExplorerLibraries::instance(), &ExplorerLibraries::changed, model, [model] { applyLibraries(model); });
     }
 }
 

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerfdcli.h"
+#include "explorerlibraries.h"
 
 // FD-5: `explorerqt --file-dialog open|open-multiple|save|folder [options]` (docs/fidelity/file-dialog-design.md 4.1, docs/fidelity/file-dialog-core.md).
 // The process never starts the Application: no main window, no D-Bus service, no forwarding to a primary instance, no profile / history / recent
@@ -542,6 +543,7 @@ bool adoptCaller(QWidget* dialog, quint32 xid) {
 // window read the same pictures under the same rules.
 void installFdThumbnails(const QStringList& profileArgs) {
     bool show = true;
+    PCManFM::ExplorerLibraries::setProfile(PCManFM::ExplorerLanguage::profileFromArguments(profileArgs));   // the pane of this dialog shows the libraries of the profile
     const QString file = PCManFM::Settings::profileDir(PCManFM::ExplorerLanguage::profileFromArguments(profileArgs), true) + QStringLiteral("/settings.conf");
     if(QFileInfo(file).isFile()) {
         QSettings settings(file, QSettings::IniFormat);
