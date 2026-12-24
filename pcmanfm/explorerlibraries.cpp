@@ -30,8 +30,13 @@
 #include <QStandardPaths>
 #include <QSvgRenderer>
 #include <QThread>
+#include <QXmlStreamReader>
 #include <atomic>
 #include <memory>
+
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 namespace PCManFM {
 
@@ -59,12 +64,113 @@ QString profileOfThisProcess() {
 
 QString iconFolder(const QString& directory) { return directory + QStringLiteral("/library-icons"); }
 
+// ---- what an SVG may contain ----------------------------------------------------------------------------------------------------------
+// A picture chosen as an icon is drawn by the GUI thread, so it is read through first and refused when drawing it could touch anything but
+// its own bytes or could take without end: a document type that declares anything, entities, processing instructions (QtSvg loads an
+// "xml-stylesheet" file), <image> (QtSvg opens the file it names: a FIFO there blocks for ever), references that leave the document, and
+// references that multiply (<use> of <use> of ...) beyond a generous size.
+constexpr int kMaxSvgDepth = 64;
+constexpr int kMaxSvgElements = 20000;   // as written, and once every reference is followed
+
+struct SvgNode {
+    QList<int> children;
+    QStringList refs;     // ids drawn again from here
+    qint64 cost = 0;      // 0 = not counted yet, -1 = being counted (a cycle)
+};
+
+// "url(#id)" in an attribute or a style sheet. False when one points outside the document (or hides behind a CSS escape).
+bool internalUrls(const QString& text, QStringList* refs) {
+    if(text.contains(u'\\') || text.contains(QLatin1String("@import"), Qt::CaseInsensitive)) return false;
+    for(qsizetype at = text.indexOf(QLatin1String("url("), 0, Qt::CaseInsensitive); at >= 0; at = text.indexOf(QLatin1String("url("), at + 4, Qt::CaseInsensitive)) {
+        qsizetype i = at + 4;
+        while(i < text.size() && (text[i].isSpace() || text[i] == u'"' || text[i] == u'\'')) ++i;
+        if(i >= text.size() || text[i] != u'#') return false;
+        qsizetype end = ++i;
+        while(end < text.size() && text[end] != u')' && text[end] != u'"' && text[end] != u'\'' && !text[end].isSpace()) ++end;
+        if(refs) *refs << text.mid(i, end - i);
+    }
+    return true;
+}
+
+// The number of elements drawn from node `n`, every reference followed; more than the limit for a cycle.
+qint64 svgCost(QList<SvgNode>& nodes, const QHash<QString, int>& ids, int n, int depth) {
+    constexpr qint64 over = kMaxSvgElements + 1;
+    if(nodes[n].cost < 0 || depth > 4 * kMaxSvgDepth) return over;
+    if(nodes[n].cost > 0) return nodes[n].cost;
+    nodes[n].cost = -1;
+    qint64 total = 1;
+    for(const int child : std::as_const(nodes[n].children)) total = qMin(over, total + svgCost(nodes, ids, child, depth + 1));
+    for(const QString& id : std::as_const(nodes[n].refs))
+        if(const auto it = ids.constFind(id); it != ids.cend()) total = qMin(over, total + svgCost(nodes, ids, it.value(), depth + 1));
+    return nodes[n].cost = total;
+}
+
+// `effects`: the document uses markers, patterns, masks or filters, which QtSvg is then told to leave out (their cost has no bound that
+// can be told from the text).
+bool safeSvg(const QByteArray& data, bool* effects) {
+    QXmlStreamReader xml(data);   // the reader QtSvg itself uses: both see the same document
+    QList<SvgNode> nodes;
+    QHash<QString, int> ids;
+    QList<int> open;
+    bool inStyle = false;
+    *effects = false;
+    while(!xml.atEnd()) {
+        switch(xml.readNext()) {
+        case QXmlStreamReader::DTD:
+            if(!xml.entityDeclarations().isEmpty() || xml.text().contains(u'[')) return false;
+            break;
+        case QXmlStreamReader::EntityReference:
+        case QXmlStreamReader::ProcessingInstruction:
+            return false;
+        case QXmlStreamReader::StartElement: {
+            if(open.size() >= kMaxSvgDepth || nodes.size() >= kMaxSvgElements) return false;
+            const auto name = xml.name();
+            if(name.endsWith(QLatin1String("image"), Qt::CaseInsensitive)) return false;   // <image>, <feImage>
+            for(const char* effect : {"marker", "pattern", "mask", "filter"})
+                if(name == QLatin1String(effect)) *effects = true;
+            inStyle = name == QLatin1String("style");
+            SvgNode node;
+            const auto attributes = xml.attributes();
+            for(const QXmlStreamAttribute& a : attributes) {
+                const QString value = a.value().toString();
+                if(a.name() == QLatin1String("href")) {
+                    if(!value.trimmed().startsWith(u'#')) return false;
+                    node.refs << value.trimmed().mid(1);
+                }
+                else if(!internalUrls(value, &node.refs)) return false;
+                if(a.name() == QLatin1String("id") && !ids.contains(value)) ids.insert(value, int(nodes.size()));
+            }
+            if(!open.isEmpty()) nodes[open.last()].children << int(nodes.size());
+            open << int(nodes.size());
+            nodes << node;
+            break;
+        }
+        case QXmlStreamReader::EndElement:
+            inStyle = false;
+            if(!open.isEmpty()) open.removeLast();
+            break;
+        case QXmlStreamReader::Characters:
+            if(inStyle && !internalUrls(xml.text().toString(), nullptr)) return false;
+            break;
+        default:
+            break;
+        }
+    }
+    return !xml.hasError() && !nodes.isEmpty() && svgCost(nodes, ids, 0, 0) <= kMaxSvgElements;
+}
+
+bool loadSvg(QSvgRenderer& renderer, const QByteArray& data, bool effects) {
+    if(effects) renderer.setOptions(QtSvg::Tiny12FeaturesOnly);
+    return renderer.load(data);
+}
+
 // A chosen picture: rasterised at the size asked (SVG) or scaled smoothly from the closest image of the file (PNG, ICO), its shape kept,
 // centred in the box. One engine for both so that the sidebar, the tab and the big icons of a file view all get a sharp picture.
 class LibraryIconEngine final : public QIconEngine {
 public:
     struct Art {
         QByteArray svg;
+        bool effects = false;   // see safeSvg()
         QList<QImage> images;
         mutable QHash<quint64, QPixmap> cache;
     };
@@ -89,7 +195,8 @@ public:
         QPainter p(&canvas);
         p.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
         if(!art_->svg.isEmpty()) {
-            QSvgRenderer renderer(art_->svg);
+            QSvgRenderer renderer;
+            loadSvg(renderer, art_->svg, art_->effects);
             renderer.setAspectRatioMode(Qt::KeepAspectRatio);
             renderer.render(&p, QRectF(QPointF(0, 0), QSizeF(physical)));
         } else if(!art_->images.isEmpty()) {
@@ -135,9 +242,9 @@ QString decode(const QByteArray& data, LibraryIconEngine::Art& art) {
         }
         return art.images.isEmpty() ? QString() : (png ? QStringLiteral("png") : QStringLiteral("ico"));
     }
-    if(!data.contains("<svg")) return {};
-    QSvgRenderer renderer(data);
-    if(!renderer.isValid() || renderer.viewBoxF().isEmpty()) return {};
+    if(!data.contains("<svg") || !safeSvg(data, &art.effects)) return {};
+    QSvgRenderer renderer;
+    if(!loadSvg(renderer, data, art.effects) || renderer.viewBoxF().isEmpty()) return {};
     art.svg = data;
     return QStringLiteral("svg");
 }
@@ -148,12 +255,18 @@ QIcon iconFromData(const QByteArray& data) {
     return QIcon(new LibraryIconEngine(std::move(art)));
 }
 
-// Only a regular file of a bounded size is opened: never a FIFO or a device.
+// Only a regular file of a bounded size is read: never a FIFO or a device. Asked of the file that was opened (without blocking), not of the
+// name, which may mean something else a moment later.
 QByteArray readBounded(const QString& file, qint64 limit) {
-    const QFileInfo info(file);
-    if(!info.isFile() || info.size() > limit) return {};
-    QFile f(file);
-    return f.open(QIODevice::ReadOnly) ? f.read(limit + 1) : QByteArray();
+    const int fd = ::open(QFile::encodeName(file).constData(), O_RDONLY | O_NONBLOCK | O_CLOEXEC | O_NOCTTY);
+    if(fd < 0) return {};
+    struct stat st {};
+    QFile f;
+    if(::fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || st.st_size > limit || !f.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {
+        ::close(fd);
+        return {};
+    }
+    return f.read(limit + 1);
 }
 
 bool safeIconName(const QString& name) {

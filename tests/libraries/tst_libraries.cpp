@@ -40,6 +40,12 @@
 #include <QTreeView>
 #include <QTreeWidget>
 #include <QtTest>
+
+#include <atomic>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <thread>
+#include <unistd.h>
 #include <memory>
 
 using namespace PCManFM;
@@ -781,6 +787,91 @@ private Q_SLOTS:
         }
         QTRY_VERIFY(navRow(w, u"Downloads"_s).isValid());
         QCOMPARE(bookmarksOfDisk(), 0);
+    }
+
+    // A picture can name other files and can expand without end: such an SVG is refused before anything draws it.
+    void aHostileSvgIconIsRefused_data() {
+        QTest::addColumn<QByteArray>("svg");
+        QTest::addColumn<bool>("accepted");
+        const QByteArray head = "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\">";
+        const auto svg = [&head](const QByteArray& body) { return head + body + "</svg>"; };
+        const QByteArray fifo = QFile::encodeName(xdg("fx/pipe.png"));
+        QByteArray laughs = "<defs><rect id=\"l0\" width=\"1\" height=\"1\"/>";
+        for(int i = 1; i <= 10; ++i) {
+            laughs += "<g id=\"l" + QByteArray::number(i) + "\">";
+            for(int k = 0; k < 10; ++k) laughs += "<use xlink:href=\"#l" + QByteArray::number(i - 1) + "\"/>";
+            laughs += "</g>";
+        }
+        laughs += "</defs><use href=\"#l10\"/>";
+        QByteArray deep;
+        for(int i = 0; i < 200; ++i) deep += "<g>";
+        deep += "<rect width=\"1\" height=\"1\"/>";
+        for(int i = 0; i < 200; ++i) deep += "</g>";
+
+        QTest::newRow("image: a FIFO") << svg("<image width=\"32\" height=\"32\" xlink:href=\"" + fifo + "\"/>") << false;
+        QTest::newRow("image: plain href") << svg("<image width=\"32\" height=\"32\" href=\"/etc/hostname\"/>") << false;
+        QTest::newRow("image: data") << svg("<image width=\"1\" height=\"1\" href=\"data:image/png;base64,AAAA\"/>") << false;
+        QTest::newRow("use: another file") << svg("<use xlink:href=\"other.svg#a\"/>") << false;
+        QTest::newRow("style: external url") << svg("<rect width=\"9\" height=\"9\" style=\"fill:url(file:///etc/passwd#a)\"/>") << false;
+        QTest::newRow("css: import") << svg("<style>@import \"x.css\";</style><rect width=\"9\" height=\"9\"/>") << false;
+        QTest::newRow("external style sheet") << "<?xml-stylesheet href=\"" + fifo + "\" type=\"text/css\"?>" + svg("<rect width=\"9\" height=\"9\"/>") << false;
+        QTest::newRow("use: expands without end") << svg(laughs) << false;
+        QTest::newRow("use: a cycle") << svg("<g id=\"a\"><use href=\"#b\"/></g><g id=\"b\"><use href=\"#a\"/></g>") << false;
+        QTest::newRow("entities") << "<!DOCTYPE svg [<!ENTITY a \"aaaaaaaaaa\"><!ENTITY b \"&a;&a;&a;&a;&a;&a;\">]>" + svg("<text>&b;</text>") << false;
+        QTest::newRow("external entity") << "<!DOCTYPE svg [<!ENTITY a SYSTEM \"" + fifo + "\">]>" + svg("<text>&a;</text>") << false;
+        QTest::newRow("too deep") << svg(deep) << false;
+        QTest::newRow("compressed") << QByteArray("\x1f\x8b\x08\x00<svg", 8) << false;
+        QTest::newRow("broken") << QByteArray("<svg><rect></svg>") << false;
+
+        QTest::newRow("effects are left out") << svg("<defs><filter id=\"f\"><feGaussianBlur stdDeviation=\"100000\"/></filter>"
+                                                     "<marker id=\"m\"><rect width=\"9\" height=\"9\"/></marker></defs>"
+                                                     "<rect width=\"32\" height=\"32\" fill=\"#f00\" filter=\"url(#f)\"/>") << true;
+        QTest::newRow("a symbol") << svg("<symbol id=\"s\"><rect width=\"32\" height=\"32\" fill=\"#f00\"/></symbol><use href=\"#s\"/>") << true;
+        QTest::newRow("endless dashes") << svg("<rect width=\"32\" height=\"32\" fill=\"#f00\"/>"
+                                              "<path d=\"M0 1H1e9\" stroke=\"#f00\" stroke-dasharray=\"0.001\"/>") << true;
+        QTest::newRow("plain") << svg("<rect width=\"32\" height=\"32\" fill=\"#f00\"/>") << true;
+        QTest::newRow("with a public doctype") << "<?xml version=\"1.0\"?><!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">"
+                                                      + svg("<rect width=\"32\" height=\"32\" fill=\"#f00\"/>") << true;
+        QTest::newRow("gradients and a few clones") << svg("<defs><linearGradient id=\"a\"><stop offset=\"0\" stop-color=\"#f00\"/></linearGradient>"
+                                                          "<linearGradient id=\"b\" xlink:href=\"#a\"/><rect id=\"r\" width=\"8\" height=\"32\" fill=\"url(#b)\"/></defs>"
+                                                          "<style>.k{stroke:none}</style><use href=\"#r\"/><use xlink:href=\"#r\" x=\"8\"/>"
+                                                          "<use href=\"#r\" x=\"16\"/><use href=\"#r\" x=\"24\" style=\"fill:url(#b)\"/>") << true;
+    }
+    void aHostileSvgIconIsRefused() {
+        QFETCH(QByteArray, svg);
+        QFETCH(bool, accepted);
+        const QByteArray fifo = QFile::encodeName(xdg("fx/pipe.png"));
+        ::unlink(fifo.constData());
+        QCOMPARE(::mkfifo(fifo.constData(), 0600), 0);
+        // should anything open the FIFO to read it, it is let go after a moment (a failure then, not a hung test)
+        std::atomic<bool> over{false}, opened{false};
+        std::thread rescue([&] {
+            while(!over) {
+                const int fd = ::open(fifo.constData(), O_WRONLY | O_NONBLOCK);
+                if(fd >= 0) { opened = true; ::close(fd); }
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+            }
+        });
+        const QString file = xdg("fx/hostile.svg");
+        put(file, svg);
+        ExplorerLibraries::Library library;
+        QString error;
+        const bool got = ExplorerLibraries::readIcon(file, library, &error);
+        if(got && accepted) QVERIFY(redPixels(ExplorerLibraries::iconOf(library).pixmap(32, 32).toImage()) > 100);
+        over = true;
+        rescue.join();
+        QVERIFY2(!opened, "a file named inside the picture was opened");
+        QCOMPARE(got, accepted);
+
+        // the same content already stored in the profile (edited by hand, or accepted by an older version) is not drawn either
+        const QString state = xdg("fx/hostile-state");
+        QDir(state).removeRecursively();
+        put(state + u"/library-icons/icon-0123456789ab.svg"_s, svg);
+        put(state + u"/libraries.json"_s, R"({"version":1,"libraries":{"music":{"icon":"icon-0123456789ab.svg"}}})");
+        ExplorerLibraries::setDirectoryForTests(state);
+        const bool drawn = !ExplorerLibraries::customIcon(ExplorerLibraries::Music).isNull();
+        ExplorerLibraries::setDirectoryForTests(QString());
+        QCOMPARE(drawn, accepted);
     }
 
     void theStoreIsAtomicAndToleratesAnyFile() {
