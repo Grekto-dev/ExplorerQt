@@ -108,6 +108,7 @@ bool ExplorerComputerPage::modeFromId(const QByteArray& id, Mode* out) {
 
 struct ExplorerComputerPage::Tokens {
     QColor bg, text, secondary, header, chevron, hover, selFill, selBorder, ring, headerHover;
+    QColor otherSelFill, otherSelBorder;   // selected tiles that are not the current one (multi-selection)
     QColor barBorder{188, 188, 188}, barTrack{230, 230, 230}, barFill{0, 112, 203};
     QColor barCritical{218, 38, 38};   // UNMEASURED (>= 90 % used): the Windows red, not captured
     QColor divider, columnText;
@@ -123,6 +124,9 @@ struct ExplorerComputerPage::Tokens {
             chevron = QColor(138, 138, 138); hover = QColor(229, 243, 255); selFill = QColor(204, 232, 255); selBorder = QColor(0, 0, 0);
             ring = QColor(0, 0, 0); headerHover = QColor(229, 243, 255);
         }
+        // measured in dark only (marquee / Ctrl / Shift frames); light keeps one look for every selected tile (NOT MEASURED)
+        otherSelFill = dark ? QColor(98, 98, 98) : selFill;
+        otherSelBorder = dark ? QColor(96, 205, 255) : selBorder;
         columnText = secondary;
     }
 };
@@ -1408,8 +1412,9 @@ void ExplorerComputerPage::drawStateBackground(QPainter& p, const Item& it, cons
     const bool selected = selection_.contains(id);
     const bool hover = hoverId_ == id;
     if(selected) {
-        p.fillRect(r, t.selFill);                       // measured: selected = selected + hover
-        p.setPen(t.selBorder);
+        const bool current = currentId_ == id;
+        p.fillRect(r, current ? t.selFill : t.otherSelFill);   // measured: selected = selected + hover
+        p.setPen(current ? t.selBorder : t.otherSelBorder);
         p.setBrush(Qt::NoBrush);
         p.drawRect(QRectF(r.x() + 0.5, r.y() + 0.5, r.width() - 1, r.height() - 1));
     } else if(hover) {

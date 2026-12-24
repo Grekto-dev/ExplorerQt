@@ -84,7 +84,8 @@ views (`explorerPaintRubberBand`, the same in light and dark: fill `(0,102,204)`
 
 Measured on Windows 11 (26100, dark, Tiles): the rectangle (1 px `#0078D4`, `#113355` over the background, square corners), selection by any
 overlap, plain/Ctrl/Shift, no rectangle from a tile or a group header (the header selects its group), the rectangle crossing headers and the
-status bar following live. Windows also drags the drive itself when the press is on a tile; that is not implemented.
+status bar following live. Windows also drags the drive itself when the press is on a tile; that is not implemented. In a multi-selection only
+the current tile keeps `(80,80,80)`/`(195,195,195)`; the others are `(98,98,98)` with a `(96,205,255)` border (light: not measured, unchanged).
 
 The status bar and the command bar ("Ejetar") follow the selection during the drag. Tests: `explorer-computer` (real mouse events, rectangle
 pixels). **NOT MEASURED** on Windows: Details and List, auto-scroll, Esc, Ctrl+Shift, a drag starting in the gap between tiles, light theme.

@@ -1005,6 +1005,26 @@ private Q_SLOTS:
         QVERIFY(near(px(img, 750, 400), bg));
         QVERIFY(near(px(img, 600, 400), bg));
     }
+    // Windows 11 (dark): of several selected tiles only the current one is (80,80,80) + (195,195,195); the others are (98,98,98) + (96,205,255),
+    // and the rectangle is painted over them (#416385)
+    void theOtherSelectedTilesHaveTheAccentBorder() {
+        show(true);
+        press({900, 80});
+        moveTo({240, 40});                                   // over d and the right end of c; the pointer is on c, which gets the focus
+        QImage img = grab();
+        const QRect c = page->tileRect(QStringLiteral("c")), d = page->tileRect(QStringLiteral("d"));
+        QCOMPARE(page->currentId(), QStringLiteral("c"));
+        QCOMPARE(px(img, c.x(), c.y() + 20), QColor(195, 195, 195));
+        QVERIFY(near(px(img, c.x() + 2, c.y() + 20), QColor(80, 80, 80)));
+        QCOMPARE(px(img, d.x(), c.y() + 2), QColor(96, 205, 255));                  // above the rectangle
+        QCOMPARE(px(img, d.x(), c.y() + 20), QColor(64, 171, 238));                  // accent border under the rectangle
+        QVERIFY2(near(px(img, d.x() + 2, d.y() + 45), QColor(65, 99, 133)), qPrintable(px(img, d.x() + 2, d.y() + 45).name()));
+        release({240, 40});
+        img = grab();
+        QCOMPARE(px(img, d.x(), d.y() + 20), QColor(96, 205, 255));
+        QCOMPARE(px(img, d.x() + 2, d.y() + 20), QColor(98, 98, 98));
+        QCOMPARE(px(img, c.x() + 2, c.y() + 20), QColor(80, 80, 80));
+    }
     void controlTogglesAndShiftAddsToTheSelection() {
         show(true);
         clickTile(QStringLiteral("c"));
