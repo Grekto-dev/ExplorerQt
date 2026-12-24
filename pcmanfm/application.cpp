@@ -20,6 +20,8 @@
 
 #include "explorerpopupmotion.h"
 #include "application.h"
+#include "explorerbounded.h"
+#include "explorerlibraries.h"
 #include "explorerappicon.h"
 #include "explorerlanguage.h"
 #include "explorerterminal.h"
@@ -749,7 +751,7 @@ void Application::cleanPerFolderConfig() {
             // A folder on a network / user-space mount (or while the mount table is unknown) is not "nonexistent": it may just be away, and
             // asking would park the GUI thread on a dead mount (docs/fidelity/startup-blocking.md): its settings are kept.
             if(Fm::FilePath::fromPathStr(g).isNative() && CrumbIO::mountTableParseCount() > 0 && !CrumbIO::isRemoteMountCached(QByteArray(g))
-               && !QDir(QString::fromUtf8(g)).exists()) {
+               && !ExplorerLibraries::isChosenFolder(QString::fromUtf8(g)) && !QDir(QString::fromUtf8(g)).exists()) {
                 g_key_file_remove_group(kf, g, nullptr);
                 removed = true;
             }
@@ -1226,6 +1228,8 @@ void Application::openFolderInTerminal(Fm::FilePath path) {
         QApplication::beep();
         return;
     }
+    // the terminal is started in the folder: entering one that does not answer (a library on a dead mount) would hang this program
+    if(!explorerAnswers(QFile::decodeName(local.get()), QApplication::activeWindow())) return;
     const QString chosen = explorerChooseTerminal(settings_.terminal());
     if(!chosen.isEmpty()) {
         QString error;

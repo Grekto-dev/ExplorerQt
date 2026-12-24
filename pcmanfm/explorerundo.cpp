@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerundo.h"
+#include "explorerbounded.h"
 #include "explorericons.h"
 #include "explorerfileprompts.h"
 #include "explorermessagebox.h"
@@ -331,7 +332,19 @@ Fm::FileOperation* watch(Fm::FileOperation* op, const Fm::FilePathList& srcs, co
     else {
         ctx->dest = localOf(dest);
         if(ctx->dest.isEmpty()) return op;
-        for(const QString& p : ctx->srcs) ctx->existedBefore << !isFree(ctx->dest + QLatin1Char('/') + baseOf(p));
+        // What is already there. A library the user chose (or a remote folder) may never answer: it is looked at off the GUI thread for a
+        // moment only, and a destination that stays silent is not recorded for Undo.
+        const auto existing = [srcs = ctx->srcs, to = ctx->dest] {
+            QList<bool> out;
+            for(const QString& p : srcs) out << !isFree(to + QLatin1Char('/') + baseOf(p));
+            return out;
+        };
+        if(PCManFM::explorerMayHang(ctx->dest)) {
+            auto answer = std::make_shared<QList<bool>>();
+            if(!PCManFM::explorerRunBounded([answer, existing] { *answer = existing(); }, 150)) return op;
+            ctx->existedBefore = *answer;
+        }
+        else ctx->existedBefore = existing();
         if(auto* job = op->job()) {
             // Runs after libfm's own handler (connected first): reads the answer the conflict box gave.
             QObject::connect(job, &Fm::FileOperationJob::fileExists, Notifier::instance(),

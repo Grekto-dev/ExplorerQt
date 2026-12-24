@@ -20,6 +20,9 @@
 
 #include "tabpage.h"
 #include "explorerlibraries.h"
+#include "explorerbounded.h"
+#include <sys/stat.h>
+#include <atomic>
 #include "startupguard.h"
 #include "explorercontent.h"
 #include <QHeaderView>
@@ -831,6 +834,32 @@ QString TabPage::pathName() {
     return QString::fromUtf8(disp_path.get());
 }
 
+bool TabPage::libraryAnswers(const Fm::FilePath& target) {
+    const QString local = QString::fromUtf8(target.localPath().get());
+    if(!ExplorerLibraries::isChosenFolder(local)) return true;
+    struct Probe { std::atomic<bool> answered{false}, late{false}; };
+    const auto probe = std::make_shared<Probe>();
+    const QByteArray encoded = QFile::encodeName(local);
+    const QPointer<TabPage> self(this);
+    const quint64 generation = navGeneration_;
+    const auto ask = [probe, self, generation, encoded, target] {
+        struct stat st {};
+        ::stat(encoded.constData(), &st);
+        probe->answered = true;
+        // a slow disk (spinning up): the folder is opened when it answers, unless the tab went elsewhere meanwhile
+        if(probe->late) QMetaObject::invokeMethod(qApp, [self, generation, target] {
+            if(self && self->navGeneration_ == generation) Q_EMIT self->computerOpenRequested(target, 0);
+        }, Qt::QueuedConnection);
+    };
+    if(explorerRunBounded(ask, 200)) return true;
+    probe->late = true;
+    if(probe->answered) return true;
+    QTimer::singleShot(3000, this, [this, probe, generation, local] {
+        if(!probe->answered && navGeneration_ == generation) explorerShowNotAnswering(local, window());
+    });
+    return false;
+}
+
 void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     // qDebug() << "TABPAGE CHDIR:" << newPath.toString().get();
     // Review 2: menu://applications/ is built with menu_cache_lookup_sync, which aborts the whole
@@ -841,6 +870,11 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
             return;
         }
         newPath = Fm::FilePath::homeDir(); // a brand new tab must still get a folder
+    }
+    // Opening a folder waits on it (libfm watches it from this thread): a library the user chose may sit on a mount that never answers
+    if(newPath && newPath.isNative() && newPath != path() && !libraryAnswers(newPath)) {
+        if(!path().isValid()) chdir(Fm::FilePath::fromUri("computer:///"), true);   // a brand new tab must still show something
+        return;
     }
     if(filterBar_){
         filterBar_->clear();

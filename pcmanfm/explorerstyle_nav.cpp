@@ -15,6 +15,7 @@
 #include "explorerdetailspane.h"
 #include "explorericons.h"
 #include "explorerlibraries.h"
+#include "explorerbounded.h"
 #include "exploreranimation.h"
 #include <libfm-qt6/sidepane.h>
 #include <libfm-qt6/placesview.h>
@@ -343,6 +344,8 @@ void removeBookmarks(const Fm::FilePath& path) {
 // The item of a local path as FileInfo (the same object the file views hand to the Properties window / the rename dialog).
 std::shared_ptr<const Fm::FileInfo> fileInfoOf(const Fm::FilePath& path) {
     if(!path) return {};
+    // Properties / Rename of a library on a mount that does not answer: said, not waited for
+    if(path.isNative() && !explorerAnswers(QString::fromUtf8(path.localPath().get()), QApplication::activeWindow())) return {};
     GError* err = nullptr;
     GFileInfo* gi = g_file_query_info(path.gfile().get(), "standard::*,unix::*,time::*,access::*,id::*,owner::*,filesystem::*", G_FILE_QUERY_INFO_NONE, nullptr, &err);
     if(!gi) { if(err) g_error_free(err); return {}; }
@@ -359,7 +362,8 @@ std::shared_ptr<const Fm::FileInfo> pathOnlyInfoOf(const Fm::FilePath& path) {
     const char* name = base ? base.get() : "";
     g_file_info_set_name(gi, name);
     g_file_info_set_display_name(gi, name);
-    g_file_info_set_file_type(gi, G_FILE_TYPE_DIRECTORY);
+    // not G_FILE_TYPE_DIRECTORY: for a local folder libfm then looks for its ".directory" file (I/O). The content type alone says "folder".
+    g_file_info_set_file_type(gi, G_FILE_TYPE_UNKNOWN);
     g_file_info_set_content_type(gi, "inode/directory");
     return std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path);
 }

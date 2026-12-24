@@ -20,6 +20,7 @@
 #include "explorerfileicon.h"
 #include "mainwindow.h"
 #include "explorerlibraries.h"
+#include "explorerbounded.h"
 #include <QFile>
 #include "explorerundo.h"
 #include "explorermenudot.h"
@@ -2250,6 +2251,7 @@ void MainWindow::onSidePaneOpenFolderInTerminalRequested(const Fm::FilePath &pat
 }
 
 void MainWindow::onSidePaneCreateNewFolderRequested(const Fm::FilePath &path) {
+    if(path.isNative() && !explorerAnswers(QString::fromUtf8(path.localPath().get()), this)) return;   // a library on a dead mount
     TabPage* page = currentPage();   // L3: no name dialog; the editor opens when the folder is the one shown
     ExplorerRename::createAndEdit(page ? page->folderView() : nullptr, ExplorerRename::CreateKind::Folder, path);
 }

@@ -67,6 +67,7 @@ set(pcmanfm_CORE_SRCS
     explorerportalpage.h
     explorercomputersource.cpp
     explorervolumeactions.cpp
+    explorerbounded.cpp
     explorertransfercontroller.cpp
     explorertransferdialog.cpp
     explorertransferformat.cpp

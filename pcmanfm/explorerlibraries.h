@@ -52,6 +52,7 @@ public:
     static QString defaultPath(Id id);             // the XDG folder
     static QString path(Id id);                    // the folder in effect (thread safe)
     static bool isCustomPath(Id id);               // thread safe
+    static bool isChosenFolder(const QString& dir);   // `dir` is the folder the user chose for some library (thread safe, text only)
 
     static bool hasCustomIcons();                  // false for who never chose one: callers test this first
     static QIcon customIcon(Id id);                // null = the standard icon

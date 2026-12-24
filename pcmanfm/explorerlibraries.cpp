@@ -228,6 +228,14 @@ bool ExplorerLibraries::isCustomPath(Id id) {
     return !sCustomPaths[id].isEmpty();
 }
 
+bool ExplorerLibraries::isChosenFolder(const QString& dir) {
+    if(dir.isEmpty()) return false;
+    const QString clean = QDir::cleanPath(dir);
+    for(int i = 0; i < kCount; ++i)
+        if(isCustomPath(Id(i)) && path(Id(i)) == clean) return true;
+    return false;
+}
+
 bool ExplorerLibraries::hasCustomIcons() { return sHasIcons.load(std::memory_order_relaxed); }
 
 QIcon ExplorerLibraries::customIcon(Id id) { return sIcons[id]; }

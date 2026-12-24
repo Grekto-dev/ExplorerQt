@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "explorerzip.h"
+#include "explorerbounded.h"
 #include "explorerundo.h"
 
 #include "explorerrenameprompts.h"
@@ -89,6 +90,8 @@ QString freeArchiveName(const QString& dir, const QString& first, bool firstIsDi
 
 bool compress(QWidget* parent, const Fm::FilePath& folder, const Fm::FileInfoList& files) {
     if(files.empty() || !folder || !folder.isNative()) return false;
+    // "Compressed folder" of a library row of the pane: the archive would be written beside a folder that may not answer
+    if(files.front()->path().isNative() && !PCManFM::explorerAnswers(QString::fromUtf8(files.front()->path().localPath().get()), parent)) return false;
     const auto zip = QStandardPaths::findExecutable(QStringLiteral("zip"));
     if(zip.isEmpty()) {
         showError(parent, tx(QT_TRANSLATE_NOOP("PCManFM::MainWindow", "O programa zip não foi encontrado.")) + QStringLiteral("\n\n") +

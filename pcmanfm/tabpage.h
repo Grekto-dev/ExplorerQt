@@ -416,6 +416,8 @@ private:
 
     bool canOpenAdmin();
 
+    // A library the user chose that does not answer: the tab is not sent there now (see chdir()). True = go on.
+    bool libraryAnswers(const Fm::FilePath& path);
     void enterComputer(const Fm::FilePath& path);
     void leaveComputer();
     void updateComputerStatus();
