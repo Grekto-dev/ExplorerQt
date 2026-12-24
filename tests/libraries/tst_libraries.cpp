@@ -166,15 +166,29 @@ class LibrariesTest : public QObject {
         QTest::mouseClick(list()->viewport(), Qt::LeftButton, {}, QPoint(r.center().x(), r.center().y()));
         QCOMPARE(list()->currentItem(), item(key));
     }
-    void toggle(const char* key) {   // a real click on the check box of the row
-        QVERIFY2(item(key), key);
+    QRect checkBoxOf(const char* key) {
         const QModelIndex index = list()->model()->index(list()->indexOfTopLevelItem(item(key)), 0);
         QStyleOptionViewItem o;
         o.initFrom(list());
         o.rect = list()->visualRect(index);
         o.features = QStyleOptionViewItem::HasCheckIndicator | QStyleOptionViewItem::HasDisplay | QStyleOptionViewItem::HasDecoration;
         o.decorationSize = list()->iconSize();
-        const QRect box = list()->style()->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &o, list());
+        return list()->style()->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &o, list());
+    }
+    // how far the pixels of a check box get from the background of its row (0..255): a box nobody can see is near 0
+    int checkBoxContrast(const char* key) {
+        const QImage image = list()->viewport()->grab().toImage();
+        const qreal dpr = image.devicePixelRatio();
+        const QRect box = checkBoxOf(key);
+        const int around = qGray(image.pixel(qRound(1 * dpr), qRound(box.center().y() * dpr)));
+        int far = 0;
+        for(int y = box.top(); y <= box.bottom(); ++y)
+            for(int x = box.left(); x <= box.right(); ++x) far = qMax(far, qAbs(qGray(image.pixel(qRound(x * dpr), qRound(y * dpr))) - around));
+        return far;
+    }
+    void toggle(const char* key) {   // a real click on the check box of the row
+        QVERIFY2(item(key), key);
+        const QRect box = checkBoxOf(key);
         const Qt::CheckState before = item(key)->checkState(0);
         QTest::mouseClick(list()->viewport(), Qt::LeftButton, {}, box.center());
         QVERIFY2(item(key)->checkState(0) != before, "the check box did not toggle");
@@ -317,6 +331,19 @@ private Q_SLOTS:
     void hiddenAndReorderedRowsFollowInEveryWindow() {
         auto* w = openWindow(xdg("fx"));
         QVERIFY(w);
+        // Cancel drops a reorder, a switched-off row and an icon
+        openPrefs();
+        toggle("documents");
+        select("videos");
+        click("libraryUp");
+        put(xdg("fx/cancel.svg"), "<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><rect width='8' height='8'/></svg>");
+        QCOMPARE(chooseIcon(xdg("fx/cancel.svg")), QString());
+        QTest::qWait(150);   // long enough for the pane to have followed, had anything been applied
+        QCOMPARE(libraryRows(w), kDefaultRows);
+        press(QDialogButtonBox::Cancel);
+        QCOMPARE(libraryRows(w), kDefaultRows);
+        QVERIFY(!QFile::exists(jsonPath()));
+        QVERIFY(!ExplorerLibraries::hasCustomIcons());
         openPrefs();
         toggle("pictures");
         select("videos");
@@ -325,7 +352,9 @@ private Q_SLOTS:
         select("downloads");
         click("libraryDown");
         QCOMPARE(listKeys(), (QStringList{u"videos"_s, u"documents"_s, u"downloads"_s, u"pictures"_s, u"music"_s, u"desktop"_s}));
+        QTest::qWait(150);
         QCOMPARE(libraryRows(w), kDefaultRows);   // not yet
+        QVERIFY(!QFile::exists(jsonPath()));
         press(QDialogButtonBox::Ok);
         const QStringList wanted{u"Vídeos"_s, u"Documentos"_s, u"Downloads"_s, u"Área de Trabalho"_s};
         QTRY_COMPARE(libraryRows(w), wanted);
@@ -674,6 +703,8 @@ private Q_SLOTS:
                 select("downloads");
                 const QString tag = (en ? u"en"_s : u"pt"_s) + (dark ? u"-dark"_s : u"-light"_s);
                 shot(dialog_, u"page-"_s + tag);
+                QCOMPARE(item("music")->checkState(0), Qt::Unchecked);
+                QVERIFY2(checkBoxContrast("music") >= 40, qPrintable(tag + u": the empty check box cannot be seen, contrast "_s + QString::number(checkBoxContrast("music"))));
                 for(QPushButton* b : dialog_->findChild<QWidget*>(u"librariesPage"_s)->findChildren<QPushButton*>()) {
                     QVERIFY2(b->width() >= b->sizeHint().width(), qPrintable(b->text()));
                     QVERIFY2(b->height() >= b->sizeHint().height(), qPrintable(b->text()));
