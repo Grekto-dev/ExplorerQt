@@ -41,6 +41,12 @@ namespace PCManFM {
 
 using namespace ExplorerComputerMetrics;
 
+namespace {
+// Marquee auto-scroll (NOT measured): the margin and the tick of Qt's item views; the step grows with the distance into / past the edge.
+constexpr int kBandScrollMargin = 16, kBandScrollMaxStep = 48, kBandScrollIntervalMs = 50;
+constexpr int kDetailsHeaderBottom = 6 + 25;   // the Details column header covers the top of the viewport
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // texts
 
@@ -137,6 +143,17 @@ ExplorerComputerPage::ExplorerComputerPage(ExplorerComputerSource* source, QWidg
     connect(&typeAheadTimer_, &QTimer::timeout, this, [this] { typeAhead_.clear(); });
     connect(verticalScrollBar(), &QScrollBar::valueChanged, viewport(), qOverload<>(&QWidget::update));
     connect(horizontalScrollBar(), &QScrollBar::valueChanged, viewport(), qOverload<>(&QWidget::update));
+    for(QScrollBar* bar : {verticalScrollBar(), horizontalScrollBar()})   // the band follows a scroll (wheel or auto-scroll) under a still pointer
+        connect(bar, &QScrollBar::valueChanged, this, [this] { if(band_.active) updateBandSelection(); });
+    bandScrollTimer_.setParent(this);   // a member: it leaves the child list before QObject would delete it
+    bandScrollTimer_.setObjectName(QStringLiteral("explorerComputerBandTimer"));
+    bandScrollTimer_.setInterval(kBandScrollIntervalMs);
+    connect(&bandScrollTimer_, &QTimer::timeout, this, [this] {
+        const QPoint step = bandScrollStep();
+        if(!band_.active || step.isNull()) { bandScrollTimer_.stop(); return; }
+        horizontalScrollBar()->setValue(horizontalScrollBar()->value() + step.x());
+        verticalScrollBar()->setValue(verticalScrollBar()->value() + step.y());
+    });
     if(source_) {
         connect(source_, &ExplorerComputerSource::changed, this, &ExplorerComputerPage::reload);
         connect(source_, &ExplorerComputerSource::operationFailed, this, &ExplorerComputerPage::operationFailed);
@@ -174,6 +191,7 @@ void ExplorerComputerPage::changeEvent(QEvent* event) {
         if(event->type() == QEvent::FontChange) rebuild();
         viewport()->update();
     }
+    else if(event->type() == QEvent::ActivationChange && !isActiveWindow()) endBand();   // the release may never arrive
 }
 
 void ExplorerComputerPage::reload() {
@@ -208,6 +226,7 @@ void ExplorerComputerPage::setFilter(const QString& text) {
 
 void ExplorerComputerPage::setMode(Mode mode) {
     if(mode_ == mode) return;
+    endBand();   // the rectangle means nothing in another layout
     mode_ = mode;
     rebuild();
     verticalScrollBar()->setValue(0);
@@ -311,6 +330,7 @@ void ExplorerComputerPage::rebuild() {
     horizontalScrollBar()->setRange(0, std::max(0, contentWidth_ - width));
     horizontalScrollBar()->setPageStep(width);
     horizontalScrollBar()->setSingleStep(kPitchX / 2);
+    if(band_.active) updateBandSelection();   // the items moved under the rectangle (resize, volume added / removed)
     viewport()->update();
 }
 
@@ -828,6 +848,11 @@ void ExplorerComputerPage::moveCurrent(int dx, int dy) {
 }
 
 void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
+    if(band_.active) {   // during a marquee drag only Esc means something
+        if(event->key() == Qt::Key_Escape) cancelBand();
+        event->accept();
+        return;
+    }
     const auto mods = event->modifiers();
     const bool shift = mods & Qt::ShiftModifier;
     const Qt::KeyboardModifiers selMods = mods & (Qt::ShiftModifier | Qt::ControlModifier);
@@ -897,11 +922,112 @@ void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// rubber band (marquee): docs/fidelity/this-computer-page.md
+
+void ExplorerComputerPage::armBand(const QPoint& vp, Qt::KeyboardModifiers mods, const QSet<QString>& before, const QString& current, const QString& anchor) {
+    band_.armed = true;
+    band_.active = false;
+    band_.mods = mods;
+    band_.anchor = toContent(vp);
+    band_.press = band_.pointer = vp;
+    band_.before = before;
+    band_.currentBefore = current;
+    band_.anchorBefore = anchor;
+}
+
+QRect ExplorerComputerPage::bandContentRect() const {
+    const QPoint a = band_.anchor, b = toContent(band_.pointer);
+    return QRect(QPoint(std::min(a.x(), b.x()), std::min(a.y(), b.y())), QPoint(std::max(a.x(), b.x()), std::max(a.y(), b.y())));
+}
+
+QRect ExplorerComputerPage::selectionBandRect() const { return band_.active ? toViewport(bandContentRect()) : QRect(); }
+
+void ExplorerComputerPage::moveBand(const QPoint& vp) {
+    band_.pointer = vp;
+    if(!band_.active) {
+        if((vp - band_.press).manhattanLength() < QApplication::startDragDistance()) return;   // still a click
+        band_.active = true;
+        QToolTip::hideText();
+    }
+    updateBandSelection();
+    if(bandScrollStep().isNull()) bandScrollTimer_.stop();
+    else if(!bandScrollTimer_.isActive()) bandScrollTimer_.start();
+}
+
+void ExplorerComputerPage::updateBandSelection() {
+    const QRect band = bandContentRect();
+    const QPoint pointer = toContent(band_.pointer);
+    QSet<QString> selected;
+    for(const Item& it : std::as_const(items_)) {
+        if(!it.rect.isValid()) continue;   // collapsed group
+        const QString id = entries_.at(it.entry).id;
+        const bool inBand = it.rect.intersects(band), was = band_.before.contains(id);
+        const bool on = (band_.mods & Qt::ControlModifier) ? was != inBand : (band_.mods & Qt::ShiftModifier) ? was || inBand : inBand;
+        if(!on) continue;
+        selected.insert(id);
+        if(inBand && it.rect.contains(pointer)) currentId_ = anchorId_ = id;   // focus follows the pointer, as in the file views
+    }
+    viewport()->update();
+    if(selected != selection_) {
+        selection_ = selected;
+        notifyStatus();
+    }
+}
+
+void ExplorerComputerPage::endBand() {
+    bandScrollTimer_.stop();
+    if(band_.active) viewport()->update();
+    band_.armed = band_.active = false;
+    band_.before.clear();
+}
+
+void ExplorerComputerPage::cancelBand() {
+    QSet<QString> restored;
+    for(const QString& id : visibleIds())
+        if(band_.before.contains(id)) restored.insert(id);
+    currentId_ = band_.currentBefore;
+    anchorId_ = band_.anchorBefore;
+    endBand();
+    if(restored != selection_) {
+        selection_ = restored;
+        notifyStatus();
+    }
+}
+
+QPoint ExplorerComputerPage::bandScrollStep() const {
+    const auto axis = [](int pos, int low, int high, const QScrollBar* bar) {
+        int step = 0;
+        if(pos < low + kBandScrollMargin) step = -std::min(low + kBandScrollMargin - pos, kBandScrollMaxStep);
+        else if(pos > high - kBandScrollMargin) step = std::min(pos - (high - kBandScrollMargin), kBandScrollMaxStep);
+        const bool stuck = (step < 0 && bar->value() <= bar->minimum()) || (step > 0 && bar->value() >= bar->maximum());
+        return stuck ? 0 : step;
+    };
+    return QPoint(axis(band_.pointer.x(), 0, viewport()->width() - 1, horizontalScrollBar()),
+                  axis(band_.pointer.y(), mode_ == Mode::Details ? kDetailsHeaderBottom : 0, viewport()->height() - 1, verticalScrollBar()));
+}
+
+void ExplorerComputerPage::hideEvent(QHideEvent* event) {
+    endBand();
+    QAbstractScrollArea::hideEvent(event);
+}
+
+bool ExplorerComputerPage::event(QEvent* event) {
+    // the window has its own Esc shortcut (clear the search): while dragging, Esc belongs to the rectangle
+    if(event->type() == QEvent::ShortcutOverride && band_.active && static_cast<QKeyEvent*>(event)->key() == Qt::Key_Escape) {
+        event->accept();
+        return true;
+    }
+    return QAbstractScrollArea::event(event);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // mouse
 
 void ExplorerComputerPage::mousePressEvent(QMouseEvent* event) {
     if(event->button() == Qt::BackButton) { Q_EMIT backRequested(); event->accept(); return; }
     if(event->button() == Qt::ForwardButton) { Q_EMIT forwardRequested(); event->accept(); return; }
+    if(band_.active && event->button() != Qt::LeftButton) { event->accept(); return; }   // another button during a drag changes nothing
+    endBand();   // a left press while still armed / active: its release was lost
     setFocus(Qt::MouseFocusReason);
     const QPoint pos = event->position().toPoint();
     if(event->button() == Qt::LeftButton && dividerAt(pos) >= 0) {   // Wave 26: a column divider of the Details header
@@ -930,9 +1056,14 @@ void ExplorerComputerPage::mousePressEvent(QMouseEvent* event) {
         return;
     }
     if(event->button() != Qt::LeftButton) { QAbstractScrollArea::mousePressEvent(event); return; }
+    const Qt::KeyboardModifiers selMods = event->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier);
+    const QSet<QString> before = selection_;
+    const QString currentBefore = currentId_, anchorBefore = anchorId_;
     if(kind == HitKind::Tile) {
         pressedItem_ = indexOfId(entries_, visible_, id);
-        select(pressedItem_, event->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier));
+        select(pressedItem_, selMods);
+        // Details: as in the file views, a drag that starts on a row outside the Name column draws the rectangle
+        if(mode_ == Mode::Details && toContent(pos).x() >= colRight(0)) armBand(pos, selMods, before, currentBefore, anchorBefore);
     } else if(kind == HitKind::Header) {
         // chevron zone (x < text origin): collapse/expand. Header text: selects the group's tiles. The ACTIONS are not measured.
         const QRect h = groupHeaderRect(group);
@@ -946,13 +1077,19 @@ void ExplorerComputerPage::mousePressEvent(QMouseEvent* event) {
             notifyStatus();
         }
     } else {
-        clearSelection();   // empty area: deselect, the focus ring stays on the current tile (measured: focus without selection)
+        if(!selMods) clearSelection();   // empty area: deselect, the focus ring stays on the current tile (measured: focus without selection)
+        if(!(mode_ == Mode::Details && pos.y() < kDetailsHeaderBottom)) armBand(pos, selMods, before, currentBefore, anchorBefore);
     }
     event->accept();
 }
 
 void ExplorerComputerPage::mouseReleaseEvent(QMouseEvent* event) {
     if(colDrag_ >= 0) { colDrag_ = -1; event->accept(); return; }
+    if(event->button() == Qt::LeftButton) {
+        if(band_.active) { moveBand(event->position().toPoint()); endBand(); event->accept(); return; }
+        band_.armed = false;
+    }
+    else if(band_.active) { event->accept(); return; }
     pressedItem_ = -1;
     QAbstractScrollArea::mouseReleaseEvent(event);
 }
@@ -965,6 +1102,11 @@ void ExplorerComputerPage::mouseDoubleClickEvent(QMouseEvent* event) {
     const HitKind kind = hit(event->position().toPoint(), &id, &group);
     if(kind == HitKind::Tile) openEntry(id, OpenTarget::Here);
     else if(kind == HitKind::Header) setGroupCollapsed(group, !groups_.at(group).collapsed);   // not measured; mirrors the chevron
+    else {   // the second press of a double click on the background can be dragged too
+        const QPoint pos = event->position().toPoint();
+        const Qt::KeyboardModifiers selMods = event->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier);
+        if(!(mode_ == Mode::Details && pos.y() < kDetailsHeaderBottom)) armBand(pos, selMods, selection_, currentId_, anchorId_);
+    }
     event->accept();
 }
 
@@ -975,7 +1117,11 @@ void ExplorerComputerPage::mouseMoveEvent(QMouseEvent* event) {
         event->accept();
         return;
     }
-    viewport()->setCursor(dividerAt(event->position().toPoint()) >= 0 ? Qt::SplitHCursor : Qt::ArrowCursor);
+    if(band_.armed || band_.active) {
+        if(event->buttons() & Qt::LeftButton) moveBand(event->position().toPoint());
+        else endBand();   // the release was lost (grab taken by another window)
+    }
+    viewport()->setCursor(!band_.active && dividerAt(event->position().toPoint()) >= 0 ? Qt::SplitHCursor : Qt::ArrowCursor);
     QString id;
     int group = -1;
     const HitKind kind = hit(event->position().toPoint(), &id, &group);
@@ -999,9 +1145,11 @@ void ExplorerComputerPage::focusInEvent(QFocusEvent* e) {
     QAbstractScrollArea::focusInEvent(e);
     viewport()->update();   // the ring only exists once a tile is current (frame pc-page-dark-base: focused window, no ring)
 }
-void ExplorerComputerPage::focusOutEvent(QFocusEvent* e) { QAbstractScrollArea::focusOutEvent(e); viewport()->update(); }
+void ExplorerComputerPage::focusOutEvent(QFocusEvent* e) { QAbstractScrollArea::focusOutEvent(e); endBand(); viewport()->update(); }
 
 bool ExplorerComputerPage::viewportEvent(QEvent* event) {
+    if(event->type() == QEvent::UngrabMouse) endBand();
+    if(band_.active && (event->type() == QEvent::ContextMenu || event->type() == QEvent::ToolTip)) { event->accept(); return true; }
     if(event->type() == QEvent::ToolTip) {
         auto* he = static_cast<QHelpEvent*>(event);
         QString id;
@@ -1039,6 +1187,7 @@ void ExplorerComputerPage::setActive(bool active) {
     if(!active) {
         ++openGeneration_;   // a mount that ends from now on belongs to a page nobody is looking at: it must not navigate nor complain
         viewport()->unsetCursor();
+        endBand();
     }
     if(source_) source_->setActive(active);
 }
@@ -1436,6 +1585,7 @@ void ExplorerComputerPage::paintEvent(QPaintEvent* event) {
             }
         }
     }
+    if(band_.active) explorerPaintRubberBand(&p, selectionBandRect());   // under the Details column header
     if(mode_ == Mode::Details) paintColumnHeader(p, QRect(0, 6 - 6, viewport()->width(), 25 + 6), t);
     if(items_.isEmpty()) {   // empty state / nothing matches the filter (Windows wording, NOT measured)
         p.setFont(textFont());
