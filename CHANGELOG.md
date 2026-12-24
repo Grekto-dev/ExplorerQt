@@ -40,7 +40,7 @@ Minor release: a selection rectangle and the Windows 11 right-click menus in Thi
 - Two running processes of one profile no longer erase each other's library choices.
 - Preferences, Libraries: Alt+C no longer means both "Move up" and Cancel.
 - This PC: closing a tab with the rename box open confirms the name, as changing tabs does.
-- **Tests and origin statistics:** 402 CTest entries (339 in a Release configuration); 68.8 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+- **Tests and origin statistics:** 402 CTest entries (337 in a Release configuration); 68.8 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
 
 ### Known limitations
 
