@@ -3,6 +3,7 @@
 #include "exploreraddressicon.h"
 #include "explorericons.h"
 #include "explorerbreadcrumb.h"
+#include "explorerlibraries.h"
 #include <QBuffer>
 #include <QCoreApplication>
 #include <QDir>
@@ -15,7 +16,6 @@
 #include <QPainter>
 #include <QPixmap>
 #include <QPointer>
-#include <QStandardPaths>
 #include <QStyle>
 #include <QToolButton>
 #include <QtGlobal>
@@ -64,8 +64,8 @@ const QByteArray& source(Kind kind) {
 
 class AddressGlyphEngine final : public QIconEngine {
 public:
-    AddressGlyphEngine(QToolButton* owner, Kind kind) : owner_(owner), kind_(kind) {}
-    QIconEngine* clone() const override { return new AddressGlyphEngine(owner_, kind_); }
+    AddressGlyphEngine(QToolButton* owner, Kind kind, const QIcon& art = QIcon()) : owner_(owner), kind_(kind), art_(art) {}
+    QIconEngine* clone() const override { return new AddressGlyphEngine(owner_, kind_, art_); }
     QString key() const override { return QStringLiteral("explorer-address-glyph"); }
     QString iconName() override { return {}; }
     bool isNull() override { return false; }
@@ -94,6 +94,18 @@ public:
             canvas.setDevicePixelRatio(scale);
             return QPixmap::fromImage(canvas);
         };
+        if(!art_.isNull()) {   // the own picture of the library that is the current folder, in the same 16 px cell
+            const QSize cell(qMin(16, size.width()), qMin(16, size.height()));
+            QImage canvas(QSize(qRound(size.width() * scale), qRound(size.height() * scale)), QImage::Format_ARGB32_Premultiplied);
+            canvas.fill(Qt::transparent);
+            QPainter p(&canvas);
+            const bool lead = owner_ && owner_->property("explorerLead").toBool();
+            const QSize physical(qRound(cell.width() * scale), qRound(cell.height() * scale));
+            p.drawPixmap(QRect(QPoint(lead ? 0 : (canvas.width() - physical.width()) / 2, (canvas.height() - physical.height()) / 2), physical), art_.pixmap(cell, scale, mode, state));
+            p.end();
+            canvas.setDevicePixelRatio(scale);
+            return QPixmap::fromImage(canvas);
+        }
         if(!silhouetteActive()) return previous();
         const auto group = mode == QIcon::Disabled ? QPalette::Disabled : QPalette::Active;
         const QColor ink = owner_ ? owner_->palette().color(group, QPalette::ButtonText) : QColor(0x20, 0x20, 0x20);
@@ -116,6 +128,7 @@ public:
 private:
     QPointer<QToolButton> owner_;
     Kind kind_;
+    QIcon art_;
 };
 
 }  // namespace
@@ -206,7 +219,7 @@ Fm::FilePath desktopUpTarget(const Fm::FilePath& current) {
     if(!current.isValid() || current.isNative()) return Fm::FilePath();
     const QString uri = QString::fromUtf8(current.uri().get());
     if(virtualRootUri(current) != uri) return Fm::FilePath();   // a folder inside the Recycle Bin, a remote host...: its own parent
-    const QString desktop = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
+    const QString desktop = ExplorerLibraries::path(ExplorerLibraries::Desktop);
     if(desktop.isEmpty()) return Fm::FilePath();
     const QByteArray local = QFile::encodeName(QDir::cleanPath(desktop));
     // the folder is local, but a hung mount behind a link must not stop the GUI thread: not on a remote mount, and only a plain existence check
@@ -216,7 +229,9 @@ Fm::FilePath desktopUpTarget(const Fm::FilePath& current) {
 
 QString desktopUpName(const Fm::FilePath& current) {
     const Fm::FilePath target = desktopUpTarget(current);
-    return target.isValid() ? QFileInfo(QString::fromUtf8(target.localPath().get())).fileName() : QString();
+    if(!target.isValid()) return QString();
+    if(ExplorerLibraries::isCustomPath(ExplorerLibraries::Desktop)) return ExplorerLibraries::name(ExplorerLibraries::Desktop);
+    return QFileInfo(QString::fromUtf8(target.localPath().get())).fileName();
 }
 
 QString upToolTip(const Fm::FilePath& current) {
@@ -302,10 +317,13 @@ void apply(QToolButton* segment, const Fm::FilePath& current) {
         if(want.isValid() && segment->iconSize() != want) segment->setIconSize(want);
     }
     segment->setProperty("explorerHomePage", current.hasUriScheme("home"));   // the Home page: the coloured house in the Fluent set (the other roots keep the monitor)
+    const QIcon own = ExplorerLibraries::hasCustomIcons() && current.isNative() ? ExplorerLibraries::iconForPath(QString::fromUtf8(current.localPath().get())) : QIcon();
+    const qint64 ownKey = own.isNull() ? 0 : own.cacheKey();
     const QVariant applied = segment->property("explorerAddressKind");
-    if(!applied.isValid() || applied.toInt() != int(kind)) {
+    if(!applied.isValid() || applied.toInt() != int(kind) || segment->property("explorerAddressLibrary").toLongLong() != ownKey) {
         segment->setProperty("explorerAddressKind", int(kind));
-        segment->setIcon(icon(segment, kind));
+        segment->setProperty("explorerAddressLibrary", ownKey);
+        segment->setIcon(own.isNull() ? icon(segment, kind) : QIcon(new AddressGlyphEngine(segment, kind, own)));
         // Fm::PathButton re-applies PM_ToolBarIconSize (24) on a style change; the glyph is painted as a fixed 16 px cell anyway
         // (AddressGlyphEngine::paint), so this is NOT repeated on every refresh: a geometry change would close the overflow popup.
         segment->setIconSize(segment->property("explorerLeadFolders").toBool() ? QSize(BreadcrumbBehavior::kLeadWidth - BreadcrumbBehavior::kLeadPadLeft, 16)

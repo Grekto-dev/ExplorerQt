@@ -399,6 +399,9 @@ private:
     const ExplorerViewModeSpec* explorerViewModeFor(Fm::FolderView::ViewMode mode) const;
     QString formatStatusText();
     void localizeTitle(const Fm::FilePath& path);
+public:
+    void refreshTitle();   // the name of a library folder changed with the libraries
+private:
 
     void onFolderStartLoading();
     void onFolderFinishLoading();

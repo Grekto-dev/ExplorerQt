@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerbreadcrumb.h"
+#include "explorerlibraries.h"
 #include "application.h"
 #include "exploreraddressicon.h"
 #include "exploreranimation.h"
@@ -27,7 +28,6 @@
 #include <QPainterPath>
 #include <QScreen>
 #include <QScrollArea>
-#include <QStandardPaths>
 #include <QUrl>
 #include <QStyle>
 #include <QPromise>
@@ -1813,16 +1813,18 @@ void BreadcrumbBehavior::lateArrived(const QByteArray& dir, bool probeOnly, cons
 QList<QPair<QString, QByteArray>> BreadcrumbBehavior::leadPlaces() {
     QList<QPair<QString, QByteArray>> out;
     out.append({tr("Início"), QByteArray("home:///")});
-    const auto folder = [&out](const QString& name, QStandardPaths::StandardLocation where) {
-        const QString dir = QStandardPaths::writableLocation(where);
-        if(!dir.isEmpty() && QFileInfo(dir).isDir() && dir != QDir::homePath()) out.append({name, QFile::encodeName(QUrl::fromLocalFile(dir).toString())});
+    const auto folder = [&out](const QString& name, ExplorerLibraries::Id id) {
+        const QString dir = ExplorerLibraries::path(id);
+        // a folder the user chose is listed without being looked at (it may sit on a mount that does not answer)
+        if(!dir.isEmpty() && (ExplorerLibraries::isCustomPath(id) || (QFileInfo(dir).isDir() && dir != QDir::homePath())))
+            out.append({name, QFile::encodeName(QUrl::fromLocalFile(dir).toString())});
     };
-    folder(tr("Área de Trabalho"), QStandardPaths::DesktopLocation);
-    folder(tr("Documentos"), QStandardPaths::DocumentsLocation);
-    folder(tr("Downloads"), QStandardPaths::DownloadLocation);
-    folder(tr("Imagens"), QStandardPaths::PicturesLocation);
-    folder(tr("Músicas"), QStandardPaths::MusicLocation);
-    folder(tr("Vídeos"), QStandardPaths::MoviesLocation);
+    folder(tr("Área de Trabalho"), ExplorerLibraries::Desktop);
+    folder(tr("Documentos"), ExplorerLibraries::Documents);
+    folder(tr("Downloads"), ExplorerLibraries::Downloads);
+    folder(tr("Imagens"), ExplorerLibraries::Pictures);
+    folder(tr("Músicas"), ExplorerLibraries::Music);
+    folder(tr("Vídeos"), ExplorerLibraries::Videos);
     out.append({QDir(QDir::homePath()).dirName(), QFile::encodeName(QUrl::fromLocalFile(QDir::homePath()).toString())});
     out.append({tr("Este Computador"), QByteArray("computer:///")});
     out.append({tr("Rede"), QByteArray("network:///")});

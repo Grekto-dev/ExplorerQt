@@ -129,6 +129,8 @@ set(pcmanfm_CORE_SRCS
     explorerwallpaper.h
     explorerejecttarget.cpp
     explorerlanguage.cpp
+    explorerlibraries.cpp
+    explorerlibrariespage.cpp
     explorertheme.cpp
     explorerproperties.cpp
     explorerattrjob.cpp

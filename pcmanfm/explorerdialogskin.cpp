@@ -172,6 +172,9 @@ QGroupBox { color:@text@; background:transparent; border:1px solid @sep@; border
 QGroupBox::indicator { width:16px; height:16px; border:1px solid @fieldBorder@; border-radius:3px; background:@field@; }
 QGroupBox::indicator:checked { background:@accent@; border-color:@accent@; @checkImage@ }
 QGroupBox::indicator:disabled { border-color:@disabledBorder@; background:transparent; }
+/* the check boxes of the rows of Preferences > Libraries: the style's own empty box cannot be seen on the dark field */
+QTreeView#librariesList::indicator { width:16px; height:16px; border:1px solid @fieldBorder@; border-radius:3px; background:@field@; }
+QTreeView#librariesList::indicator:checked { background:@accent@; border-color:@accent@; @checkImage@ }
 QGroupBox::title { subcontrol-origin:margin; subcontrol-position:top left; left:8px; padding:0 3px; color:@text@; }
 QTabWidget::pane { border:1px solid @sep@; border-top-left-radius:0; border-radius:6px; top:-1px; background:@tabSel@; }
 QTabBar { background:transparent; }

@@ -81,7 +81,7 @@ QString explorerHomeParentTextOfUri(const QString& uri);
 
 // What the worker needs (plain data: the worker never touches a QObject).
 struct ExplorerHomeInput {
-    struct Pin { QString path; QString name; QString role; bool known = false; };
+    struct Pin { QString path; QString name; QString role; bool known = false; bool keepMissing = false; };   // keepMissing: a chosen library folder
     QList<Pin> pins;                    // known folders first, then the user's pinned ones
     QStringList frequent;               // frequent folder URIs, most used first
     QString xbelPath;                   // empty = no system list

@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+// The libraries: the six user folders of the navigation pane (Desktop, Downloads, Documents, Pictures, Music, Videos). One source of truth
+// for where each one is, whether the pane shows it, in which order and with which icon (docs/fidelity/libraries.md). The choices belong to
+// THIS program only: user-dirs.dirs and the rest of the system are never written and no file is moved. They are kept in libraries.json in
+// the folder of the profile, written atomically; a missing or damaged file means the standard libraries. changed() lets every window follow.
+//
+// path() and isCustomPath() may be called from worker threads (the Home page builds its list off the GUI thread); everything else is for
+// the GUI thread. Nothing here ever touches a library folder: a chosen folder on a dead mount costs nothing.
+#ifndef PCMANFM_EXPLORERLIBRARIES_H
+#define PCMANFM_EXPLORERLIBRARIES_H
+
+#include <QIcon>
+#include <QList>
+#include <QObject>
+#include <QString>
+#include <QStringList>
+#include <array>
+#include <optional>
+
+namespace PCManFM {
+
+class ExplorerLibraries : public QObject {
+    Q_OBJECT
+public:
+    enum Id { Desktop, Downloads, Documents, Pictures, Music, Videos };
+    static constexpr int kCount = 6;
+    static constexpr qint64 kMaxIconBytes = 1024 * 1024;
+    static constexpr int kMaxIconEdge = 2048;   // pixels of a PNG / ICO
+
+    struct Library {
+        QString path;                // empty = the XDG folder of the system
+        std::optional<bool> shown;   // unset = as before: shown, unless it was unpinned (hidden place) on the pane
+        QString icon;                // file name under library-icons/, empty = the standard icon
+        QByteArray iconData;         // a chosen icon not written yet (Preferences, before OK / Apply)
+        bool operator==(const Library& o) const { return path == o.path && shown == o.shown && icon == o.icon; }
+        bool operator!=(const Library& o) const { return !(*this == o); }
+    };
+    struct State {
+        std::array<Library, kCount> libraries;
+        QList<Id> order = defaultOrder();
+        bool operator==(const State& o) const { return libraries == o.libraries && order == o.order; }
+        bool operator!=(const State& o) const { return !(*this == o); }
+    };
+
+    static ExplorerLibraries* instance();
+
+    static const char* key(Id id);                 // "desktop", "downloads", ... (also the icon role of the pane)
+    static int idOfKey(const QString& key);        // -1 = not a library
+    static QString name(Id id);                    // the name in the interface, whatever the folder is called
+    static QList<Id> defaultOrder();               // the order the pane always had
+    static QString defaultPath(Id id);             // the XDG folder
+    static QString path(Id id);                    // the folder in effect (thread safe)
+    static bool isCustomPath(Id id);               // thread safe
+
+    static bool hasCustomIcons();                  // false for who never chose one: callers test this first
+    static QIcon customIcon(Id id);                // null = the standard icon
+    static QIcon iconForPath(const QString& localPath);   // the custom icon of the library that IS this folder (first in the order)
+
+    // Reads and checks a picture the user chose (SVG, PNG or ICO, at most kMaxIconBytes) into `library`; nothing is written.
+    static bool readIcon(const QString& file, Library& library, QString* error);
+    static QIcon iconOf(const Library& library);   // of a pending choice or a stored file; null = the standard icon
+
+    const State& state() const { return state_; }
+    // Takes `next` into use and writes it. `unhide` = places (as the pane names them) to show again besides those of the libraries that
+    // `next` turns visible or moves.
+    void apply(const State& next, const QStringList& unhide = {});
+    void setShown(Id id, bool shown);
+    static QString placeOf(const QString& localPath);   // how the pane and the settings name a place (HiddenPlaces)
+
+    // The profile of a process without an Application (the file dialog of other programs).
+    static void setProfile(const QString& profile);
+#ifdef EXPLORER_TEST_HOOKS
+    static void setDirectoryForTests(const QString& directory);   // empty = the profile again
+#endif
+
+Q_SIGNALS:
+    void changed();
+    void placesShown(const QStringList& places);   // before changed(): take these out of the hidden places of the pane
+
+private:
+    explicit ExplorerLibraries(QObject* parent);
+    void load();
+    void publish();
+    static QString directory();
+    static State normalized(State state);
+
+    State state_;
+    QString loadedFrom_;
+    QString loadedProfile_;
+};
+
+}  // namespace PCManFM
+
+#endif

@@ -19,6 +19,8 @@
 
 #include "explorerfileicon.h"
 #include "mainwindow.h"
+#include "explorerlibraries.h"
+#include <QFile>
 #include "explorerundo.h"
 #include "explorermenudot.h"
 #include "explorerlivewatch.h"
@@ -445,6 +447,17 @@ MainWindow::MainWindow(Fm::FilePath path):
         setAcceptDrops(true); // we want tab dnd in the simple mode
     }
     setupExplorerChrome();
+    // Libraries changed in Preferences: the tabs of every window follow (names and pictures)
+    connect(ExplorerLibraries::instance(), &ExplorerLibraries::changed, this, [this] {
+        for(int i = 0; i < ui.viewSplitter->count(); ++i) {
+            auto* frame = qobject_cast<ViewFrame*>(ui.viewSplitter->widget(i));
+            for(int tab = 0; frame && tab < frame->getStackedWidget()->count(); ++tab) {
+                auto* page = static_cast<TabPage*>(frame->getStackedWidget()->widget(tab));
+                page->refreshTitle();
+                setTabIcon(page);
+            }
+        }
+    });
     ExplorerUndo::installShortcuts(this, [this] { TabPage* p = currentPage(); return p ? p->path() : Fm::FilePath(); });   // Ctrl+Z / Ctrl+Y
     setupNavPanePersistence();
     setupExplorerViewMenu();
@@ -1379,7 +1392,7 @@ void MainWindow::on_actionNetwork_triggered() {
 }
 
 void MainWindow::on_actionDesktop_triggered() {
-    auto desktop = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation).toLocal8Bit();
+    const QByteArray desktop = QFile::encodeName(ExplorerLibraries::path(ExplorerLibraries::Desktop));
     chdir(Fm::FilePath::fromLocalPath(desktop.constData()));
 }
 
@@ -2133,6 +2146,7 @@ void MainWindow::onTabPageTitleChanged() {
             viewFrame->getTabBar()->setTabText(index, tabText);
         }
 
+        if(ExplorerLibraries::hasCustomIcons()) setTabIcon(tabPage);   // the picture follows the folder
         if(viewFrame == activeViewFrame_) {
             updateExplorerSearch();   // "Pesquisar em <pasta>" follows the folder name
             if(tabPage == currentPage()) {
@@ -2729,6 +2743,16 @@ void MainWindow::setTabIcon(TabPage* tabPage) {
         const QIcon computer = ExplorerIcons::icon(QStringLiteral("computer"));
         tabBar->setTabIcon(index, computer.isNull() ? QIcon::fromTheme(QStringLiteral("computer")) : computer);
         return;
+    }
+
+    // a library with a picture of its own shows it on the tab of its folder
+    if(ExplorerLibraries::hasCustomIcons()) {
+        if(const auto path = tabPage->path(); path && path.isNative()) {
+            if(const QIcon own = ExplorerLibraries::iconForPath(QString::fromUtf8(path.localPath().get())); !own.isNull()) {
+                tabBar->setTabIcon(index, own);
+                return;
+            }
+        }
     }
 
     if(!isCustomized) {

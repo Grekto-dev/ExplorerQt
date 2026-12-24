@@ -31,6 +31,7 @@ class ExplorerMessageBox;
 namespace PCManFM {
 
 class Settings;
+class ExplorerLibrariesPage;
 
 class PreferencesDialog : public QDialog {
     Q_OBJECT
@@ -68,6 +69,7 @@ private:
     void askToRestartForLanguage();   // opens the box above over this dialog (one at a time); "agora" restarts through Application::restartForLanguage()
     void initLanguagePage(Settings& settings);   // w29: Idioma (a page added in code; docs/fidelity/i18n-l7.md)
     void initPortalPage();   // w31 FD-9: "Usar este diálogo em outros aplicativos" (opt-in of the file portal; docs/fidelity/file-dialog-portal.md)
+    void initLibrariesPage();   // Bibliotecas: the six user folders of the navigation pane (docs/fidelity/libraries.md)
     void initIconThemes(Settings& settings);
     void initArchivers(Settings& settings);
     void initDisplayPage(Settings& settings);
@@ -93,6 +95,7 @@ private:
 
 private:
     Ui::PreferencesDialog ui;
+    ExplorerLibrariesPage* libraries_ = nullptr;
     int warningCounter_;
 };
 

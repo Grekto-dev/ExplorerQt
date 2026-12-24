@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorercontextmenu.h"
+#include "explorerlibraries.h"
 #include "explorerundo.h"
 #include "application.h"
 #include "exploreranimation.h"
@@ -163,14 +164,15 @@ void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, c
     struct Target { QString label; QString dir; bool shortcut = false; };
     QList<Target> targets;
     QSet<QString> seen;
-    const auto add = [&](const QString& label, const QString& dir, bool shortcut = false) {
+    // chosen: a library folder the user picked, listed without being looked at (it may sit on a mount that does not answer)
+    const auto add = [&](const QString& label, const QString& dir, bool shortcut = false, bool chosen = false) {
         const QString clean = QDir::cleanPath(dir);
-        if(clean.isEmpty() || !QFileInfo(clean).isDir() || seen.contains(clean)) return;
+        if(clean.isEmpty() || (!chosen && !QFileInfo(clean).isDir()) || seen.contains(clean)) return;
         seen.insert(clean);
         targets << Target{label, clean, shortcut};
     };
-    add(QObject::tr("Área de Trabalho (criar atalho)"), QStandardPaths::writableLocation(QStandardPaths::DesktopLocation), true);
-    add(QObject::tr("Documentos"), QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
+    add(QObject::tr("Área de Trabalho (criar atalho)"), ExplorerLibraries::path(ExplorerLibraries::Desktop), true, ExplorerLibraries::isCustomPath(ExplorerLibraries::Desktop));
+    add(QObject::tr("Documentos"), ExplorerLibraries::path(ExplorerLibraries::Documents), false, ExplorerLibraries::isCustomPath(ExplorerLibraries::Documents));
     Fm::FilePathList sources;
     for(const auto& f : files) sources.push_back(f->path());
     const auto addTarget = [&](const Target& t) {
@@ -724,9 +726,9 @@ QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files) { return bu
 
 bool hasSendToTargets() {
     // The same sources as buildSendTo(), without building anything: this runs on every right click of a file.
-    for(const auto loc : {QStandardPaths::DesktopLocation, QStandardPaths::DocumentsLocation}) {
-        const QString dir = QStandardPaths::writableLocation(loc);
-        if(!dir.isEmpty() && QFileInfo(dir).isDir()) return true;
+    for(const auto id : {ExplorerLibraries::Desktop, ExplorerLibraries::Documents}) {
+        const QString dir = ExplorerLibraries::path(id);
+        if(ExplorerLibraries::isCustomPath(id) || (!dir.isEmpty() && QFileInfo(dir).isDir())) return true;
     }
     const auto bookmarks = Fm::Bookmarks::globalInstance();   // keep the instance alive: items() is a reference into it (the shared_ptr may be the only owner)
     for(const auto& item : bookmarks->items()) {

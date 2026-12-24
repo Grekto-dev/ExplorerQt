@@ -6,6 +6,7 @@
 #include "explorercomputerpage.h"
 #include "explorerdatetime.h"
 #include "explorericons.h"
+#include "explorerlibraries.h"
 #include "explorersafetext.h"
 #include "explorerstyle_nav.h"
 
@@ -77,6 +78,7 @@ ExplorerHomePage::ExplorerHomePage(ExplorerHomeSource* source, QWidget* parent) 
     verticalScrollBar()->setSingleStep(kRowPitch);
     connect(verticalScrollBar(), &QScrollBar::valueChanged, viewport(), qOverload<>(&QWidget::update));
     if(source_) connect(source_, &ExplorerHomeSource::changed, this, &ExplorerHomePage::reload);
+    connect(ExplorerLibraries::instance(), &ExplorerLibraries::changed, viewport(), qOverload<>(&QWidget::update));
     reload();
 }
 
@@ -883,6 +885,11 @@ void ExplorerHomePage::paintTile(QPainter& p, int i, const Tokens& t) {
     paintPlate(p, hitR.adjusted(kPlateInset, kPlateInset, -kPlateInset, -kPlateInset), selection_.contains(key), hoverKey_ == key, current_ == key, t, true);
     QIcon icon = ExplorerIcons::icon(tile.iconRole);
     if(icon.isNull()) icon = ExplorerIcons::icon(QStringLiteral("folder"));
+    if(ExplorerLibraries::hasCustomIcons() && tile.local) {
+        const int library = tile.known ? ExplorerLibraries::idOfKey(tile.iconRole) : -1;
+        const QIcon own = library >= 0 ? ExplorerLibraries::customIcon(ExplorerLibraries::Id(library)) : ExplorerLibraries::iconForPath(QUrl(tile.uri).toLocalFile());
+        if(!own.isNull()) icon = own;
+    }
     drawIconIn(p, icon, QRect(hitR.x() + kTileIconX, hitR.y() + kTileIconY, kTileIcon, kTileIcon), devicePixelRatioF());
     const QFont f = textFont();
     const QFontMetrics fm(f, viewport());
