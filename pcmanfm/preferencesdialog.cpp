@@ -33,6 +33,7 @@
 #include "explorerlanguage.h"
 #include "explorermessagebox.h"
 #include "explorerportalpage.h"
+#include "explorerlibrariespage.h"
 #include <QGroupBox>
 #include <QFormLayout>
 #include <QHBoxLayout>
@@ -62,6 +63,7 @@ PreferencesDialog::PreferencesDialog(const QString& activePage, QWidget* parent)
 
     initLanguagePage(static_cast<Application*>(qApp)->settings());   // adds its list item before the list is measured
     initPortalPage();
+    initLibrariesPage();
 
     // resize the list widget according to the width of its content.
     ui.listWidget->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
@@ -207,6 +209,13 @@ void PreferencesDialog::initPortalPage() {
     auto* page = new ExplorerPortalPage(ui.stackedWidget);
     ui.stackedWidget->addWidget(page);
     ui.listWidget->addItem(tr("Outros aplicativos"));
+}
+
+// Preferences > Libraries. Unlike the pages above, its choices wait for OK / Apply (Cancel changes nothing).
+void PreferencesDialog::initLibrariesPage() {
+    libraries_ = new ExplorerLibrariesPage(ui.stackedWidget);
+    ui.stackedWidget->addWidget(libraries_);
+    ui.listWidget->addItem(tr("Bibliotecas"));
 }
 
 void PreferencesDialog::initIconThemes(Settings& settings) {
@@ -658,6 +667,7 @@ void PreferencesDialog::applySettings() {
     applyThumbnailPage(settings);
     applyVolumePage(settings);
     applyAdvancedPage(settings);
+    if(libraries_) libraries_->apply();   // before the save: it may take places out of the hidden ones
 
     settings.save();
 
