@@ -1825,15 +1825,6 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
                 showExplorerProperties(info, window());
             }
         };
-        computerPage_->showPropertiesMany = [this](const QStringList& uris) {
-            Fm::FileInfoList list;
-            for(const QString& uri : uris) {
-                const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
-                GFileInfo* gi = g_file_query_info(p.gfile().get(), "standard::*,filesystem::*,time::*,access::*,unix::*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
-                if(gi) list.push_back(std::make_shared<const Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, p));
-            }
-            if(!list.empty()) showExplorerProperties(list, window());
-        };
         if(auto* app = qobject_cast<Application*>(QCoreApplication::instance()); app && !app->settings().terminal().isEmpty()) {
             computerPage_->openTerminal = [app](const QString& uri) { app->openFolderInTerminal(Fm::FilePath::fromUri(uri.toUtf8().constData())); };
         }

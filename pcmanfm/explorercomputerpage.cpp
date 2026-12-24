@@ -859,10 +859,8 @@ void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
     }
     case Qt::Key_Return: case Qt::Key_Enter: {
         if(event->modifiers() & Qt::AltModifier) {   // Alt+Enter: Properties
-            if(!currentId_.isEmpty()) {
-                const QStringList ids = selection_.contains(currentId_) ? selectedIds() : QStringList{currentId_};
-                propertiesOf(ids);
-            }
+            // like the menu: a selection of several items has no Properties
+            if(!currentId_.isEmpty() && menuTargets(currentId_).size() == 1) propertiesOf(currentId_);
             return;
         }
         if(!currentId_.isEmpty()) openEntry(currentId_, (mods & Qt::ControlModifier) ? OpenTarget::NewTab : OpenTarget::Here);
@@ -1044,7 +1042,7 @@ void ExplorerComputerPage::contextMenuEvent(QContextMenuEvent* event) {
     int group = -1;
     const HitKind kind = hit(event->pos(), &id, &group);
     const int i = kind == HitKind::Tile ? indexOfId(entries_, visible_, id) : -1;
-    showMenuFor(i, event->globalPos());
+    showMenuFor(i, event->globalPos(), event->reason() == QContextMenuEvent::Mouse && (event->modifiers() & Qt::ShiftModifier));
     event->accept();
 }
 

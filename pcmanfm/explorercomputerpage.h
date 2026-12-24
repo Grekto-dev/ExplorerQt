@@ -227,9 +227,10 @@ public:
     QString selectionStatusText() const;            // "1 item selecionado"
     QString lastOpenError() const { return lastError_; }
     // The right-click menu (explorercomputermenu.cpp); id empty = background menu; caller owns it. An id that is part of a selection of
-    // several items builds the menu of the whole selection. `classic` = "Mostrar mais opções" / the classic-menus option.
+    // several items builds the menu of the whole selection. `classic` = "Mostrar mais opções" / the classic-menus option; `shift` = the
+    // menu was asked for with Shift (adds "Abrir no Terminal").
     QMenu* buildContextMenu(const QString& id);
-    QMenu* buildContextMenu(const QString& id, bool classic);
+    QMenu* buildContextMenu(const QString& id, bool classic, bool shift = false);
     // In-place rename of a volume label (F2 / Renomear); false when the volume cannot be renamed.
     bool startRename(const QString& id);
     QLineEdit* renameEditor() const { return editor_; }
@@ -243,7 +244,6 @@ public:
     std::function<bool(const QString& uri)> isPinned;
     std::function<void(const QString& uri)> togglePin;
     std::function<void(const QString& uri)> showProperties;   // native mounted entries only
-    std::function<void(const QStringList& uris)> showPropertiesMany;   // the same for a selection of several
     std::function<void(const QString& uri)> openTerminal;              // unset = no "Abrir no Terminal"
 
     HitKind hit(const QPoint& viewportPos, QString* id, int* group) const;
@@ -323,16 +323,16 @@ private:
     void moveCurrent(int dx, int dy);
     void select(int itemIndex, Qt::KeyboardModifiers mods);
     void notifyStatus();
-    void showMenuFor(int itemIndex, const QPoint& globalPos);
-    void showMenu(const QString& id, const QPoint& globalPos, bool classic);
-    QMenu* buildItemMenu(const QList<ExplorerDriveEntry>& targets, const QString& clicked, bool classic);
+    void showMenuFor(int itemIndex, const QPoint& globalPos, bool shift = false);
+    void showMenu(const QString& id, const QPoint& globalPos, bool classic, bool shift = false);
+    QMenu* buildItemMenu(const QList<ExplorerDriveEntry>& targets, const QString& clicked, bool classic, bool shift);
     QMenu* buildBackgroundMenu(bool classic);
     QList<ExplorerDriveEntry> menuTargets(const QString& id) const;
     int indexOfEntry(const QString& id) const;   // into entries_, shown entries only; -1 = gone
     void copyDrives(const QStringList& uris);
     void createShortcuts(const QStringList& ids);
     void formatEntry(const QString& id);
-    void propertiesOf(const QStringList& ids);
+    void propertiesOf(const QString& id);
     void finishRename(bool commit);
     void placeRenameEditor();
     QFont textFont() const;

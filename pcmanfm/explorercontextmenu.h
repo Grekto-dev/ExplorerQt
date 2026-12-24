@@ -162,7 +162,9 @@ QAction* addShowMoreRow(QMenu* menu, std::function<void(const QPoint& globalPos)
 void useModernListStyle(QMenu* menu);
 
 // The menus of the This Computer page (a drive row, or the empty area); the standard actions are found by their object names.
-void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive);
+// `drives` = (name, URI) of each selected drive; empty = the menu of the empty area.
+void customizeComputerMenu(QMenu* menu, const QList<std::pair<QString, QString>>& drives, bool classic);
+void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive);   // one drive, the configured style
 
 // The submenus of the modern list (Send to, Compress to, View) make their rows when they are about to open. These run the pending ones by hand
 // (a test, or a caller that wants to read the rows) / count the ones still waiting.

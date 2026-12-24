@@ -44,13 +44,16 @@ QString iconNameOf(const ExplorerDriveEntry& e) {
     return QStringLiteral("drive-harddisk");
 }
 
-// The rows of a menu of items. A row is shown only when it applies to EVERY selected item.
+// The rows of a menu of items, in the order measured on Windows 11 (docs/fidelity/this-computer-page.md). A row is shown only when it
+// applies to the item; a selection of several items has its own, shorter lists (measured with two disks).
 enum class Row { Sep, Open, NewTab, NewWindow, Pin, Terminal, Format, Eject, Disconnect, Copy, Shortcut, Rename, Properties };
 
-const QList<Row> kModern{Row::Open, Row::NewTab, Row::NewWindow, Row::Pin, Row::Format, Row::Eject, Row::Disconnect, Row::Shortcut,
-                         Row::Properties, Row::Sep, Row::Terminal};
-const QList<Row> kClassic{Row::Open, Row::NewTab, Row::NewWindow, Row::Pin, Row::Sep, Row::Terminal, Row::Sep, Row::Format, Row::Eject,
+const QList<Row> kModern{Row::Open, Row::NewTab, Row::NewWindow, Row::Format, Row::Eject, Row::Disconnect, Row::Pin, Row::Properties};
+// Row::Terminal only with Shift (Windows puts "Open PowerShell window here" there, in the Shift menu alone)
+const QList<Row> kClassic{Row::Open, Row::NewTab, Row::NewWindow, Row::Pin, Row::Terminal, Row::Sep, Row::Format, Row::Eject,
                           Row::Disconnect, Row::Sep, Row::Copy, Row::Sep, Row::Shortcut, Row::Rename, Row::Sep, Row::Properties};
+const QList<Row> kModernMany{Row::Open, Row::NewWindow, Row::Pin};
+const QList<Row> kClassicMany{Row::Open, Row::NewWindow, Row::Pin, Row::Sep, Row::Shortcut};
 
 void showVolumeProperties(const ExplorerDriveEntry& e, const ExplorerVolume::Facts& facts, QWidget* parent) {
     auto* box = new QDialog(parent);
@@ -98,12 +101,12 @@ int ExplorerComputerPage::indexOfEntry(const QString& id) const {
 
 QMenu* ExplorerComputerPage::buildContextMenu(const QString& id) { return buildContextMenu(id, ExplorerContextMenu::classicEnabled()); }
 
-QMenu* ExplorerComputerPage::buildContextMenu(const QString& id, bool classic) {
+QMenu* ExplorerComputerPage::buildContextMenu(const QString& id, bool classic, bool shift) {
     const QList<ExplorerDriveEntry> targets = id.isEmpty() ? QList<ExplorerDriveEntry>() : menuTargets(id);
-    return targets.isEmpty() ? buildBackgroundMenu(classic) : buildItemMenu(targets, id, classic);
+    return targets.isEmpty() ? buildBackgroundMenu(classic) : buildItemMenu(targets, id, classic, shift);
 }
 
-QMenu* ExplorerComputerPage::buildItemMenu(const QList<ExplorerDriveEntry>& targets, const QString& clicked, bool classic) {
+QMenu* ExplorerComputerPage::buildItemMenu(const QList<ExplorerDriveEntry>& targets, const QString& clicked, bool classic, bool shift) {
     auto* menu = new QMenu(this);
     menu->setObjectName(QStringLiteral("explorerComputerMenu"));
     const bool single = targets.size() == 1;
@@ -122,9 +125,11 @@ QMenu* ExplorerComputerPage::buildItemMenu(const QList<ExplorerDriveEntry>& targ
         return a;
     };
     QAction* copyAction = nullptr;
-    if(mountedLocal) {
+    if(single && mountedLocal) {
         // "Copiar" already exists in the QObject context of every catalogue (the icon row of the file menu uses it)
         copyAction = make(QCoreApplication::translate("QObject", "Copiar"), "explorerComputerCopy");
+        // pasting the root of the running system would copy the whole file system into a folder: the button stays, greyed
+        copyAction->setEnabled(!facts.system);
         connect(copyAction, &QAction::triggered, this, [this, uris] { copyDrives(uris); });
     }
     QAction* renameAction = nullptr;
@@ -167,14 +172,14 @@ QMenu* ExplorerComputerPage::buildItemMenu(const QList<ExplorerDriveEntry>& targ
             return a;
         }
         case Row::Terminal: {
-            if(!single || !mountedLocal || !openTerminal) return nullptr;
+            if(!shift || !single || !mountedLocal || !openTerminal) return nullptr;
             QAction* a = make(tr("Abrir no &Terminal"), "explorerComputerTerminal");
             connect(a, &QAction::triggered, this, [this, uri = first.uri] { if(openTerminal) openTerminal(uri); });
             return a;
         }
         case Row::Format: {
             if(!single || !volumeKind || !ExplorerVolume::canFormat(facts)) return nullptr;
-            QAction* a = make(tr("Forma&tar..."), "explorerComputerFormat");
+            QAction* a = make(tr("Forma&tar…"), "explorerComputerFormat");
             connect(a, &QAction::triggered, this, [this, id = first.id] { formatEntry(id); });
             return a;
         }
@@ -199,11 +204,11 @@ QMenu* ExplorerComputerPage::buildItemMenu(const QList<ExplorerDriveEntry>& targ
         }
         case Row::Rename: return renameAction;
         case Row::Properties: {
-            const bool native = mountedLocal && showProperties && (single || showPropertiesMany);
+            const bool native = mountedLocal && showProperties;
             const bool unmounted = single && !first.mounted && !facts.device.isEmpty() && !isEmptyDrive(first);
             if(!native && !unmounted) return nullptr;
-            QAction* a = make(tr("Pro&priedades"), "explorerComputerProperties");
-            connect(a, &QAction::triggered, this, [this, ids] { propertiesOf(ids); });
+            QAction* a = make(tr("&Propriedades"), "explorerComputerProperties");
+            connect(a, &QAction::triggered, this, [this, id = first.id] { propertiesOf(id); });
             return a;
         }
         }
@@ -211,7 +216,7 @@ QMenu* ExplorerComputerPage::buildItemMenu(const QList<ExplorerDriveEntry>& targ
     };
 
     bool separator = false;
-    for(Row row : classic ? kClassic : kModern) {
+    for(Row row : single ? (classic ? kClassic : kModern) : (classic ? kClassicMany : kModernMany)) {
         if(row == Row::Sep) { separator = !menu->actions().isEmpty(); continue; }
         QAction* a = build(row);
         if(!a) continue;
@@ -225,7 +230,9 @@ QMenu* ExplorerComputerPage::buildItemMenu(const QList<ExplorerDriveEntry>& targ
         more = ExplorerContextMenu::addShowMoreRow(menu, [this, clicked](const QPoint& at) { showMenu(clicked, at, true); });
     }
     // User customisation (docs/fidelity/context-menu-customization.md): order + custom entries; the standard entries stay.
-    ExplorerContextMenu::customizeComputerMenu(menu, single ? first.name : QString(), single ? first.uri : QString(), true);
+    QList<std::pair<QString, QString>> items;
+    for(const ExplorerDriveEntry& e : targets) items.append({e.name, e.uri});
+    ExplorerContextMenu::customizeComputerMenu(menu, items, classic);
     ExplorerNavMenu::uniqueAccessKeys(menu);
     if(classic) {
         for(QAction* a : menu->actions())
@@ -251,7 +258,7 @@ QMenu* ExplorerComputerPage::buildItemMenu(const QList<ExplorerDriveEntry>& targ
         buttons << ExplorerMenuRowButton{copyAction, QStringLiteral("menuCopy"), QStringLiteral("copy"), label,
                                          label + QStringLiteral(" (") + QKeySequence(QKeySequence::Copy).toString(QKeySequence::NativeText) + QLatin1Char(')'), true};
     }
-    if(renameAction && renameAction->isEnabled()) {
+    if(renameAction) {
         const QString label = QCoreApplication::translate("QObject", "Renomear");
         buttons << ExplorerMenuRowButton{renameAction, QStringLiteral("menuRename"), QStringLiteral("rename"), label,
                                          label + QStringLiteral(" (") + QKeySequence(Qt::Key_F2).toString(QKeySequence::NativeText) + QLatin1Char(')'), true};
@@ -327,22 +334,23 @@ QMenu* ExplorerComputerPage::buildBackgroundMenu(bool classic) {
     QAction* net = menu->addAction(tr("Adicionar u&m local de rede"));
     net->setObjectName(QStringLiteral("explorerComputerAddNetwork"));
     connect(net, &QAction::triggered, this, [this] { if(addNetworkLocation) addNetworkLocation(); });
-    ExplorerContextMenu::customizeComputerMenu(menu, QString(), QString(), false);
+    ExplorerContextMenu::customizeComputerMenu(menu, {}, classic);
     ExplorerNavMenu::uniqueAccessKeys(menu);
     if(classic) ExplorerContextMenu::applyClassicStyle(menu);
     else ExplorerAnimation::styleContextMenu(menu);
     return menu;
 }
 
-void ExplorerComputerPage::showMenu(const QString& id, const QPoint& globalPos, bool classic) {
-    QMenu* menu = buildContextMenu(id, classic);
+void ExplorerComputerPage::showMenu(const QString& id, const QPoint& globalPos, bool classic, bool shift) {
+    QMenu* menu = buildContextMenu(id, classic, shift);
     menu->setAttribute(Qt::WA_DeleteOnClose, true);
     if(menuExec_) { menuExec_(menu, globalPos); }
     else menu->popup(globalPos);
 }
 
-void ExplorerComputerPage::showMenuFor(int itemIndex, const QPoint& globalPos) {
-    showMenu(itemIndex >= 0 ? entries_.at(items_.at(itemIndex).entry).id : QString(), globalPos, ExplorerContextMenu::classicEnabled());
+void ExplorerComputerPage::showMenuFor(int itemIndex, const QPoint& globalPos, bool shift) {
+    // Shift+right click opens the classic menu directly (as on Windows)
+    showMenu(itemIndex >= 0 ? entries_.at(items_.at(itemIndex).entry).id : QString(), globalPos, shift || ExplorerContextMenu::classicEnabled(), shift);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -374,20 +382,17 @@ void ExplorerComputerPage::formatEntry(const QString& id) {
     if(!ExplorerVolume::openFormatTool(factsOf(entries_.at(i)))) Q_EMIT errorOccurred(tr("Não foi possível abrir a ferramenta de discos."));
 }
 
-void ExplorerComputerPage::propertiesOf(const QStringList& ids) {
-    QList<ExplorerDriveEntry> list;
-    for(const QString& id : ids) if(const int i = indexOfEntry(id); i >= 0) list << entries_.at(i);
-    if(list.isEmpty()) return;
-    if(list.size() == 1 && !list.first().mounted) {
-        const ExplorerVolume::Facts facts = factsOf(list.first());
-        if(!facts.device.isEmpty() && !isEmptyDrive(list.first())) showVolumeProperties(list.first(), facts, window());
-        return;
+void ExplorerComputerPage::propertiesOf(const QString& id) {
+    const int i = indexOfEntry(id);
+    if(i < 0) return;
+    const ExplorerDriveEntry e = entries_.at(i);
+    if(isMountedLocal(e)) {
+        if(showProperties) showProperties(e.uri);
     }
-    QStringList uris;
-    for(const ExplorerDriveEntry& e : std::as_const(list)) if(isMountedLocal(e)) uris << e.uri;
-    if(uris.size() != list.size()) return;
-    if(uris.size() == 1) { if(showProperties) showProperties(uris.first()); }
-    else if(showPropertiesMany) showPropertiesMany(uris);
+    else if(!e.mounted) {
+        const ExplorerVolume::Facts facts = factsOf(e);
+        if(!facts.device.isEmpty() && !isEmptyDrive(e)) showVolumeProperties(e, facts, window());
+    }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

@@ -1438,6 +1438,12 @@ template<class Run> void withForeignRowsKept(QMenu* menu, const QHash<QString, Q
 }  // namespace
 
 void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive) {
+    QList<std::pair<QString, QString>> drives;
+    if(drive) drives.append({driveName, driveUri});
+    customizeComputerMenu(menu, drives, classicEnabled());
+}
+
+void customizeComputerMenu(QMenu* menu, const QList<std::pair<QString, QString>>& drives, bool classic) {
     if(!menu || menu->property("explorerCustomized").toBool()) return;
     menu->setProperty("explorerCustomized", true);
     static const QHash<QString, QString> names = {
@@ -1454,23 +1460,27 @@ void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString&
         const QString key = a->menu() ? a->menu()->objectName() : a->objectName();
         if(names.contains(key)) actions.insert(names.value(key), a);
     }
-    EMC::Item it;
-    it.name = driveName;
-    it.type = drive ? EMC::TargetType::Drive : EMC::TargetType::Background;
-    if(drive) {
-        it.url = driveUri;
-        it.path = driveUri.startsWith(QLatin1String("file:")) ? QUrl(driveUri).toLocalFile() : QString();
+    EMC::Context ctx;
+    ctx.surface = drives.isEmpty() ? EMC::Surface::Background : EMC::Surface::Item;
+    for(const auto& [name, uri] : drives) {
+        EMC::Item it;
+        it.type = EMC::TargetType::Drive;
+        it.name = name;
+        it.url = uri;
+        it.path = uri.startsWith(QLatin1String("file:")) ? QUrl(uri).toLocalFile() : QString();
         it.mimes << QStringLiteral("inode/directory");
-    } else {
+        ctx.items.push_back(it);
+    }
+    if(drives.isEmpty()) {
+        EMC::Item it;
+        it.type = EMC::TargetType::Background;
         it.name = QObject::tr("Este Computador");
         it.url = QStringLiteral("computer:///");
+        ctx.items.push_back(it);
     }
-    EMC::Context ctx;
-    ctx.surface = drive ? EMC::Surface::Item : EMC::Surface::Background;
-    ctx.items.push_back(it);
-    ctx.folder = it.path;
+    ctx.folder = ctx.items.first().path;
     // the rows the engine does not know ("Formatar", "Mostrar mais opções") stay beside the standard entry they followed
-    withForeignRowsKept(menu, actions, ctx.surface, [&] { customizeMenu(menu, actions, ctx, classicEnabled()); });
+    withForeignRowsKept(menu, actions, ctx.surface, [&] { customizeMenu(menu, actions, ctx, classic); });
     keepShowMoreLast(menu);
 }
 
