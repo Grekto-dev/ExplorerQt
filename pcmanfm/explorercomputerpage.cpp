@@ -866,6 +866,16 @@ void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
     }
     const auto mods = event->modifiers();
     const bool shift = mods & Qt::ShiftModifier;
+    // What a key acts on: the tile with the focus, only while it is selected (a click on empty ground leaves the focus rectangle on the
+    // last tile and selects nothing: F2 there renamed a disk nobody had chosen)
+    const QString target = selection_.contains(currentId_) ? currentId_ : QString();
+    const auto showMenuByKey = [this, &target] {
+        const QString id = !target.isEmpty() ? target : selectedIds().value(0);   // nothing selected: the menu of the background
+        const int i = id.isEmpty() ? -1 : indexOfId(entries_, visible_, id);
+        const int at = i >= 0 ? i : indexOfId(entries_, visible_, currentId_);
+        const QRect r = at >= 0 ? toViewport(items_.at(at).rect) : QRect(0, 0, 1, 1);
+        showMenuFor(i, viewport()->mapToGlobal(QPoint(r.x() + 12, r.y() + 12)));
+    };
     const Qt::KeyboardModifiers selMods = mods & (Qt::ShiftModifier | Qt::ControlModifier);
     const auto move = [&](int dx, int dy) {
         const QString before = currentId_;
@@ -889,19 +899,20 @@ void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
         return;
     }
     case Qt::Key_Return: case Qt::Key_Enter: {
+        if(target.isEmpty()) return;
         if(event->modifiers() & Qt::AltModifier) {   // Alt+Enter: Properties
             // like the menu: a selection of several items has no Properties
-            if(!currentId_.isEmpty() && menuTargets(currentId_).size() == 1) propertiesOf(currentId_);
+            if(menuTargets(target).size() == 1) propertiesOf(target);
             return;
         }
-        if(!currentId_.isEmpty()) openEntry(currentId_, (mods & Qt::ControlModifier) ? OpenTarget::NewTab : OpenTarget::Here);
+        openEntry(target, (mods & Qt::ControlModifier) ? OpenTarget::NewTab : OpenTarget::Here);
         return;
     }
     case Qt::Key_Space:
         if((mods & Qt::ControlModifier) && !currentId_.isEmpty()) { select(indexOfId(entries_, visible_, currentId_), Qt::ControlModifier); return; }
         break;
     case Qt::Key_F2:
-        if(!currentId_.isEmpty()) startRename(currentId_);
+        if(!target.isEmpty() && selection_.size() == 1) startRename(target);
         return;
     case Qt::Key_C:
         if(mods & Qt::ControlModifier) {
@@ -918,19 +929,11 @@ void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
     case Qt::Key_Escape:
         clearSelection();
         return;
-    case Qt::Key_Menu: {
-        const int i = indexOfId(entries_, visible_, currentId_);
-        const QRect r = i >= 0 ? toViewport(items_.at(i).rect) : QRect(0, 0, 1, 1);
-        showMenuFor(i, viewport()->mapToGlobal(QPoint(r.x() + 12, r.y() + 12)));
+    case Qt::Key_Menu:
+        showMenuByKey();
         return;
-    }
     case Qt::Key_F10:
-        if(shift) {
-            const int i = indexOfId(entries_, visible_, currentId_);
-            const QRect r = i >= 0 ? toViewport(items_.at(i).rect) : QRect(0, 0, 1, 1);
-            showMenuFor(i, viewport()->mapToGlobal(QPoint(r.x() + 12, r.y() + 12)));
-            return;
-        }
+        if(shift) { showMenuByKey(); return; }
         break;
     default: break;
     }
@@ -1342,7 +1345,7 @@ void ExplorerComputerPage::paintTile(QPainter& p, const Item& it, const QRect& r
     p.setFont(f);
     const int x = r.x() + kTextX;
     p.setPen(t.text);
-    p.drawText(QPoint(x, r.y() + it.baseName), fm.elidedText(e.name, Qt::ElideRight, textW));
+    if(e.id != editingId_) p.drawText(QPoint(x, r.y() + it.baseName), fm.elidedText(e.name, Qt::ElideRight, textW));
     if(it.baseLabel >= 0 && !e.label.isEmpty()) p.drawText(QPoint(x, r.y() + it.baseLabel), fm.elidedText(e.label, Qt::ElideRight, textW));
     if(it.hasBar) drawBar(p, QRect(x, r.y() + kBarY, kBarW, kBarH), it.fraction, it.fraction >= 0.9, t);
     if(it.baseSpace >= 0) {
@@ -1363,6 +1366,7 @@ void ExplorerComputerPage::paintIconCell(QPainter& p, const Item& it, const QRec
     p.setPen(t.text);
     const QStringList lines = iconLabelLines(e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label, tr_.width(), fm);
     int y = tr_.y();
+    if(e.id == editingId_) return;   // the rename editor stands where the label is
     for(const QString& l : lines) {
         p.drawText(QRect(tr_.x(), y, tr_.width(), 15), Qt::AlignHCenter | Qt::AlignVCenter, l);
         y += 15;
@@ -1380,7 +1384,7 @@ void ExplorerComputerPage::paintSingleLine(QPainter& p, const Item& it, const QR
     p.setFont(f);
     p.setPen(t.text);
     const QString s = e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label;
-    p.drawText(QRect(tr_.x(), tr_.y(), tr_.width(), tr_.height()), Qt::AlignVCenter | Qt::AlignLeft, fm.elidedText(s, Qt::ElideRight, tr_.width()));
+    if(e.id != editingId_) p.drawText(QRect(tr_.x(), tr_.y(), tr_.width(), tr_.height()), Qt::AlignVCenter | Qt::AlignLeft, fm.elidedText(s, Qt::ElideRight, tr_.width()));
 }
 
 void ExplorerComputerPage::paintContentRow(QPainter& p, const Item& it, const QRect& r, const Tokens& t) {
@@ -1396,7 +1400,7 @@ void ExplorerComputerPage::paintContentRow(QPainter& p, const Item& it, const QR
     p.setPen(t.text);
     const int x = r.x() + 73;
     const QString name = e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label;
-    p.drawText(QPoint(x, r.y() + (it.hasBar ? 21 : 20)), fb.elidedText(name, Qt::ElideRight, 588));
+    if(e.id != editingId_) p.drawText(QPoint(x, r.y() + (it.hasBar ? 21 : 20)), fb.elidedText(name, Qt::ElideRight, 588));
     if(it.hasBar) drawBar(p, it.bar.translated(d), it.fraction, it.fraction >= 0.9, t);
     p.setFont(textFont());
     p.setPen(t.secondary);
@@ -1419,7 +1423,7 @@ void ExplorerComputerPage::paintDetailsRow(QPainter& p, const Item& it, const QR
     p.setPen(t.text);
     const QString name = e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label;
     const QRect nameRect = it.text.translated(d);
-    p.drawText(QPoint(nameRect.x(), base), fm.elidedText(name, Qt::ElideRight, nameRect.width()));
+    if(e.id != editingId_) p.drawText(QPoint(nameRect.x(), base), fm.elidedText(name, Qt::ElideRight, nameRect.width()));
     p.drawText(QPoint(cx + colRight(0) + 7, base), fm.elidedText(e.typeText(), Qt::ElideRight, colW_[1] - 14));
     if(hasCapacity(e)) {
         const QString total = explorerComputerSizeText(e.total), free = explorerComputerSizeText(e.free);

@@ -30,8 +30,14 @@
 #include <QStandardPaths>
 #include <QSvgRenderer>
 #include <QThread>
+#include <QXmlStreamReader>
 #include <atomic>
 #include <memory>
+
+#include <fcntl.h>
+#include <sys/file.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 namespace PCManFM {
 
@@ -59,12 +65,117 @@ QString profileOfThisProcess() {
 
 QString iconFolder(const QString& directory) { return directory + QStringLiteral("/library-icons"); }
 
+// ---- what an SVG may contain ----------------------------------------------------------------------------------------------------------
+// A picture chosen as an icon is drawn by the GUI thread, so it is read through first and refused when drawing it could touch anything but
+// its own bytes or could take without end: a document type that declares anything, entities, processing instructions (QtSvg loads an
+// "xml-stylesheet" file), <image> (QtSvg opens the file it names: a FIFO there blocks for ever), references that leave the document, and
+// references that multiply (<use> of <use> of ...) beyond a generous size.
+constexpr int kMaxSvgDepth = 64;
+constexpr int kMaxSvgElements = 20000;   // as written, and once every reference is followed
+
+struct SvgNode {
+    QList<int> children;
+    QStringList refs;     // ids drawn again from here
+    qint64 cost = 0;      // 0 = not counted yet, -1 = being counted (a cycle)
+};
+
+// "url(#id)" in an attribute or a style sheet. False when one points outside the document (or hides behind a CSS escape).
+bool internalUrls(const QString& text, QStringList* refs) {
+    if(text.contains(u'\\') || text.contains(QLatin1String("@import"), Qt::CaseInsensitive)) return false;
+    for(qsizetype at = text.indexOf(QLatin1String("url("), 0, Qt::CaseInsensitive); at >= 0; at = text.indexOf(QLatin1String("url("), at + 4, Qt::CaseInsensitive)) {
+        qsizetype i = at + 4;
+        while(i < text.size() && (text[i].isSpace() || text[i] == u'"' || text[i] == u'\'')) ++i;
+        if(i >= text.size() || text[i] != u'#') return false;
+        qsizetype end = ++i;
+        while(end < text.size() && text[end] != u')' && text[end] != u'"' && text[end] != u'\'' && !text[end].isSpace()) ++end;
+        if(refs) *refs << text.mid(i, end - i);
+    }
+    return true;
+}
+
+// The number of elements drawn from node `n`, every reference followed; more than the limit for a cycle.
+qint64 svgCost(QList<SvgNode>& nodes, const QHash<QString, int>& ids, int n, int depth) {
+    constexpr qint64 over = kMaxSvgElements + 1;
+    if(nodes[n].cost < 0 || depth > 4 * kMaxSvgDepth) return over;
+    if(nodes[n].cost > 0) return nodes[n].cost;
+    nodes[n].cost = -1;
+    qint64 total = 1;
+    for(const int child : std::as_const(nodes[n].children)) total = qMin(over, total + svgCost(nodes, ids, child, depth + 1));
+    for(const QString& id : std::as_const(nodes[n].refs))
+        if(const auto it = ids.constFind(id); it != ids.cend()) total = qMin(over, total + svgCost(nodes, ids, it.value(), depth + 1));
+    return nodes[n].cost = total;
+}
+
+// `effects`: the document uses markers, patterns, masks or filters, which QtSvg is then told to leave out (their cost has no bound that
+// can be told from the text).
+bool safeSvg(const QByteArray& data, bool* effects) {
+    QXmlStreamReader xml(data);   // the reader QtSvg itself uses: both see the same document
+    QList<SvgNode> nodes;
+    QHash<QString, int> ids;
+    QList<int> open;
+    bool inStyle = false;
+    *effects = false;
+    while(!xml.atEnd()) {
+        switch(xml.readNext()) {
+        case QXmlStreamReader::DTD:
+            if(!xml.entityDeclarations().isEmpty() || xml.text().contains(u'[')) return false;
+            break;
+        case QXmlStreamReader::EntityReference:
+        case QXmlStreamReader::ProcessingInstruction:
+            return false;
+        case QXmlStreamReader::StartElement: {
+            if(open.size() >= kMaxSvgDepth || nodes.size() >= kMaxSvgElements) return false;
+            const auto name = xml.name();
+            if(name.endsWith(QLatin1String("image"), Qt::CaseInsensitive)) return false;   // <image>, <feImage>
+            for(const char* effect : {"marker", "pattern", "mask", "filter"})
+                if(name == QLatin1String(effect)) *effects = true;
+            inStyle = name == QLatin1String("style");
+            SvgNode node;
+            const auto attributes = xml.attributes();
+            for(const QXmlStreamAttribute& a : attributes) {
+                const QString value = a.value().toString();
+                if(a.name() == QLatin1String("href")) {
+                    if(!value.trimmed().startsWith(u'#')) return false;
+                    node.refs << value.trimmed().mid(1);
+                }
+                else if(!internalUrls(value, &node.refs)) return false;
+                if(a.name() == QLatin1String("id") && !ids.contains(value)) ids.insert(value, int(nodes.size()));
+            }
+            if(!open.isEmpty()) nodes[open.last()].children << int(nodes.size());
+            open << int(nodes.size());
+            nodes << node;
+            break;
+        }
+        case QXmlStreamReader::EndElement:
+            inStyle = false;
+            if(!open.isEmpty()) open.removeLast();
+            break;
+        case QXmlStreamReader::Characters:
+            if(inStyle && !internalUrls(xml.text().toString(), nullptr)) return false;
+            break;
+        default:
+            break;
+        }
+    }
+    return !xml.hasError() && !nodes.isEmpty() && svgCost(nodes, ids, 0, 0) <= kMaxSvgElements;
+}
+
+bool loadSvg(QSvgRenderer& renderer, const QByteArray& data, bool effects) {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)   // before 6.7 QtSvg has none of these: only the Tiny 1.2 set
+    if(effects) renderer.setOptions(QtSvg::Tiny12FeaturesOnly);
+#else
+    Q_UNUSED(effects);
+#endif
+    return renderer.load(data);
+}
+
 // A chosen picture: rasterised at the size asked (SVG) or scaled smoothly from the closest image of the file (PNG, ICO), its shape kept,
 // centred in the box. One engine for both so that the sidebar, the tab and the big icons of a file view all get a sharp picture.
 class LibraryIconEngine final : public QIconEngine {
 public:
     struct Art {
         QByteArray svg;
+        bool effects = false;   // see safeSvg()
         QList<QImage> images;
         mutable QHash<quint64, QPixmap> cache;
     };
@@ -89,7 +200,8 @@ public:
         QPainter p(&canvas);
         p.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
         if(!art_->svg.isEmpty()) {
-            QSvgRenderer renderer(art_->svg);
+            QSvgRenderer renderer;
+            loadSvg(renderer, art_->svg, art_->effects);
             renderer.setAspectRatioMode(Qt::KeepAspectRatio);
             renderer.render(&p, QRectF(QPointF(0, 0), QSizeF(physical)));
         } else if(!art_->images.isEmpty()) {
@@ -135,9 +247,9 @@ QString decode(const QByteArray& data, LibraryIconEngine::Art& art) {
         }
         return art.images.isEmpty() ? QString() : (png ? QStringLiteral("png") : QStringLiteral("ico"));
     }
-    if(!data.contains("<svg")) return {};
-    QSvgRenderer renderer(data);
-    if(!renderer.isValid() || renderer.viewBoxF().isEmpty()) return {};
+    if(!data.contains("<svg") || !safeSvg(data, &art.effects)) return {};
+    QSvgRenderer renderer;
+    if(!loadSvg(renderer, data, art.effects) || renderer.viewBoxF().isEmpty()) return {};
     art.svg = data;
     return QStringLiteral("svg");
 }
@@ -148,12 +260,18 @@ QIcon iconFromData(const QByteArray& data) {
     return QIcon(new LibraryIconEngine(std::move(art)));
 }
 
-// Only a regular file of a bounded size is opened: never a FIFO or a device.
+// Only a regular file of a bounded size is read: never a FIFO or a device. Asked of the file that was opened (without blocking), not of the
+// name, which may mean something else a moment later.
 QByteArray readBounded(const QString& file, qint64 limit) {
-    const QFileInfo info(file);
-    if(!info.isFile() || info.size() > limit) return {};
-    QFile f(file);
-    return f.open(QIODevice::ReadOnly) ? f.read(limit + 1) : QByteArray();
+    const int fd = ::open(QFile::encodeName(file).constData(), O_RDONLY | O_NONBLOCK | O_CLOEXEC | O_NOCTTY);
+    if(fd < 0) return {};
+    struct stat st {};
+    QFile f;
+    if(::fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || st.st_size > limit || !f.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {
+        ::close(fd);
+        return {};
+    }
+    return f.read(limit + 1);
 }
 
 bool safeIconName(const QString& name) {
@@ -226,6 +344,44 @@ bool ExplorerLibraries::isCustomPath(Id id) {
     if(!sLoaded.load() && QCoreApplication::instance() && QThread::currentThread() == QCoreApplication::instance()->thread()) instance();
     QMutexLocker lock(&sPathMutex);
     return !sCustomPaths[id].isEmpty();
+}
+
+bool ExplorerLibraries::isChosenFolder(const QString& dir) {
+    if(dir.isEmpty()) return false;
+    const QString clean = QDir::cleanPath(dir);
+    for(int i = 0; i < kCount; ++i)
+        if(isCustomPath(Id(i)) && path(Id(i)) == clean) return true;
+    return false;
+}
+
+bool ExplorerLibraries::isMovedHere(const QString& dir) {
+    if(dir.isEmpty()) return false;
+    const QString clean = QDir::cleanPath(dir);
+    for(int i = 0; i < kCount; ++i)
+        if(isCustomPath(Id(i)) && path(Id(i)) == clean && instance()->state_.libraries[i].shown.value_or(true)) return true;
+    return false;
+}
+
+bool ExplorerLibraries::unpinMovedHere(const QString& dir) {
+    if(!isMovedHere(dir)) return false;
+    const QString clean = QDir::cleanPath(dir);
+    State next = instance()->state_;
+    for(int i = 0; i < kCount; ++i)
+        if(isCustomPath(Id(i)) && path(Id(i)) == clean) next.libraries[i].shown = false;
+    instance()->apply(next);
+    return true;
+}
+
+bool ExplorerLibraries::showMovedHere(const QString& dir) {
+    if(dir.isEmpty()) return false;
+    const QString clean = QDir::cleanPath(dir);
+    for(int i = 0; i < kCount; ++i) {
+        if(isCustomPath(Id(i)) && path(Id(i)) == clean && instance()->state_.libraries[i].shown == std::optional<bool>(false)) {
+            instance()->setShown(Id(i), true);
+            return true;
+        }
+    }
+    return false;
 }
 
 bool ExplorerLibraries::hasCustomIcons() { return sHasIcons.load(std::memory_order_relaxed); }
@@ -315,8 +471,14 @@ void ExplorerLibraries::load() {
     ExplorerAsyncSave::waitIdle();   // a write still queued is what must be read
     loadedProfile_ = profileOfThisProcess();
     loadedFrom_ = directory();
+    state_ = stored(loadedFrom_);
+    publish();
+}
+
+// What the file of the folder says now (a missing or damaged one: the standard libraries).
+ExplorerLibraries::State ExplorerLibraries::stored(const QString& folder) {
     State state;
-    const QByteArray text = readBounded(loadedFrom_ + QStringLiteral("/libraries.json"), kMaxStateBytes);
+    const QByteArray text = readBounded(folder + QStringLiteral("/libraries.json"), kMaxStateBytes);
     const QJsonObject root = QJsonDocument::fromJson(text).object();
     QList<Id> order;
     const QJsonArray orderArray = root.value(QStringLiteral("order")).toArray();
@@ -332,8 +494,20 @@ void ExplorerLibraries::load() {
         const QString icon = o.value(QStringLiteral("icon")).toString();
         if(safeIconName(icon)) library.icon = icon;
     }
-    state_ = normalized(state);
-    publish();
+    return normalized(state);
+}
+
+// Another program of the same profile (a second process) writes the same file: only what changed here goes over what is there.
+ExplorerLibraries::State ExplorerLibraries::merged(State disk, const State& before, const State& after) {
+    for(int i = 0; i < kCount; ++i) {
+        const Library& was = before.libraries[i];
+        const Library& is = after.libraries[i];
+        if(is.path != was.path) disk.libraries[i].path = is.path;
+        if(is.shown != was.shown) disk.libraries[i].shown = is.shown;
+        if(is.icon != was.icon) disk.libraries[i].icon = is.icon;
+    }
+    if(after.order != before.order) disk.order = after.order;
+    return disk;
 }
 
 // The paths for every thread and the pictures, read once here: no paint ever opens a file.
@@ -380,6 +554,7 @@ void ExplorerLibraries::apply(const State& requested, const QStringList& unhide)
         }
     }
     const bool stateChanged = next != state_;
+    const State before = state_;
     state_ = next;
     QList<QPair<QString, QByteArray>> pictures;
     for(const Library& library : std::as_const(state_.libraries))
@@ -389,8 +564,13 @@ void ExplorerLibraries::apply(const State& requested, const QStringList& unhide)
     // lasts as long as that dialog, as the hidden places do.
     if(stateChanged && (qobject_cast<Application*>(QCoreApplication::instance()) || !sDirectoryOverride.isEmpty())) {
         const QString folder = loadedFrom_;
-        const State written = state_;
-        ExplorerAsyncSave::run([folder, written, pictures] {
+        const State after = state_;
+        ExplorerAsyncSave::run([folder, before, after, pictures] {
+            // read, merge and write under a lock of the folder, so that two processes never write over each other
+            QDir().mkpath(folder);
+            const int lock = ::open(QFile::encodeName(folder).constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+            if(lock >= 0) ::flock(lock, LOCK_EX);
+            const State written = merged(stored(folder), before, after);
             const QString json = folder + QStringLiteral("/libraries.json");
             const QString icons = iconFolder(folder);
             QStringList used;
@@ -402,13 +582,13 @@ void ExplorerLibraries::apply(const State& requested, const QStringList& unhide)
             }
             if(written == State()) QFile::remove(json);   // standard libraries: no file, like a profile that never had one
             else {
-                QDir().mkpath(folder);
                 QSaveFile f(json);
                 if(f.open(QIODevice::WriteOnly)) { f.write(toJson(written)); f.commit(); }
             }
             const QStringList stored = QDir(icons).entryList(QDir::Files);
             for(const QString& file : stored) if(safeIconName(file) && !used.contains(file)) QFile::remove(icons + u'/' + file);
             if(used.isEmpty()) QDir().rmdir(icons);
+            if(lock >= 0) ::close(lock);   // releases the lock
         });
     }
     if(!places.isEmpty()) {

@@ -222,8 +222,10 @@ Fm::FilePath desktopUpTarget(const Fm::FilePath& current) {
     const QString desktop = ExplorerLibraries::path(ExplorerLibraries::Desktop);
     if(desktop.isEmpty()) return Fm::FilePath();
     const QByteArray local = QFile::encodeName(QDir::cleanPath(desktop));
-    // the folder is local, but a hung mount behind a link must not stop the GUI thread: not on a remote mount, and only a plain existence check
-    if(CrumbIO::isRemoteMountCached(local) || !QFileInfo(desktop).isDir()) return Fm::FilePath();
+    // A folder the user chose is never looked at here: it may be on (or link into) a mount that does not answer, and this runs on the GUI
+    // thread while the first window opens. Going there reports what is wrong with it.
+    if(!ExplorerLibraries::isCustomPath(ExplorerLibraries::Desktop) && (CrumbIO::isRemoteMountCached(local) || !QFileInfo(desktop).isDir()))
+        return Fm::FilePath();
     return Fm::FilePath::fromLocalPath(local.constData());
 }
 

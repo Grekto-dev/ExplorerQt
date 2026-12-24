@@ -10880,7 +10880,7 @@ Do you want to replace it?</translation>
         <translation>Location</translation>
     </message>
     <message>
-        <source>Mover para &amp;cima</source>
+        <source>Mover para ci&amp;ma</source>
         <translation>Move &amp;up</translation>
     </message>
     <message>
@@ -10958,6 +10958,13 @@ Do you want to replace it?</translation>
     <message>
         <source>Cancelar</source>
         <translation>Cancel</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Could not open “%1”: the location did not respond.</translation>
     </message>
 </context>
 </TS>

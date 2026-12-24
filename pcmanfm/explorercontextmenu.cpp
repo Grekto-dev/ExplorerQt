@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorercontextmenu.h"
+#include "explorerbounded.h"
+#include "explorerbreadcrumb.h"
 #include "explorerlibraries.h"
 #include "explorerundo.h"
 #include "application.h"
@@ -121,21 +123,35 @@ QAction* makeAction(QMenu* parent, const QString& text, std::function<void()> fn
 
 // `destDir` empty = next to the item (Create shortcut); otherwise the shortcut goes into destDir (Send to > Desktop).
 void createShortcuts(QWidget* parent, const Fm::FileInfoList& files, const QString& destDir = QString()) {
-    QStringList failed;
-    for(const auto& file : files) {
-        const QString target = nativePath(file->path());
-        if(target.isEmpty()) continue;
-        const QFileInfo info(target);
-        const QString dir = destDir.isEmpty() ? info.absolutePath() : destDir;
-        const QString linkName = shortcutNameFor(dir, info.fileName());
-        if(!QFile::link(target, dir + QLatin1Char('/') + linkName)) failed << info.fileName();
-    }
-    if(!failed.isEmpty() && parent) {
+    QStringList targets;
+    for(const auto& file : files)
+        if(const QString target = nativePath(file->path()); !target.isEmpty()) targets << target;
+    const auto make = [targets, destDir] {   // the failed names
+        QStringList failed;
+        for(const QString& target : targets) {
+            const QFileInfo info(target);
+            const QString dir = destDir.isEmpty() ? info.absolutePath() : destDir;
+            const QString linkName = shortcutNameFor(dir, info.fileName());
+            if(!QFile::link(target, dir + QLatin1Char('/') + linkName)) failed << info.fileName();
+        }
+        return failed;
+    };
+    const auto report = [](const QPointer<QWidget>& over, const QStringList& failed) {
+        if(failed.isEmpty() || !over) return;
         auto* box = new QMessageBox(QMessageBox::Warning, QObject::tr("Criar atalho"),
-            QObject::tr("Não foi possível criar o atalho para: %1").arg(failed.join(QStringLiteral(", "))), QMessageBox::Ok, parent);
+            QObject::tr("Não foi possível criar o atalho para: %1").arg(failed.join(QStringLiteral(", "))), QMessageBox::Ok, over);
         box->setAttribute(Qt::WA_DeleteOnClose);
         box->open();
-    }
+    };
+    const QPointer<QWidget> over(parent);
+    // into a library the user chose (or a remote folder) every look and the link itself are made off the GUI thread
+    if(!destDir.isEmpty() && explorerMayHang(destDir)
+       && explorerRunDetached([make, report, over] {
+              const QStringList failed = make();
+              if(!failed.isEmpty()) QMetaObject::invokeMethod(qApp, [report, over, failed] { report(over, failed); }, Qt::QueuedConnection);
+          }))
+        return;
+    report(over, make());
 }
 
 
@@ -157,6 +173,47 @@ private:
 };
 
 int g_mountScans = 0;   // mount tables read by Send to (the cost test: none per right click, one per opening of the submenu)
+
+struct SendVolume { QString root, name; };
+// The writable volumes under /media, /run/media and /mnt, from the kernel's mount table. Only a volume on a local disk is asked for its
+// name (statfs): a remote or user-space mount is listed by its path without being touched, as a server that stopped answering would hang
+// the menu (QStorageInfo::mountedVolumes() asks every mount of the system).
+QList<SendVolume> sendVolumes() {
+    QFile f(QStringLiteral("/proc/self/mountinfo"));
+    if(!f.open(QIODevice::ReadOnly)) return {};
+    const QByteArray text = f.readAll();
+    const CrumbIO::MountTable table = CrumbIO::MountTable::parse(text);
+    const auto unescape = [](const QByteArray& in) {   // \040 and friends
+        QByteArray out;
+        for(int i = 0; i < in.size(); ++i) {
+            bool ok = false;
+            const int value = in[i] == '\\' && i + 3 < in.size() ? in.mid(i + 1, 3).toInt(&ok, 8) : 0;
+            if(ok) { out.append(char(value)); i += 3; }
+            else out.append(in[i]);
+        }
+        return out;
+    };
+    QList<SendVolume> out;
+    QSet<QString> done;
+    for(const QByteArray& line : text.split('\n')) {
+        const QList<QByteArray> fields = line.split(' ');
+        const int dash = fields.indexOf("-");
+        if(fields.size() < 7 || dash < 6 || dash + 3 >= fields.size()) continue;
+        const QByteArray point = unescape(fields.at(4)), type = fields.at(dash + 1);
+        const QString root = QString::fromUtf8(point);
+        if(!(root.startsWith(QStringLiteral("/media/")) || root.startsWith(QStringLiteral("/run/media/")) || root.startsWith(QStringLiteral("/mnt/")))) continue;
+        if(type == "autofs" || done.contains(root) || fields.at(5).split(',').contains("ro") || fields.at(dash + 3).split(',').contains("ro")) continue;
+        done.insert(root);
+        QString name = root;
+        if(!table.isRemote(point) && !table.isRemote(point.left(point.lastIndexOf('/')))) {
+            const QStorageInfo info(root);
+            if(!info.isValid() || !info.isReady()) continue;
+            name = info.displayName().isEmpty() ? QFileInfo(root).fileName() : info.displayName();
+        }
+        out.append({root, name});
+    }
+    return out;
+}
 
 // Order and labels of the Windows "Enviar para" submenu (measured: dark-folder-hover-sendto.png): Desktop (criar atalho),
 // [Mail recipient, Bluetooth device: omitted], Documents, Compressed folder, drives. Bookmarks (our addition) come last.
@@ -200,21 +257,16 @@ void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, c
         sub->insertAction(before, a);
     }
     // Mounted removable/network volumes (reference: "unidade de rede"/CD): real mount points under /media, /run/media, /mnt.
-    // QStorageInfo::mountedVolumes() calls statfs() on EVERY mount, network shares included: done only when the submenu opens (see buildSendTo).
     ++g_mountScans;
-    for(const QStorageInfo& v : QStorageInfo::mountedVolumes()) {
-        const QString root = v.rootPath();
-        if(!v.isValid() || !v.isReady() || v.isReadOnly()) continue;
-        if(!(root.startsWith(QStringLiteral("/media/")) || root.startsWith(QStringLiteral("/run/media/")) || root.startsWith(QStringLiteral("/mnt/")))) continue;
-        if(seen.contains(QDir::cleanPath(root))) continue;
-        seen.insert(QDir::cleanPath(root));
-        const QString name = v.displayName().isEmpty() ? QFileInfo(root).fileName() : v.displayName();
-        addTarget(Target{name, root, false});
+    for(const SendVolume& v : sendVolumes()) {
+        if(seen.contains(v.root)) continue;
+        seen.insert(v.root);
+        addTarget(Target{v.name, v.root, false});
     }
     const auto bookmarks = Fm::Bookmarks::globalInstance();   // keep the instance alive for the loop (items() is a reference into it)
     for(const auto& item : bookmarks->items()) {
         const QString dir = nativePath(item->path());
-        if(!dir.isEmpty() && !seen.contains(QDir::cleanPath(dir)) && QFileInfo(dir).isDir()) { seen.insert(QDir::cleanPath(dir)); addTarget(Target{item->name(), dir, false}); }
+        if(!dir.isEmpty() && !seen.contains(QDir::cleanPath(dir)) && (ExplorerLibraries::isChosenFolder(dir) || QFileInfo(dir).isDir())) { seen.insert(QDir::cleanPath(dir)); addTarget(Target{item->name(), dir, false}); }
     }
 }
 
@@ -733,7 +785,7 @@ bool hasSendToTargets() {
     const auto bookmarks = Fm::Bookmarks::globalInstance();   // keep the instance alive: items() is a reference into it (the shared_ptr may be the only owner)
     for(const auto& item : bookmarks->items()) {
         const QString dir = nativePath(item->path());
-        if(!dir.isEmpty() && QFileInfo(dir).isDir()) return true;
+        if(!dir.isEmpty() && (ExplorerLibraries::isChosenFolder(dir) || QFileInfo(dir).isDir())) return true;
     }
     return false;
 }
@@ -1193,15 +1245,16 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     QAction* pin = nullptr;
     if(!dirs.empty() && !trash && (allDirs || mixed)) {
         const Fm::FilePath first = dirs.front()->path();
-        const bool pinned = pinnedIn(*Fm::Bookmarks::globalInstance(), first);
+        const bool pinned = pinnedIn(*Fm::Bookmarks::globalInstance(), first) || ExplorerLibraries::isMovedHere(nativePath(first));
         pin = makeAction(menu, pinned && dirs.size() == 1 ? QObject::tr("De&safixar do Acesso rápido") : QObject::tr("&Fixar no Acesso rápido"), [dirs] {
             auto bookmarks = Fm::Bookmarks::globalInstance();
             for(const auto& f : dirs) {
                 const auto& path = f->path();
                 std::vector<std::shared_ptr<const Fm::BookmarkItem>> existing;   // every duplicate goes, not just the last one
                 for(const auto& item : bookmarks->items()) if(item->path() == path) existing.push_back(item);
+                const bool library = ExplorerLibraries::unpinMovedHere(nativePath(path));
                 if(!existing.empty()) for(const auto& item : existing) bookmarks->remove(item);
-                else bookmarks->insert(path, QString::fromUtf8(path.baseName().get()).replace(QLatin1Char('\n'), QLatin1Char(' ')), -1);
+                else if(!library && !ExplorerLibraries::showMovedHere(nativePath(path))) bookmarks->insert(path, QString::fromUtf8(path.baseName().get()).replace(QLatin1Char('\n'), QLatin1Char(' ')), -1);
             }
             // libfm-qt writes the file from a 0 ms timer and reloads it from a GFileMonitor callback: a file event of an earlier write
             // that arrives between this edit and its deferred save reloads the stale file and silently undoes the edit (proved by logging

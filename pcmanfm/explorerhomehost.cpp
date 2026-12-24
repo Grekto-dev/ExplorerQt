@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 // TabPage side of the Home page (home:///): creates the page on first use, wires it to the window and keeps the status text.
 // Kept out of tabpage.cpp so that file only gets the small branches next to the This PC ones.
+#include "explorerbounded.h"
 #include "tabpage.h"
 #include "explorerhomepage.h"
 #include "explorerhomesource.h"
@@ -52,6 +53,7 @@ void TabPage::enterHome() {
         connect(homePage_, &ExplorerHomePage::forwardRequested, this, &TabPage::forwardRequested);
         homePage_->showProperties = [this](const QString& uri) {   // an explicit user action on a local item
             const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
+            if(p.isNative() && !explorerAnswers(QString::fromUtf8(p.localPath().get()), window())) return;   // a library on a dead mount
             GFileInfo* gi = g_file_query_info(p.gfile().get(), "standard::*,filesystem::*,time::*,access::*,unix::*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
             if(gi) {
                 auto info = std::make_shared<const Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, p);

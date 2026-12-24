@@ -6,8 +6,10 @@
 // the icons, the file a drop creates. Private HOME/XDG.
 //   LIBRARIES_SHOTS=<dir>  writes the page (light/dark, pt and en), the confirmation box and a window with a custom icon.
 #include "application.h"
+#include "explorerbounded.h"
 #include "explorercomputerpage.h"
 #include "explorerfiledialog.h"
+#include "explorerhomesource.h"
 #include "explorerhomepage.h"
 #include "explorermessagebox.h"
 #include "mainwindow.h"
@@ -18,12 +20,15 @@
 #include "textfit.h"
 #include "explorerlibraries.h"
 
+#include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/sidepane.h>
 
 #include <QDialogButtonBox>
 #include <QDragEnterEvent>
+#include <QElapsedTimer>
 #include <QDropEvent>
+#include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
 #include <QMimeData>
@@ -38,6 +43,13 @@
 #include <QTreeView>
 #include <QTreeWidget>
 #include <QtTest>
+
+#include <atomic>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <thread>
+#include <unistd.h>
+#include <memory>
 
 using namespace PCManFM;
 using namespace Qt::StringLiterals;
@@ -717,6 +729,154 @@ private Q_SLOTS:
         QCOMPARE(page->itemCount(), 1);
     }
 
+    // A library moved to the root of a disk is that disk's row in Quick access already: "Pin to Quick access" never adds a second one.
+    void pinningTheDiskOfALibraryAddsNoSecondRow() {
+        const QString disk = xdg("fx/Baixados");
+        explorerSetComputerSourceFactory([disk](QObject* parent) { return new OneDisk(disk, parent); });
+        const auto restore = qScopeGuard([] { explorerSetComputerSourceFactory({}); });
+        ExplorerLibraries::State next;
+        next.libraries[ExplorerLibraries::Downloads].path = disk;
+        ExplorerLibraries::instance()->apply(next);
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        w->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTRY_VERIFY(w->currentPage()->isComputerPage());
+        ExplorerComputerPage* page = w->currentPage()->computerPage();
+        QTRY_VERIFY(page->itemCount() == 1);
+        const auto bookmarksOfDisk = [&disk] {
+            int n = 0;
+            for(const auto& item : Fm::Bookmarks::globalInstance()->items())
+                if(QString::fromUtf8(item->path().toString().get()) == disk) ++n;
+            return n;
+        };
+        const auto pinRow = [page] {
+            std::unique_ptr<QMenu> menu(page->buildContextMenu(u"Disco"_s, true));
+            QAction* a = menu->findChild<QAction*>(u"explorerComputerPin"_s);
+            const QString text = a ? a->text().remove(u'&') : QString();
+            return std::make_pair(std::move(menu), text);
+        };
+        {
+            const auto [menu, text] = pinRow();
+            QCOMPARE(text, u"Desafixar do Acesso rápido"_s);   // it is in Quick access: the library's row
+        }
+        // the other ways of pinning a folder add nothing either
+        w->chdir(Fm::FilePath::fromLocalPath(QFile::encodeName(disk).constData()));
+        QTRY_COMPARE(pathOf(w), disk);
+        auto* add = w->findChild<QAction*>(u"actionAddToBookmarks"_s);
+        QVERIFY(add);
+        add->trigger();
+        std::unique_ptr<ExplorerHomeSource> home(explorerCreateHomeSource(nullptr));
+        QVERIFY(home->isPinned(QUrl::fromLocalFile(disk).toString()));
+        home->setPinned(QUrl::fromLocalFile(disk).toString(), true);
+        QTest::qWait(100);
+        QCOMPARE(bookmarksOfDisk(), 0);
+        // unpinning it there switches the library off, once, without hiding the disk as a place
+        w->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTRY_VERIFY(w->currentPage()->isComputerPage());
+        page = w->currentPage()->computerPage();
+        QTRY_VERIFY(page->itemCount() == 1);
+        {
+            std::unique_ptr<QMenu> menu(page->buildContextMenu(u"Disco"_s, true));
+            menu->findChild<QAction*>(u"explorerComputerPin"_s)->trigger();
+        }
+        QTRY_VERIFY(!navRow(w, u"Downloads"_s).isValid());
+        QVERIFY(app()->settings().getHiddenPlaces().isEmpty());
+        // and pinning again brings the library back, not a bookmark
+        {
+            std::unique_ptr<QMenu> menu(page->buildContextMenu(u"Disco"_s, true));
+            QAction* a = menu->findChild<QAction*>(u"explorerComputerPin"_s);
+            QCOMPARE(a->text().remove(u'&'), u"Fixar no Acesso rápido"_s);
+            a->trigger();
+        }
+        QTRY_VERIFY(navRow(w, u"Downloads"_s).isValid());
+        QCOMPARE(bookmarksOfDisk(), 0);
+    }
+
+    // A picture can name other files and can expand without end: such an SVG is refused before anything draws it.
+    void aHostileSvgIconIsRefused_data() {
+        QTest::addColumn<QByteArray>("svg");
+        QTest::addColumn<bool>("accepted");
+        const QByteArray head = "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\">";
+        const auto svg = [&head](const QByteArray& body) { return head + body + "</svg>"; };
+        const QByteArray fifo = QFile::encodeName(xdg("fx/pipe.png"));
+        QByteArray laughs = "<defs><rect id=\"l0\" width=\"1\" height=\"1\"/>";
+        for(int i = 1; i <= 10; ++i) {
+            laughs += "<g id=\"l" + QByteArray::number(i) + "\">";
+            for(int k = 0; k < 10; ++k) laughs += "<use xlink:href=\"#l" + QByteArray::number(i - 1) + "\"/>";
+            laughs += "</g>";
+        }
+        laughs += "</defs><use href=\"#l10\"/>";
+        QByteArray deep;
+        for(int i = 0; i < 200; ++i) deep += "<g>";
+        deep += "<rect width=\"1\" height=\"1\"/>";
+        for(int i = 0; i < 200; ++i) deep += "</g>";
+
+        QTest::newRow("image: a FIFO") << svg("<image width=\"32\" height=\"32\" xlink:href=\"" + fifo + "\"/>") << false;
+        QTest::newRow("image: plain href") << svg("<image width=\"32\" height=\"32\" href=\"/etc/hostname\"/>") << false;
+        QTest::newRow("image: data") << svg("<image width=\"1\" height=\"1\" href=\"data:image/png;base64,AAAA\"/>") << false;
+        QTest::newRow("use: another file") << svg("<use xlink:href=\"other.svg#a\"/>") << false;
+        QTest::newRow("style: external url") << svg("<rect width=\"9\" height=\"9\" style=\"fill:url(file:///etc/passwd#a)\"/>") << false;
+        QTest::newRow("css: import") << svg("<style>@import \"x.css\";</style><rect width=\"9\" height=\"9\"/>") << false;
+        QTest::newRow("external style sheet") << "<?xml-stylesheet href=\"" + fifo + "\" type=\"text/css\"?>" + svg("<rect width=\"9\" height=\"9\"/>") << false;
+        QTest::newRow("use: expands without end") << svg(laughs) << false;
+        QTest::newRow("use: a cycle") << svg("<g id=\"a\"><use href=\"#b\"/></g><g id=\"b\"><use href=\"#a\"/></g>") << false;
+        QTest::newRow("entities") << "<!DOCTYPE svg [<!ENTITY a \"aaaaaaaaaa\"><!ENTITY b \"&a;&a;&a;&a;&a;&a;\">]>" + svg("<text>&b;</text>") << false;
+        QTest::newRow("external entity") << "<!DOCTYPE svg [<!ENTITY a SYSTEM \"" + fifo + "\">]>" + svg("<text>&a;</text>") << false;
+        QTest::newRow("too deep") << svg(deep) << false;
+        QTest::newRow("compressed") << QByteArray("\x1f\x8b\x08\x00<svg", 8) << false;
+        QTest::newRow("broken") << QByteArray("<svg><rect></svg>") << false;
+
+        QTest::newRow("effects are left out") << svg("<defs><filter id=\"f\"><feGaussianBlur stdDeviation=\"100000\"/></filter>"
+                                                     "<marker id=\"m\"><rect width=\"9\" height=\"9\"/></marker></defs>"
+                                                     "<rect width=\"32\" height=\"32\" fill=\"#f00\" filter=\"url(#f)\"/>") << true;
+        QTest::newRow("a symbol") << svg("<symbol id=\"s\"><rect width=\"32\" height=\"32\" fill=\"#f00\"/></symbol><use href=\"#s\"/>") << true;
+        QTest::newRow("endless dashes") << svg("<rect width=\"32\" height=\"32\" fill=\"#f00\"/>"
+                                              "<path d=\"M0 1H1e9\" stroke=\"#f00\" stroke-dasharray=\"0.001\"/>") << true;
+        QTest::newRow("plain") << svg("<rect width=\"32\" height=\"32\" fill=\"#f00\"/>") << true;
+        QTest::newRow("with a public doctype") << "<?xml version=\"1.0\"?><!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">"
+                                                      + svg("<rect width=\"32\" height=\"32\" fill=\"#f00\"/>") << true;
+        QTest::newRow("gradients and a few clones") << svg("<defs><linearGradient id=\"a\"><stop offset=\"0\" stop-color=\"#f00\"/></linearGradient>"
+                                                          "<linearGradient id=\"b\" xlink:href=\"#a\"/><rect id=\"r\" width=\"8\" height=\"32\" fill=\"url(#b)\"/></defs>"
+                                                          "<style>.k{stroke:none}</style><use href=\"#r\"/><use xlink:href=\"#r\" x=\"8\"/>"
+                                                          "<use href=\"#r\" x=\"16\"/><use href=\"#r\" x=\"24\" style=\"fill:url(#b)\"/>") << true;
+    }
+    void aHostileSvgIconIsRefused() {
+        QFETCH(QByteArray, svg);
+        QFETCH(bool, accepted);
+        const QByteArray fifo = QFile::encodeName(xdg("fx/pipe.png"));
+        ::unlink(fifo.constData());
+        QCOMPARE(::mkfifo(fifo.constData(), 0600), 0);
+        // should anything open the FIFO to read it, it is let go after a moment (a failure then, not a hung test)
+        std::atomic<bool> over{false}, opened{false};
+        std::thread rescue([&] {
+            while(!over) {
+                const int fd = ::open(fifo.constData(), O_WRONLY | O_NONBLOCK);
+                if(fd >= 0) { opened = true; ::close(fd); }
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+            }
+        });
+        const QString file = xdg("fx/hostile.svg");
+        put(file, svg);
+        ExplorerLibraries::Library library;
+        QString error;
+        const bool got = ExplorerLibraries::readIcon(file, library, &error);
+        if(got && accepted) QVERIFY(redPixels(ExplorerLibraries::iconOf(library).pixmap(32, 32).toImage()) > 100);
+        over = true;
+        rescue.join();
+        QVERIFY2(!opened, "a file named inside the picture was opened");
+        QCOMPARE(got, accepted);
+
+        // the same content already stored in the profile (edited by hand, or accepted by an older version) is not drawn either
+        const QString state = xdg("fx/hostile-state");
+        QDir(state).removeRecursively();
+        put(state + u"/library-icons/icon-0123456789ab.svg"_s, svg);
+        put(state + u"/libraries.json"_s, R"({"version":1,"libraries":{"music":{"icon":"icon-0123456789ab.svg"}}})");
+        ExplorerLibraries::setDirectoryForTests(state);
+        const bool drawn = !ExplorerLibraries::customIcon(ExplorerLibraries::Music).isNull();
+        ExplorerLibraries::setDirectoryForTests(QString());
+        QCOMPARE(drawn, accepted);
+    }
+
     void theStoreIsAtomicAndToleratesAnyFile() {
         const QString dir = xdg("fx/profile");
         QDir().mkpath(dir);
@@ -754,6 +914,104 @@ private Q_SLOTS:
         L::setDirectoryForTests(dir);
         QVERIFY(!L::hasCustomIcons());
         QCOMPARE(L::path(L::Music), xdg("fx/Musicas2"));
+    }
+
+    // Two programs of one profile (two primary processes): what this one writes keeps what the other one chose since it started.
+    void aWriteKeepsWhatAnotherProcessChose() {
+        const QString dir = xdg("fx/two-profile"), other = xdg("fx/two-other");
+        QDir(dir).removeRecursively();
+        QDir(other).removeRecursively();
+        QDir().mkpath(dir);
+        const auto restore = qScopeGuard([&] { ExplorerLibraries::setDirectoryForTests(QString()); });
+        using L = ExplorerLibraries;
+        L::setDirectoryForTests(dir);   // this process has read the (empty) profile
+        // the other process: a moved library with a picture of its own, a new order (written as that process would)
+        put(dir + u"/library-icons/icon-0123456789ab.svg"_s, svgOf("#ff0000"));
+        put(dir + u"/libraries.json"_s, "{\"version\":1,\"order\":[\"videos\",\"downloads\",\"documents\",\"pictures\",\"music\",\"desktop\"],"
+                                        "\"libraries\":{\"downloads\":{\"path\":\"" + QFile::encodeName(xdg("fx/Baixados")) + "\",\"icon\":\"icon-0123456789ab.svg\"}}}");
+        L::instance()->setShown(L::Music, false);
+        L::State next = L::instance()->state();
+        next.libraries[L::Documents].path = xdg("fx/Outra");
+        L::instance()->apply(next);
+        const auto check = [&] {
+            L::setDirectoryForTests(dir);
+            const L::State s = L::instance()->state();
+            QCOMPARE(L::path(L::Downloads), xdg("fx/Baixados"));
+            QCOMPARE(L::path(L::Documents), xdg("fx/Outra"));
+            QCOMPARE(s.libraries[L::Music].shown, std::optional<bool>(false));
+            QCOMPARE(s.order.first(), L::Videos);
+            QVERIFY2(!L::customIcon(L::Downloads).isNull(), "the picture the other process stored was deleted");
+        };
+        check();
+        // back to the standard Documents folder here: the file stays, with what the other one has in it
+        next = L::instance()->state();
+        next.libraries[L::Documents].path.clear();
+        L::instance()->apply(next);
+        L::setDirectoryForTests(dir);
+        QCOMPARE(L::path(L::Documents), xdg("Documents"));
+        QCOMPARE(L::path(L::Downloads), xdg("fx/Baixados"));
+    }
+
+    // Alt + a letter must mean one control of the page and of the dialog's buttons (Alt+C was both "move up" and "cancel")
+    void accessKeysOfTheLibrariesPageAreUnique_data() {
+        QTest::addColumn<bool>("en");
+        QTest::newRow("source") << false;
+        QTest::newRow("english") << true;
+    }
+    void accessKeysOfTheLibrariesPageAreUnique() {
+        QFETCH(bool, en);
+        QTranslator english;
+        QVERIFY(english.load(u"pcmanfm-qt_en"_s, QStringLiteral(APP_QM_DIR)));
+        if(en) QCoreApplication::installTranslator(&english);
+        const auto remove = qScopeGuard([&] { if(en) QCoreApplication::removeTranslator(&english); });
+        openPrefs();
+        select("documents");
+        // the dialog's own buttons as a desktop theme names them (GTK: "_OK", "_Cancel", "_Apply"; none without a theme, as in this test)
+        auto* box = dialog_->findChild<QDialogButtonBox*>();
+        QVERIFY(box);
+        box->button(QDialogButtonBox::Ok)->setText(u"&OK"_s);
+        box->button(QDialogButtonBox::Cancel)->setText(u"&Cancel"_s);
+        QMap<QKeySequence, QStringList> keys;
+        for(QAbstractButton* b : dialog_->findChildren<QAbstractButton*>())
+            if(const auto key = QKeySequence::mnemonic(b->text()); b->isVisible() && !key.isEmpty()) keys[key] << b->text();
+        for(QLabel* l : dialog_->findChildren<QLabel*>())
+            if(const auto key = QKeySequence::mnemonic(l->text()); l->isVisible() && l->buddy() && !key.isEmpty()) keys[key] << l->text();
+        QStringList clashes;
+        for(auto it = keys.cbegin(); it != keys.cend(); ++it)
+            if(it.value().size() > 1) clashes << it.key().toString() + u": "_s + it.value().join(u" / "_s);
+        QVERIFY2(keys.size() >= 6, "no access keys found");
+        QVERIFY2(clashes.isEmpty(), qPrintable(clashes.join(u"; "_s)));
+        dialog_->close();
+    }
+
+    // A chosen folder that takes a moment (a disk spinning up) opens by itself when it answers, unless the tab went elsewhere meanwhile.
+    void aSlowChosenFolderOpensWhenItAnswers() {
+        ExplorerLibraries::State next;
+        next.libraries[ExplorerLibraries::Documents].path = xdg("fx/Outra");
+        ExplorerLibraries::instance()->apply(next);
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        const auto restore = qScopeGuard([] { explorerSetProbeDelayForTests(0); });
+        explorerSetProbeDelayForTests(700);
+        QElapsedTimer clock;
+        clock.start();
+        clickNav(w, u"Documentos"_s);
+        QTest::qWait(50);
+        QVERIFY2(clock.elapsed() < 600, "the click waited for the folder");
+        QCOMPARE(pathOf(w), xdg("fx"));
+        QTRY_COMPARE_WITH_TIMEOUT(pathOf(w), xdg("fx/Outra"), 4000);
+        // gone elsewhere before the answer: stays there
+        w->chdir(Fm::FilePath::fromLocalPath(QFile::encodeName(xdg("fx")).constData()));
+        QTRY_COMPARE(pathOf(w), xdg("fx"));
+        clickNav(w, u"Documentos"_s);
+        QTest::qWait(50);
+        w->chdir(Fm::FilePath::fromLocalPath(QFile::encodeName(xdg("Downloads")).constData()));
+        QTest::qWait(1200);
+        QCOMPARE(pathOf(w), xdg("Downloads"));
+        // a new tab shows This PC meanwhile and then the folder
+        w->addTab(Fm::FilePath::fromLocalPath(QFile::encodeName(xdg("fx/Outra")).constData()));
+        QCOMPARE(pathOf(w), u"computer:///"_s);
+        QTRY_COMPARE_WITH_TIMEOUT(pathOf(w), xdg("fx/Outra"), 4000);
     }
 
     void capturesAndTextFit() {

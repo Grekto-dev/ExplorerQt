@@ -20,6 +20,10 @@
 
 #include "tabpage.h"
 #include "explorerlibraries.h"
+#include "explorerbounded.h"
+#include <sys/stat.h>
+#include <unistd.h>
+#include <atomic>
 #include "startupguard.h"
 #include "explorercontent.h"
 #include <QHeaderView>
@@ -831,6 +835,42 @@ QString TabPage::pathName() {
     return QString::fromUtf8(disp_path.get());
 }
 
+bool TabPage::libraryAnswers(const Fm::FilePath& target) {
+    const QString local = QString::fromUtf8(target.localPath().get());
+    // it has just answered (below): asking again could be just as slow, and so for ever
+    const bool justAnswered = answeredLibrary_ == target;
+    answeredLibrary_ = Fm::FilePath();
+    if(justAnswered || !ExplorerLibraries::isChosenFolder(local)) return true;
+    struct Probe { std::atomic<bool> answered{false}, late{false}; };
+    const auto probe = std::make_shared<Probe>();
+    const QByteArray encoded = QFile::encodeName(local);
+    const QPointer<TabPage> self(this);
+    const auto generation = std::make_shared<quint64>(0);   // GUI thread only
+    const auto ask = [probe, self, generation, encoded, target] {
+#ifdef EXPLORER_TEST_HOOKS
+        if(const int ms = explorerProbeDelayForTests()) ::usleep(useconds_t(ms) * 1000);
+#endif
+        struct stat st {};
+        ::stat(encoded.constData(), &st);
+        probe->answered = true;
+        // a slow disk (spinning up): the folder is opened when it answers, unless the tab went elsewhere meanwhile
+        if(probe->late) QMetaObject::invokeMethod(qApp, [self, generation, target] {
+            if(!self || self->navGeneration_ != *generation) return;
+            self->answeredLibrary_ = target;   // the window opens it on the next turn of the loop
+            Q_EMIT self->computerOpenRequested(target, 0);
+        }, Qt::QueuedConnection);
+    };
+    if(explorerRunBounded(ask, 200)) return true;
+    probe->late = true;
+    if(probe->answered) return true;
+    if(!path().isValid()) chdir(Fm::FilePath::fromUri("computer:///"), true);   // a brand new tab must still show something
+    *generation = navGeneration_;   // going anywhere else from here drops the late answer
+    QTimer::singleShot(3000, this, [this, probe, generation, local] {
+        if(!probe->answered && navGeneration_ == *generation) explorerShowNotAnswering(local, window());
+    });
+    return false;
+}
+
 void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     // qDebug() << "TABPAGE CHDIR:" << newPath.toString().get();
     // Review 2: menu://applications/ is built with menu_cache_lookup_sync, which aborts the whole
@@ -842,6 +882,8 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         }
         newPath = Fm::FilePath::homeDir(); // a brand new tab must still get a folder
     }
+    // Opening a folder waits on it (libfm watches it from this thread): a library the user chose may sit on a mount that never answers
+    if(newPath && newPath.isNative() && newPath != path() && !libraryAnswers(newPath)) return;
     if(filterBar_){
         filterBar_->clear();
     }
@@ -875,6 +917,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         typedPath_ = Fm::FilePath();
     }
     ++navGeneration_;
+    answeredLibrary_ = Fm::FilePath();
     clearExplorerViewMode();
     if(computerActive_) {
         // leaving This PC: same bookkeeping as leaving a folder (the scroll position goes to the history item)
@@ -1832,7 +1875,7 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
             for(const auto& item : Fm::Bookmarks::globalInstance()->items()) {
                 if(item->path() == p) return true;
             }
-            return false;
+            return p.isNative() && ExplorerLibraries::isMovedHere(QString::fromUtf8(p.localPath().get()));
         };
         computerPage_->showProperties = [this](const QString& uri) {
             // the mount root of a local volume (a sync query of a native root cannot stall); network roots offer no Properties
@@ -1853,10 +1896,12 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
             for(const auto& item : bookmarks->items()) {
                 if(item->path() == p) existing.push_back(item);
             }
+            const QString local = p.isNative() ? QString::fromUtf8(p.localPath().get()) : QString();
+            const bool library = ExplorerLibraries::unpinMovedHere(local);
             if(!existing.empty()) {
                 for(const auto& item : existing) bookmarks->remove(item);
             }
-            else {
+            else if(!library && !ExplorerLibraries::showMovedHere(local)) {
                 QString name = QString::fromUtf8(p.baseName().get());
                 name.replace(QLatin1Char('\n'), QLatin1Char(' '));
                 bookmarks->insert(p, name, -1);

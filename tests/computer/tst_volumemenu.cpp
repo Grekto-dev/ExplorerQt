@@ -3,9 +3,14 @@
 // touch a disk runs against stand-ins: a fake drive source, a fake /etc, /sys and udev tree, a fake gnome-disks in a private PATH and a
 // fake UDisks2 service on the private session bus. No real volume is ever queried or changed.
 #include "application.h"
+#include "explorerchrome.h"
 #include "explorercomputerpage.h"
 #include "explorercontextmenu.h"
+#include "explorerlibraries.h"
 #include "explorervolumeactions.h"
+#include "launcher.h"
+#include "mainwindow.h"
+#include "tabpage.h"
 
 #include <libfm-qt6/core/folder.h>
 
@@ -15,7 +20,9 @@
 #include <QDBusConnectionInterface>
 #include <QDBusMessage>
 #include <QDBusObjectPath>
+#include <QDBusVariant>
 #include <QDBusVirtualObject>
+#include <QDialog>
 #include <QDir>
 #include <QFile>
 #include <QLabel>
@@ -24,6 +31,8 @@
 #include <QMimeData>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <QTabBar>
+#include <QTabWidget>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTimer>
@@ -31,6 +40,7 @@
 #include <QUrl>
 #include <QWidgetAction>
 
+#include <cmath>
 #include <memory>
 
 using namespace PCManFM;
@@ -55,6 +65,7 @@ class FakeUDisks : public QDBusVirtualObject {
 public:
     QStringList calls;       // "ResolveDevice /dev/sdb1", "SetLabel /org/.../sdb1 NEW"
     QString error;           // D-Bus error name SetLabel answers with (empty: success)
+    QString uuid;            // what Block.IdUUID answers (empty: the fixture's "uuid-<device>")
     bool interactive = false;
     QString introspect(const QString&) const override { return QString(); }
     bool handleMessage(const QDBusMessage& m, const QDBusConnection& c) override {
@@ -65,6 +76,11 @@ public:
             calls << QStringLiteral("ResolveDevice ") + device;
             const QList<QDBusObjectPath> found{QDBusObjectPath(QStringLiteral("/org/freedesktop/UDisks2/block_devices/") + device.section(QLatin1Char('/'), -1))};
             c.send(m.createReply(QVariant::fromValue(found)));
+            return true;
+        }
+        if(m.member() == QLatin1String("Get") && m.arguments().value(1).toString() == QLatin1String("IdUUID")) {
+            const QString id = uuid.isEmpty() ? QStringLiteral("uuid-") + m.path().section(QLatin1Char('/'), -1) : uuid;
+            c.send(m.createReply(QVariant::fromValue(QDBusVariant(id))));
             return true;
         }
         if(m.member() == QLatin1String("SetLabel")) {
@@ -157,6 +173,51 @@ QStringList S(std::initializer_list<const char*> l) {
     return out;
 }
 
+// WCAG contrast ratio
+double contrast(QRgb a, QRgb b) {
+    const auto lum = [](QRgb c) {
+        const auto lin = [](int v) { const double s = v / 255.0; return s <= 0.04045 ? s / 12.92 : std::pow((s + 0.055) / 1.055, 2.4); };
+        return 0.2126 * lin(qRed(c)) + 0.7152 * lin(qGreen(c)) + 0.0722 * lin(qBlue(c));
+    };
+    const double x = lum(a), y = lum(b);
+    return (qMax(x, y) + 0.05) / (qMin(x, y) + 0.05);
+}
+
+// How well the selected text of a line edit reads: the best contrast of a pixel of the selection against the selection's own colour.
+double selectionContrast(QLineEdit* edit) {
+    const QImage image = edit->grab().toImage().convertToFormat(QImage::Format_RGB32);
+    const auto commonest = [&image](const QRect& r) {
+        QHash<QRgb, int> n;
+        for(int y = r.top(); y <= r.bottom(); ++y)
+            for(int x = r.left(); x <= r.right(); ++x) ++n[image.pixel(x, y)];
+        QRgb best = 0;
+        for(auto it = n.cbegin(); it != n.cend(); ++it) if(it.value() > n.value(best)) best = it.key();
+        return best;
+    };
+    const QRect inner = image.rect().adjusted(3, 3, -3, -3);
+    const QRgb ground = commonest(inner);
+    QRect block;
+    for(int y = inner.top(); y <= inner.bottom(); ++y)
+        for(int x = inner.left(); x <= inner.right(); ++x) if(image.pixel(x, y) != ground) block |= QRect(x, y, 1, 1);
+    if(block.isEmpty()) return 0;
+    const QRgb selection = commonest(block);
+    double best = 0;
+    for(int y = block.top() + 1; y < block.bottom(); ++y)
+        for(int x = block.left() + 1; x < block.right(); ++x) best = qMax(best, contrast(image.pixel(x, y), selection));
+    return best;
+}
+
+// the application's launcher, recording which folder it was asked to open
+class RecordingLauncher : public Launcher {
+public:
+    QStringList folders;
+protected:
+    bool openFolder(GAppLaunchContext*, const Fm::FileInfoList& infos, Fm::GErrorPtr&) override {
+        for(const auto& info : infos) folders << QString::fromUtf8(info->path().toString().get());
+        return true;
+    }
+};
+
 }  // namespace
 
 class VolumeMenuTest : public QObject {
@@ -184,6 +245,10 @@ class VolumeMenuTest : public QObject {
     void select(const QStringList& ids) {
         for(int i = 0; i < ids.size(); ++i)
             QTest::mouseClick(page->viewport(), Qt::LeftButton, i ? Qt::ControlModifier : Qt::NoModifier, page->tileRect(ids.at(i)).center());
+    }
+    // another stick in the same slot: /dev/sdb1 is now a different file system
+    void swapDisk(const QString& uuid) {
+        writeFile(root() + QStringLiteral("/run/udev/data/b8:17"), "E:ID_FS_TYPE=ext4\nE:ID_FS_LABEL_ENC=Dados\nE:ID_FS_UUID=" + uuid.toLatin1() + "\n");
     }
     static bool haveBus() { return QDBusConnection::sessionBus().isConnected(); }
 
@@ -230,6 +295,8 @@ private Q_SLOTS:
         QFile::remove(toolLog());
         udisks_.calls.clear();
         udisks_.error.clear();
+        udisks_.uuid.clear();
+        swapDisk(QStringLiteral("uuid-sdb1"));
         pinned_.clear(); terminals_.clear(); properties_.clear();
         source = new FakeSource;
         source->list = fixture();
@@ -361,6 +428,59 @@ private Q_SLOTS:
         QVERIFY(body.contains("Type=Link\n"));
         QVERIFY(body.contains("URL=file:///tmp/p17m/data\n"));
         QVERIFY(body.contains("Icon=drive-harddisk\n"));
+    }
+
+    // What the double click on the shortcut does: the folder opens, without the "Open / Execute / Cancel" question.
+    void theShortcutOfADiskOpensItDirectly() {
+        QDir(desktop()).removeRecursively();
+        const QString disk = dir_.path() + QStringLiteral("/the-disk");
+        QVERIFY(QDir().mkpath(disk));
+        for(ExplorerDriveEntry& e : source->list) if(e.id == QLatin1String("data")) e.uri = QUrl::fromLocalFile(disk).toString();
+        source->refresh();
+        row(menu("data", true).get(), "explorerComputerShortcut")->trigger();
+        const QString shortcut = desktop() + QStringLiteral("/Dados - Atalho.desktop");
+        QTRY_VERIFY(QFile::exists(shortcut));
+        int asked = 0;
+        QTimer watch;
+        connect(&watch, &QTimer::timeout, this, [this, &asked] {   // libfm's box is modeless: any dialog on screen counts
+            for(QWidget* w : QApplication::topLevelWidgets())
+                if(auto* box = qobject_cast<QDialog*>(w); box && box->isVisible() && box != page->window()) { ++asked; box->reject(); }
+        });
+        watch.start(20);
+        RecordingLauncher launcher;
+        launcher.launchPaths(nullptr, {Fm::FilePath::fromLocalPath(QFile::encodeName(shortcut).constData())});
+        QTRY_VERIFY_WITH_TIMEOUT(!launcher.folders.isEmpty() || asked, 5000);
+        QVERIFY2(asked == 0, "the shortcut of a disk asks whether to open or execute it");
+        QCOMPARE(launcher.folders, QStringList{disk});
+        // only for a link: an executable entry that runs a command still asks
+        const QString program = desktop() + QStringLiteral("/program.desktop");
+        writeFile(program, "[Desktop Entry]\nType=Application\nName=P\nExec=true\n");
+        QVERIFY(QFile::setPermissions(program, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+        launcher.launchPaths(nullptr, {Fm::FilePath::fromLocalPath(QFile::encodeName(program).constData())});
+        QTRY_COMPARE_WITH_TIMEOUT(asked, 1, 5000);
+    }
+
+    // The shortcut goes to the Desktop of the libraries (moved in Preferences), never over a file, and no missing folder is invented.
+    void theShortcutGoesToTheDesktopLibrary() {
+        QDir(desktop()).removeRecursively();
+        const QString state = dir_.path() + QStringLiteral("/lib-state"), moved = dir_.path() + QStringLiteral("/moved-desktop");
+        QVERIFY(QDir().mkpath(state) && QDir().mkpath(moved));
+        writeFile(state + QStringLiteral("/libraries.json"), "{\"version\":1,\"libraries\":{\"desktop\":{\"path\":\"" + QFile::encodeName(moved) + "\"}}}");
+        ExplorerLibraries::setDirectoryForTests(state);
+        const auto restore = qScopeGuard([] { ExplorerLibraries::setDirectoryForTests(QString()); });
+        writeFile(moved + QStringLiteral("/Dados - Atalho.desktop"), "mine\n");
+        row(menu("data", true).get(), "explorerComputerShortcut")->trigger();
+        QTRY_VERIFY2(QFile::exists(moved + QStringLiteral("/Dados - Atalho (2).desktop")), "the shortcut did not go to the chosen Desktop");
+        QVERIFY(!QFile::exists(desktop() + QStringLiteral("/Dados - Atalho.desktop")));
+        QFile mine(moved + QStringLiteral("/Dados - Atalho.desktop"));
+        QVERIFY(mine.open(QIODevice::ReadOnly));
+        QCOMPARE(mine.readAll(), QByteArray("mine\n"));
+        // the chosen folder is gone: said, not created
+        QDir(moved).removeRecursively();
+        QSignalSpy errors(page, &ExplorerComputerPage::errorOccurred);
+        row(menu("data", true).get(), "explorerComputerShortcut")->trigger();
+        QTRY_COMPARE(errors.size(), 1);
+        QVERIFY(!QFileInfo::exists(moved));
     }
 
     void formatOpensTheDiskToolOnThatDevice() {
@@ -517,11 +637,14 @@ private Q_SLOTS:
         release(gapLeftOfData());
         // after a drag: Esc in the editor cancels the name only
         dragOverDataAndOff();
+        QTest::keyClick(page, Qt::Key_F2);                    // two are selected: nothing to rename
+        QVERIFY(!page->renameEditor());
+        page->setCurrentId(QStringLiteral("data"));
         QTest::keyClick(page, Qt::Key_F2);
         QVERIFY(page->renameEditor());
         QTest::keyClick(page->renameEditor(), Qt::Key_Escape);
         QVERIFY(!page->renameEditor());
-        QCOMPARE(page->selectedIds(), S({"data", "off"}));
+        QCOMPARE(page->selectedIds(), S({"data"}));
         QTest::qWait(100);
         QCOMPARE(udisks_.calls, QStringList());
     }
@@ -560,6 +683,199 @@ private Q_SLOTS:
         seen.clear();
         QTest::keyClick(page, Qt::Key_Menu);
         QCOMPARE(seen, several);
+    }
+
+    // A click on empty ground leaves the focus rectangle on the last tile but selects nothing: no key may act on that tile.
+    void keysDoNotActOnADriveThatOnlyHasTheFocusRectangle() {
+        QSignalSpy opened(page, &ExplorerComputerPage::openRequested);
+        QStringList menus;
+        page->setMenuExecutor([&](QMenu* m, const QPoint&) { menus = texts(m); m->deleteLater(); });
+        QApplication::clipboard()->clear();
+        select({QStringLiteral("data")});
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::NoModifier, blank());
+        QCOMPARE(page->selectedCount(), 0);
+        QCOMPARE(page->currentId(), QStringLiteral("data"));
+        QTest::keyClick(page, Qt::Key_F2);
+        QVERIFY2(!page->renameEditor(), "F2 renames a drive that is not selected");
+        QTest::keyClick(page, Qt::Key_Return);
+        QVERIFY2(opened.isEmpty() && source->opened.isEmpty(), "Enter opens a drive that is not selected");
+        QTest::keyClick(page, Qt::Key_Return, Qt::AltModifier);
+        QVERIFY2(properties_.isEmpty(), "Alt+Enter shows the properties of a drive that is not selected");
+        QTest::keyClick(page, Qt::Key_C, Qt::ControlModifier);
+        QVERIFY2(!QApplication::clipboard()->mimeData() || !QApplication::clipboard()->mimeData()->hasUrls(), "Ctrl+C copies an unselected drive");
+        for(const bool shiftF10 : {false, true}) {
+            menus.clear();
+            QTest::keyClick(page, shiftF10 ? Qt::Key_F10 : Qt::Key_Menu, shiftF10 ? Qt::ShiftModifier : Qt::NoModifier);
+            QVERIFY2(!menus.isEmpty() && !menus.contains(QStringLiteral("Abrir")), "the Menu key shows the menu of an unselected drive");
+        }
+        QCOMPARE(page->selectedCount(), 0);
+    }
+
+    // F2 needs exactly one selected drive, the one with the focus.
+    void f2NeedsExactlyTheSelectedDrive() {
+        select({QStringLiteral("off"), QStringLiteral("data")});
+        QCOMPARE(page->selectedCount(), 2);
+        QTest::keyClick(page, Qt::Key_F2);
+        QVERIFY2(!page->renameEditor(), "F2 renames one of several selected drives");
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::ControlModifier, tile("data").center());   // deselected, keeps the focus
+        QCOMPARE(page->selectedIds(), S({"off"}));
+        QCOMPARE(page->currentId(), QStringLiteral("data"));
+        QTest::keyClick(page, Qt::Key_F2);
+        QVERIFY2(!page->renameEditor(), "F2 renames the focused drive while another one is selected");
+        QSignalSpy opened(page, &ExplorerComputerPage::openRequested);
+        QTest::keyClick(page, Qt::Key_Return);
+        QVERIFY(opened.isEmpty() && source->opened.isEmpty());
+    }
+
+    void theRenameEditorSitsOnTheNameAndReads_data() {
+        QTest::addColumn<QByteArray>("mode");
+        QTest::addColumn<bool>("dark");
+        for(const char* mode : {"xl", "l", "m", "s", "list", "details", "tiles", "content"})
+            for(const bool dark : {false, true}) QTest::addRow("%s %s", mode, dark ? "dark" : "light") << QByteArray(mode) << dark;
+    }
+    void theRenameEditorSitsOnTheNameAndReads() {
+        QFETCH(QByteArray, mode);
+        QFETCH(bool, dark);
+        for(ExplorerDriveEntry& e : source->list) if(e.id == QLatin1String("data")) e.label.clear();   // as the real source lists a disk
+        source->refresh();
+        page->setStyleSheet(explorerStyleSheet(dark));   // the sheet the window puts on everything inside it
+        page->setDark(dark);
+        QVERIFY(page->setModeId(mode));
+        page->setCurrentId(QStringLiteral("data"));
+        QTest::qWait(60);
+        // the page alone, without its child widgets (the editor)
+        const auto painted = [this] {
+            QImage image(page->viewport()->size(), QImage::Format_RGB32);
+            page->viewport()->render(&image, QPoint(), QRegion(), QWidget::DrawWindowBackground);
+            return image;
+        };
+        const QImage before = painted();
+        QVERIFY(page->startRename(QStringLiteral("data")));
+        QTest::qWait(30);
+        const QImage during = painted();
+        QLineEdit* editor = page->renameEditor();
+        QVERIFY(editor);
+        const QRect at = editor->geometry();
+        const QRect cell = tile("data");
+        QRect name;   // what stopped being painted: the old name
+        for(int y = cell.top(); y <= cell.bottom(); ++y)
+            for(int x = qMax(0, cell.left()); x <= qMin(cell.right(), before.width() - 1); ++x)
+                if(before.pixel(x, y) != during.pixel(x, y)) name |= QRect(x, y, 1, 1);
+        if(const QString shots = qEnvironmentVariable("RENAME_SHOTS"); !shots.isEmpty())
+            page->grab(QRect(page->viewport()->mapTo(page, cell.topLeft()) - QPoint(30, 20), cell.size().boundedTo(QSize(420, 340)) + QSize(60, 40)))
+                .save(shots + QLatin1Char('/') + QString::fromLatin1(mode) + (dark ? QStringLiteral("-dark.png") : QStringLiteral("-light.png")));
+        QVERIFY2(!name.isEmpty(), "the old name is still painted behind the editor");
+        const auto where = [&] {
+            return QStringLiteral("editor %1,%2 %3x%4, name %5,%6 %7x%8").arg(at.x()).arg(at.y()).arg(at.width()).arg(at.height())
+                       .arg(name.x()).arg(name.y()).arg(name.width()).arg(name.height()).toUtf8();
+        };
+        QVERIFY2(at.top() <= name.top() && name.top() - at.top() <= 8 && at.bottom() >= name.top() + 9, where().constData());
+        QVERIFY2(at.left() <= name.left() + 1 && at.right() >= qMin(name.right(), name.left() + 40), where().constData());
+        QVERIFY2(at.height() <= 24, where().constData());
+        const QRect bar = page->barRect(QStringLiteral("data"));
+        QVERIFY2(bar.isEmpty() || !at.intersects(bar), "the editor covers the usage bar");
+        QVERIFY(editor->hasSelectedText());
+        const double ratio = selectionContrast(editor);
+        QVERIFY2(ratio >= 4.0, qPrintable(QStringLiteral("selected text contrast %1:1").arg(ratio)));
+        QTest::keyClick(editor, Qt::Key_Escape);
+        QCOMPARE(painted().copy(cell), before.copy(cell));   // the name is back
+    }
+
+    // Every other line edit of a window (the rename editors of the file views among them) takes the application's sheet.
+    void selectedTextReadsInEveryLineEdit_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void selectedTextReadsInEveryLineEdit() {
+        QFETCH(bool, dark);
+        QWidget window;
+        window.setStyleSheet(explorerStyleSheet(dark));
+        QLineEdit edit(QStringLiteral("Relatorio"), &window);
+        edit.setGeometry(10, 10, 200, 30);
+        window.resize(240, 60);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        edit.setFocus();
+        edit.selectAll();
+        const double ratio = selectionContrast(&edit);
+        QVERIFY2(ratio >= 4.0, qPrintable(QStringLiteral("selected text contrast %1:1").arg(ratio)));
+    }
+
+    // The name is applied to the volume that was being renamed, never to whatever holds its device name by then.
+    void renameChecksTheVolumeIsStillTheSameOne_data() {
+        QTest::addColumn<bool>("udevKnows");
+        QTest::newRow("swapped: udev says so") << true;
+        QTest::newRow("swapped: only UDisks says so") << false;
+    }
+    void renameChecksTheVolumeIsStillTheSameOne() {
+        if(!haveBus()) QSKIP("no private session bus (run under dbus-run-session)");
+        QFETCH(bool, udevKnows);
+        QSignalSpy errors(page, &ExplorerComputerPage::errorOccurred);
+        select({QStringLiteral("data")});
+        typeNewLabel("data", QStringLiteral("Fotos"));
+        if(udevKnows) swapDisk(QStringLiteral("another"));
+        else udisks_.uuid = QStringLiteral("another");
+        QTest::keyClick(page->renameEditor(), Qt::Key_Return);
+        QTRY_COMPARE_WITH_TIMEOUT(errors.size(), 1, 3000);
+        QCOMPARE(setLabelCalls(), QStringList());
+        // the pane asks with the facts it read when its box opened: the same check
+        swapDisk(QStringLiteral("uuid-sdb1"));
+        const ExplorerVolume::Facts facts = ExplorerVolume::probe(QStringLiteral("/dev/sdb1"), QStringLiteral("/tmp/p17m/data"));
+        swapDisk(QStringLiteral("another"));
+        udisks_.uuid = QStringLiteral("another");
+        QString said;
+        bool done = false;
+        ExplorerVolume::rename(facts, QStringLiteral("Fotos"), this, [&](bool ok, const QString& error) { done = true; said = ok ? QString() : error; });
+        QTRY_VERIFY(done);
+        QVERIFY(!said.isEmpty());
+        QCOMPARE(setLabelCalls(), QStringList());
+    }
+    void formatChecksTheVolumeIsStillTheSameOne() {
+        QSignalSpy errors(page, &ExplorerComputerPage::errorOccurred);
+        const auto opened = menu("data", false);   // the menu is up while the disk is swapped
+        swapDisk(QStringLiteral("another"));
+        row(opened.get(), "explorerComputerFormat")->trigger();
+        QTest::qWait(300);
+        QVERIFY2(!QFile::exists(toolLog()), "the disk tool was opened on another volume");
+        QCOMPARE(errors.size(), 1);
+    }
+
+    // Leaving the editor by changing tabs confirms the name; closing the tab does the same, and so does leaving the page in the tab.
+    void leavingTheEditorConfirmsTheName_data() {
+        QTest::addColumn<QString>("how");
+        for(const char* how : {"switch tab", "close tab", "go elsewhere"}) QTest::newRow(how) << QString::fromLatin1(how);
+    }
+    void leavingTheEditorConfirmsTheName() {
+        if(!haveBus()) QSKIP("no private session bus (run under dbus-run-session)");
+        QFETCH(QString, how);
+        explorerSetComputerSourceFactory([](QObject* parent) {
+            auto* s = new FakeSource(parent);
+            s->list = fixture();
+            return s;
+        });
+        const auto restore = qScopeGuard([] { explorerSetComputerSourceFactory({}); });
+        std::unique_ptr<MainWindow> w(new MainWindow(Fm::FilePath::fromUri("computer:///")));
+        w->resize(1100, 700);
+        w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        w->activateWindow();
+        w->addTab(Fm::FilePath::fromLocalPath(QFile::encodeName(dir_.path()).constData()));
+        auto* tabs = w->findChild<QTabWidget*>();
+        Q_UNUSED(tabs);
+        QTabBar* bar = nullptr;
+        for(QTabBar* b : w->findChildren<QTabBar*>()) if(b->inherits("PCManFM::TabBar")) bar = b;
+        QVERIFY(bar && bar->count() == 2);
+        bar->setCurrentIndex(0);
+        QTRY_VERIFY(w->currentPage()->isComputerPage());
+        QPointer<ExplorerComputerPage> computer = w->currentPage()->computerPage();
+        QTRY_VERIFY(computer->isVisible() && computer->itemCount() > 1);
+        QVERIFY(computer->startRename(QStringLiteral("data")));
+        QTest::keyClicks(computer->renameEditor(), QStringLiteral("Fotos"));
+        if(how == QLatin1String("switch tab")) bar->setCurrentIndex(1);
+        else if(how == QLatin1String("close tab")) w->findChild<QAction*>(QStringLiteral("actionCloseTab"))->trigger();
+        else w->chdir(Fm::FilePath::fromLocalPath(QFile::encodeName(dir_.path()).constData()));
+        QTRY_COMPARE_WITH_TIMEOUT(setLabelCalls(), QStringList{QStringLiteral("SetLabel /org/freedesktop/UDisks2/block_devices/sdb1 Fotos")}, 3000);
     }
 
     void theSystemDiskAndFstabVolumesCannotBeRenamed() {

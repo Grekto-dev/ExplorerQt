@@ -15,6 +15,7 @@
 #include "explorerdetailspane.h"
 #include "explorericons.h"
 #include "explorerlibraries.h"
+#include "explorerbounded.h"
 #include "exploreranimation.h"
 #include <libfm-qt6/sidepane.h>
 #include <libfm-qt6/placesview.h>
@@ -330,6 +331,7 @@ void saveBookmarksNow() {
 }
 void addBookmark(const Fm::FilePath& path) {
     if(!path || bookmarked(path)) return;
+    if(path.isNative() && ExplorerLibraries::isMovedHere(QString::fromUtf8(path.localPath().get()))) return;   // the library's row is it
     Fm::Bookmarks::globalInstance()->insert(path, QString::fromUtf8(path.baseName().get()).replace(QLatin1Char('\n'), QLatin1Char(' ')), -1);
     saveBookmarksNow();
 }
@@ -343,6 +345,8 @@ void removeBookmarks(const Fm::FilePath& path) {
 // The item of a local path as FileInfo (the same object the file views hand to the Properties window / the rename dialog).
 std::shared_ptr<const Fm::FileInfo> fileInfoOf(const Fm::FilePath& path) {
     if(!path) return {};
+    // Properties / Rename of a library on a mount that does not answer: said, not waited for
+    if(path.isNative() && !explorerAnswers(QString::fromUtf8(path.localPath().get()), QApplication::activeWindow())) return {};
     GError* err = nullptr;
     GFileInfo* gi = g_file_query_info(path.gfile().get(), "standard::*,unix::*,time::*,access::*,id::*,owner::*,filesystem::*", G_FILE_QUERY_INFO_NONE, nullptr, &err);
     if(!gi) { if(err) g_error_free(err); return {}; }
@@ -359,7 +363,8 @@ std::shared_ptr<const Fm::FileInfo> pathOnlyInfoOf(const Fm::FilePath& path) {
     const char* name = base ? base.get() : "";
     g_file_info_set_name(gi, name);
     g_file_info_set_display_name(gi, name);
-    g_file_info_set_file_type(gi, G_FILE_TYPE_DIRECTORY);
+    // not G_FILE_TYPE_DIRECTORY: for a local folder libfm then looks for its ".directory" file (I/O). The content type alone says "folder".
+    g_file_info_set_file_type(gi, G_FILE_TYPE_UNKNOWN);
     g_file_info_set_content_type(gi, "inode/directory");
     return std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path);
 }
@@ -443,7 +448,7 @@ public:
 
     void applyStyle(bool dark) { setStyleSheet(explorerNavStyleSheet(dark)); viewport()->update(); }
     // Test seam (explorerNavRunCommand): the same execute() the menu rows call, on a chosen node.
-    void runCommand(ExplorerNavMenu::Cmd cmd, const QModelIndex& node) { execute(cmd, QPersistentModelIndex(node), contextFor(node, false)); }
+    void runCommand(ExplorerNavMenu::Cmd cmd, const QModelIndex& node) { execute(cmd, QPersistentModelIndex(node), contextFor(node, false), volumeFacts(itemOf(node))); }
 
 protected:
     void drawBranches(QPainter*, const QRect&, const QModelIndex&) const override {}
@@ -518,7 +523,9 @@ protected:
         ExplorerNavMenu::Context ctx = node.isValid() ? contextFor(node, shift) : backgroundContext();
         const QPersistentModelIndex target(node);
         ExplorerNavMenu::Hooks hooks;
-        hooks.run = [this, target, ctx](ExplorerNavMenu::Cmd cmd) { execute(cmd, target, ctx); };
+        // the drive as it is while the menu opens: what Rename and Format act on, or nothing if another one took its place
+        const ExplorerVolume::Facts volume = ctx.kind == ExplorerNavMenu::Kind::LocalDrive ? volumeFacts(itemOf(node)) : ExplorerVolume::Facts();
+        hooks.run = [this, target, ctx, volume](ExplorerNavMenu::Cmd cmd) { execute(cmd, target, ctx, volume); };
         hooks.sendTo = [this, target](QMenu* parent) -> QMenu* {
             const auto info = pathOnlyInfoOf(pathOf(target));
             if(!info) return nullptr;
@@ -686,7 +693,7 @@ private:
         else c.kind = Kind::TreeFolder;
         // Quick access: local folders only (virtual places and unmounted volumes do not pin)
         c.pinnable = c.native && c.kind != Kind::Trash && c.kind != Kind::Network && c.kind != Kind::Computer;
-        c.pinned = c.pinnable && (node.data(kPinnedKey).toBool() || bookmarked(path));
+        c.pinned = c.pinnable && (node.data(kPinnedKey).toBool() || bookmarked(path) || ExplorerLibraries::isMovedHere(local));
         if(c.kind == Kind::Home) {
             const Fm::FilePath cur = pane() ? pane()->currentPath() : Fm::FilePath();
             c.currentFolderPinnable = cur && cur.isNative();
@@ -740,7 +747,7 @@ private:
     }
 
     // Executes a command of the menu on the node it was opened for (the node may be gone by now: nothing happens then).
-    void execute(ExplorerNavMenu::Cmd cmd, const QPersistentModelIndex& target, const ExplorerNavMenu::Context& ctx) {
+    void execute(ExplorerNavMenu::Cmd cmd, const QPersistentModelIndex& target, const ExplorerNavMenu::Context& ctx, const ExplorerVolume::Facts& volume) {
         using ExplorerNavMenu::Cmd;
         const QModelIndex node(target);
         Fm::SidePane* sp = pane();
@@ -763,8 +770,8 @@ private:
         case Cmd::NewFolder: if(sp && path) Q_EMIT sp->createNewFolderRequested(path); break;
         case Cmd::Properties: if(const auto info = fileInfoOf(path)) showExplorerProperties(info, window()); break;
         case Cmd::Delete: if(path) QTimer::singleShot(0, this, [path, w = QPointer<QWidget>(window())] { ExplorerFilePrompts::trashFiles(Fm::FilePathList{path}, true, w); }); break;
-        case Cmd::Format: ExplorerVolume::openFormatTool(volumeFacts(item)); break;
-        case Cmd::Rename: if(ctx.kind == ExplorerNavMenu::Kind::LocalDrive) { renameVolume(volumeFacts(item)); break; }
+        case Cmd::Format: ExplorerVolume::openFormatTool(volume); break;
+        case Cmd::Rename: if(ctx.kind == ExplorerNavMenu::Kind::LocalDrive) { renameVolume(volume); break; }
             if(const auto info = fileInfoOf(path)) QTimer::singleShot(0, this, [info, w = QPointer<QWidget>(window())] { Fm::renameFile(info, w); }); break;
         case Cmd::Mount: if(item && item->type() == Fm::PlacesModelItem::Volume) mountOp([v = static_cast<Fm::PlacesModelVolumeItem*>(item)->volume()](Fm::MountOperation* op) { op->mount(v); }, ExplorerNetErrors::Operation::Mount); break;
         case Cmd::Eject:
@@ -834,6 +841,8 @@ private:
         QPointer<Fm::PlacesView> view = places_;
         Fm::PlacesProxyModel* pm = proxy();
         if(bookmarked(path)) removeBookmarks(path);
+        // a drive (or a tree folder) a moved library points at: unpinning it is unpinning the library, not hiding the place
+        if(library < 0 && ExplorerLibraries::unpinMovedHere(localPathOf(path))) return;
         if(library >= 0) {
             // A library that was moved or set in Preferences is switched off as a library (its folder may be another place's too, the
             // personal folder for one); an untouched one is hidden as before.

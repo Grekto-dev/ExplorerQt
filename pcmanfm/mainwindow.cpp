@@ -20,6 +20,8 @@
 #include "explorerfileicon.h"
 #include "mainwindow.h"
 #include "explorerlibraries.h"
+#include "explorerbounded.h"
+#include "explorercomputerpage.h"
 #include <QFile>
 #include "explorerundo.h"
 #include "explorermenudot.h"
@@ -1400,6 +1402,8 @@ void MainWindow::on_actionAddToBookmarks_triggered() {
     TabPage* page = currentPage();
     if(page) {
         auto cwd = page->path();
+        // the folder of a moved library is in Quick access already (its row)
+        if(cwd && cwd.isNative() && ExplorerLibraries::isMovedHere(QString::fromUtf8(cwd.localPath().get()))) return;
         if(cwd) {
             QString bookmarkName;
             auto parent = cwd.parent();
@@ -1701,6 +1705,8 @@ void MainWindow::closeTab(int index, ViewFrame* viewFrame, bool remember) {
                 closedTabs_.removeFirst();
             }
         }
+        // a name being typed on This PC is confirmed, as when the tab is left for another one
+        if(auto* computer = page->findChild<ExplorerComputerPage*>()) computer->commitRename();
         viewFrame->getStackedWidget()->removeWidget(page); // this does not delete the page widget
         delete page;
         // NOTE: we do not remove the tab here.
@@ -2250,6 +2256,7 @@ void MainWindow::onSidePaneOpenFolderInTerminalRequested(const Fm::FilePath &pat
 }
 
 void MainWindow::onSidePaneCreateNewFolderRequested(const Fm::FilePath &path) {
+    if(path.isNative() && !explorerAnswers(QString::fromUtf8(path.localPath().get()), this)) return;   // a library on a dead mount
     TabPage* page = currentPage();   // L3: no name dialog; the editor opens when the folder is the one shown
     ExplorerRename::createAndEdit(page ? page->folderView() : nullptr, ExplorerRename::CreateKind::Folder, path);
 }

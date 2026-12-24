@@ -82,6 +82,13 @@ Fm::BasicFileLauncher::ExecAction Launcher::askExecFile(const Fm::FileInfoPtr& f
         // only an entry that asks for a terminal is taken over; the others keep libfm's launch (and its box)
         GKeyFile* kf = g_key_file_new();
         const bool loaded = g_key_file_load_from_file(kf, local.get(), G_KEY_FILE_NONE, nullptr);
+        // A "Link" entry (the shortcut of a disk) only names a place: opening it runs nothing, so there is nothing to ask, executable or
+        // not. (Whatever that place turns out to be is judged on its own.)
+        Fm::CStrPtr type{loaded ? g_key_file_get_string(kf, G_KEY_FILE_DESKTOP_GROUP, G_KEY_FILE_DESKTOP_KEY_TYPE, nullptr) : nullptr};
+        if(g_strcmp0(type.get(), G_KEY_FILE_DESKTOP_TYPE_LINK) == 0 && file->isShortcut()) {   // with a place to go to
+            g_key_file_free(kf);
+            return ExecAction::DIRECT_EXEC;
+        }
         const bool terminal = loaded && g_key_file_get_boolean(kf, G_KEY_FILE_DESKTOP_GROUP, G_KEY_FILE_DESKTOP_KEY_TERMINAL, nullptr);
         if(terminal) {
             Fm::CStrPtr exec{g_key_file_get_string(kf, G_KEY_FILE_DESKTOP_GROUP, G_KEY_FILE_DESKTOP_KEY_EXEC, nullptr)};

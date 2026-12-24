@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerlibrariespage.h"
+#include "explorerbounded.h"
 #include "application.h"
 #include "explorerbreadcrumb.h"
 #include "explorerfiledialog.h"
@@ -29,7 +30,9 @@
 #include <QTextDocument>
 #include <QTreeWidget>
 #include <QVBoxLayout>
+#include <atomic>
 #include <functional>
+#include <memory>
 
 namespace PCManFM {
 
@@ -144,7 +147,7 @@ ExplorerLibrariesPage::ExplorerLibrariesPage(QWidget* parent) : QWidget(parent) 
     list_->header()->setStretchLastSection(true);
     listRow->addWidget(list_, 1);
     auto* moveColumn = new QVBoxLayout;
-    up_ = new QPushButton(tr("Mover para &cima"), this);
+    up_ = new QPushButton(tr("Mover para ci&ma"), this);
     up_->setObjectName(QStringLiteral("libraryUp"));
     down_ = new QPushButton(tr("Mover para &baixo"), this);
     down_->setObjectName(QStringLiteral("libraryDown"));
@@ -323,10 +326,11 @@ void ExplorerLibrariesPage::move(int delta) {
 
 void ExplorerLibrariesPage::chooseFolder() {
     const Id id = currentId();
-    // The chooser starts in the current folder; in the personal folder when that one is gone (never asked of a remote mount: the chooser
-    // lists it off the GUI thread).
+    // The chooser starts in the current folder; in the personal folder when that one is gone or does not answer. The folder is one the
+    // user chose (it may be on a dead mount): the question is asked off the GUI thread and waited for a moment only.
     QString start = pathIn(pending_, id);
-    if(!CrumbIO::isRemoteMountCached(QFile::encodeName(start)) && !QFileInfo(start).isDir()) start = QDir::homePath();
+    auto there = std::make_shared<std::atomic<bool>>(false);
+    if(!explorerRunBounded([there, start] { there->store(QFileInfo(start).isDir()); }, 250) || !there->load()) start = QDir::homePath();
     const QString chosen = ExplorerFileDialog::getExistingDirectory(this, tr("Escolher o local de %1").arg(ExplorerLibraries::name(id)), start);
     if(chosen.isEmpty() || !QDir::isAbsolutePath(chosen)) return;
     const QString clean = QDir::cleanPath(chosen);

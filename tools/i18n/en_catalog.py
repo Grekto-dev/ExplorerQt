@@ -2200,7 +2200,7 @@ add('PCManFM::ExplorerLibrariesPage', [
     ('Bibliotecas', 'Libraries'),
     ('Biblioteca', 'Library'),
     ('Local', 'Location'),
-    ('Mover para &cima', 'Move &up'),
+    ('Mover para ci&ma', 'Move &up'),
     ('Mover para &baixo', 'Move &down'),
     ('Biblioteca selecionada', 'Selected library'),
     ('Local:', 'Location:'),
@@ -2221,3 +2221,5 @@ add('PCManFM::ExplorerLibrariesPage', [
     ('Restaurar', 'Restore'),
     ('Cancelar', 'Cancel'),
 ])
+# A library on a mount that does not answer
+add('PCManFM::ExplorerBounded', [('Não foi possível acessar “%1”: o local não respondeu.', 'Could not open “%1”: the location did not respond.')])
