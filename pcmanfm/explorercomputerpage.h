@@ -236,6 +236,7 @@ public:
     // In-place rename of a volume label (F2 / Renomear); false when the volume cannot be renamed.
     bool startRename(const QString& id);
     QLineEdit* renameEditor() const { return editor_; }
+    void commitRename() { finishRename(true); }   // the tab is being closed: as when it is left for another one
     // Opens the entry (mounting through the source only now, on user action).
     void openEntry(const QString& id, OpenTarget target = OpenTarget::Here);
     // Test seam: do not exec() menus

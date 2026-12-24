@@ -21,6 +21,7 @@
 #include "mainwindow.h"
 #include "explorerlibraries.h"
 #include "explorerbounded.h"
+#include "explorercomputerpage.h"
 #include <QFile>
 #include "explorerundo.h"
 #include "explorermenudot.h"
@@ -1704,6 +1705,8 @@ void MainWindow::closeTab(int index, ViewFrame* viewFrame, bool remember) {
                 closedTabs_.removeFirst();
             }
         }
+        // a name being typed on This PC is confirmed, as when the tab is left for another one
+        if(auto* computer = page->findChild<ExplorerComputerPage*>()) computer->commitRename();
         viewFrame->getStackedWidget()->removeWidget(page); // this does not delete the page widget
         delete page;
         // NOTE: we do not remove the tab here.

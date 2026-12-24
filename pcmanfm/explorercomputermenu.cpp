@@ -23,11 +23,13 @@
 #include <QApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QEventLoopLocker>
 #include <QFormLayout>
 #include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
+#include <QMessageBox>
 #include <QPointer>
 #include <QScrollBar>
 #include <QTimer>
@@ -503,9 +505,20 @@ void ExplorerComputerPage::finishRename(bool commit) {
     if(hadFocus) setFocus(Qt::OtherFocusReason);
     if(!commit || text == editingLabel_ || !editingFacts_) return;
     const ExplorerVolume::Facts facts = *editingFacts_;   // not asked anew: rename() checks that this is still the volume there
-    ExplorerVolume::rename(facts, text, this, [this](bool ok, const QString& error) {
-        if(ok) { if(source_) source_->refresh(); return; }
-        if(!error.isEmpty()) Q_EMIT errorOccurred(tr("Não foi possível renomear o volume.") + QLatin1Char('\n') + explorerSafeText(error));
+    // The request outlives the page (its tab may be closing right now), and the program too: the lock keeps it running until the answer.
+    const QPointer<ExplorerComputerPage> self(this);
+    const QPointer<QWidget> over(window());
+    const auto running = std::make_shared<QEventLoopLocker>();
+    ExplorerVolume::rename(facts, text, qApp, [self, over, running](bool ok, const QString& error) {
+        if(ok) { if(self && self->source_) self->source_->refresh(); return; }
+        if(error.isEmpty()) return;
+        const QString message = tr("Não foi possível renomear o volume.") + QLatin1Char('\n') + explorerSafeText(error);
+        if(self) Q_EMIT self->errorOccurred(message);
+        else if(over) {
+            auto* box = new QMessageBox(QMessageBox::Warning, tr("&Renomear").remove(QLatin1Char('&')), message, QMessageBox::Ok, over);
+            box->setAttribute(Qt::WA_DeleteOnClose);
+            box->open();
+        }
     });
 }
 

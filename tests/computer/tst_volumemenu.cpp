@@ -9,6 +9,8 @@
 #include "explorerlibraries.h"
 #include "explorervolumeactions.h"
 #include "launcher.h"
+#include "mainwindow.h"
+#include "tabpage.h"
 
 #include <libfm-qt6/core/folder.h>
 
@@ -29,6 +31,8 @@
 #include <QMimeData>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <QTabBar>
+#include <QTabWidget>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTimer>
@@ -829,6 +833,43 @@ private Q_SLOTS:
         QTest::qWait(300);
         QVERIFY2(!QFile::exists(toolLog()), "the disk tool was opened on another volume");
         QCOMPARE(errors.size(), 1);
+    }
+
+    // Leaving the editor by changing tabs confirms the name; closing the tab does the same, and so does leaving the page in the tab.
+    void leavingTheEditorConfirmsTheName_data() {
+        QTest::addColumn<QString>("how");
+        for(const char* how : {"switch tab", "close tab", "go elsewhere"}) QTest::newRow(how) << QString::fromLatin1(how);
+    }
+    void leavingTheEditorConfirmsTheName() {
+        if(!haveBus()) QSKIP("no private session bus (run under dbus-run-session)");
+        QFETCH(QString, how);
+        explorerSetComputerSourceFactory([](QObject* parent) {
+            auto* s = new FakeSource(parent);
+            s->list = fixture();
+            return s;
+        });
+        const auto restore = qScopeGuard([] { explorerSetComputerSourceFactory({}); });
+        std::unique_ptr<MainWindow> w(new MainWindow(Fm::FilePath::fromUri("computer:///")));
+        w->resize(1100, 700);
+        w->show();
+        QVERIFY(QTest::qWaitForWindowExposed(w.get()));
+        w->activateWindow();
+        w->addTab(Fm::FilePath::fromLocalPath(QFile::encodeName(dir_.path()).constData()));
+        auto* tabs = w->findChild<QTabWidget*>();
+        Q_UNUSED(tabs);
+        QTabBar* bar = nullptr;
+        for(QTabBar* b : w->findChildren<QTabBar*>()) if(b->inherits("PCManFM::TabBar")) bar = b;
+        QVERIFY(bar && bar->count() == 2);
+        bar->setCurrentIndex(0);
+        QTRY_VERIFY(w->currentPage()->isComputerPage());
+        QPointer<ExplorerComputerPage> computer = w->currentPage()->computerPage();
+        QTRY_VERIFY(computer->isVisible() && computer->itemCount() > 1);
+        QVERIFY(computer->startRename(QStringLiteral("data")));
+        QTest::keyClicks(computer->renameEditor(), QStringLiteral("Fotos"));
+        if(how == QLatin1String("switch tab")) bar->setCurrentIndex(1);
+        else if(how == QLatin1String("close tab")) w->findChild<QAction*>(QStringLiteral("actionCloseTab"))->trigger();
+        else w->chdir(Fm::FilePath::fromLocalPath(QFile::encodeName(dir_.path()).constData()));
+        QTRY_COMPARE_WITH_TIMEOUT(setLabelCalls(), QStringList{QStringLiteral("SetLabel /org/freedesktop/UDisks2/block_devices/sdb1 Fotos")}, 3000);
     }
 
     void theSystemDiskAndFstabVolumesCannotBeRenamed() {
