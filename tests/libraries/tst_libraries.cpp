@@ -26,6 +26,7 @@
 #include <QDialogButtonBox>
 #include <QDragEnterEvent>
 #include <QDropEvent>
+#include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
 #include <QMimeData>
@@ -947,6 +948,38 @@ private Q_SLOTS:
         L::setDirectoryForTests(dir);
         QCOMPARE(L::path(L::Documents), xdg("Documents"));
         QCOMPARE(L::path(L::Downloads), xdg("fx/Baixados"));
+    }
+
+    // Alt + a letter must mean one control of the page and of the dialog's buttons (Alt+C was both "move up" and "cancel")
+    void accessKeysOfTheLibrariesPageAreUnique_data() {
+        QTest::addColumn<bool>("en");
+        QTest::newRow("source") << false;
+        QTest::newRow("english") << true;
+    }
+    void accessKeysOfTheLibrariesPageAreUnique() {
+        QFETCH(bool, en);
+        QTranslator english;
+        QVERIFY(english.load(u"pcmanfm-qt_en"_s, QStringLiteral(APP_QM_DIR)));
+        if(en) QCoreApplication::installTranslator(&english);
+        const auto remove = qScopeGuard([&] { if(en) QCoreApplication::removeTranslator(&english); });
+        openPrefs();
+        select("documents");
+        // the dialog's own buttons as a desktop theme names them (GTK: "_OK", "_Cancel", "_Apply"; none without a theme, as in this test)
+        auto* box = dialog_->findChild<QDialogButtonBox*>();
+        QVERIFY(box);
+        box->button(QDialogButtonBox::Ok)->setText(u"&OK"_s);
+        box->button(QDialogButtonBox::Cancel)->setText(u"&Cancel"_s);
+        QMap<QKeySequence, QStringList> keys;
+        for(QAbstractButton* b : dialog_->findChildren<QAbstractButton*>())
+            if(const auto key = QKeySequence::mnemonic(b->text()); b->isVisible() && !key.isEmpty()) keys[key] << b->text();
+        for(QLabel* l : dialog_->findChildren<QLabel*>())
+            if(const auto key = QKeySequence::mnemonic(l->text()); l->isVisible() && l->buddy() && !key.isEmpty()) keys[key] << l->text();
+        QStringList clashes;
+        for(auto it = keys.cbegin(); it != keys.cend(); ++it)
+            if(it.value().size() > 1) clashes << it.key().toString() + u": "_s + it.value().join(u" / "_s);
+        QVERIFY2(keys.size() >= 6, "no access keys found");
+        QVERIFY2(clashes.isEmpty(), qPrintable(clashes.join(u"; "_s)));
+        dialog_->close();
     }
 
     void capturesAndTextFit() {

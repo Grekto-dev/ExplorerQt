@@ -147,7 +147,7 @@ ExplorerLibrariesPage::ExplorerLibrariesPage(QWidget* parent) : QWidget(parent) 
     list_->header()->setStretchLastSection(true);
     listRow->addWidget(list_, 1);
     auto* moveColumn = new QVBoxLayout;
-    up_ = new QPushButton(tr("Mover para &cima"), this);
+    up_ = new QPushButton(tr("Mover para ci&ma"), this);
     up_->setObjectName(QStringLiteral("libraryUp"));
     down_ = new QPushButton(tr("Mover para &baixo"), this);
     down_->setObjectName(QStringLiteral("libraryDown"));

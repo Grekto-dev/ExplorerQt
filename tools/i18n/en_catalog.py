@@ -2200,7 +2200,7 @@ add('PCManFM::ExplorerLibrariesPage', [
     ('Bibliotecas', 'Libraries'),
     ('Biblioteca', 'Library'),
     ('Local', 'Location'),
-    ('Mover para &cima', 'Move &up'),
+    ('Mover para ci&ma', 'Move &up'),
     ('Mover para &baixo', 'Move &down'),
     ('Biblioteca selecionada', 'Selected library'),
     ('Local:', 'Location:'),
