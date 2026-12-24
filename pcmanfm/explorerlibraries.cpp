@@ -161,7 +161,11 @@ bool safeSvg(const QByteArray& data, bool* effects) {
 }
 
 bool loadSvg(QSvgRenderer& renderer, const QByteArray& data, bool effects) {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)   // before 6.7 QtSvg has none of these: only the Tiny 1.2 set
     if(effects) renderer.setOptions(QtSvg::Tiny12FeaturesOnly);
+#else
+    Q_UNUSED(effects);
+#endif
     return renderer.load(data);
 }
 

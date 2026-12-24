@@ -10,6 +10,7 @@
 #include <QFile>
 #include <QSemaphore>
 
+#include <atomic>
 #include <memory>
 #include <pthread.h>
 #include <sys/stat.h>
@@ -60,5 +61,11 @@ void explorerShowNotAnswering(const QString& path, QWidget* parent) {
     box->setAttribute(Qt::WA_DeleteOnClose);
     box->open();
 }
+
+#ifdef EXPLORER_TEST_HOOKS
+namespace { std::atomic<int> sProbeDelayMs{0}; }
+void explorerSetProbeDelayForTests(int ms) { sProbeDelayMs = ms; }
+int explorerProbeDelayForTests() { return sProbeDelayMs; }
+#endif
 
 }  // namespace PCManFM

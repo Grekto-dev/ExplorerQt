@@ -27,6 +27,12 @@ bool explorerRunBounded(std::function<void()> fn, int ms);
 bool explorerAnswers(const QString& path, QWidget* parent);
 void explorerShowNotAnswering(const QString& path, QWidget* parent);   // the box alone (non modal)
 
+#ifdef EXPLORER_TEST_HOOKS
+// The probe of a library folder takes this long (a disk that is spinning up).
+void explorerSetProbeDelayForTests(int ms);
+int explorerProbeDelayForTests();
+#endif
+
 }  // namespace PCManFM
 
 #endif

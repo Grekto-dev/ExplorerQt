@@ -448,6 +448,7 @@ private:
     Fm::FilePath typedPath_;
     ExplorerNetErrors::Presenter* errors_ = nullptr;
     quint64 navGeneration_ = 0; // bumped by every chdir(); stale deferred restores are dropped
+    Fm::FilePath answeredLibrary_;   // a slow library folder that just answered: libraryAnswers() does not ask again
     bool overrideCursor_;
     FolderSettings folderSettings_;
     // Transient presentation only. FolderSettings still owns the legacy mode.

@@ -6,6 +6,7 @@
 // the icons, the file a drop creates. Private HOME/XDG.
 //   LIBRARIES_SHOTS=<dir>  writes the page (light/dark, pt and en), the confirmation box and a window with a custom icon.
 #include "application.h"
+#include "explorerbounded.h"
 #include "explorercomputerpage.h"
 #include "explorerfiledialog.h"
 #include "explorerhomesource.h"
@@ -25,6 +26,7 @@
 
 #include <QDialogButtonBox>
 #include <QDragEnterEvent>
+#include <QElapsedTimer>
 #include <QDropEvent>
 #include <QLabel>
 #include <QLineEdit>
@@ -980,6 +982,36 @@ private Q_SLOTS:
         QVERIFY2(keys.size() >= 6, "no access keys found");
         QVERIFY2(clashes.isEmpty(), qPrintable(clashes.join(u"; "_s)));
         dialog_->close();
+    }
+
+    // A chosen folder that takes a moment (a disk spinning up) opens by itself when it answers, unless the tab went elsewhere meanwhile.
+    void aSlowChosenFolderOpensWhenItAnswers() {
+        ExplorerLibraries::State next;
+        next.libraries[ExplorerLibraries::Documents].path = xdg("fx/Outra");
+        ExplorerLibraries::instance()->apply(next);
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        const auto restore = qScopeGuard([] { explorerSetProbeDelayForTests(0); });
+        explorerSetProbeDelayForTests(700);
+        QElapsedTimer clock;
+        clock.start();
+        clickNav(w, u"Documentos"_s);
+        QTest::qWait(50);
+        QVERIFY2(clock.elapsed() < 600, "the click waited for the folder");
+        QCOMPARE(pathOf(w), xdg("fx"));
+        QTRY_COMPARE_WITH_TIMEOUT(pathOf(w), xdg("fx/Outra"), 4000);
+        // gone elsewhere before the answer: stays there
+        w->chdir(Fm::FilePath::fromLocalPath(QFile::encodeName(xdg("fx")).constData()));
+        QTRY_COMPARE(pathOf(w), xdg("fx"));
+        clickNav(w, u"Documentos"_s);
+        QTest::qWait(50);
+        w->chdir(Fm::FilePath::fromLocalPath(QFile::encodeName(xdg("Downloads")).constData()));
+        QTest::qWait(1200);
+        QCOMPARE(pathOf(w), xdg("Downloads"));
+        // a new tab shows This PC meanwhile and then the folder
+        w->addTab(Fm::FilePath::fromLocalPath(QFile::encodeName(xdg("fx/Outra")).constData()));
+        QCOMPARE(pathOf(w), u"computer:///"_s);
+        QTRY_COMPARE_WITH_TIMEOUT(pathOf(w), xdg("fx/Outra"), 4000);
     }
 
     void capturesAndTextFit() {

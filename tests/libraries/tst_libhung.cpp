@@ -22,6 +22,7 @@
 #include <libfm-qt6/core/folderconfig.h>
 
 #include <QContextMenuEvent>
+#include <QDialog>
 #include <QDropEvent>
 #include <QMimeData>
 #include <QMenu>
@@ -267,7 +268,9 @@ int runChild(int argc, char** argv) {
         rect.setTop(rect.bottom() + 1 - 32);
         QTest::mouseClick(nav->viewport(), Qt::LeftButton, {}, rect.center());
     }
-    QTest::qWait(1500);
+    QTest::qWait(3500);   // the click was not waited for; a moment later the window says the folder does not answer
+    if(!w->findChild<QDialog*>(u"explorerNotAnswering"_s)) return 14;
+    for(QDialog* box : w->findChildren<QDialog*>(u"explorerNotAnswering"_s)) box->close();
 
     step("Up from This PC");
     w->chdir(Fm::FilePath::fromUri("computer:///"));
