@@ -6,6 +6,7 @@
 // the icons, the file a drop creates. Private HOME/XDG.
 //   LIBRARIES_SHOTS=<dir>  writes the page (light/dark, pt and en), the confirmation box and a window with a custom icon.
 #include "application.h"
+#include "explorercomputerpage.h"
 #include "explorerfiledialog.h"
 #include "explorerhomepage.h"
 #include "explorermessagebox.h"
@@ -65,6 +66,26 @@ int redPixels(const QImage& image) {
         }
     return n;
 }
+
+// This PC with one mounted disk whose root is `root`
+class OneDisk : public ExplorerComputerSource {
+public:
+    OneDisk(const QString& root, QObject* parent) : ExplorerComputerSource(parent), root_(root) {}
+    QList<ExplorerDriveEntry> entries() const override {
+        ExplorerDriveEntry e;
+        e.id = e.name = u"Disco"_s;
+        e.mounted = true;
+        e.uri = QUrl::fromLocalFile(root_).toString();
+        e.total = 1LL << 30;
+        e.free = 1LL << 29;
+        return {e};
+    }
+    void refresh() override { Q_EMIT changed(); }
+    void open(const QString&, std::function<void(const QString&, const QString&)> done) override { done(QString(), QString()); }
+    void eject(const QString&) override {}
+private:
+    QString root_;
+};
 
 }  // namespace
 
@@ -637,6 +658,63 @@ private Q_SLOTS:
         QTRY_VERIFY(navRow(w, u"Vídeos"_s).isValid());
         clickNav(w, u"Vídeos"_s);
         QTRY_COMPARE(pathOf(w), relocated ? xdg("fx/Musicas2") : xdg("Videos"));
+    }
+
+    // A library moved to the root of a disk: This PC keeps its own tab and tiles, the folder gets the library's picture, and unpinning the
+    // library from the pane switches the library off without hiding the disk.
+    void thisPcKeepsItsOwnFaceWhenALibraryIsTheDisk() {
+        const QString disk = xdg("fx/Baixados");
+        explorerSetComputerSourceFactory([disk](QObject* parent) { return new OneDisk(disk, parent); });
+        const auto restore = qScopeGuard([] { explorerSetComputerSourceFactory({}); });
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        const Fm::FilePath computer = Fm::FilePath::fromUri("computer:///");
+        w->chdir(computer);
+        QTRY_VERIFY(w->currentPage()->isComputerPage());
+        ExplorerComputerPage* page = w->currentPage()->computerPage();
+        QTRY_VERIFY(page->isVisible() && page->itemCount() == 1);
+        const auto tabIcon = [&] { return tabBar(w)->tabIcon(tabBar(w)->currentIndex()).pixmap(16, 16).toImage(); };
+        const auto tile = [&] { return page->viewport()->grab(page->tileRect(u"Disco"_s)).toImage(); };
+        const QString title = tabText(w);
+        const QImage face = tabIcon(), art = tile();
+
+        ExplorerLibraries::State next;
+        next.libraries[ExplorerLibraries::Downloads].path = disk;
+        put(xdg("fx/red.svg"), svgOf("#ff0000"));
+        QString error;
+        QVERIFY2(ExplorerLibraries::readIcon(xdg("fx/red.svg"), next.libraries[ExplorerLibraries::Downloads], &error), qPrintable(error));
+        ExplorerLibraries::instance()->apply(next);
+        QTRY_VERIFY(redPixels(navIcon(w, u"Downloads"_s)) > 100);
+        QCOMPARE(tabText(w), title);
+        QCOMPARE(tabIcon(), face);
+        QCOMPARE(tile(), art);
+
+        page->openEntry(u"Disco"_s);
+        QTRY_COMPARE(pathOf(w), disk);
+        QTRY_VERIFY(redPixels(tabIcon()) > 100);
+        w->chdir(computer);
+        QTRY_VERIFY(w->currentPage()->isComputerPage());
+        QTRY_COMPARE(tabIcon(), face);
+        QCOMPARE(tabText(w), title);
+
+        const QModelIndex i = navRow(w, u"Downloads"_s);
+        QVERIFY(i.isValid());
+        const QPoint pos = navContent(w, i).center();
+        QContextMenuEvent ev(QContextMenuEvent::Mouse, pos, nav(w)->viewport()->mapToGlobal(pos));
+        QApplication::sendEvent(nav(w)->viewport(), &ev);
+        QTest::qWait(100);
+        QAction* unpin = nullptr;
+        for(QWidget* t : QApplication::topLevelWidgets())
+            if(auto* m = qobject_cast<QMenu*>(t); m && m->isVisible()) {
+                for(QAction* a : m->actions()) { QString s = a->text(); s.remove(u'&'); if(s.startsWith(u"Desafixar do Acesso rápido"_s)) unpin = a; }
+                QVERIFY(unpin);
+                unpin->trigger();
+                m->close();
+            }
+        QVERIFY(unpin);
+        QTRY_VERIFY(!navRow(w, u"Downloads"_s).isValid());
+        QVERIFY2(app()->settings().getHiddenPlaces().isEmpty(), "unpinning the library hid the disk as a place too");
+        QCOMPARE(page->itemCount(), 1);
     }
 
     void theStoreIsAtomicAndToleratesAnyFile() {
