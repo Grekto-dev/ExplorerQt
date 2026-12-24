@@ -517,11 +517,14 @@ private Q_SLOTS:
         release(gapLeftOfData());
         // after a drag: Esc in the editor cancels the name only
         dragOverDataAndOff();
+        QTest::keyClick(page, Qt::Key_F2);                    // two are selected: nothing to rename
+        QVERIFY(!page->renameEditor());
+        page->setCurrentId(QStringLiteral("data"));
         QTest::keyClick(page, Qt::Key_F2);
         QVERIFY(page->renameEditor());
         QTest::keyClick(page->renameEditor(), Qt::Key_Escape);
         QVERIFY(!page->renameEditor());
-        QCOMPARE(page->selectedIds(), S({"data", "off"}));
+        QCOMPARE(page->selectedIds(), S({"data"}));
         QTest::qWait(100);
         QCOMPARE(udisks_.calls, QStringList());
     }
@@ -560,6 +563,48 @@ private Q_SLOTS:
         seen.clear();
         QTest::keyClick(page, Qt::Key_Menu);
         QCOMPARE(seen, several);
+    }
+
+    // A click on empty ground leaves the focus rectangle on the last tile but selects nothing: no key may act on that tile.
+    void keysDoNotActOnADriveThatOnlyHasTheFocusRectangle() {
+        QSignalSpy opened(page, &ExplorerComputerPage::openRequested);
+        QStringList menus;
+        page->setMenuExecutor([&](QMenu* m, const QPoint&) { menus = texts(m); m->deleteLater(); });
+        QApplication::clipboard()->clear();
+        select({QStringLiteral("data")});
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::NoModifier, blank());
+        QCOMPARE(page->selectedCount(), 0);
+        QCOMPARE(page->currentId(), QStringLiteral("data"));
+        QTest::keyClick(page, Qt::Key_F2);
+        QVERIFY2(!page->renameEditor(), "F2 renames a drive that is not selected");
+        QTest::keyClick(page, Qt::Key_Return);
+        QVERIFY2(opened.isEmpty() && source->opened.isEmpty(), "Enter opens a drive that is not selected");
+        QTest::keyClick(page, Qt::Key_Return, Qt::AltModifier);
+        QVERIFY2(properties_.isEmpty(), "Alt+Enter shows the properties of a drive that is not selected");
+        QTest::keyClick(page, Qt::Key_C, Qt::ControlModifier);
+        QVERIFY2(!QApplication::clipboard()->mimeData() || !QApplication::clipboard()->mimeData()->hasUrls(), "Ctrl+C copies an unselected drive");
+        for(const bool shiftF10 : {false, true}) {
+            menus.clear();
+            QTest::keyClick(page, shiftF10 ? Qt::Key_F10 : Qt::Key_Menu, shiftF10 ? Qt::ShiftModifier : Qt::NoModifier);
+            QVERIFY2(!menus.isEmpty() && !menus.contains(QStringLiteral("Abrir")), "the Menu key shows the menu of an unselected drive");
+        }
+        QCOMPARE(page->selectedCount(), 0);
+    }
+
+    // F2 needs exactly one selected drive, the one with the focus.
+    void f2NeedsExactlyTheSelectedDrive() {
+        select({QStringLiteral("off"), QStringLiteral("data")});
+        QCOMPARE(page->selectedCount(), 2);
+        QTest::keyClick(page, Qt::Key_F2);
+        QVERIFY2(!page->renameEditor(), "F2 renames one of several selected drives");
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::ControlModifier, tile("data").center());   // deselected, keeps the focus
+        QCOMPARE(page->selectedIds(), S({"off"}));
+        QCOMPARE(page->currentId(), QStringLiteral("data"));
+        QTest::keyClick(page, Qt::Key_F2);
+        QVERIFY2(!page->renameEditor(), "F2 renames the focused drive while another one is selected");
+        QSignalSpy opened(page, &ExplorerComputerPage::openRequested);
+        QTest::keyClick(page, Qt::Key_Return);
+        QVERIFY(opened.isEmpty() && source->opened.isEmpty());
     }
 
     void theSystemDiskAndFstabVolumesCannotBeRenamed() {

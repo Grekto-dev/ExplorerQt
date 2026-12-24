@@ -866,6 +866,16 @@ void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
     }
     const auto mods = event->modifiers();
     const bool shift = mods & Qt::ShiftModifier;
+    // What a key acts on: the tile with the focus, only while it is selected (a click on empty ground leaves the focus rectangle on the
+    // last tile and selects nothing: F2 there renamed a disk nobody had chosen)
+    const QString target = selection_.contains(currentId_) ? currentId_ : QString();
+    const auto showMenuByKey = [this, &target] {
+        const QString id = !target.isEmpty() ? target : selectedIds().value(0);   // nothing selected: the menu of the background
+        const int i = id.isEmpty() ? -1 : indexOfId(entries_, visible_, id);
+        const int at = i >= 0 ? i : indexOfId(entries_, visible_, currentId_);
+        const QRect r = at >= 0 ? toViewport(items_.at(at).rect) : QRect(0, 0, 1, 1);
+        showMenuFor(i, viewport()->mapToGlobal(QPoint(r.x() + 12, r.y() + 12)));
+    };
     const Qt::KeyboardModifiers selMods = mods & (Qt::ShiftModifier | Qt::ControlModifier);
     const auto move = [&](int dx, int dy) {
         const QString before = currentId_;
@@ -889,19 +899,20 @@ void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
         return;
     }
     case Qt::Key_Return: case Qt::Key_Enter: {
+        if(target.isEmpty()) return;
         if(event->modifiers() & Qt::AltModifier) {   // Alt+Enter: Properties
             // like the menu: a selection of several items has no Properties
-            if(!currentId_.isEmpty() && menuTargets(currentId_).size() == 1) propertiesOf(currentId_);
+            if(menuTargets(target).size() == 1) propertiesOf(target);
             return;
         }
-        if(!currentId_.isEmpty()) openEntry(currentId_, (mods & Qt::ControlModifier) ? OpenTarget::NewTab : OpenTarget::Here);
+        openEntry(target, (mods & Qt::ControlModifier) ? OpenTarget::NewTab : OpenTarget::Here);
         return;
     }
     case Qt::Key_Space:
         if((mods & Qt::ControlModifier) && !currentId_.isEmpty()) { select(indexOfId(entries_, visible_, currentId_), Qt::ControlModifier); return; }
         break;
     case Qt::Key_F2:
-        if(!currentId_.isEmpty()) startRename(currentId_);
+        if(!target.isEmpty() && selection_.size() == 1) startRename(target);
         return;
     case Qt::Key_C:
         if(mods & Qt::ControlModifier) {
@@ -918,19 +929,11 @@ void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
     case Qt::Key_Escape:
         clearSelection();
         return;
-    case Qt::Key_Menu: {
-        const int i = indexOfId(entries_, visible_, currentId_);
-        const QRect r = i >= 0 ? toViewport(items_.at(i).rect) : QRect(0, 0, 1, 1);
-        showMenuFor(i, viewport()->mapToGlobal(QPoint(r.x() + 12, r.y() + 12)));
+    case Qt::Key_Menu:
+        showMenuByKey();
         return;
-    }
     case Qt::Key_F10:
-        if(shift) {
-            const int i = indexOfId(entries_, visible_, currentId_);
-            const QRect r = i >= 0 ? toViewport(items_.at(i).rect) : QRect(0, 0, 1, 1);
-            showMenuFor(i, viewport()->mapToGlobal(QPoint(r.x() + 12, r.y() + 12)));
-            return;
-        }
+        if(shift) { showMenuByKey(); return; }
         break;
     default: break;
     }

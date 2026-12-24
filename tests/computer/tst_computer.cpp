@@ -425,6 +425,9 @@ private Q_SLOTS:
         QCOMPARE(page->selectedIds().size(), 3);
         QTest::keyClick(page, Qt::Key_Escape);
         QVERIFY(page->selectedIds().isEmpty());
+        QTest::keyClick(page, Qt::Key_Return);                                  // nothing is selected: Enter opens nothing
+        QCOMPARE(opened.size(), 0);
+        QTest::keyClick(page, Qt::Key_Home);
         QTest::keyClick(page, Qt::Key_Return);                                  // Enter opens the current tile
         QCOMPARE(opened.size(), 1);
         QCOMPARE(opened.at(0).at(0).toString(), QStringLiteral("file:///tmp/p8c/c"));
