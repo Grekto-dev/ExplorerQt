@@ -155,6 +155,12 @@ void relabelFolderMenu(Fm::FolderMenu* menu);
 void customizeModernFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts);
 void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, const Fm::FilePath& folder);
 
+// Rows of the menus the application builds itself (the drive menus of This PC) in the look of the Windows 11 list: the "Mostrar mais
+// opções" row (also Shift+F10; `open` gets the point the menu was opened at) and the style with the shortcut column (the rows carry their
+// text in the "explorerShortcut" property).
+QAction* addShowMoreRow(QMenu* menu, std::function<void(const QPoint& globalPos)> open);
+void useModernListStyle(QMenu* menu);
+
 // The menus of the This Computer page (a drive row, or the empty area); the standard actions are found by their object names.
 void customizeComputerMenu(QMenu* menu, const QString& driveName, const QString& driveUri, bool drive);
 

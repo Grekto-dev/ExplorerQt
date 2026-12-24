@@ -192,7 +192,7 @@ const char* omissionReason(Cmd cmd, const Context& c) {
     case C::RestoreVersions: return "Windows VSS/file history";
     case C::IncludeLibrary: return "Windows libraries";
     case C::PinToStart: return "Windows Start menu";
-    case C::Format: return "formatting is destructive and needs privileges; no safe, portable command";
+    case C::Format: return c.canFormat ? nullptr : "no disk tool installed, or the volume belongs to the system (root, boot, fstab)";
     case C::Manage: return "Windows management console";
     case C::MapDrive: return "drive letters do not exist on Linux";
     case C::DisconnectDrive: return "drive letters do not exist on Linux (a mounted share has \"Desconectar-se\", Disconnect)";
@@ -208,7 +208,7 @@ const char* omissionReason(Cmd cmd, const Context& c) {
     case C::Cut: return c.native && c.kind == Kind::TreeFolder ? nullptr : "moving the personal/system folder from the sidebar is not offered";
     case C::Delete: return c.native && c.kind == Kind::TreeFolder ? nullptr
                           : (c.kind == Kind::UserFolder ? "the personal folder is protected" : "system object (This PC, Network, drive, library): not deleted from here");
-    case C::Rename: return c.native && c.kind == Kind::TreeFolder ? nullptr
+    case C::Rename: return (c.native && c.kind == Kind::TreeFolder) || (c.kind == Kind::LocalDrive && c.volumeLabel) ? nullptr
                           : (isSystemNode(c.kind) ? "name of a system object (computer, drive, Recycle Bin, Network): not renamed from here" : "a pinned folder is not renamed from the sidebar");
     case C::New: return c.native ? nullptr : "New > Folder only applies to local folders";
     case C::Properties: return c.native && c.kind != Kind::UserFolder ? nullptr
@@ -240,6 +240,7 @@ Entry entryFor(Cmd cmd, const Context& c) {
     e.text = windowsText(cmd, c);
     switch(cmd) {
     case C::Expand: e.enabled = c.hasChildren; e.bold = c.hasChildren; break;
+    case C::Rename: if(c.kind == Kind::LocalDrive) e.enabled = c.canRename; break;
     case C::EmptyTrash: e.enabled = !c.trashEmpty; break;
     case C::SendTo: case C::New: e.submenu = true; break;
     case C::ExpandAll: e.checkable = true; e.checked = c.expandAllChecked; break;

@@ -38,7 +38,7 @@ const QList<BuiltinInfo>& catalog() {
         add("openNewWindow", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Abrir em nova janela"), I, kFolder | kDrive);
         add("pin", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Fixar no Acesso rápido"), I, kFolder | kDrive);
         add("editor", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Editar no editor de texto"), I, kFile);
-        add("terminal", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Abrir no Terminal"), I, kFolder);
+        add("terminal", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Abrir no Terminal"), I, kFolder | kDrive);
         add("openWith", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Abrir com"), I, kFile | kFolder);
         add("extractTo", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Extrair Tudo…"), I, kFile);
         add("extractHere", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Extrair aqui"), I, kFile);
@@ -47,13 +47,13 @@ const QList<BuiltinInfo>& catalog() {
         add("sendTo", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Enviar para"), I, kFile | kFolder);
         add("create", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Novo"), I, kFolder);
         add("cut", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Recortar"), I, kFile | kFolder);
-        add("copy", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Copiar"), I, kFile | kFolder);
+        add("copy", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Copiar"), I, kFile | kFolder | kDrive);
         add("paste", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Colar"), I, kFolder);
         add("eject", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Ejetar"), I, kDrive);
         add("unTrash", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Restaurar"), I, kFile | kFolder);
-        add("shortcut", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Criar atalho"), I, kFile | kFolder);
+        add("shortcut", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Criar atalho"), I, kFile | kFolder | kDrive);
         add("delete", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Excluir"), I, kFile | kFolder);
-        add("rename", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Renomear"), I, kFile | kFolder);
+        add("rename", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Renomear"), I, kFile | kFolder | kDrive);
         add("properties", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Propriedades"), I, kFile | kFolder | kDrive);
         add("view", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Exibir"), B, kBackground);
         add("sort", QT_TRANSLATE_NOOP("PCManFM::ExplorerMenuEditor", "Classificar por"), B, kBackground);
