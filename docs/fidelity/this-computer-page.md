@@ -117,6 +117,10 @@ pixel is enough), in all eight modes, grouped or not; items of a collapsed group
 views (`explorerPaintRubberBand`, the same in light and dark: fill `(0,102,204)` at alpha 85, 1 px `(0,120,212)`).
 
 * Plain drag replaces the selection; Ctrl toggles against the selection of before the press; Shift adds to it (Ctrl wins when both are held).
+* A plain or Shift drag leaves the focus on one of the selected items (F2, Enter and the Menu key act on the selection, not on a drive
+  left outside it).
+* With the rename editor open, a press outside it confirms the name and then behaves as usual (a drag draws the rectangle); Esc goes to
+  whichever is active, the editor or the drag.
 * Esc cancels and restores the previous selection (the window's Esc shortcut does not get it while dragging); other keys wait.
 * A drag starts on an item only in Details, on a column other than Name (as in the file views). A press on an item elsewhere, on a group header
   or on the column header draws nothing.

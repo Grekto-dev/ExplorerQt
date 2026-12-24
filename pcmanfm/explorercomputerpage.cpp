@@ -857,6 +857,8 @@ void ExplorerComputerPage::moveCurrent(int dx, int dy) {
 }
 
 void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
+    // keys the rename editor does not use bubble up to here: they must not move the selection or restart the editor
+    if(editor_ && editor_->hasFocus()) { event->accept(); return; }
     if(band_.active) {   // during a marquee drag only Esc means something
         if(event->key() == Qt::Key_Escape) cancelBand();
         event->accept();
@@ -991,6 +993,14 @@ void ExplorerComputerPage::updateBandSelection() {
         if(!on) continue;
         selected.insert(id);
         if(inBand && it.rect.contains(pointer)) currentId_ = anchorId_ = id;   // focus follows the pointer, as in the file views
+    }
+    // The pointer may never have entered a tile: F2 / Menu / Enter must not act on a drive the drag left out. (Ctrl keeps the focus on
+    // a tile it has just deselected, as measured.)
+    if(!(band_.mods & Qt::ControlModifier) && !selected.isEmpty() && !selected.contains(currentId_)) {
+        for(const Item& it : std::as_const(items_)) {
+            const QString id = entries_.at(it.entry).id;
+            if(selected.contains(id)) { currentId_ = anchorId_ = id; break; }
+        }
     }
     viewport()->update();
     if(selected != selection_) {

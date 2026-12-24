@@ -26,6 +26,7 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTimer>
 #include <QToolButton>
 #include <QUrl>
 #include <QWidgetAction>
@@ -185,6 +186,23 @@ class VolumeMenuTest : public QObject {
             QTest::mouseClick(page->viewport(), Qt::LeftButton, i ? Qt::ControlModifier : Qt::NoModifier, page->tileRect(ids.at(i)).center());
     }
     static bool haveBus() { return QDBusConnection::sessionBus().isConnected(); }
+
+    // real mouse events through the window system path (the click gives the focus, as in the application)
+    QPoint inWindow(const QPoint& vp) const { return page->viewport()->mapTo(page->window(), vp); }
+    void press(const QPoint& vp, Qt::MouseButton b = Qt::LeftButton) { QTest::mousePress(page->windowHandle(), b, Qt::NoModifier, inWindow(vp)); }
+    void moveTo(const QPoint& vp) { QTest::mouseMove(page->windowHandle(), inWindow(vp)); }
+    void release(const QPoint& vp, Qt::MouseButton b = Qt::LeftButton) { QTest::mouseRelease(page->windowHandle(), b, Qt::NoModifier, inWindow(vp)); }
+    QRect tile(const char* id) const { return page->tileRect(QString::fromLatin1(id)); }
+    // empty background right of the first row (4 tiles per row at this width)
+    QPoint blank() const { return QPoint(page->viewport()->width() - 20, tile("data").center().y()); }
+    // between "tab" and "data": a drag from blank() to here touches "data" and "off" and the pointer never enters a tile
+    QPoint gapLeftOfData() const { return QPoint(tile("data").left() - 2, tile("data").center().y()); }
+    void dragOverDataAndOff() { press(blank()); moveTo(gapLeftOfData()); release(gapLeftOfData()); }
+    void typeNewLabel(const char* id, const QString& label) {
+        QVERIFY(page->startRename(QString::fromLatin1(id)));
+        QTest::keyClicks(page->renameEditor(), label);
+    }
+    QStringList setLabelCalls() const { return udisks_.calls.filter(QStringLiteral("SetLabel")); }
 
 private Q_SLOTS:
     void initTestCase() {
@@ -435,6 +453,113 @@ private Q_SLOTS:
         QTRY_COMPARE(udisks_.calls.size(), 2);
         QTest::qWait(100);
         QCOMPARE(errors.size(), 1);
+    }
+
+    // ---- selection rectangle x menus / rename ------------------------------------------------------------------------------
+    void aDragWithTheRenameEditorOpenCommitsItAndSelects() {
+        if(!haveBus()) QSKIP("no private session bus (run under dbus-run-session)");
+        typeNewLabel("data", QStringLiteral("Fotos"));
+        press(blank());
+        QVERIFY(!page->renameEditor());                      // the press outside confirms the name
+        moveTo(gapLeftOfData());
+        QVERIFY(!page->selectionBandRect().isNull());
+        QCOMPARE(page->selectedIds(), S({"data", "off"}));
+        release(gapLeftOfData());
+        QVERIFY(page->selectionBandRect().isNull());
+        QCOMPARE(page->selectedIds(), S({"data", "off"}));
+        QTRY_COMPARE(setLabelCalls(), QStringList{QStringLiteral("SetLabel /org/freedesktop/UDisks2/block_devices/sdb1 Fotos")});
+        QTRY_COMPARE(source->refreshCalls, 1);
+        QCOMPARE(page->selectedIds(), S({"data", "off"}));   // the rescan after the rename keeps the selection
+    }
+
+    void aClickOutsideTheEditorConfirmsAndLeavesNoRectangle_data() {
+        QTest::addColumn<int>("button");
+        QTest::newRow("left") << int(Qt::LeftButton);
+        QTest::newRow("right") << int(Qt::RightButton);
+    }
+    void aClickOutsideTheEditorConfirmsAndLeavesNoRectangle() {
+        if(!haveBus()) QSKIP("no private session bus (run under dbus-run-session)");
+        QFETCH(int, button);
+        typeNewLabel("data", QStringLiteral("Fotos"));
+        press(blank(), Qt::MouseButton(button));
+        release(blank(), Qt::MouseButton(button));
+        QVERIFY(!page->renameEditor());
+        QTRY_COMPARE(setLabelCalls().size(), 1);
+        moveTo(tile("sys").center());                        // no button held: nothing follows the pointer
+        QVERIFY(page->selectionBandRect().isNull());
+        QVERIFY(page->selectedIds().isEmpty());
+        QVERIFY(!page->findChild<QTimer*>(QStringLiteral("explorerComputerBandTimer"))->isActive());
+    }
+
+    void escapeBelongsToTheEditorOrToTheDragNeverToBoth() {
+        if(!haveBus()) QSKIP("no private session bus (run under dbus-run-session)");
+        // F2 with the button still down on the background: the editor opens and the pending rectangle is dropped
+        press(blank());
+        page->setCurrentId(QStringLiteral("data"));
+        QTest::keyClick(page, Qt::Key_F2);
+        QVERIFY(page->renameEditor());
+        page->setCurrentId(QStringLiteral("data"));          // (re)select: the press had cleared the selection
+        moveTo(gapLeftOfData());
+        QVERIFY(page->selectionBandRect().isNull());
+        QTest::keyClick(page->renameEditor(), Qt::Key_Escape);
+        QVERIFY(!page->renameEditor());
+        QCOMPARE(page->selectedIds(), S({"data"}));
+        release(gapLeftOfData());
+        // during a drag F2 waits and Esc cancels the rectangle
+        select({QStringLiteral("sys")});
+        press(blank());
+        moveTo(gapLeftOfData());
+        QTest::keyClick(page, Qt::Key_F2);
+        QVERIFY(!page->renameEditor());
+        QTest::keyClick(page, Qt::Key_Escape);
+        QVERIFY(page->selectionBandRect().isNull());
+        QCOMPARE(page->selectedIds(), S({"sys"}));           // the selection of before the press
+        release(gapLeftOfData());
+        // after a drag: Esc in the editor cancels the name only
+        dragOverDataAndOff();
+        QTest::keyClick(page, Qt::Key_F2);
+        QVERIFY(page->renameEditor());
+        QTest::keyClick(page->renameEditor(), Qt::Key_Escape);
+        QVERIFY(!page->renameEditor());
+        QCOMPARE(page->selectedIds(), S({"data", "off"}));
+        QTest::qWait(100);
+        QCOMPARE(udisks_.calls, QStringList());
+    }
+
+    void keysTheEditorDoesNotUseStayInTheEditor() {
+        select({QStringLiteral("data")});
+        typeNewLabel("data", QStringLiteral("Fo"));
+        QLineEdit* editor = page->renameEditor();
+        QTest::keyClick(editor, Qt::Key_Down);
+        QTest::keyClick(editor, Qt::Key_F2);
+        QCOMPARE(page->selectedIds(), S({"data"}));
+        QCOMPARE(page->renameEditor(), editor);
+        QCOMPARE(editor->text(), QStringLiteral("Fo"));
+        QTest::keyClick(editor, Qt::Key_Escape);
+    }
+
+    void aSelectionMadeByDragOpensTheMenuOfSeveral() {
+        // "off" is not mounted: no Pin row for this pair
+        const QStringList several = S({"Abrir", "Abrir em nova janela", "-", "Mostrar mais opções"});
+        QStringList seen;
+        page->setMenuExecutor([&](QMenu* m, const QPoint&) { seen = texts(m); m->deleteLater(); });
+        select({QStringLiteral("sys")});                     // the focus is left on a tile the drag does not select
+        dragOverDataAndOff();
+        QCOMPARE(page->selectedIds(), S({"data", "off"}));
+        const QPoint at = tile("off").center();
+        press(at, Qt::RightButton);
+        QContextMenuEvent event(QContextMenuEvent::Mouse, at, page->viewport()->mapToGlobal(at));
+        QApplication::sendEvent(page->viewport(), &event);
+        release(at, Qt::RightButton);
+        QCOMPARE(seen, several);
+        QCOMPARE(page->selectedIds(), S({"data", "off"}));
+        // the keyboard too: the Menu key after a drag is about what was dragged over
+        select({QStringLiteral("sys")});
+        dragOverDataAndOff();
+        QVERIFY(page->selectedIds().contains(page->currentId()));
+        seen.clear();
+        QTest::keyClick(page, Qt::Key_Menu);
+        QCOMPARE(seen, several);
     }
 
     void theSystemDiskAndFstabVolumesCannotBeRenamed() {
