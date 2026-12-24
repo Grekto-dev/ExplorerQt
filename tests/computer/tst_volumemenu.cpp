@@ -6,7 +6,9 @@
 #include "explorerchrome.h"
 #include "explorercomputerpage.h"
 #include "explorercontextmenu.h"
+#include "explorerlibraries.h"
 #include "explorervolumeactions.h"
+#include "launcher.h"
 
 #include <libfm-qt6/core/folder.h>
 
@@ -17,6 +19,7 @@
 #include <QDBusMessage>
 #include <QDBusObjectPath>
 #include <QDBusVirtualObject>
+#include <QDialog>
 #include <QDir>
 #include <QFile>
 #include <QLabel>
@@ -192,6 +195,17 @@ double selectionContrast(QLineEdit* edit) {
         for(int x = block.left() + 1; x < block.right(); ++x) best = qMax(best, contrast(image.pixel(x, y), selection));
     return best;
 }
+
+// the application's launcher, recording which folder it was asked to open
+class RecordingLauncher : public Launcher {
+public:
+    QStringList folders;
+protected:
+    bool openFolder(GAppLaunchContext*, const Fm::FileInfoList& infos, Fm::GErrorPtr&) override {
+        for(const auto& info : infos) folders << QString::fromUtf8(info->path().toString().get());
+        return true;
+    }
+};
 
 }  // namespace
 
@@ -397,6 +411,53 @@ private Q_SLOTS:
         QVERIFY(body.contains("Type=Link\n"));
         QVERIFY(body.contains("URL=file:///tmp/p17m/data\n"));
         QVERIFY(body.contains("Icon=drive-harddisk\n"));
+    }
+
+    // What the double click on the shortcut does: the folder opens, without the "Open / Execute / Cancel" question.
+    void theShortcutOfADiskOpensItDirectly() {
+        QDir(desktop()).removeRecursively();
+        const QString disk = dir_.path() + QStringLiteral("/the-disk");
+        QVERIFY(QDir().mkpath(disk));
+        for(ExplorerDriveEntry& e : source->list) if(e.id == QLatin1String("data")) e.uri = QUrl::fromLocalFile(disk).toString();
+        source->refresh();
+        row(menu("data", true).get(), "explorerComputerShortcut")->trigger();
+        const QString shortcut = desktop() + QStringLiteral("/Dados - Atalho.desktop");
+        QTRY_VERIFY(QFile::exists(shortcut));
+        int asked = 0;
+        QTimer watch;
+        connect(&watch, &QTimer::timeout, this, [this, &asked] {   // libfm's box is modeless: any dialog on screen counts
+            for(QWidget* w : QApplication::topLevelWidgets())
+                if(auto* box = qobject_cast<QDialog*>(w); box && box->isVisible() && box != page->window()) { ++asked; box->reject(); }
+        });
+        watch.start(20);
+        RecordingLauncher launcher;
+        launcher.launchPaths(nullptr, {Fm::FilePath::fromLocalPath(QFile::encodeName(shortcut).constData())});
+        QTRY_VERIFY_WITH_TIMEOUT(!launcher.folders.isEmpty() || asked, 5000);
+        QVERIFY2(asked == 0, "the shortcut of a disk asks whether to open or execute it");
+        QCOMPARE(launcher.folders, QStringList{disk});
+    }
+
+    // The shortcut goes to the Desktop of the libraries (moved in Preferences), never over a file, and no missing folder is invented.
+    void theShortcutGoesToTheDesktopLibrary() {
+        QDir(desktop()).removeRecursively();
+        const QString state = dir_.path() + QStringLiteral("/lib-state"), moved = dir_.path() + QStringLiteral("/moved-desktop");
+        QVERIFY(QDir().mkpath(state) && QDir().mkpath(moved));
+        writeFile(state + QStringLiteral("/libraries.json"), "{\"version\":1,\"libraries\":{\"desktop\":{\"path\":\"" + QFile::encodeName(moved) + "\"}}}");
+        ExplorerLibraries::setDirectoryForTests(state);
+        const auto restore = qScopeGuard([] { ExplorerLibraries::setDirectoryForTests(QString()); });
+        writeFile(moved + QStringLiteral("/Dados - Atalho.desktop"), "mine\n");
+        row(menu("data", true).get(), "explorerComputerShortcut")->trigger();
+        QTRY_VERIFY2(QFile::exists(moved + QStringLiteral("/Dados - Atalho (2).desktop")), "the shortcut did not go to the chosen Desktop");
+        QVERIFY(!QFile::exists(desktop() + QStringLiteral("/Dados - Atalho.desktop")));
+        QFile mine(moved + QStringLiteral("/Dados - Atalho.desktop"));
+        QVERIFY(mine.open(QIODevice::ReadOnly));
+        QCOMPARE(mine.readAll(), QByteArray("mine\n"));
+        // the chosen folder is gone: said, not created
+        QDir(moved).removeRecursively();
+        QSignalSpy errors(page, &ExplorerComputerPage::errorOccurred);
+        row(menu("data", true).get(), "explorerComputerShortcut")->trigger();
+        QTRY_COMPARE(errors.size(), 1);
+        QVERIFY(!QFileInfo::exists(moved));
     }
 
     void formatOpensTheDiskToolOnThatDevice() {

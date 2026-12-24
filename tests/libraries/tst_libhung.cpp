@@ -8,11 +8,11 @@
 //   link    the library is a link in HOME into the dead mount (it never looks remote)
 #include "application.h"
 #include "explorercontextmenu.h"
+#include "explorercomputerpage.h"
 #include "explorerfiledialog.h"
 #include "explorerhomepage.h"
 #include "explorernavmenu.h"
 #include "explorerlibraries.h"
-#include "explorervolumeactions.h"
 #include "mainwindow.h"
 #include "preferencesdialog.h"
 #include "settings.h"
@@ -37,6 +37,7 @@
 #include <csignal>
 #include <cstdio>
 #include <gio/gio.h>
+#include <memory>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -72,6 +73,24 @@ void closePopupsSoon(int ms = 250) {
     });
 }
 
+// This PC with one disk (the host's volumes are never read)
+class OneDisk : public ExplorerComputerSource {
+public:
+    using ExplorerComputerSource::ExplorerComputerSource;
+    QList<ExplorerDriveEntry> entries() const override {
+        ExplorerDriveEntry e;
+        e.id = e.name = u"Disco"_s;
+        e.mounted = true;
+        e.uri = u"file:///"_s;
+        e.total = 1LL << 30;
+        e.free = 1LL << 29;
+        return {e};
+    }
+    void refresh() override { Q_EMIT changed(); }
+    void open(const QString&, std::function<void(const QString&, const QString&)> done) override { done(QString(), QString()); }
+    void eject(const QString&) override {}
+};
+
 int runChild(int argc, char** argv) {
     const QString dead = QString::fromLocal8Bit(argv[2]) + u"/lib"_s;
     const bool viaLink = qstrcmp(argv[3], "link") == 0;
@@ -86,6 +105,7 @@ int runChild(int argc, char** argv) {
         if(::symlink(QFile::encodeName(dead).constData(), QFile::encodeName(base).constData()) != 0) return 3;
     }
 
+    explorerSetComputerSourceFactory([](QObject* parent) { return new OneDisk(parent); });
     PCManFM::Application app(argc, argv);
     app.init();
     app.settings().load(QStringLiteral("libhung"));
@@ -280,9 +300,15 @@ int runChild(int argc, char** argv) {
 
     step("disk shortcut on the Desktop");
     {
-        QString error;
-        ExplorerVolume::createDesktopShortcut(u"Disco"_s, u"file:///"_s, u"drive-harddisk"_s, &error);
-        QTest::qWait(500);
+        w->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTest::qWait(600);
+        auto* page = w->findChild<ExplorerComputerPage*>();
+        if(!page || page->visibleIds().isEmpty()) return 12;
+        std::unique_ptr<QMenu> menu(page->buildContextMenu(page->visibleIds().first(), true));
+        auto* shortcut = menu->findChild<QAction*>(u"explorerComputerShortcut"_s);
+        if(!shortcut) return 13;
+        shortcut->trigger();
+        QTest::qWait(900);
     }
 
     step("DONE");

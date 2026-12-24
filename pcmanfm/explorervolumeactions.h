@@ -46,8 +46,9 @@ bool openFormatTool(const Facts& facts);
 // means the authentication was cancelled.
 void rename(const Facts& facts, const QString& newLabel, QObject* context, std::function<void(bool ok, const QString& error)> done);
 
-// A "Link" desktop entry on the Desktop, "<name> - Atalho.desktop" (" (2)" ... while the name is taken: nothing is overwritten).
-// Returns the path of the new file, empty on failure (with `error`).
+// A "Link" desktop entry on the Desktop of the libraries, "<name> - Atalho.desktop" (" (2)" ... while the name is taken: nothing is overwritten).
+// Returns the path of the new file, empty on failure (with `error`). It looks at and writes into that folder: from the GUI thread only
+// when explorerMayHang() of it is false (thread safe, so a worker can call it).
 QString createDesktopShortcut(const QString& name, const QString& uri, const QString& iconName, QString* error);
 
 #ifdef EXPLORER_TEST_HOOKS

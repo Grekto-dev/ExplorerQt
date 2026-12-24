@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorervolumeactions.h"
+#include "explorerlibraries.h"
 #include "explorerterminal.h"
 
 #include <QCoreApplication>
@@ -217,8 +218,11 @@ void rename(const Facts& facts, const QString& newLabel, QObject* context, std::
 
 QString createDesktopShortcut(const QString& name, const QString& uri, const QString& iconName, QString* error) {
     const auto fail = [error](const QString& why) { if(error) *error = why; return QString(); };
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
-    if(dir.isEmpty() || !QDir().mkpath(dir)) return fail(tr("A Área de Trabalho não está disponível."));
+    // the Desktop of the libraries (it can be moved in Preferences). Only the system's own folder is made when it is missing: a folder
+    // the user chose that is not there is reported, not invented.
+    const QString dir = ExplorerLibraries::path(ExplorerLibraries::Desktop);
+    if(dir.isEmpty() || !(ExplorerLibraries::isCustomPath(ExplorerLibraries::Desktop) ? QFileInfo(dir).isDir() : QDir().mkpath(dir)))
+        return fail(tr("A Área de Trabalho não está disponível."));
     QString base = name;
     base.replace(QLatin1Char('/'), QLatin1Char('_'));
     base.replace(QLatin1Char('\n'), QLatin1Char(' '));

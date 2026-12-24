@@ -5,9 +5,11 @@
 #include "explorercomputerpage.h"
 
 #include "exploreranimation.h"
+#include "explorerbounded.h"
 #include "explorerchrome.h"
 #include "explorercleanicon.h"
 #include "explorercontextmenu.h"
+#include "explorerlibraries.h"
 #include "explorernavmenu.h"
 #include "explorersafetext.h"
 #include "explorervolumeactions.h"
@@ -18,6 +20,7 @@
 #include <libfm-qt6/utilities.h>
 
 #include <QActionGroup>
+#include <QApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QFormLayout>
@@ -365,16 +368,32 @@ void ExplorerComputerPage::copyDrives(const QStringList& uris) {
 }
 
 void ExplorerComputerPage::createShortcuts(const QStringList& ids) {
-    QStringList failed;
+    struct Want { QString name, uri, icon; };
+    QList<Want> wanted;
     for(const QString& id : ids) {
         const int i = indexOfEntry(id);
-        if(i < 0) continue;
-        const ExplorerDriveEntry e = entries_.at(i);
-        QString error;
-        if(ExplorerVolume::createDesktopShortcut(e.name, e.uri, iconNameOf(e), &error).isEmpty())
-            failed << explorerSafeText(e.name) + QStringLiteral(": ") + error;
+        if(i >= 0) wanted.append({entries_.at(i).name, entries_.at(i).uri, iconNameOf(entries_.at(i))});
     }
-    if(!failed.isEmpty()) Q_EMIT errorOccurred(tr("Não foi possível criar o atalho.") + QLatin1Char('\n') + failed.join(QLatin1Char('\n')));
+    const auto make = [wanted] {   // one line per failure
+        QStringList failed;
+        for(const Want& w : wanted) {
+            QString error;
+            if(ExplorerVolume::createDesktopShortcut(w.name, w.uri, w.icon, &error).isEmpty())
+                failed << explorerSafeText(w.name) + QStringLiteral(": ") + error;
+        }
+        return failed;
+    };
+    const auto report = [](const QPointer<ExplorerComputerPage>& page, const QStringList& failed) {
+        if(!failed.isEmpty() && page) Q_EMIT page->errorOccurred(tr("Não foi possível criar o atalho.") + QLatin1Char('\n') + failed.join(QLatin1Char('\n')));
+    };
+    const QPointer<ExplorerComputerPage> page(this);
+    // a Desktop the user moved may be on a mount that does not answer: everything that touches it runs off the GUI thread
+    if(explorerMayHang(ExplorerLibraries::path(ExplorerLibraries::Desktop)) && explorerRunDetached([make, report, page] {
+           const QStringList failed = make();
+           if(!failed.isEmpty()) QMetaObject::invokeMethod(qApp, [report, page, failed] { report(page, failed); }, Qt::QueuedConnection);
+       }))
+        return;
+    report(page, make());
 }
 
 void ExplorerComputerPage::formatEntry(const QString& id) {
