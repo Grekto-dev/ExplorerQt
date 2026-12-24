@@ -331,6 +331,7 @@ void saveBookmarksNow() {
 }
 void addBookmark(const Fm::FilePath& path) {
     if(!path || bookmarked(path)) return;
+    if(path.isNative() && ExplorerLibraries::isMovedHere(QString::fromUtf8(path.localPath().get()))) return;   // the library's row is it
     Fm::Bookmarks::globalInstance()->insert(path, QString::fromUtf8(path.baseName().get()).replace(QLatin1Char('\n'), QLatin1Char(' ')), -1);
     saveBookmarksNow();
 }
@@ -690,7 +691,7 @@ private:
         else c.kind = Kind::TreeFolder;
         // Quick access: local folders only (virtual places and unmounted volumes do not pin)
         c.pinnable = c.native && c.kind != Kind::Trash && c.kind != Kind::Network && c.kind != Kind::Computer;
-        c.pinned = c.pinnable && (node.data(kPinnedKey).toBool() || bookmarked(path));
+        c.pinned = c.pinnable && (node.data(kPinnedKey).toBool() || bookmarked(path) || ExplorerLibraries::isMovedHere(local));
         if(c.kind == Kind::Home) {
             const Fm::FilePath cur = pane() ? pane()->currentPath() : Fm::FilePath();
             c.currentFolderPinnable = cur && cur.isNative();
@@ -838,6 +839,8 @@ private:
         QPointer<Fm::PlacesView> view = places_;
         Fm::PlacesProxyModel* pm = proxy();
         if(bookmarked(path)) removeBookmarks(path);
+        // a drive (or a tree folder) a moved library points at: unpinning it is unpinning the library, not hiding the place
+        if(library < 0 && ExplorerLibraries::unpinMovedHere(localPathOf(path))) return;
         if(library >= 0) {
             // A library that was moved or set in Preferences is switched off as a library (its folder may be another place's too, the
             // personal folder for one); an untouched one is hidden as before.

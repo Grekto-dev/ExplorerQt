@@ -1245,15 +1245,16 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     QAction* pin = nullptr;
     if(!dirs.empty() && !trash && (allDirs || mixed)) {
         const Fm::FilePath first = dirs.front()->path();
-        const bool pinned = pinnedIn(*Fm::Bookmarks::globalInstance(), first);
+        const bool pinned = pinnedIn(*Fm::Bookmarks::globalInstance(), first) || ExplorerLibraries::isMovedHere(nativePath(first));
         pin = makeAction(menu, pinned && dirs.size() == 1 ? QObject::tr("De&safixar do Acesso rápido") : QObject::tr("&Fixar no Acesso rápido"), [dirs] {
             auto bookmarks = Fm::Bookmarks::globalInstance();
             for(const auto& f : dirs) {
                 const auto& path = f->path();
                 std::vector<std::shared_ptr<const Fm::BookmarkItem>> existing;   // every duplicate goes, not just the last one
                 for(const auto& item : bookmarks->items()) if(item->path() == path) existing.push_back(item);
+                const bool library = ExplorerLibraries::unpinMovedHere(nativePath(path));
                 if(!existing.empty()) for(const auto& item : existing) bookmarks->remove(item);
-                else bookmarks->insert(path, QString::fromUtf8(path.baseName().get()).replace(QLatin1Char('\n'), QLatin1Char(' ')), -1);
+                else if(!library && !ExplorerLibraries::showMovedHere(nativePath(path))) bookmarks->insert(path, QString::fromUtf8(path.baseName().get()).replace(QLatin1Char('\n'), QLatin1Char(' ')), -1);
             }
             // libfm-qt writes the file from a 0 ms timer and reloads it from a GFileMonitor callback: a file event of an earlier write
             // that arrives between this edit and its deferred save reloads the stale file and silently undoes the edit (proved by logging

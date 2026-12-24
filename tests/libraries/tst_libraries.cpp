@@ -8,6 +8,7 @@
 #include "application.h"
 #include "explorercomputerpage.h"
 #include "explorerfiledialog.h"
+#include "explorerhomesource.h"
 #include "explorerhomepage.h"
 #include "explorermessagebox.h"
 #include "mainwindow.h"
@@ -18,6 +19,7 @@
 #include "textfit.h"
 #include "explorerlibraries.h"
 
+#include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/sidepane.h>
 
@@ -38,6 +40,7 @@
 #include <QTreeView>
 #include <QTreeWidget>
 #include <QtTest>
+#include <memory>
 
 using namespace PCManFM;
 using namespace Qt::StringLiterals;
@@ -715,6 +718,69 @@ private Q_SLOTS:
         QTRY_VERIFY(!navRow(w, u"Downloads"_s).isValid());
         QVERIFY2(app()->settings().getHiddenPlaces().isEmpty(), "unpinning the library hid the disk as a place too");
         QCOMPARE(page->itemCount(), 1);
+    }
+
+    // A library moved to the root of a disk is that disk's row in Quick access already: "Pin to Quick access" never adds a second one.
+    void pinningTheDiskOfALibraryAddsNoSecondRow() {
+        const QString disk = xdg("fx/Baixados");
+        explorerSetComputerSourceFactory([disk](QObject* parent) { return new OneDisk(disk, parent); });
+        const auto restore = qScopeGuard([] { explorerSetComputerSourceFactory({}); });
+        ExplorerLibraries::State next;
+        next.libraries[ExplorerLibraries::Downloads].path = disk;
+        ExplorerLibraries::instance()->apply(next);
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        w->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTRY_VERIFY(w->currentPage()->isComputerPage());
+        ExplorerComputerPage* page = w->currentPage()->computerPage();
+        QTRY_VERIFY(page->itemCount() == 1);
+        const auto bookmarksOfDisk = [&disk] {
+            int n = 0;
+            for(const auto& item : Fm::Bookmarks::globalInstance()->items())
+                if(QString::fromUtf8(item->path().toString().get()) == disk) ++n;
+            return n;
+        };
+        const auto pinRow = [page] {
+            std::unique_ptr<QMenu> menu(page->buildContextMenu(u"Disco"_s, true));
+            QAction* a = menu->findChild<QAction*>(u"explorerComputerPin"_s);
+            const QString text = a ? a->text().remove(u'&') : QString();
+            return std::make_pair(std::move(menu), text);
+        };
+        {
+            const auto [menu, text] = pinRow();
+            QCOMPARE(text, u"Desafixar do Acesso rápido"_s);   // it is in Quick access: the library's row
+        }
+        // the other ways of pinning a folder add nothing either
+        w->chdir(Fm::FilePath::fromLocalPath(QFile::encodeName(disk).constData()));
+        QTRY_COMPARE(pathOf(w), disk);
+        auto* add = w->findChild<QAction*>(u"actionAddToBookmarks"_s);
+        QVERIFY(add);
+        add->trigger();
+        std::unique_ptr<ExplorerHomeSource> home(explorerCreateHomeSource(nullptr));
+        QVERIFY(home->isPinned(QUrl::fromLocalFile(disk).toString()));
+        home->setPinned(QUrl::fromLocalFile(disk).toString(), true);
+        QTest::qWait(100);
+        QCOMPARE(bookmarksOfDisk(), 0);
+        // unpinning it there switches the library off, once, without hiding the disk as a place
+        w->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTRY_VERIFY(w->currentPage()->isComputerPage());
+        page = w->currentPage()->computerPage();
+        QTRY_VERIFY(page->itemCount() == 1);
+        {
+            std::unique_ptr<QMenu> menu(page->buildContextMenu(u"Disco"_s, true));
+            menu->findChild<QAction*>(u"explorerComputerPin"_s)->trigger();
+        }
+        QTRY_VERIFY(!navRow(w, u"Downloads"_s).isValid());
+        QVERIFY(app()->settings().getHiddenPlaces().isEmpty());
+        // and pinning again brings the library back, not a bookmark
+        {
+            std::unique_ptr<QMenu> menu(page->buildContextMenu(u"Disco"_s, true));
+            QAction* a = menu->findChild<QAction*>(u"explorerComputerPin"_s);
+            QCOMPARE(a->text().remove(u'&'), u"Fixar no Acesso rápido"_s);
+            a->trigger();
+        }
+        QTRY_VERIFY(navRow(w, u"Downloads"_s).isValid());
+        QCOMPARE(bookmarksOfDisk(), 0);
     }
 
     void theStoreIsAtomicAndToleratesAnyFile() {

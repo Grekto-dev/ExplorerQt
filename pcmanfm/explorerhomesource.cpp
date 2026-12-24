@@ -511,13 +511,15 @@ void ExplorerGioHomeSource::deliver(quint64 generation, const ExplorerHomeSnapsh
 
 bool ExplorerGioHomeSource::isPinned(const QString& uri) const {
     for(const auto& item : d->bookmarks->items()) if(QString::fromUtf8(item->path().uri().get()) == uri) return true;
-    return false;
+    return ExplorerLibraries::isMovedHere(QUrl(uri).toLocalFile());
 }
 
 void ExplorerGioHomeSource::setPinned(const QString& uri, bool pinned) {
     const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
     std::vector<std::shared_ptr<const Fm::BookmarkItem>> existing;
     for(const auto& item : d->bookmarks->items()) if(item->path() == p) existing.push_back(item);
+    const QString local = QUrl(uri).toLocalFile();
+    if(pinned ? ExplorerLibraries::isMovedHere(local) || ExplorerLibraries::showMovedHere(local) : ExplorerLibraries::unpinMovedHere(local) && existing.empty()) return;
     if(pinned && existing.empty()) {
         QString name = QString::fromUtf8(p.baseName().get());
         name.replace(QLatin1Char('\n'), QLatin1Char(' '));

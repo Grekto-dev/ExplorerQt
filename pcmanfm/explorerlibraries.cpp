@@ -236,6 +236,36 @@ bool ExplorerLibraries::isChosenFolder(const QString& dir) {
     return false;
 }
 
+bool ExplorerLibraries::isMovedHere(const QString& dir) {
+    if(dir.isEmpty()) return false;
+    const QString clean = QDir::cleanPath(dir);
+    for(int i = 0; i < kCount; ++i)
+        if(isCustomPath(Id(i)) && path(Id(i)) == clean && instance()->state_.libraries[i].shown.value_or(true)) return true;
+    return false;
+}
+
+bool ExplorerLibraries::unpinMovedHere(const QString& dir) {
+    if(!isMovedHere(dir)) return false;
+    const QString clean = QDir::cleanPath(dir);
+    State next = instance()->state_;
+    for(int i = 0; i < kCount; ++i)
+        if(isCustomPath(Id(i)) && path(Id(i)) == clean) next.libraries[i].shown = false;
+    instance()->apply(next);
+    return true;
+}
+
+bool ExplorerLibraries::showMovedHere(const QString& dir) {
+    if(dir.isEmpty()) return false;
+    const QString clean = QDir::cleanPath(dir);
+    for(int i = 0; i < kCount; ++i) {
+        if(isCustomPath(Id(i)) && path(Id(i)) == clean && instance()->state_.libraries[i].shown == std::optional<bool>(false)) {
+            instance()->setShown(Id(i), true);
+            return true;
+        }
+    }
+    return false;
+}
+
 bool ExplorerLibraries::hasCustomIcons() { return sHasIcons.load(std::memory_order_relaxed); }
 
 QIcon ExplorerLibraries::customIcon(Id id) { return sIcons[id]; }

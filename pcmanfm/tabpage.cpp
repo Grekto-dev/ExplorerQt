@@ -1866,7 +1866,7 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
             for(const auto& item : Fm::Bookmarks::globalInstance()->items()) {
                 if(item->path() == p) return true;
             }
-            return false;
+            return p.isNative() && ExplorerLibraries::isMovedHere(QString::fromUtf8(p.localPath().get()));
         };
         computerPage_->showProperties = [this](const QString& uri) {
             // the mount root of a local volume (a sync query of a native root cannot stall); network roots offer no Properties
@@ -1887,10 +1887,12 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
             for(const auto& item : bookmarks->items()) {
                 if(item->path() == p) existing.push_back(item);
             }
+            const QString local = p.isNative() ? QString::fromUtf8(p.localPath().get()) : QString();
+            const bool library = ExplorerLibraries::unpinMovedHere(local);
             if(!existing.empty()) {
                 for(const auto& item : existing) bookmarks->remove(item);
             }
-            else {
+            else if(!library && !ExplorerLibraries::showMovedHere(local)) {
                 QString name = QString::fromUtf8(p.baseName().get());
                 name.replace(QLatin1Char('\n'), QLatin1Char(' '));
                 bookmarks->insert(p, name, -1);

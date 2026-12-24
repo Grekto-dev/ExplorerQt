@@ -54,6 +54,11 @@ public:
     static bool isCustomPath(Id id);               // thread safe
     static bool isChosenFolder(const QString& dir);   // `dir` is the folder the user chose for some library (thread safe, text only)
 
+    // A library moved to a folder of the user's choice whose row the pane shows IS that folder in Quick access: nothing pins it a
+    // second time, and unpinning it there switches the library off (GUI thread; text only, the folder is never looked at).
+    static bool isMovedHere(const QString& dir);   // such a library is shown at `dir`
+    static bool unpinMovedHere(const QString& dir);   // switches every one off; false when there was none
+    static bool showMovedHere(const QString& dir);    // shows one that was switched off again; false when there was none
     static bool hasCustomIcons();                  // false for who never chose one: callers test this first
     static QIcon customIcon(Id id);                // null = the standard icon
     static QIcon iconForPath(const QString& localPath);   // the custom icon of the library that IS this folder (first in the order)

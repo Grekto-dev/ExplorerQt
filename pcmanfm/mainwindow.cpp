@@ -1401,6 +1401,8 @@ void MainWindow::on_actionAddToBookmarks_triggered() {
     TabPage* page = currentPage();
     if(page) {
         auto cwd = page->path();
+        // the folder of a moved library is in Quick access already (its row)
+        if(cwd && cwd.isNative() && ExplorerLibraries::isMovedHere(QString::fromUtf8(cwd.localPath().get()))) return;
         if(cwd) {
             QString bookmarkName;
             auto parent = cwd.parent();
