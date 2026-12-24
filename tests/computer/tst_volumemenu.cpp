@@ -452,6 +452,12 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(!launcher.folders.isEmpty() || asked, 5000);
         QVERIFY2(asked == 0, "the shortcut of a disk asks whether to open or execute it");
         QCOMPARE(launcher.folders, QStringList{disk});
+        // only for a link: an executable entry that runs a command still asks
+        const QString program = desktop() + QStringLiteral("/program.desktop");
+        writeFile(program, "[Desktop Entry]\nType=Application\nName=P\nExec=true\n");
+        QVERIFY(QFile::setPermissions(program, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+        launcher.launchPaths(nullptr, {Fm::FilePath::fromLocalPath(QFile::encodeName(program).constData())});
+        QTRY_COMPARE_WITH_TIMEOUT(asked, 1, 5000);
     }
 
     // The shortcut goes to the Desktop of the libraries (moved in Preferences), never over a file, and no missing folder is invented.
