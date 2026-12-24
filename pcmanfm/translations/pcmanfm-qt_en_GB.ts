@@ -8146,6 +8146,10 @@ They might be useful if those folders are created again.</translation>
         <source>Reiniciar depois</source>
         <translation>Restart later</translation>
     </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Libraries</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::StatusBar</name>
@@ -10764,6 +10768,120 @@ Do you want to replace it?</translation>
     <message>
         <source>Refazer</source>
         <translation>Redo</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibraries</name>
+    <message>
+        <source>Não foi possível ler o arquivo.</source>
+        <translation>The file could not be read.</translation>
+    </message>
+    <message>
+        <source>O arquivo é grande demais (o limite é 1 MB).</source>
+        <translation>The file is too large (the limit is 1 MB).</translation>
+    </message>
+    <message>
+        <source>O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).</source>
+        <translation>The file is not a valid SVG, PNG or ICO picture (PNG and ICO up to 2048 × 2048 pixels).</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerLibrariesPage</name>
+    <message>
+        <source>Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.</source>
+        <translation>Folders of the navigation pane. The changes apply to ExplorerQt only: no file is moved and the system folders stay as they are.</translation>
+    </message>
+    <message>
+        <source>Bibliotecas</source>
+        <translation>Libraries</translation>
+    </message>
+    <message>
+        <source>Biblioteca</source>
+        <translation>Library</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Location</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;cima</source>
+        <translation>Move &amp;up</translation>
+    </message>
+    <message>
+        <source>Mover para &amp;baixo</source>
+        <translation>Move &amp;down</translation>
+    </message>
+    <message>
+        <source>Biblioteca selecionada</source>
+        <translation>Selected library</translation>
+    </message>
+    <message>
+        <source>Local:</source>
+        <translation>Location:</translation>
+    </message>
+    <message>
+        <source>&amp;Local...</source>
+        <translation>&amp;Location...</translation>
+    </message>
+    <message>
+        <source>Ícone:</source>
+        <translation>Icon:</translation>
+    </message>
+    <message>
+        <source>&amp;Ícone...</source>
+        <translation>&amp;Icon...</translation>
+    </message>
+    <message>
+        <source>Ícone &amp;padrão</source>
+        <translation>&amp;Standard icon</translation>
+    </message>
+    <message>
+        <source>Restaurar es&amp;ta biblioteca</source>
+        <translation>Res&amp;tore this library</translation>
+    </message>
+    <message>
+        <source>&amp;Restaurar padrão</source>
+        <translation>&amp;Restore defaults</translation>
+    </message>
+    <message>
+        <source>Escolher o local de %1</source>
+        <translation>Choose the location of %1</translation>
+    </message>
+    <message>
+        <source>Escolher um ícone</source>
+        <translation>Choose an icon</translation>
+    </message>
+    <message>
+        <source>Ícones (*.svg *.png *.ico)</source>
+        <translation>Icons (*.svg *.png *.ico)</translation>
+    </message>
+    <message>
+        <source>Todos os arquivos (*)</source>
+        <translation>All files (*)</translation>
+    </message>
+    <message>
+        <source>Ícone recusado</source>
+        <translation>Icon refused</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restore defaults</translation>
+    </message>
+    <message>
+        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Restore the location, visibility, order and icons of all libraries?</translation>
+    </message>
+    <message>
+        <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
+        <translation>The change takes effect with OK or Apply. No file is moved or deleted.</translation>
+    </message>
+    <message>
+        <source>Restaurar</source>
+        <translation>Restore</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
     </message>
 </context>
 </TS>

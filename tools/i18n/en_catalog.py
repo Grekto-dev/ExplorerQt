@@ -2159,3 +2159,36 @@ add('PCManFM::ExplorerMenuEditor', [
     ('Mostrar s&omente em arquivos compatíveis', 'Show &only on compatible files'),
     ('Ligada: a entrada aparece só em arquivos de texto (texto simples, código, scripts, JSON, XML, SVG, registros, arquivos vazios…) e, com vários itens selecionados, só se todos os arquivos forem de texto. Desligada: aparece em todos os arquivos.', 'On: the entry appears only on text files (plain text, code, scripts, JSON, XML, SVG, logs, empty files…) and, with several items selected, only if every file is text. Off: it appears on every file.'),
 ])
+# Preferences > Libraries
+add('PCManFM::PreferencesDialog', [('Bibliotecas', 'Libraries')])
+add('PCManFM::ExplorerLibraries', [
+    ('Não foi possível ler o arquivo.', 'The file could not be read.'),
+    ('O arquivo é grande demais (o limite é 1 MB).', 'The file is too large (the limit is 1 MB).'),
+    ('O arquivo não é uma imagem SVG, PNG ou ICO válida (PNG e ICO até 2048 × 2048 pixels).', 'The file is not a valid SVG, PNG or ICO picture (PNG and ICO up to 2048 × 2048 pixels).'),
+])
+add('PCManFM::ExplorerLibrariesPage', [
+    ('Pastas do painel esquerdo. As mudanças valem somente no ExplorerQt: nenhum arquivo é movido e as pastas do sistema não mudam.', 'Folders of the navigation pane. The changes apply to ExplorerQt only: no file is moved and the system folders stay as they are.'),
+    ('Bibliotecas', 'Libraries'),
+    ('Biblioteca', 'Library'),
+    ('Local', 'Location'),
+    ('Mover para &cima', 'Move &up'),
+    ('Mover para &baixo', 'Move &down'),
+    ('Biblioteca selecionada', 'Selected library'),
+    ('Local:', 'Location:'),
+    ('&Local...', '&Location...'),
+    ('Ícone:', 'Icon:'),
+    ('&Ícone...', '&Icon...'),
+    ('Ícone &padrão', '&Standard icon'),
+    ('Restaurar es&ta biblioteca', 'Res&tore this library'),
+    ('&Restaurar padrão', '&Restore defaults'),
+    ('Escolher o local de %1', 'Choose the location of %1'),
+    ('Escolher um ícone', 'Choose an icon'),
+    ('Ícones (*.svg *.png *.ico)', 'Icons (*.svg *.png *.ico)'),
+    ('Todos os arquivos (*)', 'All files (*)'),
+    ('Ícone recusado', 'Icon refused'),
+    ('Restaurar padrão', 'Restore defaults'),
+    ('Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?', 'Restore the location, visibility, order and icons of all libraries?'),
+    ('A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.', 'The change takes effect with OK or Apply. No file is moved or deleted.'),
+    ('Restaurar', 'Restore'),
+    ('Cancelar', 'Cancel'),
+])
