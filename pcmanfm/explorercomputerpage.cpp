@@ -1345,7 +1345,7 @@ void ExplorerComputerPage::paintTile(QPainter& p, const Item& it, const QRect& r
     p.setFont(f);
     const int x = r.x() + kTextX;
     p.setPen(t.text);
-    p.drawText(QPoint(x, r.y() + it.baseName), fm.elidedText(e.name, Qt::ElideRight, textW));
+    if(e.id != editingId_) p.drawText(QPoint(x, r.y() + it.baseName), fm.elidedText(e.name, Qt::ElideRight, textW));
     if(it.baseLabel >= 0 && !e.label.isEmpty()) p.drawText(QPoint(x, r.y() + it.baseLabel), fm.elidedText(e.label, Qt::ElideRight, textW));
     if(it.hasBar) drawBar(p, QRect(x, r.y() + kBarY, kBarW, kBarH), it.fraction, it.fraction >= 0.9, t);
     if(it.baseSpace >= 0) {
@@ -1366,6 +1366,7 @@ void ExplorerComputerPage::paintIconCell(QPainter& p, const Item& it, const QRec
     p.setPen(t.text);
     const QStringList lines = iconLabelLines(e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label, tr_.width(), fm);
     int y = tr_.y();
+    if(e.id == editingId_) return;   // the rename editor stands where the label is
     for(const QString& l : lines) {
         p.drawText(QRect(tr_.x(), y, tr_.width(), 15), Qt::AlignHCenter | Qt::AlignVCenter, l);
         y += 15;
@@ -1383,7 +1384,7 @@ void ExplorerComputerPage::paintSingleLine(QPainter& p, const Item& it, const QR
     p.setFont(f);
     p.setPen(t.text);
     const QString s = e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label;
-    p.drawText(QRect(tr_.x(), tr_.y(), tr_.width(), tr_.height()), Qt::AlignVCenter | Qt::AlignLeft, fm.elidedText(s, Qt::ElideRight, tr_.width()));
+    if(e.id != editingId_) p.drawText(QRect(tr_.x(), tr_.y(), tr_.width(), tr_.height()), Qt::AlignVCenter | Qt::AlignLeft, fm.elidedText(s, Qt::ElideRight, tr_.width()));
 }
 
 void ExplorerComputerPage::paintContentRow(QPainter& p, const Item& it, const QRect& r, const Tokens& t) {
@@ -1399,7 +1400,7 @@ void ExplorerComputerPage::paintContentRow(QPainter& p, const Item& it, const QR
     p.setPen(t.text);
     const int x = r.x() + 73;
     const QString name = e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label;
-    p.drawText(QPoint(x, r.y() + (it.hasBar ? 21 : 20)), fb.elidedText(name, Qt::ElideRight, 588));
+    if(e.id != editingId_) p.drawText(QPoint(x, r.y() + (it.hasBar ? 21 : 20)), fb.elidedText(name, Qt::ElideRight, 588));
     if(it.hasBar) drawBar(p, it.bar.translated(d), it.fraction, it.fraction >= 0.9, t);
     p.setFont(textFont());
     p.setPen(t.secondary);
@@ -1422,7 +1423,7 @@ void ExplorerComputerPage::paintDetailsRow(QPainter& p, const Item& it, const QR
     p.setPen(t.text);
     const QString name = e.label.isEmpty() ? e.name : e.name + QLatin1Char(' ') + e.label;
     const QRect nameRect = it.text.translated(d);
-    p.drawText(QPoint(nameRect.x(), base), fm.elidedText(name, Qt::ElideRight, nameRect.width()));
+    if(e.id != editingId_) p.drawText(QPoint(nameRect.x(), base), fm.elidedText(name, Qt::ElideRight, nameRect.width()));
     p.drawText(QPoint(cx + colRight(0) + 7, base), fm.elidedText(e.typeText(), Qt::ElideRight, colW_[1] - 14));
     if(hasCapacity(e)) {
         const QString total = explorerComputerSizeText(e.total), free = explorerComputerSizeText(e.free);

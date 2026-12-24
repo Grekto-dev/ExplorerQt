@@ -12,6 +12,8 @@
 #include "explorersafetext.h"
 #include "explorervolumeactions.h"
 
+#include <algorithm>
+
 #include <libfm-qt6/core/filepath.h>
 #include <libfm-qt6/utilities.h>
 
@@ -408,7 +410,17 @@ bool ExplorerComputerPage::startRename(const QString& id) {
     if(!ExplorerVolume::canRename(facts)) return false;
     auto* editor = new QLineEdit(viewport());
     editor->setObjectName(QStringLiteral("explorerComputerRenameEditor"));
-    editor->setFont(textFont());
+    // the Windows label editor: a plain box with a thin border on the name itself; its own colours, so that the selected name reads in
+    // both themes whatever sheet the window has
+    editor->setStyleSheet(QStringLiteral("QLineEdit#explorerComputerRenameEditor { background:%1; color:%2; border:1px solid %3; border-radius:2px;"
+                                         " padding:0; margin:0; min-height:0; selection-background-color:#0067c0; selection-color:#ffffff; }")
+                              .arg(dark() ? QStringLiteral("#2d2d2d") : QStringLiteral("#ffffff"), dark() ? QStringLiteral("#ffffff") : QStringLiteral("#000000"),
+                                   dark() ? QStringLiteral("#9a9a9a") : QStringLiteral("#767676")));
+    QFont font = textFont();
+    if(mode_ == Mode::Content) font.setPixelSize(ExplorerComputerMetrics::kHeaderPx);
+    editor->setFont(font);
+    if(mode_ == Mode::ExtraLarge || mode_ == Mode::Large || mode_ == Mode::Medium) editor->setAlignment(Qt::AlignHCenter);   // as the label
+    connect(editor, &QLineEdit::textChanged, this, [this] { placeRenameEditor(); });   // the box follows the width of the name
     editor->setMaxLength(ExplorerVolume::labelLimit(facts.fsType));
     editor->setText(facts.label);
     editor->selectAll();
@@ -419,15 +431,45 @@ bool ExplorerComputerPage::startRename(const QString& id) {
     placeRenameEditor();
     editor->show();
     editor->setFocus(Qt::OtherFocusReason);
+    viewport()->update();   // the name under the editor is not painted while it is edited
     return true;
 }
 
+// Over the name the page paints (its first line), as on Windows: never on the usage bar or the space line under it.
 void ExplorerComputerPage::placeRenameEditor() {
     if(!editor_) return;
+    const int entry = indexOfEntry(editingId_);
+    const auto found = std::find_if(items_.cbegin(), items_.cend(), [entry](const Item& item) { return item.entry == entry; });
     const QRect text = textRect(editingId_);
-    if(!text.isValid()) { finishRename(false); return; }
-    const int height = editor_->sizeHint().height();
-    editor_->setGeometry(text.x() - 3, text.center().y() - height / 2, qMax(text.width() + 6, 120), height);
+    if(entry < 0 || found == items_.cend() || !text.isValid()) { finishRename(false); return; }
+    const Item& it = *found;
+    const QRect cell = tileRect(editingId_);
+    const QFontMetrics fm(editor_->font(), viewport());
+    int height = fm.height() + 3;
+    const int wanted = fm.horizontalAdvance(editor_->text()) + 16;   // the text, the caret and the border
+    int x = text.x() - 3, y = cell.y() + (cell.height() - height) / 2, width = 0;
+    switch(mode_) {
+    case Mode::Tiles:
+        y = cell.y() + it.baseName - fm.ascent() - 1;
+        width = cell.right() - x - 2;
+        if(it.hasBar) height = qMin(height, cell.y() + ExplorerComputerMetrics::kBarY - y);
+        break;
+    case Mode::Content:
+        x = cell.x() + 73 - 3;
+        y = cell.y() + (it.hasBar ? 21 : 20) - fm.ascent() - 1;
+        width = qBound(120, wanted, text.width() + 3);
+        break;
+    case Mode::ExtraLarge: case Mode::Large: case Mode::Medium:   // centred under the icon, on the first line of the label
+        width = qBound(text.width() + 4, wanted, qMax(text.width() + 4, 240));
+        x = text.center().x() - width / 2;
+        y = text.y() + (15 - height) / 2;
+        break;
+    default:   // Small icons, List, Details: one line
+        width = qBound(80, wanted, qMax(80, text.width() + 3));
+        break;
+    }
+    x = qBound(0, x, qMax(0, viewport()->width() - width));
+    editor_->setGeometry(x, y, width, height);
 }
 
 void ExplorerComputerPage::finishRename(bool commit) {
@@ -440,6 +482,7 @@ void ExplorerComputerPage::finishRename(bool commit) {
     editor->hide();
     editor->deleteLater();
     editingId_.clear();
+    viewport()->update();
     if(hadFocus) setFocus(Qt::OtherFocusReason);
     if(!commit || text == editingLabel_) return;
     const int i = indexOfEntry(id);

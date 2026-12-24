@@ -3,6 +3,7 @@
 // touch a disk runs against stand-ins: a fake drive source, a fake /etc, /sys and udev tree, a fake gnome-disks in a private PATH and a
 // fake UDisks2 service on the private session bus. No real volume is ever queried or changed.
 #include "application.h"
+#include "explorerchrome.h"
 #include "explorercomputerpage.h"
 #include "explorercontextmenu.h"
 #include "explorervolumeactions.h"
@@ -31,6 +32,7 @@
 #include <QUrl>
 #include <QWidgetAction>
 
+#include <cmath>
 #include <memory>
 
 using namespace PCManFM;
@@ -155,6 +157,40 @@ QStringList S(std::initializer_list<const char*> l) {
     QStringList out;
     for(const char* s : l) out << QString::fromUtf8(s);
     return out;
+}
+
+// WCAG contrast ratio
+double contrast(QRgb a, QRgb b) {
+    const auto lum = [](QRgb c) {
+        const auto lin = [](int v) { const double s = v / 255.0; return s <= 0.04045 ? s / 12.92 : std::pow((s + 0.055) / 1.055, 2.4); };
+        return 0.2126 * lin(qRed(c)) + 0.7152 * lin(qGreen(c)) + 0.0722 * lin(qBlue(c));
+    };
+    const double x = lum(a), y = lum(b);
+    return (qMax(x, y) + 0.05) / (qMin(x, y) + 0.05);
+}
+
+// How well the selected text of a line edit reads: the best contrast of a pixel of the selection against the selection's own colour.
+double selectionContrast(QLineEdit* edit) {
+    const QImage image = edit->grab().toImage().convertToFormat(QImage::Format_RGB32);
+    const auto commonest = [&image](const QRect& r) {
+        QHash<QRgb, int> n;
+        for(int y = r.top(); y <= r.bottom(); ++y)
+            for(int x = r.left(); x <= r.right(); ++x) ++n[image.pixel(x, y)];
+        QRgb best = 0;
+        for(auto it = n.cbegin(); it != n.cend(); ++it) if(it.value() > n.value(best)) best = it.key();
+        return best;
+    };
+    const QRect inner = image.rect().adjusted(3, 3, -3, -3);
+    const QRgb ground = commonest(inner);
+    QRect block;
+    for(int y = inner.top(); y <= inner.bottom(); ++y)
+        for(int x = inner.left(); x <= inner.right(); ++x) if(image.pixel(x, y) != ground) block |= QRect(x, y, 1, 1);
+    if(block.isEmpty()) return 0;
+    const QRgb selection = commonest(block);
+    double best = 0;
+    for(int y = block.top() + 1; y < block.bottom(); ++y)
+        for(int x = block.left() + 1; x < block.right(); ++x) best = qMax(best, contrast(image.pixel(x, y), selection));
+    return best;
 }
 
 }  // namespace
@@ -605,6 +641,81 @@ private Q_SLOTS:
         QSignalSpy opened(page, &ExplorerComputerPage::openRequested);
         QTest::keyClick(page, Qt::Key_Return);
         QVERIFY(opened.isEmpty() && source->opened.isEmpty());
+    }
+
+    void theRenameEditorSitsOnTheNameAndReads_data() {
+        QTest::addColumn<QByteArray>("mode");
+        QTest::addColumn<bool>("dark");
+        for(const char* mode : {"xl", "l", "m", "s", "list", "details", "tiles", "content"})
+            for(const bool dark : {false, true}) QTest::addRow("%s %s", mode, dark ? "dark" : "light") << QByteArray(mode) << dark;
+    }
+    void theRenameEditorSitsOnTheNameAndReads() {
+        QFETCH(QByteArray, mode);
+        QFETCH(bool, dark);
+        for(ExplorerDriveEntry& e : source->list) if(e.id == QLatin1String("data")) e.label.clear();   // as the real source lists a disk
+        source->refresh();
+        page->setStyleSheet(explorerStyleSheet(dark));   // the sheet the window puts on everything inside it
+        page->setDark(dark);
+        QVERIFY(page->setModeId(mode));
+        page->setCurrentId(QStringLiteral("data"));
+        QTest::qWait(60);
+        // the page alone, without its child widgets (the editor)
+        const auto painted = [this] {
+            QImage image(page->viewport()->size(), QImage::Format_RGB32);
+            page->viewport()->render(&image, QPoint(), QRegion(), QWidget::DrawWindowBackground);
+            return image;
+        };
+        const QImage before = painted();
+        QVERIFY(page->startRename(QStringLiteral("data")));
+        QTest::qWait(30);
+        const QImage during = painted();
+        QLineEdit* editor = page->renameEditor();
+        QVERIFY(editor);
+        const QRect at = editor->geometry();
+        const QRect cell = tile("data");
+        QRect name;   // what stopped being painted: the old name
+        for(int y = cell.top(); y <= cell.bottom(); ++y)
+            for(int x = qMax(0, cell.left()); x <= qMin(cell.right(), before.width() - 1); ++x)
+                if(before.pixel(x, y) != during.pixel(x, y)) name |= QRect(x, y, 1, 1);
+        if(const QString shots = qEnvironmentVariable("RENAME_SHOTS"); !shots.isEmpty())
+            page->grab(QRect(page->viewport()->mapTo(page, cell.topLeft()) - QPoint(30, 20), cell.size().boundedTo(QSize(420, 340)) + QSize(60, 40)))
+                .save(shots + QLatin1Char('/') + QString::fromLatin1(mode) + (dark ? QStringLiteral("-dark.png") : QStringLiteral("-light.png")));
+        QVERIFY2(!name.isEmpty(), "the old name is still painted behind the editor");
+        const auto where = [&] {
+            return QStringLiteral("editor %1,%2 %3x%4, name %5,%6 %7x%8").arg(at.x()).arg(at.y()).arg(at.width()).arg(at.height())
+                       .arg(name.x()).arg(name.y()).arg(name.width()).arg(name.height()).toUtf8();
+        };
+        QVERIFY2(at.top() <= name.top() && name.top() - at.top() <= 8 && at.bottom() >= name.top() + 9, where().constData());
+        QVERIFY2(at.left() <= name.left() + 1 && at.right() >= qMin(name.right(), name.left() + 40), where().constData());
+        QVERIFY2(at.height() <= 24, where().constData());
+        const QRect bar = page->barRect(QStringLiteral("data"));
+        QVERIFY2(bar.isEmpty() || !at.intersects(bar), "the editor covers the usage bar");
+        QVERIFY(editor->hasSelectedText());
+        const double ratio = selectionContrast(editor);
+        QVERIFY2(ratio >= 4.0, qPrintable(QStringLiteral("selected text contrast %1:1").arg(ratio)));
+        QTest::keyClick(editor, Qt::Key_Escape);
+        QCOMPARE(painted().copy(cell), before.copy(cell));   // the name is back
+    }
+
+    // Every other line edit of a window (the rename editors of the file views among them) takes the application's sheet.
+    void selectedTextReadsInEveryLineEdit_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void selectedTextReadsInEveryLineEdit() {
+        QFETCH(bool, dark);
+        QWidget window;
+        window.setStyleSheet(explorerStyleSheet(dark));
+        QLineEdit edit(QStringLiteral("Relatorio"), &window);
+        edit.setGeometry(10, 10, 200, 30);
+        window.resize(240, 60);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        edit.setFocus();
+        edit.selectAll();
+        const double ratio = selectionContrast(&edit);
+        QVERIFY2(ratio >= 4.0, qPrintable(QStringLiteral("selected text contrast %1:1").arg(ratio)));
     }
 
     void theSystemDiskAndFstabVolumesCannotBeRenamed() {

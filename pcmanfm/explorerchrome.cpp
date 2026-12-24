@@ -1865,7 +1865,7 @@ QMenu::separator { height:1px; background:@menuSep@; margin:4px 8px; }
     // explorerNavStyleSheet() (widget-level sheets), so nothing here may style QWidget#sidePane, QHeaderView, ::item,
     // QStatusBar or QSplitter::handle.
     const QString rest = ExplorerAnimation::themed(QStringLiteral(R"CSS(
-QLineEdit { background:#fdfdfd; border:1px solid #dfdfdf; padding:4px 8px; border-radius:4px; selection-background-color:#cce8ff; }
+QLineEdit { background:#fdfdfd; border:1px solid #dfdfdf; padding:4px 8px; border-radius:4px; selection-background-color:#cce8ff; selection-color:#202020; }
 QAbstractItemView { background:white; border:0; selection-background-color:#cce8ff; selection-color:#202020; outline:0; }
 )CSS"), dark);
     // The generic QLineEdit rule must not win over the specific chrome ones (equal specificity -> later wins).
