@@ -166,6 +166,7 @@ class VolumeMenuTest : public QObject {
     ExplorerComputerPage* page = nullptr;
     FakeUDisks udisks_;
     QStringList pinned_, terminals_, properties_;
+    int stolen_ = 0;   // window shortcuts that fired instead of the page's own key
 
     QString root() const { return dir_.path() + QStringLiteral("/root"); }
     QString toolLog() const { return dir_.path() + QStringLiteral("/gnome-disks.argv"); }
@@ -220,9 +221,20 @@ private Q_SLOTS:
         page->isPinned = [](const QString&) { return false; };
         page->showProperties = [this](const QString& uri) { properties_ << uri; };
         page->openTerminal = [this](const QString& uri) { terminals_ << uri; };
+        // the window of the application binds these keys to actions of the file list: on This PC they belong to the page
+        stolen_ = 0;
+        for(const QKeySequence& keys : {QKeySequence(Qt::Key_F2), QKeySequence(Qt::CTRL | Qt::Key_C), QKeySequence(Qt::ALT | Qt::Key_Return)}) {
+            auto* a = new QAction(page);
+            a->setShortcut(keys);
+            connect(a, &QAction::triggered, this, [this] { ++stolen_; });
+            page->addAction(a);
+        }
         page->resize(1262, 684);
         page->show();
         QVERIFY(QTest::qWaitForWindowExposed(page));
+        page->activateWindow();
+        page->setFocus();
+        QVERIFY(QTest::qWaitForWindowActive(page));
     }
     void cleanup() { delete page; page = nullptr; source = nullptr; qputenv("PATH", path_); }
     void cleanupTestCase() { ExplorerVolume::setSystemRootForTests(QString()); }
@@ -357,6 +369,13 @@ private Q_SLOTS:
         select({QStringLiteral("sys")});
         QTest::keyClick(page, Qt::Key_C, Qt::ControlModifier);
         QVERIFY(!QApplication::clipboard()->mimeData() || !QApplication::clipboard()->mimeData()->hasUrls());
+        select({QStringLiteral("data")});
+        QTest::keyClick(page, Qt::Key_C, Qt::ControlModifier);
+        QCOMPARE(stolen_, 0);
+        QCOMPARE(QApplication::clipboard()->mimeData()->urls(), QList<QUrl>{QUrl(QStringLiteral("file:///tmp/p17m/data"))});
+        QTest::keyClick(page, Qt::Key_Return, Qt::AltModifier);
+        QCOMPARE(properties_, QStringList{QStringLiteral("file:///tmp/p17m/data")});
+        QCOMPARE(stolen_, 0);
     }
 
     void propertiesOfAMountedAndOfAnUnmountedVolume() {

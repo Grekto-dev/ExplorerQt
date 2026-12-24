@@ -2284,7 +2284,7 @@ CB::Context MainWindow::explorerCommandContext() {
             c.drivesSelected = c.selected;
             takeEject(ExplorerEjectTarget::ofSelection(computer->selectedEntries()), computer->source());
         }
-        c.canRename = false;   // the app has no "set the label of a drive"
+        c.canRename = false;   // a volume label is renamed from the drive's own menu or F2 (explorercomputermenu.cpp), not from the command bar
         return c;
     }
     const auto files = page->selectedFiles();

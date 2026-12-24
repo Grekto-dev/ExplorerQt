@@ -451,6 +451,20 @@ void ExplorerComputerPage::finishRename(bool commit) {
     });
 }
 
+// The window binds F2, Ctrl+C and Alt+Enter to actions of the file list (which has no rows here): on This PC those keys are the page's.
+bool ExplorerComputerPage::event(QEvent* event) {
+    if(event->type() == QEvent::ShortcutOverride) {
+        const auto* key = static_cast<QKeyEvent*>(event);
+        const Qt::KeyboardModifiers mods = key->modifiers() & ~Qt::KeypadModifier;
+        if((key->key() == Qt::Key_F2 && mods == Qt::NoModifier) || (key->key() == Qt::Key_C && mods == Qt::ControlModifier)
+           || ((key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) && mods == Qt::AltModifier)) {
+            event->accept();
+            return true;
+        }
+    }
+    return QAbstractScrollArea::event(event);
+}
+
 bool ExplorerComputerPage::eventFilter(QObject* watched, QEvent* event) {
     if(editor_ && watched == editor_) {
         if(event->type() == QEvent::KeyPress || event->type() == QEvent::ShortcutOverride) {
