@@ -10960,4 +10960,11 @@ Do you want to replace it?</translation>
         <translation>Cancel</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerBounded</name>
+    <message>
+        <source>Não foi possível acessar “%1”: o local não respondeu.</source>
+        <translation>Could not open “%1”: the location did not respond.</translation>
+    </message>
+</context>
 </TS>
