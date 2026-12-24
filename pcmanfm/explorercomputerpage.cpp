@@ -875,7 +875,8 @@ void ExplorerComputerPage::keyPressEvent(QKeyEvent* event) {
     case Qt::Key_C:
         if(mods & Qt::ControlModifier) {
             QStringList uris;
-            for(const ExplorerDriveEntry& e : selectedEntries()) if(e.mounted && e.native && !e.uri.isEmpty()) uris << e.uri;
+            // never the root of the running system (see the menu's "Copiar")
+            for(const ExplorerDriveEntry& e : selectedEntries()) if(!e.system && e.mounted && e.native && !e.uri.isEmpty()) uris << e.uri;
             copyDrives(uris);
             return;
         }

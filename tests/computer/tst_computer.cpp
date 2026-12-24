@@ -741,33 +741,42 @@ private Q_SLOTS:
         QVERIFY2(report.isEmpty(), qPrintable(QStringLiteral("repeated access keys:\n") + report.join(QLatin1Char('\n'))));
     }
 
-    // ---- context menus (texts measured: REPORT 4.3 / scenes pcbg, pc-c, pc-cd, pc-net) -------------------------------------
+    // ---- context menus (texts measured: REPORT 4.3 / scenes pcbg, pc-c, pc-cd, pc-net; per-kind order: tst_volumemenu) ---------------
     void contextMenusUseTheMeasuredTextsAndOmitWhatLinuxCannotDo() {
         show(true);
         page->togglePin = [](const QString&) {};
         page->showProperties = [](const QString&) {};
         page->isPinned = [](const QString&) { return false; };
+        const QString more = QStringLiteral("Mostrar mais opções");
+        const bool classic = ExplorerContextMenu::classicEnabled();
         {
-            QMenu* m = page->buildContextMenu(QStringLiteral("c"));
-            QCOMPARE(menuTexts(m), (QStringList{QStringLiteral("Abrir"), QStringLiteral("Abrir em nova guia"), QStringLiteral("Abrir em nova janela"),
-                                                QStringLiteral("Fixar no Acesso rápido"), QStringLiteral("-"), QStringLiteral("Propriedades")}));
-            QVERIFY(m->actions().first()->font().bold());                       // default entry in bold
+            QMenu* m = page->buildContextMenu(QStringLiteral("c"), false);
+            QStringList got = menuTexts(m);
+            got.removeAll(QString());   // the icon row
+            QCOMPARE(got, (QStringList{QStringLiteral("Abrir"), QStringLiteral("Abrir em nova guia"), QStringLiteral("Abrir em nova janela"),
+                                       QStringLiteral("Fixar no Acesso rápido"), QStringLiteral("Propriedades"), QStringLiteral("-"), more}));
+            QVERIFY(m->findChild<QAction*>(QStringLiteral("explorerComputerOpen"))->font().bold());   // default entry in bold
             delete m;
         }
         {
-            QMenu* m = page->buildContextMenu(QStringLiteral("d"));
-            QCOMPARE(menuTexts(m), (QStringList{QStringLiteral("Abrir"), QStringLiteral("Abrir em nova guia"), QStringLiteral("Abrir em nova janela"),
-                                                QStringLiteral("Fixar no Acesso rápido"), QStringLiteral("-"), QStringLiteral("Ejetar"), QStringLiteral("-"), QStringLiteral("Propriedades")}));
-            m->actions().at(5)->trigger();
+            QMenu* m = page->buildContextMenu(QStringLiteral("d"), false);
+            QStringList got = menuTexts(m);
+            got.removeAll(QString());
+            QCOMPARE(got, (QStringList{QStringLiteral("Abrir"), QStringLiteral("Abrir em nova guia"), QStringLiteral("Abrir em nova janela"), QStringLiteral("Ejetar"),
+                                       QStringLiteral("Fixar no Acesso rápido"), QStringLiteral("Propriedades"), QStringLiteral("-"), more}));
+            m->findChild<QAction*>(QStringLiteral("explorerComputerEject"))->trigger();
             QCOMPARE(source->lastEjected, QStringLiteral("d"));
             delete m;
         }
         {
-            QMenu* m = page->buildContextMenu(QStringLiteral("z"));            // not mounted: no pin
-            QCOMPARE(menuTexts(m), (QStringList{QStringLiteral("Abrir"), QStringLiteral("Abrir em nova guia"), QStringLiteral("Abrir em nova janela"),
-                                                QStringLiteral("-"), QStringLiteral("Desconectar-se")}));
+            QMenu* m = page->buildContextMenu(QStringLiteral("z"), false);            // not mounted: no pin
+            QStringList got = menuTexts(m);
+            got.removeAll(QString());
+            QCOMPARE(got, (QStringList{QStringLiteral("Abrir"), QStringLiteral("Abrir em nova guia"), QStringLiteral("Abrir em nova janela"),
+                                       QStringLiteral("Desconectar-se"), QStringLiteral("-"), more}));
             delete m;
         }
+        Q_UNUSED(classic);
         {
             QMenu* m = page->buildContextMenu(QString());
             QCOMPARE(menuTexts(m), (QStringList{QStringLiteral("Exibir"), QStringLiteral("Classificar por"), QStringLiteral("Agrupar por"),
@@ -791,13 +800,13 @@ private Q_SLOTS:
         }
     }
     void aMountedDriveHasCopiarInTheIconRowOfTheModernMenuAndNoRename() {
-        // docs/fidelity/context-menu-modern-reference.md 2.1: a drive has Copiar + Renomear in the row; a volume cannot be renamed from here, so
-        // only Copiar exists (removed, not greyed). The classic layout has no row.
+        // docs/fidelity/context-menu-modern-reference.md 2.1: a drive has Copiar + Renomear in the row; an entry without a block device has no
+        // label to rename, so only Copiar exists. The classic layout has no row.
         show(true);
         page->togglePin = [](const QString&) {};
         page->showProperties = [](const QString&) {};
         page->isPinned = [](const QString&) { return false; };
-        QMenu* m = page->buildContextMenu(QStringLiteral("c"));
+        QMenu* m = page->buildContextMenu(QStringLiteral("d"));
         QMetaObject::invokeMethod(m, "aboutToShow");
         QWidget* bar = nullptr;
         for(auto* a : m->actions()) if(auto* wa = qobject_cast<QWidgetAction*>(a); wa && wa->defaultWidget() && wa->defaultWidget()->objectName() == QStringLiteral("explorerMenuActionBar")) bar = wa->defaultWidget();

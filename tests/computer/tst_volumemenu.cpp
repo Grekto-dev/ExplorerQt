@@ -1,0 +1,446 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Right-click menus of This PC, one layout per kind of item (order measured on Windows 11), and what their rows DO. Everything that could
+// touch a disk runs against stand-ins: a fake drive source, a fake /etc, /sys and udev tree, a fake gnome-disks in a private PATH and a
+// fake UDisks2 service on the private session bus. No real volume is ever queried or changed.
+#include "application.h"
+#include "explorercomputerpage.h"
+#include "explorercontextmenu.h"
+#include "explorervolumeactions.h"
+
+#include <libfm-qt6/core/folder.h>
+
+#include <QClipboard>
+#include <QContextMenuEvent>
+#include <QDBusConnection>
+#include <QDBusConnectionInterface>
+#include <QDBusMessage>
+#include <QDBusObjectPath>
+#include <QDBusVirtualObject>
+#include <QDir>
+#include <QFile>
+#include <QLabel>
+#include <QLineEdit>
+#include <QMenu>
+#include <QMimeData>
+#include <QSignalSpy>
+#include <QStandardPaths>
+#include <QTemporaryDir>
+#include <QTest>
+#include <QToolButton>
+#include <QUrl>
+#include <QWidgetAction>
+
+#include <memory>
+
+using namespace PCManFM;
+
+namespace {
+
+class FakeSource : public ExplorerComputerSource {
+public:
+    using ExplorerComputerSource::ExplorerComputerSource;
+    QList<ExplorerDriveEntry> list;
+    QStringList ejected, opened;
+    int refreshCalls = 0;
+    QList<ExplorerDriveEntry> entries() const override { return list; }
+    void refresh() override { ++refreshCalls; Q_EMIT changed(); }
+    void open(const QString& id, std::function<void(const QString&, const QString&)> done) override { opened << id; done(QString(), QString()); }
+    void eject(const QString& id) override { ejected << id; }
+    void setActive(bool) override {}
+};
+
+// org.freedesktop.UDisks2, as far as the label rename goes
+class FakeUDisks : public QDBusVirtualObject {
+public:
+    QStringList calls;       // "ResolveDevice /dev/sdb1", "SetLabel /org/.../sdb1 NEW"
+    QString error;           // D-Bus error name SetLabel answers with (empty: success)
+    bool interactive = false;
+    QString introspect(const QString&) const override { return QString(); }
+    bool handleMessage(const QDBusMessage& m, const QDBusConnection& c) override {
+        if(m.member() == QLatin1String("ResolveDevice")) {
+            QVariantMap spec;
+            m.arguments().at(0).value<QDBusArgument>() >> spec;
+            const QString device = spec.value(QStringLiteral("path")).toString();
+            calls << QStringLiteral("ResolveDevice ") + device;
+            const QList<QDBusObjectPath> found{QDBusObjectPath(QStringLiteral("/org/freedesktop/UDisks2/block_devices/") + device.section(QLatin1Char('/'), -1))};
+            c.send(m.createReply(QVariant::fromValue(found)));
+            return true;
+        }
+        if(m.member() == QLatin1String("SetLabel")) {
+            interactive = m.isInteractiveAuthorizationAllowed();
+            calls << QStringLiteral("SetLabel %1 %2").arg(m.path(), m.arguments().value(0).toString());
+            c.send(error.isEmpty() ? m.createReply() : m.createErrorReply(error, QStringLiteral("refused by the test")));
+            return true;
+        }
+        return false;
+    }
+};
+
+void writeFile(const QString& path, const QByteArray& data, bool executable = false) {
+    QDir().mkpath(QFileInfo(path).absolutePath());
+    QFile f(path);
+    if(!f.open(QIODevice::WriteOnly)) qFatal("cannot write %s", qPrintable(path));
+    f.write(data);
+    f.close();
+    if(executable) f.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+}
+
+ExplorerDriveEntry drive(const char* id, const QString& name, ExplorerDriveEntry::Kind kind, const char* device, bool mounted = true) {
+    ExplorerDriveEntry e;
+    e.id = QString::fromLatin1(id);
+    e.name = name;
+    e.label = name;
+    e.kind = kind;
+    e.device = QString::fromLatin1(device);
+    e.mounted = mounted;
+    if(mounted) e.uri = QStringLiteral("file:///tmp/p17m/") + e.id;
+    e.total = 1LL << 30;
+    e.free = 1LL << 29;
+    return e;
+}
+
+QList<ExplorerDriveEntry> fixture() {
+    QList<ExplorerDriveEntry> l;
+    auto system = drive("sys", QStringLiteral("Sistema"), ExplorerDriveEntry::Fixed, "/dev/sda2");
+    system.system = true;
+    system.uri = QStringLiteral("file:///");
+    l << system;
+    l << drive("data", QStringLiteral("Dados"), ExplorerDriveEntry::Fixed, "/dev/sdb1");           // ext4, mounted
+    auto usb = drive("usb", QStringLiteral("Pendrive"), ExplorerDriveEntry::Removable, "/dev/sdc1");  // vfat, mounted
+    usb.canEject = true;
+    l << usb;
+    auto off = drive("off", QStringLiteral("Desmontado"), ExplorerDriveEntry::Removable, "/dev/sdd1", false);  // vfat, not mounted
+    off.canEject = true;
+    l << off;
+    l << drive("tab", QStringLiteral("Arquivo"), ExplorerDriveEntry::Fixed, "/dev/sde1");           // ext4, listed in fstab
+    auto cd = drive("cd", QStringLiteral("Disco"), ExplorerDriveEntry::Optical, "/dev/sr0");
+    cd.canEject = true;
+    l << cd;
+    auto empty = drive("nocd", QStringLiteral("Unidade de CD"), ExplorerDriveEntry::Optical, "/dev/sr1", false);
+    empty.label.clear();
+    empty.canEject = true;
+    l << empty;
+    auto net = drive("net", QStringLiteral("share em host"), ExplorerDriveEntry::Network, "");
+    net.canDisconnect = true;
+    l << net;
+    return l;
+}
+
+QStringList texts(QMenu* m) {
+    QStringList out;
+    for(QAction* a : m->actions()) {
+        if(qobject_cast<QWidgetAction*>(a)) continue;   // the icon row
+        out << (a->isSeparator() ? QStringLiteral("-") : QString(a->text()).remove(QLatin1Char('&')));
+    }
+    return out;
+}
+
+QAction* row(QMenu* m, const char* objectName) { return m->findChild<QAction*>(QString::fromLatin1(objectName), Qt::FindDirectChildrenOnly); }
+
+// the icon row of a modern menu: "menuCopy", "menuRename(off)"
+QStringList iconRow(QMenu* m) {
+    QStringList out;
+    QMetaObject::invokeMethod(m, "aboutToShow");
+    for(QAction* a : m->actions()) {
+        auto* wa = qobject_cast<QWidgetAction*>(a);
+        if(!wa || !wa->defaultWidget()) continue;
+        for(QToolButton* b : wa->defaultWidget()->findChildren<QToolButton*>())
+            out << b->objectName() + (b->isEnabled() ? QString() : QStringLiteral("(off)"));
+    }
+    return out;
+}
+
+QStringList S(std::initializer_list<const char*> l) {
+    QStringList out;
+    for(const char* s : l) out << QString::fromUtf8(s);
+    return out;
+}
+
+}  // namespace
+
+class VolumeMenuTest : public QObject {
+    Q_OBJECT
+    QTemporaryDir dir_;
+    QByteArray path_;
+    FakeSource* source = nullptr;
+    ExplorerComputerPage* page = nullptr;
+    FakeUDisks udisks_;
+    QStringList pinned_, terminals_, properties_;
+
+    QString root() const { return dir_.path() + QStringLiteral("/root"); }
+    QString toolLog() const { return dir_.path() + QStringLiteral("/gnome-disks.argv"); }
+    QString desktop() const { return QStandardPaths::writableLocation(QStandardPaths::DesktopLocation); }
+
+    void block(const QString& name, int minor, const QByteArray& type, const QByteArray& label) {
+        writeFile(root() + QStringLiteral("/sys/class/block/%1/dev").arg(name), "8:" + QByteArray::number(minor) + "\n");
+        writeFile(root() + QStringLiteral("/sys/class/block/%1/size").arg(name), "2097152\n");
+        writeFile(root() + QStringLiteral("/run/udev/data/b8:%1").arg(minor), "E:ID_FS_TYPE=" + type + "\nE:ID_FS_LABEL_ENC=" + label + "\nE:ID_FS_UUID=uuid-" + name.toLatin1() + "\n");
+    }
+    std::unique_ptr<QMenu> menu(const char* id, bool classic, bool shift = false) {
+        return std::unique_ptr<QMenu>(page->buildContextMenu(QString::fromLatin1(id), classic, shift));
+    }
+    void select(const QStringList& ids) {
+        for(int i = 0; i < ids.size(); ++i)
+            QTest::mouseClick(page->viewport(), Qt::LeftButton, i ? Qt::ControlModifier : Qt::NoModifier, page->tileRect(ids.at(i)).center());
+    }
+    static bool haveBus() { return QDBusConnection::sessionBus().isConnected(); }
+
+private Q_SLOTS:
+    void initTestCase() {
+        QVERIFY(dir_.isValid());
+        block(QStringLiteral("sda2"), 2, "ext4", "Sistema");
+        block(QStringLiteral("sdb1"), 17, "ext4", "Dados");
+        block(QStringLiteral("sdc1"), 33, "vfat", "PEN\\x20DRIVE");
+        block(QStringLiteral("sdd1"), 49, "vfat", "OFF");
+        block(QStringLiteral("sde1"), 65, "ext4", "Arquivo");
+        writeFile(root() + QStringLiteral("/etc/fstab"), "# test\nUUID=uuid-sda2 / ext4 defaults 0 1\nUUID=uuid-sde1 /srv/arquivo ext4 noauto 0 2\n");
+        writeFile(dir_.path() + QStringLiteral("/bin/gnome-disks"), "#!/bin/sh\nprintf '%s\\n' \"$@\" > '" + QFile::encodeName(toolLog()) + "'\n", true);
+        path_ = qgetenv("PATH");
+        ExplorerVolume::setSystemRootForTests(root());
+        if(haveBus()) {
+            QDBusConnection server = QDBusConnection::connectToBus(QDBusConnection::SessionBus, QStringLiteral("fake-udisks"));
+            QVERIFY(server.registerVirtualObject(QStringLiteral("/org/freedesktop/UDisks2"), &udisks_, QDBusConnection::SubPath));
+            QVERIFY(server.registerService(QStringLiteral("org.freedesktop.UDisks2")));
+            QDBusConnection::connectToBus(QDBusConnection::SessionBus, QStringLiteral("udisks-client"));
+            ExplorerVolume::setBusForTests(QStringLiteral("udisks-client"));
+        }
+        else ExplorerVolume::setBusForTests(QStringLiteral("no-such-bus"));   // never the system bus
+    }
+    void init() {
+        qputenv("PATH", QByteArray(QFile::encodeName(dir_.path() + QStringLiteral("/bin")) + ":" + path_));
+        QFile::remove(toolLog());
+        udisks_.calls.clear();
+        udisks_.error.clear();
+        pinned_.clear(); terminals_.clear(); properties_.clear();
+        source = new FakeSource;
+        source->list = fixture();
+        page = new ExplorerComputerPage(source);
+        source->setParent(page);
+        page->togglePin = [this](const QString& uri) { pinned_ << uri; };
+        page->isPinned = [](const QString&) { return false; };
+        page->showProperties = [this](const QString& uri) { properties_ << uri; };
+        page->openTerminal = [this](const QString& uri) { terminals_ << uri; };
+        page->resize(1262, 684);
+        page->show();
+        QVERIFY(QTest::qWaitForWindowExposed(page));
+    }
+    void cleanup() { delete page; page = nullptr; source = nullptr; qputenv("PATH", path_); }
+    void cleanupTestCase() { ExplorerVolume::setSystemRootForTests(QString()); }
+
+    void probeReadsFstabAndUdev() {
+        const auto usb = ExplorerVolume::probe(QStringLiteral("/dev/sdc1"), QStringLiteral("/media/x/PEN DRIVE"));
+        QCOMPARE(usb.fsType, QStringLiteral("vfat"));
+        QCOMPARE(usb.label, QStringLiteral("PEN DRIVE"));
+        QCOMPARE(usb.size, qint64(1) << 30);
+        QVERIFY(!usb.system && !usb.inFstab && !ExplorerVolume::canRename(usb));   // FAT is renamed unmounted only
+        QVERIFY(ExplorerVolume::canRename(ExplorerVolume::probe(QStringLiteral("/dev/sdc1"), QString())));
+        const auto listed = ExplorerVolume::probe(QStringLiteral("/dev/sde1"), QString());
+        QVERIFY(listed.inFstab && !ExplorerVolume::canRename(listed) && !ExplorerVolume::canFormat(listed));
+        const auto system = ExplorerVolume::probe(QStringLiteral("/dev/sda2"), QStringLiteral("/"));
+        QVERIFY(system.system && !ExplorerVolume::canRename(system) && !ExplorerVolume::canFormat(system));
+        QVERIFY(!ExplorerVolume::openFormatTool(system));
+        QVERIFY(!ExplorerVolume::canRename(ExplorerVolume::probe(QStringLiteral("/dev/zz9"), QString())));   // unknown file system
+    }
+
+    void modernMenusFollowTheMeasuredOrderPerKind() {
+        const auto check = [this](const char* id, const QStringList& rows, const QStringList& buttons) {
+            const auto m = menu(id, false);
+            QCOMPARE(texts(m.get()), rows);
+            QCOMPARE(iconRow(m.get()), buttons);
+        };
+        const char* open = "Abrir"; const char* tab = "Abrir em nova guia"; const char* win = "Abrir em nova janela";
+        const char* pin = "Fixar no Acesso rápido"; const char* prop = "Propriedades"; const char* more = "Mostrar mais opções";
+        check("sys", S({open, tab, win, pin, prop, "-", more}), S({"menuCopy(off)", "menuRename(off)"}));
+        check("data", S({open, tab, win, "Formatar…", pin, prop, "-", more}), S({"menuCopy", "menuRename"}));
+        check("usb", S({open, tab, win, "Formatar…", "Ejetar", pin, prop, "-", more}), S({"menuCopy", "menuRename(off)"}));
+        check("off", S({open, tab, win, "Formatar…", "Ejetar", prop, "-", more}), S({"menuRename"}));
+        check("tab", S({open, tab, win, pin, prop, "-", more}), S({"menuCopy", "menuRename(off)"}));
+        check("cd", S({open, tab, win, "Ejetar", pin, prop, "-", more}), S({"menuCopy"}));
+        check("nocd", S({"Ejetar", "-", more}), S({}));
+        check("net", S({open, tab, win, "Desconectar-se", pin, prop, "-", more}), S({"menuCopy"}));
+    }
+
+    void classicMenusFollowTheMeasuredOrderPerKind() {
+        const char* open = "Abrir"; const char* tab = "Abrir em nova guia"; const char* win = "Abrir em nova janela";
+        const char* pin = "Fixar no Acesso rápido"; const char* prop = "Propriedades"; const char* link = "Criar atalho"; const char* ren = "Renomear";
+        QCOMPARE(texts(menu("sys", true).get()), S({open, tab, win, pin, "-", "Copiar", "-", link, ren, "-", prop}));
+        QVERIFY(!row(menu("sys", true).get(), "explorerComputerRename")->isEnabled());
+        QVERIFY(!row(menu("sys", true).get(), "explorerComputerCopy")->isEnabled());
+        QCOMPARE(texts(menu("data", true).get()), S({open, tab, win, pin, "-", "Formatar…", "-", "Copiar", "-", link, ren, "-", prop}));
+        QCOMPARE(texts(menu("usb", true).get()), S({open, tab, win, pin, "-", "Formatar…", "Ejetar", "-", "Copiar", "-", link, ren, "-", prop}));
+        QCOMPARE(texts(menu("cd", true).get()), S({open, tab, win, pin, "-", "Ejetar", "-", "Copiar", "-", link, "-", prop}));
+        QCOMPARE(texts(menu("net", true).get()), S({open, tab, win, pin, "-", "Desconectar-se", "-", "Copiar", "-", link, "-", prop}));
+    }
+
+    void withoutADiskToolThereIsNoFormatRow() {
+        qputenv("PATH", QFile::encodeName(dir_.path() + QStringLiteral("/nothing-here")));
+        QVERIFY(!row(menu("data", false).get(), "explorerComputerFormat"));
+        QVERIFY(!row(menu("data", true).get(), "explorerComputerFormat"));
+    }
+
+    void shiftAddsTheTerminalToTheClassicMenu() {
+        QVERIFY(!row(menu("data", true).get(), "explorerComputerTerminal"));
+        QVERIFY(!row(menu("data", false).get(), "explorerComputerTerminal"));
+        // a real Shift + right click: the classic menu opens directly
+        QStringList seen;
+        page->setMenuExecutor([&](QMenu* m, const QPoint&) {
+            seen = texts(m);
+            if(QAction* a = row(m, "explorerComputerTerminal")) a->trigger();
+            m->deleteLater();
+        });
+        const QPoint at = page->tileRect(QStringLiteral("data")).center();
+        QContextMenuEvent event(QContextMenuEvent::Mouse, at, page->viewport()->mapToGlobal(at), Qt::ShiftModifier);
+        QApplication::sendEvent(page->viewport(), &event);
+        QCOMPARE(seen.mid(3, 3), S({"Fixar no Acesso rápido", "Abrir no Terminal", "-"}));
+        QCOMPARE(terminals_, QStringList{QStringLiteral("file:///tmp/p17m/data")});
+    }
+
+    void aSelectionOfSeveralHasTheShortListsAndActsOnAll() {
+        select({QStringLiteral("data"), QStringLiteral("usb")});
+        QCOMPARE(page->selectedIds().size(), 2);
+        const auto modern = menu("usb", false);
+        QCOMPARE(texts(modern.get()), S({"Abrir", "Abrir em nova janela", "Fixar no Acesso rápido", "-", "Mostrar mais opções"}));
+        QCOMPARE(iconRow(modern.get()), QStringList());
+        const auto classic = menu("usb", true);
+        QCOMPARE(texts(classic.get()), S({"Abrir", "Abrir em nova janela", "Fixar no Acesso rápido", "-", "Criar atalho"}));
+        row(classic.get(), "explorerComputerPin")->trigger();
+        QCOMPARE(pinned_, (QStringList{QStringLiteral("file:///tmp/p17m/data"), QStringLiteral("file:///tmp/p17m/usb")}));
+        QSignalSpy open(page, &ExplorerComputerPage::openRequested);
+        row(classic.get(), "explorerComputerNewWindow")->trigger();
+        QCOMPARE(open.size(), 2);
+        QCOMPARE(open.at(0).at(0).toString(), QStringLiteral("file:///tmp/p17m/data"));
+        QCOMPARE(open.at(1).at(0).toString(), QStringLiteral("file:///tmp/p17m/usb"));
+        QCOMPARE(open.at(1).at(1).toInt(), int(ExplorerComputerPage::OpenTarget::NewWindow));
+        QDir(desktop()).removeRecursively();
+        row(classic.get(), "explorerComputerShortcut")->trigger();
+        QCOMPARE(QDir(desktop()).entryList(QDir::Files).size(), 2);
+    }
+
+    void createShortcutWritesALinkAndNeverOverwrites() {
+        QDir(desktop()).removeRecursively();
+        QVERIFY(QDir().mkpath(desktop()));
+        const QString taken = desktop() + QStringLiteral("/Dados - Atalho.desktop");
+        writeFile(taken, "mine\n");
+        row(menu("data", true).get(), "explorerComputerShortcut")->trigger();
+        QFile old(taken);
+        QVERIFY(old.open(QIODevice::ReadOnly));
+        QCOMPARE(old.readAll(), QByteArray("mine\n"));
+        QFile made(desktop() + QStringLiteral("/Dados - Atalho (2).desktop"));
+        QVERIFY(made.open(QIODevice::ReadOnly));
+        const QByteArray body = made.readAll();
+        QVERIFY(body.contains("Type=Link\n"));
+        QVERIFY(body.contains("URL=file:///tmp/p17m/data\n"));
+        QVERIFY(body.contains("Icon=drive-harddisk\n"));
+    }
+
+    void formatOpensTheDiskToolOnThatDevice() {
+        row(menu("data", false).get(), "explorerComputerFormat")->trigger();
+        QTRY_VERIFY(QFile::exists(toolLog()));
+        QFile log(toolLog());
+        QVERIFY(log.open(QIODevice::ReadOnly));
+        QTRY_COMPARE((log.seek(0), log.readAll()), QByteArray("--block-device\n/dev/sdb1\n--format-device\n"));
+    }
+
+    void ejectAndDisconnectReachTheSource() {
+        row(menu("usb", false).get(), "explorerComputerEject")->trigger();
+        row(menu("nocd", false).get(), "explorerComputerEject")->trigger();
+        row(menu("net", true).get(), "explorerComputerEject")->trigger();
+        QCOMPARE(source->ejected, S({"usb", "nocd", "net"}));
+    }
+
+    void copyPutsTheDriveOnTheClipboardButNeverTheSystemRoot() {
+        QApplication::clipboard()->clear();
+        row(menu("data", true).get(), "explorerComputerCopy")->trigger();
+        QVERIFY(QApplication::clipboard()->mimeData()->hasUrls());
+        QCOMPARE(QApplication::clipboard()->mimeData()->urls(), QList<QUrl>{QUrl(QStringLiteral("file:///tmp/p17m/data"))});
+        QApplication::clipboard()->clear();
+        select({QStringLiteral("sys")});
+        QTest::keyClick(page, Qt::Key_C, Qt::ControlModifier);
+        QVERIFY(!QApplication::clipboard()->mimeData() || !QApplication::clipboard()->mimeData()->hasUrls());
+    }
+
+    void propertiesOfAMountedAndOfAnUnmountedVolume() {
+        row(menu("data", false).get(), "explorerComputerProperties")->trigger();
+        QCOMPARE(properties_, QStringList{QStringLiteral("file:///tmp/p17m/data")});
+        row(menu("off", false).get(), "explorerComputerProperties")->trigger();
+        auto* box = page->window()->findChild<QWidget*>(QStringLiteral("explorerVolumeProperties"));
+        QVERIFY(box && box->isVisible());
+        QCOMPARE(box->findChild<QLabel*>(QStringLiteral("volumeDevice"))->text(), QStringLiteral("/dev/sdd1"));
+        QCOMPARE(box->findChild<QLabel*>(QStringLiteral("volumeFs"))->text(), QStringLiteral("vfat"));
+        QCOMPARE(properties_.size(), 1);
+        box->close();
+    }
+
+    void f2RenamesTheLabelThroughUDisks() {
+        if(!haveBus()) QSKIP("no private session bus (run under dbus-run-session)");
+        QSignalSpy errors(page, &ExplorerComputerPage::errorOccurred);
+        select({QStringLiteral("data")});
+        QTest::keyClick(page, Qt::Key_F2);
+        QLineEdit* editor = page->renameEditor();
+        QVERIFY(editor && editor->isVisible());
+        QCOMPARE(editor->text(), QStringLiteral("Dados"));
+        QCOMPARE(editor->maxLength(), 16);
+        QTest::keyClicks(editor, QStringLiteral("Fotos"));
+        QTest::keyClick(editor, Qt::Key_Return);
+        QVERIFY(!page->renameEditor());
+        QTRY_COMPARE(udisks_.calls, (QStringList{QStringLiteral("ResolveDevice /dev/sdb1"),
+                                                QStringLiteral("SetLabel /org/freedesktop/UDisks2/block_devices/sdb1 Fotos")}));
+        QVERIFY(udisks_.interactive);                 // polkit may ask
+        QTRY_COMPARE(source->refreshCalls, 1);
+        QCOMPARE(source->opened, QStringList());       // Enter in the editor does not open the drive
+        QCOMPARE(errors.size(), 0);
+    }
+
+    void escapeCancelsAndARefusalIsReported() {
+        if(!haveBus()) QSKIP("no private session bus (run under dbus-run-session)");
+        QSignalSpy errors(page, &ExplorerComputerPage::errorOccurred);
+        QVERIFY(page->startRename(QStringLiteral("data")));
+        QTest::keyClicks(page->renameEditor(), QStringLiteral("x"));
+        QTest::keyClick(page->renameEditor(), Qt::Key_Escape);
+        QVERIFY(!page->renameEditor());
+        QTest::qWait(100);
+        QCOMPARE(udisks_.calls, QStringList());
+        udisks_.error = QStringLiteral("org.freedesktop.UDisks2.Error.NotAuthorized");
+        QVERIFY(page->startRename(QStringLiteral("off")));
+        QTest::keyClicks(page->renameEditor(), QStringLiteral("NOVO"));
+        QTest::keyClick(page->renameEditor(), Qt::Key_Return);
+        QTRY_COMPARE(errors.size(), 1);
+        QVERIFY(errors.at(0).at(0).toString().contains(QStringLiteral("refused by the test")));
+        QCOMPARE(source->refreshCalls, 0);
+        // a dismissed authentication dialog says nothing
+        udisks_.error = QStringLiteral("org.freedesktop.UDisks2.Error.NotAuthorizedDismissed");
+        udisks_.calls.clear();
+        QVERIFY(page->startRename(QStringLiteral("off")));
+        QTest::keyClicks(page->renameEditor(), QStringLiteral("OUTRO"));
+        QTest::keyClick(page->renameEditor(), Qt::Key_Return);
+        QTRY_COMPARE(udisks_.calls.size(), 2);
+        QTest::qWait(100);
+        QCOMPARE(errors.size(), 1);
+    }
+
+    void theSystemDiskAndFstabVolumesCannotBeRenamed() {
+        for(const char* id : {"sys", "tab", "usb", "cd", "net"}) QVERIFY2(!page->startRename(QString::fromLatin1(id)), id);
+        select({QStringLiteral("sys")});
+        QTest::keyClick(page, Qt::Key_F2);
+        QVERIFY(!page->renameEditor());
+    }
+};
+
+int main(int argc, char** argv) {
+    QTemporaryDir home;
+    if(!home.isValid()) return 2;
+    qputenv("HOME", home.path().toUtf8());
+    qputenv("XDG_CONFIG_HOME", (home.path() + QStringLiteral("/.config")).toUtf8());
+    qputenv("XDG_CACHE_HOME", (home.path() + QStringLiteral("/.cache")).toUtf8());
+    qputenv("XDG_DATA_HOME", (home.path() + QStringLiteral("/.local/share")).toUtf8());
+    qputenv("GIO_USE_VOLUME_MONITOR", "unix");
+    qputenv("LC_ALL", "C.UTF-8");
+    qunsetenv("LANGUAGE");
+    PCManFM::Application app(argc, argv);
+    app.init();
+    app.settings().load(QStringLiteral("volumemenu-test"));
+    app.setQuitOnLastWindowClosed(false);
+    VolumeMenuTest t;
+    return QTest::qExec(&t, argc, argv);
+}
+#include "tst_volumemenu.moc"
