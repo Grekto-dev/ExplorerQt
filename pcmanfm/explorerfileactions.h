@@ -15,7 +15,7 @@ namespace ExplorerFileActions {
 bool canMountImages();
 void mountImage(QWidget* parent, const QString& path);
 
-// "Instalar": copies the font to the fonts folder of the user. False for a file that is already there.
+// "Instalar": copies the font to the fonts folder of the user (of a link, the font it leads to). False for a file that is already there.
 QString userFontsDir();
 bool canInstallFont(const Fm::FilePath& font);
 void installFont(QWidget* parent, const Fm::FilePath& font);
