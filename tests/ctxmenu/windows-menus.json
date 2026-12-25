@@ -1,0 +1,4007 @@
+{
+ "system": "Windows 11 build 26300.9711 pt-BR, measured on 2026-12-25",
+ "about": "Rows read from the real Windows menus (UI Automation / HMENU), one entry per place, kind and menu; 'windows' names the measured target. tst_menumatrix opens the same menus of the application and compares: rows in 'omitted' (and in the 'omit' of a case) must NOT be there, 'labels' have another name here, 'adapted' says what differs on purpose.",
+ "labels": {
+  "Compartilhar com": "Enviar para",
+  "Abrir com…": "Abrir com",
+  "Compactar para…": "Compactar para…"
+ },
+ "omitted": {
+  "Enviar para o Meu Telefone": "Windows Phone Link",
+  "7-Zip": "program installed on the measured machine",
+  "Perguntar ao Copilot": "Copilot",
+  "Ações de IA": "Windows AI service",
+  "Edite com o Clipchamp": "Windows app: the programs of this system are under Open with",
+  "Editar com o Paint": "Windows app: the programs of this system are under Open with",
+  "Editar com o Visualizador de Fotos": "Windows app: the programs of this system are under Open with",
+  "Adicione à fila de reprodução do Reprodutor Multimídia": "Windows app: the programs of this system are under Open with",
+  "Toque com o Reprodutor Multimídia": "Windows app: the programs of this system are under Open with",
+  "Editar": "the same as Edit in the text editor",
+  "Imprimir": "no print command that is safe for any file (lp would send it straight to the queue)",
+  "Verificar com o Microsoft Defender…": "Windows antivirus",
+  "Conceder acesso a": "Windows file sharing",
+  "Compartilhar": "in the classic menu: the same destinations as Send to, right below",
+  "Restaurar versões anteriores": "Windows volume shadow copies",
+  "Incluir na biblioteca": "Windows libraries",
+  "Fixar em Iniciar": "Windows Start menu",
+  "Fixar na barra de tarefas": "Windows task bar",
+  "Transmitir para Dispositivo": "Windows media streaming",
+  "Abrir em novo processo": "one process serves every window",
+  "Abrir janela do PowerShell aqui": "Open in Terminal is the equivalent",
+  "Personalizar esta pasta…": "Windows folder templates",
+  "Executar como administrador": "would run an arbitrary file as root",
+  "Solucionar problemas de compatibilidade": "Windows compatibility layer",
+  "Executar com o PowerShell": "Open already runs a script, after asking",
+  "Gravar imagem do disco": "writes over a disk: left to the disk tool, under Open with",
+  "Instalar para todos os usuários": "needs administrator rights",
+  "Salvar pesquisa": "Windows saved searches (.search-ms)",
+  "Mapear unidade de rede…": "drive letters",
+  "Desconectar unidade de rede…": "drive letters"
+ },
+ "ours": {
+  "Extrair aqui": "kept beside Extract all (7-Zip has it on Windows)",
+  "Confiar neste executável": "the permission to run that the desktop asks for",
+  "Selecionar tudo": "only with Shift + right click",
+  "Mostrar arquivos ocultos": "only with Shift + right click"
+ },
+ "ours_shift": {
+  "Abrir com": "folder: only with Shift + right click",
+  "Novo": "folder: only with Shift + right click"
+ },
+ "cases": [
+  {
+   "place": "folder",
+   "kind": "unknown",
+   "menu": "modern",
+   "windows": "pasta comum / xyzq",
+   "groups": [
+    [
+     {"t": "Abrir com", "key": "Enter"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "unknown",
+   "menu": "classic",
+   "windows": "pasta comum / xyzq",
+   "groups": [
+    [
+     {"t": "Abrir com", "default": true},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "txt",
+   "menu": "modern",
+   "windows": "pasta comum / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "txt",
+   "menu": "classic",
+   "windows": "pasta comum / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "txt",
+   "menu": "shift",
+   "windows": "pasta comum / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "ini",
+   "menu": "modern",
+   "windows": "pasta comum / ini",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "ini",
+   "menu": "classic",
+   "windows": "pasta comum / ini",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "html",
+   "menu": "modern",
+   "windows": "pasta comum / html",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "html",
+   "menu": "classic",
+   "windows": "pasta comum / html",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "pdf",
+   "menu": "modern",
+   "windows": "pasta comum / pdf",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "pdf",
+   "menu": "classic",
+   "windows": "pasta comum / pdf",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "script",
+   "menu": "modern",
+   "windows": "pasta comum / ps1",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Executar com o PowerShell"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "script",
+   "menu": "classic",
+   "windows": "pasta comum / ps1",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Editar"},
+     {"t": "Executar com o PowerShell"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "svg",
+   "menu": "modern",
+   "windows": "pasta comum / svg",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "svg",
+   "menu": "classic",
+   "windows": "pasta comum / svg",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "jpg",
+   "menu": "modern",
+   "windows": "pasta comum / jpg",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Ações de IA"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Girar para a direita"},
+     {"t": "Girar para a esquerda"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Editar com o Paint"},
+     {"t": "Editar com o Visualizador de Fotos"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "jpg",
+   "menu": "classic",
+   "windows": "pasta comum / jpg",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Editar com o Visualizador de Fotos"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar com o Paint"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"}
+    ],
+    [
+     {"t": "Girar para a direita"},
+     {"t": "Girar para a esquerda"}
+    ],
+    [
+     {"t": "Transmitir para Dispositivo"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "jpg",
+   "menu": "shift",
+   "windows": "pasta comum / jpg",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Editar com o Visualizador de Fotos"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar com o Paint"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"}
+    ],
+    [
+     {"t": "Girar para a direita"},
+     {"t": "Girar para a esquerda"}
+    ],
+    [
+     {"t": "Transmitir para Dispositivo"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "png",
+   "menu": "modern",
+   "windows": "pasta comum / png",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Ações de IA"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Girar para a direita"},
+     {"t": "Girar para a esquerda"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Editar com o Paint"},
+     {"t": "Editar com o Visualizador de Fotos"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "png",
+   "menu": "classic",
+   "windows": "pasta comum / png",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Editar com o Visualizador de Fotos"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar com o Paint"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"}
+    ],
+    [
+     {"t": "Girar para a direita"},
+     {"t": "Girar para a esquerda"}
+    ],
+    [
+     {"t": "Transmitir para Dispositivo"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "gif",
+   "menu": "modern",
+   "windows": "pasta comum / gif",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Editar com o Paint"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "gif",
+   "menu": "classic",
+   "windows": "pasta comum / gif",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar com o Paint"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"}
+    ],
+    [
+     {"t": "Transmitir para Dispositivo"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "mp3",
+   "menu": "modern",
+   "windows": "pasta comum / mp3",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Edite com o Clipchamp"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "mp3",
+   "menu": "classic",
+   "windows": "pasta comum / mp3",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Adicione à fila de reprodução do Reprodutor Multimídia"},
+     {"t": "Toque com o Reprodutor Multimídia"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Transmitir para Dispositivo"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "mp4",
+   "menu": "modern",
+   "windows": "pasta comum / mp4",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Edite com o Clipchamp"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "mp4",
+   "menu": "classic",
+   "windows": "pasta comum / mp4",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Adicione à fila de reprodução do Reprodutor Multimídia"},
+     {"t": "Toque com o Reprodutor Multimídia"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Transmitir para Dispositivo"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "zip",
+   "menu": "modern",
+   "windows": "pasta comum / zip",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Extrair Tudo…"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "omit": {
+    "Abrir em nova guia": "Windows opens an archive as a folder; here it is a file",
+    "Abrir em nova janela": "Windows opens an archive as a folder; here it is a file"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "zip",
+   "menu": "classic",
+   "windows": "pasta comum / zip",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Adicionar aos Favoritos"}
+    ],
+    [
+     {"t": "Extrair Tudo…"},
+     {"t": "7-Zip"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Abrir em nova guia": "Windows opens an archive as a folder; here it is a file",
+    "Abrir em nova janela": "Windows opens an archive as a folder; here it is a file"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "7z",
+   "menu": "modern",
+   "windows": "pasta comum / 7z",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Extrair Tudo…"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "omit": {
+    "Abrir em nova guia": "Windows opens an archive as a folder; here it is a file",
+    "Abrir em nova janela": "Windows opens an archive as a folder; here it is a file"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "7z",
+   "menu": "classic",
+   "windows": "pasta comum / 7z",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Adicionar aos Favoritos"}
+    ],
+    [
+     {"t": "Extrair Tudo…"},
+     {"t": "7-Zip"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Abrir em nova guia": "Windows opens an archive as a folder; here it is a file",
+    "Abrir em nova janela": "Windows opens an archive as a folder; here it is a file"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "elf",
+   "menu": "modern",
+   "windows": "pasta comum / exe",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Executar como administrador"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "elf",
+   "menu": "classic",
+   "windows": "pasta comum / exe",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Executar como administrador"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Solucionar problemas de compatibilidade"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Fixar na barra de tarefas"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "iso",
+   "menu": "modern",
+   "windows": "pasta comum / iso",
+   "groups": [
+    [
+     {"t": "Montar", "key": "Enter"}
+    ],
+    [
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "adapted": {
+    "why": "the row is added, Open stays the default: a double click opens the image with the program associated to it",
+    "before": {
+     "Montar": ["Abrir"]
+    },
+    "keep": ["Montar"],
+    "key": {
+     "Abrir": "Enter",
+     "Montar": ""
+    }
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "iso",
+   "menu": "classic",
+   "windows": "pasta comum / iso",
+   "groups": [
+    [
+     {"t": "Montar", "default": true},
+     {"t": "Gravar imagem do disco"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "adapted": {
+    "why": "the row is added, Open stays the default: a double click opens the image with the program associated to it",
+    "before": {
+     "Montar": ["Abrir"]
+    },
+    "keep": ["Montar"],
+    "default": "Abrir"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "ttf",
+   "menu": "modern",
+   "windows": "pasta comum / ttf",
+   "groups": [
+    [
+     {"t": "Imprimir"}
+    ],
+    [
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "adapted": {
+    "why": "Windows' modern list starts with Print there (no print command here); Open keeps its place",
+    "before": {
+     "Abrir com": ["Abrir"]
+    },
+    "key": {
+     "Abrir": "Enter"
+    }
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "ttf",
+   "menu": "classic",
+   "windows": "pasta comum / ttf",
+   "groups": [
+    [
+     {"t": "Visualizar", "default": true},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Instalar"},
+     {"t": "Instalar para todos os usuários"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "adapted": {
+    "why": "the row keeps the name Open",
+    "rename": {
+     "Visualizar": "Abrir"
+    }
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "lnk-file",
+   "menu": "modern",
+   "windows": "pasta comum / lnkarq.lnk",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Abrir local do arquivo"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "lnk-file",
+   "menu": "classic",
+   "windows": "pasta comum / lnkarq.lnk",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir local do arquivo"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "lnk-folder",
+   "menu": "modern",
+   "windows": "pasta comum / lnkpasta.lnk",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Abrir local de pasta"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "omit": {
+    "Compartilhar com": "a link to a folder is a folder here, and folders have no Share",
+    "Compartilhar": "a link to a folder is a folder here, and folders have no Share"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "lnk-folder",
+   "menu": "classic",
+   "windows": "pasta comum / lnkpasta.lnk",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir local de pasta"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Incluir na biblioteca"},
+     {"t": "Fixar em Iniciar"}
+    ],
+    [
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Compartilhar com": "a link to a folder is a folder here, and folders have no Share",
+    "Compartilhar": "a link to a folder is a folder here, and folders have no Share"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "folder",
+   "menu": "modern",
+   "windows": "pasta comum / pasta",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "folder",
+   "menu": "classic",
+   "windows": "pasta comum / pasta",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Restaurar versões anteriores"},
+     {"t": "Incluir na biblioteca"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "folder",
+   "menu": "shift",
+   "windows": "pasta comum / pasta",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em novo processo"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "Abrir janela do PowerShell aqui"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Restaurar versões anteriores"},
+     {"t": "Incluir na biblioteca"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "folder/clipboard",
+   "menu": "modern",
+   "windows": "pasta comum / pasta (area de transferencia com arquivo)",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Colar", "Renomear", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "folder/clipboard",
+   "menu": "classic",
+   "windows": "pasta comum / pasta (area de transferencia com arquivo)",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Restaurar versões anteriores"},
+     {"t": "Incluir na biblioteca"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"},
+     {"t": "Colar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "2-folders",
+   "menu": "modern",
+   "windows": "pasta comum / 2 pastas",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "2-folders",
+   "menu": "classic",
+   "windows": "pasta comum / 2 pastas",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "2-folders",
+   "menu": "shift",
+   "windows": "pasta comum / 2 pastas",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em novo processo"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "Abrir janela do PowerShell aqui"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "folder+file",
+   "menu": "modern",
+   "windows": "pasta comum / pasta + arquivo (clique na pasta)",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Excluir"],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "folder+file",
+   "menu": "classic",
+   "windows": "pasta comum / pasta + arquivo (clique na pasta)",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Abrir no Terminal"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "2-same",
+   "menu": "modern",
+   "windows": "pasta comum / 2 arquivos iguais (txt)",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "2-same",
+   "menu": "classic",
+   "windows": "pasta comum / 2 arquivos iguais (txt)",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "2-same",
+   "menu": "shift",
+   "windows": "pasta comum / 2 arquivos iguais (txt)",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "folder",
+   "kind": "2-diff",
+   "menu": "modern",
+   "windows": "pasta comum / 2 tipos diferentes (txt+jpg)",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "folder",
+   "kind": "2-diff",
+   "menu": "classic",
+   "windows": "pasta comum / 2 tipos diferentes (txt+jpg)",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "folder",
+   "kind": "2-jpg",
+   "menu": "modern",
+   "windows": "pasta comum / 2 imagens (jpg)",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Girar para a direita"},
+     {"t": "Girar para a esquerda"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Editar com o Paint"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "omit": {
+    "Definir como fundo da área de trabalho": "one picture at a time: there is no slide show to set"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "2-jpg",
+   "menu": "classic",
+   "windows": "pasta comum / 2 imagens (jpg)",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar com o Paint"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"}
+    ],
+    [
+     {"t": "Girar para a direita"},
+     {"t": "Girar para a esquerda"}
+    ],
+    [
+     {"t": "Transmitir para Dispositivo"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Definir como fundo da área de trabalho": "one picture at a time: there is no slide show to set"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "background",
+   "menu": "modern",
+   "windows": "pasta comum / fundo (area de transferencia vazia)",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"}
+    ],
+    [
+     {"t": "Novo"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": [],
+   "omit": {
+    "Agrupar por": "the folder model does not group"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "background",
+   "menu": "classic",
+   "windows": "pasta comum / fundo (area de transferencia vazia)",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"},
+     {"t": "Atualizar"}
+    ],
+    [
+     {"t": "Personalizar esta pasta…"}
+    ],
+    [
+     {"t": "Colar", "off": true},
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Conceder acesso a"}
+    ],
+    [
+     {"t": "Novo"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Agrupar por": "the folder model does not group"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "background",
+   "menu": "shift",
+   "windows": "pasta comum / fundo (area de transferencia vazia)",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"},
+     {"t": "Atualizar"}
+    ],
+    [
+     {"t": "Personalizar esta pasta…"}
+    ],
+    [
+     {"t": "Colar", "off": true},
+     {"t": "Abrir no Terminal"},
+     {"t": "Abrir janela do PowerShell aqui"}
+    ],
+    [
+     {"t": "Conceder acesso a"}
+    ],
+    [
+     {"t": "Novo"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Agrupar por": "the folder model does not group"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "background/clipboard",
+   "menu": "modern",
+   "windows": "pasta comum / fundo (area de transferencia com arquivo)",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"}
+    ],
+    [
+     {"t": "Novo"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Colar"],
+   "omit": {
+    "Agrupar por": "the folder model does not group"
+   }
+  },
+  {
+   "place": "folder",
+   "kind": "background/clipboard",
+   "menu": "classic",
+   "windows": "pasta comum / fundo (area de transferencia com arquivo)",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"},
+     {"t": "Atualizar"}
+    ],
+    [
+     {"t": "Personalizar esta pasta…"}
+    ],
+    [
+     {"t": "Colar"},
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Conceder acesso a"}
+    ],
+    [
+     {"t": "Novo"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Agrupar por": "the folder model does not group"
+   }
+  },
+  {
+   "place": "readonly",
+   "kind": "folder",
+   "menu": "modern",
+   "windows": "CD (só leitura) / pasta",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Copiar"]
+  },
+  {
+   "place": "readonly",
+   "kind": "folder",
+   "menu": "classic",
+   "windows": "CD (só leitura) / pasta",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "readonly",
+   "kind": "background",
+   "menu": "modern",
+   "windows": "CD (só leitura) / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"}
+    ],
+    [
+     {"t": "Desfazer Excluir", "key": "Ctrl+Z"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": [],
+   "omit": {
+    "Agrupar por": "the folder model does not group",
+    "Desfazer Excluir": "state of the measured machine: something had just been deleted (the row exists here too, tests/undo)"
+   }
+  },
+  {
+   "place": "readonly",
+   "kind": "background",
+   "menu": "classic",
+   "windows": "CD (só leitura) / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"},
+     {"t": "Atualizar"}
+    ],
+    [
+     {"t": "Personalizar esta pasta…"}
+    ],
+    [
+     {"t": "Colar", "off": true},
+     {"t": "Desfazer Excluir"},
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Conceder acesso a"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Agrupar por": "the folder model does not group",
+    "Desfazer Excluir": "state of the measured machine: something had just been deleted (the row exists here too, tests/undo)"
+   }
+  },
+  {
+   "place": "network",
+   "kind": "txt",
+   "menu": "modern",
+   "windows": "pasta de rede (UNC) / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "text": true
+  },
+  {
+   "place": "network",
+   "kind": "txt",
+   "menu": "classic",
+   "windows": "pasta de rede (UNC) / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "network",
+   "kind": "jpg",
+   "menu": "modern",
+   "windows": "pasta de rede (UNC) / jpg",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Ações de IA"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Girar para a direita"},
+     {"t": "Girar para a esquerda"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Editar com o Paint"},
+     {"t": "Editar com o Visualizador de Fotos"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "network",
+   "kind": "jpg",
+   "menu": "classic",
+   "windows": "pasta de rede (UNC) / jpg",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Editar com o Visualizador de Fotos"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar com o Paint"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"}
+    ],
+    [
+     {"t": "Girar para a direita"},
+     {"t": "Girar para a esquerda"}
+    ],
+    [
+     {"t": "Transmitir para Dispositivo"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "network",
+   "kind": "folder",
+   "menu": "modern",
+   "windows": "pasta de rede (UNC) / pasta",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Excluir"]
+  },
+  {
+   "place": "network",
+   "kind": "folder",
+   "menu": "classic",
+   "windows": "pasta de rede (UNC) / pasta",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Restaurar versões anteriores"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "network",
+   "kind": "folder",
+   "menu": "shift",
+   "windows": "pasta de rede (UNC) / pasta",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em novo processo"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "Abrir janela do PowerShell aqui"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Restaurar versões anteriores"},
+     {"t": "Incluir na biblioteca"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "network",
+   "kind": "background",
+   "menu": "modern",
+   "windows": "pasta de rede (UNC) / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"}
+    ],
+    [
+     {"t": "Novo"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": [],
+   "omit": {
+    "Agrupar por": "the folder model does not group"
+   }
+  },
+  {
+   "place": "network",
+   "kind": "background",
+   "menu": "classic",
+   "windows": "pasta de rede (UNC) / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"},
+     {"t": "Atualizar"}
+    ],
+    [
+     {"t": "Personalizar esta pasta…"}
+    ],
+    [
+     {"t": "Colar", "off": true},
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Conceder acesso a"}
+    ],
+    [
+     {"t": "Novo"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Agrupar por": "the folder model does not group"
+   }
+  },
+  {
+   "place": "network",
+   "kind": "background",
+   "menu": "shift",
+   "windows": "pasta de rede (UNC) / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"},
+     {"t": "Atualizar"}
+    ],
+    [
+     {"t": "Personalizar esta pasta…"}
+    ],
+    [
+     {"t": "Colar", "off": true},
+     {"t": "Abrir no Terminal"},
+     {"t": "Abrir janela do PowerShell aqui"}
+    ],
+    [
+     {"t": "Conceder acesso a"}
+    ],
+    [
+     {"t": "Novo"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Agrupar por": "the folder model does not group"
+   }
+  },
+  {
+   "place": "search",
+   "kind": "txt",
+   "menu": "modern",
+   "windows": "resultado de pesquisa / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Abrir local do arquivo"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "text": true
+  },
+  {
+   "place": "search",
+   "kind": "txt",
+   "menu": "classic",
+   "windows": "resultado de pesquisa / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Abrir local do arquivo"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "search",
+   "kind": "txt",
+   "menu": "shift",
+   "windows": "resultado de pesquisa / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Abrir local do arquivo"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "search",
+   "kind": "jpg",
+   "menu": "modern",
+   "windows": "resultado de pesquisa / jpg",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Ações de IA"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Girar para a direita"},
+     {"t": "Girar para a esquerda"},
+     {"t": "Abrir local do arquivo"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Editar com o Paint"},
+     {"t": "Editar com o Visualizador de Fotos"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "search",
+   "kind": "jpg",
+   "menu": "classic",
+   "windows": "resultado de pesquisa / jpg",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Editar com o Visualizador de Fotos"},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar com o Paint"},
+     {"t": "Edite com o Clipchamp"},
+     {"t": "Definir como fundo da área de trabalho"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"}
+    ],
+    [
+     {"t": "Girar para a direita"},
+     {"t": "Girar para a esquerda"}
+    ],
+    [
+     {"t": "Transmitir para Dispositivo"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Abrir local do arquivo"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "search",
+   "kind": "folder",
+   "menu": "modern",
+   "windows": "resultado de pesquisa / pasta",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Abrir local de pasta"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Excluir"]
+  },
+  {
+   "place": "search",
+   "kind": "folder",
+   "menu": "classic",
+   "windows": "resultado de pesquisa / pasta",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Restaurar versões anteriores"},
+     {"t": "Incluir na biblioteca"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Abrir local de pasta"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "search",
+   "kind": "2-diff",
+   "menu": "modern",
+   "windows": "resultado de pesquisa / múltipla (clique no txt)",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+  },
+  {
+   "place": "search",
+   "kind": "2-diff",
+   "menu": "classic",
+   "windows": "resultado de pesquisa / múltipla (clique no txt)",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Recortar"},
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"},
+     {"t": "Excluir"},
+     {"t": "Renomear"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "search",
+   "kind": "background",
+   "menu": "modern",
+   "windows": "resultado de pesquisa / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"}
+    ],
+    [
+     {"t": "Desfazer Excluir", "key": "Ctrl+Z"},
+     {"t": "Salvar pesquisa"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": [],
+   "omit": {
+    "Agrupar por": "the folder model does not group",
+    "Desfazer Excluir": "state of the measured machine: something had just been deleted (the row exists here too, tests/undo)"
+   }
+  },
+  {
+   "place": "search",
+   "kind": "background",
+   "menu": "classic",
+   "windows": "resultado de pesquisa / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"},
+     {"t": "Atualizar"}
+    ],
+    [
+     {"t": "Colar", "off": true},
+     {"t": "Desfazer Excluir"}
+    ],
+    [
+     {"t": "Salvar pesquisa"}
+    ]
+   ],
+   "omit": {
+    "Agrupar por": "the folder model does not group",
+    "Desfazer Excluir": "state of the measured machine: something had just been deleted (the row exists here too, tests/undo)"
+   }
+  },
+  {
+   "place": "home",
+   "kind": "tile-known",
+   "menu": "modern",
+   "windows": "Início: Acesso rápido / pasta conhecida fixada (Downloads)",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Desafixar do Acesso rápido"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Copiar"]
+  },
+  {
+   "place": "home",
+   "kind": "tile-known",
+   "menu": "classic",
+   "windows": "Início: Acesso rápido / pasta conhecida fixada (Downloads)",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Desafixar do Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Restaurar versões anteriores"},
+     {"t": "Incluir na biblioteca"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "home",
+   "kind": "tile-known",
+   "menu": "shift",
+   "windows": "Início: Acesso rápido / pasta conhecida fixada (Downloads)",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em novo processo"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Desafixar do Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "Abrir janela do PowerShell aqui"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Restaurar versões anteriores"},
+     {"t": "Incluir na biblioteca"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "home",
+   "kind": "tile-frequent",
+   "menu": "modern",
+   "windows": "Início: Acesso rápido / pasta frequente (não fixada)",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Remover do Acesso rápido"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Copiar"]
+  },
+  {
+   "place": "home",
+   "kind": "tile-frequent",
+   "menu": "classic",
+   "windows": "Início: Acesso rápido / pasta frequente (não fixada)",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Remover do Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Restaurar versões anteriores"},
+     {"t": "Incluir na biblioteca"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "home",
+   "kind": "2-tiles",
+   "menu": "modern",
+   "windows": "Início: Acesso rápido / 2 pastas",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Desafixar do Acesso rápido"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Copiar"]
+  },
+  {
+   "place": "home",
+   "kind": "2-tiles",
+   "menu": "classic",
+   "windows": "Início: Acesso rápido / 2 pastas",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Abrir em nova janela"},
+     {"t": "Desafixar do Acesso rápido"},
+     {"t": "Abrir no Terminal"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "home",
+   "kind": "recent-txt",
+   "menu": "modern",
+   "windows": "Início: Recentes / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Abrir local do arquivo"},
+     {"t": "Remover da lista"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Copiar", "Compartilhar"],
+   "text": true
+  },
+  {
+   "place": "home",
+   "kind": "recent-txt",
+   "menu": "classic",
+   "windows": "Início: Recentes / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Remover da lista"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"}
+    ],
+    [
+     {"t": "Abrir local do arquivo"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "home",
+   "kind": "recent-txt",
+   "menu": "shift",
+   "windows": "Início: Recentes / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Remover da lista"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"}
+    ],
+    [
+     {"t": "Abrir local do arquivo"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "home",
+   "kind": "2-recent",
+   "menu": "modern",
+   "windows": "Início: Recentes / 2 arquivos",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Remover da lista"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Copiar", "Compartilhar"]
+  },
+  {
+   "place": "home",
+   "kind": "2-recent",
+   "menu": "classic",
+   "windows": "Início: Recentes / 2 arquivos",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Adicionar aos Favoritos"},
+     {"t": "Remover da lista"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ]
+  },
+  {
+   "place": "home",
+   "kind": "favorite-txt",
+   "menu": "modern",
+   "windows": "Início: Favoritos / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "key": "Enter"},
+     {"t": "Abrir com"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Abrir local do arquivo"},
+     {"t": "Remover dos Favoritos"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Perguntar ao Copilot"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Copiar", "Compartilhar"],
+   "text": true
+  },
+  {
+   "place": "home",
+   "kind": "favorite-txt",
+   "menu": "classic",
+   "windows": "Início: Favoritos / txt",
+   "groups": [
+    [
+     {"t": "Abrir", "default": true},
+     {"t": "Perguntar ao Copilot"},
+     {"t": "Editar"},
+     {"t": "Imprimir"},
+     {"t": "Editar no Bloco de Notas"},
+     {"t": "Remover dos Favoritos"},
+     {"t": "7-Zip"},
+     {"t": "Verificar com o Microsoft Defender…"},
+     {"t": "Abrir com…"}
+    ],
+    [
+     {"t": "Conceder acesso a"},
+     {"t": "Copiar como caminho"},
+     {"t": "Compartilhar"},
+     {"t": "Restaurar versões anteriores"}
+    ],
+    [
+     {"t": "Enviar para"}
+    ],
+    [
+     {"t": "Copiar"}
+    ],
+    [
+     {"t": "Criar atalho"}
+    ],
+    [
+     {"t": "Abrir local do arquivo"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "text": true
+  },
+  {
+   "place": "home",
+   "kind": "background",
+   "menu": "modern",
+   "windows": "Início / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por", "off": true},
+     {"t": "Agrupar por", "off": true}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": [],
+   "omit": {
+    "Desfazer Excluir": "state of the measured machine: something had just been deleted (the row exists here too, tests/undo)"
+   }
+  },
+  {
+   "place": "home",
+   "kind": "background",
+   "menu": "classic",
+   "windows": "Início / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por", "off": true},
+     {"t": "Agrupar por", "off": true},
+     {"t": "Atualizar"}
+    ],
+    [
+     {"t": "Colar", "off": true}
+    ]
+   ],
+   "omit": {
+    "Desfazer Excluir": "state of the measured machine: something had just been deleted (the row exists here too, tests/undo)"
+   }
+  },
+  {
+   "place": "computer",
+   "kind": "background",
+   "menu": "modern",
+   "windows": "Este Computador / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"}
+    ],
+    [
+     {"t": "Adicionar um local de rede"},
+     {"t": "Desfazer Excluir", "key": "Ctrl+Z"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": [],
+   "omit": {
+    "Desfazer Excluir": "state of the measured machine: something had just been deleted (the row exists here too, tests/undo)",
+    "Propriedades": "Windows opens its system page; This PC has no properties window here"
+   }
+  },
+  {
+   "place": "computer",
+   "kind": "background",
+   "menu": "classic",
+   "windows": "Este Computador / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"},
+     {"t": "Atualizar"}
+    ],
+    [
+     {"t": "Colar", "off": true},
+     {"t": "Desfazer Excluir"}
+    ],
+    [
+     {"t": "Adicionar um local de rede"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Desfazer Excluir": "state of the measured machine: something had just been deleted (the row exists here too, tests/undo)",
+    "Propriedades": "Windows opens its system page; This PC has no properties window here"
+   }
+  },
+  {
+   "place": "computer",
+   "kind": "background",
+   "menu": "shift",
+   "windows": "Este Computador / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"},
+     {"t": "Atualizar"}
+    ],
+    [
+     {"t": "Colar", "off": true},
+     {"t": "Desfazer Excluir"}
+    ],
+    [
+     {"t": "Adicionar um local de rede"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Desfazer Excluir": "state of the measured machine: something had just been deleted (the row exists here too, tests/undo)",
+    "Propriedades": "Windows opens its system page; This PC has no properties window here"
+   }
+  },
+  {
+   "place": "trash",
+   "kind": "txt",
+   "menu": "modern",
+   "windows": "Lixeira / txt",
+   "groups": [
+    [
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Restaurar"},
+     {"t": "Compactar para…"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Excluir"],
+   "omit": {
+    "Compartilhar com": "an item of the Recycle Bin has nowhere to go but back",
+    "Compactar para…": "an item of the Recycle Bin has nowhere to go but back"
+   }
+  },
+  {
+   "place": "trash",
+   "kind": "txt",
+   "menu": "classic",
+   "windows": "Lixeira / txt",
+   "groups": [
+    [
+     {"t": "Restaurar"}
+    ],
+    [
+     {"t": "Recortar"}
+    ],
+    [
+     {"t": "Excluir"}
+    ],
+    [
+     {"t": "Propriedades", "default": true}
+    ]
+   ],
+   "omit": {
+    "Compartilhar com": "an item of the Recycle Bin has nowhere to go but back",
+    "Compactar para…": "an item of the Recycle Bin has nowhere to go but back"
+   }
+  },
+  {
+   "place": "trash",
+   "kind": "jpg",
+   "menu": "modern",
+   "windows": "Lixeira / jpg",
+   "groups": [
+    [
+     {"t": "Ações de IA"},
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Restaurar"},
+     {"t": "Compactar para…"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Excluir"],
+   "omit": {
+    "Compartilhar com": "an item of the Recycle Bin has nowhere to go but back",
+    "Compactar para…": "an item of the Recycle Bin has nowhere to go but back"
+   }
+  },
+  {
+   "place": "trash",
+   "kind": "jpg",
+   "menu": "classic",
+   "windows": "Lixeira / jpg",
+   "groups": [
+    [
+     {"t": "Restaurar"}
+    ],
+    [
+     {"t": "Recortar"}
+    ],
+    [
+     {"t": "Excluir"}
+    ],
+    [
+     {"t": "Propriedades", "default": true}
+    ]
+   ],
+   "omit": {
+    "Compartilhar com": "an item of the Recycle Bin has nowhere to go but back",
+    "Compactar para…": "an item of the Recycle Bin has nowhere to go but back"
+   }
+  },
+  {
+   "place": "trash",
+   "kind": "folder",
+   "menu": "modern",
+   "windows": "Lixeira / pasta",
+   "groups": [
+    [
+     {"t": "Restaurar"},
+     {"t": "Compactar para…"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Excluir"],
+   "omit": {
+    "Compartilhar com": "an item of the Recycle Bin has nowhere to go but back",
+    "Compactar para…": "an item of the Recycle Bin has nowhere to go but back"
+   }
+  },
+  {
+   "place": "trash",
+   "kind": "folder",
+   "menu": "classic",
+   "windows": "Lixeira / pasta",
+   "groups": [
+    [
+     {"t": "Restaurar"}
+    ],
+    [
+     {"t": "Recortar"}
+    ],
+    [
+     {"t": "Excluir"}
+    ],
+    [
+     {"t": "Propriedades", "default": true}
+    ]
+   ],
+   "omit": {
+    "Compartilhar com": "an item of the Recycle Bin has nowhere to go but back",
+    "Compactar para…": "an item of the Recycle Bin has nowhere to go but back"
+   }
+  },
+  {
+   "place": "trash",
+   "kind": "2-diff",
+   "menu": "modern",
+   "windows": "Lixeira / múltipla (txt+jpg)",
+   "groups": [
+    [
+     {"t": "Enviar para o Meu Telefone"},
+     {"t": "Compartilhar com"},
+     {"t": "Restaurar"},
+     {"t": "Compactar para…"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Recortar", "Excluir"],
+   "omit": {
+    "Compartilhar com": "an item of the Recycle Bin has nowhere to go but back",
+    "Compactar para…": "an item of the Recycle Bin has nowhere to go but back"
+   }
+  },
+  {
+   "place": "trash",
+   "kind": "2-diff",
+   "menu": "classic",
+   "windows": "Lixeira / múltipla (txt+jpg)",
+   "groups": [
+    [
+     {"t": "Restaurar"}
+    ],
+    [
+     {"t": "Recortar"}
+    ],
+    [
+     {"t": "Excluir"}
+    ],
+    [
+     {"t": "Propriedades", "default": true}
+    ]
+   ],
+   "omit": {
+    "Compartilhar com": "an item of the Recycle Bin has nowhere to go but back",
+    "Compactar para…": "an item of the Recycle Bin has nowhere to go but back"
+   }
+  },
+  {
+   "place": "trash",
+   "kind": "background",
+   "menu": "modern",
+   "windows": "Lixeira / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"}
+    ],
+    [
+     {"t": "Esvaziar Lixeira"},
+     {"t": "Desfazer Excluir", "key": "Ctrl+Z"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": [],
+   "omit": {
+    "Agrupar por": "the folder model does not group",
+    "Desfazer Excluir": "state of the measured machine: something had just been deleted (the row exists here too, tests/undo)"
+   }
+  },
+  {
+   "place": "trash",
+   "kind": "background",
+   "menu": "classic",
+   "windows": "Lixeira / fundo",
+   "groups": [
+    [
+     {"t": "Exibir"},
+     {"t": "Classificar por"},
+     {"t": "Agrupar por"},
+     {"t": "Atualizar"}
+    ],
+    [
+     {"t": "Colar", "off": true},
+     {"t": "Desfazer Excluir"},
+     {"t": "Esvaziar Lixeira"}
+    ],
+    [
+     {"t": "Propriedades"}
+    ]
+   ],
+   "omit": {
+    "Agrupar por": "the folder model does not group",
+    "Desfazer Excluir": "state of the measured machine: something had just been deleted (the row exists here too, tests/undo)"
+   }
+  },
+  {
+   "place": "pane",
+   "kind": "Downloads",
+   "menu": "modern",
+   "windows": "painel esquerdo / pasta fixada (Downloads)",
+   "groups": [
+    [
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Desafixar do Acesso rápido"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Compactar para…"},
+     {"t": "Copiar como caminho", "key": "Ctrl+Shift+C"},
+     {"t": "Novo"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Abrir no Terminal"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Copiar"],
+   "omit": {
+    "Compactar para…": "the pane offers it in the classic menu (Send to > Compressed folder)"
+   }
+  },
+  {
+   "place": "pane",
+   "kind": "Este Computador",
+   "menu": "modern",
+   "windows": "painel esquerdo / Este Computador",
+   "groups": [
+    [
+     {"t": "Recolher"}
+    ],
+    [
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Adicionar um local de rede"},
+     {"t": "Mapear unidade de rede…"},
+     {"t": "Desconectar unidade de rede…"},
+     {"t": "Fixar no Acesso rápido"},
+     {"t": "Fixar em Iniciar"},
+     {"t": "Propriedades", "key": "Alt+Enter"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": ["Renomear", "Excluir"],
+   "omit": {
+    "Fixar no Acesso rápido": "only folders of the disk go to Quick access",
+    "Propriedades": "a virtual place has no properties window",
+    "Renomear": "name of a system object",
+    "Excluir": "system object"
+   },
+   "adapted": {
+    "why": "the pane of the test is collapsed",
+    "rename": {
+     "Recolher": "Expandir"
+    }
+   }
+  },
+  {
+   "place": "pane",
+   "kind": "Início",
+   "menu": "modern",
+   "windows": "painel esquerdo / Início",
+   "groups": [
+    [
+     {"t": "Abrir em nova guia"},
+     {"t": "Abrir em nova janela"},
+     {"t": "Fixar pasta atual em Acesso rápido"},
+     {"t": "Fixar em Iniciar"}
+    ],
+    [
+     {"t": "Mostrar mais opções"}
+    ]
+   ],
+   "icon_row": []
+  },
+  {
+   "place": "pane",
+   "kind": "background",
+   "menu": "modern",
+   "windows": "painel esquerdo / fundo",
+   "groups": [
+    [
+     {"t": "Mostrar bibliotecas"},
+     {"t": "Expandir todas as pastas"},
+     {"t": "Expandir para pasta atual"}
+    ]
+   ],
+   "icon_row": [],
+   "omit": {
+    "Mostrar bibliotecas": "the application has no libraries"
+   }
+  }
+ ]
+}

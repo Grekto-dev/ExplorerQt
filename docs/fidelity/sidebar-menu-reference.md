@@ -6,7 +6,8 @@ in `pcmanfm/explorerstyle_nav.cpp` (node context + execution). Test of the table
 (independent transcription of the REPORT); app tests: `tests/nav/tst_nav.cpp` (`sidebarMenu*`, `hovering*`, `firstRow*`).
 
 ## Common rules
-- The menu is **always classic** (the Windows one on this surface is drawn by Explorer itself): `ExplorerContextMenu::applyClassicStyle`,
+- With the classic menus on, with Shift and through *Mostrar mais opções* (Show more options) the menu is the classic one. With them off it is the Windows 11 menu
+  (December 2026 measurement: `modernEntries`, `modernIconRow`, table in `context-menu-matrix.md`). The rest of this page is the classic one: `ExplorerContextMenu::applyClassicStyle`,
   width 36 + widest text + 76 (mechanism of the ctxwidth branch), 24 px rows, 7 px separator, +10 of border/padding
   (height = 24·rows + 7·separators + 10, equal to the 27 scenes of REPORT §3.2).
 - Only 3 rows have an icon in Windows; the app only draws an icon on *Abrir no Terminal* (Open in Terminal) and *Esvaziar Lixeira* (Empty Recycle Bin).

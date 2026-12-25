@@ -341,10 +341,18 @@ QMenu* ExplorerComputerPage::buildBackgroundMenu(bool classic) {
     QAction* net = menu->addAction(tr("Adicionar u&m local de rede"));
     net->setObjectName(QStringLiteral("explorerComputerAddNetwork"));
     connect(net, &QAction::triggered, this, [this] { if(addNetworkLocation) addNetworkLocation(); });
+    ExplorerContextMenu::arrangeByRule(menu, {{QStringLiteral("view"), view->menuAction()}, {QStringLiteral("sort"), sort->menuAction()}, {QStringLiteral("group"), group->menuAction()},
+                                              {QStringLiteral("refresh"), refreshAction}, {QStringLiteral("paste"), paste}, {QStringLiteral("addNetwork"), net}},
+                                       ExplorerMenuRules::Place::Computer, ExplorerMenuRules::Kind::Background, classic, false);
+    if(!classic) {
+        view->menuAction()->setIcon(ExplorerContextMenu::modernRowIcon(QStringLiteral("view-small-icons")));
+        sort->menuAction()->setIcon(ExplorerContextMenu::modernRowIcon(QStringLiteral("sort")));
+        ExplorerContextMenu::addShowMoreRow(menu, [this](const QPoint& at) { showMenu(QString(), at, true); });
+    }
     ExplorerContextMenu::customizeComputerMenu(menu, {}, classic);
     ExplorerNavMenu::uniqueAccessKeys(menu);
     if(classic) ExplorerContextMenu::applyClassicStyle(menu);
-    else ExplorerAnimation::styleContextMenu(menu);
+    else { ExplorerAnimation::styleContextMenu(menu); ExplorerContextMenu::useModernListStyle(menu); }
     return menu;
 }
 

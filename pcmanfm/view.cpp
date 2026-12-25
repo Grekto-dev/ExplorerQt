@@ -20,6 +20,7 @@
 
 #include "explorersearchmodel.h"
 #include "view.h"
+#include <QDir>
 #include <QContextMenuEvent>
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermenu.h>
@@ -77,6 +78,7 @@ QIcon menuIcon(const QString& cleanName, const QString& themeName) {
     return QIcon::fromTheme(themeName);
 }
 
+bool g_shiftMenu = false;          // the menu being built was asked for with Shift + right click: the classic one, with its extra rows (as on Windows)
 bool g_forceClassicMenu = false;   // set while showClassicMenu() builds the classic menu of a target the modern menu was opened on
 
 } // namespace
@@ -245,8 +247,11 @@ bool View::event(QEvent* event) {
     if(event->type() == QEvent::ContextMenu) {
         // Menu key / Shift+F10 (not the right button): the first button of the icon row takes the focus when the menu opens (explorerSetKeyboardContextMenu).
         // The menu is built and run inside this event, so the flag only has to outlive the call.
-        explorerSetKeyboardContextMenu(static_cast<QContextMenuEvent*>(event)->reason() == QContextMenuEvent::Keyboard);
+        const auto* ce = static_cast<QContextMenuEvent*>(event);
+        explorerSetKeyboardContextMenu(ce->reason() == QContextMenuEvent::Keyboard);
+        g_shiftMenu = ce->reason() == QContextMenuEvent::Mouse && ce->modifiers().testFlag(Qt::ShiftModifier);   // (Shift+F10 is the keyboard's own way to the menu)
         const bool handled = Fm::FolderView::event(event);
+        g_shiftMenu = false;
         explorerSetKeyboardContextMenu(false);
         return handled;
     }
@@ -615,6 +620,13 @@ bool View::handleDrag(QEvent* event) {
     return true;
 }
 
+static ExplorerMenuRules::Place menuPlace(View* view) {
+    using Place = ExplorerMenuRules::Place;
+    if(view->model() && qobject_cast<ExplorerSearchModel*>(view->model()->sourceModel())) return Place::Search;
+    const Fm::FilePath path = view->path();
+    return !path ? Place::Folder : path.hasUriScheme("trash") ? Place::Trash : path.hasUriScheme("network") ? Place::Network : Place::Folder;
+}
+
 void View::onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& fileInfo) {
     if(type == MiddleClick) {
         if(fileInfo && fileInfo->isDir()) {
@@ -629,6 +641,10 @@ void View::onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& fi
         if(type == ActivatedClick) {
             if(fileLauncher()) { // launch all selected files
                 auto files = selectedFiles();
+                if(!files.empty() && files.front()->path().hasUriScheme("trash")) {   // Windows: an item of the Recycle Bin shows its properties, it is not opened
+                    showExplorerProperties(files, window());
+                    return;
+                }
                 if(!files.empty()) {
                     if(files.size() > 20) {
                         QMessageBox::StandardButton r = QMessageBox::question(window(),
@@ -653,6 +669,12 @@ void View::onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& fi
                     }
                 }
             }
+        }
+        else if(type == ContextMenuClick && !fileInfo && !folderInfo() && menuPlace(this) == ExplorerMenuRules::Place::Search) {
+            // the empty area of the results: libfm has no menu without a folder
+            Fm::FolderMenu menu(this, this);
+            prepareFolderMenu(&menu);
+            menu.exec(QCursor::pos());
         }
         else {
             Fm::FolderView::onFileClicked(type, fileInfo);
@@ -694,6 +716,15 @@ void View::onOpenInTerminal() {
 
 void View::onSearch() {
 
+}
+
+// What a symbolic link of this machine points to, as an absolute path; empty for anything else and for a broken link. From what the list already
+// read: nothing is asked to the disk here (the target may be on a mount that does not answer).
+static QString linkTarget(const Fm::FileInfo& file) {
+    if(!file.isSymlink() || !file.isNative() || file.target().empty() || !file.mimeType() || qstrcmp(file.mimeType()->name(), "inode/symlink") == 0) return QString();
+    const QString target = QFile::decodeName(file.target().c_str());
+    const QString dir = QFileInfo(QFile::decodeName(file.path().localPath().get())).path();
+    return QDir::cleanPath(QDir::isAbsolutePath(target) ? target : dir + QLatin1Char('/') + target);
 }
 
 void View::prepareFileMenu(Fm::FileMenu* menu) {
@@ -774,26 +805,35 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
             menu->insertAction(menu->separator1(), action);
         }
     }
-    // p12: in the results of the box's search, "Abrir local do arquivo" (Explorer's "Open file location") shows the item in its own folder, selected
-    if(model() && qobject_cast<ExplorerSearchModel*>(model()->sourceModel()) && files.size() == 1) {
-        auto* action = new QAction(menuIcon(QStringLiteral("folder-open"), QStringLiteral("folder-open")), tr("Abrir &local do arquivo"), menu);
-        action->setObjectName(QStringLiteral("explorerOpenFileLocation"));
+    // p12: in the results of the box's search, "Abrir local do arquivo" (Explorer's "Open file location") shows the item in its own folder, selected;
+    // on a symbolic link, anywhere, the same row shows what the link points to (Windows: the row of a .lnk)
+    if(files.size() == 1) {
         const auto file = files.front();
-        // Explorer opens the location in the same window (libfm's openFolderAndSelectFiles(false) would open a new one)
-        connect(action, &QAction::triggered, this, [this, file] {
-            auto* win = qobject_cast<MainWindow*>(window());
-            const Fm::FilePath dir = file->path().parent();
-            if(!win || !dir) return;
-            win->chdir(dir);   // ends the search (TabPage::chdir)
-            if(TabPage* page = win->currentPage()) page->setFilesToSelect(Fm::FilePathList{file->path()});
-        });
-        menu->insertAction(menu->separator1(), action);
-        classicParts.openLocation = action;
+        const auto locationRow = [&](const Fm::FilePath& path, const QString& label, const char* name) {
+            auto* action = new QAction(menuIcon(QStringLiteral("folder-open"), QStringLiteral("folder-open")), label, menu);
+            action->setObjectName(QString::fromLatin1(name));
+            // Explorer opens the location in the same window (libfm's openFolderAndSelectFiles(false) would open a new one)
+            connect(action, &QAction::triggered, this, [this, path] {
+                auto* win = qobject_cast<MainWindow*>(window());
+                const Fm::FilePath dir = path.parent();
+                if(!win || !dir) return;
+                win->chdir(dir);   // ends the search (TabPage::chdir)
+                if(TabPage* page = win->currentPage()) page->setFilesToSelect(Fm::FilePathList{path});
+            });
+            menu->insertAction(menu->separator1(), action);
+            return action;
+        };
+        const QString label = file->isDir() ? tr("Abrir &local de pasta") : tr("Abrir &local do arquivo");
+        if(menuPlace(this) == ExplorerMenuRules::Place::Search) classicParts.openLocation = locationRow(file->path(), label, "explorerOpenFileLocation");
+        else if(const QString target = linkTarget(*file); !target.isEmpty())
+            classicParts.targetLocation = locationRow(Fm::FilePath::fromLocalPath(QFile::encodeName(target).constData()), label, "explorerOpenTargetLocation");
     }
+    classicParts.place = menuPlace(this);
+    classicParts.extended = g_shiftMenu;
     explorerInterceptProperties(menu, window());   // Properties opens the app's own dialog, not Fm::FilePropsDialog
     // Read at every popup, so toggling the option in Folder Options reaches all open windows immediately.
-    if(ExplorerContextMenu::classicEnabled() || g_forceClassicMenu) {
-        ExplorerContextMenu::styleClassicFileMenu(menu, classicParts, !app->settings().terminal().isEmpty());
+    if(ExplorerContextMenu::classicEnabled() || g_forceClassicMenu || g_shiftMenu) {
+        ExplorerContextMenu::styleClassicFileMenu(menu, classicParts, !app->settings().terminal().isEmpty(), modernListHooks(menu->files()));
     }
     else {
         explorerStyleFileMenu(menu);   // top front: Windows 11 action bar (cut/copy/rename/delete) reusing these actions
@@ -834,7 +874,7 @@ void View::showClassicMenu(const Fm::FileInfoList& files, const QPoint& globalPo
         prepareFileMenu(fileMenu);
         menu = fileMenu;
     }
-    else if(folderInfo()) {
+    else if(folderInfo() || menuPlace(this) == ExplorerMenuRules::Place::Search) {
         auto* folderMenu = new Fm::FolderMenu(this, this);
         prepareFolderMenu(folderMenu);
         menu = folderMenu;
@@ -862,10 +902,12 @@ void View::prepareFolderMenu(Fm::FolderMenu* menu) {
         menu->insertSeparator(menu->createAction());
         terminalAction = action;
     }
-    if(ExplorerContextMenu::classicEnabled() || g_forceClassicMenu) {
+    if(ExplorerContextMenu::classicEnabled() || g_forceClassicMenu || g_shiftMenu) {
         Application* app = static_cast<Application*>(qApp);
         ExplorerContextMenu::FolderMenuParts parts;
         parts.terminal = terminalAction;
+        parts.place = menuPlace(this);
+        parts.extended = g_shiftMenu;
         if(auto* win = qobject_cast<MainWindow*>(window())) {
             parts.fillViewMenu = [win](QMenu* sub) { win->fillContextViewMenu(sub); };
             parts.refresh = [win] { if(auto* page = win->currentPage()) page->reload(); };
@@ -875,6 +917,7 @@ void View::prepareFolderMenu(Fm::FolderMenu* menu) {
     else {
         ExplorerContextMenu::FolderMenuParts parts;
         parts.terminal = terminalAction;
+        parts.place = menuPlace(this);
         explorerStyleFolderMenu(menu);   // no icon row, only Colar while the clipboard holds files; the libfm Paste row leaves the list
         ExplorerContextMenu::styleModernFolderList(menu, parts, !static_cast<Application*>(qApp)->settings().terminal().isEmpty(), path(),
                                                    modernListHooks(Fm::FileInfoList()));

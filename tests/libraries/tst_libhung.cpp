@@ -142,7 +142,7 @@ int runChild(int argc, char** argv) {
 
     step("Home page: Properties of a library tile");
     if(auto* page = w->findChild<ExplorerHomePage*>(); page && page->showProperties) {
-        page->showProperties(QUrl::fromLocalFile(base + u"/documents"_s).toString());
+        page->showProperties({QUrl::fromLocalFile(base + u"/documents"_s).toString()});
         QTest::qWait(900);
         for(QWidget* top : QApplication::topLevelWidgets())
             if(qobject_cast<QDialog*>(top) && top->isVisible()) top->close();
@@ -185,6 +185,7 @@ int runChild(int argc, char** argv) {
 
     // the actions of a library's menu that look at the folder
     app.settings().setTerminal(u"/bin/true"_s);
+    app.settings().setClassicContextMenu(true);   // Send to is a row of the classic menu of the pane
     using Cmd = ExplorerNavMenu::Cmd;
     const QPair<const char*, Cmd> actions_[] = {{"menu of a library: Open in Terminal", Cmd::Terminal},
                                                 {"menu of a library: Properties", Cmd::Properties},

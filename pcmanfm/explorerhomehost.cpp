@@ -51,14 +51,16 @@ void TabPage::enterHome() {
         connect(homePage_, &ExplorerHomePage::columnsResized, this, [this] { recordPageColumns(true); });
         connect(homePage_, &ExplorerHomePage::backRequested, this, &TabPage::backwardRequested);
         connect(homePage_, &ExplorerHomePage::forwardRequested, this, &TabPage::forwardRequested);
-        homePage_->showProperties = [this](const QString& uri) {   // an explicit user action on a local item
-            const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
-            if(p.isNative() && !explorerAnswers(QString::fromUtf8(p.localPath().get()), window())) return;   // a library on a dead mount
-            GFileInfo* gi = g_file_query_info(p.gfile().get(), "standard::*,filesystem::*,time::*,access::*,unix::*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
-            if(gi) {
-                auto info = std::make_shared<const Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, p);
-                showExplorerProperties(info, window());
+        homePage_->showProperties = [this](const QStringList& uris) {   // an explicit user action on local items
+            Fm::FileInfoList infos;
+            for(const QString& uri : uris) {
+                const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
+                if(p.isNative() && !explorerAnswers(QString::fromUtf8(p.localPath().get()), window())) return;   // a library on a dead mount
+                if(GFileInfo* gi = g_file_query_info(p.gfile().get(), "standard::*,filesystem::*,time::*,access::*,unix::*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr))
+                    infos.push_back(std::make_shared<const Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, p));
             }
+            if(infos.size() == 1) showExplorerProperties(infos.front(), window());
+            else if(!infos.empty()) showExplorerProperties(infos, window());
         };
     }
     if(!emptyModel_) {

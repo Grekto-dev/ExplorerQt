@@ -2227,3 +2227,20 @@ add('PCManFM::PreferencesDialog', [
     ('A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.', 'Remembering the view of each folder is turned off in Folder Options: every folder opens with this default, and what you change inside a folder lasts until you leave it.'),
     ('Menus de contexto', 'Context menus'),
 ])
+# Context menus by place and kind of item
+add('QObject', [
+    ('Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?', "A shortcut can't be created here. Do you want the shortcut to be placed on the desktop instead?"),
+    ('Confiar neste executável', 'Trust this executable'),
+    ('Confiar nos executáveis selecionados', 'Trust selected executables'),
+    ('Remover dos &Favoritos', 'Remove from &Favorites'),
+    ('Adicionar aos &Favoritos', 'Add to &Favorites'),
+    ('Definir como fundo da área de trabalho', 'Set as desktop background'),
+    ('&Montar', '&Mount'),
+    ('&Instalar', '&Install'),
+])
+add('PCManFM::View', [('Abrir &local de pasta', 'Open folder &location')])
+add('PCManFM::ExplorerHomePage', [('Abrir no &Terminal', 'Open in &Terminal')])
+add('PCManFM::ExplorerFileActions', [
+    ('Não foi possível montar %1.', "Couldn't mount %1."),
+    ('Não foi possível criar a pasta %1.', "Couldn't create the folder %1."),
+])

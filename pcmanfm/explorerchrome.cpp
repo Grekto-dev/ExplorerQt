@@ -1205,11 +1205,7 @@ QString labelWithAccessKey(const QString& label, const QString& actionText) {
 
 struct RowEntry { QAction* action; QByteArray id; QByteArray glyph; QString label; QString tip; bool accent; int cell; bool leaveList; const char* menuSlot = nullptr; };   // menuSlot: the slot of the menu itself that the action was wired to (see installModernContextMenu)
 
-bool clipboardHasFiles() {
-    const QClipboard* cb = QApplication::clipboard();
-    const QMimeData* data = cb ? cb->mimeData() : nullptr;
-    return data && data->hasUrls();
-}
+using ExplorerContextMenu::clipboardHasFiles;
 QString withShortcut(const QString& label, const QString& shortcut) { return shortcut.isEmpty() ? label : label + QStringLiteral(" (") + shortcut + QLatin1Char(')'); }
 QString nativeKeys(QKeySequence::StandardKey k) { return QKeySequence(k).toString(QKeySequence::NativeText); }
 

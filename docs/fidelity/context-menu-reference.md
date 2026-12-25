@@ -1,5 +1,7 @@
 # Classic context menus (Windows 10 style) — phase 6
 
+The rows and the order by place and kind of item, measured again in December 2026, are in `context-menu-matrix.md`; where the two differ, that one is right.
+
 Option: **Preferences ▸ User Interface** (Folder Options until 0.4.1) **▸ "Usar menus de contexto clássicos (estilo Windows 10)"** (Use classic context menus (Windows 10 style)) (key `Behavior/ClassicContextMenu`, `Settings::classicContextMenu()`, default `false`). Off, nothing changes: right-click shows the current menu (libfm's list with the Windows 11 icon row Cut/Copy/Rename/Delete, `explorerStyleFileMenu`). On, right-click opens the classic menu **directly**. The menu is built on every click, so the option takes effect for all open windows as soon as it is applied (Apply/OK; Cancel discards).
 
 Code: `pcmanfm/explorercontextmenu.{h,cpp}` (layout and style), minimal hooks in `View::prepareFileMenu/prepareFolderMenu`, the option's row in `ExplorerFolderOptions::buildContextMenuStyleRow()`. Tests: `tests/ctxmenu/tst_ctxmenu.cpp` (`explorer-ctxmenu`).
@@ -134,7 +136,7 @@ Details:
 ### Real actions
 - **Pin/Unpin to Quick access** (Fixar/Desafixar no Acesso rápido): libfm folder bookmarks (`Fm::Bookmarks`), the same as the side pane and the ⋯.
 - **Copiar como caminho**: absolute path in double quotes, one per line (like Windows; the ⋯'s "Copiar caminho" does not use quotes).
-- **Criar atalho**: symbolic link in the same folder as the item, `<nome> - Atalho`, `… (2)`… without overwriting; disabled if the folder is not writable; error in a message box.
+- **Criar atalho**: symbolic link in the same folder as the item, `<nome> - Atalho`, `… (2)`… without overwriting; if the folder is not writable it asks and puts the link on the Desktop; error in a message box.
 - **Enviar para ▸** (order of the `dark-folder-hover-sendto.png` reference, without email/Bluetooth): **Área de Trabalho (criar atalho)** (Desktop (create shortcut)) (creates the symbolic link `<nome> - Atalho` on the XDG Desktop, does not copy), **Documentos** (copies, `Fm::FileOperation::copyFiles`, like paste), **Pasta compactada** (archiver, if it creates files), mounted writable drives in `/media`, `/run/media`, `/mnt`, and finally the local folder bookmarks (our extra). Without a real destination, the item is omitted.
 
 ### Omitted (`ExplorerContextMenu::kWindowsOnlyOmitted`; nothing is simulated)
@@ -152,22 +154,19 @@ Windows-only entries with no real function on Linux, omitted by the coordinator'
 | Personalizar esta pasta…, Agrupar por ▸ | background | no equivalent / the model does not group |
 | Editar (verb), Imprimir | txt, jpg | duplicate of "Editar no editor de texto" / no safe, portable print command (lpr depends on a print queue) |
 | Editar com Fotos, Editar com o Paint, Edite com o Clipchamp, Perguntar ao Copilot | jpg, mp3, txt | Windows apps; the real apps are in Abrir com ▸ |
-| **Definir como fundo da área de trabalho** (Set as desktop background) | jpg | **no real, safe command**: depends on the environment (Cinnamon/GNOME gsettings, xfconf…) and would change the user's wallpaper; recorded here by decision |
-| Girar para a direita / esquerda | jpg | would rewrite the file (ImageMagick/exiftran): destructive operation, not wired |
 | Adicionar à fila / Tocar (Reprodutor Multimídia) (Add to queue / Play (Media Player)) | mp3 | Windows players; the real player is in Abrir com ▸ |
 | Transmitir para Dispositivo ▸ | jpg, mp3 | Windows DLNA/Miracast |
 | Abrir em nova guia/janela, Fixar no Acesso rápido (for .zip) | zip | Windows treats .zip as a folder; here it is a file |
-| Adicionar aos Favoritos (Add to Favorites) | file | only with real persistence; it does not exist |
 | "Editar no Bloco de Notas" | txt, jpg, mp3, multi | **wired** as "Editar no editor de texto" (only with a real application); not an omission |
 
 Without them the menu is smaller than the reference's; the per-row geometry is identical.
 
 ### Linux functions with no position in the reference (nothing is lost)
-libfm extras (custom actions, mount/eject, "Trust") sit between "Copiar como caminho" and "Enviar para"; "Extrair aqui" right after "Extrair Tudo…"; "Abrir com ▸" per the by-type table. Background: "Selecionar tudo" and "Mostrar arquivos ocultos" sit in the group where "Conceder acesso a" appears in the reference.
+libfm extras (custom actions, mount/eject, "Trust") sit between "Copiar como caminho" and "Enviar para"; "Extrair aqui" right after "Extrair Tudo…"; "Abrir com ▸" per the by-type table. Background: "Selecionar tudo" and "Mostrar arquivos ocultos" show with Shift + right click only.
 
 ## Folder background menu (reference: `dark-background*.png`, `light-background.png`)
 Reference: Exibir ▸ (Ícones extra grandes…, Grandes, Médios, Pequenos, Lista, **Detalhes ●**, Blocos, Conteúdo) (Extra large icons…, Large, Medium, Small, List, Details, Tiles, Content), Classificar por ▸, Agrupar por ▸, Atualizar | Personalizar esta pasta… | Colar (disabled) · Abrir no Terminal | Conceder acesso a ▸ | Novo ▸ (Pasta, Atalho, Imagem de bitmap, Documento…, Pasta compactada…) (Folder, Shortcut, Bitmap image, Document…, Compressed folder…) | Propriedades.
-Ours (real): **Exibir ▸** (the window's real View modes, exclusive, ● on the current one — `MainWindow::fillContextViewMenu`, the same actions as the View button; unavailable modes do not appear), **Classificar por ▸** (libfm fields/order), **Atualizar** (`TabPage::reload`) | Colar · Abrir no Terminal | Selecionar tudo · Mostrar arquivos ocultos | libfm extras | **Novo ▸** (libfm Folder/file/templates) | Propriedades.
+Ours (real): **Exibir ▸** (the window's real View modes, exclusive, ● on the current one — `MainWindow::fillContextViewMenu`, the same actions as the View button; unavailable modes do not appear), **Classificar por ▸** (libfm fields/order), **Atualizar** (`TabPage::reload`) | Colar · Abrir no Terminal | (Shift) Selecionar tudo · Mostrar arquivos ocultos | libfm extras | **Novo ▸** (libfm Folder/file/templates) | Propriedades.
 
 ## The option survives other running instances (bug "unticking the classic menus has no effect")
 
@@ -185,7 +184,7 @@ Reported: unticking **Usar menus de contexto clássicos** (Use classic context m
 ## Known gaps
 - The **modern** menu remains the current one (libfm's full list + icon row); the short Windows 11 menu with "Mostrar mais opções" was not created (the `ctx-modern-folder-kbd.png` reference was not implemented: outside the requested scope, the default does not change).
 - Shadow: implemented as a sibling window (see "Shadow"); only verified offscreen (geometry/alpha). On X11 **without a compositor** the menu is opaque, square-cornered and without a shadow; real stacking was not verified on an X11 server (forbidden in this task).
-- File menu: order by type copied from the reference (table above). Windows-only items omitted (`kWindowsOnlyOmitted`), including **Definir como fundo da área de trabalho** (no real, safe command) and Girar/Imprimir. "Abrir com" remains a submenu (on Windows txt/zip is a dialog).
+- File menu: order by type copied from the reference (table above). Windows-only items omitted (`kWindowsOnlyOmitted`), including Imprimir. "Abrir com" remains a submenu (on Windows txt/zip is a dialog).
 - Submenu vertical alignment measured and applied (−3/−5); Classificar por assumes −5 (UNMEASURED); open time: see UNMEASURED.
 - Action tests cover: create shortcut (symlink), copy path, new tab, Send to Desktop/Documents, Exibir changes the mode, Atualizar, Novo ▸ present, pin/unpin, keyboard, light/dark, persistence of the option. Hover/arrow/dividers/corners: pixels against the reference crops (tolerance 1/channel; 3 for hover and filtered pixels).
 - Tests do not exercise Excluir (it would go to the Trash) nor Renomear's inline editor: under offscreen QPA no editor opens even with the modern menu (probe made during development); the test checks that "Renomear" is libfm's `QAction` and is enabled.

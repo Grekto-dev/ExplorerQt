@@ -59,7 +59,7 @@ is one click away in the classic menu of the same target (**Mostrar mais opçõe
 | Abrir com ▸ | Open with |  | Abrir com ▸ | kept | the real action | txt, jpg, zip, lnk |
 | Enviar para o Meu Telefone | Send to My Phone |  | - | **omitted** | Windows Phone Link: no Linux equivalent | txt, jpg, zip, exe, lnk, multi-txt, trash-item |
 | Compartilhar com ▸ | Share with |  | Enviar para ▸ | mapped | the real destinations of the classic "Enviar para" (Desktop shortcut, Documents, volumes, bookmarks, compressed folder); files only, as Windows | txt, jpg, zip, exe, lnk, multi-txt, trash-item |
-| Adicionar aos Favoritos | Add to Favorites |  | - | **omitted** | Windows Favorites (Home): there is no store for favourite files on Linux | txt, jpg, zip, exe, lnk, multi-txt |
+| Adicionar aos Favoritos | Add to Favorites |  | Adicionar aos Favoritos | kept | the Favorites list of the Home page (Remover dos Favoritos when every file is there) | txt, jpg, zip, exe, lnk, multi-txt |
 | Compactar para... ▸ | Compress to... |  | Compactar para… ▸ | mapped |  | txt, jpg, zip, exe, lnk, folder, multi-txt, mixed, trash-item |
 | Copiar como caminho | Copy as path | Ctrl+Shift+C | Copiar como caminho | kept | the real action | txt, jpg, zip, exe, lnk, folder, multi-txt, mixed |
 | Propriedades | Properties | Alt+Enter | Propriedades | kept | the real action | txt, jpg, zip, exe, lnk, folder, multi-txt, mixed, background, trash-item, trash-background, drive-c |
@@ -67,7 +67,7 @@ is one click away in the classic menu of the same target (**Mostrar mais opçõe
 | Perguntar ao Copilot | Ask Copilot |  | - | **omitted** | Windows Copilot | txt, jpg, multi-txt |
 | Mostrar mais opções | Show more options |  | Mostrar mais opções | kept | the real action | txt, jpg, zip, exe, lnk, folder, multi-txt, mixed, background, trash-item, trash-background, drive-c |
 | Ações de IA ▸ | AI actions |  | - | **omitted** | Windows AI actions | jpg |
-| Definir como fundo da área de trabalho | Set as desktop background |  | Definir como fundo de tela | mapped | the app's own wallpaper job (gsettings / Plasma / Xfce), only where the desktop has a way to set it | jpg |
+| Definir como fundo da área de trabalho | Set as desktop background |  | Definir como fundo da área de trabalho | kept | the app's own wallpaper job (gsettings / Plasma / Xfce), only where the desktop has a way to set it | jpg |
 | Girar para a direita | Rotate right |  | Girar para a direita | kept | EXIF orientation, lossless (the command-bar action) | jpg |
 | Girar para a esquerda | Rotate left |  | Girar para a esquerda | kept | the real action | jpg |
 | Edite com o Clipchamp | Edit with Clipchamp |  | - | **omitted** | Windows app (real apps are under Abrir com) | jpg |
@@ -78,7 +78,7 @@ is one click away in the classic menu of the same target (**Mostrar mais opçõe
 | Extrair Tudo... | Extract All... |  | Extrair Tudo… | mapped |  | zip |
 | Fixar em Iniciar | Pin to Start |  | - | **omitted** | Windows Start menu | zip, exe, folder, drive-c |
 | Executar como administrador | Run as administrator |  | - | **omitted** | no safe Linux equivalent (pkexec would run an arbitrary file as root) | exe |
-| Abrir local do arquivo | Open file location |  | - | **omitted** | Linux shortcuts (symlinks / .desktop) have no resolved target to reveal here | lnk |
+| Abrir local do arquivo | Open file location |  | Abrir local do arquivo | kept | on a symbolic link: the folder of the target, with the target selected; none on a broken link | lnk |
 | Fixar no Acesso rápido | Pin to Quick access |  | Fixar no Acesso rápido | kept | the real action | folder, mixed, drive-c |
 | Abrir no Terminal | Open in Terminal |  | Abrir no Terminal | kept | the real action | folder, mixed, background |
 | Exibir ▸ | View |  | Exibir ▸ | kept | the real action | background, trash-background |
@@ -90,10 +90,9 @@ is one click away in the classic menu of the same target (**Mostrar mais opçõe
 | Ligar BitLocker | Turn on BitLocker |  | - | **omitted** | Windows disk encryption | drive-c |
 | Formatar... | Format... |  | - | **omitted** | destructive; the drive pages of this app do not format | drive-c |
 
-Rows that exist only conditionally here: *Editar no editor de texto* (a default text editor is configured and, with the option "Show only on compatible files" on, the default, every selected file is text: the photo row of the reference is the option off), *Definir como fundo de tela* (the desktop has a way to set
+Rows that exist only conditionally here: *Editar no editor de texto* (a default text editor is configured and, with the option "Show only on compatible files" on, the default, every selected file is text: the photo row of the reference is the option off), *Definir como fundo da área de trabalho* (the desktop has a way to set
 it: gsettings, Plasma, Xfce; one local still image), *Girar* (JPEG/PNG the rotate code supports), *Compactar para… ▸ Opções adicionais…* (the system archiver can create
-archives), *Enviar para* (a Desktop/Documents folder or a bookmark exists). The drive menu of This Computer, the Home tiles and the navigation pane keep their own menus
-(not part of this lot).
+archives), *Enviar para* (a Desktop/Documents folder or a bookmark exists). The navigation pane and the drives of This Computer have their own tables; the rows by place and kind of item are in `context-menu-matrix.md`.
 
 ## 4. Geometry, typography, colours: measured x ours
 
@@ -116,10 +115,10 @@ Heights follow `1 + (62 or 3) + 32 n + 9 s + 3 + 1`; every height difference bel
 
 | Target | Windows w x h | Ours w x h | Why they differ |
 |---|---|---|---|
-| txt | 339 x 437 | 339 x 341 | height: 3 omitted rows (Send to My Phone, Add to Favorites, Ask Copilot) = 96 px. Width: the icon row (5 cells) |
+| txt | 339 x 437 | 339 x 373 | height: 2 omitted rows (Send to My Phone, Ask Copilot) = 64 px. Width: the icon row (5 cells) |
 | jpg | 408 x 654 | 339 x 437 | height: 7 omitted rows (My Phone, AI actions, Favorites, Copilot, Clipchamp, Paint, Photos) = 224 px, +1 px of the extra group gap; width: the widest Windows labels ("Definir como fundo da área de trabalho", "Editar com o Visualizador de Fotos") are omitted or shorter here |
 | folder | 307 x 405 | 307 x 373 | height: Pin to Start (32). Width: same |
-| multi-txt | 339 x 405 | 339 x 309 | height: 3 omitted rows = 96 px |
+| multi-txt | 339 x 405 | 339 x 341 | height: 2 omitted rows = 64 px |
 | mixed | 317 x 373 | 303 x 373 | width: the reference shows the Ctrl+Shift+C shortcut with two items (the key does nothing there, so the row does not show it here: decided, tested); the 15 px are that shortcut column |
 | Recycle Bin item | 315 x 268 | 281 x 172 | height: Phone, Share with, Compress to (they have no meaning for an item of the bin) = 96 px; width: the widest label ("Enviar para o Meu Telefone") is omitted |
 | background | 277 x 259 | 281 x 227 | height: Group by (32). Width +4: not a row or a shortcut we have and Windows does not, see 4.2 (test tolerance 5) |
@@ -149,7 +148,7 @@ the VM with the labels' ink extents (not only the box) can settle it. `tst_ctxmo
 ## 6. How it is built (for the next change)
 
 - One builder for both layouts: `styleFileMenuImpl(menu, parts, terminalConfigured, modern)` builds every real action once (Open with, Send to, Copy as path, Pin, editor,
-  Terminal for mixed selections...); the classic path arranges them exactly as before (the classic tests are unchanged), the modern path calls `arrangeModernFile`.
+  Terminal for mixed selections...); the rows and their order come from the table of `explorermenurules.cpp`, by place and kind of item, for both looks.
 - `View::prepareFileMenu` / `prepareFolderMenu`: modern = `explorerStyleFileMenu` (icon row) -> `styleModernFileList` -> `customizeModernFileMenu` (the menu editor's order and custom entries still
   apply; the bridge row is kept last by `keepShowMoreLast`). `View::showClassicMenu` rebuilds the classic menu for the same files (or the background) with `g_forceClassicMenu`.
 - Icons: `modernRowIcon(name)`: the active set's glyph when it has the role, otherwise the project's own redrawn art in the scheme in effect (`ExplorerIcons::redrawnArtPath`),
