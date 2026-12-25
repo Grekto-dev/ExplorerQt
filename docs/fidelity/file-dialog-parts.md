@@ -107,7 +107,7 @@ What the user did to the navigation pane of the main window is what every Open /
   current folder. The other rows of the app's menu open windows or act on a folder, a drive or the Recycle Bin, and are left out.
 - **Different on purpose**: the width (each dialog key remembers its own); what is expanded and the two marks of the empty area belong to one window, in the app too, and every pane
   opens with the defaults; `Home` opens the personal folder and `This PC` opens `/`; the Recycle Bin and Network do not navigate; no drag and drop, so pinned folders are reordered in the app.
-- **Limit**: pinning from the menu of a file or folder in the main window, and the bookmark editor, still go through libfm's own save, which does not take the lock or tell of a failure.
+- **Limit**: the bookmark editor still goes through libfm's own save, which does not take the lock or tell of a failure.
 - **Limit**: a pinned folder on a mount that never answers still stops the start of the dialog, and of the app: libfm looks for `<folder>/.directory` on the GUI thread when it reads the
   bookmarks (`Fm::BookmarkItem`). Libraries on such a mount do not.
 

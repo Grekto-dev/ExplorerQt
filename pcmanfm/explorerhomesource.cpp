@@ -511,8 +511,7 @@ void ExplorerGioHomeSource::deliver(quint64 generation, const ExplorerHomeSnapsh
 }
 
 bool ExplorerGioHomeSource::isPinned(const QString& uri) const {
-    for(const auto& item : d->bookmarks->items()) if(QString::fromUtf8(item->path().uri().get()) == uri) return true;
-    return ExplorerLibraries::isMovedHere(QUrl(uri).toLocalFile());
+    return ExplorerQuickAccess::isPinned(Fm::FilePath::fromUri(uri.toUtf8().constData())) || ExplorerLibraries::isMovedHere(QUrl(uri).toLocalFile());
 }
 
 void ExplorerGioHomeSource::setPinned(const QString& uri, bool pinned) {

@@ -8,6 +8,8 @@
 #include "application.h"
 #include "explorerasyncsave.h"
 #include "explorercomputerpage.h"
+#include "explorercontextmenu.h"
+#include "explorerhomesource.h"
 #include "explorerdialogskin.h"
 #include "explorerfiledialog.h"
 #include "explorerfdparts.h"
@@ -22,6 +24,7 @@
 
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/placesview.h>
 #include <libfm-qt6/sidepane.h>
 
@@ -624,6 +627,63 @@ private Q_SLOTS:
         page->togglePin(uri);
         QCOMPARE(names(gtkFile()), (QStringList{u"Projetos"_s, u"Fotos da viagem"_s, u"Música nova"_s, u"Baixados"_s}));
         QVERIFY(!page->isPinned(uri));
+    }
+
+    // Every place that pins, while another process writes the same file: nothing of either is lost.
+    void everyWayToPinKeepsWhatAnotherProcessWritesMeanwhile_data() {
+        QTest::addColumn<int>("way");
+        QTest::newRow("menu of the folder") << 0;
+        QTest::newRow("This PC") << 1;
+        QTest::newRow("Home") << 2;
+    }
+    void everyWayToPinKeepsWhatAnotherProcessWritesMeanwhile() {
+        QFETCH(int, way);
+        constexpr int kOther = 150, kHere = 20;
+        window_->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTRY_VERIFY(window_->findChild<ExplorerComputerPage*>());
+        auto* page = window_->findChild<ExplorerComputerPage*>();
+        ExplorerGioHomeSource home(nullptr);
+        const auto infoOf = [](const QString& path) {
+            Fm::GFileInfoPtr info{g_file_query_info(fp(path).gfile().get(), "standard::*,unix::*,time::*,access::*,id::*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr), false};
+            return std::make_shared<const Fm::FileInfo>(info, fp(path));
+        };
+        const auto toggle = [&](const QString& path, bool pinned) {
+            const QString uri = QUrl::fromLocalFile(path).toString();
+            if(way == 1) page->togglePin(uri);
+            else if(way == 2) home.setPinned(uri, pinned);
+            else {
+                Fm::FileInfoList files;
+                files.push_back(infoOf(path));
+                Fm::FileMenu menu(files, files.front(), fp(at("fx")));
+                ExplorerContextMenu::styleClassicFileMenu(&menu, {}, false);
+                auto* pin = menu.findChild<QAction*>(u"explorerClassicPin"_s);
+                QVERIFY(pin);
+                pin->trigger();
+            }
+        };
+        for(int i = 0; i < kHere; ++i) QDir().mkpath(at("fx/aqui") + QString::number(i));
+        QProcess other;
+        other.start(QCoreApplication::applicationFilePath(), {u"--writer"_s, u"7"_s, QString::number(kOther)});
+        QVERIFY(other.waitForStarted());
+        QTRY_VERIFY(read(gtkFile()).contains("w7-1\n"));                    // it is at it
+        for(int i = 0; i < kHere; ++i) {
+            toggle(at("fx/aqui") + QString::number(i), true);
+            if(i % 4 == 0) toggle(at("fx/aqui") + QString::number(i), false);
+            QCoreApplication::processEvents();
+        }
+        const bool overlapped = other.state() == QProcess::Running;
+        QTRY_COMPARE_WITH_TIMEOUT(other.state(), QProcess::NotRunning, 60000);
+        QCOMPARE(other.exitCode(), 0);
+        QVERIFY2(overlapped, "the two did not write at the same time");
+        QTRY_VERIFY(!names(gtkFile()).contains(u"aqui0"_s));
+        QStringList want{u"Projetos"_s, u"Fotos da viagem"_s, u"Música nova"_s}, have = names(gtkFile());
+        for(int i = 0; i < kHere; ++i) if(i % 4) want << u"aqui%1"_s.arg(i);
+        for(int i = 0; i < kOther; ++i) if(i % 5) want << u"w7-%1"_s.arg(i);
+        want.sort();
+        have.sort();
+        QCOMPARE(have, want);
+        const auto hidden = ExplorerQuickAccess::instance()->hiddenPlaces();
+        for(const QString& place : hidden) ExplorerQuickAccess::instance()->setHidden(place, false);
     }
 
     // A process that hears of nothing (no inotify left) unpins one place, another process another one; the first saves its settings: both stay.
