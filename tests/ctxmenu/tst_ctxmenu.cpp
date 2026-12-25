@@ -3,6 +3,7 @@
 #include "appcatalogue.h"
 #include "application.h"
 #include "explorercontextmenu.h"
+#include "explorerwallpaper.h"
 #include "explorericons.h"
 #include "explorerasyncsave.h"
 #include "explorerfolderoptions.h"
@@ -406,7 +407,7 @@ private Q_SLOTS:
         return out;
     }
     static const QStringList& keptFileItems() {
-        static const QStringList k = sl({"Abrir", "Abrir em nova janela", "Fixar no Acesso rápido", "Abrir no Terminal", "Editar no Bloco de Notas", "Adicionar aos Favoritos",
+        static const QStringList k = sl({"Abrir", "Abrir em nova janela", "Fixar no Acesso rápido", "Abrir no Terminal", "Editar no Bloco de Notas", "Adicionar aos Favoritos", "Definir como fundo da área de trabalho",
             "Girar para a direita", "Girar para a esquerda", "Abrir com…", "Abrir com", "Extrair Tudo…", "Copiar como caminho", "Enviar para", "Recortar", "Copiar", "Criar atalho", "Excluir", "Renomear", "Propriedades"});
         return k;
     }
@@ -466,6 +467,8 @@ private Q_SLOTS:
             }
             rightClickMany(w, names, [&](QMenu* m) {
                 QStringList got = layout(m);
+                // the row is there exactly when this desktop has a way to set the wallpaper (found out in the background, once)
+                if(!ExplorerWallpaper::capabilityCached().available) expected.removeAll(QStringLiteral("Definir como fundo da área de trabalho"));
                 QVERIFY2(got == expected, qPrintable(QStringLiteral("\n got: ") + got.join(QStringLiteral(" | ")) + QStringLiteral("\n exp: ") + expected.join(QStringLiteral(" | "))));
                 QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
                 QVERIFY(find(m, QStringLiteral("Abrir"))->font().bold());
