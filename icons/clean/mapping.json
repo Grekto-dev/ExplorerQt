@@ -2275,7 +2275,12 @@
    "aliases": [],
    "colored": true,
    "name": "terminal",
-   "sizes": [],
+   "sizes": [
+    16,
+    20,
+    24,
+    32
+   ],
    "file": "terminal.svg",
    "fluent_fallback": false
   },

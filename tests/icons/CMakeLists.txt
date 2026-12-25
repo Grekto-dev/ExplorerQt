@@ -76,6 +76,14 @@ if(TARGET pcmanfm-core)
         add_test(NAME windows-theme COMMAND tst_windowstheme)
         set_tests_properties(windows-theme PROPERTIES TIMEOUT 240
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+        # p19: the icon of "Open in Terminal": the opened menus (classic, modern, navigation pane, This PC) against the SVG, in both icon themes and schemes.
+        add_executable(tst_terminalicon tst_terminalicon.cpp)
+        target_include_directories(tst_terminalicon PRIVATE ${REPO_ROOT}/pcmanfm ${REPO_ROOT}/tests/common)
+        target_link_libraries(tst_terminalicon PRIVATE pcmanfm-core Qt6::Test Qt6::Network Qt6::Svg)
+        target_compile_definitions(tst_terminalicon PRIVATE CLEAN_SVG_DIR="${REPO_ROOT}/icons/clean/svg")
+        add_test(NAME terminal-icon COMMAND tst_terminalicon)
+        set_tests_properties(terminal-icon PROPERTIES TIMEOUT 240
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         # The popup at the three device pixel ratios: text fit and contrast measured on the pixels of the real window.
         foreach(_dpr IN ITEMS 1.5 2)
             set(_cfg "${CMAKE_CURRENT_BINARY_DIR}/offscreen-dpr${_dpr}.json")
@@ -89,6 +97,9 @@ if(TARGET pcmanfm-core)
             add_test(NAME windows-theme-popup-dpr-${_dpr} COMMAND tst_windowstheme
                 theDisclaimerSaysWhatTheUserMustKnowInPortuguese theDisclaimerIsLegibleAndFitsInLightAndDark cancelIsTheDefaultAndEscCancels anEnterInTheFirst400MillisecondsIsSwallowed)
             set_tests_properties(windows-theme-popup-dpr-${_dpr} PROPERTIES TIMEOUT 120
+                ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${_cfg};QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+            add_test(NAME terminal-icon-dpr-${_dpr} COMMAND tst_terminalicon everyMenuShowsTheDrawing theDrawingIsLegibleOnBothMenus)
+            set_tests_properties(terminal-icon-dpr-${_dpr} PROPERTIES TIMEOUT 240
                 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${_cfg};QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         endforeach()
     endif()

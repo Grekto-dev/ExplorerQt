@@ -677,7 +677,9 @@ private Q_SLOTS:
             const QImage reference = redrawnReference(role, dark, 32);
             QVERIFY2(!reference.isNull() && hasInk(reference), qPrintable(role + QStringLiteral(": no redrawn art in the resource")));
             QVERIFY2(got == reference, qPrintable(role + QStringLiteral(": not the redrawn SVG")));
-            if(!fluent.value(role).isNull()) QVERIFY2(got != fluent.value(role), qPrintable(role + QStringLiteral(": still Fluent")));
+            // `terminal` is the one redrawn role Fluent shows too (tst_terminalicon.cpp)
+            if(role == QLatin1String("terminal")) QVERIFY2(got == fluent.value(role), "terminal: not the same drawing in both themes");
+            else if(!fluent.value(role).isNull()) QVERIFY2(got != fluent.value(role), qPrintable(role + QStringLiteral(": still Fluent")));
         }
         for(const QString& role : kFluentRoles) {      // layer 3: nothing above has the role
             QVERIFY2(!ExplorerIcons::hasWindowsArt(role) && !ExplorerIcons::hasRedrawnArt(role), qPrintable(role));
@@ -716,6 +718,10 @@ private Q_SLOTS:
         QVERIFY(!ExplorerAddressIcon::silhouetteActive());                      // the root crumb keeps the coloured Fluent `computer`
         for(const QStringList* list : {&kHaydenRoles, &kRedrawnRoles, &kFluentRoles})
             for(const QString& role : *list) {
+                if(role == QLatin1String("terminal")) {   // the one role both themes share
+                    QVERIFY2(drawn(role) == redrawnReference(role, dark, 32), "terminal: not the project's drawing in Fluent");
+                    continue;
+                }
                 QVERIFY2(!ExplorerIcons::hasRedrawnArt(role) && !ExplorerIcons::hasWindowsArt(role), qPrintable(role));
                 QVERIFY2(!ExplorerIcons::resourcePath(role, dark).contains(QLatin1String("redrawn")), qPrintable(role));
                 // w33: the two states of the Recycle Bin exist in Fluent too (the outline / the filled Delete glyph), framed as the role they stand for

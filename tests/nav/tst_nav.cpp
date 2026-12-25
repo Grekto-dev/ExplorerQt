@@ -2356,7 +2356,7 @@ private Q_SLOTS:
             if(a->isSeparator()) continue;
             const QString t = ExplorerNavMenu::plain(a->text());
             QCOMPARE(a->menu() != nullptr, t == QLatin1String("Enviar para") || t == QLatin1String("Novo"));
-            QCOMPARE(!a->icon().isNull(), false && t == QLatin1String("Abrir no Terminal"));
+            QCOMPARE(!a->icon().isNull(), t == QLatin1String("Abrir no Terminal"));
         }
         QVERIFY(m->findChild<QMenu*>());
         m->close();

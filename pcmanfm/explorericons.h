@@ -11,6 +11,7 @@ namespace PCManFM {
 //  * Windows: three layers per role: (1) the icon the USER downloaded after the disclaimer (WindowsIcons::, explorerwindowsicons.h; not part
 //    of this program), (2) the project's own redrawn art (icons/clean, `redrawn_icons` resource, always compiled in; it only answers while
 //    this theme is in use), (3) Fluent, only for a role that has neither.
+// One role is the redrawn art in both themes: `terminal` (docs/fidelity/terminal-icon.md); Fluent has no glyph for it.
 // EXPLORER_ICON_SET=fluent|windows (environment, wins over the setting: tests, captures). `windows` only takes effect when a verified
 // cache is loaded; the variable can never start a download.
 class ExplorerIcons final {
@@ -38,7 +39,7 @@ public:
     static bool windowsSetPreferred();
     // Layer 2 of the Windows theme: true only while the Windows theme is in use AND the project's own redrawn art (icons/clean, compiled in)
     // has this name in both schemes. The seam of the controls that keep a legacy painter: they decide again at every paint (so a live
-    // Fluent <-> Windows switch is followed). Fluent mode: always false.
+    // Fluent <-> Windows switch is followed). Fluent mode: false, except for `terminal`, the one role both themes share.
     static bool hasRedrawnArt(const QString& name);
     // True when the active Windows theme has an icon for this role/alias (and the app would draw it instead of the Fluent one).
     static bool hasWindowsArt(const QString& name);

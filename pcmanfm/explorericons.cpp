@@ -49,7 +49,8 @@ const QHash<QString, QString>& registry() {
 
 // The project's own redrawn art (icons/clean -> tools/icons/build_clean_theme.py, themes win11-redrawn[-dark], Inherits=win11-fluent[-dark]).
 // name -> "<context>/<canonical name>" of the REDRAWN names only (redrawn-names.json) and alias -> canonical Fluent name for the aliases of
-// names that were not redrawn (redrawn-aliases.json). Used ONLY while the Windows theme is in use: Fluent stays pure Fluent.
+// names that were not redrawn (redrawn-aliases.json). Used while the Windows theme is in use; in Fluent only
+// for the roles of redrawnInEveryTheme().
 QHash<QString, QString> readJsonMap(const QString& path) {
     QHash<QString, QString> map;
     initializeExplorerIconResources();
@@ -74,6 +75,10 @@ bool windowsSetInUse() {
     if(env == QLatin1String("windows")) return true;
     return g_preferWindows;
 }
+
+// The redrawn roles that belong to BOTH icon themes. "Open in Terminal" is the one coloured picture of the Windows menus; Fluent has no glyph for it and the
+// rows were left without an icon (the classic, navigation pane and This PC menus) or found one by another way (the modern menu).
+bool redrawnInEveryTheme(const QString& name) { return name == QLatin1String("terminal"); }
 
 // A role only the Windows set names (drive-system, recycle-bin-full...): the Fluent role that stands in for it when the Windows set is off.
 QString fluentStandIn(const QString& name) {
@@ -248,7 +253,7 @@ bool ExplorerIcons::windowsSetActive() { return windowsSetInUse(); }
 void ExplorerIcons::setWindowsSetPreferred(bool windows) { g_preferWindows = windows; }
 bool ExplorerIcons::windowsSetPreferred() { return g_preferWindows; }
 bool ExplorerIcons::hasRedrawnArt(const QString& name) {
-    if(name.isEmpty() || !windowsSetInUse()) return false;
+    if(name.isEmpty() || !(windowsSetInUse() || redrawnInEveryTheme(name))) return false;
     const auto redrawn = redrawnRegistry().constFind(name);
     if(redrawn == redrawnRegistry().cend()) return false;
     for(const bool dark : {false, true})
@@ -270,7 +275,7 @@ QString ExplorerIcons::themeName(bool dark) {
 }
 
 QString ExplorerIcons::resourcePath(const QString& name, bool dark, int pixelSize) {
-    // Windows theme only: a redrawn name resolves to the project's own art; every other name stays Fluent (Fluent mode never gets here).
+    // Windows theme (and `terminal` in both): a redrawn name resolves to the project's own art; every other name stays Fluent.
     if(hasRedrawnArt(name)) {
         const QString base = QStringLiteral(":/icons/") + redrawnThemeName(dark) + QLatin1Char('/');
         const QString file = redrawnRegistry().value(name);
