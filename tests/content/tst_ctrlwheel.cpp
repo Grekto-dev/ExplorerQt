@@ -730,6 +730,9 @@ private Q_SLOTS:
         columns.widths.insert(1, 222);
         b.rememberColumns(u"/x"_s, columns);
         b.flush();
+        QCOMPARE(a.lookup(u"/y"_s)->iconPx, 50);              // (this read the file again, while the size of /x still waited)
+        QCOMPARE(a.lookup(u"/x"_s)->iconPx, 102);
+        QCOMPARE(a.lookup(u"/x"_s)->mode, QByteArray("l"));
         a.rememberZoom(u"/x"_s, "l", 110);
         QCOMPARE(a.lookup(u"/y"_s)->iconPx, 50);              // A saw what B wrote
         QCOMPARE(a.lookup(u"/x"_s)->iconPx, 110);             // and kept its own waiting size
