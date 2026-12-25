@@ -66,7 +66,8 @@ QByteArray layoutOf(const Stop& stop) { return belowIndex(stop.mode) < 0 && stop
 
 int Wheel::feed(const QWheelEvent& event) {
     if(event.phase() == Qt::ScrollBegin || event.phase() == Qt::ScrollEnd || event.phase() == Qt::ScrollMomentum) rest_ = 0;
-    const int delta = event.angleDelta().y();
+    // Qt turns the wheel sideways while Alt is held; Ctrl + Alt + wheel is Ctrl + wheel on Windows, Ctrl + a sideways wheel is nothing
+    const int delta = event.modifiers().testFlag(Qt::AltModifier) && event.angleDelta().y() == 0 ? event.angleDelta().x() : event.angleDelta().y();
     if(delta == 0 || event.phase() == Qt::ScrollEnd || event.phase() == Qt::ScrollMomentum) return 0;
     if((delta > 0) != (rest_ > 0) || !last_.isValid() || last_.elapsed() > kRestMs) rest_ = 0;
     last_.start();

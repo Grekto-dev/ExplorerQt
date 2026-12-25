@@ -26,7 +26,7 @@ Measured on Windows 11 with new folders, never opened before: a common folder op
 
 ## Storage
 
-`settings.conf`, `[FolderView]`: `DefaultView` (`xl l m s list details`), `DefaultSortColumn` (`name mtime type size`, or another column taken by Apply to Folders), `DefaultSortOrder` (`ascending descending`). A key is in the file only while its value is not the factory one, so a profile that never chose anything follows the factory default of the version it runs.
+`settings.conf`, `[FolderView]`: `DefaultView` (`xl l m s list details`), `DefaultSortColumn` (`name mtime type size`, or another column taken by Apply to Folders), `DefaultSortOrder` (`ascending descending`), and `DefaultIconSize` (px) when **Apply to Folders** was used at a size between two modes (`ctrl-wheel-zoom.md`). A key is in the file only while its value is not the factory one, so a profile that never chose anything follows the factory default of the version it runs.
 
 The keys of 0.4.1 and older (`Mode`, `ExplorerMode`, `SortColumn`, `SortOrder`) say what was used *last*, not what the user wants as a default. They are not read, not written and not removed. An upgraded profile starts at the factory default; its `folder-views.json` is used as it is.
 

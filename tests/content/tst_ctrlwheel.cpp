@@ -261,6 +261,38 @@ private Q_SLOTS:
         QCOMPARE(where(*w), u"l@118"_s);
     }
 
+    void theOtherModifiersAndTheSidewaysWheel() {
+        auto w = open(few(), "l");
+        QWidget* vp = listOf(*w)->viewport();
+        QWidget* top = w.get();
+        const QPointF at = vp->mapTo(top, vp->rect().center());
+        wheel(vp, 120, Ctrl | Qt::ShiftModifier);
+        QTRY_COMPARE(where(*w), u"l@102"_s);
+        QTest::wheelEvent(top->windowHandle(), at, QPoint(120, 0), {}, Ctrl | Qt::AltModifier);   // what Qt makes of the wheel with Alt
+        QTRY_COMPARE(where(*w), u"l@110"_s);
+        QTest::wheelEvent(top->windowHandle(), at, QPoint(120, 0), {}, Ctrl);
+        for(const auto mods : {Qt::KeyboardModifiers(Qt::ShiftModifier), Qt::KeyboardModifiers(Qt::AltModifier)}) QTest::wheelEvent(top->windowHandle(), at, QPoint(0, 120), {}, mods);
+        QTest::qWait(50);
+        QCOMPARE(where(*w), u"l@110"_s);
+    }
+
+    // the row of "Small icons" and of the bigger ones grows with the icon, a pixel for a pixel
+    void theRowsGrowWithTheIcon() {
+        auto w = open(few(), "s");
+        const auto row = [&] { return listOf(*w)->visualRect(listOf(*w)->model()->index(1, 0)).height(); };
+        const int at16 = row();
+        while(where(*w) != u"s@31"_s) {
+            roll(*w, 1);
+            QCOMPARE(row() - at16, listOf(*w)->iconSize().height() - 16);
+        }
+        roll(*w, 1);
+        const int rest = row() - listOf(*w)->iconSize().height();
+        while(where(*w) != u"xl"_s) {
+            roll(*w, 1);
+            QCOMPARE(row() - listOf(*w)->iconSize().height(), rest);
+        }
+    }
+
     void aTouchpadMakesOneStepPerNotchAndItsMomentumNone() {
         auto w = open(few(), "l");
         QWidget* vp = listOf(*w)->viewport();

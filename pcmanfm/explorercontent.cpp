@@ -883,6 +883,9 @@ QSize ExplorerContentStyle::sizeFromContents(ContentsType type, const QStyleOpti
     if(type == CT_ItemViewItem && isOurView(widget)) {
         QSize s = QProxyStyle::sizeFromContents(type, option, size, widget);
         s.setHeight(kRowHeight);
+        // p20: "Small icons" of 17 to 32 px: the row grows with the icon, a pixel for a pixel, as on Windows (every row of Details keeps the one height)
+        const auto* item = qstyleoption_cast<const QStyleOptionViewItem*>(option);
+        if(item && qobject_cast<const QListView*>(widget)) s.rheight() += qMax(0, item->decorationSize.height() - 16);
         return s;
     }
     if(type == CT_HeaderSection && qobject_cast<const QHeaderView*>(widget)) {
