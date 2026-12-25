@@ -558,7 +558,9 @@ protected:
             Fm::FileInfoList list; list.push_back(info);
             return ExplorerContextMenu::buildSendToMenu(parent, list);
         };
-        QMenu* menu = ExplorerNavMenu::buildMenu(ctx, hooks, this);
+        // An Open / Save dialog has the classic list whatever the option says: the icon row of the other one (Cut, Rename, Delete ...) joins the menu when
+        // it is shown, after keepChooserRows() looked at it.
+        QMenu* menu = chooser_ ? ExplorerNavMenu::buildMenu(ctx, hooks, this, true) : ExplorerNavMenu::buildMenu(ctx, hooks, this);
         if(chooser_ && !keepChooserRows(menu)) { delete menu; e->accept(); return; }
         menu->setAttribute(Qt::WA_DeleteOnClose);
         if(node.isValid()) {

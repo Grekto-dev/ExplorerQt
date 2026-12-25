@@ -91,14 +91,23 @@ What the user did to the navigation pane of the main window is what every Open /
 | `libraries.json` + `library-icons/` | libraries: shown, folder, order, icon | `ExplorerLibraries` (`libraries.md`) |
 
 - **Writing.** A change is written at once: the file is read again under a lock (`flock` on its folder, no lock file) and only that change is put over it. Opening a dialog writes and
-  creates nothing; a profile folder that does not exist is created by the first change only.
+  creates nothing; a profile folder that does not exist is created by the first change only, and starts from the settings of the application's former name when there are any
+  (`ExplorerLegacyMigration::migrateConfigBeforeFirstWrite`: a folder that exists is never migrated into). `ExplorerQuickAccess` is the only writer of `HiddenPlaces`: `Settings` reads it
+  and leaves it alone, so a process that heard nothing of another one's change (no inotify instance left) does not undo it.
+- **When the lock is taken.** The interface waits 200 ms at most. Then the change is shown and tried again every 250 ms while it waits (no timer otherwise); after 10 s it is written
+  without the lock (its holder is stopped), and at the latest when the process ends.
+- **When the bookmarks cannot be written** (read-only, unreadable), the pane shows what is on disk and a box names the file.
+- **Which bookmarks file.** `Fm::Bookmarks` uses `gtk-3.0/bookmarks` when it has an entry and `~/.gtk-bookmarks` otherwise, and decides once per process. After the last favourite was
+  removed a new process therefore worked on another file than the ones already open. `ExplorerQuickAccess` puts it on the right one (without a patch): the newer file when it has an
+  entry; while it is empty, whichever was written last (up to 0.4.1 the pins went to the older file when the newer one was empty: they stay in use); without a newer file, the older one.
+  Neither is created, merged or changed by opening a window. No neutral content would do: libfm looks at the entries, and an entry is a row in every program.
 - **Following.** One inotify watch on the profile folder, no timer. A dialog that is open follows pins, unpins, libraries, light / dark and the icon theme; an app that is open
   follows the dialog. While the profile folder does not exist, the nearest existing folder above it is watched.
 - **Menu in the dialog**: Expand / Collapse, Pin to / Unpin from Quick access, Pin current folder to Quick access, Copy as path; on the empty area, Expand all folders and Expand to
   current folder. The other rows of the app's menu open windows or act on a folder, a drive or the Recycle Bin, and are left out.
 - **Different on purpose**: the width (each dialog key remembers its own); what is expanded and the two marks of the empty area belong to one window, in the app too, and every pane
   opens with the defaults; `Home` opens the personal folder and `This PC` opens `/`; the Recycle Bin and Network do not navigate; no drag and drop, so pinned folders are reordered in the app.
-- **Limit**: pinning from the menu of a file or folder in the main window still goes through libfm's own save, which does not take the lock.
+- **Limit**: the bookmark editor still goes through libfm's own save, which does not take the lock or tell of a failure.
 - **Limit**: a pinned folder on a mount that never answers still stops the start of the dialog, and of the app: libfm looks for `<folder>/.directory` on the GUI thread when it reads the
   bookmarks (`Fm::BookmarkItem`). Libraries on such a mount do not.
 

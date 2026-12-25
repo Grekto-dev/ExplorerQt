@@ -57,6 +57,7 @@
 #include <QLocale>
 #include <QMouseEvent>
 #include <QPixmap>
+#include <QScopeGuard>
 #include <QSettings>
 #include <QTreeView>
 #include <QTimer>
@@ -649,6 +650,7 @@ Outcome runRealDialog(const Request& rq) {
         // the caller's window: the dialog stays over it and is listed on the taskbar under the caller's button (adoptCaller, above)
         adoptCaller(&dlg, quint32(rq.parentXid));
     }
+    const auto written = qScopeGuard([] { PCManFM::ExplorerQuickAccess::flush(); });   // a folder pinned here that still waits for its turn to be written
     Outcome o;
 #ifdef EXPLORER_TEST_HOOKS
     // Test builds only: EXPLORERQT_FD_TEST_DRAGS=(or @<file> holding) {"cols":[dx0,dx1,dx2,dx3],"nav":dx,"report":"<file.json>","wait_ms":N} shows the REAL dialog, writes what it

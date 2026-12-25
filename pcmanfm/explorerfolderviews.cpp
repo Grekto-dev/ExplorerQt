@@ -4,6 +4,8 @@
 #include "application.h"
 #include "settings.h"
 #include "explorerasyncsave.h"
+#include "explorerlibraries.h"
+#include "explorerquickaccess.h"
 
 #include <QCoreApplication>
 #include <QDateTime>
@@ -19,6 +21,7 @@
 #include <QTimer>
 #include <algorithm>
 #include <sys/stat.h>
+#include <utility>
 
 namespace PCManFM {
 
@@ -117,15 +120,19 @@ struct ExplorerFolderViews::Landed {
     int underWay = 0;   // writes handed to the writer thread and not finished
 };
 
+ExplorerFolderViews::Stamp ExplorerFolderViews::stampOf(const QString& file) {
+    struct stat st;
+    if(::stat(QFile::encodeName(file).constData(), &st) != 0) return {};
+    return {qint64(st.st_mtim.tv_sec) * 1000000000 + st.st_mtim.tv_nsec, qint64(st.st_size), quint64(st.st_ino)};
+}
+
 bool ExplorerFolderViews::replacedByAnotherProcess() {
     {
         QMutexLocker lock(&landed_->mutex);
         if(landed_->underWay > 0) return false;   // our own write is about to replace the file: what is in memory is the newest
     }
-    struct stat st;
-    if(::stat(QFile::encodeName(fileName()).constData(), &st) != 0) return false;   // gone: keep what is in memory
-    const Stamp now{qint64(st.st_mtim.tv_sec) * 1000000000 + st.st_mtim.tv_nsec, qint64(st.st_size), quint64(st.st_ino)};
-    if(now == known_) return false;
+    const Stamp now = stampOf(fileName());
+    if(now == Stamp{} || now == known_) return false;   // (gone: keep what is in memory)
     known_ = now;
     QMutexLocker lock(&landed_->mutex);
     return now != landed_->stamp;
@@ -221,8 +228,8 @@ bool ExplorerFolderViews::write() {
     if(!sWritingEnabled) return false;
     dirty_ = false;
     if(timer_) timer_->stop();
-    waitingFolders_.clear();
-    waitingDefaults_.clear();
+    const QSet<QString> changedFolders = std::exchange(waitingFolders_, {}), changedDefaults = std::exchange(waitingDefaults_, {});
+    const bool everything = std::exchange(replaceAll_, false) || keepOldFile_;
     QJsonObject folders;
     for(auto it = entries_.constBegin(); it != entries_.constEnd(); ++it) {
         QJsonObject o = columnsToJson(it->columns);
@@ -247,18 +254,43 @@ bool ExplorerFolderViews::write() {
         QFile::rename(name, name + QStringLiteral(".bak"));
         keepOldFile_ = false;
     }
-    const QByteArray bytes = QJsonDocument(root).toJson(QJsonDocument::Compact);
-    const auto writeFile = [name, bytes, landed = landed_]() -> bool {
+    const auto writeFile = [name, root, changedFolders, changedDefaults, everything, based = known_, landed = landed_]() -> bool {
+        // Another process may have written since this one last read: under a lock of the folder the file is read again, and only what changed here goes
+        // over it. (Nothing usable there, "forget every folder" or too many entries: what this process holds is written whole.)
+        const ExplorerFolderLock folder(QFileInfo(name).absolutePath());
+        QJsonObject merged = root;
+        bool foreign = false;
+        const Stamp now = stampOf(name);
+        const auto known = [&] { QMutexLocker held(&landed->mutex); return now == based || now == landed->stamp; };
+        if(!everything && now != Stamp{} && !known()) {
+            const QJsonObject disk = QJsonDocument::fromJson(ExplorerLibraries::readRegularFile(name, 8 * 1024 * 1024)).object();
+            const QJsonObject mineFolders = root.value(QStringLiteral("folders")).toObject(), mineDefaults = root.value(QStringLiteral("defaults")).toObject();
+            QJsonObject folders = disk.value(QStringLiteral("folders")).toObject(), defs = disk.value(QStringLiteral("defaults")).toObject();
+            const auto put = [](QJsonObject& into, const QJsonObject& mine, const QSet<QString>& keys) {
+                for(const QString& key : keys) if(mine.contains(key)) into.insert(key, mine.value(key));
+            };
+            put(folders, mineFolders, changedFolders);
+            put(defs, mineDefaults, changedDefaults);
+            foreign = disk.value(QStringLiteral("version")).toInt() == kVersion && folders.size() <= kMaxEntries && defs.size() <= 16
+                && (folders != mineFolders || defs != mineDefaults);
+            if(foreign) {
+                merged.insert(QStringLiteral("folders"), folders);
+                merged.remove(QStringLiteral("defaults"));
+                if(!defs.isEmpty()) merged.insert(QStringLiteral("defaults"), defs);
+            }
+        }
+        const QByteArray bytes = QJsonDocument(merged).toJson(QJsonDocument::Compact);
         QSaveFile out(name);   // temp file + rename: never a half-written store
         if(!out.open(QIODevice::WriteOnly)) return false;
         out.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
         out.write(bytes);
         out.flush();
         struct stat st;
-        const bool known = ::fstat(out.handle(), &st) == 0;   // the rename of commit() keeps all three
+        const bool stamped = ::fstat(out.handle(), &st) == 0;   // the rename of commit() keeps all three
         if(!out.commit()) return false;
         QMutexLocker lock(&landed->mutex);
-        landed->stamp = known ? Stamp{qint64(st.st_mtim.tv_sec) * 1000000000 + st.st_mtim.tv_nsec, qint64(st.st_size), quint64(st.st_ino)} : Stamp{};
+        // with something in it that this process has not seen, the file is not "our own write": the next use reads it
+        landed->stamp = stamped && !foreign ? Stamp{qint64(st.st_mtim.tv_sec) * 1000000000 + st.st_mtim.tv_nsec, qint64(st.st_size), quint64(st.st_ino)} : Stamp{};
         return true;
     };
     // w28 (B6): the commit ends in fdatasync (6-34 ms): the writer thread does it when the application enabled it (the document above is already
@@ -312,6 +344,7 @@ bool ExplorerFolderViews::remember(const QString& key, const QByteArray& mode, i
     if(entries_.contains(key) && e.mode == before.mode && e.sortColumn == before.sortColumn && e.sortOrder == before.sortOrder) return false;
     e.stamp = QDateTime::currentMSecsSinceEpoch();
     entries_.insert(key, e);
+    waitingFolders_.insert(key);
     trimToCap(key);
     write();   // also writes pending column changes
     return true;
@@ -362,6 +395,7 @@ void ExplorerFolderViews::clear() {
     if(entries_.isEmpty() && defaults_.isEmpty()) return;
     entries_.clear();
     defaults_.clear();
+    replaceAll_ = true;
     write();
 }
 

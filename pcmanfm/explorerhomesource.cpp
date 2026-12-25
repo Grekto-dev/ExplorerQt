@@ -5,6 +5,7 @@
 #include "explorersafetext.h"
 #include "explorerbreadcrumb.h"
 #include "explorerlibraries.h"
+#include "explorerquickaccess.h"
 
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/filepath.h>
@@ -510,26 +511,18 @@ void ExplorerGioHomeSource::deliver(quint64 generation, const ExplorerHomeSnapsh
 }
 
 bool ExplorerGioHomeSource::isPinned(const QString& uri) const {
-    for(const auto& item : d->bookmarks->items()) if(QString::fromUtf8(item->path().uri().get()) == uri) return true;
-    return ExplorerLibraries::isMovedHere(QUrl(uri).toLocalFile());
+    return ExplorerQuickAccess::isPinned(Fm::FilePath::fromUri(uri.toUtf8().constData())) || ExplorerLibraries::isMovedHere(QUrl(uri).toLocalFile());
 }
 
 void ExplorerGioHomeSource::setPinned(const QString& uri, bool pinned) {
     const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
-    std::vector<std::shared_ptr<const Fm::BookmarkItem>> existing;
-    for(const auto& item : d->bookmarks->items()) if(item->path() == p) existing.push_back(item);
     const QString local = QUrl(uri).toLocalFile();
-    if(pinned ? ExplorerLibraries::isMovedHere(local) || ExplorerLibraries::showMovedHere(local) : ExplorerLibraries::unpinMovedHere(local) && existing.empty()) return;
-    if(pinned && existing.empty()) {
-        QString name = QString::fromUtf8(p.baseName().get());
-        name.replace(QLatin1Char('\n'), QLatin1Char(' '));
-        d->bookmarks->insert(p, name, -1);
-    } else if(!pinned) {
-        for(const auto& item : existing) d->bookmarks->remove(item);
-    } else {
+    if(pinned) {
+        if(!ExplorerLibraries::isMovedHere(local) && !ExplorerLibraries::showMovedHere(local)) ExplorerQuickAccess::pin(p);
         return;
     }
-    QMetaObject::invokeMethod(d->bookmarks.get(), "save", Qt::DirectConnection);
+    ExplorerLibraries::unpinMovedHere(local);
+    ExplorerQuickAccess::unpin(p);
 }
 
 ExplorerHomeSource* explorerCreateHomeSource(QObject* parent) {

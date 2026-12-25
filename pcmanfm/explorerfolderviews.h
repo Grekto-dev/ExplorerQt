@@ -16,6 +16,8 @@
 // p19: several processes of one profile share the file. Each used to write its whole copy, so the folders another one had remembered since were lost
 // (and then followed the default view). Now a use of the store starts with one stat() of the file: when another process replaced it, it is read again
 // (keeping the column changes still waiting here), so what is written always starts from what is on disk. A deferred write is recognised as our own.
+// The write itself reads the file once more, under a lock of its folder, and puts only the changed folders over it: two processes that choose at the same
+// instant both keep their choice.
 #ifndef EXPLORERFOLDERVIEWS_H
 #define EXPLORERFOLDERVIEWS_H
 
@@ -101,10 +103,12 @@ private:
         quint64 inode = 0;
         bool operator==(const Stamp&) const = default;
     };
+    static Stamp stampOf(const QString& file);
     struct Landed;               // the last write of this process that reached the disk (filled by the settings writer thread)
     std::shared_ptr<Landed> landed_;
     Stamp known_;                // the file `entries_` comes from / was written to
-    QSet<QString> waitingFolders_, waitingDefaults_;   // column changes not written yet: they survive reading the file again
+    QSet<QString> waitingFolders_, waitingDefaults_;   // changes not written yet: they survive reading the file again, and go over what it says then
+    bool replaceAll_ = false;    // the next write replaces the file: everything was forgotten
     void ensureLoaded();
     bool replacedByAnotherProcess();
     bool readFile();

@@ -467,8 +467,7 @@ private:
         connect(thumbCache_, &QCheckBox::toggled, this, [this] { purgeConfirmed_ = false; });
         rememberViews_ = advancedRow<QCheckBox>(list, 2, tr("Lembrar as configurações de exibição de cada pasta"), QStringLiteral("rememberFolderViews"));
         rememberViews_->setToolTip(tr("Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo."));
-        advancedHeader(list, 1, tr("Painel de navegação"), Look::Picture::FolderTree);
-        advancedRow<QCheckBox>(list, 2, tr("Mostrar bibliotecas"), {}, tr("Cada biblioteca é mostrada ou ocultada na página Bibliotecas das Preferências."));
+        // (Windows has "Navigation pane" here; what the pane shows is chosen in Preferences > Libraries.)
         list->addStretch();
         advanced_->setWidget(items);
         layout->addWidget(advanced_);
@@ -657,7 +656,7 @@ private:
             if(!pendingView_->mode.isEmpty()) settings_.setFolderViewDefault(*pendingView_);
             ExplorerFolderViews::instance()->clear();   // modes, sorts and (wave 26) the columns of every folder
             settings_.setCustomColumnWidths(Settings::defaultColumnWidths());
-            settings_.setHiddenColumns({});
+            settings_.setHiddenColumns(Settings::defaultHiddenColumns());
         }
         if(thumbCacheDirty()) settings_.setThumbnailCacheEnabled(thumbCache_->isChecked());   // live at once (this process' windows and dialogs)
         const bool dropTextCache = textCache_ && savedTextCache_ && !textCache_->isChecked();

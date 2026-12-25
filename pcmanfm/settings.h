@@ -962,6 +962,12 @@ public:
         return QList<int>{258, 144, 120, 80, 180, 180, 100, 100};
     }
 
+    // The columns that are hidden from the start (the factory list of "HiddenColumns"): Date created, Date deleted, Owner, Group.
+    static QList<int> defaultHiddenColumns() {
+        return QList<int>{int(Fm::FolderModel::ColumnFileCrTime), int(Fm::FolderModel::ColumnFileDTime),
+                          int(Fm::FolderModel::ColumnFileOwner), int(Fm::FolderModel::ColumnFileGroup)};
+    }
+
     QList<int> getCustomColumnWidths() const {
         QList<int> l;
         for(auto width : std::as_const(customColumnWidths_)) {

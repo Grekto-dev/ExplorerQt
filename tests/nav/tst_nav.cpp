@@ -707,6 +707,10 @@ private Q_SLOTS:
         menu->close();
         // a click on A mounts A (and only A: the click path of the hidden view)
         const QModelIndex a = childRow(tree, QStringLiteral("Este Computador"), QStringLiteral("Fake A"));
+        // The volumes of the host come first: with three or more of them the row is below the edge of the pane. (Not scrollTo(): by items, with rows of
+        // different heights, Qt takes the first row under the edge for a visible one.)
+        if(!tree->viewport()->rect().contains(tree->visualRect(a))) tree->verticalScrollBar()->setValue(tree->verticalScrollBar()->maximum());
+        QVERIFY2(tree->viewport()->rect().contains(tree->visualRect(a)), qPrintable(QStringLiteral("row at %1..%2, pane %3, scroll %4 of %5").arg(tree->visualRect(a).top()).arg(tree->visualRect(a).bottom()).arg(tree->viewport()->height()).arg(tree->verticalScrollBar()->value()).arg(tree->verticalScrollBar()->maximum())));
         QTest::mouseClick(tree->viewport(), Qt::LeftButton, {}, QPoint(80, tree->visualRect(a).center().y()));
         QTRY_COMPARE_WITH_TIMEOUT(g_mountLog, (QStringList{QStringLiteral("FAKE-UUID-B"), QStringLiteral("FAKE-UUID-A")}), 3000);
         QTRY_COMPARE_WITH_TIMEOUT(g_finished, 3, 3000);
@@ -942,7 +946,8 @@ private Q_SLOTS:
         auto bookmarks = Fm::Bookmarks::globalInstance();
         const auto cleanup = qScopeGuard([&] { for(const auto& b : std::vector<std::shared_ptr<const Fm::BookmarkItem>>(bookmarks->items())) if(b->name() == QStringLiteral("Zeta") || b->name() == QStringLiteral("Alfa")) bookmarks->remove(b); });
         int emissions = 0;
-        QObject::connect(bookmarks.get(), &Fm::Bookmarks::changed, bookmarks.get(), [&] { ++emissions; });
+        QObject counting;   // the bookmarks outlive this test: the connection must not
+        QObject::connect(bookmarks.get(), &Fm::Bookmarks::changed, &counting, [&] { ++emissions; });
         bookmarks->insert(fp(fx.filePath(QStringLiteral("zeta"))), QStringLiteral("Zeta"), -1);
         bookmarks->insert(fp(fx.filePath(QStringLiteral("alfa"))), QStringLiteral("Alfa"), -1);
         QTRY_VERIFY(findRow(tree, QStringLiteral("Alfa")).isValid());

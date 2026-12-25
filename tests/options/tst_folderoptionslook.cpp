@@ -244,6 +244,7 @@ private Q_SLOTS:
         QVERIFY(!box->button(QDialogButtonBox::Apply)->isEnabled());
         button(box->button(QDialogButtonBox::Apply), u"Apply (disabled)"_s, 0xf9f9f9, 0xe9e9e9, 0xe9e9e9);
         s.tabs->setCurrentIndex(1);
+        s.dialog->findChild<QScrollArea*>()->widget()->setMinimumHeight(240);   // at 100 % every row of ours fits: a list as long as the one of Windows
         QTest::qWait(30);
         g = s.grab();
         check(g, u"list"_s, {330.5, 199.5}, 0xffffff);

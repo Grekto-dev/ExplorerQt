@@ -43,6 +43,7 @@
 #include <QHBoxLayout>
 #include <QPushButton>
 #include <QMenu>
+#include <QMessageBox>
 #include <QDir>
 #include <QHash>
 #include <QStringBuilder>
@@ -164,7 +165,7 @@ void PreferencesDialog::initLanguagePage(Settings& settings) {
         const QString code = combo->itemData(index).toString();
         if(code == settings.language()) return;
         settings.setLanguage(code);
-        settings.save();   // at once, like the theme: the app may be killed, and the choice is not part of OK / Cancel
+        saveSettings();   // at once, like the theme: the app may be killed, and the choice is not part of OK / Cancel
         // EXPLORERQT_LANG wins over the choice in every session: restarting would change nothing, so neither the note nor the question.
         const bool differs = ExplorerLanguage::fromEnvironment().isEmpty() && ExplorerLanguage::effective(code) != app->languageChoice();
         restart->setVisible(differs);   // the reminder stays on the page when the user answers "Reiniciar depois"
@@ -334,12 +335,12 @@ void PreferencesDialog::initIconThemes(Settings& settings) {
     themeCombo->addItem(tr("Escuro"), QStringLiteral("dark"));
     themeCombo->setCurrentIndex(themeCombo->findData(ExplorerTheme::toString(settings.themePreference())));
     ui.formLayout_2->insertRow(0, themeLabel, themeCombo);
-    connect(themeCombo, &QComboBox::activated, this, [&settings, themeCombo](int index) {
+    connect(themeCombo, &QComboBox::activated, this, [this, &settings, themeCombo](int index) {
         const ThemePreference pref = ExplorerTheme::fromString(themeCombo->itemData(index).toString());
         if(pref == settings.themePreference()) return;
         settings.setThemePreference(pref);
         ExplorerTheme::apply(pref);
-        settings.save();   // at once: the app may be killed, and the choice is not part of OK / Cancel
+        saveSettings();   // at once: the app may be killed, and the choice is not part of OK / Cancel
     });
     ui.iconThemeLabel->setText(tr("Tema de ícones:"));
     ui.iconThemeLabel->show();
@@ -497,6 +498,19 @@ void PreferencesDialog::initUiPage(Settings& settings) {
     connect(customize, &QPushButton::clicked, this, [this] { showExplorerMenuEditor(this); });
     menusLayout->addWidget(customize, 0, Qt::AlignLeft);
     ui.verticalLayout_5->insertWidget(1, menus);
+
+    // the rows "Restore defaults" of Folder Options covered while they were there
+    auto* restore = new QPushButton(tr("Restaurar padrão"), ui.uiPage);
+    restore->setObjectName(QStringLiteral("restoreUiDefaults"));
+    restore->setAutoDefault(false);
+    restore->setToolTip(tr("Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar."));
+    connect(restore, &QPushButton::clicked, this, [this] {
+        const Settings factory;
+        statusInfo_->setChecked(factory.centeredStatusInfo());
+        classicMenu_->setChecked(factory.classicContextMenu());
+        newTabOpens_->setCurrentIndex(factory.newTabOpensHome() ? 0 : 1);
+    });
+    ui.verticalLayout_5->insertWidget(2, restore, 0, Qt::AlignRight);
 }
 
 void PreferencesDialog::initBehaviorPage(Settings& settings) {
@@ -770,7 +784,21 @@ void PreferencesDialog::applyAdvancedPage(Settings& settings) {
 }
 
 
-void PreferencesDialog::applySettings() {
+// Writes the settings; what cannot be written is said, as in Folder Options (the choices are in use in this session only).
+bool PreferencesDialog::saveSettings() {
+    if(static_cast<Application*>(qApp)->settings().save()) return true;
+    const QString name = QStringLiteral("preferencesSaveError");
+    if(findChild<QMessageBox*>(name, Qt::FindDirectChildrenOnly)) return false;   // said already, and still on the screen
+    auto* box = new QMessageBox(QMessageBox::Warning, windowTitle(),
+        QCoreApplication::translate("ExplorerFolderOptions", "Não foi possível gravar as configurações. As alterações valem só nesta sessão; verifique a permissão da pasta de configuração e tente Aplicar novamente."),
+        QMessageBox::Ok, this);
+    box->setObjectName(name);
+    box->setAttribute(Qt::WA_DeleteOnClose);
+    box->open();
+    return false;
+}
+
+bool PreferencesDialog::applySettings() {
     Settings& settings = static_cast<Application*>(qApp)->settings();
     applyDisplayPage(settings);
     applyUiPage(settings);
@@ -781,7 +809,7 @@ void PreferencesDialog::applySettings() {
     const bool viewDefaultChanged = applyFoldersPage(settings);
     if(libraries_) libraries_->apply();   // before the save: it may take places out of the hidden ones
 
-    settings.save();
+    const bool saved = saveSettings();
 
     Application* app = static_cast<Application*>(qApp);
     app->updateFromSettings();
@@ -790,6 +818,7 @@ void PreferencesDialog::applySettings() {
             if(auto* window = qobject_cast<MainWindow*>(widget)) window->applyFolderViewDefault();
         }
     }
+    return saved;
 }
 
 void PreferencesDialog::syncFolderOptions() {
@@ -800,8 +829,7 @@ void PreferencesDialog::syncFolderOptions() {
 }
 
 void PreferencesDialog::accept() {
-    applySettings();
-    QDialog::accept();
+    if(applySettings()) QDialog::accept();   // not written: the window stays, OK and Apply try again
 }
 
 void PreferencesDialog::selectPage(const QString& name) {

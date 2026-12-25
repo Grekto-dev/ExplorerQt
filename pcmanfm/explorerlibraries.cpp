@@ -590,7 +590,7 @@ void ExplorerLibraries::apply(const State& requested, const QStringList& unhide)
         ++writing_;
         const bool deferred = ExplorerAsyncSave::run([folder, before, after, pictures] {
             // read, merge and write under a lock of the folder, so that two processes never write over each other
-            QDir().mkpath(folder);
+            ExplorerQuickAccess::createProfile(folder);
             const ExplorerFolderLock lock(folder);
             const State written = merged(stored(folder), before, after);
             const QString json = folder + QStringLiteral("/libraries.json");

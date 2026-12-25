@@ -312,14 +312,14 @@ QPointer<ExplorerMenuEditor>& instance() { static QPointer<ExplorerMenuEditor> p
 QString editorSettingsPath() { return QFileInfo(ExplorerMenuStore::filePath()).absolutePath() + QStringLiteral("/context-menu-editor.conf"); }
 }  // namespace
 
-static QWidget* modalOwnerOf(QWidget* owner);
+static QWidget* dialogOwnerOf(QWidget* owner);
 
 ExplorerMenuEditor* ExplorerMenuEditor::showFor(QWidget* owner) {
     if(instance() && instance()->isVisible()) {
-        // The editor may have been opened while no modal dialog existed (parentless, independent) and the user now reopens Folder Options and
-        // clicks «Personalizar…» again: the existing window would be raised but stay BLOCKED behind the application-modal dialog. Make it a
-        // transient window of that dialog too.
-        if(QWidget* modal = modalOwnerOf(owner)) instance()->attachToModal(modal);
+        // The editor may have been opened from another window (or from a dialog that is gone) and is now asked for by this one: raised only, it would
+        // stay behind it, and BLOCKED when the dialog is application-modal. It becomes a transient window of the dialog that asks.
+        if(QWidget* dialog = dialogOwnerOf(owner)) instance()->attachToDialog(dialog);
+        if(instance()->isMinimized()) instance()->showNormal();
         instance()->raise();
         instance()->activateWindow();
         return instance();
@@ -328,6 +328,7 @@ ExplorerMenuEditor* ExplorerMenuEditor::showFor(QWidget* owner) {
     auto* editor = new ExplorerMenuEditor(owner);
     instance() = editor;
     editor->show();
+    ExplorerWindowShape::publishTransientFor(editor, editor->dialogOwner_);
     editor->raise();            // a parentless window can open behind the one that asked for it under strict focus policies
     editor->activateWindow();
     return editor;
@@ -335,14 +336,15 @@ ExplorerMenuEditor* ExplorerMenuEditor::showFor(QWidget* owner) {
 
 void showExplorerMenuEditor(QWidget* owner) { ExplorerMenuEditor::showFor(owner); }
 
-// When it is opened from a modal dialog (Folder Options is application-modal) the editor must be a TRANSIENT window of that dialog: Qt blocks
-// input to every other top-level window while an application-modal one is up, and the editor would open dead behind it; a transient child of the
-// modal window is exempt. It is NOT made a QObject child of the dialog (an earlier version was, and that crashed the application when the dialog
+// When it is opened from a dialog the editor must be a TRANSIENT window of that dialog. Preferences is one, modal or not: Qt gives a dialog without an
+// owner the window group as its WM_TRANSIENT_FOR, so the window manager keeps it above every plain window of the application, the editor included, and
+// raising the editor changes nothing (WM_TRANSIENT_FOR and the window type: ExplorerWindowShape::publishTransientFor). And when an application-modal dialog is up, Qt blocks input to every other top-level window but its transient
+// children. It is NOT made a QObject child of the dialog (an earlier version was, and that crashed the application when the dialog
 // was dismissed: the editor shared the dialog's style-sheet proxy, whose base style the dialog owned and deleted; it also made the dialog's own
 // style sheet cascade over the editor). It stays non-modal itself, and once the dialog is gone it is simply the independent window it is meant to be.
-static QWidget* modalOwnerOf(QWidget* owner) {
+static QWidget* dialogOwnerOf(QWidget* owner) {
     QWidget* w = owner ? owner->window() : nullptr;
-    return w && w->windowModality() != Qt::NonModal && w->isVisible() ? w : nullptr;
+    return w && w->isVisible() && (w->windowModality() != Qt::NonModal || qobject_cast<QDialog*>(w)) ? w : nullptr;
 }
 
 ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Window | Qt::FramelessWindowHint), panel_(new Panel) {
@@ -370,7 +372,7 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Wi
     const QStringList warnings = snap.load.warnings;
     if(!warnings.isEmpty()) { banner_->setText(warnings.join(QLatin1Char('\n'))); banner_->setVisible(true); }
     openedFp_ = snap.fingerprint;
-    if(QWidget* modal = modalOwnerOf(owner)) attachToModal(modal);
+    if(QWidget* dialog = dialogOwnerOf(owner)) attachToDialog(dialog);
     restoreGeometryState();
     if(!geometryRestored_) {
         resize(sizeHint());
@@ -389,19 +391,26 @@ ExplorerMenuEditor::ExplorerMenuEditor(QWidget* owner) : QDialog(nullptr, Qt::Wi
     }
 }
 
-void ExplorerMenuEditor::attachToModal(QWidget* modal) {
-    if(!modal || modalOwner_ == modal) return;
+void ExplorerMenuEditor::attachToDialog(QWidget* dialog) {
+    if(!dialog || dialogOwner_ == dialog) return;
     winId();   // creates the native window: the transient parent is a property of the QWindow
-    if(!windowHandle() || !modal->windowHandle()) return;
+    if(!windowHandle() || !dialog->windowHandle()) return;
     const bool wasVisible = isVisible();
     if(wasVisible) hide();   // a visible window re-reads its transient parent only when it is mapped again
-    windowHandle()->setTransientParent(modal->windowHandle());
-    modalOwner_ = modal;
-    if(wasVisible) show();
+    windowHandle()->setTransientParent(dialog->windowHandle());
+    dialogOwner_ = dialog;
+    if(wasVisible) {
+        show();
+        ExplorerWindowShape::publishTransientFor(this, dialog);
+    }
     // When the dialog is dismissed the window manager hands the focus (and the stacking order) back to the main window, which would bury the
     // editor behind it: bring the editor back to the front once the dialog is gone.
-    if(auto* dlg = qobject_cast<QDialog*>(modal)) {
-        connect(dlg, &QDialog::finished, this, [this] {
+    if(auto* dlg = qobject_cast<QDialog*>(dialog)) {
+        connect(dlg, &QDialog::finished, this, [this, dlg] {
+            if(dialogOwner_ != dlg) return;   // it belongs to another one by now
+            dialogOwner_ = nullptr;
+            if(windowHandle()) windowHandle()->setTransientParent(nullptr);
+            ExplorerWindowShape::publishTransientFor(this, nullptr);
             for(const int delay : {0, 150, 400}) QTimer::singleShot(delay, this, [this] { if(isVisible() && !closing_) { raise(); activateWindow(); } });
         });
     }

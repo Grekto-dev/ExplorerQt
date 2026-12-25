@@ -58,6 +58,10 @@ void applyRoundedMask(QWidget* window, qreal radius);
 // `_GTK_FRAME_EXTENTS` (left, right, top, bottom; logical px, published in device pixels): how much of the window is shadow, so the window
 // manager positions, tiles and clamps by the visible frame. No-op off X11.
 void publishFrameExtents(QWidget* window, int left, int right, int top, int bottom);
+// WM_TRANSIENT_FOR of a window that is on the screen: the window manager keeps it above `owner` (null = above nothing in particular). For a window of
+// the type Qt::Window, whose transient parent Qt keeps to itself: its xcb plugin writes the property for dialogs only, and removes it from any other
+// window each time it is shown. Its window type is DIALOG meanwhile (NORMAL again without an owner). No-op off X11.
+void publishTransientFor(QWidget* window, QWidget* owner);
 // X11 (Shape extension, kind Input): the window takes pointer events only inside `rectDevicePx` (window coordinates in device pixels);
 // everything outside it, e.g. a transparent shadow margin, lets clicks through to what is below. No-op off X11.
 void setInputRect(QWidget* window, const QRect& rectDevicePx);

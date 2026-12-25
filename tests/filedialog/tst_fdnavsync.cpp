@@ -7,6 +7,9 @@
 //   FDNAV_DIALOG=<binary>  the dialog of another build (an older one);  FDNAV_MATRIX=<file.md>  writes the table of the comparison;  FDNAV_SHOTS=<dir>  writes both panes side by side.
 #include "application.h"
 #include "explorerasyncsave.h"
+#include "explorercomputerpage.h"
+#include "explorercontextmenu.h"
+#include "explorerhomesource.h"
 #include "explorerdialogskin.h"
 #include "explorerfiledialog.h"
 #include "explorerfdparts.h"
@@ -21,6 +24,7 @@
 
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/placesview.h>
 #include <libfm-qt6/sidepane.h>
 
@@ -31,6 +35,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMenu>
+#include <QMessageBox>
 #include <QMimeData>
 #include <QPainter>
 #include <QProcess>
@@ -40,8 +45,11 @@
 #include <QtTest>
 
 #include <csignal>
+#include <fcntl.h>
 #include <functional>
 #include <memory>
+#include <sys/file.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
 using namespace PCManFM;
@@ -201,8 +209,7 @@ class FdNavSyncTest : public QObject {
         ExplorerLibraries::instance()->apply(next);
     }
     static void hidePlaces(const QStringList& places, bool hide) {   // as an older version or a hand-edited profile left them
-        for(const QString& place : places) g_app->settings().setHiddenPlace(place, hide);
-        g_app->settings().save();
+        for(const QString& place : places) ExplorerQuickAccess::instance()->setHidden(place, hide);
     }
     void theme(ThemePreference pref) {
         g_app->settings().setThemePreference(pref);
@@ -373,9 +380,11 @@ private Q_SLOTS:
         QVERIFY(menu(u"Início"_s).contains(u"Fixar pasta atual em Acesso rápido"_s));
         QCOMPARE(menu(QString()), (QStringList{u"Expandir todas as pastas"_s, u"Expandir para pasta atual"_s}));
         for(const QString& row : texts(dialog.rows()))
-            for(const QString& item : menu(row))
-                for(const char* never : {"nova guia", "nova janela", "Terminal", "Excluir", "Renomear", "Recortar", "Novo", "Ejetar", "Montar", "Formatar", "Desconectar", "Esvaziar", "Enviar", "Adicionar um local"})
+            for(const QString& item : menu(row)) {
+                QVERIFY2(!item.isEmpty(), qPrintable(row + u" has a row of icons"_s));
+                for(const char* never : {"Mostrar mais", "nova guia", "nova janela", "Terminal", "Excluir", "Renomear", "Recortar", "Novo", "Ejetar", "Montar", "Formatar", "Desconectar", "Esvaziar", "Enviar", "Adicionar um local"})
                     QVERIFY2(!item.contains(QString::fromUtf8(never), Qt::CaseInsensitive), qPrintable(row + u" > "_s + item));
+            }
     }
     void pinningAndUnpinningInTheDialogReachesTheAppThatIsOpen() {
         Dialog dialog(at("fx/Outra"));
@@ -436,6 +445,266 @@ private Q_SLOTS:
         // the cache of drawn glyphs (check marks, arrows) is anyone's to fill
         changed.removeIf([](const QString& path) { return path.startsWith(at(".cache")); });
         QVERIFY2(changed.isEmpty(), qPrintable(changed.join(u' ')));
+    }
+
+    // ---- which bookmarks file (gtk-3.0/bookmarks, or the older ~/.gtk-bookmarks while that is the one in use) ----
+    static QString gtkFile() { return at(".config/gtk-3.0/bookmarks"); }
+    static QStringList names(const QString& file) {
+        QStringList out;
+        for(const QByteArray& line : read(file).split('\n')) if(!line.isEmpty()) out << QString::fromUtf8(line.mid(line.indexOf(' ') + 1));
+        return out;
+    }
+    static QByteArray lineOf(const char* name) { return QUrl::fromLocalFile(at("fx/") + QString::fromUtf8(name)).toEncoded() + ' ' + name + '\n'; }
+    static void age(const QString& file, int seconds) {   // written that long ago
+        struct timespec t[2]{};
+        ::clock_gettime(CLOCK_REALTIME, &t[0]);
+        t[0].tv_sec -= seconds;
+        t[1] = t[0];
+        QCOMPARE(::utimensat(AT_FDCWD, QFile::encodeName(file).constData(), t, 0), 0);
+    }
+    static bool pinHere(Dialog& dialog) {
+        return dialog.ask({{u"do"_s, u"trigger"_s}, {u"row"_s, u"Início"_s}, {u"item"_s, u"Fixar pasta atual em Acesso rápido"_s}}).value(u"triggered"_s).toBool();
+    }
+
+    // The last favourite goes and the file is empty: a dialog opened then pins into the same file, the app shows it and nothing of either is lost.
+    void pinningAfterTheLastFavouriteWasRemoved() {
+        for(const char* row : {"Projetos", "Fotos da viagem", "Música nova"}) appMenu(QString::fromUtf8(row), u"Desafixar do Acesso rápido"_s);
+        QTRY_VERIFY(QFileInfo::exists(gtkFile()) && read(gtkFile()).isEmpty());
+        {
+            Dialog dialog(at("fx/Outra"));
+            QVERIFY(!dialog.rows().isEmpty());
+            QVERIFY(pinHere(dialog));
+            QTRY_COMPARE(names(gtkFile()), QStringList{u"Outra"_s});
+            QTRY_VERIFY2(rowOf(pane(), u"Outra"_s).isValid(), "the app does not show what the dialog pinned");
+        }
+        ExplorerQuickAccess::pin(fp(at("fx/Projetos")));
+        QCOMPARE(names(gtkFile()), (QStringList{u"Outra"_s, u"Projetos"_s}));
+        Dialog later(at("Documents"));
+        const QStringList rows = texts(later.rows());
+        QVERIFY2(rows.contains(u"Outra"_s) && rows.contains(u"Projetos"_s), qPrintable(rows.join(u' ')));
+        QVERIFY(!QFileInfo::exists(at(".gtk-bookmarks")));
+    }
+
+    // What each combination of the two files means to a process that starts: what it shows, where a new favourite goes, and what stays untouched.
+    void theFileInUseIsFound_data() {
+        QTest::addColumn<int>("gtk");      // -1 = no file, 0 = empty, 1 = has "Projetos"
+        QTest::addColumn<int>("legacy");   // -1 = no file, 0 = empty, 1 = has "Baixados"
+        QTest::addColumn<bool>("legacyIsNewer");
+        QTest::addColumn<bool>("usesGtk");
+        QTest::newRow("only the new one, empty") << 0 << -1 << false << true;
+        QTest::newRow("both, the new one with entries") << 1 << 1 << true << true;
+        QTest::newRow("emptied by the user, an old one from other times") << 0 << 1 << false << true;
+        QTest::newRow("the old one is the one in use") << 0 << 1 << true << false;
+        QTest::newRow("the old one was in use and was emptied") << 0 << 0 << true << false;
+        QTest::newRow("only the old one") << -1 << 1 << false << false;
+        QTest::newRow("neither") << -1 << -1 << false << false;
+    }
+    void theFileInUseIsFound() {
+        QFETCH(int, gtk);
+        QFETCH(int, legacy);
+        QFETCH(bool, legacyIsNewer);
+        QFETCH(bool, usesGtk);
+        QTemporaryDir other{QDir::tempPath() + u"/fdb-XXXXXX"_s};
+        const QString gtkFile = other.path() + u"/c/gtk-3.0/bookmarks"_s, legacyFile = other.path() + u"/h/.gtk-bookmarks"_s;
+        for(const char* d : {"/c", "/h"}) QDir().mkpath(other.path() + QString::fromLatin1(d));
+        if(gtk >= 0) { put(gtkFile, gtk ? lineOf("Projetos") : QByteArray()); age(gtkFile, legacyIsNewer ? 100 : 10); }
+        if(legacy >= 0) { put(legacyFile, legacy ? lineOf("Baixados") : QByteArray()); age(legacyFile, legacyIsNewer ? 10 : 100); }
+        QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+        env.insert(u"HOME"_s, other.path() + u"/h"_s);
+        env.insert(u"XDG_CONFIG_HOME"_s, other.path() + u"/c"_s);
+        const auto files = [&] { return QStringList{QFileInfo::exists(gtkFile) ? QString::fromUtf8(read(gtkFile)) : u"-"_s, QFileInfo::exists(legacyFile) ? QString::fromUtf8(read(legacyFile)) : u"-"_s}; };
+        const QStringList before = files();
+        const QStringList shown = usesGtk ? (gtk == 1 ? QStringList{u"Projetos"_s} : QStringList()) : (legacy == 1 ? QStringList{u"Baixados"_s} : QStringList());
+        Dialog first(at("fx/Outra"), u"open"_s, {}, env), second(at("Documents"), u"open"_s, {}, env);
+        for(Dialog* d : {&first, &second}) {
+            const QStringList rows = texts(d->rows());
+            for(const QString& name : {u"Projetos"_s, u"Baixados"_s}) QVERIFY2(rows.contains(name) == shown.contains(name), qPrintable(name + u" in: "_s + rows.join(u' ')));
+        }
+        QCOMPARE(files(), before);   // opening writes nothing
+        QVERIFY(pinHere(first));
+        QTRY_VERIFY(files() != before);
+        QCOMPARE(names(usesGtk ? gtkFile : legacyFile), shown + QStringList{u"Outra"_s});
+        QCOMPARE(files().at(usesGtk ? 1 : 0), before.at(usesGtk ? 1 : 0));   // the other file is as it was
+        QTRY_VERIFY2(texts(second.rows()).contains(u"Outra"_s), "the dialog that was open does not show it");
+        Dialog later(at("Documents"), u"open"_s, {}, env);
+        const QStringList rows = texts(later.rows());
+        for(const QString& name : shown + QStringList{u"Outra"_s}) QVERIFY2(rows.contains(name), qPrintable(name + u" in: "_s + rows.join(u' ')));
+    }
+
+    // A program of the desktop creates the newer file while a process works with the older one: both go on with the same list.
+    void aFileCreatedByAnotherProgramIsTakenOver() {
+        QTemporaryDir other{QDir::tempPath() + u"/fdc-XXXXXX"_s};
+        const QString gtkFile = other.path() + u"/c/gtk-3.0/bookmarks"_s;
+        QDir().mkpath(other.path() + u"/c/gtk-3.0"_s);
+        put(other.path() + u"/h/.gtk-bookmarks"_s, lineOf("Baixados"));
+        QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+        env.insert(u"HOME"_s, other.path() + u"/h"_s);
+        env.insert(u"XDG_CONFIG_HOME"_s, other.path() + u"/c"_s);
+        Dialog dialog(at("fx/Outra"), u"open"_s, {}, env);
+        QVERIFY(texts(dialog.rows()).contains(u"Baixados"_s));
+        put(gtkFile, lineOf("Baixados") + lineOf("Projetos"));   // GTK copies the old list on its first use, then the user adds one there
+        QTRY_VERIFY2(texts(dialog.rows()).contains(u"Projetos"_s), "still on the old file");
+        QVERIFY(pinHere(dialog));
+        QTRY_COMPARE(names(gtkFile), (QStringList{u"Baixados"_s, u"Projetos"_s, u"Outra"_s}));
+    }
+
+    // ---- favourites that cannot be written ----
+    void aFavouriteThatWasNotSavedIsNotShown_data() {
+        QTest::addColumn<int>("mode");
+        QTest::newRow("read-only") << 0444;
+        QTest::newRow("unreadable") << 0;
+    }
+    void aFavouriteThatWasNotSavedIsNotShown() {
+        if(::geteuid() == 0) QSKIP("permissions are not enforced for root");
+        QFETCH(int, mode);
+        const QByteArray before = read(gtkFile());
+        const QByteArray name = QFile::encodeName(gtkFile());
+        const auto restore = qScopeGuard([&] { ::chmod(name.constData(), 0644); });
+        QCOMPARE(::chmod(name.constData(), mode_t(mode)), 0);
+        QTest::qWait(200);
+        const auto box = [] {
+            for(QWidget* w : QApplication::topLevelWidgets()) if(w->objectName() == "quickAccessSaveError"_L1 && w->isVisible()) return qobject_cast<QMessageBox*>(w);
+            return static_cast<QMessageBox*>(nullptr);
+        };
+        ExplorerQuickAccess::pin(fp(at("fx/Outra")));
+        QTest::qWait(150);
+        QVERIFY2(!rowOf(pane(), u"Outra"_s).isValid(), "shown as pinned, and nothing is on disk");
+        QTRY_VERIFY2(box(), "nothing was said");
+        QVERIFY2(box()->text().contains(u"bookmarks"_s), qPrintable(box()->text()));
+        box()->close();
+        QTRY_VERIFY(!box());
+        ::chmod(name.constData(), 0644);
+        QCOMPARE(read(gtkFile()), before);
+        ExplorerQuickAccess::pin(fp(at("fx/Outra")));                       // writable again: it works, and nothing of the failed attempt is left over
+        QCOMPARE(names(gtkFile()).count(u"Outra"_s), 1);
+        QVERIFY(read(gtkFile()).startsWith(before));
+        QTRY_VERIFY(rowOf(pane(), u"Outra"_s).isValid());
+        QVERIFY(!box());
+    }
+
+    // ---- a process that holds the lock ----
+    void aHeldLockNeitherFreezesNorLosesTheChange() {
+        const int fd = ::open(QFile::encodeName(QFileInfo(gtkFile()).absolutePath()).constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+        const auto close = qScopeGuard([fd] { ::close(fd); });
+        QVERIFY(fd >= 0 && ::flock(fd, LOCK_EX) == 0);                      // as another process would
+        const QByteArray before = read(gtkFile());
+        QElapsedTimer clock;
+        clock.start();
+        ExplorerQuickAccess::pin(fp(at("fx/Outra")));
+        const qint64 first = clock.restart();
+        ExplorerQuickAccess::unpin(fp(at("fx/Projetos")));
+        const qint64 second = clock.elapsed();
+        QVERIFY2(first < 600 && second < 600, qPrintable(u"the interface stood still for %1 and %2 ms"_s.arg(first).arg(second)));
+        QTRY_VERIFY(rowOf(pane(), u"Outra"_s).isValid() && !rowOf(pane(), u"Projetos"_s).isValid());   // shown at once
+        QTest::qWait(400);
+        QCOMPARE(read(gtkFile()), before);                                  // not written under somebody else's lock
+        put(gtkFile(), before + lineOf("Baixados"));                        // what the holder was writing
+        ::flock(fd, LOCK_UN);
+        QTRY_COMPARE(names(gtkFile()), (QStringList{u"Fotos da viagem"_s, u"Música nova"_s, u"Baixados"_s, u"Outra"_s}));
+        QTRY_VERIFY(rowOf(pane(), u"Outra"_s).isValid() && rowOf(pane(), u"Baixados"_s).isValid() && !rowOf(pane(), u"Projetos"_s).isValid());
+    }
+    // The dialog is closed while its change still waits: it is written before the process ends.
+    void closingTheDialogWritesWhatWaits() {
+        const int fd = ::open(QFile::encodeName(QFileInfo(gtkFile()).absolutePath()).constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+        const auto close = qScopeGuard([fd] { ::close(fd); });
+        {
+            Dialog dialog(at("fx/Outra"));
+            QVERIFY(!dialog.rows().isEmpty());
+            QVERIFY(fd >= 0 && ::flock(fd, LOCK_EX) == 0);
+            QVERIFY(pinHere(dialog));
+        }
+        QVERIFY(names(gtkFile()).contains(u"Outra"_s));
+    }
+
+    // "Pin to Quick access" of This PC goes over what the file says now, like every other one.
+    void pinningFromThisPcKeepsWhatAnotherProcessPinned() {
+        window_->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTRY_VERIFY(window_->findChild<ExplorerComputerPage*>());
+        auto* page = window_->findChild<ExplorerComputerPage*>();
+        const QString uri = QUrl::fromLocalFile(at("fx/Outra")).toString();
+        put(gtkFile(), read(gtkFile()) + lineOf("Baixados"));               // another process, a moment ago: this one has not heard of it yet
+        page->togglePin(uri);
+        QCOMPARE(names(gtkFile()), (QStringList{u"Projetos"_s, u"Fotos da viagem"_s, u"Música nova"_s, u"Baixados"_s, u"Outra"_s}));
+        QVERIFY(page->isPinned(uri));
+        page->togglePin(uri);
+        QCOMPARE(names(gtkFile()), (QStringList{u"Projetos"_s, u"Fotos da viagem"_s, u"Música nova"_s, u"Baixados"_s}));
+        QVERIFY(!page->isPinned(uri));
+    }
+
+    // Every place that pins, while another process writes the same file: nothing of either is lost.
+    void everyWayToPinKeepsWhatAnotherProcessWritesMeanwhile_data() {
+        QTest::addColumn<int>("way");
+        QTest::newRow("menu of the folder") << 0;
+        QTest::newRow("This PC") << 1;
+        QTest::newRow("Home") << 2;
+    }
+    void everyWayToPinKeepsWhatAnotherProcessWritesMeanwhile() {
+        QFETCH(int, way);
+        constexpr int kOther = 40, kHere = 20;
+        window_->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTRY_VERIFY(window_->findChild<ExplorerComputerPage*>());
+        auto* page = window_->findChild<ExplorerComputerPage*>();
+        ExplorerGioHomeSource home(nullptr);
+        const auto infoOf = [](const QString& path) {
+            Fm::GFileInfoPtr info{g_file_query_info(fp(path).gfile().get(), "standard::*,unix::*,time::*,access::*,id::*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr), false};
+            return std::make_shared<const Fm::FileInfo>(info, fp(path));
+        };
+        const auto toggle = [&](const QString& path, bool pinned) {
+            const QString uri = QUrl::fromLocalFile(path).toString();
+            if(way == 1) page->togglePin(uri);
+            else if(way == 2) home.setPinned(uri, pinned);
+            else {
+                Fm::FileInfoList files;
+                files.push_back(infoOf(path));
+                Fm::FileMenu menu(files, files.front(), fp(at("fx")));
+                ExplorerContextMenu::styleClassicFileMenu(&menu, {}, false);
+                auto* pin = menu.findChild<QAction*>(u"explorerClassicPin"_s);
+                QVERIFY(pin);
+                pin->trigger();
+            }
+        };
+        for(int i = 0; i < kHere; ++i) QDir().mkpath(at("fx/aqui") + QString::number(i));
+        QProcess other;
+        const QString stop = at("fx/pare");   // it goes on until this exists: the two overlap on a busy machine too
+        QFile::remove(stop);
+        other.start(QCoreApplication::applicationFilePath(), {u"--writer"_s, u"7"_s, QString::number(kOther), stop});
+        QVERIFY(other.waitForStarted());
+        QTRY_VERIFY(read(gtkFile()).contains("w7-1\n"));                    // it is at it
+        for(int i = 0; i < kHere; ++i) {
+            toggle(at("fx/aqui") + QString::number(i), true);
+            if(i % 4 == 0) toggle(at("fx/aqui") + QString::number(i), false);
+            QCoreApplication::processEvents();
+        }
+        QCOMPARE(other.state(), QProcess::Running);
+        put(stop, "x");
+        QTRY_COMPARE_WITH_TIMEOUT(other.state(), QProcess::NotRunning, 60000);
+        QCOMPARE(other.exitCode(), 0);
+        QTRY_VERIFY(!names(gtkFile()).contains(u"aqui0"_s));
+        QStringList want{u"Projetos"_s, u"Fotos da viagem"_s, u"Música nova"_s}, have = names(gtkFile());
+        for(int i = 0; i < kHere; ++i) if(i % 4) want << u"aqui%1"_s.arg(i);
+        for(int i = 0; i < kOther; ++i) if(i % 5) want << u"w7-%1"_s.arg(i);
+        want.sort();
+        have.sort();
+        QCOMPARE(have, want);
+        const auto hidden = ExplorerQuickAccess::instance()->hiddenPlaces();
+        for(const QString& place : hidden) ExplorerQuickAccess::instance()->setHidden(place, false);
+    }
+
+    // A process that hears of nothing (no inotify left) unpins one place, another process another one; the first saves its settings: both stay.
+    void aDeafProcessDoesNotBringAPlaceBack() {
+        const QString one = ExplorerLibraries::placeOf(at("Downloads")), two = ExplorerLibraries::placeOf(at("Documents"));
+        Settings deaf;
+        QVERIFY(deaf.load(kProfile));
+        ExplorerQuickAccess::instance()->setHidden(one, true);
+        deaf.setHiddenPlace(one, true);                                     // the copy its window goes by
+        ExplorerQuickAccess::instance()->setHidden(two, true);
+        deaf.setDetailsPaneWidth(431);
+        QVERIFY(deaf.save());
+        QCOMPARE(ExplorerQuickAccess::hiddenPlacesIn(read(profileDir() + u"/settings.conf"_s)), (QStringList{one, two}));
+        QVERIFY(read(profileDir() + u"/settings.conf"_s).contains("DetailsPaneWidth=431"));
+        Settings fresh;                                                     // and a profile is read as before
+        QVERIFY(fresh.load(kProfile));
+        QCOMPARE(fresh.getHiddenPlaces(), (QSet<QString>{one, two}));
     }
 
     // Processes that pin, unpin and hide at the same time: every change of every one is in the files at the end.
@@ -502,6 +771,31 @@ private Q_SLOTS:
         QTRY_VERIFY(!texts(second.rows()).contains(u"Downloads"_s));   // it was watching for the profile to appear
     }
 
+    // Someone who still has only the folder of the former name: a change made in the dialog must not stand in the way of bringing it over.
+    void aChangeInTheDialogBringsTheProfileOfTheFormerNameAlong() {
+        for(const bool library : {false, true}) {
+            QTemporaryDir other{QDir::tempPath() + u"/fdm-XXXXXX"_s};
+            const QString was = other.path() + u"/win11-explorer-qt/"_s + kProfile, is = other.path() + u"/explorerqt/"_s + kProfile;
+            put(was + u"/settings.conf"_s, "[Places]\nHiddenPlaces=" + ExplorerLibraries::placeOf(at("Music")).toUtf8() + "\n\n[Window]\nDetailsPaneWidth=417\n");
+            if(library) put(was + u"/libraries.json"_s, "{\"version\":1,\"libraries\":{\"downloads\":{\"visible\":true}}}");
+            const auto before = digest(other.path() + u"/win11-explorer-qt"_s);
+            QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+            env.insert(u"XDG_CONFIG_HOME"_s, other.path());
+            Dialog dialog(at("Documents"), u"open"_s, {}, env);
+            QVERIFY(texts(dialog.rows()).contains(u"Downloads"_s));
+            QVERIFY(!QFileInfo::exists(other.path() + u"/explorerqt"_s));      // opening copies nothing
+            QVERIFY(dialog.ask({{u"do"_s, u"trigger"_s}, {u"row"_s, u"Downloads"_s}, {u"item"_s, u"Desafixar do Acesso rápido"_s}}).value(u"triggered"_s).toBool());
+            QTRY_VERIFY(!texts(dialog.rows()).contains(u"Downloads"_s));
+            const QByteArray settings = read(is + u"/settings.conf"_s);
+            QVERIFY2(settings.contains("DetailsPaneWidth=417"), "the settings of the former name are left behind for good");
+            const QStringList hidden = ExplorerQuickAccess::hiddenPlacesIn(settings);
+            QVERIFY(hidden.contains(ExplorerLibraries::placeOf(at("Music"))) && hidden.contains(ExplorerLibraries::placeOf(at("Downloads"))));
+            QTRY_VERIFY(!texts(dialog.rows()).contains(u"Músicas"_s));         // and the pane goes by it from now on
+            QCOMPARE(QFileInfo::exists(is + u"/libraries.json"_s), library);
+            QCOMPARE(digest(other.path() + u"/win11-explorer-qt"_s), before);
+        }
+    }
+
     // (A PINNED FOLDER there still stops the dialog and the app: libfm looks for <folder>/.directory when it reads the bookmarks.)
     // A library on a mount that never answers (a real hung FUSE): the dialog opens, shows it, and its pane works.
     void aLibraryOnADeadMountDoesNotStopTheDialog() {
@@ -531,7 +825,7 @@ private Q_SLOTS:
 };
 
 int main(int argc, char** argv) {
-    if(argc == 4 && qstrcmp(argv[1], "--writer") == 0) {   // one of the processes of simultaneousWritersLoseNothing (HOME is the parent's private one)
+    if(argc >= 4 && qstrcmp(argv[1], "--writer") == 0) {   // one of the processes of simultaneousWritersLoseNothing (HOME is the parent's private one)
         QCoreApplication app(argc, argv);
         g_home = qEnvironmentVariable("HOME");
         QCoreApplication::setApplicationName(QStringLiteral("explorerqt"));
@@ -545,6 +839,12 @@ int main(int argc, char** argv) {
             QCoreApplication::processEvents();
             if(i % 5 == 0) { ExplorerQuickAccess::unpin(fp(path)); access->setHidden(path, false); }
             QCoreApplication::processEvents();
+        }
+        while(argc > 4 && !QFileInfo::exists(QString::fromLocal8Bit(argv[4]))) {   // and goes on writing, with a list that does not grow
+            ExplorerQuickAccess::pin(fp(at("fx/w7-x")));
+            QTest::qWait(5);
+            ExplorerQuickAccess::unpin(fp(at("fx/w7-x")));
+            QTest::qWait(5);
         }
         QTest::qWait(50);   // whatever libfm still wanted to write
         return 0;

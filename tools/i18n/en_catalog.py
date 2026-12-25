@@ -180,7 +180,6 @@ add("ExplorerFolderOptions", [
      "Uses the current view and sorting for all folders and forgets the view, sorting and columns remembered for each one."),
     ("Volta ao padrão escolhido em Preferências > Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.",
      "Goes back to the default chosen in Preferences > Folders and forgets the view, sorting and columns remembered for each folder."),
-    ("Painel de navegação", "Navigation pane"),
     ("Lembrar as configurações de exibição de cada pasta", "Remember each folder's view settings"),
     ("Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.",
      "On: the view (Icons, List, Details…) and the sorting chosen in each folder come back when it is opened again."),
@@ -202,8 +201,6 @@ add("ExplorerFolderOptions", [
     ("Restaurar janelas de pastas anteriores no logon", "Restore previous folder windows at logon"),
     ("O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências.",
      "The application does not control logon; reopening its own tabs is an option in Preferences."),
-    ("Mostrar bibliotecas", "Show libraries"),
-    ("Cada biblioteca é mostrada ou ocultada na página Bibliotecas das Preferências.", "Each library is shown or hidden on the Libraries page of Preferences."),
     ("Como pesquisar", "How to search"),
     ("Usar o índice de pesquisa do sistema", "Use the system search index"),
     ("O aplicativo não usa um indexador de pesquisa do sistema.", "The application does not use a system search indexer."),
@@ -2226,6 +2223,13 @@ add('PCManFM::PreferencesDialog', [
     ('As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.', 'Folders you have already adjusted do not change. What you change inside a folder applies to that folder only.'),
     ('A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.', 'Remembering the view of each folder is turned off in Folder Options: every folder opens with this default, and what you change inside a folder lasts until you leave it.'),
     ('Menus de contexto', 'Context menus'),
+])
+add('PCManFM::PreferencesDialog', [
+    ('Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.', 'Goes back to the default: the status bar, the context menus and what new tabs open. Takes effect with OK or Apply.'),
+])
+add('PCManFM::ExplorerQuickAccess', [
+    ('Acesso rápido', 'Quick access'),
+    ('Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.', 'The change to Quick access could not be saved. Check the permission of the file %1.'),
 ])
 # Context menus by place and kind of item
 add('QObject', [

@@ -191,6 +191,13 @@ Roots currentRoots() {
     return r;
 }
 
+bool migrateConfigBeforeFirstWrite() {
+    const Roots roots{currentRoots().configHome, QString()};
+    const Report report = migrate(roots);
+    if(report.configCopied || report.failed) logReport(report);
+    return report.configCopied;
+}
+
 Report migrate(const Roots& roots, qint64 maxBytes) {
     Report report;
     const QString n = QString::fromLatin1(newName()), o = QString::fromLatin1(oldName()), org = QString::fromLatin1(oldOrgName());
