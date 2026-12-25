@@ -483,13 +483,6 @@ void customizeFolderMenu(Fm::FolderMenu* menu, const QHash<QString, QAction*>& a
     customizeMenu(menu, actions, ctx, classic);
 }
 
-// The entries of `ids` that are in the menu: a row the table leaves out must not come back through the user's order.
-QHash<QString, QAction*> onlyShown(const QMenu* menu, QHash<QString, QAction*> ids) {
-    const QList<QAction*> shown = menu->actions();
-    ids.removeIf([&shown](const auto& it) { return !shown.contains(it.value()); });
-    return ids;
-}
-
 // Replaces the content of `menu` with the given groups (separators between non-empty groups) and styles it.
 void arrange(QMenu* menu, const QList<QList<QAction*>>& groups) {
     const QList<QAction*> old = menu->actions();
@@ -1453,14 +1446,15 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     rows[QStringLiteral("extras")] = extras;
     arrange(menu, layoutOf(rows, rule));
     // User customisation (order + custom entries); standard entries stay. Before the style so custom submenus are adopted too.
-    const QHash<QString, QAction*> ids = onlyShown(menu, {{QStringLiteral("open"), menu->openAction()}, {QStringLiteral("openNewTab"), parts.newTab}, {QStringLiteral("openNewWindow"), newWindow},
+    // (the engine only places entries that are in the menu: a row the table leaves out does not come back through the user's order)
+    const QHash<QString, QAction*> ids = {{QStringLiteral("open"), menu->openAction()}, {QStringLiteral("openNewTab"), parts.newTab}, {QStringLiteral("openNewWindow"), newWindow},
                              {QStringLiteral("pin"), pin}, {QStringLiteral("editor"), editor}, {QStringLiteral("terminal"), terminal},
                              {QStringLiteral("openWith"), menu->openWithMenuAction()}, {QStringLiteral("extractTo"), extractTo},
                              {QStringLiteral("extractHere"), extractHere}, {QStringLiteral("copyPath"), copyPath}, {QStringLiteral("sendTo"), sendTo},
                              {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("cut"), menu->cutAction()}, {QStringLiteral("copy"), menu->copyAction()},
                              {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("unTrash"), menu->unTrashAction()}, {QStringLiteral("shortcut"), shortcut},
                              {QStringLiteral("delete"), menu->deleteAction()}, {QStringLiteral("rename"), menu->renameAction()},
-                             {QStringLiteral("properties"), menu->propertiesAction()}});
+                             {QStringLiteral("properties"), menu->propertiesAction()}};
     // The rows the customisation has no name for (favourites, picture rows, mount, install, target) stay beside the entry they followed; the system's
     // own extra rows keep going to the user's "Outros itens do sistema" slot.
     QHash<QString, QAction*> handled = ids;
@@ -1525,10 +1519,10 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
     put(rows, "properties", menu->propertiesAction());
     rows[QStringLiteral("extras")] = extras;
     arrange(menu, layoutOf(rows, Rules::rows(parts.place, Rules::Kind::Background, Rules::Look::Classic, parts.extended)));
-    customizeFolderMenu(menu, onlyShown(menu, {{QStringLiteral("view"), view}, {QStringLiteral("sort"), menu->sortAction()}, {QStringLiteral("refresh"), refresh},
+    customizeFolderMenu(menu, {{QStringLiteral("view"), view}, {QStringLiteral("sort"), menu->sortAction()}, {QStringLiteral("refresh"), refresh},
                                {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("terminal"), terminal},
                                {QStringLiteral("selectAll"), menu->selectAllAction()}, {QStringLiteral("showHidden"), menu->showHiddenAction()},
-                               {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}), folder, true);
+                               {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, folder, true);
     applyStyle(menu);
     rewireLibfmRows(menu);
 }

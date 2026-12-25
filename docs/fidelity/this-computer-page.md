@@ -105,7 +105,7 @@ folder shortcuts), and the empty CD drive's Open/Copy/Pin/Properties (there is n
 Not measured: a removable drive with a file system (only one without it was available), a selection mixing other kinds than two disks, and
 the empty area's submenu wording (below).
 
-* **Empty area**: unchanged — View, Sort by, Group by, Refresh, Paste (disabled), Add a network location.
+* **Empty area**: View, Sort by, Group by, Add a network location and Show more options in the Windows 11 look; Refresh and Paste (disabled) are in the classic one.
 * Mouse: click selects, Ctrl/Shift extend, click on an empty area clears the selection (focus stays; with Ctrl or Shift it is kept), dragging draws the selection rectangle (below), double click/Enter opens, middle button and Ctrl+Enter open in a new tab, the mouse Back/Forward buttons navigate, right button inside the selection keeps it.
 * Keyboard: arrows (also between groups), Home/End, PgUp/PgDn, Ctrl+A, Ctrl+C, Ctrl+Space, F2, Alt+Enter, Esc, Enter, Menu/Shift+F10,
   typing (type-ahead). Del does not apply.

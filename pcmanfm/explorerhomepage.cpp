@@ -799,8 +799,7 @@ QMenu* ExplorerHomePage::buildContextMenu(const QString& key, bool classic, bool
     };
     // libfm's Open and Properties work on what it knows of the file (nothing, here): the page's own ways take their place
     const auto takeOver = [&](QAction* a, const char* name, std::function<void()> fn) {
-        QObject::disconnect(a, &QAction::triggered, menu, nullptr);
-        a->setProperty("explorerOwnHandler", true);
+        a->setProperty("explorerOwnHandler", true);   // arrange() takes libfm's handler off every row; this one does not get it back (rewireLibfmRows)
         a->setObjectName(QString::fromLatin1(name));
         connect(a, &QAction::triggered, this, std::move(fn));
     };
