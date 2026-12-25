@@ -56,7 +56,7 @@ with no table, with an old table or with a remote destination: **copy** (see “
 | Part | Implementation |
 |---|---|
 | Default action | `planDrop()`: same mount = move, another/unknown/remote/non-local destination = copy; Ctrl copy, Shift move, Alt or Ctrl+Shift create link; falls back to Move→Copy→Link according to what the source allows. The mount comes from `CrumbIO::realPlaceOfCached` (canonical path + mount table younger than 2 s; no table / old = copy) |
-| Drag image | `DragOverlay`: frameless window, no focus and transparent to input, with the 100x100 card and the label, which follows the pointer (16 ms timer + every drag event). Qt's own image window (`QShapedPixmapWindow`) gets a 1x1 mask. The pointer pixel (3x3) is left outside the shape: on X11 the XDND target is the window under the pointer (verified with a real drag in a private Xephyr: without it the drop did not arrive) |
+| Drag image | `DragOverlay`: frameless window, no focus and transparent to input, with the 100x100 card and the label, which follows the pointer (16 ms timer + every drag event). Qt's own image window (`QShapedPixmapWindow`) gets a 1x1 mask. The window takes no input, so it is never a drop target (p18, see “Dropping onto other programs”); the pointer pixel (3x3) also stays outside the shape |
 | Label | plain text drawn with `drawText`, name passed through `explorerSafeText`; fixed colors (#F9F9F9/#E5E5E5/#1B1B1B), the same in light and dark (as measured); ink/background contrast ≥ 4.5:1 (tested) |
 | Cursor | `QDrag::setDragCursor` with the plain arrow for Move/Copy/Link (the signal is only in the label) |
 | Highlight | token `dropFill`/`dropBorder` (list: `paintRowPill`, property `explorerDropRow`; navigation pane: `explorerNavDrop` in the delegate) |
@@ -78,3 +78,22 @@ Limits and INFERRED: Wayland does not let the client hide the compositor's drag 
 | DND-3 (medium) | The mount table is valid for **2 s** for deciding (10 s for the rest): older, the drag **copies** and the table is re-read in a short thread (the drag itself renews it: `Session::begin` and every move). Paths are resolved (`realpath` step by step, stopping before the first I/O in a remote place: never network in the GUI) before finding the mount: a destination that is a link to another drive, or a source folder reached through a link, **copies**. The dragged item itself is not examined when it is a mount point (the decision is by the folder it is in) |
 | DND-4 (medium) | The “into itself” refusal also looks at the **real paths** (the source is the folder it is in + the name: a dragged link is a leaf); a link to the source folder, or to a subfolder of it, is refused; a link to the folder the source is already in is “already here”. With no new table, only the text applies (no I/O) |
 | DND-5 (medium) | Windows **does not confirm** a left-button drop on the navigation pane (measured: label and direct action; the earlier list was from the right-button menu): kept. New test `aPlainLeftDragOnAPlaceReallyMovesCopiesAndLinksTheFiles` really moves, copies and creates links (files in a `QTemporaryDir`, real libfm jobs, waiting for the end); Ctrl+Z of dragging was not verified |
+
+## Dropping onto other programs (X11, p18)
+
+Reported: a file dragged into another program (above all a web browser) and released at once was often not taken; holding it still for a
+while usually worked. Measured in a private Xephyr with XTEST (one motion every 8 ms), the real app, a hand-made XDND target and a Flatpak
+build of Google Chrome 159. Three separate causes:
+
+| Cause | What was measured | What the app does |
+|---|---|---|
+| The drag card was a drop target | The card asks for `Qt::WindowTransparentForInput`, but Qt 6.8 re-creates its native window while first showing it and the new one takes input (measured with the Shape extension). The card follows the pointer late, so a moving pointer was over it: the drag left the real target and entered the card (9 enter/leave pairs in one short movement), and a release right after a movement dropped on nothing. Also inside the app | The card's input region is emptied each time it is shown |
+| The first answer is "no" | Chrome answers the first `XdndPosition` with "refused" (2-17 ms later) and never sends another answer by itself; a second position sent 2 ms or more after that is accepted. Qt only speaks when the pointer moves: a pointer that came to rest never got the "yes", however long it was held | While a drag of files or text runs, the position is repeated after a "no" (2, 5, 10, 20, 40, 80, 160, 320 ms, then silence until the pointer moves), and once more after a movement Qt did not report because it was waiting for an answer |
+| Release before the answer | Qt 6.8 (`QBasicDrag::eventFilter`) cancels unless the last answer it has is "yes" | A release over another program is **held** until that program accepts the final position, then delivered to Qt. Given up after 500 ms when it keeps saying no, after 2 s when it says nothing; at once when the pointer had rested there and every repeat was refused. Esc during the wait still cancels |
+
+(`pcmanfm/explorerdragrelease.{h,cpp}`.) The guard exists only while such a drag runs: no timer or native event filter otherwise. It covers
+every drag of files or text the app starts (all list views, the file dialog, text fields); targets inside the app answer at once and are
+never held. Dragging a tab or a bookmark of the navigation pane carries no data another program can take and is left alone.
+
+Tests: `tests/dnd/test_dnd_release.py` (`dnd-release-xephyr`, the real app against `tests/dnd/xdnd_target.py`; skips without a host
+display). Not covered: Wayland (the compositor runs the drag), more than one screen, scale factors other than 1.
