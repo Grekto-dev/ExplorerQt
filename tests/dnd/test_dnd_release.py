@@ -41,8 +41,7 @@ class DragReleaseInXephyr(unittest.TestCase):
         if not BINARY or not os.path.exists(BINARY):
             raise AssertionError('EXPLORER_BINARY is not the built application: %r' % BINARY)
         cls.root = tempfile.mkdtemp(prefix='dndx-', dir=os.environ.get('TMPDIR') or tempfile.gettempdir())
-        cls.run_dir = tempfile.mkdtemp(prefix='dndr-', dir='/tmp')   # XDG_RUNTIME_DIR: the paths of unix sockets must stay short
-        for d in ('h', 'c', 'd', 'k', 's', 't'):
+        for d in ('h', 'c', 'd', 'k', 's', 'r', 't'):
             os.makedirs(os.path.join(cls.root, d), mode=0o700)
         cls.procs = []
         cls.session = Session(cls.root)
@@ -60,7 +59,6 @@ class DragReleaseInXephyr(unittest.TestCase):
         if getattr(cls, 'session', None):
             cls.session.close()
         shutil.rmtree(getattr(cls, 'root', ''), ignore_errors=True)
-        shutil.rmtree(getattr(cls, 'run_dir', ''), ignore_errors=True)
 
     @staticmethod
     def kill(p):
@@ -79,7 +77,7 @@ class DragReleaseInXephyr(unittest.TestCase):
     def env(cls, **extra):
         r = cls.root
         e = {'PATH': '/usr/bin:/bin', 'DISPLAY': cls.session.disp, 'HOME': r + '/h', 'XDG_CONFIG_HOME': r + '/c', 'XDG_DATA_HOME': r + '/d',
-             'XDG_CACHE_HOME': r + '/k', 'XDG_STATE_HOME': r + '/s', 'XDG_RUNTIME_DIR': cls.run_dir, 'TMPDIR': r + '/t', 'NO_AT_BRIDGE': '1',
+             'XDG_CACHE_HOME': r + '/k', 'XDG_STATE_HOME': r + '/s', 'XDG_RUNTIME_DIR': r + '/r', 'TMPDIR': r + '/t', 'NO_AT_BRIDGE': '1',
              'GIO_USE_VFS': 'local', 'GIO_USE_VOLUME_MONITOR': 'unix', 'LC_ALL': 'C.UTF-8', 'LANG': 'C.UTF-8'}
         if hasattr(cls, 'bus'):
             e['DBUS_SESSION_BUS_ADDRESS'] = cls.bus
