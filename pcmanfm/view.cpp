@@ -878,7 +878,7 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
             return action;
         };
         const QString label = file->isDir() ? tr("Abrir &local de pasta") : tr("Abrir &local do arquivo");
-        if(menuPlace(this) == ExplorerMenuRules::Place::Search) 
+        if(menuPlace(this) == ExplorerMenuRules::Place::Search)
             classicParts.openLocation = locationRow(label, "explorerOpenFileLocation", [this, path = file->path()] { if(auto* win = qobject_cast<MainWindow*>(window())) showInItsFolder(win, path); });
         else if(const QString lexical = linkTarget(*file); !lexical.isEmpty())
             classicParts.targetLocation = locationRow(label, "explorerOpenTargetLocation", [this, file, lexical] {
