@@ -1273,11 +1273,12 @@ private Q_SLOTS:
         QTest::mouseClick(details, Qt::LeftButton);
         verifyChecked(5);
         QTest::mouseClick(large, Qt::LeftButton);
-        verifyChecked(2); // The status shortcut retains its existing IconMode behavior.
+        verifyChecked(1); // p20: "Large icons", exactly 96 px, as on Windows (it used to lead to the 48 px of the old icon mode)
         QVERIFY(large->isChecked() && !details->isChecked());
         clickViewRow(w.window.get(), 2);
-        QTest::mouseClick(large, Qt::LeftButton); // same libfm mode, but the legacy size wins
-        QCOMPARE(first->folderView()->childView()->iconSize(), QSize(64, 64));
+        QVERIFY(!large->isChecked());
+        QTest::mouseClick(large, Qt::LeftButton);
+        QCOMPARE(first->folderView()->childView()->iconSize(), edgeOf(Mode::ThumbnailMode, 96));
 
         const Mode modes[] = {Mode::IconMode, Mode::ThumbnailMode, Mode::CompactMode, Mode::DetailedListMode};
         const int pixels[] = {64, 128, 24, 24};

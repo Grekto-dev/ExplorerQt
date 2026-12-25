@@ -8,7 +8,7 @@
 //   [{"key":"com.google.Chrome","x":120,"y":80,"w":981,"h":690,"nav":201,"cols":[238,0,142,0]}, ...]
 //
 // `nav` and `cols` are optional; `cols` has one number per column (Name, Data, Type, Size), 0 = automatic (the user never changed that one: it keeps
-// following the window and the language, so a calculated width is NEVER written). Nothing else is stored: no folder, no file name, no history.
+// following the window and the language, so a calculated width is NEVER written). Nothing else is stored in it: no folder, no file name, no history (viewsFile() below is about folders).
 //
 // Safety (the writer runs in the CLI a portal backend starts for another application, and in the app):
 //  * the folder must already exist, be a directory owned by the user and not writable by group / others (a profile that was never created is not created
@@ -47,6 +47,10 @@ bool validKey(const QString& key);
 bool validCliKey(const QString& key);
 
 QString fileName();
+// p20: the size of the icons per folder (Ctrl + wheel in the list) is in a file of its own, `file-dialog-views.json`, in the format of folder-views.json
+// (ExplorerFolderViews). It holds the paths of the folders where the wheel was turned, and is written only then, for a dialog with a valid key. This is its
+// path under the rules above: empty unless the folder exists and is safe, and the file is a writable regular one of the user or not there yet.
+QString viewsFile(const QString& dir);
 // JSON -> entries. Hostile input (wrong types, huge or negative numbers, 1000 `cols`, a key with '/') is dropped entry by entry or field by field.
 QList<Entry> parse(const QByteArray& json);
 QByteArray serialize(const QList<Entry>& entries);

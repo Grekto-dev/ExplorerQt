@@ -597,13 +597,14 @@ void followLook(const QStringList& profileArgs) {
     });
 }
 
-void installFdEnvironment(const QString& memoryDir = QString()) {
+void installFdEnvironment(const QString& memoryDir = QString(), bool rememberFolderViews = true) {
     ExplorerFd::Environment env;
     env.homeDir = QDir::homePath();
     env.storageDir = memoryDir;
+    env.rememberFolderViews = rememberFolderViews;
     env.safeText = [](const QString& s) { return PCManFM::explorerSafeText(s); };
     env.isRemoteMount = [](const QString& path) { return PCManFM::CrumbIO::isRemoteMountCached(QFile::encodeName(path)); };
-    env.rememberLastFolderPerCaller = false;   // decision 3 of section 9: the last folder is never remembered (the memory holds geometry only)
+    env.rememberLastFolderPerCaller = false;   // decision 3 of section 9: the last folder is never remembered (the memory holds geometry, and the size of the icons of the folders where the wheel changed it)
     ExplorerFd::setEnvironment(env);
 }
 
@@ -1063,7 +1064,10 @@ int runFileDialogCli(int& argc, char** argv) {
     followLook(profileArgs);
     // The window memory of --remember-key lives in the folder of the profile the dialog already reads (`--profile NAME`, default `default`). The path is only
     // NAMED here: nothing is created (ExplorerFdMemory writes only into a folder that exists and is safe).
-    installFdEnvironment(p.request.rememberKey.isEmpty() ? QString() : PCManFM::Settings::profileDir(PCManFM::ExplorerLanguage::profileFromArguments(profileArgs), false));
+    const QString profile = PCManFM::ExplorerLanguage::profileFromArguments(profileArgs);
+    const QString conf = PCManFM::Settings::profileDir(profile, true) + QStringLiteral("/settings.conf");
+    const bool rememberViews = !QFileInfo(conf).isFile() || QSettings(conf, QSettings::IniFormat).value(QStringLiteral("FolderView/RememberViews"), true).toBool();
+    installFdEnvironment(p.request.rememberKey.isEmpty() ? QString() : PCManFM::Settings::profileDir(profile, false), rememberViews);
     // The parts of the dialog (Fm::FolderView / PathBar / places) need libfm-qt initialised in THIS process (the main window gets it from
     // PCManFM::Application): its icon theme, MIME data, translator and the GIO glue. Created only when a real window will be shown.
     std::unique_ptr<Fm::LibFmQt> libFmQt;

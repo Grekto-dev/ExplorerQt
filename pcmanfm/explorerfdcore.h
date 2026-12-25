@@ -32,6 +32,7 @@ struct Environment {
     std::function<bool()> darkTheme;                   // empty = follow the palette
     std::function<QString(const QString&)> safeText;   // display-only cleaning of a hostile file name (app: PCManFM::explorerSafeText); empty = identity
     std::function<bool(const QString&)> isRemoteMount; // cached mount-table question (app: CrumbIO::isRemoteMountCached); empty = false
+    bool rememberFolderViews = true;                   // p20: the app's "remember each folder's view settings"; off = the sizes of the wheel last while the dialog is open
     bool rememberLastFolderPerCaller = false;          // decision 3 of section 9: off by default
 };
 void setEnvironment(const Environment& env);

@@ -1917,7 +1917,7 @@ private Q_SLOTS:
         QTest::mouseClick(large, Qt::LeftButton);
         QTRY_VERIFY(large->property("explorerActive").toBool());
         QVERIFY(!details->property("explorerActive").toBool());
-        QCOMPARE(w.currentPage()->viewMode(), Fm::FolderView::IconMode);
+        QCOMPARE(w.currentPage()->viewMode(), Fm::FolderView::ThumbnailMode);   // p20: "Large icons" (96 px)
         QCOMPARE(pix(large, 0, 12), QStringLiteral("#0078d4"));
         QCOMPARE(pix(details, 0, 12), QStringLiteral("#ffffff"));
         QTest::mouseClick(details, Qt::LeftButton);

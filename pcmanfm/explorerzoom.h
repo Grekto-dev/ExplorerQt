@@ -12,6 +12,7 @@
 #include <QPointer>
 #include <QScrollBar>
 #include <functional>
+#include <memory>
 #include <optional>
 
 class QAbstractItemView;
@@ -49,12 +50,13 @@ std::optional<Stop> walkNamed(const QByteArray& from, int steps);
 
 // Turns wheel events into steps: -1, 0 or 1 per event. Windows makes one step per wheel message whatever its delta (measured: 30 and 600 alike), and so does
 // a whole notch (120) or more here. Smaller deltas add up to a notch first, which Windows does not do: on Linux a high resolution wheel or a touchpad sends
-// many of them for one turn. What is left over is forgotten when the direction changes, when the wheel rests, and when a touchpad gesture ends; the
-// momentum after a gesture does nothing.
+// many of them for one turn. What is left over is forgotten when the direction changes, when Ctrl is released, when the wheel rests, and when a touchpad
+// gesture ends; the momentum after a gesture does nothing.
 class Wheel {
 public:
     int feed(const QWheelEvent& event);
     void reset() { rest_ = 0; }
+    bool partial() const { return rest_ != 0; }   // a part of a notch is waiting for the rest
     static constexpr int kNotch = 120, kRestMs = 1000;
 private:
     int rest_ = 0;
@@ -66,8 +68,9 @@ QImage pictureFor(const QImage& picture, int madeFor, int edge);
 
 // What a step leaves as it is in a list of files: the selection, the current item and the focus. (The size changes in the list that is there; libfm makes
 // another one only between Details and the rest, and that one starts with nothing selected and nothing current.) The list is then placed as Windows does:
-// it scales the scroll position with the height of the rows, around the BOTTOM edge of the list, whatever is under the pointer or selected; a list at its
-// top stays there, and another layout starts at the top.
+// it scales the scroll position with the height of the rows around one EDGE of the list, whatever is under the pointer or selected: the bottom one when the
+// list was last scrolled down, the top one when it was scrolled up or its scroll bar was dragged. A list at its top stays there, and another layout starts
+// at the top.
 class ListState {
 public:
     explicit ListState(const QAbstractItemView* view);
@@ -89,15 +92,22 @@ private:
 bool wants(const QWheelEvent& event);
 
 // Hears Ctrl + wheel over everything of a list of files: the items, the empty area and the margin, the scroll bars, the header of Details. The pointer
-// decides, not the focus. A name being edited is saved first, as a click beside it does; if it cannot be, nothing changes. Belongs to the list and goes
+// decides, not the focus. A name being edited is saved first, as a click beside it does; if it cannot be, or a question had to be asked about it, nothing
+// changes. Also knows which edge of the list a change of size leaves in place (the last scrolling decides). Belongs to the list and goes
 // with it: `turn` must not change the mode at once (libfm deletes the list that is handling the event).
 class WheelArea final : public QObject {
 public:
     // Call it again after installing other event filters on the list: the last one is asked first.
     static void watch(QAbstractItemView* list, const std::function<void(int steps)>& turn);
+    static WheelArea* of(const QAbstractItemView* list);
+    bool keepsTop() const { return keepsTop_; }
+    void setPlacing(bool on) { placing_ = on; }   // the zoom itself moves the bars: not a scrolling of the user
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
 private:
+    void follow(QScrollBar* bar);
+    bool keepsTop_ = false, placing_ = false;
+    std::unique_ptr<QObject> release_;   // hears Ctrl being released, only while a part of a notch waits
     WheelArea(QAbstractItemView* list, std::function<void(int)> turn);
     QAbstractItemView* list_;
     std::function<void(int)> turn_;

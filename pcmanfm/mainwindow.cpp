@@ -254,7 +254,14 @@ MainWindow::MainWindow(Fm::FilePath path):
 
     // add filesystem info to status bar
     // (free space is no longer a bar item: StatusBar::setFsInfo() keeps it as the item-count tooltip)
-    ui.statusbar->setModeActions(ui.actionDetailedList, ui.actionIconView);
+    // The buttons are pressed in Details and at exactly the size of "Large icons" (Windows; the wheel has sizes in between), and lead there
+    statusDetails_ = new QAction(this);
+    statusLarge_ = new QAction(this);
+    statusDetails_->setCheckable(true);
+    statusLarge_->setCheckable(true);
+    connect(statusDetails_, &QAction::triggered, this, [this] { ui.actionDetailedList->trigger(); updateViewMenuForCurrentPage(); });
+    connect(statusLarge_, &QAction::triggered, this, [this] { explorerApplyViewMode(currentPage(), "l"); updateViewMenuForCurrentPage(); });
+    ui.statusbar->setModeActions(statusDetails_, statusLarge_);
     freeSpace_ = new ExplorerFreeSpace(this);   // answers on a worker thread; only the centred text option uses it
     connect(freeSpace_, &ExplorerFreeSpace::changed, this, [this](const ExplorerFreeSpace::Info& info) {
         ui.statusbar->setFreeSpace(info.valid ? qint64(info.freeBytes) : -1);
@@ -1917,15 +1924,12 @@ void MainWindow::updateViewMenuForCurrentPage() {
 
         Q_ASSERT(modeAction != nullptr);
         modeAction->setChecked(true);
-        if(tabPage->explorerViewIconPx() > 0) {   // a size of the wheel is none of the buttons of the status bar (Windows: both are released)
-            auto* group = modeAction->actionGroup();
-            group->setExclusive(false);
-            modeAction->setChecked(false);
-            group->setExclusive(true);
-        }
         if(const char* selected = tabPage->explorerViewModeId()) {
             explorerMode = selected;
         }
+        const int largePx = explorerViewModeSpec("l")->libfmIconPx;
+        statusDetails_->setChecked(explorerMode == "details");
+        statusLarge_->setChecked(explorerMode == "l" && (tabPage->isComputerPage() || tabPage->folderView()->nominalIconSize(tabPage->viewMode()).width() == largePx));
         if(explorerViewModes_) {
             // (Tiles and Content of This PC are not of the group: with one of them shown no row of the group stays marked)
             const bool inGroup = !tabPage->isComputerPage() || explorerViewModeSpec(explorerMode.constData())->available;

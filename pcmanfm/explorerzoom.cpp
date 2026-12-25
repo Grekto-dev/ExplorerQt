@@ -3,13 +3,17 @@
 #include "explorerzoom.h"
 
 #include <QAbstractItemView>
+#include <QApplication>
 #include <QHeaderView>
 #include <QList>
+#include <QKeyEvent>
 #include <QListView>
+#include <QScopeGuard>
 #include <QTreeView>
 #include <QWheelEvent>
 #include <cmath>
 #include <iterator>
+#include <utility>
 #include <libfm-qt6/folderitemdelegate.h>
 
 namespace PCManFM {
@@ -124,10 +128,15 @@ void ListState::restore(QAbstractItemView* view, bool sameLayout) const {
         view->show();
         view->setFocus();
     }
+    WheelArea* area = WheelArea::of(view);
+    const bool keepsTop = area && area->keepsTop();
+    if(area) area->setPlacing(true);
+    const auto placed = qScopeGuard([area] { if(area) area->setPlacing(false); });
     view->doItemsLayout();   // now: the bars get the ranges of the new size
     const Place now = placeOf(view);
     if(sameLayout && place_.bar && place_.bar == now.bar && place_.value > 0 && place_.unit > 0) {
-        now.bar->setValue(qRound((place_.value + place_.reach) * now.unit / place_.unit - place_.reach));
+        const int reach = keepsTop ? 0 : place_.reach;
+        now.bar->setValue(qRound((place_.value + reach) * now.unit / place_.unit - reach));
         return;
     }
     view->verticalScrollBar()->setValue(0);
@@ -142,10 +151,41 @@ WheelArea::WheelArea(QAbstractItemView* list, std::function<void(int)> turn) : Q
     setObjectName(QStringLiteral("explorerWheelArea"));
 }
 
+namespace {
+// Shows every event of the application to `hear` while it lives.
+class Ear final : public QObject {
+public:
+    explicit Ear(std::function<void(QObject*, QEvent*)> hear) : hear_(std::move(hear)) { qApp->installEventFilter(this); }
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        hear_(watched, event);
+        return false;
+    }
+private:
+    std::function<void(QObject*, QEvent*)> hear_;
+};
+}   // namespace
+
+WheelArea* WheelArea::of(const QAbstractItemView* list) {
+    for(QObject* child : list->children()) if(auto* area = dynamic_cast<WheelArea*>(child)) return area;
+    return nullptr;
+}
+
+void WheelArea::follow(QScrollBar* bar) {
+    connect(bar, &QScrollBar::valueChanged, this, [this, bar, last = bar->value()](int value) mutable {
+        const int before = std::exchange(last, value);
+        if(placing_ || before > bar->maximum() || before < bar->minimum()) return;   // (the list got shorter: nobody scrolled)
+        keepsTop_ = bar->isSliderDown() || value < before;
+    });
+}
+
 void WheelArea::watch(QAbstractItemView* list, const std::function<void(int)>& turn) {
-    QObject* area = nullptr;
-    for(QObject* child : list->children()) if(dynamic_cast<WheelArea*>(child)) area = child;
-    if(!area) area = new WheelArea(list, turn);
+    WheelArea* area = of(list);
+    if(!area) {
+        area = new WheelArea(list, turn);
+        area->follow(list->verticalScrollBar());
+        area->follow(list->horizontalScrollBar());
+    }
     QList<QObject*> over{list->viewport(), list->verticalScrollBar(), list->horizontalScrollBar(), list->parentWidget()};
     if(auto* tree = qobject_cast<QTreeView*>(list)) over << tree->header()->viewport();
     for(QObject* widget : std::as_const(over)) if(widget) widget->installEventFilter(area);
@@ -160,12 +200,24 @@ bool WheelArea::eventFilter(QObject* watched, QEvent* event) {
     }
     turned->accept();   // the list does not scroll
     const int steps = wheel_.feed(*turned);
+    if(!wheel_.partial()) release_.reset();
+    else if(!release_) {
+        release_ = std::make_unique<Ear>([this](QObject*, QEvent* e) {
+            if(e->type() == QEvent::KeyRelease && static_cast<QKeyEvent*>(e)->key() == Qt::Key_Control) wheel_.reset();
+        });
+    }
     const auto* delegate = qobject_cast<Fm::FolderItemDelegate*>(list_->itemDelegateForColumn(0));
     if(steps != 0 && delegate && delegate->hasEditor()) {
         const QPointer<QObject> alive(this);
         const QPointer<const QObject> editing(delegate);
-        list_->setFocus();   // saves the name (a question about it may be asked here)
-        if(!alive || !editing || delegate->hasEditor()) return true;
+        bool asked = false;
+        {
+            const Ear boxes([&asked](QObject* shown, QEvent* e) {
+                if(e->type() == QEvent::Show && shown->isWidgetType() && static_cast<QWidget*>(shown)->isWindow() && static_cast<QWidget*>(shown)->isModal()) asked = true;
+            });
+            list_->setFocus();   // saves the name (a box about it may open and be answered in here)
+        }
+        if(!alive || !editing || asked || delegate->hasEditor()) return true;
     }
     if(steps != 0) turn_(steps);
     return true;

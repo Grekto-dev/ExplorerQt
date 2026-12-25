@@ -358,6 +358,7 @@ private:
     void syncFreeSpaceActivity();                         // active only while the option is on and the window is shown
     void setupExplorerDetails();
     QActionGroup* explorerViewModes_ = nullptr;
+    QAction *statusDetails_ = nullptr, *statusLarge_ = nullptr;   // the two buttons of the status bar
     bool explorerDark_ = false; // scheme the chrome stylesheet was last generated for
     QString explorerIconSet_;   // icon set (ExplorerIcons::iconSetName()) it was last generated for
     QWidget* explorerTitle_ = nullptr;

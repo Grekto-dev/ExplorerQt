@@ -112,6 +112,18 @@ private:
 
 QString fileName() { return QStringLiteral("file-dialog-windows.json"); }
 
+QString viewsFile(const QString& dir) {
+    const int dirFd = openDirectory(dir);
+    if(dirFd < 0) return {};
+    const QByteArray name = QByteArrayLiteral("file-dialog-views.json");
+    struct stat st;
+    bool ok = folderIsSafe(dirFd);
+    if(ok && ::fstatat(dirFd, name.constData(), &st, AT_SYMLINK_NOFOLLOW) == 0) ok = S_ISREG(st.st_mode) && st.st_uid == ::geteuid() && (st.st_mode & S_IWUSR) != 0;
+    else ok = ok && errno == ENOENT;
+    ::close(dirFd);
+    return ok ? dir + QLatin1Char('/') + QString::fromLatin1(name) : QString();
+}
+
 bool validKey(const QString& key) {
     if(key.isEmpty() || key.size() > kMaxKey) return false;
     for(const QChar c : key)

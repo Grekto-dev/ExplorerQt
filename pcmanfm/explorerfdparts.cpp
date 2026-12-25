@@ -10,6 +10,7 @@
 #include "explorertextfit.h"
 #include "explorerappicons.h"
 #include "explorerfdthumbs.h"
+#include "explorerfolderviews.h"
 #include "explorerfileprompts.h"
 #include "explorericons.h"
 #include "explorericontheme.h"
@@ -677,6 +678,21 @@ bool ExplorerFdView::eventFilter(QObject* watched, QEvent* e) {
 // ExplorerFdParts
 // ============================================================================================================================================
 
+namespace {
+using ViewMode = ExplorerFdParts::ViewMode;
+// The rows of the view menu
+struct Mode { const char* text; ViewMode mode; Fm::FolderView::ViewMode libfm; int icon; const char* id; };
+const Mode modes[] = {
+    {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones extra grandes"), ViewMode::Icons, Fm::FolderView::IconMode, 128, "xl"}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones grandes"), ViewMode::Icons, Fm::FolderView::IconMode, 96, "l"},
+    {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones médios"), ViewMode::Icons, Fm::FolderView::IconMode, 48, "m"}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones pequenos"), ViewMode::List, Fm::FolderView::CompactMode, 16, "s"},
+    {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Lista"), ViewMode::List, Fm::FolderView::CompactMode, 16, "list"}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Detalhes"), ViewMode::Details, Fm::FolderView::DetailedListMode, 16, "details"}};
+
+const Mode& modeRow(const QByteArray& id) {
+    const Mode* row = std::find_if(std::begin(modes), std::end(modes), [&](const Mode& m) { return id == m.id; });
+    return row != std::end(modes) ? *row : modes[5];
+}
+}   // namespace
+
 class ExplorerFdParts::Private {
 public:
     ExplorerFdParts* q = nullptr;
@@ -710,6 +726,13 @@ public:
     quint64 generation = 0;
     ViewMode mode = ViewMode::Details;
     PCManFM::ExplorerZoom::Stop shown{"details", 16};   // the row of the view menu and the size of the icons
+    PCManFM::ExplorerZoom::Stop chosen{"details", 16};  // the last choice in the menu: what a folder without a size of its own shows
+    QHash<QString, PCManFM::ExplorerZoom::Stop> sizes;    // what the wheel left in the folders of this dialog
+    std::unique_ptr<PCManFM::ExplorerFolderViews> views;  // ... and in earlier ones (null: this dialog remembers nothing)
+    std::optional<PCManFM::ExplorerZoom::Stop> ownView(const QString& folder);
+    void keepView(const QString& folder, const PCManFM::ExplorerZoom::Stop& stop);
+    void show(const PCManFM::ExplorerZoom::Stop& to, bool step);
+    void showViewOfFolder();
     int zoomSteps = 0;                                    // turns of the wheel waiting for the event loop
     QString pendingEdit;                 // the "Nova pasta" waiting for its row
     int pendingTries = 0;
@@ -1017,24 +1040,15 @@ void ExplorerFdParts::Private::buildCommandBar() {
     viewMenu = new QMenu(viewButton);
     PCManFM::ExplorerAnimation::styleMenu(viewMenu);
     auto* group = new QActionGroup(viewMenu);
-    struct Mode { const char* text; ViewMode mode; Fm::FolderView::ViewMode libfm; int icon; const char* id; };
-    static const Mode modes[] = {
-        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones extra grandes"), ViewMode::Icons, Fm::FolderView::IconMode, 128, "xl"}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones grandes"), ViewMode::Icons, Fm::FolderView::IconMode, 96, "l"},
-        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones médios"), ViewMode::Icons, Fm::FolderView::IconMode, 48, "m"}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones pequenos"), ViewMode::List, Fm::FolderView::CompactMode, 16, "s"},
-        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Lista"), ViewMode::List, Fm::FolderView::CompactMode, 16, "list"}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Detalhes"), ViewMode::Details, Fm::FolderView::DetailedListMode, 16, "details"}};
     for(const Mode& m : modes) {
         QAction* a = viewMenu->addAction(QCoreApplication::translate("ExplorerFileDialog", m.text));
         a->setCheckable(true);
         a->setActionGroup(group);
         a->setChecked(m.mode == ViewMode::Details);
         QObject::connect(a, &QAction::triggered, q, [this, m] {
-            mode = m.mode;
-            shown = {m.id, m.icon};
-            viewButton->setIcon(viewGlyph(darkNow, mode == ViewMode::Icons ? 2 : 0));
-            view->setIconSize(m.libfm, QSize(m.icon, m.icon));
-            view->setMode(m.libfm);
-            updateEmpty();
-            applyTabOrder();   // the new child view is a new widget at the end of the chain
+            chosen = {m.id, m.icon};
+            if(ownView(current)) keepView(current, chosen);   // the wheel was used here before: the menu goes over it
+            show(chosen, false);
         });
     }
     // p20: Ctrl + wheel (docs/fidelity/ctrl-wheel-zoom.md), one turn of the event loop later: a step into or out of Details deletes the list under the wheel
@@ -1044,18 +1058,12 @@ void ExplorerFdParts::Private::buildCommandBar() {
         if(queued) return;
         QTimer::singleShot(0, q, [this] {
             const int turn = std::exchange(zoomSteps, 0);
+            if(!proxy || proxy->rowCount() == 0) return;   // (Windows: nothing in an empty folder)
             const auto to = PCManFM::ExplorerZoom::walk(shown, turn, [](const QByteArray& id) { return id == "list" || id == "details"; });
             if(!to) return;
-            const Mode* row = std::find_if(std::begin(modes), std::end(modes), [&](const Mode& m) { return to->mode == m.id; });
-            const QWidget* list = view->childView();
-            const auto before = std::exchange(shown, {to->mode, to->px > 0 ? to->px : row->icon});
-            const bool icons = PCManFM::ExplorerZoom::layoutOf(shown) == "icons";   // ("Small icons" too, from 33 px on)
-            const bool sameLayout = PCManFM::ExplorerZoom::layoutOf(before) == PCManFM::ExplorerZoom::layoutOf(shown);
-            mode = icons ? ViewMode::Icons : row->mode;
-            viewButton->setIcon(viewGlyph(darkNow, mode == ViewMode::Icons ? 2 : 0));
-            viewMenu->actions().at(int(row - std::begin(modes)))->setChecked(true);
-            view->zoomTo(icons ? Fm::FolderView::IconMode : row->libfm, shown.px, sameLayout);
-            if(view->childView() != list) { updateEmpty(); applyTabOrder(); }
+            const int px = to->px > 0 ? to->px : modeRow(to->mode).icon;
+            keepView(current, {to->mode, px});
+            show({to->mode, px}, true);
         });
     });
     viewButton->setMenu(viewMenu);
@@ -1323,6 +1331,57 @@ void ExplorerFdParts::Private::leaveFolder() {
     folder.reset();
 }
 
+// `step`: a turn of the wheel, which leaves the selection, the focus and (with the layout) the place in the list
+void ExplorerFdParts::Private::show(const PCManFM::ExplorerZoom::Stop& to, bool step) {
+    const Mode& row = modeRow(to.mode);
+    const auto before = std::exchange(shown, to);
+    const bool icons = PCManFM::ExplorerZoom::layoutOf(shown) == "icons";   // ("Small icons" too, from 33 px on)
+    mode = icons ? ViewMode::Icons : row.mode;
+    viewButton->setIcon(viewGlyph(darkNow, mode == ViewMode::Icons ? 2 : 0));
+    viewMenu->actions().at(int(&row - std::begin(modes)))->setChecked(true);
+    const auto libfm = icons ? Fm::FolderView::IconMode : row.libfm;
+    const QWidget* list = view->childView();
+    if(step) view->zoomTo(libfm, shown.px, PCManFM::ExplorerZoom::layoutOf(before) == PCManFM::ExplorerZoom::layoutOf(shown));
+    else {
+        view->setIconSize(libfm, QSize(shown.px, shown.px));
+        view->setMode(libfm);
+    }
+    if(!step || view->childView() != list) {
+        updateEmpty();
+        applyTabOrder();   // the new child view is a new widget at the end of the chain
+    }
+}
+
+std::optional<PCManFM::ExplorerZoom::Stop> ExplorerFdParts::Private::ownView(const QString& folder) {
+    if(const auto it = sizes.constFind(folder); it != sizes.constEnd()) return *it;
+    if(!views) return std::nullopt;
+    const auto own = views->lookup(folder);
+    if(!own || own->mode.isEmpty()) return std::nullopt;
+    const Mode& row = modeRow(own->mode);
+    return PCManFM::ExplorerZoom::Stop{row.id, own->iconPx > 0 ? own->iconPx : row.icon};
+}
+
+void ExplorerFdParts::Private::keepView(const QString& folder, const PCManFM::ExplorerZoom::Stop& stop) {
+    sizes.insert(folder, stop);
+    if(views) views->rememberZoom(folder, stop.mode, stop.px == modeRow(stop.mode).icon ? 0 : stop.px);
+}
+
+// The size the wheel left in this folder; the others show what the menu chose last
+void ExplorerFdParts::Private::showViewOfFolder() {
+    const auto to = ownView(current).value_or(chosen);
+    if(to == shown) return;
+    const bool focused = view->childView() && view->childView()->hasFocus();
+    show(to, false);
+    if(focused) view->childView()->setFocus();
+}
+
+void ExplorerFdParts::setViewMemory(const QString& file) {
+    if(d->views && d->views->file() == file) return;
+    d->views = file.isEmpty() ? nullptr : std::make_unique<PCManFM::ExplorerFolderViews>(file);
+    if(!d->current.isEmpty()) d->showViewOfFolder();
+}
+void ExplorerFdParts::flushViewMemory() { if(d->views) d->views->flush(); }
+
 bool ExplorerFdParts::Private::navigate(const QString& raw, bool record) {
     const QString path = QDir::cleanPath(raw);
     if(path.isEmpty() || !QDir::isAbsolutePath(path)) return false;
@@ -1350,6 +1409,7 @@ bool ExplorerFdParts::Private::navigate(const QString& raw, bool record) {
         forwardList.clear();
     }
     current = path;
+    showViewOfFolder();
     if(!filter.search.isEmpty() || !search->text().isEmpty()) {   // a search belongs to the folder it was typed in
         searchTimer.stop();
         search->blockSignals(true); search->clear(); search->blockSignals(false);

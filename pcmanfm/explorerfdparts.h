@@ -123,6 +123,9 @@ public:
     void setViewMode(ViewMode mode);
     ViewMode viewMode() const;
     ExplorerFdView* view() const;
+    // p20: where the size the wheel left in each folder is remembered (ExplorerFdMemory::viewsFile; empty = while the dialog is open). Written only after a turn.
+    void setViewMemory(const QString& file);
+    void flushViewMemory();
 
     // ---- history / navigation (the buttons call these) ----
     bool canGoBack() const;

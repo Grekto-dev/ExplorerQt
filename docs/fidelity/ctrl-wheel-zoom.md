@@ -12,37 +12,37 @@ One rule gives all of it: position *p* of 0 to 78 is `16 * 16^(p / 78)` px, roun
 |---|---|---|
 | Tiles, Content | the last two stops | folders do not have these modes: the way ends at Details. This PC has them |
 | This PC | the same sizes as a folder | its eight named modes, one per notch: the page has a layout per mode and no sizes in between |
-| Large icons | 96 px | 96 px drawn 10 % bigger, as before (`icon-sizing.md`); the enlargement fades out towards 48 and 256 px, so every notch changes the icons on screen |
+| Large icons | 96 px | 96 px, the icons drawn 10 % bigger, as before (`icon-sizing.md`); the enlargement fades out towards 48 and 256 px. Checked in the pixels: from 33 to 256 px a folder, a picture and a file are drawn bigger at every notch, also at 95, 96, 102 and 239, 256 |
 
 ## The wheel
 
-- Windows makes one step per wheel message, whatever its delta: 30 and 600 alike. Here a whole notch (120) or more is one step, and smaller deltas add up to 120 first: on Linux a high resolution wheel or a touchpad sends many small ones for one turn. What is left over is dropped when the direction changes, after one second of rest and at the end of a touchpad gesture. The momentum after a gesture does nothing.
+- Windows makes one step per wheel message, whatever its delta: 30 and 600 alike. Here a whole notch (120) or more is one step, and smaller deltas add up to 120 first: on Linux a high resolution wheel or a touchpad sends many small ones for one turn. What is left over is dropped when the direction changes, when Ctrl is released (known only while the window has the keyboard), after one second of rest and at the end of a touchpad gesture. The momentum after a gesture does nothing.
 - Ten messages with nothing between them were two steps on Windows (it joins the ones that wait). Here every notch counts; the ones that wait are made in one layout.
 - Ctrl alone or with Shift and Alt does the same. Without Ctrl the wheel scrolls as before. A sideways wheel does nothing with Ctrl.
 
 ## Where
 
-The pointer decides, not the focus: the items, the empty area and the margin, the scroll bars and the header of Details. The navigation pane, the bars, the tabs, the status bar and the details pane do nothing, nor does Home. An empty folder stays as it is. It works in folders, the results of a search, the Recycle Bin, This PC and the list of the Open/Save dialog. A name being edited is saved first, as with a click beside it.
+The pointer decides, not the focus: the items, the empty area and the margin, the scroll bars and the header of Details. The navigation pane, the bars, the tabs, the status bar and the details pane do nothing, nor does Home. An empty folder stays as it is. It works in folders, the results of a search, the Recycle Bin, This PC and the list of the Open/Save dialog. A name being edited is saved first, as with a click beside it; when a question comes up about the new name (it exists already), the size stays as it is. Nothing changes while a file is being dragged.
 
-Different from Windows: while a menu is open the wheel belongs to the menu, and while the left button draws a selection rectangle Ctrl + wheel goes on scrolling (Windows changes the size in both cases). The scroll bar of This PC only scrolls.
+Different from Windows: while a menu is open the wheel belongs to the menu (on X11 it holds the pointer), and while the left button draws a selection rectangle Ctrl + wheel goes on scrolling (Windows changes the size in both cases). The scroll bar of This PC only scrolls.
 
 ## What stays
 
 - The selection, the current item and the focus, also into and out of Details.
-- The place: Windows keeps neither the item under the pointer nor the selected one in place. Within a layout it scales the scroll position with the height of the rows around the bottom edge of the list: `new = (old + K) * row' / row - K`, *K* being the height of the list below the top of the first row. A list at its top stays there. Another layout (icons, small icons, List, Details) starts at the top. The same here; small icons flow in columns in this application (`A09_VIEW_MODES_WIRING.md`), so there the rule goes by the width of the content.
+- The place: Windows keeps neither the item under the pointer nor the selected one in place. Within a layout it scales the scroll position with the height of the rows around one edge of the list, and the last scrolling says which: scrolled down (wheel, PageDown) the bottom one, `new = (old + K) * row' / row - K`, *K* being the height of the list below the top of the first row; scrolled up, or the scroll bar dragged either way, the top one, `new = old * row' / row`. A list at its top stays there. Arrow keys and the like were not measured; here the direction in which they moved the list decides. Another layout (icons, small icons, List, Details) starts at the top. The same here; small icons flow in columns in this application (`A09_VIEW_MODES_WIRING.md`), so there the rule goes by the width of the content.
 - A row of small icons grows a pixel for each pixel of the icon.
 
 ## Menu, status bar, memory
 
-- The View menu, and the one of the context menu, mark the biggest named size that is not bigger than the size of now: 239 px is "Large icons", 95 "Medium icons", 47 "Small icons" (which has the name below from 33 px on). The two buttons of the status bar are pressed only for their own size.
+- The View menu, and the one of the context menu, mark the biggest named size that is not bigger than the size of now: 239 px is "Large icons", 95 "Medium icons", 47 "Small icons" (which has the name below from 33 px on). The buttons of the status bar are pressed in Details and at exactly 96 px, and lead there. ("Large icons" used to lead to the 48 px of the old icon mode.)
 - The size is remembered for the folder, exactly, and for no other. `folder-views.json` has it in the optional field `px` beside `mode`; the version of the file stays 2. A file of 0.5.0 is used as it is. 0.5.0 reads a new file, shows the marked mode, and leaves the sizes in between out when it writes the file.
 - The file is written once, 300 ms after the last notch, or when the application ends. Several processes of one profile keep each other's sizes, as with the columns.
 - A choice in the View menu goes back to the size of the mode. **Apply to Folders** takes the size along (`[FolderView] DefaultIconSize`); **Reset Folders** forgets the sizes with the rest.
 - The size of the results of a search is not the one of the folder, which has its own view back when the search ends.
-- The Open/Save dialog of Windows remembers a size per folder of its own. The one here remembers no view mode, and no size either. Its "Extra large icons" are 128 px (`file-dialog-parts.md`); the wheel goes on to 256.
+- The Open/Save dialog remembers the size per folder too, apart from the application, as on Windows: in `file-dialog-views.json` of the profile (the format of `folder-views.json`). Only a turn of the wheel writes it, and only for a caller that gave a `--remember-key` (the portal does), under the rules of `file-dialog-windows.json`: a folder and a file that are the user's. Without a key, or with "Remember each folder's view settings" off, the size lasts while the dialog is open. The file holds the paths of the folders where the wheel was turned, which the dialog did not store before. A choice in its view menu is still for the dialog that is open, except in a folder that has a size: there it goes over it. "Extra large icons" of the dialog are 128 px (`file-dialog-parts.md`); the wheel goes on to 256.
 
 ## Pictures and time
 
 libfm drops the thumbnails of a size and loads them again at every new one. While the wheel turns nothing is loaded: the pictures that are there are drawn at the new size. 200 ms after the last notch the final size is loaded, for the items on screen, and each old picture stands in until its own arrives. The list is not made again for a size, and nothing runs at rest.
 
-Not measured: scale factors other than 100 %, a network place with items, Save As, positions of 1 to 100 px from the top.
+Not measured: scale factors other than 100 %, a network place with items, Save As, the place in a list after the arrow keys, in groups or with rows of different heights.

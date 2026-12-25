@@ -592,7 +592,10 @@ bool ExplorerFileDialog::confirmOverwrite() const { return !d->options.testFlag(
 QStringList ExplorerFileDialog::selectedFiles() const { return d->selectedFiles; }
 QList<QUrl> ExplorerFileDialog::selectedUrls() const { return d->selectedUrls; }
 
-void ExplorerFileDialog::setRememberKey(const QString& key) { d->rememberKey = validKey(key) ? key : QString(); }
+void ExplorerFileDialog::setRememberKey(const QString& key) {
+    d->rememberKey = validKey(key) ? key : QString();
+    d->parts->setViewMemory(d->rememberKey.isEmpty() || !ExplorerFd::environment().rememberFolderViews ? QString() : ExplorerFdMemory::viewsFile(memoryDir()));
+}
 QString ExplorerFileDialog::rememberKey() const { return d->rememberKey; }
 QSize ExplorerFileDialog::visibleSize() const { return d->visibleNow(); }
 QRect ExplorerFileDialog::visibleFrameGlobal() const {
@@ -618,6 +621,7 @@ void ExplorerFileDialog::done(int result) {
         d->selectedFiles.clear();
         d->selectedUrls.clear();
     }
+    d->parts->flushViewMemory();
     d->remember();   // Windows keeps the layout of a SetClientGuid dialog even when it is cancelled
     QDialog::done(result);
 }
