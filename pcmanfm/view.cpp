@@ -243,12 +243,27 @@ void View::updateEmptyLabel() {
     emptyLabel_->setVisible(empty);
 }
 
+// The menu is built from the SELECTION. A right press selects the item under the pointer, except with Shift or Ctrl held: Qt leaves the selection alone
+// then, and the menu (Delete, Cut...) acted on whatever was selected before, or was the one of the empty area. An item outside the selection is always
+// selected first; one that belongs to it keeps the whole selection.
+void View::selectForMenu(const QPoint& pos) {
+    auto* child = childView();
+    auto* selection = child ? child->selectionModel() : nullptr;
+    if(!selection) return;
+    const QModelIndex index = child->indexAt(child->viewport()->mapFrom(this, pos));   // the item libfm takes for the menu
+    if(!index.isValid() || selection->isSelected(index)) return;
+    QItemSelectionModel::SelectionFlags how = QItemSelectionModel::ClearAndSelect;
+    if(viewMode() == Fm::FolderView::DetailedListMode) how |= QItemSelectionModel::Rows;
+    selection->setCurrentIndex(index, how);
+}
+
 bool View::event(QEvent* event) {
     if(event->type() == QEvent::ContextMenu) {
         // Menu key / Shift+F10 (not the right button): the first button of the icon row takes the focus when the menu opens (explorerSetKeyboardContextMenu).
         // The menu is built and run inside this event, so the flag only has to outlive the call.
         const auto* ce = static_cast<QContextMenuEvent*>(event);
         explorerSetKeyboardContextMenu(ce->reason() == QContextMenuEvent::Keyboard);
+        if(ce->reason() == QContextMenuEvent::Mouse) selectForMenu(ce->pos());
         g_shiftMenu = ce->reason() == QContextMenuEvent::Mouse && ce->modifiers().testFlag(Qt::ShiftModifier);   // (Shift+F10 is the keyboard's own way to the menu)
         const bool handled = Fm::FolderView::event(event);
         g_shiftMenu = false;

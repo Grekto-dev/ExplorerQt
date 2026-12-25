@@ -85,6 +85,9 @@ private Q_SLOTS:
     void updateEmptyLabel();
 
 private:
+    void selectForMenu(const QPoint& pos);
+    void syncSearchHidden();
+    QMetaObject::Connection hiddenConnection_;
     ExplorerContextMenu::ModernListHooks modernListHooks(const Fm::FileInfoList& files);
     std::shared_ptr<Fm::Folder> safeFolder() const;
     void healUniformRows();
