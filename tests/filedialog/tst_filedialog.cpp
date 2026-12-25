@@ -765,6 +765,49 @@ private Q_SLOTS:
         QFile f(storage_.path() + u"/file-dialog-windows.json"_s);
         if(f.open(QIODevice::ReadOnly)) QVERIFY(!f.readAll().contains("valid"));
     }
+    // p20: the sizes of the wheel hold paths of folders: a key AND "remember each folder's view settings"
+    void theSizesOfTheFoldersFollowTheSetting() {
+        QTemporaryDir profile, folder;
+        QVERIFY(profile.isValid() && folder.isValid());
+        for(int i = 0; i < 5; ++i) { QFile f(folder.filePath(QString::number(i))); QVERIFY(f.open(QIODevice::WriteOnly)); }
+        const ExplorerFd::Environment keep = ExplorerFd::environment();
+        const auto restore = qScopeGuard([&] { ExplorerFd::setEnvironment(keep); });
+        const auto edgeAfter = [&](bool remember, const QString& key, int notches) {
+            ExplorerFd::Environment env = keep;
+            env.storageDir = profile.path();
+            env.rememberFolderViews = remember;
+            ExplorerFd::setEnvironment(env);
+            ExplorerFileDialog dlg(nullptr, QString(), folder.path());
+            dlg.setRememberKey(key);
+            if(!showAndWait(&dlg)) return -1;
+            auto* view = dlg.parts()->view();
+            for(int i = 0; i < 200 && view->model()->rowCount() < 5; ++i) QTest::qWait(20);
+            for(int i = 0; i < notches; ++i) {
+                QWidget* over = view->childView()->viewport();
+                QTest::wheelEvent(dlg.windowHandle(), over->mapTo(&dlg, over->rect().center()), QPoint(0, 120), QPoint(), Qt::ControlModifier);
+                QCoreApplication::processEvents();
+            }
+            const int edge = view->childView()->iconSize().width();
+            dlg.reject();
+            return edge;
+        };
+        const QString file = profile.filePath(u"file-dialog-views.json"_s);
+        QCOMPARE(edgeAfter(false, u"{sizes}"_s, 4), 20);   // it works in the dialog that is open
+        QVERIFY(!QFileInfo::exists(file));
+        for(const QString& any : treeOf(profile.path())) { QFile f(any); QVERIFY(f.open(QIODevice::ReadOnly) && !f.readAll().contains(folder.path().toUtf8())); }
+        QCOMPARE(edgeAfter(true, u"{sizes}"_s, 4), 20);
+        QVERIFY(QFileInfo::exists(file));
+        QFile f(file);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        const QByteArray was = f.readAll();
+        QVERIFY(was.contains(folder.path().toUtf8()));
+        QCOMPARE(edgeAfter(true, u"{sizes}"_s, 0), 20);
+        QCOMPARE(edgeAfter(false, u"{sizes}"_s, 0), 16);   // off: what was stored is not used, and stays as it is
+        QCOMPARE(edgeAfter(false, u"{sizes}"_s, 6), 23);
+        f.close();
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QCOMPARE(f.readAll(), was);
+    }
     void aRememberedPositionOffTheScreenFallsBack() {
         QFile f(storage_.path() + u"/file-dialog-windows.json"_s);
         QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate));

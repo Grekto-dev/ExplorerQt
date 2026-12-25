@@ -10,6 +10,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QProcess>
 #include <QTemporaryDir>
 
 #include <sys/stat.h>
@@ -33,6 +34,7 @@ private Q_SLOTS:
         ExplorerFdMemory::setLockingForTesting(m != "nolock");
         ExplorerFdMemory::setReplaceWholeFileForTesting(m == "wholefile");
         ExplorerFdMemory::setBetweenReadAndWriteHookForTesting(nullptr);
+        ExplorerFdMemory::setGroupLookupForTesting(nullptr);
     }
 
     void aRoundTripKeepsGeometryPaneAndColumns() {
@@ -193,10 +195,79 @@ private Q_SLOTS:
         QVERIFY(QFile::setPermissions(t.path(), QFile::Permissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner | QFile::ReadGroup | QFile::WriteGroup | QFile::ExeGroup | QFile::ReadOther | QFile::WriteOther | QFile::ExeOther)));
         QVERIFY(!ExplorerFdMemory::store(t.path(), entry(u"a"_s)));
         QVERIFY(!QFileInfo::exists(file(t.path())));
-        QVERIFY(QFile::setPermissions(t.path(), QFile::Permissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner | QFile::ReadGroup | QFile::WriteGroup | QFile::ExeGroup)));   // group write: refused too
-        QVERIFY(!ExplorerFdMemory::store(t.path(), entry(u"a"_s)));
         QVERIFY(QFile::setPermissions(t.path(), QFile::Permissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner)));
         QVERIFY(ExplorerFdMemory::store(t.path(), entry(u"a"_s)));
+    }
+
+    // 775 is what umask 0002 makes (Mint, Ubuntu: every user has a private group). Only that group may write; the user database is asked once, and
+    // only when the group can write at all.
+    void theGroupThatMayWrite_data() {
+        QTest::addColumn<int>("mode"); QTest::addColumn<bool>("answers"); QTest::addColumn<bool>("samePrimary"); QTest::addColumn<QByteArray>("group"); QTest::addColumn<QString>("members");
+        QTest::addColumn<bool>("safe"); QTest::addColumn<int>("asked");
+        QTest::newRow("private group") << 0775 << true << true << QByteArray("ana") << QString() << true << 1;
+        QTest::newRow("private group that lists its user") << 0775 << true << true << QByteArray("ana") << u"ana"_s << true << 1;
+        QTest::newRow("private group, others cannot even read") << 0770 << true << true << QByteArray("ana") << QString() << true << 1;
+        QTest::newRow("a shared group") << 0775 << true << true << QByteArray("users") << QString() << false << 1;
+        QTest::newRow("another member") << 0775 << true << true << QByteArray("ana") << u"ana,bia"_s << false << 1;
+        QTest::newRow("only another member") << 0775 << true << true << QByteArray("ana") << u"bia"_s << false << 1;
+        QTest::newRow("not the user's primary group") << 0775 << true << false << QByteArray("ana") << QString() << false << 1;
+        QTest::newRow("no answer") << 0775 << false << true << QByteArray("ana") << QString() << false << 1;
+        QTest::newRow("no names") << 0775 << true << true << QByteArray() << QString() << false << 1;
+        QTest::newRow("others can write") << 0777 << true << true << QByteArray("ana") << QString() << false << 0;
+        QTest::newRow("only others can write") << 0757 << true << true << QByteArray("ana") << QString() << false << 0;
+        QTest::newRow("nobody else") << 0755 << false << false << QByteArray() << QString() << true << 0;
+    }
+    void theGroupThatMayWrite() {
+        QFETCH(int, mode); QFETCH(bool, answers); QFETCH(bool, samePrimary); QFETCH(QByteArray, group); QFETCH(QString, members); QFETCH(bool, safe); QFETCH(int, asked);
+        QTemporaryDir t;
+        QVERIFY(::chmod(qPrintable(t.path()), mode_t(mode)) == 0);
+        struct stat dir; QVERIFY(::stat(qPrintable(t.path()), &dir) == 0);
+        int questions = 0;
+        ExplorerFdMemory::setGroupLookupForTesting([&](ExplorerFdMemory::Groups* out) {
+            ++questions;
+            *out = {samePrimary ? dir.st_gid : dir.st_gid + 1, group.isEmpty() ? QByteArray() : QByteArray("ana"), group, {}};
+            for(const QString& m : members.split(u',', Qt::SkipEmptyParts)) out->members << m.toLatin1();
+            return answers;
+        });
+        QCOMPARE(ExplorerFdMemory::store(t.path(), entry(u"a"_s)), safe);
+        QCOMPARE(ExplorerFdMemory::store(t.path(), entry(u"b"_s)), safe);
+        QCOMPARE(QFileInfo::exists(file(t.path())), safe);
+        QCOMPARE(ExplorerFdMemory::viewsFile(t.path()), safe ? QString(t.path() + u"/file-dialog-views.json"_s) : QString());
+        QCOMPARE(questions, asked);   // one answer serves the process
+        if(!safe) return;
+        struct stat st; QVERIFY(::stat(qPrintable(file(t.path())), &st) == 0);
+        QCOMPARE(int(st.st_mode & 0777), 0600);
+        // still not through a link
+        const QString precious = t.path() + u"/precious"_s;
+        QVERIFY(QFile::rename(file(t.path()), precious) && QFile::link(precious, file(t.path())));
+        const QByteArray was = slurp(precious);
+        QVERIFY(!ExplorerFdMemory::store(t.path(), entry(u"c"_s)));
+        QCOMPARE(slurp(precious), was);
+    }
+
+    // the real user database of this machine: it says the same as `id` and `getent`
+    void theRealGroupIsAskedAndAnswers() {
+        const auto run = [](const QString& program, const QStringList& a) { QProcess p; p.start(program, a); p.waitForFinished(5000); return QString::fromLocal8Bit(p.readAllStandardOutput()).trimmed(); };
+        const QString user = run(u"id"_s, {u"-un"_s});
+        const QStringList line = run(u"getent"_s, {u"group"_s, run(u"id"_s, {u"-g"_s})}).split(u':');
+        if(user.isEmpty() || line.size() != 4) QSKIP("no group entry here");
+        const bool own = line.at(0) == user && (line.at(3).isEmpty() || line.at(3) == user);
+        QTemporaryDir t;
+        QVERIFY(::chown(qPrintable(t.path()), uid_t(-1), ::getgid()) == 0 && ::chmod(qPrintable(t.path()), 0775) == 0);
+        QCOMPARE(ExplorerFdMemory::store(t.path(), entry(u"a"_s)), own);
+        qInfo() << "private group here:" << own;
+    }
+
+    // an access list can let another USER write behind the group bit
+    void anAccessListWithOthersIsNotAPrivateGroup() {
+        QTemporaryDir t;
+        ExplorerFdMemory::setGroupLookupForTesting([](ExplorerFdMemory::Groups* out) { *out = {::getgid(), "ana", "ana", {}}; return true; });
+        QVERIFY(::chown(qPrintable(t.path()), uid_t(-1), ::getgid()) == 0);
+        if(QProcess::execute(u"setfacl"_s, {u"-m"_s, u"u:nobody:rwx"_s, t.path()}) != 0) QSKIP("no access lists here");
+        struct stat st; QVERIFY(::stat(qPrintable(t.path()), &st) == 0);
+        QVERIFY(st.st_mode & S_IWGRP);
+        QVERIFY(!ExplorerFdMemory::store(t.path(), entry(u"a"_s)));
+        QCOMPARE(ExplorerFdMemory::viewsFile(t.path()), QString());
     }
 
     void aLinkAtTheFileNameIsNeverFollowed() {

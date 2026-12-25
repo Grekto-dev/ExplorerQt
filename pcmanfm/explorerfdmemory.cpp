@@ -14,8 +14,12 @@
 #include <cerrno>
 #include <cmath>
 #include <fcntl.h>
+#include <grp.h>
+#include <optional>
+#include <pwd.h>
 #include <sys/file.h>
 #include <sys/stat.h>
+#include <sys/xattr.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -24,6 +28,10 @@ namespace ExplorerFdMemory {
 namespace {
 std::function<void()>& betweenHook() {
     static std::function<void()> h;
+    return h;
+}
+std::function<bool(Groups*)>& groupHook() {
+    static std::function<bool(Groups*)> h;
     return h;
 }
 bool g_locking = true;
@@ -61,11 +69,51 @@ int openDirectory(const QString& dir) {
     return ::open(path.constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
 }
 
-// The folder we may write in: ours, and nobody else can add / replace entries in it.
+// One answer of getpwuid_r / getgrgid_r, whose buffer has no known size.
+template<typename Entry, typename Ask> bool askDatabase(QByteArray& buffer, Entry& entry, const Ask& ask) {
+    for(buffer.resize(1024); buffer.size() <= 1024 * 1024; buffer.resize(buffer.size() * 4)) {
+        Entry* found = nullptr;
+        int error;
+        do error = ask(&entry, buffer.data(), size_t(buffer.size()), &found); while(error == EINTR);
+        if(error != ERANGE) return error == 0 && found;
+    }
+    return false;
+}
+
+bool askGroups(Groups* out) {
+    QByteArray buffer;
+    passwd user {};
+    if(!askDatabase(buffer, user, [](passwd* p, char* b, size_t n, passwd** r) { return ::getpwuid_r(::geteuid(), p, b, n, r); })) return false;
+    out->primaryGroup = user.pw_gid;
+    out->user = user.pw_name;
+    struct group group {};
+    if(!askDatabase(buffer, group, [&user](struct group* g, char* b, size_t n, struct group** r) { return ::getgrgid_r(user.pw_gid, g, b, n, r); })) return false;
+    out->group = group.gr_name;
+    for(char** m = group.gr_mem; m && *m; ++m) out->members << QByteArray(*m);
+    return true;
+}
+
+// The private group of the user of this process, or none. The user database may be a slow one (a server): asked once, and only when it matters.
+std::optional<std::optional<quint32>> g_privateGroup;
+
+bool isPrivateGroup(quint32 folderGroup) {
+    if(!g_privateGroup) {
+        Groups g;
+        const bool answered = groupHook() ? groupHook()(&g) : askGroups(&g);
+        const bool alone = std::all_of(g.members.cbegin(), g.members.cend(), [&g](const QByteArray& member) { return member == g.user; });
+        g_privateGroup = answered && !g.user.isEmpty() && g.group == g.user && alone ? std::optional<quint32>(g.primaryGroup) : std::nullopt;
+    }
+    return *g_privateGroup == folderGroup;
+}
+
+// The folder we may write in: ours, and nobody else can add / replace entries in it. A group that may write is fine only when it is the user's private one
+// (umask 0002 of Mint / Ubuntu); with an access list the group bit is a mask that may stand for another user, so then it is not.
 bool folderIsSafe(int dirFd) {
     struct stat st;
-    if(::fstat(dirFd, &st) != 0 || !S_ISDIR(st.st_mode)) return false;
-    return st.st_uid == ::geteuid() && (st.st_mode & (S_IWGRP | S_IWOTH)) == 0;
+    if(::fstat(dirFd, &st) != 0 || !S_ISDIR(st.st_mode) || st.st_uid != ::geteuid() || (st.st_mode & S_IWOTH) != 0) return false;
+    if((st.st_mode & S_IWGRP) == 0) return true;
+    if(::fgetxattr(dirFd, "system.posix_acl_access", nullptr, 0) >= 0) return false;
+    return isPrivateGroup(st.st_gid);
 }
 
 QByteArray readFileAt(int dirFd) {
@@ -232,6 +280,10 @@ bool store(const QString& dir, const Entry& entry) {
 }
 
 void setBetweenReadAndWriteHookForTesting(std::function<void()> hook) { betweenHook() = std::move(hook); }
+void setGroupLookupForTesting(std::function<bool(Groups*)> lookup) { 
+    groupHook() = std::move(lookup);
+    g_privateGroup.reset();
+}
 void setLockingForTesting(bool on) { g_locking = on; }
 void setReplaceWholeFileForTesting(bool on) { g_replaceWhole = on; }
 
