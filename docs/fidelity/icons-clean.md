@@ -33,7 +33,7 @@ The documents `icons-clean-d1…d7`, `icons-clean-ws2` and `icons-clean-dpr` (pe
   (before, files of the legacy theme `icons/explorer`) and are refreshed when applying the switch. The app icon (`explorerqt`) remains
   the legacy one from `icons/explorer` (it is the installed icon, not part of the theme).
 - **Without a clean drawing:** `open`, `filter`, `new-folder`, `link`, `usb` and `onedrive` inherit Fluent;
-  `unpin`, `stop`, `history`, `send-to` and `give-access-to` have no drawing in either set. The alias
+  `stop`, `history`, `send-to` and `give-access-to` have no drawing in either set. The alias
   `drive-removable` resolves in the `ExplorerIcons::icon()` wrapper, but not through `QIcon::fromTheme()`; the aliases
   `window-*` have files in the clean theme and the frame paints them (see the D5/D6 section below).
 
@@ -82,10 +82,10 @@ VM measurement; contrasts cited are WCAG ratios of the app's raster.
 | Sort menu | `sort-asc`/`sort-desc` arrive through `view-sort-ascending/descending` of the `.ui` via the theme, with no new wiring: "Ascending" and "Descending" **do not have distinct icons** (same line drawing, they do not indicate direction). |
 | Tri-state and disabled boxes | `OptionsCheckBox`/`ClassicCheck` keep their own painter in those states; `checkbox-indeterminate` and the disabled variants are not consumed. |
 | Show submenu | The `:checked` plate (`QMenu#menuViewShow::item:checked:!selected`) is in the menu's sheet without a set condition: **it also appears in Fluent**. The other Show items (`show-item-checkboxes`, `show-file-extensions`, `view-compact`, `panel-nav`, `panel-preview`, `radio-bullet`, `menu-check`) have no operation in the app; only `show-hidden-items` got an icon. |
-| **Classic** context menu | Still without icons, except Terminal (`terminal`). |
+| **Classic** context menu | Still without icons, except Terminal (`terminal`) and Empty Recycle Bin (`recycle-empty`), as on Windows. |
 | Question and error dialogs | `QMessageBox` Question and Critical (and `dialog-question`/`dialog-error`) unchanged: only the Properties Warning was wired. |
 | Modern menu items without an operation in the app | `show-more-options`, `open-with`, `send-to-phone`, `open-file-location`, `extract-all`, `ai-actions`, `set-as-wallpaper`, `rotate-*`, `group-by`, `recycle-*`, `eject`: no action uses them. |
-| Names without artwork | Without a Clean drawing (inherit Fluent): `open`, `filter`, `new-folder`, `link`, `usb`, `onedrive`. Without a drawing in any set: `unpin`, `stop`, `history`, `send-to`, `give-access-to` (list in `icons/clean/INVENTORY_TARGETS.md`). |
+| Names without artwork | Without a Clean drawing (inherit Fluent): `open`, `filter`, `new-folder`, `link`, `usb`, `onedrive`. Without a drawing in any set: `stop`, `history`, `send-to`, `give-access-to` (list in `icons/clean/INVENTORY_TARGETS.md`). |
 | Items without a capture | What pass 2 did not capture (for example 200/300% of D5, see `icons-clean-d5.md`) remains without measured artwork; nothing was invented. |
 | Dark Clean folder in large icons | Fixed on 2026-11-23: the «body `#765313` at 2.53:1» was a brown recoloring of the generated theme (`product_paint`), not the reference. Now tab `#FBBC19` over `#191919` ≈ 10:1 (the reference passes with 6.3–14.3:1 on dark backgrounds). The light folder keeps the darkened lip for the 3:1 gate (the reference reaches 1.5–2.3:1). See «Correção de cores 2026-11-23» (Color correction 2026-11-23) in `icons-clean-d1.md` (not published). |
 | Qt 6.6/6.7 | **Not run.** Only Qt 6.8.3 (build and tests). The `< 6.8` branch of `SeamIcon::scaledPixmap` was not exercised. |

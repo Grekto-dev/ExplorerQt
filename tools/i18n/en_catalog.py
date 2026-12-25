@@ -2248,3 +2248,7 @@ add('PCManFM::ExplorerFileActions', [
     ('Não foi possível montar %1.', "Couldn't mount %1."),
     ('Não foi possível criar a pasta %1.', "Couldn't create the folder %1."),
 ])
+add('PCManFM::ExplorerFileActions', [
+    ('Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.', "Couldn't install %1: the font file was not found or can't be read."),
+    ('%1 já está instalada.', '%1 is already installed.'),
+])

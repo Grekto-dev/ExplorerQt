@@ -8,7 +8,11 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QPointer>
 #include <QSemaphore>
+#include <QThread>
+#include <QTimer>
+#include <QWidget>
 
 #include <atomic>
 #include <memory>
@@ -64,6 +68,29 @@ void explorerShowNotAnswering(const QString& path, QWidget* parent) {
 
 #ifdef EXPLORER_TEST_HOOKS
 namespace { std::atomic<int> sProbeDelayMs{0}; }
+#endif
+
+void explorerFindDetached(std::function<QString()> find, const QString& path, QWidget* parent, std::function<void(const QString&)> done) {
+    // `ask` lives on the GUI thread until the answer or the five seconds, whichever comes first
+    auto* ask = new QObject(qApp);
+    const QPointer<QObject> open(ask);
+    const QPointer<QWidget> owner(parent);
+    const bool started = explorerRunDetached([find = std::move(find), open, done] {
+#ifdef EXPLORER_TEST_HOOKS
+        if(const int ms = sProbeDelayMs) QThread::msleep(ms);
+#endif
+        const QString found = find();
+        QMetaObject::invokeMethod(qApp, [open, done, found] {
+            if(!open) return;
+            delete open.data();
+            done(found);
+        }, Qt::QueuedConnection);
+    });
+    if(!started) { delete ask; done(QString()); return; }
+    QTimer::singleShot(5000, ask, [ask, path, owner] { ask->deleteLater(); explorerShowNotAnswering(path, owner); });
+}
+
+#ifdef EXPLORER_TEST_HOOKS
 void explorerSetProbeDelayForTests(int ms) { sProbeDelayMs = ms; }
 int explorerProbeDelayForTests() { return sProbeDelayMs; }
 #endif

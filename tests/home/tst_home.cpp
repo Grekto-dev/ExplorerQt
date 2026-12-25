@@ -20,6 +20,9 @@
 #include <QtTest>
 #include <QAction>
 #include <QMenu>
+#include <QMessageBox>
+#include <QTimer>
+#include <memory>
 #include <QRegularExpression>
 #include <QLineEdit>
 #include <QScrollBar>
@@ -603,6 +606,54 @@ private Q_SLOTS:
         QTest::keyClick(page, Qt::Key_Delete);             // Delete = "Remover da lista"; the file stays
         QVERIFY(store->isRecentHidden(uri, QDateTime()));
         store->clearHistory();
+    }
+    // More than 20 items at once: the question of the folders ("Muitos arquivos"), before anything opens; the menu row and Enter ask the same one.
+    void openingManyItemsAsksFirst() {
+        QSignalSpy folders(page, &ExplorerHomePage::openFolderRequested), files(page, &ExplorerHomePage::openFileRequested);
+        const auto opened = [&] { return int(folders.count() + files.count()); };
+        QMessageBox::StandardButton answer = QMessageBox::No;
+        int asked = 0;
+        QString text;
+        QTimer poll;
+        connect(&poll, &QTimer::timeout, this, [&] {
+            auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+            if(!box) return;
+            ++asked; text = box->text();
+            QTest::mouseClick(box->button(answer), Qt::LeftButton);
+        });
+        poll.start(15);
+        const auto menuOpen = [&] {
+            std::unique_ptr<QMenu> menu(page->buildContextMenu(ExplorerHomePage::rowKey(page->rowUris().first()), true, false));
+            for(QAction* a : menu->actions()) if(a->objectName() == QLatin1String("explorerHomeOpen")) a->trigger();
+        };
+        page->setFocus();
+        QTest::keyClick(page, Qt::Key_A, Qt::ControlModifier);
+        QCOMPARE(page->selectedCount(), 29);
+        QTest::keyClick(page, Qt::Key_Return);
+        QCOMPARE(asked, 1); QCOMPARE(opened(), 0);
+        QVERIFY2(text.contains(QStringLiteral("29")), qPrintable(text));
+        menuOpen();                                        // the 20 recent files: at the limit, no question (as in a folder)
+        QCOMPARE(asked, 1); QCOMPARE(int(files.count()), 20); QCOMPARE(int(folders.count()), 0);
+        files.clear();
+        answer = QMessageBox::Yes;
+        QTest::keyClick(page, Qt::Key_Return);
+        QCOMPARE(asked, 2); QCOMPARE(int(files.count()), 20); QTRY_COMPARE(int(folders.count()), 9);
+        int here = 0;                                      // one folder in this tab, the others in new ones
+        for(const auto& f : folders) here += f.at(1).toInt() == 0;
+        QCOMPARE(here, 1);
+        files.clear(); folders.clear();
+        source->snap = windowsFixture(25);                    // the menu row over the limit
+        source->refresh();
+        QTest::keyClick(page, Qt::Key_A, Qt::ControlModifier);
+        QCOMPARE(page->rowCount(), 25);
+        answer = QMessageBox::No;
+        menuOpen();
+        QCOMPARE(asked, 3); QCOMPARE(opened(), 0);
+        QVERIFY2(text.contains(QStringLiteral("25")), qPrintable(text));
+        // one item, with others selected or not: never a question
+        page->setCurrentKey(ExplorerHomePage::rowKey(page->rowUris().at(4)));
+        QTest::keyClick(page, Qt::Key_Return);
+        QCOMPARE(asked, 3); QCOMPARE(int(files.count()), 1);
     }
     void backspaceAndMouseButtonsNavigateTheHistory() {
         QSignalSpy back(page, &ExplorerHomePage::backRequested), fwd(page, &ExplorerHomePage::forwardRequested);

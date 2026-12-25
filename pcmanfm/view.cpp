@@ -30,6 +30,7 @@
 #include "mainwindow.h"
 #include "tabpage.h"
 #include "launcher.h"
+#include "explorerbounded.h"
 #include "explorerchrome.h"
 #include "explorerrenameprompts.h"
 #include "explorernewmenu.h"
@@ -65,6 +66,8 @@
 #include <QTimer>
 #include <libfm-qt6/fileoperation.h>
 #include <libfm-qt6/proxyfoldermodel.h>
+#include <functional>
+#include <cstdlib>
 #include <sys/stat.h>
 #include <utility>
 
@@ -243,12 +246,27 @@ void View::updateEmptyLabel() {
     emptyLabel_->setVisible(empty);
 }
 
+// The menu is built from the SELECTION. A right press selects the item under the pointer, except with Shift or Ctrl held: Qt leaves the selection alone
+// then, and the menu (Delete, Cut...) acted on whatever was selected before, or was the one of the empty area. An item outside the selection is always
+// selected first; one that belongs to it keeps the whole selection.
+void View::selectForMenu(const QPoint& pos) {
+    auto* child = childView();
+    auto* selection = child ? child->selectionModel() : nullptr;
+    if(!selection) return;
+    const QModelIndex index = child->indexAt(child->viewport()->mapFrom(this, pos));   // the item libfm takes for the menu
+    if(!index.isValid() || selection->isSelected(index)) return;
+    QItemSelectionModel::SelectionFlags how = QItemSelectionModel::ClearAndSelect;
+    if(viewMode() == Fm::FolderView::DetailedListMode) how |= QItemSelectionModel::Rows;
+    selection->setCurrentIndex(index, how);
+}
+
 bool View::event(QEvent* event) {
     if(event->type() == QEvent::ContextMenu) {
         // Menu key / Shift+F10 (not the right button): the first button of the icon row takes the focus when the menu opens (explorerSetKeyboardContextMenu).
         // The menu is built and run inside this event, so the flag only has to outlive the call.
         const auto* ce = static_cast<QContextMenuEvent*>(event);
         explorerSetKeyboardContextMenu(ce->reason() == QContextMenuEvent::Keyboard);
+        if(ce->reason() == QContextMenuEvent::Mouse) selectForMenu(ce->pos());
         g_shiftMenu = ce->reason() == QContextMenuEvent::Mouse && ce->modifiers().testFlag(Qt::ShiftModifier);   // (Shift+F10 is the keyboard's own way to the menu)
         const bool handled = Fm::FolderView::event(event);
         g_shiftMenu = false;
@@ -316,6 +334,14 @@ void View::setModel(Fm::ProxyFolderModel* model) {
     installPlateSelection();   // QAbstractItemView::setModel made a new selection model
     watchEmptyLabelSources();
     syncThumbnailSize();
+    disconnect(hiddenConnection_);
+    if(model) hiddenConnection_ = connect(model, &Fm::ProxyFolderModel::sortFilterChanged, this, &View::syncSearchHidden);
+}
+
+// "Show hidden files" switched while the results of a search are on screen (menu, Ctrl+H, Folder Options): the search looks for them now.
+void View::syncSearchHidden() {
+    auto* page = qobject_cast<TabPage*>(parentWidget());
+    if(page && page->searchActive()) page->searchSession()->setShowHidden(model()->showHidden());
 }
 
 // libfm asks the model for thumbnails of the SAME edge as the icon of the mode. Where the icon edge was enlarged the thumbnails go back to the nominal
@@ -627,6 +653,12 @@ static ExplorerMenuRules::Place menuPlace(View* view) {
     return !path ? Place::Folder : path.hasUriScheme("trash") ? Place::Trash : path.hasUriScheme("network") ? Place::Network : Place::Folder;
 }
 
+bool View::confirmOpenMany(QWidget* window, qsizetype count) {
+    if(count <= 20) return true;
+    return QMessageBox::question(window, tr("Many files"), tr("Do you want to open these %1 files?", nullptr, int(count)).arg(count),
+                                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes;
+}
+
 void View::onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& fileInfo) {
     if(type == MiddleClick) {
         if(fileInfo && fileInfo->isDir()) {
@@ -646,15 +678,8 @@ void View::onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& fi
                     return;
                 }
                 if(!files.empty()) {
-                    if(files.size() > 20) {
-                        QMessageBox::StandardButton r = QMessageBox::question(window(),
-                                                        tr("Many files"),
-                                                        tr("Do you want to open these %1 files?", nullptr, files.size()).arg(files.size()),
-                                                        QMessageBox::Yes | QMessageBox::No,
-                                                        QMessageBox::No);
-                        if(r == QMessageBox::No) {
-                            return;
-                        }
+                    if(!confirmOpenMany(window(), qsizetype(files.size()))) {
+                        return;
                     }
                     auto* launcher = dynamic_cast<Launcher*>(fileLauncher());
                     const auto& settings = static_cast<Application*>(qApp)->settings();
@@ -725,6 +750,42 @@ static QString linkTarget(const Fm::FileInfo& file) {
     const QString target = QFile::decodeName(file.target().c_str());
     const QString dir = QFileInfo(QFile::decodeName(file.path().localPath().get())).path();
     return QDir::cleanPath(QDir::isAbsolutePath(target) ? target : dir + QLatin1Char('/') + target);
+}
+
+// Where that target really is: a ".." of the link starts at the REAL folder of the link, which is another one when the folder on screen was reached
+// through a link itself. One step only (a link that points to another link shows the other link). A target beside the link keeps the path of the folder
+// on screen. Empty when it is not there. Asks the disk: never on the GUI thread.
+static QString realLinkTarget(const QByteArray& link, const QByteArray& target) {
+    const auto real = [](const QByteArray& path) { char* r = ::realpath(path.constData(), nullptr); const QByteArray out(r); free(r); return out; };
+    const QByteArray dir = link.left(qMax(link.lastIndexOf('/'), 1));
+    QByteArray full = target.startsWith('/') ? target : dir + '/' + target;
+    while(full.size() > 1 && full.endsWith('/')) full.chop(1);
+    const QByteArray name = full.mid(full.lastIndexOf('/') + 1);
+    if(name.isEmpty() || name == "." || name == "..") return QFile::decodeName(real(full));
+    const QByteArray place = real(full.left(qMax(full.lastIndexOf('/'), 1)));
+    struct stat st;
+    if(place.isEmpty() || ::lstat(QByteArray(place + '/' + name).constData(), &st) != 0) return QString();
+    const QByteArray shown = place == real(dir) ? dir : place;
+    return QFile::decodeName((shown == "/" ? QByteArray() : shown) + '/' + name);
+}
+
+// Explorer opens the location in the same window (libfm's openFolderAndSelectFiles(false) would open a new one), with the item selected.
+static void showInItsFolder(MainWindow* win, const Fm::FilePath& path) {
+    const QPointer<TabPage> page = win->currentPage();
+    if(!page) return;
+    const Fm::FilePath dir = path.parent();
+    if(!dir) { win->chdir(path); return; }   // the root folder is in no other
+    const bool shown = page->path() == dir && page->folder() && page->folder()->isLoaded();
+    win->chdir(dir);   // ends the search (TabPage::chdir)
+    if(!shown) { page->setFilesToSelect(Fm::FilePathList{path}); return; }   // selected when the folder is loaded
+    // the folder is on screen already (or behind the results of the search): nothing is loaded again, so nothing else would select the item
+    QTimer::singleShot(0, page, [page, path, dir] {
+        auto* view = page->folderView();
+        if(page->searchActive() || !(page->path() == dir) || !view->model()) return;
+        Fm::FileInfoList found;
+        if(const auto info = view->model()->fileInfoFromPath(path)) found.push_back(info);
+        view->selectFiles(found);
+    });
 }
 
 void View::prepareFileMenu(Fm::FileMenu* menu) {
@@ -809,24 +870,28 @@ void View::prepareFileMenu(Fm::FileMenu* menu) {
     // on a symbolic link, anywhere, the same row shows what the link points to (Windows: the row of a .lnk)
     if(files.size() == 1) {
         const auto file = files.front();
-        const auto locationRow = [&](const Fm::FilePath& path, const QString& label, const char* name) {
-            auto* action = new QAction(menuIcon(QStringLiteral("folder-open"), QStringLiteral("folder-open")), label, menu);
+        const auto locationRow = [&](const QString& label, const char* name, std::function<void()> go) {
+            auto* action = new QAction(label, menu);   // (no picture in the classic menu, as measured; the modern list gives it its own)
             action->setObjectName(QString::fromLatin1(name));
-            // Explorer opens the location in the same window (libfm's openFolderAndSelectFiles(false) would open a new one)
-            connect(action, &QAction::triggered, this, [this, path] {
-                auto* win = qobject_cast<MainWindow*>(window());
-                const Fm::FilePath dir = path.parent();
-                if(!win || !dir) return;
-                win->chdir(dir);   // ends the search (TabPage::chdir)
-                if(TabPage* page = win->currentPage()) page->setFilesToSelect(Fm::FilePathList{path});
-            });
+            connect(action, &QAction::triggered, this, std::move(go));
             menu->insertAction(menu->separator1(), action);
             return action;
         };
         const QString label = file->isDir() ? tr("Abrir &local de pasta") : tr("Abrir &local do arquivo");
-        if(menuPlace(this) == ExplorerMenuRules::Place::Search) classicParts.openLocation = locationRow(file->path(), label, "explorerOpenFileLocation");
-        else if(const QString target = linkTarget(*file); !target.isEmpty())
-            classicParts.targetLocation = locationRow(Fm::FilePath::fromLocalPath(QFile::encodeName(target).constData()), label, "explorerOpenTargetLocation");
+        if(menuPlace(this) == ExplorerMenuRules::Place::Search)
+            classicParts.openLocation = locationRow(label, "explorerOpenFileLocation", [this, path = file->path()] { if(auto* win = qobject_cast<MainWindow*>(window())) showInItsFolder(win, path); });
+        else if(const QString lexical = linkTarget(*file); !lexical.isEmpty())
+            classicParts.targetLocation = locationRow(label, "explorerOpenTargetLocation", [this, file, lexical] {
+                const QPointer<MainWindow> win = qobject_cast<MainWindow*>(window());
+                const QPointer<TabPage> page = win ? win->currentPage() : nullptr;
+                if(!page) return;
+                const QByteArray link(file->path().localPath().get()), target(file->target().c_str());
+                explorerFindDetached([link, target] { return realLinkTarget(link, target); }, lexical, win, [win, page, from = page->path(), lexical](const QString& found) {
+                    if(!win || !page || win->currentPage() != page || !(page->path() == from)) return;   // the user went somewhere else meanwhile
+                    // not there any more: its folder, as far as the text of the link tells
+                    showInItsFolder(win, Fm::FilePath::fromLocalPath(QFile::encodeName(found.isEmpty() ? lexical : found).constData()));
+                });
+            });
     }
     classicParts.place = menuPlace(this);
     classicParts.extended = g_shiftMenu;

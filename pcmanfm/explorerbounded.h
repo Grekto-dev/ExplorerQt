@@ -27,6 +27,10 @@ bool explorerRunBounded(std::function<void()> fn, int ms);
 bool explorerAnswers(const QString& path, QWidget* parent);
 void explorerShowNotAnswering(const QString& path, QWidget* parent);   // the box alone (non modal)
 
+// `find` on a detached thread, then `done` with what it found on the GUI thread, which never waits. No answer in five seconds: the box above about
+// `path`, and the late answer is dropped (the user is somewhere else by then).
+void explorerFindDetached(std::function<QString()> find, const QString& path, QWidget* parent, std::function<void(const QString&)> done);
+
 #ifdef EXPLORER_TEST_HOOKS
 // The probe of a library folder takes this long (a disk that is spinning up).
 void explorerSetProbeDelayForTests(int ms);

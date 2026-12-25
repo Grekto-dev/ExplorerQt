@@ -1147,7 +1147,13 @@
      {"t": "Mostrar mais opções"}
     ]
    ],
-   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"]
+   "icon_row": ["Recortar", "Copiar", "Renomear", "Compartilhar", "Excluir"],
+   "adapted": {
+    "why": "Windows has no Open with on a program; here it is how a .exe gets its Wine and a program another way to run",
+    "before": {
+     "Enviar para": ["Abrir com"]
+    }
+   }
   },
   {
    "place": "folder",
@@ -1187,7 +1193,13 @@
     [
      {"t": "Propriedades"}
     ]
-   ]
+   ],
+   "adapted": {
+    "why": "Windows has no Open with on a program; here it is how a .exe gets its Wine and a program another way to run",
+    "before": {
+     "Adicionar aos Favoritos": ["Abrir com"]
+    }
+   }
   },
   {
    "place": "folder",

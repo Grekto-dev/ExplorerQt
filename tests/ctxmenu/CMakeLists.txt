@@ -49,8 +49,8 @@ if(EXPLORER_TEST_HOOKS)
     add_test(NAME explorer-ctxmenu-matrix COMMAND tst_menumatrix)
     set_tests_properties(explorer-ctxmenu-matrix PROPERTIES TIMEOUT 300
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
-    # the Recycle Bin, in a private session with its own gvfsd-trash
-    add_test(NAME explorer-ctxmenu-matrix-trash COMMAND ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_menumatrix> trash)
+    # the Recycle Bin (its menus, and what Delete really takes there), in a private session with its own gvfsd-trash
+    add_test(NAME explorer-ctxmenu-matrix-trash COMMAND ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_menumatrix> trash deleteTakesTheItemUnderThePointer)
     set_tests_properties(explorer-ctxmenu-matrix-trash PROPERTIES TIMEOUT 120
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endif()

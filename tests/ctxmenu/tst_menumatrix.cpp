@@ -6,13 +6,19 @@
 // Private HOME / XDG / PATH / bus; the remote folder is a local one that a fake mount table declares as a network mount, remote URIs are synthetic
 // file informations (nothing is ever mounted or contacted), the drives are a fake source.
 #include "application.h"
+#include "explorerbounded.h"
 #include "explorerbreadcrumb.h"
 #include "explorerchrome.h"
 #include "explorercomputerpage.h"
 #include "explorercontextmenu.h"
+#include "explorerfileactions.h"
+#include "explorerfileprompts.h"
 #include "explorerhomepage.h"
 #include "explorerhomesource.h"
 #include "explorerhomestore.h"
+#include "explorerstyle_nav.h"
+#include "explorermenuconfig.h"
+#include "explorermenustore.h"
 #include "explorersearchmodel.h"
 #include "explorerwallpaper.h"
 #include "mainwindow.h"
@@ -31,8 +37,10 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLineEdit>
 #include <QMenu>
 #include <QMimeData>
+#include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QToolButton>
 #include <QTreeView>
@@ -42,6 +50,7 @@
 #include <ctime>
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/sidepane.h>
 
@@ -52,6 +61,7 @@ namespace W = PCManFM::ExplorerWallpaper;
 
 namespace {
 QString g_root;
+QStringList g_recents;   // the recent files of Home, when a test wants others
 QString plain(const QString& text) { QString t = text.section(QLatin1Char('\t'), 0, 0); t.replace(u"&&"_s, u"\x01"_s); t.remove(QLatin1Char('&')); t.replace(QChar(1), QLatin1Char('&')); return t; }
 void put(const QString& path, const QByteArray& data = "x", bool exec = false) {
     QDir().mkpath(QFileInfo(path).path());
@@ -73,7 +83,7 @@ QJsonArray rowsOf(QMenu* menu, int depth = 0) {
         if(!a->isEnabled()) r[u"disabled"_s] = true;
         if(a->font().bold()) r[u"default"_s] = true;
         if(a->isCheckable()) r[u"checked"_s] = a->isChecked();
-        if(!a->icon().isNull()) r[u"icon"_s] = true;
+        if(!a->icon().isNull() && !a->icon().pixmap(16, 16).isNull()) r[u"icon"_s] = true;
         if(const QString sc = a->property("explorerShortcut").toString(); !sc.isEmpty()) r[u"shortcut"_s] = sc;
         if(a->menu() && depth < 2) { ECM::fillLazyMenus(a->menu()); r[u"submenu"_s] = rowsOf(a->menu(), depth + 1); }
         out << r;
@@ -107,9 +117,9 @@ public:
         };
         s.quick << folder(g_root + u"/Downloads"_s, u"Downloads"_s, true, true) << folder(g_root + u"/fx/Pasta"_s, u"Pasta"_s, false, false)
                 << folder(g_root + u"/Documents"_s, u"Documentos"_s, true, true);
-        for(const char* n : {"texto.txt", "foto.jpg", "pacote.zip"}) {
-            ExplorerHomeFile f; f.name = QString::fromLatin1(n); f.uri = QUrl::fromLocalFile(g_root + u"/fx/"_s + f.name).toString(); f.location = u"fx"_s;
-            f.mime = f.name.endsWith(u"txt"_s) ? u"text/plain"_s : f.name.endsWith(u"jpg"_s) ? u"image/jpeg"_s : u"application/zip"_s;
+        for(const QString& n : g_recents.isEmpty() ? QStringList{u"texto.txt"_s, u"foto.jpg"_s, u"pacote.zip"_s} : g_recents) {
+            ExplorerHomeFile f; f.name = n; f.uri = QUrl::fromLocalFile(g_root + u"/fx/"_s + f.name).toString(); f.location = u"fx"_s;
+            f.mime = f.name.endsWith(u"txt"_s) ? u"text/plain"_s : f.name.endsWith(u"jpg"_s) ? u"image/jpeg"_s : f.name.endsWith(u"zip"_s) ? u"application/zip"_s : f.name == u"programa"_s ? u"application/x-executable"_s : u"application/octet-stream"_s;
             f.accessed = QDateTime::currentDateTime(); f.size = 10;
             s.recent << f; s.favorites << f;
         }
@@ -245,6 +255,13 @@ class MenuMatrixTest : public QObject {
                 have.last() << cell(label, row[u"default"_s].toBool(), row[u"disabled"_s].toBool(), modern ? row[u"shortcut"_s].toString() : QString());
             }
             have.removeIf([](const QStringList& g) { return g.isEmpty(); });
+            // which rows have a picture: in the classic menu only the Terminal and Empty Recycle Bin; in the modern list also the pin rows, Terminal, location
+            for(const QJsonValue& r : got[u"rows"_s].toArray()) {
+                const QString label = r.toObject()[u"label"_s].toString();
+                const bool icon = r.toObject()[u"icon"_s].toBool(), pictured = label == u"Abrir no Terminal"_s || label == u"Esvaziar Lixeira"_s;
+                const bool always = modern && (label.contains(u"no Acesso rápido"_s) || label.contains(u"do Acesso rápido"_s) || label.startsWith(u"Abrir local"_s));
+                if(modern ? (pictured || always) && !icon : icon != pictured) differences_ << u"%1 / %2 / %3: %4 %5 an icon"_s.arg(place, kind, menu, label, icon ? u"has"_s : u"has not"_s);
+            }
             if(have != want) differences_ << u"%1 / %2 / %3\n   Windows: %4\n   here:    %5"_s.arg(place, kind, menu, show(want), show(have));
             if(modern) {
                 QStringList icons, ours;
@@ -452,6 +469,398 @@ private Q_SLOTS:
         if(const QString out = qEnvironmentVariable("MENUMATRIX_DUMP"); !out.isEmpty()) {
             QFile f(out); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(QJsonDocument(dump_).toJson(QJsonDocument::Indented));
         }
+    }
+
+    // ---- the menu acts on the item under the pointer ---------------------------------------------------------------------------------------------
+    // The whole gesture as the window system delivers it: the press goes to the WINDOW (Qt makes the press and the context-menu event of the item view
+    // out of it), then the row of the menu that opened is clicked and the button released. A lone QContextMenuEvent skips what the press does to the
+    // selection, which is where Shift and Ctrl differ.
+private:
+    struct Seen { bool menu = false, row = false; QStringList files; };
+    Seen rightButton(QWidget* on, const QPoint& at, Qt::KeyboardModifiers mods, const QString& label = QString()) {
+        Seen seen;
+        QCursor::setPos(on->mapToGlobal(at));
+        QTimer poll;
+        connect(&poll, &QTimer::timeout, this, [&] {
+            auto* m = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+            if(!m || seen.menu) return;
+            seen.menu = true;
+            if(auto* f = qobject_cast<Fm::FileMenu*>(m)) for(const auto& i : f->files()) seen.files << i->displayName();
+            seen.files.sort();
+            for(QAction* a : m->actions()) if(!label.isEmpty() && !a->isSeparator() && plain(a->text()) == label) {
+                seen.row = true;
+                QTest::mouseClick(m->windowHandle(), Qt::LeftButton, Qt::NoModifier, m->actionGeometry(a).center());
+                return;
+            }
+            m->close();
+        });
+        poll.start(15);
+        w_->activateWindow();
+        QTest::mousePress(w_->windowHandle(), Qt::RightButton, mods, on->mapTo(w_.get(), at));
+        QTest::qWaitFor([&] { return seen.menu; }, 3000);
+        poll.stop();
+        QTest::mouseRelease(w_->windowHandle(), Qt::RightButton, mods, on->mapTo(w_.get(), at));
+        QTest::qWait(30);
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        return seen;
+    }
+    // A point of the item where the list itself answers with it (the icon or the label; the cell is wider).
+    QPoint pointOn(const QString& name) {
+        auto* list = view()->childView();
+        const QModelIndex i = rowOf(name);
+        list->scrollTo(i); QCoreApplication::processEvents();
+        const QRect r = list->visualRect(i);
+        for(int y = r.center().y(); y < r.bottom(); y += 2) for(int x = r.left() + 2; x < r.right(); x += 3) if(list->indexAt(QPoint(x, y)) == i) return QPoint(x, y);
+        return r.center();
+    }
+    static QList<QUrl> clipUrls() { const QMimeData* m = QApplication::clipboard()->mimeData(); return m ? m->urls() : QList<QUrl>(); }
+    void selectOnly(const QStringList& names) {
+        auto* list = view()->childView();
+        list->selectionModel()->clear();
+        const auto how = view()->viewMode() == Fm::FolderView::DetailedListMode ? QItemSelectionModel::Select | QItemSelectionModel::Rows : QItemSelectionModel::SelectionFlags(QItemSelectionModel::Select);
+        for(const QString& n : names) list->selectionModel()->select(rowOf(n), how);
+        if(!names.isEmpty()) list->selectionModel()->setCurrentIndex(rowOf(names.last()), QItemSelectionModel::NoUpdate);
+    }
+    QStringList selectedNames() { QStringList out; for(const auto& f : view()->selectedFiles()) out << f->displayName(); out.sort(); return out; }
+    static void modifierRows() {
+        QTest::addColumn<int>("mods");
+        QTest::newRow("plain") << int(Qt::NoModifier); QTest::newRow("shift") << int(Qt::ShiftModifier);
+        QTest::newRow("ctrl") << int(Qt::ControlModifier); QTest::newRow("ctrl+shift") << int(Qt::ControlModifier | Qt::ShiftModifier);
+    }
+
+private Q_SLOTS:
+    void deleteTakesTheItemUnderThePointer_data() {
+        QTest::addColumn<int>("mode"); QTest::addColumn<int>("mods");
+        for(const auto& [mode, name] : {std::pair{Fm::FolderView::DetailedListMode, "details"}, {Fm::FolderView::IconMode, "icons"}, {Fm::FolderView::CompactMode, "list"}, {Fm::FolderView::ThumbnailMode, "large icons"}})
+            for(const auto& [mods, key] : {std::pair{Qt::KeyboardModifiers(), ""}, {Qt::KeyboardModifiers(Qt::ShiftModifier), " shift"}, {Qt::KeyboardModifiers(Qt::ControlModifier), " ctrl"}, {Qt::ControlModifier | Qt::ShiftModifier, " ctrl+shift"}})
+                QTest::newRow(qPrintable(QLatin1String(name) + QLatin1String(key))) << int(mode) << int(mods.toInt());
+    }
+    void deleteTakesTheItemUnderThePointer() {
+        QFETCH(int, mode); QFETCH(int, mods);
+        const QString dir = g_root + u"/mira"_s, bin = g_root + u"/data/Trash/files/"_s;
+        const Qt::KeyboardModifiers keys = Qt::KeyboardModifiers::fromInt(mods);
+        // the private session of run-trashlive.sh has a Recycle Bin of its own: the real thing. Elsewhere the operation is caught at the last step.
+        const bool real = qEnvironmentVariableIsSet("TRASHLIVE_HOME");
+        if(real) { QVERIFY(qEnvironmentVariable("XDG_DATA_HOME").startsWith(g_root)); QDir(g_root + u"/data/Trash"_s).removeRecursively(); }
+        else {
+            ExplorerFilePrompts::setCanTrashHook([](const Fm::FilePath&) { return true; });
+            ExplorerFilePrompts::setOperationHook([&](ExplorerFilePrompts::Kind kind, const Fm::FilePathList& paths) {
+                Q_UNUSED(kind);   // (no trash:/// on this bus: the application deletes, with the question switched off below)
+                for(const auto& f : paths) { const QString from = QString::fromUtf8(f.localPath().get()); QVERIFY(from.startsWith(dir)); QDir().mkpath(bin); QVERIFY(QFile::rename(from, bin + QFileInfo(from).fileName())); }
+            });
+        }
+        const bool asks = settings().confirmDelete();
+        if(!real) settings().setConfirmDelete(false);
+        const auto unhook = qScopeGuard([&, asks] { settings().setConfirmDelete(asks); ExplorerFilePrompts::setCanTrashHook({}); ExplorerFilePrompts::setOperationHook({}); if(!real) QDir(g_root + u"/data/Trash"_s).removeRecursively(); });
+        for(const char* n : {"a", "b", "c", "d", "e"}) put(dir + u'/' + QString::fromLatin1(n) + u".txt"_s, n);
+        shown_.clear();
+        QVERIFY(openFolder(dir));
+        view()->setViewMode(Fm::FolderView::ViewMode(mode));
+        settings().setClassicContextMenu(true);
+        QTRY_COMPARE(view()->model()->rowCount(), 5);
+        QTest::qWait(50);
+        const auto left = [&] { QStringList l = QDir(dir).entryList(QDir::Files); return l.join(u' '); };
+        // another item is selected: the menu is the one of the item under the pointer
+        selectOnly({u"d.txt"_s});
+        Seen seen = rightButton(view()->childView()->viewport(), pointOn(u"b.txt"_s), keys, u"Excluir"_s);
+        QVERIFY2(seen.menu, "no menu"); QVERIFY2(seen.row, "no row Excluir: the menu of the empty area?");
+        QTRY_VERIFY2(left() != u"a.txt b.txt c.txt d.txt e.txt"_s, "nothing was deleted");
+        QCOMPARE(left(), u"a.txt c.txt d.txt e.txt"_s);
+        QVERIFY(QFile::exists(bin + u"b.txt"_s));
+        QTRY_COMPARE(view()->model()->rowCount(), 4);
+        // nothing is selected
+        selectOnly({});
+        seen = rightButton(view()->childView()->viewport(), pointOn(u"a.txt"_s), keys, u"Excluir"_s);
+        QVERIFY2(seen.row, "no row Excluir: the menu of the empty area");
+        QTRY_COMPARE(left(), u"c.txt d.txt e.txt"_s);
+        QTRY_COMPARE(view()->model()->rowCount(), 3);
+        // the item belongs to the selection: the whole selection stays
+        selectOnly({u"c.txt"_s, u"e.txt"_s});
+        seen = rightButton(view()->childView()->viewport(), pointOn(u"c.txt"_s), keys);
+        QCOMPARE(seen.files, (QStringList{u"c.txt"_s, u"e.txt"_s}));
+        QCOMPARE(selectedNames(), (QStringList{u"c.txt"_s, u"e.txt"_s}));
+        // the empty area drops the selection and has its own menu
+        const QPoint empty(view()->childView()->viewport()->width() - 4, view()->childView()->viewport()->height() - 4);
+        seen = rightButton(view()->childView()->viewport(), empty, keys, u"Excluir"_s);
+        QVERIFY(seen.menu && !seen.row && seen.files.isEmpty());
+        shown_.clear();
+    }
+    void everyOtherPlaceActsOnTheItemUnderThePointer_data() { modifierRows(); }
+    void everyOtherPlaceActsOnTheItemUnderThePointer() {
+        QFETCH(int, mods);
+        const Qt::KeyboardModifiers keys = Qt::KeyboardModifiers::fromInt(mods);
+        settings().setClassicContextMenu(true);
+        const auto copied = [] { return QApplication::clipboard()->text(); };
+        const auto quoted = [](const QString& p) { return QString(u'"' + p + u'"'); };
+        const QString copy = u"Copiar como caminho"_s;
+        {   // results of a search
+            QVERIFY(openFolder(fx()));
+            auto* box = w_->findChild<QLineEdit*>(u"explorerSearch"_s);
+            box->setFocus(); box->setText(u"achar"_s); Q_EMIT box->textEdited(box->text());
+            QTRY_VERIFY_WITH_TIMEOUT(w_->currentPage()->searchActive() && w_->currentPage()->searchSession()->finished() && view()->model()->rowCount() >= 3, 10000);
+            for(const QStringList& before : {QStringList{u"achar.jpg"_s}, QStringList()}) {
+                selectOnly(before); QApplication::clipboard()->clear();
+                const Seen seen = rightButton(view()->childView()->viewport(), pointOn(u"achar.txt"_s), keys, copy);
+                QVERIFY2(seen.row, "search: no menu of the item");
+                QCOMPARE(copied(), quoted(fx(u"achar.txt"_s)));
+            }
+            shown_.clear();
+        }
+        {   // Home: a recent file and a tile
+            QVERIFY(openAt(u"home:///"_s));
+            auto* page = w_->findChild<ExplorerHomePage*>();
+            page->setPill(ExplorerHomePage::Pill::Recent);
+            QTRY_COMPARE(page->rowCount(), 3);
+            for(const bool other : {true, false}) {
+                page->clearSelection();
+                if(other) QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::NoModifier, page->rowPlateRect(0).center());
+                QApplication::clipboard()->clear();
+                QVERIFY2(rightButton(page->viewport(), page->rowPlateRect(2).center(), keys, copy).row, "Home: no menu of the file");
+                QCOMPARE(copied(), quoted(fx(u"pacote.zip"_s)));
+                page->clearSelection();
+                if(other) QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::NoModifier, page->tilePlateRect(0).center());
+                QApplication::clipboard()->clear();
+                QVERIFY2(rightButton(page->viewport(), page->tilePlateRect(1).center(), keys, copy).row, "Home: no menu of the tile");
+                QCOMPARE(copied(), quoted(fx(u"Pasta"_s)));
+            }
+        }
+        {   // This PC
+            QVERIFY(openAt(u"computer:///"_s));
+            auto* page = w_->findChild<ExplorerComputerPage*>();
+            QTRY_VERIFY(page && page->tileRect(u"net"_s).isValid());
+            for(const bool other : {true, false}) {
+                page->clearSelection();
+                if(other) QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::NoModifier, page->tileRect(u"sys"_s).center());
+                QApplication::clipboard()->clear();
+                QVERIFY2(rightButton(page->viewport(), page->tileRect(u"net"_s).center(), keys, u"Copiar"_s).row, "This PC: no menu of the drive");
+                QTRY_VERIFY(!clipUrls().isEmpty());
+                QCOMPARE(clipUrls(), QList<QUrl>{QUrl::fromLocalFile(g_root + u"/rede"_s)});
+                QCOMPARE(page->selectedIds(), QStringList{u"net"_s});
+            }
+        }
+        {   // the navigation pane: the row under the pointer; the folder on screen stays
+            QVERIFY(openFolder(fx()));
+            QTreeView* tree = nullptr;
+            for(auto* t : w_->findChildren<QTreeView*>()) if(t->isVisible() && t != view()->childView()) tree = t;
+            QVERIFY(tree);
+            QModelIndex down;
+            for(int i = 0; i < tree->model()->rowCount(); ++i) if(tree->model()->index(i, 0).data().toString() == u"Downloads"_s) down = tree->model()->index(i, 0);
+            QVERIFY(down.isValid());
+            QApplication::clipboard()->clear();
+            QVERIFY2(rightButton(tree->viewport(), QPoint(60, tree->visualRect(down).bottom() - 12), keys, copy).row, "pane: no menu of the row");
+            QCOMPARE(copied(), quoted(g_root + u"/Downloads"_s));
+            QCOMPARE(QString::fromUtf8(w_->currentPage()->path().localPath().get()), fx());
+        }
+    }
+
+    void programsKeepOpenWithAfterOpen() {
+        put(fx(u"janela.exe"_s), "MZ", true);
+        put(fx(u"App.AppImage"_s), QByteArray("\x7f" "ELF\x02\x01\x01\0AI\x02\0\0\0\0\0\x02\0\x3e\0", 20), true);
+        const auto clean = qScopeGuard([] { QFile::remove(fx(u"janela.exe"_s)); QFile::remove(fx(u"App.AppImage"_s)); });
+        shown_.clear();
+        QVERIFY(openFolder(fx()));
+        for(const QString& name : {u"programa"_s, u"janela.exe"_s, u"App.AppImage"_s}) for(const char* menu : {"modern", "classic", "shift"}) {
+            settings().setClassicContextMenu(qstrcmp(menu, "classic") == 0);
+            QStringList labels;
+            for(const QJsonValue& r : rightClick({name}, qstrcmp(menu, "shift") == 0)[u"rows"_s].toArray()) labels << r.toObject()[u"label"_s].toString();
+            QVERIFY2(labels.value(0) == u"Abrir"_s && labels.value(1) == u"Abrir com"_s, qPrintable(name + u' ' + QString::fromLatin1(menu) + u": "_s + labels.join(u" ; "_s)));
+        }
+        shown_.clear();
+    }
+
+    // ---- a command of the user stays where it was put ------------------------------------------------------------------------------------------------
+    void ownCommandStaysBesideTheRowItFollows() {
+        namespace EMC = PCManFM::ExplorerMenuConfig;
+        const auto back = qScopeGuard([] { QFile::remove(ExplorerMenuStore::filePath()); ExplorerMenuStore::invalidate(); });
+        const auto put = [](const QString& after) {
+            EMC::Config c = EMC::defaultConfig();
+            EMC::Entry e; e.id = u"custom.mine"_s; e.kind = EMC::Kind::Custom; e.label = u"Meu comando"_s; e.command.program = g_root + u"/bin/viewer"_s;
+            int at = -1;
+            for(int i = 0; i < c.item.size(); ++i) if(c.item.at(i).id == after) at = i + 1;
+            c.item.insert(at, e);
+            return at > 0 && ExplorerMenuStore::setCurrent(c);
+        };
+        QVERIFY(openFolder(fx()));
+        QStringList wrong;
+        const auto check = [&](const QString& after, const std::function<QString(const QStringList&)>& problem) {
+            for(const auto& [kind, names] : kinds()) for(const char* menu : {"modern", "classic", "shift"}) {
+                settings().setClassicContextMenu(qstrcmp(menu, "classic") == 0);
+                QStringList labels;
+                for(const QJsonValue& r : rightClick(names, qstrcmp(menu, "shift") == 0)[u"rows"_s].toArray()) {
+                    if(r.toObject()[u"sep_before"_s].toBool()) labels << u"|"_s;
+                    labels << r.toObject()[u"label"_s].toString();
+                }
+                if(const QString why = problem(labels); !why.isEmpty()) wrong << u"%1 / %2, after %3: %4\n      %5"_s.arg(kind, QString::fromLatin1(menu), after, why, labels.join(u" ; "_s));
+            }
+        };
+        QVERIFY(put(u"open"_s));
+        check(u"open"_s, [](const QStringList& l) { return l.indexOf(u"Meu comando"_s) == 1 ? QString() : u"not right after the first row"_s; });
+        QVERIFY(put(u"openWith"_s));
+        check(u"openWith"_s, [](const QStringList& l) {
+            const int mine = int(l.indexOf(u"Meu comando"_s)), turn = int(l.indexOf(u"Girar para a esquerda"_s));
+            if(mine < 0) return u"missing"_s;
+            if(turn >= 0 && turn < mine && l.mid(turn, mine - turn).indexOf(u"|"_s) < 0 && l.indexOf(u"Abrir com"_s) > turn) return u"in the Rotate group"_s;
+            if(const int with = int(l.indexOf(u"Abrir com"_s)); with >= 0 && mine != with + 1) return u"not after Open with"_s;
+            return QString();
+        });
+        QVERIFY2(wrong.isEmpty(), qPrintable(wrong.join(u'\n')));
+    }
+
+    // ---- "Open file location" ----------------------------------------------------------------------------------------------------------------------
+private:
+    QString shownFolder() const { const auto p = w_->currentPage()->path(); return p && p.isNative() ? QString::fromUtf8(p.localPath().get()) : QString(); }
+    bool shows(const QString& dir, const QString& name, int ms = 5000) {
+        return QTest::qWaitFor([&] { return shownFolder() == dir && !w_->currentPage()->searchActive() && selectedNames() == QStringList{name}; }, ms);
+    }
+private Q_SLOTS:
+    void fileLocationFollowsTheRealPlaceOfTheLink() {
+        put(g_root + u"/real/alvo.txt"_s); put(g_root + u"/real/dentro/irmao.txt"_s); put(g_root + u"/X/outro.txt"_s);
+        QFile::link(u"../real/dentro"_s, g_root + u"/X/atalhodir"_s);
+        QFile::link(u"../alvo.txt"_s, g_root + u"/real/dentro/lnk"_s); QFile::link(u"irmao.txt"_s, g_root + u"/real/dentro/lnk-irmao"_s);
+        const QString seenFrom = g_root + u"/X/atalhodir"_s;
+        shown_.clear();
+        QVERIFY(openFolder(seenFrom));
+        QCOMPARE(choose({u"lnk"_s}, u"Abrir local do arquivo"_s), QString());
+        QVERIFY2(shows(g_root + u"/real"_s, u"alvo.txt"_s), qPrintable(u"shows "_s + shownFolder() + u" with "_s + selectedNames().join(u' ')));
+        // the target is beside the link: the folder stays the one on screen (reached through a link itself), the target is selected
+        shown_.clear();
+        QVERIFY(openFolder(seenFrom));
+        QCOMPARE(choose({u"lnk-irmao"_s}, u"Abrir local do arquivo"_s), QString());
+        QVERIFY2(shows(seenFrom, u"irmao.txt"_s), qPrintable(u"shows "_s + shownFolder() + u" with "_s + selectedNames().join(u' ')));
+        shown_.clear();
+    }
+    void fileLocationNeverWaitsForADiskThatDoesNotAnswer() {
+        put(g_root + u"/longe/alvo.txt"_s);
+        QFile::remove(fx(u"para-longe"_s)); QFile::link(g_root + u"/longe/alvo.txt"_s, fx(u"para-longe"_s));
+        const auto restore = qScopeGuard([&] { explorerSetProbeDelayForTests(0); QFile::remove(fx(u"para-longe"_s)); shown_.clear(); });
+        shown_.clear();
+        QVERIFY(openFolder(fx()));
+        explorerSetProbeDelayForTests(900);
+        QElapsedTimer beat; qint64 worst = 0; QTimer heart;
+        connect(&heart, &QTimer::timeout, this, [&] { worst = qMax(worst, beat.restart()); });
+        QCOMPARE(choose({u"para-longe"_s}, u"Abrir local do arquivo"_s), QString());
+        beat.start(); heart.start(10);
+        QTest::qWait(300);
+        QCOMPARE(shownFolder(), fx());   // still looking
+        QVERIFY(shows(g_root + u"/longe"_s, u"alvo.txt"_s));
+        QVERIFY2(worst < 600, qPrintable(u"the window stood still for %1 ms"_s.arg(worst)));
+        // the user went somewhere else meanwhile: the late answer does not take the window away
+        shown_.clear();
+        QVERIFY(openFolder(fx()));
+        QCOMPARE(choose({u"para-longe"_s}, u"Abrir local do arquivo"_s), QString());
+        w_->chdir(Fm::FilePath::fromLocalPath((g_root + u"/Documents"_s).toUtf8().constData()));
+        QTest::qWait(1500);
+        QCOMPARE(shownFolder(), g_root + u"/Documents"_s);
+    }
+    void fileLocationInTheFolderOnScreenSelectsTheTarget() {
+        shown_.clear();
+        QVERIFY(openFolder(fx()));
+        QCOMPARE(choose({u"atalho-arquivo"_s}, u"Abrir local do arquivo"_s), QString());
+        QVERIFY2(shows(fx(), u"texto.txt"_s), qPrintable(selectedNames().join(u' ')));
+        // a result of the search that is in the searched folder itself
+        auto* box = w_->findChild<QLineEdit*>(u"explorerSearch"_s);
+        box->setFocus(); box->setText(u"achar"_s); Q_EMIT box->textEdited(box->text());
+        QTRY_VERIFY_WITH_TIMEOUT(w_->currentPage()->searchActive() && w_->currentPage()->searchSession()->finished() && view()->model()->rowCount() >= 3, 10000);
+        QCOMPARE(choose({u"achar.txt"_s}, u"Abrir local do arquivo"_s), QString());
+        QVERIFY2(shows(fx(), u"achar.txt"_s), qPrintable(selectedNames().join(u' ')));
+        shown_.clear();
+    }
+
+    // ---- fonts, Home, search ---------------------------------------------------------------------------------------------------------------------------
+    static QMessageBox* visibleBox() { for(QWidget* t : QApplication::topLevelWidgets()) if(auto* b = qobject_cast<QMessageBox*>(t); b && b->isVisible()) return b; return nullptr; }
+    void installingALinkToAFontInstallsTheFont() {
+        const QString fonts = g_root + u"/data/fonts/"_s;
+        put(g_root + u"/tipos/Real.ttf"_s, QByteArray("\0\1\0\0real", 8));
+        QFile::remove(fx(u"ligada.ttf"_s)); QFile::remove(fonts + u"Real.ttf"_s); QFile::link(u"../tipos/Real.ttf"_s, fx(u"ligada.ttf"_s));
+        const auto clean = qScopeGuard([&] { QFile::remove(fx(u"ligada.ttf"_s)); QFile::remove(fonts + u"Real.ttf"_s); shown_.clear(); });
+        shown_.clear();
+        QVERIFY(openFolder(fx()));
+        QCOMPARE(choose({u"ligada.ttf"_s}, u"Instalar"_s), QString());
+        QTRY_VERIFY_WITH_TIMEOUT(!QDir(fonts).entryList({u"Real.ttf"_s, u"ligada.ttf"_s}, QDir::Files | QDir::System).isEmpty(), 8000);
+        QVERIFY2(!QFileInfo(fonts + u"ligada.ttf"_s).isSymLink(), "a link that leads nowhere was installed");
+        const QFileInfo real(fonts + u"Real.ttf"_s);
+        QTRY_VERIFY(real.isFile() && !real.isSymLink() && QFileInfo(fonts + u"Real.ttf"_s).size() == 8);
+        // the file behind the link went away between the menu and the click: it says so and writes nothing
+        QVERIFY(QFile::remove(g_root + u"/tipos/Real.ttf"_s)); QFile::remove(fonts + u"Real.ttf"_s);
+        const QStringList before = QDir(fonts).entryList(QDir::Files | QDir::System);
+        ExplorerFileActions::installFont(w_.get(), Fm::FilePath::fromLocalPath(fx(u"ligada.ttf"_s).toUtf8().constData()));
+        QTRY_VERIFY(visibleBox());
+        QVERIFY2(visibleBox()->text().contains(u"ligada.ttf"_s), qPrintable(visibleBox()->text()));
+        QTest::mouseClick(visibleBox()->button(QMessageBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!visibleBox());
+        QCOMPARE(QDir(fonts).entryList(QDir::Files | QDir::System), before);
+    }
+    void openWithOfHomeOpensTheChooser() {
+        g_recents = QStringList{u"programa"_s, u"dados.xyzq"_s};
+        const auto back = qScopeGuard([&] { g_recents.clear(); shown_.clear(); });
+        shown_.clear();
+        QVERIFY(openAt(u"home:///"_s));
+        auto* page = w_->findChild<ExplorerHomePage*>();
+        QTRY_COMPARE(page->rowCount(), 2);
+        for(const bool classic : {true, false}) for(int row = 0; row < 2; ++row) {
+            settings().setClassicContextMenu(classic);
+            QString dialog;
+            QTimer poll;
+            connect(&poll, &QTimer::timeout, this, [&] { for(QWidget* d : QApplication::topLevelWidgets()) if(auto* box = qobject_cast<QDialog*>(d); box && box->isVisible() && dialog.isEmpty()) { dialog = box->objectName() + u'/' + box->windowTitle(); box->close(); } });
+            poll.start(30);
+            QVERIFY(rightButton(page->viewport(), page->rowPlateRect(row).center(), Qt::NoModifier, u"Abrir com"_s).row);
+            QTRY_VERIFY_WITH_TIMEOUT(!dialog.isEmpty(), 5000);
+            QVERIFY2(dialog.startsWith(u"explorerAppChooser"_s), qPrintable(u"the row opened "_s + dialog));
+        }
+    }
+    void openingTwoTilesOfHomeOpensBoth() {
+        shown_.clear();
+        QVERIFY(openAt(u"home:///"_s));
+        auto* page = w_->findChild<ExplorerHomePage*>();
+        page->clearSelection();
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::NoModifier, page->tilePlateRect(0).center());
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::ControlModifier, page->tilePlateRect(2).center());
+        settings().setClassicContextMenu(true);
+        QVERIFY(rightButton(page->viewport(), page->tilePlateRect(2).center(), Qt::NoModifier, u"Abrir"_s).row);
+        const auto tabs = [&] { QStringList l; for(auto* t : w_->findChildren<TabPage*>()) l << QString::fromUtf8(t->path().toString().get()); l.sort(); return l; };
+        QTRY_COMPARE(tabs(), (QStringList{g_root + u"/Documents"_s, g_root + u"/Downloads"_s}));
+        shown_.clear();
+    }
+    void copyKeyOfHomeCopiesTheSelection() {
+        QVERIFY(openAt(u"home:///"_s));
+        auto* page = w_->findChild<ExplorerHomePage*>();
+        page->setPill(ExplorerHomePage::Pill::Recent);
+        QTRY_COMPARE(page->rowCount(), 3);
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::NoModifier, page->rowPlateRect(0).center());
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::ControlModifier, page->rowPlateRect(1).center());
+        QApplication::clipboard()->clear();
+        w_->activateWindow(); page->setFocus();
+        QTest::keyClick(w_->windowHandle(), Qt::Key_C, Qt::ControlModifier);   // through the window's shortcuts, as a real key
+        QTRY_VERIFY(!clipUrls().isEmpty());
+        QList<QUrl> urls = clipUrls();
+        std::sort(urls.begin(), urls.end());
+        QCOMPARE(urls, (QList<QUrl>{QUrl::fromLocalFile(fx(u"foto.jpg"_s)), QUrl::fromLocalFile(fx(u"texto.txt"_s))}));
+        page->clearSelection();   // nothing selected: the clipboard keeps what it had
+        QTest::keyClick(w_->windowHandle(), Qt::Key_C, Qt::ControlModifier);
+        QTest::qWait(50);
+        QCOMPARE(clipUrls().size(), 2);
+    }
+    void hiddenItemsShowInTheResultsAtOnce() {
+        put(fx(u".achar-oculto.txt"_s)); put(fx(u".escondida/achar-dentro.txt"_s));
+        const auto clean = qScopeGuard([&] { QFile::remove(fx(u".achar-oculto.txt"_s)); QDir(fx(u".escondida"_s)).removeRecursively(); shown_.clear(); });
+        shown_.clear();
+        QVERIFY(openFolder(fx()));
+        auto* box = w_->findChild<QLineEdit*>(u"explorerSearch"_s);
+        box->setFocus(); box->setText(u"achar"_s); Q_EMIT box->textEdited(box->text());
+        auto* page = w_->currentPage();
+        QTRY_VERIFY_WITH_TIMEOUT(page->searchActive() && page->searchSession()->finished() && view()->model()->rowCount() == 3, 10000);
+        const auto names = [&] { QStringList l; for(int i = 0; i < view()->model()->rowCount(); ++i) l << view()->model()->index(i, 0).data().toString(); return l; };
+        auto* list = view()->childView();
+        const auto toggle = [&] { return rightButton(list->viewport(), QPoint(list->viewport()->width() - 4, list->viewport()->height() - 4), Qt::ShiftModifier, u"Mostrar arquivos ocultos"_s).row; };
+        QVERIFY(toggle());
+        QTRY_VERIFY2_WITH_TIMEOUT(names().contains(u".achar-oculto.txt"_s) && names().contains(u"achar-dentro.txt"_s), qPrintable(names().join(u' ')), 5000);
+        QTRY_VERIFY(page->searchSession()->finished());
+        QCOMPARE(names().size(), 5);
+        QTRY_COMPARE(page->statusText(), u"5 itens"_s);
+        QVERIFY(toggle());
+        QTRY_VERIFY2_WITH_TIMEOUT(!names().contains(u".achar-oculto.txt"_s), qPrintable(names().join(u' ')), 5000);
+        QTRY_COMPARE(page->statusText(), explorerStatusTotalText(view()->model()->rowCount()));
+        QVERIFY(page->searchActive());
     }
 
     void clickCost_data() { QTest::addColumn<QStringList>("names"); QTest::newRow("txt") << QStringList{u"texto.txt"_s}; QTest::newRow("jpg") << QStringList{u"foto.jpg"_s}; QTest::newRow("folder") << QStringList{u"Pasta"_s}; QTest::newRow("background") << QStringList(); }

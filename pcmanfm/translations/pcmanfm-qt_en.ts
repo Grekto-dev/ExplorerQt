@@ -10975,5 +10975,13 @@ Do you want to replace it?</translation>
         <source>Não foi possível criar a pasta %1.</source>
         <translation>Couldn't create the folder %1.</translation>
     </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Couldn't install %1: the font file was not found or can't be read.</translation>
+    </message>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 is already installed.</translation>
+    </message>
 </context>
 </TS>

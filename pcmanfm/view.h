@@ -84,7 +84,14 @@ protected:
 private Q_SLOTS:
     void updateEmptyLabel();
 
+public:
+    // More than 20 items are opened at once only after a question (the folders and the Home page ask the same one). True = go on.
+    static bool confirmOpenMany(QWidget* window, qsizetype count);
+
 private:
+    void selectForMenu(const QPoint& pos);
+    void syncSearchHidden();
+    QMetaObject::Connection hiddenConnection_;
     ExplorerContextMenu::ModernListHooks modernListHooks(const Fm::FileInfoList& files);
     std::shared_ptr<Fm::Folder> safeFolder() const;
     void healUniformRows();

@@ -1480,10 +1480,12 @@
    "category": "action",
    "context": "actions",
    "aliases": [],
-   "file": "",
-   "colored": false,
+   "file": "unpin.svg",
+   "colored": true,
    "sizes": [],
-   "fluent_fallback": false
+   "fluent_fallback": false,
+   "fill_light": "#555555",
+   "fill_dark": "#E0DFDF"
   },
   {
    "name": "search-clear",
