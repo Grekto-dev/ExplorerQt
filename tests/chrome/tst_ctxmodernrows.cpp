@@ -200,13 +200,13 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(transformation() == QImageIOHandler::TransformationRotate90, 8000);
         QCOMPARE(rightClick({u"foto.jpg"_s}, {{u"Girar para a esquerda"_s}}), QString());
         QTRY_VERIFY_WITH_TIMEOUT(transformation() == QImageIOHandler::TransformationNone, 8000);
-        // Definir como fundo de tela: the desktop tool (a fake gsettings) is asked for exactly this picture
+        // Definir como fundo da área de trabalho: the desktop tool (a fake gsettings) is asked for exactly this picture
         W::seams().environmentSet = true; W::seams().environment = {u"X-Cinnamon"_s, QString()};
         W::seams().schemasSet = true; W::seams().schemas = {{u"org.cinnamon.desktop.background"_s, {u"picture-uri"_s, u"picture-options"_s}}};
         W::seams().programDirectory = g_root + u"/wallbin"_s;
         QFile::remove(g_root + u"/wallbin/calls.log"_s);
         const auto restore = qScopeGuard([] { W::resetSeams(); });
-        QCOMPARE(rightClick({u"foto.jpg"_s}, {{u"Definir como fundo de tela"_s}}), QString());
+        QCOMPARE(rightClick({u"foto.jpg"_s}, {{u"Definir como fundo da área de trabalho"_s}}), QString());
         QTRY_VERIFY_WITH_TIMEOUT(read(g_root + u"/wallbin/calls.log"_s).contains(u"picture-uri"_s) && read(g_root + u"/wallbin/calls.log"_s).contains(u"foto.jpg"_s), 8000);
     }
 

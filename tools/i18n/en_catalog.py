@@ -2223,3 +2223,20 @@ add('PCManFM::ExplorerLibrariesPage', [
 ])
 # A library on a mount that does not answer
 add('PCManFM::ExplorerBounded', [('Não foi possível acessar “%1”: o local não respondeu.', 'Could not open “%1”: the location did not respond.')])
+# Context menus by place and kind of item
+add('QObject', [
+    ('Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?', "A shortcut can't be created here. Do you want the shortcut to be placed on the desktop instead?"),
+    ('Confiar neste executável', 'Trust this executable'),
+    ('Confiar nos executáveis selecionados', 'Trust selected executables'),
+    ('Remover dos &Favoritos', 'Remove from &Favorites'),
+    ('Adicionar aos &Favoritos', 'Add to &Favorites'),
+    ('Definir como fundo da área de trabalho', 'Set as desktop background'),
+    ('&Montar', '&Mount'),
+    ('&Instalar', '&Install'),
+])
+add('PCManFM::View', [('Abrir &local de pasta', 'Open folder &location')])
+add('PCManFM::ExplorerHomePage', [('Abrir no &Terminal', 'Open in &Terminal')])
+add('PCManFM::ExplorerFileActions', [
+    ('Não foi possível montar %1.', "Couldn't mount %1."),
+    ('Não foi possível criar a pasta %1.', "Couldn't create the folder %1."),
+])

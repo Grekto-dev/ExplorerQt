@@ -20,8 +20,11 @@
 #include <QtTest>
 #include <QAction>
 #include <QMenu>
+#include <QRegularExpression>
 #include <QLineEdit>
 #include <QScrollBar>
+#include <QClipboard>
+#include <QMimeData>
 #include <QToolButton>
 #include <QTabBar>
 #include <QTemporaryDir>
@@ -427,9 +430,15 @@ private Q_SLOTS:
         QVERIFY(t.contains(QStringLiteral("Desafixar do Acesso rápido")));    // pinned tile
         QVERIFY(!t.contains(QStringLiteral("Remover do Acesso rápido")));      // that one is for the frequent ones
         QVERIFY(t.contains(QStringLiteral("Copiar como caminho")));
-        QVERIFY(t.contains(QStringLiteral("Copiar")));
+        for(const char* gone : {"Recortar", "Excluir", "Renomear"}) QVERIFY2(!t.contains(QString::fromUtf8(gone)), gone);   // measured: a tile is a reference
         QScopedPointer<QMenu> m(page->buildContextMenu(key));
-        QVERIFY(m->actions().first()->font().bold());                          // the default action is bold
+        m->popup(QPoint(20, 20)); QCoreApplication::processEvents();           // the icon row joins the menu when it is shown
+        QVERIFY(m->findChild<QToolButton*>(QStringLiteral("menuCopy")));       // Windows 11 look: Copy is in the icon row, alone for a folder
+        QCOMPARE(m->findChildren<QToolButton*>(QRegularExpression(QStringLiteral("^menu"))).size(), 1);
+        QScopedPointer<QMenu> classic(page->buildContextMenu(key, true, false));
+        QVERIFY(classic->actions().first()->font().bold());                    // the default action is bold in the classic menu only
+        QVERIFY(!m->actions().first()->font().bold());
+        { QStringList c; for(QAction* a : classic->actions()) c << a->text().remove(QLatin1Char('&')); QVERIFY(c.contains(QStringLiteral("Copiar")) && c.contains(QStringLiteral("Criar atalho"))); }
         for(QAction* a : m->actions()) if(a->objectName() == QLatin1String("explorerHomeUnpin")) a->trigger();
         QVERIFY(store->isKnownUnpinned(page->tileUris().at(1)));               // Downloads leaves the page's tiles (the source honours it)
         // a known folder visited often comes back as a frequent tile: its menu pins it again
@@ -443,7 +452,7 @@ private Q_SLOTS:
         QVERIFY(!store->isKnownUnpinned(f.uri));
     }
     void theBackgroundMenuHasExibirAtualizarAndAGreyColar() {   // frame 46
-        QScopedPointer<QMenu> m(page->buildContextMenu(QString()));
+        QScopedPointer<QMenu> m(page->buildContextMenu(QString(), true, false));   // (the Windows 11 one: tst_menumatrix)
         QStringList t;
         for(QAction* a : m->actions()) t << (a->isSeparator() ? QStringLiteral("-") : a->text().remove(QLatin1Char('&')));
         QCOMPARE(t, (QStringList{QStringLiteral("Exibir"), QStringLiteral("Classificar por"), QStringLiteral("Agrupar por"), QStringLiteral("Atualizar"), QStringLiteral("-"), QStringLiteral("Colar")}));
@@ -502,6 +511,42 @@ private Q_SLOTS:
         { QScopedPointer<QMenu> m(page->buildContextMenu(key)); for(QAction* a : m->actions()) if(a->objectName() == QLatin1String("explorerHomeRemove")) a->trigger(); }
         QVERIFY(store->isRecentHidden(page->rowUris().at(0), QDateTime()));   // "Remover da lista": the file itself is not touched
         store->removeFavorite(page->rowUris().at(0));
+    }
+    // Open / Copy / Terminal rows of the file menu work on the page's items: Open goes through the page (once: libfm's own handler is out), in both looks
+    void theRowsOfTheMenuDoTheirWorkOnce() {
+        const QString uri = page->rowUris().at(0);
+        for(const bool classic : {false, true}) {
+            QScopedPointer<QMenu> m(page->buildContextMenu(ExplorerHomePage::rowKey(uri), classic, false));
+            QSignalSpy open(page, &ExplorerHomePage::openFileRequested), where(page, &ExplorerHomePage::openLocationRequested);
+            const auto act = [&](const char* name) { for(QAction* a : m->actions()) if(a->objectName() == QLatin1String(name)) { a->trigger(); return true; } return false; };
+            QVERIFY(act("explorerHomeOpen"));
+            QCOMPARE(open.count(), 1);
+            QCOMPARE(open.at(0).at(0).toString(), uri);
+            QVERIFY(act("explorerHomeOpenLocation"));
+            QCOMPARE(where.count(), 1);
+            QApplication::clipboard()->clear();
+            if(classic) QVERIFY(act("explorerHomeCopy"));
+            else { m->popup(QPoint(20, 20)); QCoreApplication::processEvents(); m->findChild<QToolButton*>(QStringLiteral("menuCopy"))->click(); QCoreApplication::processEvents(); }
+            QVERIFY(QApplication::clipboard()->mimeData()->hasUrls());
+            QCOMPARE(QApplication::clipboard()->mimeData()->urls(), QList<QUrl>{QUrl(uri)});
+        }
+        // two files: Open opens both, Remove from list takes both off, there is no single location
+        const QStringList two = page->rowUris().mid(0, 2);
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::NoModifier, page->rowPlateRect(0).center());
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, Qt::ControlModifier, page->rowPlateRect(1).center());
+        QCOMPARE(page->selectedCount(), 2);
+        QScopedPointer<QMenu> m(page->buildContextMenu(ExplorerHomePage::rowKey(two.at(1)), true, false));
+        QSignalSpy open(page, &ExplorerHomePage::openFileRequested);
+        QAction* remove = nullptr;
+        for(QAction* a : m->actions()) {
+            if(a->objectName() == QLatin1String("explorerHomeOpen")) a->trigger();
+            if(a->objectName() == QLatin1String("explorerHomeRemove")) remove = a;
+            QVERIFY(a->objectName() != QLatin1String("explorerHomeOpenLocation"));
+        }
+        QCOMPARE(open.count(), 2);
+        QVERIFY(remove);
+        remove->trigger();
+        for(const QString& u : two) QVERIFY(store->isRecentHidden(u, QDateTime()));
     }
     void rightClickOpensTheMenuOfTheItemUnderThePointer() {
         QStringList seen;

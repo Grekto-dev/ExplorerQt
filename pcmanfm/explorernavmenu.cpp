@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
+#include "exploreranimation.h"
+#include "explorerchrome.h"
+#include <QHash>
+#include <QPointer>
 #include "explorernavmenu.h"
 #include "explorercleanicon.h"
 #include "explorercontextmenu.h"
@@ -323,6 +327,47 @@ QList<Entry> entries(const Context& ctx) {
     return normalised(out);
 }
 
+QList<Entry> modernEntries(const Context& ctx) {
+    if(ctx.kind == Kind::Background) return entries(ctx);
+    QList<Cmd> rows;
+    if(ctx.hasChildren && ctx.kind != Kind::Home) rows << C::Expand << C::Sep;   // measured: not there (instead of grey) when there is nothing to expand
+    if(ctx.unmounted) rows << C::Mount;                                          // not a Windows row, see entries()
+    rows << C::NewTab << C::NewWindow;
+    switch(ctx.kind) {
+    case Kind::Home: rows << C::PinCurrent; break;
+    case Kind::Computer: rows << C::AddNetworkPlace << C::Properties; break;
+    case Kind::LocalDrive: rows << C::Format << C::Eject << C::Pin << C::New << C::Properties; break;
+    case Kind::OpticalDrive: rows << C::Eject << C::Pin << C::Properties; break;
+    case Kind::NetworkDrive: rows << C::Disconnect << C::Pin << C::New << C::Properties; break;
+    case Kind::Trash: rows << C::EmptyTrash; break;
+    case Kind::PinnedFolder: case Kind::FrequentFolder: case Kind::TreeFolder: case Kind::UserFolder:
+        rows << C::Pin << C::CopyPath << C::New << C::Properties << C::Sep << C::Terminal; break;
+    default: break;
+    }
+    QList<Entry> out;
+    for(Cmd cmd : std::as_const(rows)) {
+        if(cmd == C::Sep) { out << Entry(); continue; }
+        if(omissionReason(cmd, ctx) || (cmd == C::Eject && !ctx.canEject)) continue;
+        Entry e = entryFor(cmd, ctx);
+        e.bold = false;   // the Windows 11 list has no bold row
+        out << e;
+    }
+    QList<QString*> texts;
+    for(Entry& e : out) if(!e.isSeparator()) texts << &e.text;
+    uniqueAccessKeys(texts);
+    return normalised(out);
+}
+
+QList<Cmd> modernIconRow(const Context& ctx) {
+    QList<Cmd> out;
+    if(ctx.kind == Kind::Background) return out;
+    for(Cmd cmd : {C::Cut, C::Copy, C::Rename, C::Delete}) {
+        const QList<Cmd> classic = windowsRows(ctx);   // what the node has at all; the icon row never offers more
+        if(classic.contains(cmd) && !omissionReason(cmd, ctx) && entryFor(cmd, ctx).enabled) out << cmd;
+    }
+    return out;
+}
+
 void uniqueAccessKeys(QMenu* menu) {
     if(!menu) return;
     QList<QAction*> acts; QStringList texts;
@@ -345,10 +390,45 @@ QList<Omitted> omitted(const Context& ctx) {
     return out;
 }
 
-QMenu* buildMenu(const Context& ctx, const Hooks& hooks, QWidget* parent) {
+// The Windows 11 look of a menu that has its rows: icons, the icon row, "Mostrar mais opções" (the classic menu of the same node, at the same point).
+static void dressModern(QMenu* menu, const Context& ctx, const Hooks& hooks, QWidget* parent) {
+    static const QHash<Cmd, const char*> icons{{C::NewTab, "open-in-new-tab"}, {C::NewWindow, "open-in-new-window"}, {C::PinCurrent, "pin-to-quick-access"}, {C::CopyPath, "copy-as-path"},
+                                               {C::New, "new"}, {C::Properties, "properties"}, {C::Terminal, "terminal"}, {C::Eject, "eject"}, {C::EmptyTrash, "recycle-empty"}};
+    for(QAction* a : menu->actions()) {
+        if(a->isSeparator()) continue;
+        const Cmd cmd = Cmd(a->property("explorerNavCmd").toInt());
+        const char* icon = cmd == C::Pin ? (ctx.pinned ? "unpin" : "pin-to-quick-access") : icons.value(cmd);
+        a->setIcon(icon ? ExplorerContextMenu::modernRowIcon(QString::fromLatin1(icon)) : QIcon());
+    }
+    QList<ExplorerMenuRowButton> buttons;
+    static const QHash<Cmd, std::pair<const char*, const char*>> glyphs{{C::Cut, {"menuCut", "cut"}}, {C::Copy, {"menuCopy", "copy"}}, {C::Rename, {"menuRename", "rename"}}, {C::Delete, {"menuDelete", "delete"}}};
+    for(Cmd cmd : modernIconRow(ctx)) {
+        auto* a = new QAction(windowsText(cmd, ctx), menu);
+        a->setProperty("explorerNavCmd", int(cmd));
+        QObject::connect(a, &QAction::triggered, menu, [run = hooks.run, cmd] { if(run) run(cmd); });
+        const QString label = plain(windowsText(cmd, ctx));
+        buttons << ExplorerMenuRowButton{a, QString::fromLatin1(glyphs.value(cmd).first), QString::fromLatin1(glyphs.value(cmd).second), label, label, cmd != C::Delete};
+    }
+    if(ctx.kind != Kind::Background) {
+        const QPointer<QWidget> owner(parent);
+        ExplorerContextMenu::addShowMoreRow(menu, [ctx, hooks, owner](const QPoint& at) {
+            if(!owner) return;
+            QMenu* classic = buildMenu(ctx, hooks, owner, true);
+            classic->setAttribute(Qt::WA_DeleteOnClose);
+            classic->popup(at);
+        });
+    }
+    if(!buttons.isEmpty()) explorerInstallMenuIconRow(menu, buttons);
+    else ExplorerAnimation::styleContextMenu(menu);
+    ExplorerContextMenu::useModernListStyle(menu);
+}
+
+QMenu* buildMenu(const Context& ctx, const Hooks& hooks, QWidget* parent) { return buildMenu(ctx, hooks, parent, ctx.shift || ExplorerContextMenu::classicEnabled()); }
+
+QMenu* buildMenu(const Context& ctx, const Hooks& hooks, QWidget* parent, bool classic) {
     auto* menu = new QMenu(parent);
     menu->setProperty("explorerNavMenu", true);
-    QList<Entry> rows = entries(ctx);
+    QList<Entry> rows = classic ? entries(ctx) : modernEntries(ctx);
     QList<QAction*> acts;      // null = separator
     for(const Entry& e : std::as_const(rows)) {
         if(e.isSeparator()) { acts << nullptr; continue; }
@@ -358,7 +438,7 @@ QMenu* buildMenu(const Context& ctx, const Hooks& hooks, QWidget* parent) {
         if(e.bold) { QFont f = a->font(); f.setBold(true); a->setFont(f); }
         if(e.checkable) { a->setCheckable(true); a->setChecked(e.checked); }
         if(e.cmd == C::Terminal) {
-            a->setIcon(ExplorerCleanIcon::cleanArt(QStringLiteral("terminal")));      // the measured Windows glyph; no clean set, no invented icon
+            a->setIcon(ExplorerCleanIcon::cleanArt(QStringLiteral("terminal")));      // the `terminal` role of the icon set in use (both themes have it)
         } else if(e.cmd == C::EmptyTrash) {
             a->setIcon(ExplorerIcons::icon(QStringLiteral("trash")));
         }
@@ -386,6 +466,10 @@ QMenu* buildMenu(const Context& ctx, const Hooks& hooks, QWidget* parent) {
         if(pendingSep) menu->addSeparator();
         pendingSep = false; any = true;
         menu->addAction(acts[i]);
+    }
+    if(!classic) {
+        dressModern(menu, ctx, hooks, parent);
+        return menu;
     }
     ExplorerContextMenu::applyClassicStyle(menu);
     menu->setProperty("explorerNavMenu", true);   // applyClassicStyle renames the menu; the property is the stable handle

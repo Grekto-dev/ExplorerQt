@@ -2342,7 +2342,7 @@ private Q_SLOTS:
         QTemporaryDir fx; makeFixture(fx);
         MainWindow w(fp(fx.path())); auto* tree = navTree(w); QVERIFY(tree);
         QVERIFY(showAndFocusPane(w, tree));
-        QVERIFY(!ExplorerContextMenu::classicEnabled());      // the option of the file menus is off: this surface is classic anyway
+        QVERIFY(ExplorerContextMenu::classicEnabled());       // the classic look follows the option of the file menus (off: the Windows 11 menu, tst_navmenu)
         QMenu* m = rightClick(tree, findRow(tree, QStringLiteral("Downloads"))); QVERIFY(m);
         QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
         QCOMPARE(m->styleSheet(), ExplorerContextMenu::classicStyleSheet(ExplorerAnimation::darkMode(), m->property("explorerShift").toInt()));     // (the icon/check column shift depends on the rows that have an icon)
@@ -2986,6 +2986,7 @@ int main(int argc, char** argv) {
     PCManFM::Application app(argc, argv);
     app.init();
     app.settings().load(QStringLiteral("nav-test"));
+    app.settings().setClassicContextMenu(true);   // the tables of the pane tests are the classic menu (the Windows 11 one: tst_navmenu, tst_menumatrix)
     const auto folderConfig = (home.path() + QStringLiteral("/folders.conf")).toUtf8();
     Fm::FolderConfig::init(folderConfig.constData());
     app.setQuitOnLastWindowClosed(false);

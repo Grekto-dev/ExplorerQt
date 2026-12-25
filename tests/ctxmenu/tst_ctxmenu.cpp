@@ -287,13 +287,13 @@ private Q_SLOTS:
             const QStringList extras = b - a - 3 > 0 ? got.mid(a + 2, b - a - 3) : QStringList();
             for(int i = 0; i < extras.size(); ++i) got.removeAt(a + 2);
             if(!extras.isEmpty()) got.removeAt(a + 1);   // the divider that framed the extras group
-            const QStringList expected = sl({"Abrir", "Abrir em nova guia", "Abrir em nova janela", "Fixar no Acesso rápido", "Abrir no Terminal", "Abrir com", "-",
-                                       "Copiar como caminho", "-", "Enviar para", "Novo", "-", "Recortar", "Copiar", "Colar", "-",
+            const QStringList expected = sl({"Abrir", "Abrir em nova guia", "Abrir em nova janela", "Fixar no Acesso rápido", "Abrir no Terminal", "-",
+                                       "Copiar como caminho", "-", "Enviar para", "-", "Recortar", "Copiar", "-",
                                        "Criar atalho", "Excluir", "Renomear", "-", "Propriedades"});
             QCOMPARE(got, expected);
             QVERIFY(find(m, QStringLiteral("Abrir"))->font().bold());
             QVERIFY(!find(m, QStringLiteral("Copiar"))->font().bold());
-            for(const char* sub : {"Abrir com", "Enviar para", "Novo"}) QVERIFY2(find(m, QString::fromUtf8(sub))->menu(), sub);
+            QVERIFY(find(m, QStringLiteral("Enviar para"))->menu());   // (Open with / New of a folder: only with Shift, tst_menumatrix)
             for(const char* plainItem : {"Abrir", "Recortar", "Copiar", "Excluir", "Renomear", "Propriedades", "Criar atalho", "Copiar como caminho"})
                 QVERIFY2(!find(m, QString::fromUtf8(plainItem))->menu(), plainItem);
             for(QAction* act : m->actions())   // reference: icons only on Terminal
@@ -406,8 +406,8 @@ private Q_SLOTS:
         return out;
     }
     static const QStringList& keptFileItems() {
-        static const QStringList k = sl({"Abrir", "Abrir em nova janela", "Fixar no Acesso rápido", "Abrir no Terminal", "Editar no Bloco de Notas", "Abrir com…",
-            "Abrir com", "Extrair Tudo…", "Copiar como caminho", "Enviar para", "Recortar", "Copiar", "Criar atalho", "Excluir", "Renomear", "Propriedades"});
+        static const QStringList k = sl({"Abrir", "Abrir em nova janela", "Fixar no Acesso rápido", "Abrir no Terminal", "Editar no Bloco de Notas", "Adicionar aos Favoritos",
+            "Girar para a direita", "Girar para a esquerda", "Abrir com…", "Abrir com", "Extrair Tudo…", "Copiar como caminho", "Enviar para", "Recortar", "Copiar", "Criar atalho", "Excluir", "Renomear", "Propriedades"});
         return k;
     }
     static QMap<QString, QString> fileRenames() {

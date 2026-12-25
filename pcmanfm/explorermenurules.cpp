@@ -49,6 +49,7 @@ constexpr Rule kRules[] = {
     {Place::Network, Kind::Folder, "open newTab newWindow pin properties | terminal | more", "open newTab newWindow pin terminal | extras | copy | shortcut | properties"},
     {Place::Network, Kind::Folders, "open newWindow pin properties | terminal | more", "open newWindow pin terminal | extras | copy | shortcut | properties"},
     {Place::Network, Kind::Background, "view sort | more", "view sort refresh | paste | selectAll* showHidden* | extras"},
+    {Place::Computer, Kind::Background, "view sort group | addNetwork | more", "view sort group refresh | paste | addNetwork"},
     {Place::Home, Kind::Folder, "open newTab newWindow pin remove" MODERN_TAIL, "open newTab newWindow pin remove terminal" CLASSIC_HOME_TAIL},
     {Place::Home, Kind::Folders, "open newWindow pin" MODERN_TAIL, "open newWindow pin terminal" CLASSIC_HOME_TAIL},
     {Place::Home, Kind::File, "open openWith sendTo location remove favorite" MODERN_TAIL, "open editor favorite remove openWith" CLASSIC_HOME_TAIL},

@@ -16,6 +16,7 @@ enum class Place {
     Search,         // the results of the search box
     Trash,
     Network,        // the list of servers and shares (network:///): nothing can be created, renamed or removed there
+    Computer,       // This PC (only its background; the drives have their own tables, explorercomputermenu.cpp)
     Home,           // the tiles and the recent files of the Home page: references, so no Cut, Delete or Rename
 };
 enum class Kind {

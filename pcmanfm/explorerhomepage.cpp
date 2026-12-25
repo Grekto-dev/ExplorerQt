@@ -747,6 +747,7 @@ QMenu* ExplorerHomePage::buildBackgroundMenu(bool classic, bool extended) {   //
     if(classic) ExplorerContextMenu::applyClassicStyle(menu);
     else {
         ExplorerContextMenu::addShowMoreRow(menu, [this](const QPoint& at) { showMenuFor(QString(), at, true, false); });
+        ExplorerAnimation::styleContextMenu(menu);
         ExplorerContextMenu::useModernListStyle(menu);
     }
     return menu;
@@ -766,14 +767,13 @@ QMenu* ExplorerHomePage::buildContextMenu(const QString& key, bool classic, bool
     for(const QString& k : std::as_const(keys)) {
         const QString uri = uriOfKey(k);
         if(tiles) {
-            for(const auto& t : std::as_const(tiles_)) {
-                if(t.uri != uri) continue;
-                files.push_back(homeItemInfo(uri, t.name, QStringLiteral("inode/directory")));
-                local &= t.local; known &= t.known; frequent &= !t.pinned;
-                pinned &= t.known || (source_ && source_->isPinned(uri));
-                uris << uri;
-                break;
-            }
+            const ExplorerHomeFolder* tile = nullptr;   // (a known folder that is also a frequent one: the last tile)
+            for(const auto& t : std::as_const(tiles_)) if(t.uri == uri) tile = &t;
+            if(!tile) continue;
+            files.push_back(homeItemInfo(uri, tile->name, QStringLiteral("inode/directory")));
+            local &= tile->local; known &= tile->known; frequent &= !tile->pinned;
+            pinned &= tile->known || (source_ && source_->isPinned(uri));
+            uris << uri;
         }
         else for(const auto& r : std::as_const(rows_)) {
             if(r.uri != uri) continue;
@@ -827,7 +827,7 @@ QMenu* ExplorerHomePage::buildContextMenu(const QString& key, bool classic, bool
         if(pinned) parts.pin = row(tr("&Desafixar do Acesso rápido"), "explorerHomeUnpin", [this, uris] {
             for(const QString& uri : uris) {   // a known folder is always pinned: unpinning hides it on the page
                 bool isKnown = false;
-                for(const auto& t : std::as_const(tiles_)) if(t.uri == uri) isKnown = t.known;
+                for(const auto& t : std::as_const(tiles_)) if(t.uri == uri) isKnown = t.known;   // the last tile, as above
                 if(isKnown) ExplorerHomeStore::instance()->setKnownUnpinned(uri, true);
                 else if(source_) source_->setPinned(uri, false);
             }

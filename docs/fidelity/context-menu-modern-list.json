@@ -332,10 +332,10 @@
      "shortcut": "",
      "submenu": false,
      "ours": {
-      "status": "omitted",
-      "label": "",
-      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
-      "icon": "",
+      "label": "Adicionar aos Favoritos",
+      "status": "kept",
+      "reason": "the Favorites list of the Home page",
+      "icon": "add-to-favorites",
       "cond": ""
      },
      "sep_before": false
@@ -511,8 +511,8 @@
      "shortcut": "",
      "submenu": false,
      "ours": {
-      "status": "mapped",
-      "label": "Definir como fundo de tela",
+      "status": "kept",
+      "label": "Definir como fundo da área de trabalho",
       "reason": "the app's own wallpaper job (gsettings / Plasma / Xfce), only where the desktop has a way to set it",
       "icon": "set-as-wallpaper",
       "cond": "wallpaper"
@@ -553,10 +553,10 @@
      "shortcut": "",
      "submenu": false,
      "ours": {
-      "status": "omitted",
-      "label": "",
-      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
-      "icon": "",
+      "label": "Adicionar aos Favoritos",
+      "status": "kept",
+      "reason": "the Favorites list of the Home page",
+      "icon": "add-to-favorites",
       "cond": ""
      },
      "sep_before": false
@@ -816,10 +816,10 @@
      "shortcut": "",
      "submenu": false,
      "ours": {
-      "status": "omitted",
-      "label": "",
-      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
-      "icon": "",
+      "label": "Adicionar aos Favoritos",
+      "status": "kept",
+      "reason": "the Favorites list of the Home page",
+      "icon": "add-to-favorites",
       "cond": ""
      },
      "sep_before": false
@@ -967,10 +967,10 @@
      "shortcut": "",
      "submenu": false,
      "ours": {
-      "status": "omitted",
-      "label": "",
-      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
-      "icon": "",
+      "label": "Adicionar aos Favoritos",
+      "status": "kept",
+      "reason": "the Favorites list of the Home page",
+      "icon": "add-to-favorites",
       "cond": ""
      },
      "sep_before": false
@@ -1118,10 +1118,10 @@
      "shortcut": "",
      "submenu": false,
      "ours": {
-      "status": "omitted",
-      "label": "",
-      "reason": "Linux shortcuts (symlinks / .desktop) have no resolved target to reveal here",
-      "icon": "",
+      "label": "Abrir local do arquivo",
+      "status": "kept",
+      "reason": "on a symbolic link: the folder of what it points to",
+      "icon": "open-file-location",
       "cond": ""
      },
      "sep_before": false
@@ -1132,10 +1132,10 @@
      "shortcut": "",
      "submenu": false,
      "ours": {
-      "status": "omitted",
-      "label": "",
-      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
-      "icon": "",
+      "label": "Adicionar aos Favoritos",
+      "status": "kept",
+      "reason": "the Favorites list of the Home page",
+      "icon": "add-to-favorites",
       "cond": ""
      },
      "sep_before": false
@@ -1420,10 +1420,10 @@
      "shortcut": "",
      "submenu": false,
      "ours": {
-      "status": "omitted",
-      "label": "",
-      "reason": "Windows Favorites (Home): there is no store for favourite files on Linux",
-      "icon": "",
+      "label": "Adicionar aos Favoritos",
+      "status": "kept",
+      "reason": "the Favorites list of the Home page",
+      "icon": "add-to-favorites",
       "cond": ""
      },
      "sep_before": false
