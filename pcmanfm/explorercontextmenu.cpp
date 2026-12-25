@@ -15,6 +15,7 @@
 #include "explorerimagerotate.h"
 #include "explorerwallpaper.h"
 #include "explorerpopupmotion.h"
+#include "explorerpopupwindow.h"
 #include "explorerzip.h"
 #include <QElapsedTimer>
 #include <QCursor>
@@ -529,10 +530,9 @@ protected:
                         // Qt has already marked the popup visible when Show arrives, so QWidget::move() goes straight to QWindow::setPosition(),
                         // which sends the native window the new position with the size the QWindow still has (100 x 30 for a submenu never
                         // shown before: QMenu creates its window before it knows its rows). On X11 that strip was what the compositor showed
-                        // first (a one-row submenu for up to 1-2 s on a slow machine) since the 0.3.1 menus no longer fade in. Give the native
-                        // window the whole rectangle in one request; move() then finds it in place and sends nothing more.
-                        if(QWindow* window = sub->windowHandle()) window->setGeometry(QRect(QPoint(x, y), sub->size()));
-                        sub->move(x, y);
+                        // first (a one-row submenu for up to 1-2 s on a slow machine) since the 0.3.1 menus no longer fade in. place() gives
+                        // the native window the whole rectangle in one request (and keeps the box whole on a second monitor).
+                        ExplorerPopupWindow::place(sub, QRect(QPoint(x, y), sub->size()));
                     }
                     break;
                 }

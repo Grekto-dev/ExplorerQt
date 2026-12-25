@@ -24,6 +24,12 @@ foreach(_dpr 1.5 2)
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endforeach()
 
+# Popups opened on a second monitor are shown whole the first time (offscreen with two screens).
+add_test(NAME explorer-ctxmenu-second-monitor COMMAND tst_ctxmenu
+    popupsOnASecondMonitorAreShownWholeTheFirstTime otherMenusOnASecondMonitorAreShownWholeTheFirstTime)
+set_tests_properties(explorer-ctxmenu-second-monitor PROPERTIES TIMEOUT 180
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;CTXMENU_TWO_SCREENS=1;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
 # Send to > Compressed (zipped) folder / Compress to > ZIP file: the app's own zip (system zip tool), not the configured archiver (file-roller
 # missing on a clean system made the row do nothing). Archives read back with Python's zipfile.
 add_executable(tst_sendzip tst_sendzip.cpp)
