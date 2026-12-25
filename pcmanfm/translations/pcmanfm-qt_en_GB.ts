@@ -1177,11 +1177,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Show libraries</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <source>As bibliotecas não estão disponíveis.</source>
-        <translation>Libraries are not available.</translation>
-    </message>
-    <message>
         <location line="+19"/>
         <source>Como pesquisar</source>
         <translation>How to search</translation>
@@ -1222,16 +1217,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Search does not read inside compressed files.</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Pesquisar com assistente virtual e nuvem</source>
-        <translation>Search with a virtual assistant and the cloud</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
-        <translation>Search does not use virtual assistants or cloud account services.</translation>
-    </message>
-    <message>
         <location line="+78"/>
         <source>Pendente</source>
         <translation>Pending</translation>
@@ -1247,21 +1232,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Goes back to the Fluent theme and deletes the downloaded Windows icons.</translation>
     </message>
     <message>
-        <location line="-204"/>
-        <source>Preferências</source>
-        <translation>Preferences</translation>
-    </message>
-    <message>
-        <location line="+419"/>
-        <source>Preferências do aplicativo</source>
-        <translation>App preferences</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
-        <translation>Behavior, display, user interface, thumbnails, volume and the other advanced settings of the app.</translation>
-    </message>
-    <message>
         <location line="+1"/>
         <source>Abrir Preferências…</source>
         <translation>Open Preferences…</translation>
@@ -1275,16 +1245,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <location line="-265"/>
         <source>Mostrar arquivos usados recentemente</source>
         <translation>Show recently used files</translation>
-    </message>
-    <message>
-        <location line="+59"/>
-        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
-        <translation>Use the current view for all folders and forget the view and sorting remembered for each one. It does not erase the saved columns.</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
-        <translation>Restores the default view and forgets the view and sorting remembered for each folder.</translation>
     </message>
     <message>
         <location line="+46"/>
@@ -1343,6 +1303,26 @@ Reorder, add entries and subentries with your own commands, export and import.</
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Update searched folders in the background when the computer is idle</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigation pane</translation>
+    </message>
+    <message>
+        <source>Cada biblioteca é mostrada ou ocultada na página Bibliotecas das Preferências.</source>
+        <translation>Each library is shown or hidden on the Libraries page of Preferences.</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Apply the view and sorting of this folder to all of them, or go back to the default in Preferences &gt; Folders.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Uses the current view and sorting for all folders and forgets the view, sorting and columns remembered for each one.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Goes back to the default chosen in Preferences &gt; Folders and forgets the view, sorting and columns remembered for each folder.</translation>
     </message>
 </context>
 <context>

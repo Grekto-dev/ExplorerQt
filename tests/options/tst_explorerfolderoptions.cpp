@@ -239,7 +239,7 @@ private Q_SLOTS:
         auto* box = dialog->findChild<QDialogButtonBox*>();
         QVERIFY(box);
         QCOMPARE(box->buttons().size(), 3);
-        for(auto* b : box->buttons()) { QVERIFY2(b->icon().isNull(), qPrintable(b->text() + QStringLiteral(" has an icon"))); QVERIFY2(b->width() >= 75 && b->height() >= 22, qPrintable(b->text() + QStringLiteral(" is smaller than the 75x22 Windows 11 button: ") + QString::number(b->width()) + QLatin1Char('x') + QString::number(b->height()))); }   // w19: Windows 11 sizes (were 73x21)
+        for(auto* b : box->buttons()) { QVERIFY2(b->icon().isNull(), qPrintable(b->text() + QStringLiteral(" has an icon"))); QVERIFY2(b->width() >= 73 && b->height() >= 21, qPrintable(b->text() + QStringLiteral(" is smaller than the 73x21 button of the property sheet: ") + QString::number(b->width()) + QLatin1Char('x') + QString::number(b->height()))); }   // measured on this very window (75x23 is the message boxes')
         QCOMPARE(box->button(QDialogButtonBox::Ok)->text(), QStringLiteral("OK"));
         QCOMPARE(box->button(QDialogButtonBox::Cancel)->text(), QStringLiteral("Cancelar"));
         QCOMPARE(box->button(QDialogButtonBox::Apply)->text(), QStringLiteral("Aplicar"));
@@ -247,16 +247,15 @@ private Q_SLOTS:
         QVERIFY(!box->button(QDialogButtonBox::Apply)->isEnabled());       // nothing changed yet
         delete dialog;
     }
-    // w19: the window the user sees is at least ~12 % taller than the old 487 px one (the text had no room), and never taller than the screen.
-    static void verifyRoomy(QDialog* dialog) {
+    // The measured property sheet, 382 x 488 (docs/fidelity/folder-options-look.md; tst_folderoptionslook has the details).
+    static void verifySheetSize(QDialog* dialog) {
         auto* chrome = ExplorerDialogSkin::chromeOf(dialog);
         QVERIFY2(chrome, "Opções de Pasta is dressed like every dialog (rounded frame, X in the theme)");
-        QVERIFY2(chrome->visibleSize().height() >= 545, qPrintable(QStringLiteral("visible height %1 < 545").arg(chrome->visibleSize().height())));
-        QVERIFY2(chrome->visibleSize().height() <= 700, qPrintable(QStringLiteral("visible height %1 > 700").arg(chrome->visibleSize().height())));
-        QVERIFY(chrome->visibleSize().width() >= 380);
+        const QSize size = chrome->visibleSize();
+        QVERIFY2(size == QSize(382, 488), qPrintable(QStringLiteral("visible size %1x%2").arg(size.width()).arg(size.height())));
     }
-    void separateModalFollowsTheAppWithFourTabs_data() { QTest::addColumn<bool>("dark"); QTest::newRow("dark") << true; QTest::newRow("light") << false; }
-    void separateModalFollowsTheAppWithFourTabs() {
+    void separateModalFollowsTheAppWithThreeTabs_data() { QTest::addColumn<bool>("dark"); QTest::newRow("dark") << true; QTest::newRow("light") << false; }
+    void separateModalFollowsTheAppWithThreeTabs() {
         QFETCH(bool, dark);
         QTemporaryDir root;
         QVERIFY(root.isValid());
@@ -274,7 +273,7 @@ private Q_SLOTS:
         QCOMPARE(dialog->parentWidget(), &window);
         QVERIFY(dialog->isModal());
         QVERIFY(QTest::qWaitForWindowExposed(dialog));
-        verifyRoomy(dialog);
+        verifySheetSize(dialog);
         QCOMPARE(ExplorerDialogSkin::darkOf(dialog), dark);
         const QImage frame = dialog->grab().toImage().convertToFormat(QImage::Format_ARGB32);
         const qreal ratio = dialog->grab().devicePixelRatio();
@@ -286,17 +285,16 @@ private Q_SLOTS:
         QVERIFY2(dark ? luminance(window_) < 0.12 : luminance(window_) > 0.5, qPrintable(window_.name()));
         auto* tabs = dialog->findChild<QTabWidget*>();
         QVERIFY(tabs);
-        QCOMPARE(tabs->count(), 4);
+        QCOMPARE(tabs->count(), 3);   // Windows' three; the way to Preferences is a link on the first one
         QCOMPARE(tabs->tabText(0), QStringLiteral("Geral"));
         QCOMPARE(tabs->tabText(1), QStringLiteral("Modo de Exibição"));
         QCOMPARE(tabs->tabText(2), QStringLiteral("Pesquisar"));
-        QCOMPARE(tabs->tabText(3), QStringLiteral("Preferências"));
         QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
         showExplorerFolderOptions(&window);
         QCOMPARE(window.findChildren<QDialog*>(QStringLiteral("explorerFolderOptions")).size(), 1);
         const auto out = qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS");
         if(!out.isEmpty()) {
-            for(int i = 0; i < 4; ++i) {
+            for(int i = 0; i < 3; ++i) {
                 tabs->setCurrentIndex(i);
                 QCoreApplication::processEvents();
                 QVERIFY(dialog->grab().save(QDir(out).filePath(QStringLiteral("options-%1-%2.png").arg(dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(i))));
@@ -310,9 +308,9 @@ private Q_SLOTS:
         QTRY_VERIFY(window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")) == nullptr);
     }
 
-    // w19: the "Preferências" tab opens THE Preferences window, stacked modal over Folder Options; two clicks never make two windows, Esc closes only the top
+    // w19: "Abrir Preferências…" opens THE Preferences window, stacked modal over Folder Options; two clicks never make two windows, Esc closes only the top
     // one, and the pending choices of Folder Options (and its OK / Cancel / Apply) are untouched.
-    void preferencesTabOpensPreferencesOnceStackedOverTheOptions() {
+    void preferencesLinkOpensPreferencesOnceStackedOverTheOptions() {
         QTemporaryDir root;
         QVERIFY(root.isValid());
         MainWindow window(path(root.path()));
@@ -322,9 +320,9 @@ private Q_SLOTS:
         QVERIFY(dialog);
         QVERIFY(QTest::qWaitForWindowExposed(dialog));
         auto* tabs = dialog->findChild<QTabWidget*>();
-        tabs->setCurrentIndex(3);
+        tabs->setCurrentIndex(0);
         auto* openPrefs = dialog->findChild<QPushButton*>(QStringLiteral("openPreferences"));
-        QVERIFY2(openPrefs, "the Preferências tab carries the button");
+        QVERIFY2(openPrefs, "the General page carries the link");
         QCOMPARE(openPrefs->text(), QStringLiteral("Abrir Preferências…"));
         QVERIFY(openPrefs->isVisibleTo(tabs->currentWidget()));
         QVERIFY(openPrefs->width() >= openPrefs->sizeHint().width());
@@ -332,7 +330,6 @@ private Q_SLOTS:
         tabs->setCurrentIndex(0);
         dialog->findChild<QRadioButton*>(QStringLiteral("openOwnWindow"))->setChecked(true);
         QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        tabs->setCurrentIndex(3);
         const auto preferencesWindows = [] {
             QList<PreferencesDialog*> found;
             for(QWidget* w : QApplication::topLevelWidgets()) if(auto* p = qobject_cast<PreferencesDialog*>(w); p && p->isVisible()) found << p;
@@ -382,7 +379,7 @@ private Q_SLOTS:
         QVERIFY(dialog);
         QVERIFY(QTest::qWaitForWindowExposed(dialog));
         auto* tabs = dialog->findChild<QTabWidget*>();
-        tabs->setCurrentIndex(3);
+        tabs->setCurrentIndex(0);
         auto* openPrefs = dialog->findChild<QPushButton*>(QStringLiteral("openPreferences"));
         QVERIFY(openPrefs);
         QTest::mouseClick(openPrefs, Qt::LeftButton);
@@ -1095,7 +1092,7 @@ private Q_SLOTS:
         auto* dialog = open(window);
         QVERIFY(dialog);
         QVERIFY(QTest::qWaitForWindowExposed(dialog));
-        verifyRoomy(dialog);                                          // w19: taller than the old 487 px, nothing squeezed
+        verifySheetSize(dialog);
         auto* tabs = dialog->findChild<QTabWidget*>();
         for(int tab : {0, 1}) {
             tabs->setCurrentIndex(tab);
