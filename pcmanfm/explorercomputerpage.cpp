@@ -32,6 +32,7 @@
 #include <QScrollBar>
 #include <QStyleHints>
 #include <QToolTip>
+#include <QWheelEvent>
 #include <QActionGroup>
 #include "explorerdetailspane.h"
 #include <algorithm>
@@ -346,6 +347,16 @@ void ExplorerComputerPage::rebuild() {
 void ExplorerComputerPage::resizeEvent(QResizeEvent* event) {
     QAbstractScrollArea::resizeEvent(event);
     rebuild();
+}
+
+void ExplorerComputerPage::wheelEvent(QWheelEvent* event) {
+    if(!ExplorerZoom::wants(*event)) {
+        zoomWheel_.reset();
+        QAbstractScrollArea::wheelEvent(event);
+        return;
+    }
+    if(const int steps = zoomWheel_.feed(*event)) Q_EMIT zoomWheel(steps);
+    event->accept();
 }
 
 // Fills the per-tile text geometry of the Tiles mode (positions measured from the tile top).

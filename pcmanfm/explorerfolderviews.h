@@ -18,6 +18,10 @@
 // (keeping the column changes still waiting here), so what is written always starts from what is on disk. A deferred write is recognised as our own.
 // The write itself reads the file once more, under a lock of its folder, and puts only the changed folders over it: two processes that choose at the same
 // instant both keep their choice.
+//
+// p20 (Ctrl + mouse wheel, docs/fidelity/ctrl-wheel-zoom.md): a folder may also have an icon SIZE between those of the named modes: the optional field
+// "px" beside "mode". The file version stays 2: 0.5.0 ignores the field and shows the named mode (and drops the size when it writes the file). The
+// steps of the wheel are written like the columns, once, after the last one.
 #ifndef EXPLORERFOLDERVIEWS_H
 #define EXPLORERFOLDERVIEWS_H
 
@@ -40,6 +44,7 @@ public:
     static constexpr int kVersion = 2;
     static constexpr int kMinColumnWidth = 20, kMaxColumnWidth = 4000, kMaxColumns = 64;
     static constexpr int kWriteDelayMs = 300;
+    static constexpr int kMinIconPx = 16, kMaxIconPx = 256;
 
     // Columns of a details view, by LOGICAL column id (Fm::FolderModel::ColumnId; the virtual pages use their own ids)
     struct Columns {
@@ -53,6 +58,7 @@ public:
 
     struct Entry {
         QByteArray mode;          // explorerViewModeSpec id ("xl", "l", "m", "s", "list", "details"; "tiles"/"content" on This PC); empty = not chosen
+        int iconPx = 0;           // p20: the size of the icons when it is not the one of `mode` (kMinIconPx..kMaxIconPx); 0 = the size of the mode
         int sortColumn = -1;      // Fm::FolderModel::ColumnId; -1 = not chosen
         int sortOrder = 0;        // Qt::SortOrder
         qint64 stamp = 0;         // last change (ms since epoch), for the size cap
@@ -64,8 +70,12 @@ public:
     ~ExplorerFolderViews();
 
     std::optional<Entry> lookup(const QString& key);
-    // Merge: an empty mode / sortColumn -1 keeps what was stored. Returns true when something changed (and the file was rewritten).
+    // Merge: an empty mode / sortColumn -1 keeps what was stored (a mode without a size forgets the size of before). Returns true when something changed (and the file was rewritten).
     bool remember(const QString& key, const QByteArray& mode, int sortColumn = -1, int sortOrder = 0);
+
+    // p20: the mode and the size a turn of the wheel arrived at (iconPx 0 = the size of the mode). In memory at once, in the file kWriteDelayMs after the last
+    // step (flush() writes it now).
+    bool rememberZoom(const QString& key, const QByteArray& mode, int iconPx);
 
     // Wave 26: the columns of a folder / of a default set ("details", "computer", "home"); the write is debounced (kWriteDelayMs)
     std::optional<Columns> columnsFor(const QString& key);
@@ -107,7 +117,7 @@ private:
     struct Landed;               // the last write of this process that reached the disk (filled by the settings writer thread)
     std::shared_ptr<Landed> landed_;
     Stamp known_;                // the file `entries_` comes from / was written to
-    QSet<QString> waitingFolders_, waitingDefaults_;   // changes not written yet: they survive reading the file again, and go over what it says then
+    QSet<QString> waitingFolders_, waitingZooms_, waitingDefaults_;   // changes (columns, wheel steps, column defaults) not written yet: they survive reading the file again, and go over what it says then
     bool replaceAll_ = false;    // the next write replaces the file: everything was forgotten
     void ensureLoaded();
     bool replacedByAnotherProcess();

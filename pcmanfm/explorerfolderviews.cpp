@@ -144,6 +144,7 @@ void ExplorerFolderViews::ensureLoaded() {
         entries_.clear();
         defaults_.clear();
         waitingFolders_.clear();
+        waitingZooms_.clear();
         waitingDefaults_.clear();
         replacedByAnotherProcess();   // which file is being read, taken before reading it
         readFile();
@@ -162,6 +163,12 @@ void ExplorerFolderViews::ensureLoaded() {
     for(const QString& key : std::as_const(waitingFolders_)) {
         Entry& e = entries_[key];
         e.columns = mine.value(key).columns;
+        e.stamp = mine.value(key).stamp;
+    }
+    for(const QString& key : std::as_const(waitingZooms_)) {
+        Entry& e = entries_[key];
+        e.mode = mine.value(key).mode;
+        e.iconPx = mine.value(key).iconPx;
         e.stamp = mine.value(key).stamp;
     }
     for(const QString& set : std::as_const(waitingDefaults_)) defaults_.insert(set, mineDefaults.value(set));
@@ -189,6 +196,8 @@ bool ExplorerFolderViews::readFile() {
         const QJsonObject o = it.value().toObject();
         Entry e;
         e.mode = o.value(QStringLiteral("mode")).toString().left(16).toLatin1();
+        e.iconPx = o.value(QStringLiteral("px")).toInt(0);
+        if(e.mode.isEmpty() || e.iconPx < kMinIconPx || e.iconPx > kMaxIconPx) e.iconPx = 0;
         e.sortColumn = o.value(QStringLiteral("col")).toInt(-1);
         e.sortOrder = o.value(QStringLiteral("ord")).toInt(0) == int(Qt::DescendingOrder) ? int(Qt::DescendingOrder) : int(Qt::AscendingOrder);
         e.stamp = qint64(o.value(QStringLiteral("t")).toDouble());
@@ -228,12 +237,13 @@ bool ExplorerFolderViews::write() {
     if(!sWritingEnabled) return false;
     dirty_ = false;
     if(timer_) timer_->stop();
-    const QSet<QString> changedFolders = std::exchange(waitingFolders_, {}), changedDefaults = std::exchange(waitingDefaults_, {});
+    const QSet<QString> changedFolders = std::exchange(waitingFolders_, {}) | std::exchange(waitingZooms_, {}), changedDefaults = std::exchange(waitingDefaults_, {});
     const bool everything = std::exchange(replaceAll_, false) || keepOldFile_;
     QJsonObject folders;
     for(auto it = entries_.constBegin(); it != entries_.constEnd(); ++it) {
         QJsonObject o = columnsToJson(it->columns);
         if(!it->mode.isEmpty()) o.insert(QStringLiteral("mode"), QString::fromLatin1(it->mode));
+        if(it->iconPx > 0) o.insert(QStringLiteral("px"), it->iconPx);
         if(it->sortColumn >= 0) {
             o.insert(QStringLiteral("col"), it->sortColumn);
             o.insert(QStringLiteral("ord"), it->sortOrder);
@@ -336,17 +346,33 @@ bool ExplorerFolderViews::remember(const QString& key, const QByteArray& mode, i
     ensureLoaded();
     Entry e = entries_.value(key);
     const Entry before = e;
-    if(!mode.isEmpty()) e.mode = mode;
+    if(!mode.isEmpty()) { e.mode = mode; e.iconPx = 0; }
     if(sortColumn >= 0) {
         e.sortColumn = sortColumn;
         e.sortOrder = sortOrder == int(Qt::DescendingOrder) ? int(Qt::DescendingOrder) : int(Qt::AscendingOrder);
     }
-    if(entries_.contains(key) && e.mode == before.mode && e.sortColumn == before.sortColumn && e.sortOrder == before.sortOrder) return false;
+    if(entries_.contains(key) && e.mode == before.mode && e.iconPx == before.iconPx && e.sortColumn == before.sortColumn && e.sortOrder == before.sortOrder) return false;
     e.stamp = QDateTime::currentMSecsSinceEpoch();
     entries_.insert(key, e);
     waitingFolders_.insert(key);
     trimToCap(key);
     write();   // also writes pending column changes
+    return true;
+}
+
+bool ExplorerFolderViews::rememberZoom(const QString& key, const QByteArray& mode, int iconPx) {
+    if(key.isEmpty() || key.size() > 4096 || mode.isEmpty()) return false;
+    if(iconPx < kMinIconPx || iconPx > kMaxIconPx) iconPx = 0;
+    ensureLoaded();
+    Entry e = entries_.value(key);
+    if(e.mode == mode && e.iconPx == iconPx) return false;
+    e.mode = mode;
+    e.iconPx = iconPx;
+    e.stamp = QDateTime::currentMSecsSinceEpoch();
+    entries_.insert(key, e);
+    waitingZooms_.insert(key);
+    trimToCap(key);
+    scheduleWrite();
     return true;
 }
 

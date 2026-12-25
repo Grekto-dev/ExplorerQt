@@ -153,6 +153,11 @@ public:
     static void forgetSessionStateForTesting();   // tests: what a restart forgets (the session-wide This PC mode)
     bool setExplorerViewMode(const char* id);
     const char* explorerViewModeId() const;
+    // p20 (Ctrl + wheel over the items): `steps` stops of ExplorerZoom::stops() away from the view of now, > 0 = bigger. Remembered for the
+    // folder like a choice of the View menu, written when the wheel rests. False at the end of the sequence.
+    bool zoomBy(int steps);
+    // the edge of the icons when it is not the one of explorerViewModeId() (between two rows of the View menu), else 0
+    int explorerViewIconPx() const;
     // explorerViewModeId(), or the nearest id when the view was set by a plain libfm mode (a folder with settings of its own)
     const char* nearestExplorerViewModeId() const;
     // The default view / sort of folders changed (Preferences, "Apply to Folders"): shows it here unless this folder has a choice of its own, part by
@@ -377,6 +382,7 @@ private:
     void freeFolder();
     void clearExplorerViewMode();
     void rememberViewMode(const QString& key, const char* id);
+    void onZoomWheel(int steps);
     static Settings::FolderViewDefault folderViewDefaultFor(const Fm::FilePath& p);
     bool defaultPending_ = false;              // applyFolderViewDefault() waits for the search to end
     static QString viewKey(const Fm::FilePath& p);
@@ -463,8 +469,10 @@ private:
         Fm::FilePath path;
         const ExplorerViewModeSpec* spec;
         bool fromDefault = false;   // the default of folders, not a choice made here: the icon sizes of Preferences apply to it
+        int iconPx = 0;             // p20: a size between the named modes; 0 = the size of `spec`
     };
     std::optional<ExplorerViewChoice> explorerViewChoice_;
+    std::optional<int> zoomSteps_;   // turns of the wheel waiting for the event loop
     int lastSortColumn_ = -1;   // sort of the folder as loaded / last remembered (Wave 22)
     int lastSortOrder_ = 0;
     QTimer* selectionTimer_;

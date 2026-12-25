@@ -69,6 +69,13 @@ target_compile_options(tst_viewdefault PRIVATE -fexceptions)
 target_link_libraries(tst_viewdefault PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-view-default COMMAND tst_viewdefault)
 set_tests_properties(explorer-view-default PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
+# p20: Ctrl + mouse wheel changes the size of the icons and the view mode (docs/fidelity/ctrl-wheel-zoom.md).
+add_executable(tst_ctrlwheel content/tst_ctrlwheel.cpp)
+target_compile_options(tst_ctrlwheel PRIVATE -fexceptions)
+target_compile_definitions(tst_ctrlwheel PRIVATE CTRL_WHEEL_JSON="${CMAKE_CURRENT_SOURCE_DIR}/content/ctrl-wheel-zoom.json")
+target_link_libraries(tst_ctrlwheel PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME explorer-ctrl-wheel COMMAND tst_ctrlwheel)
+set_tests_properties(explorer-ctrl-wheel PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
 # Debugging 4: deleting the open folder from outside does not close the window; the tab goes to the nearest existing ancestor (docs/fidelity/folder-removed.md).
 add_executable(tst_folderremoved content/tst_folderremoved.cpp)
 target_compile_options(tst_folderremoved PRIVATE -fexceptions)
@@ -157,6 +164,9 @@ if(EXPLORER_TEST_HOOKS)
         add_test(NAME nav-trash-live COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_trashlive>)
         set_tests_properties(nav-trash-live PROPERTIES TIMEOUT 300
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+        add_test(NAME explorer-ctrl-wheel-trash COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_ctrlwheel> theRecycleBin)
+        set_tests_properties(explorer-ctrl-wheel-trash PROPERTIES TIMEOUT 120
+            ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         # w45: the Recycle Bin's own columns (Original Location, Date Deleted), same private-bin wrapper
         add_executable(tst_trashcols nav/tst_trashcols.cpp)
         target_compile_options(tst_trashcols PRIVATE -fexceptions)

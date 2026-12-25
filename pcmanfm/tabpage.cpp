@@ -65,6 +65,7 @@
 #include "explorersearchmodel.h"
 #include <QDebug>
 #include <memory>
+#include <utility>
 
 using namespace Fm;
 
@@ -145,6 +146,7 @@ TabPage::TabPage(QWidget* parent):
     verticalLayout->setSpacing(0);
 
     folderView_ = new View(explorerViewModeSpec(settings.folderViewDefault().mode.constData())->libfmMode, this);
+    connect(folderView_, &View::zoomWheel, this, &TabPage::onZoomWheel);
     folderView_->setMargins(settings.folderViewCellMargins());
     folderView_->setShadowHidden(settings.shadowHidden());
     // newView->setColumnWidth(Fm::FolderModel::ColumnName, 200);
@@ -1109,7 +1111,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
             chosen = explorerViewModeSpec(viewDefault.mode.constData());
         }
         if(chosen && chosen->available) {
-            explorerViewChoice_ = ExplorerViewChoice{path(), chosen, fromDefault};
+            explorerViewChoice_ = ExplorerViewChoice{path(), chosen, fromDefault, fromDefault ? viewDefault.iconPx : remembered && !remembered->mode.isEmpty() ? remembered->iconPx : 0};
             setViewMode(chosen->libfmMode);
         }
         else {
@@ -1307,13 +1309,14 @@ void TabPage::applyViewIconSize(Fm::FolderView::ViewMode mode, const Settings& s
     const auto* spec = explorerViewModeFor(mode);
     // A mode picked in the folder has the size its name says. The default view uses the sizes of Preferences > Display, as an unadjusted folder always
     // did (the same numbers until the user changes them); "extra large" has no size of its own there.
-    if(spec && explorerViewChoice_->fromDefault && qstrcmp(spec->id, "xl") != 0) spec = nullptr;
-    if(spec) size = spec->libfmIconPx;
+    const int own = spec ? explorerViewChoice_->iconPx : 0;   // Ctrl + wheel: between two of the named sizes
+    if(spec && !own && explorerViewChoice_->fromDefault && qstrcmp(spec->id, "xl") != 0) spec = nullptr;
+    if(spec) size = own ? own : spec->libfmIconPx;
     else if(mode == Fm::FolderView::IconMode) size = settings.bigIconSize();
     else if(mode == Fm::FolderView::ThumbnailMode) size = settings.thumbnailIconSize();
     const QSize pixels(size, size);
-    if(folderView_->nominalIconSize(mode) != pixels) {   // nominal edge: "Ícones grandes" gives libfm 1.1x of it (View::setIconSize)
-        folderView_->setIconSize(mode, pixels);
+    if(folderView_->nominalIconSize(mode) != pixels || folderView_->betweenModes(mode) != (own > 0)) {   // nominal edge: "Ícones grandes" gives libfm 1.1x of it (View::setIconSize)
+        folderView_->setIconSize(mode, pixels, own > 0);
     }
 }
 
@@ -1349,6 +1352,45 @@ bool TabPage::setExplorerViewMode(const char* id) {
     explorerViewChoice_ = ExplorerViewChoice{currentPath, spec};
     setViewMode(spec->libfmMode);
     rememberViewMode(viewKey(currentPath), id);
+    return true;
+}
+
+int TabPage::explorerViewIconPx() const {
+    return !computerActive_ && explorerViewModeFor(folderView_->viewMode()) ? explorerViewChoice_->iconPx : 0;
+}
+
+// Not inside the wheel event: a step out of or into Details deletes the list that is handling it. Turns that arrive before the step is made add up.
+void TabPage::onZoomWheel(int steps) {
+    const bool queued = zoomSteps_.has_value();
+    zoomSteps_ = zoomSteps_.value_or(0) + steps;
+    if(!queued) QTimer::singleShot(0, this, [this] { zoomBy(*std::exchange(zoomSteps_, std::nullopt)); });
+}
+
+// p20: docs/fidelity/ctrl-wheel-zoom.md
+bool TabPage::zoomBy(int steps) {
+    if(homeActive_ || steps == 0) return false;
+    const bool remember = static_cast<Application*>(qApp)->settings().rememberFolderViews();
+    if(computerActive_) {   // every named mode has a layout of its own there, and no size in between
+        const auto to = ExplorerZoom::walkNamed(computerPage_->currentModeId(), steps);
+        if(!to || !computerPage_->setModeId(to->mode)) return false;
+        sComputerMode = to->mode;
+        if(remember) ExplorerFolderViews::instance()->rememberZoom(QStringLiteral("computer:///"), to->mode, 0);
+        return true;
+    }
+    const auto currentPath = path();
+    if(!currentPath) return false;
+    const ExplorerZoom::Stop from{nearestExplorerViewModeId(), folderView_->nominalIconSize(folderView_->viewMode()).width()};
+    const auto to = ExplorerZoom::walk(from, steps, [](const QByteArray& mode) { return explorerViewModeSpec(mode.constData())->available; });
+    if(!to) return false;
+    const auto* spec = explorerViewModeSpec(to->mode.constData());
+    const int iconPx = to->px == spec->libfmIconPx ? 0 : to->px;
+    folderView_->beginZoomStep();
+    if(!explorerViewModeFor(spec->libfmMode)) clearExplorerViewMode();
+    explorerViewChoice_ = ExplorerViewChoice{currentPath, spec, false, iconPx};
+    setViewMode(spec->libfmMode);
+    if(auto* window = qobject_cast<MainWindow*>(this->window())) window->viewModeChanged(this);   // as after a choice in the View menu
+    folderView_->endZoomStep(ExplorerZoom::layoutOf(from.mode) == ExplorerZoom::layoutOf(to->mode));
+    if(remember) ExplorerFolderViews::instance()->rememberZoom(viewKey(currentPath), spec->id, iconPx);
     return true;
 }
 
@@ -1392,10 +1434,10 @@ void TabPage::applyFolderViewDefault() {
         proxyModel_->sort(def.sortColumn, def.sortOrder);
     }
     const auto* spec = explorerViewModeSpec(def.mode.constData());
-    const bool shown = explorerViewChoice_ && explorerViewChoice_->spec == spec && explorerViewChoice_->fromDefault;
+    const bool shown = explorerViewChoice_ && explorerViewChoice_->spec == spec && explorerViewChoice_->iconPx == def.iconPx && explorerViewChoice_->fromDefault;
     if(!(own && !own->mode.isEmpty()) && !shown) {
         clearExplorerViewMode();
-        explorerViewChoice_ = ExplorerViewChoice{path(), spec, true};
+        explorerViewChoice_ = ExplorerViewChoice{path(), spec, true, def.iconPx};
         setViewMode(spec->libfmMode);
     }
     if(auto* window = qobject_cast<MainWindow*>(this->window())) {
@@ -1597,7 +1639,7 @@ void TabPage::setViewMode(Fm::FolderView::ViewMode mode) {
         }
     }
     folderView_->setViewMode(mode);
-    if(folderView_->isVisible()) { // in the current tab
+    if(folderView_->isVisible() && !folderView_->zooming()) { // in the current tab (the wheel leaves the focus where it is)
         folderView_->childView()->setFocus();
     }
     if(prevMode != folderView_->viewMode()) {
@@ -1915,6 +1957,7 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
         connect(computerPage_, &ExplorerComputerPage::statusChanged, this, &TabPage::updateComputerStatus);
         connect(computerPage_, &ExplorerComputerPage::modeChanged, this, &TabPage::computerViewChanged);
         connect(computerPage_, &ExplorerComputerPage::sortChanged, this, &TabPage::computerViewChanged);
+        connect(computerPage_, &ExplorerComputerPage::zoomWheel, this, &TabPage::onZoomWheel);
         connect(computerPage_, &ExplorerComputerPage::columnsResized, this, [this] { recordPageColumns(false); });
         connect(computerPage_, &ExplorerComputerPage::backRequested, this, &TabPage::backwardRequested);
         connect(computerPage_, &ExplorerComputerPage::forwardRequested, this, &TabPage::forwardRequested);

@@ -313,8 +313,9 @@ void PreferencesDialog::syncFoldersPage() {
 }
 
 bool PreferencesDialog::applyFoldersPage(Settings& settings) {
-    const Settings::FolderViewDefault chosen{defaultMode_->currentData().toByteArray(), static_cast<Fm::FolderModel::ColumnId>(defaultSort_->currentData().toInt()),
+    Settings::FolderViewDefault chosen{defaultMode_->currentData().toByteArray(), static_cast<Fm::FolderModel::ColumnId>(defaultSort_->currentData().toInt()),
                                              static_cast<Qt::SortOrder>(defaultOrder_->currentData().toInt())};
+    if(chosen.mode == shownDefault_.mode) chosen.iconPx = shownDefault_.iconPx;   // (the page shows the mode; the size in between came with "Apply to Folders")
     if(chosen == shownDefault_) return false;
     settings.setFolderViewDefault(chosen);
     shownDefault_ = chosen;

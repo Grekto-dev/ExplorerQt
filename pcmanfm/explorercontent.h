@@ -206,6 +206,13 @@ public:
     // OWN size, centred in the (bigger) icon box. libfm's own path (QIcon of a QPixmap) stretches the picture to the box at device pixel ratios above 1.
     void setCentreThumbnails(bool on);
     bool centreThumbnails() const { return centreThumbnails_; }
+    // p20 (Ctrl + wheel, docs/fidelity/ctrl-wheel-zoom.md): libfm throws the pictures of a size away and loads them again at every new one. While the
+    // icons are changing size nothing is loaded: the pictures already there are drawn at the new size. After releaseThumbnails() the final size is
+    // loaded, for the items on screen, and each kept picture stands in until its own arrives.
+    void holdThumbnails();      // before the size changes; the first call of a turn collects the pictures
+    void releaseThumbnails();
+    bool holdingThumbnails() const { return holding_; }
+    qsizetype keptThumbnails() const { return qsizetype(kept_.size()); }
     // Debug 6 (QA2 F1): sorting by the Type column follows the TEXT the column shows (explorerTypeTextOfName), as Explorer does, not the
     // description of the MIME type the base class compares. Folders-first / hidden-last / the name tie-break are the base class's rules.
     void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
@@ -239,6 +246,14 @@ private:
     const QString& typeTextOfInfo(const Fm::FileInfo& info) const;
     void onAppNamesChanged();
     bool centreThumbnails_ = false;
+    struct KeptThumbnail {
+        std::shared_ptr<const Fm::FileInfo> info;   // (keeps the key alive)
+        QImage image, scaled;
+        int size = 0, scaledFor = 0;                // device px of the box `image` was made for / `scaled` fits
+    };
+    QImage keptThumbnail(const QModelIndex& index) const;
+    mutable std::unordered_map<const Fm::FileInfo*, KeptThumbnail> kept_;
+    bool holding_ = false;
     // Type text per (MIME type, file suffix): the label depends on the suffix and on the default application of the type (which can also change: the
     // cache is dropped by Notifier::namesChanged, onAppNamesChanged). A 50 000-row sort asks it ~1.6 million times. Dropped by every sort().
     struct TypeKey {

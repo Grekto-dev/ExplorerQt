@@ -24,10 +24,15 @@
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/core/filepath.h>
 #include "explorercontextmenu.h"
+#include "explorerzoom.h"
+#include <QItemSelection>
 #include <QUrl>
+#include <optional>
 #include <QPointer>
 
 class QLabel;
+class QScrollBar;
+class QTimer;
 
 
 namespace Fm {
@@ -54,10 +59,21 @@ public:
     // thumbnail modes. In the "Ícones grandes" mode (libfm thumbnail mode below the 256 px of "Ícones extra grandes") libfm gets the icon edge
     // iconEdgeFor(size) = size x ExplorerTokens::kLargeIconScale (cell, grid, delegate and hover plate follow it) while the thumbnails are still
     // loaded and drawn at the nominal edge, centred in the same cell.
-    void setIconSize(Fm::FolderView::ViewMode mode, QSize size);
+    // `between` (p20, Ctrl + wheel): a size between two named modes. It is not multiplied: the enlargement of "Large icons" fades out to both sides, so every
+    // notch still makes the icons bigger or smaller.
+    void setIconSize(Fm::FolderView::ViewMode mode, QSize size, bool between = false);
+    bool betweenModes(Fm::FolderView::ViewMode mode) const { return between_[mode - FirstViewMode]; }
+    static int iconEdgeBetween(int nominalEdge);
     void setModel(Fm::ProxyFolderModel* model);
     QSize nominalIconSize(Fm::FolderView::ViewMode mode) const { return nominalIcon_[mode - FirstViewMode]; }
     static int iconEdgeFor(Fm::FolderView::ViewMode mode, int nominalEdge);
+
+    // p20 (Ctrl + wheel): what changes between the two calls (mode, size) keeps the selection, the current item and the focus, places the list as Windows
+    // does and loads no picture. The pictures of the final size are loaded when the wheel rests.
+    void beginZoomStep();
+    void endZoomStep(bool sameLayout);   // only the size changed (Small icons and List are two layouts, for libfm the same one)
+    bool zooming() const { return zoomStep_.has_value(); }
+    static constexpr int kZoomSettleMs = 200;
 
     // "Mostrar mais opções" of the Windows 11 context menu: the CLASSIC menu of the same target (files empty = the folder background) at `globalPos`.
     void showClassicMenu(const Fm::FileInfoList& files, const QPoint& globalPos);
@@ -67,6 +83,9 @@ public:
     void setMargins(QSize size) {
         Fm::FolderView::setMargins(size);
     }
+
+Q_SIGNALS:
+    void zoomWheel(int steps);   // Ctrl + wheel over the items: > 0 = bigger
 
 protected Q_SLOTS:
     void onNewWindow();
@@ -108,7 +127,24 @@ private:
     QPointer<QLabel> emptyLabel_;   // owned by the child view's viewport, which libfm-qt recreates on mode changes
     bool explorerDark_ = false;
     QSize nominalIcon_[NumViewModes];
+    bool between_[NumViewModes] = {};
     void syncThumbnailSize();
+    struct ZoomPlace {
+        QPointer<QScrollBar> bar;
+        int value = 0, reach = 0;
+        double unit = 0;
+    };
+    ZoomPlace zoomPlace() const;
+    void placeZoomStep(const ZoomPlace& before, bool sameLayout);
+    struct ZoomStep {
+        QItemSelection selection;
+        QModelIndex current;
+        ZoomPlace place;
+        bool focused = false;
+    };
+    std::optional<ZoomStep> zoomStep_;
+    ExplorerZoom::Wheel zoomWheel_;
+    QTimer* zoomSettle_ = nullptr;   // single shot, armed by a step only
     bool leftGesture_ = false;
     ExplorerDnd::AutoScroller* autoScroll_ = nullptr;
     QPointer<QAbstractItemView> autoScrollArea_;

@@ -24,6 +24,7 @@
 #include <functional>
 #include "explorerneterrors.h"
 #include "explorervolumeactions.h"
+#include "explorerzoom.h"
 #include <memory>
 
 class QMenu;
@@ -265,6 +266,7 @@ Q_SIGNALS:
     void openRequested(const QString& uri, int target);   // OpenTarget; the host navigates
     void statusChanged();                                   // item count / selection changed
     void modeChanged();
+    void zoomWheel(int steps);   // Ctrl + wheel: > 0 = bigger
     void sortChanged();
     void backRequested();
     void forwardRequested();
@@ -274,6 +276,7 @@ Q_SIGNALS:
 protected:
     void paintEvent(QPaintEvent* event) override;
     void resizeEvent(QResizeEvent* event) override;
+    void wheelEvent(QWheelEvent* event) override;   // p20: with Ctrl it changes the mode
     void mousePressEvent(QMouseEvent* event) override;
     void mouseReleaseEvent(QMouseEvent* event) override;
     void mouseDoubleClickEvent(QMouseEvent* event) override;
@@ -379,6 +382,7 @@ private:
     QList<Group> groups_;
     QSet<int> collapsedKeys_;      // group keys collapsed by the user (survive rebuilds)
     QSet<QString> selection_;
+    ExplorerZoom::Wheel zoomWheel_;
     QString currentId_;
     QString anchorId_;
     QString hoverId_;

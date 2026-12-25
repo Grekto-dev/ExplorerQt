@@ -379,7 +379,13 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
             }
         }
     }
-    const QVariant base = Fm::ProxyFolderModel::data(index, role);
+    const bool decoration = role == Qt::DecorationRole && col == 0;
+    // p20: while the size changes libfm is not asked for a picture (the question itself starts loading it)
+    QVariant base = decoration && holding_ ? QSortFilterProxyModel::data(index, role) : Fm::ProxyFolderModel::data(index, role);
+    if(decoration && !kept_.empty()) {
+        if(base.metaType() == QMetaType::fromType<QImage>()) kept_.erase(fileInfoFromIndex(index).get());   // its own picture arrived
+        else if(const QImage picture = keptThumbnail(index); !picture.isNull()) base = picture;
+    }
     // The icon of a file or folder comes from the same layers and the same frame as every other icon of the app (explorerfileicon.h); a
     // thumbnail (a QImage) is not an icon and stays as libfm made it.
     if(role == Qt::DecorationRole && col == 0 && base.metaType() == QMetaType::fromType<QIcon>()) {
@@ -509,6 +515,8 @@ Qt::ItemFlags ExplorerFolderProxy::flags(const QModelIndex& index) const {
 
 void ExplorerFolderProxy::setSourceModel(QAbstractItemModel* model) {
     folderModelSource_ = qobject_cast<Fm::FolderModel*>(model) != nullptr;
+    kept_.clear();   // the pictures of another folder
+    holding_ = false;
     search_ = qobject_cast<ExplorerSearchModel*>(model);   // before the base class sorts/filters the new rows
     Fm::ProxyFolderModel::setSourceModel(model);
     if(search_) { if(model && rowCount() > 0) Q_EMIT headerDataChanged(Qt::Horizontal, 0, columnCount() - 1); }
@@ -538,6 +546,42 @@ void ExplorerFolderProxy::onOriginsChanged() {
     if(rows <= 0) return;
     Q_EMIT dataChanged(index(0, Fm::FolderModel::ColumnFileOwner), index(rows - 1, Fm::FolderModel::ColumnFileOwner), {Qt::DisplayRole});
     if(sortColumn() == Fm::FolderModel::ColumnFileOwner) invalidate();   // the order depends on the answer
+}
+
+void ExplorerFolderProxy::holdThumbnails() {
+    if(holding_) return;
+    holding_ = true;
+    auto* source = qobject_cast<Fm::FolderModel*>(sourceModel());
+    const int size = thumbnailSize();
+    if(!source || !showThumbnails() || size <= 0) return;
+    // what an earlier turn kept is still better than nothing for an item whose picture did not arrive in between
+    for(int row = 0, rows = source->rowCount(); row < rows; ++row) {
+        const auto* item = source->itemFromIndex(source->index(row, 0));
+        if(!item) continue;
+        for(const auto& thumbnail : item->thumbnails) {
+            if(thumbnail.size == size && thumbnail.status == Fm::FolderModelItem::ThumbnailLoaded && !thumbnail.image.isNull())
+                kept_[item->info.get()] = KeptThumbnail{item->info, thumbnail.image, QImage(), size, 0};
+        }
+    }
+}
+
+void ExplorerFolderProxy::releaseThumbnails() { holding_ = false; }
+
+// The kept picture of an item at the size of now. A picture smaller than the box it was made for is as big as the file: it does not grow.
+QImage ExplorerFolderProxy::keptThumbnail(const QModelIndex& index) const {
+    const auto info = fileInfoFromIndex(index);
+    const auto it = kept_.find(info.get());
+    const int box = const_cast<ExplorerFolderProxy*>(this)->thumbnailSize();   // (the base getter is not const)
+    if(it == kept_.end() || box <= 0) return QImage();
+    KeptThumbnail& k = it->second;
+    if(k.scaledFor != box) {
+        const int edge = qMax(k.image.width(), k.image.height());
+        const int target = edge < k.size - 1 ? qMin(edge, box) : box;
+        k.scaled = target == edge ? k.image : k.image.scaled(target, target, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        k.scaled.setDevicePixelRatio(qApp->devicePixelRatio());
+        k.scaledFor = box;
+    }
+    return k.scaled;
 }
 
 void ExplorerFolderProxy::setCentreThumbnails(bool on) {

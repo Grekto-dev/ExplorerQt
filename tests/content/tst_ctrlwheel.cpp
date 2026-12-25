@@ -1,0 +1,634 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Grekto
+// p20: Ctrl + mouse wheel changes the size of the icons, then the view mode (docs/fidelity/ctrl-wheel-zoom.md). Real wheel events through the native window
+// (QTest::wheelEvent), real windows, offscreen. ctrl-wheel-zoom.json holds what was measured on Windows 11; the table of the app is checked against it.
+// The Recycle Bin slot runs inside tests/nav/run-trashlive.sh (a private bin): tst_ctrlwheel theRecycleBin
+#include "application.h"
+#include "mainwindow.h"
+#include "tabpage.h"
+#include "view.h"
+#include "explorercomputerpage.h"
+#include "explorercontent.h"
+#include "explorerfolderviews.h"
+#include "explorersearchmodel.h"
+#include "explorerzoom.h"
+#include "settings.h"
+#include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/folderitemdelegate.h>
+#include <libfm-qt6/foldermodel.h>
+#include <QtTest>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QListView>
+#include <QScrollBar>
+#include <QTemporaryDir>
+#include <QTextEdit>
+#include <QMenu>
+#include <QLineEdit>
+#include <QTabBar>
+#include <QTreeView>
+#include <time.h>
+
+using namespace PCManFM;
+using namespace Qt::StringLiterals;
+
+namespace {
+double cpuMs() { timespec ts; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts); return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6; }
+constexpr auto Ctrl = Qt::ControlModifier;
+}
+
+class CtrlWheelTest : public QObject {
+    Q_OBJECT
+    QTemporaryDir fixture_;
+    using WinPtr = std::unique_ptr<MainWindow>;
+    static Settings& st() { return static_cast<Application*>(qApp)->settings(); }
+    static ExplorerFolderViews& store() { return *ExplorerFolderViews::instance(); }
+    static Fm::FilePath fp(const QString& p) { return Fm::FilePath::fromLocalPath(p.toUtf8().constData()); }
+    static View* viewOf(MainWindow& w) { return w.currentPage()->folderView(); }
+    static QAbstractItemView* listOf(MainWindow& w) { return viewOf(w)->childView(); }
+
+    WinPtr open(const QString& dir, const char* mode = nullptr) {
+        WinPtr w(new MainWindow(fp(dir)));
+        w->resize(1000, 640);
+        w->show();
+        (void)QTest::qWaitForWindowExposed(w.get());
+        w->activateWindow();
+        for(int i = 0; i < 300 && !(listOf(*w)->model() && listOf(*w)->model()->rowCount() > 0); ++i) QTest::qWait(20);
+        QTest::qWait(100);
+        if(mode) { explorerApplyViewMode(w->currentPage(), mode); QTest::qWait(60); }
+        return w;
+    }
+    // the wheel over a widget, through its window, as the mouse does it
+    static void wheel(QWidget* over, int units, Qt::KeyboardModifiers mods = Ctrl, QPoint at = QPoint(), QPoint pixels = QPoint(), Qt::ScrollPhase phase = Qt::NoScrollPhase) {
+        QWidget* top = over->window();
+        if(at.isNull()) at = over->rect().center();
+        QTest::wheelEvent(top->windowHandle(), over->mapTo(top, at), QPoint(0, units), pixels, mods, phase);
+    }
+    // whole notches, each one done before the next
+    static void roll(MainWindow& w, int notches, QPoint at = QPoint()) {
+        for(int i = 0; i < qAbs(notches); ++i) { wheel(listOf(w)->viewport(), notches > 0 ? 120 : -120, Ctrl, at); QCoreApplication::processEvents(); }
+    }
+    static QString where(MainWindow& w) {   // "mode" or "mode@px"
+        const char* id = w.currentPage()->explorerViewModeId();
+        const int px = w.currentPage()->explorerViewIconPx();
+        return QString::fromLatin1(id ? id : "?") + (px ? u'@' + QString::number(px) : QString());
+    }
+    static QString checkedRow(MainWindow& w) {
+        const auto* group = w.findChild<QMenu*>(u"menu_View_2"_s);
+        QStringList on;
+        for(auto* a : group->actions()) if(a->isChecked() && explorerViewModeSpec(a->data().toByteArray().constData())) on << a->data().toString();
+        return on.join(u',');
+    }
+    static QJsonObject onDisk(const QString& key) {
+        QFile f(st().profileDir(st().profileName()) + u"/folder-views.json"_s);
+        return f.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(f.readAll()).object().value(u"folders"_s).toObject().value(key).toObject() : QJsonObject();
+    }
+    static QStringList selectedNames(MainWindow& w) {
+        QStringList out;
+        for(const auto& f : w.currentPage()->selectedFiles()) out << f->displayName();
+        out.sort();
+        return out;
+    }
+    static QModelIndex named(MainWindow& w, const QString& name) {
+        auto* m = listOf(w)->model();
+        for(int r = 0; r < m->rowCount(); ++r) if(m->index(r, 0).data().toString() == name) return m->index(r, 0);
+        return {};
+    }
+    QString few() const { return fixture_.filePath(u"few"_s); }
+    QString many() const { return fixture_.filePath(u"many"_s); }
+    QString photos() const { return fixture_.filePath(u"photos"_s); }
+
+private Q_SLOTS:
+    void initTestCase() {
+        QVERIFY(fixture_.isValid());
+        QDir d(fixture_.path());
+        for(const char* n : {"few", "few/Pasta", "many", "photos"}) QVERIFY(d.mkdir(QString::fromLatin1(n)));
+        const auto put = [](const QString& p) { QFile f(p); if(f.open(QIODevice::WriteOnly)) f.write("x"); };
+        for(int i = 0; i < 12; ++i) put(few() + u"/item %1.txt"_s.arg(i, 2, 10, QLatin1Char('0')));
+        for(int i = 0; i < 5000; ++i) put(many() + u"/arquivo %1.txt"_s.arg(i, 4, 10, QLatin1Char('0')));
+        for(int i = 0; i < 60; ++i) {
+            QImage img(640, 480, QImage::Format_RGB32);
+            img.fill(QColor::fromHsv(i * 6, 200, 220));
+            QVERIFY(img.save(photos() + u"/foto %1.png"_s.arg(i, 2, 10, QLatin1Char('0'))));
+        }
+    }
+    void init() { store().clear(); st().setRememberFolderViews(true); st().setFolderViewDefault(Settings::factoryFolderViewDefault()); }
+
+    // ---- the rule, against every number measured -------------------------------------------------------------------------------------------
+    static QJsonObject measured() { QFile f(QStringLiteral(CTRL_WHEEL_JSON)); return f.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(f.readAll()).object() : QJsonObject(); }
+    static QString asMeasured(const ExplorerZoom::Stop& s) {   // "icons 96", as the fixture says it (icons: the name below, small: beside)
+        const auto below = QList<QByteArray>{"list", "details", "tiles", "content"};
+        if(below.contains(s.mode)) return QString::fromLatin1(s.mode);
+        return (s.mode == "s" ? u"small "_s : u"icons "_s) + QString::number(s.px);
+    }
+    static QString said(const QJsonValue& v) {
+        const QString kind = v.toArray().at(0).toString();
+        return kind == u"icons" || kind == u"small" ? kind + u' ' + QString::number(v.toArray().at(1).toInt()) : kind;
+    }
+    static QString stepped(const ExplorerZoom::Stop& from, int steps) { return asMeasured(ExplorerZoom::walk(from, steps, [](const QByteArray&) { return true; }).value_or(from)); }
+
+    void theSequenceIsTheMeasuredOne() {
+        const QJsonObject m = measured();
+        QCOMPARE(m.value(u"notch"_s).toObject().size(), 241);
+        QStringList wrong;
+        const auto check = [&](const QString& what, const QString& is, const QString& want) { if(is != want) wrong << what + u": "_s + is + u", Windows "_s + want; };
+        const auto notch = m.value(u"notch"_s).toObject();
+        for(auto it = notch.begin(); it != notch.end(); ++it) {
+            const int px = it.key().toInt();
+            const ExplorerZoom::Stop from{ExplorerZoom::modeOfSize(px), px};
+            check(it.key() + u" up"_s, stepped(from, 1), said(it.value().toArray().at(0)));
+            check(it.key() + u" down"_s, stepped(from, -1), said(it.value().toArray().at(1)));
+        }
+        const auto named = m.value(u"named"_s).toObject();
+        for(auto it = named.begin(); it != named.end(); ++it) {
+            const ExplorerZoom::Stop from{it.key().toLatin1(), explorerViewModeSpec(it.key().toLatin1().constData())->windowsIconPx};
+            check(it.key() + u" up"_s, stepped(from, 1), said(it.value().toObject().value(u"up"_s)));
+            check(it.key() + u" down"_s, stepped(from, -1), said(it.value().toObject().value(u"down"_s)));
+        }
+        const auto way = [&](const char* key, ExplorerZoom::Stop from, int step) {
+            const QJsonArray a = m.value(QLatin1String(key)).toArray();
+            for(int i = 0; i < a.size(); ++i) check(QLatin1String(key) + u' ' + QString::number(i), stepped(from, i * step), said(a.at(i)));
+            check(QLatin1String(key) + u" end"_s, stepped(from, int(a.size() + 5) * step), said(a.last()));   // it stops there
+        };
+        way("down_from_256", {"xl", 256}, -1);
+        way("up_from_content", {"content", 32}, 1);
+        QVERIFY2(wrong.isEmpty(), qPrintable(wrong.join(u"\n"_s)));
+    }
+
+    // Tiles and Content have no layout in folders: the way ends at Details
+    void aModeFoldersDoNotHaveIsPassedOver() {
+        const auto folders = [](const QByteArray& mode) { return explorerViewModeSpec(mode.constData())->available; };
+        QVERIFY(!ExplorerZoom::walk({"details", 16}, -1, folders));
+        QVERIFY(!ExplorerZoom::walk({"xl", 256}, 1, folders));
+        QCOMPARE(ExplorerZoom::walk({"xl", 256}, -100, folders)->mode, QByteArray("details"));
+        QCOMPARE(ExplorerZoom::walk({"details", 16}, 1, [](const QByteArray& mode) { return mode != "list"; })->mode, QByteArray("s"));
+    }
+
+    // every notch makes the icons on the screen bigger, also around "Large icons", which this application draws 10 % bigger than Windows
+    void everyNotchChangesTheIconsOnScreen() {
+        int last = 0;
+        for(int p = 0; p <= ExplorerZoom::kPositions; p += 2) {
+            const int px = ExplorerZoom::sizeAt(p), edge = View::iconEdgeBetween(px);
+            QVERIFY2(edge > last, QByteArray::number(px).constData());
+            last = edge;
+        }
+        QCOMPARE(View::iconEdgeBetween(48), 48);
+        QVERIFY(View::iconEdgeBetween(95) < 106 && View::iconEdgeBetween(102) > 106);
+        QCOMPARE(View::iconEdgeBetween(256), 256);
+    }
+
+    // ---- the wheel over a folder -----------------------------------------------------------------------------------------------------------
+    void theWheelWalksTheWholeWayInAFolder() {
+        auto w = open(few(), "xl");
+        QPointer<QAbstractItemView> list = listOf(*w);
+        const QJsonArray down = measured().value(u"down_from_256"_s).toArray();
+        for(int i = 1; i < down.size(); ++i) {
+            roll(*w, -1);
+            const QString want = said(down.at(i));
+            if(want == u"tiles" || want == u"content") { QCOMPARE(where(*w), u"details"_s); continue; }
+            const int px = viewOf(*w)->nominalIconSize(viewOf(*w)->viewMode()).width();
+            const QByteArray id = w->currentPage()->explorerViewModeId();
+            QCOMPARE(asMeasured({id, px}), want);
+            QCOMPARE(viewOf(*w)->betweenModes(viewOf(*w)->viewMode()) ? View::iconEdgeBetween(px) : View::iconEdgeFor(viewOf(*w)->viewMode(), px), listOf(*w)->iconSize().width());
+            auto* lv = qobject_cast<QListView*>(listOf(*w));
+            QCOMPARE(lv != nullptr, want != u"details"_s);
+            if(lv) {
+                QCOMPARE(lv->viewMode() == QListView::IconMode, want.startsWith(u"icons"));   // the name under the icon / beside it
+                QVERIFY2(list == lv, "the list was made again for a size");
+            }
+        }
+        roll(*w, 60);
+        QCOMPARE(where(*w), u"xl"_s);
+        roll(*w, 1);
+        QCOMPARE(where(*w), u"xl"_s);
+    }
+
+    void aPlainWheelScrollsAndChangesNothing() {
+        auto w = open(many(), "l");
+        auto* bar = listOf(*w)->verticalScrollBar();
+        for(const auto mods : {Qt::KeyboardModifiers(Qt::NoModifier), Qt::KeyboardModifiers(Qt::ShiftModifier)}) {
+            bar->setValue(0);
+            for(int i = 0; i < 3; ++i) wheel(listOf(*w)->viewport(), -120, mods);
+            QTRY_VERIFY(bar->value() > 0);
+            QTest::qWait(300);   // (the smooth scroll of libfm)
+            QCOMPARE(where(*w), u"l"_s);
+        }
+        // and Ctrl + wheel does not scroll at the end of the way either
+        explorerApplyViewMode(w->currentPage(), "xl");
+        QTest::qWait(100);
+        bar->setValue(0);
+        wheel(listOf(*w)->viewport(), 120);
+        listOf(*w)->verticalScrollBar()->setValue(500);
+        wheel(listOf(*w)->viewport(), 120);
+        QTest::qWait(300);
+        QCOMPARE(listOf(*w)->verticalScrollBar()->value(), 500);
+    }
+
+    void smallTurnsAddUpAndABigOneIsOneStep() {
+        auto w = open(few(), "l");
+        QWidget* vp = listOf(*w)->viewport();
+        for(int i = 0; i < 3; ++i) wheel(vp, 30);
+        QCoreApplication::processEvents();
+        QCOMPARE(where(*w), u"l"_s);
+        wheel(vp, 30);
+        QTRY_COMPARE(where(*w), u"l@102"_s);
+        wheel(vp, 90);
+        wheel(vp, -30);   // the other way: what was left is forgotten
+        wheel(vp, 60);
+        wheel(vp, 30);
+        QCoreApplication::processEvents();
+        QCOMPARE(where(*w), u"l@102"_s);
+        wheel(vp, 30);
+        QTRY_COMPARE(where(*w), u"l@110"_s);
+        wheel(vp, 600);   // one event, one step, as on Windows
+        QTRY_COMPARE(where(*w), u"l@118"_s);
+        // the wheel rested in between
+        wheel(vp, 90);
+        QTest::qWait(ExplorerZoom::Wheel::kRestMs + 100);
+        wheel(vp, 90);
+        QCoreApplication::processEvents();
+        QCOMPARE(where(*w), u"l@118"_s);
+    }
+
+    void aTouchpadMakesOneStepPerNotchAndItsMomentumNone() {
+        auto w = open(few(), "l");
+        QWidget* vp = listOf(*w)->viewport();
+        wheel(vp, 8, Ctrl, {}, QPoint(0, 1), Qt::ScrollBegin);
+        for(int i = 0; i < 20; ++i) wheel(vp, 8, Ctrl, {}, QPoint(0, 1), Qt::ScrollUpdate);   // 160 units and the 8 of the beginning
+        for(int i = 0; i < 100; ++i) wheel(vp, 60, Ctrl, {}, QPoint(0, 8), Qt::ScrollMomentum);
+        QTest::qWait(50);
+        QCOMPARE(where(*w), u"l@102"_s);
+        wheel(vp, 100, Ctrl, {}, QPoint(0, 8), Qt::ScrollUpdate);   // (nothing is left of the gesture before)
+        QTest::qWait(50);
+        QCOMPARE(where(*w), u"l@102"_s);
+    }
+
+    // turns that arrive faster than the list is laid out all count
+    void fastNotchesAreNotLost() {
+        auto w = open(few(), "l");
+        QWidget* vp = listOf(*w)->viewport();
+        const QPointF at(vp->rect().center());
+        for(int i = 0; i < 10; ++i) QCoreApplication::postEvent(vp, new QWheelEvent(at, vp->mapToGlobal(at), {}, QPoint(0, -120), Qt::NoButton, Ctrl, Qt::NoScrollPhase, false));
+        QCoreApplication::processEvents();
+        QTRY_COMPARE(viewOf(*w)->nominalIconSize(viewOf(*w)->viewMode()).width(), 47);
+    }
+
+    // ---- what stays ------------------------------------------------------------------------------------------------------------------------
+    void theSelectionTheCurrentItemAndTheFocusStay() {
+        auto w = open(few(), "m");
+        auto* list = listOf(*w);
+        list->setFocus();
+        for(const char* n : {"item 03.txt", "item 07.txt"}) list->selectionModel()->select(named(*w, QString::fromLatin1(n)), QItemSelectionModel::Select);
+        list->selectionModel()->setCurrentIndex(named(*w, u"item 07.txt"_s), QItemSelectionModel::NoUpdate);
+        const QStringList want{u"item 03.txt"_s, u"item 07.txt"_s};
+        QCOMPARE(selectedNames(*w), want);
+        for(const int way : {-30, 60, -60}) {   // through Details, which is another view, and back
+            for(int i = 0; i < qAbs(way); ++i) {
+                roll(*w, way > 0 ? 1 : -1);
+                QVERIFY2(selectedNames(*w) == want, qPrintable(where(*w) + u": "_s + selectedNames(*w).join(u',')));
+                QCOMPARE(listOf(*w)->currentIndex().siblingAtColumn(0).data().toString(), u"item 07.txt"_s);
+                QCOMPARE(QApplication::focusWidget(), listOf(*w));
+            }
+        }
+        if(auto* tree = qobject_cast<QTreeView*>(listOf(*w))) QCOMPARE(tree->selectionModel()->selectedRows().size(), 2);   // whole rows
+        else QFAIL("not in Details");
+        // the keyboard goes on from the current item
+        QTest::keyClick(listOf(*w), Qt::Key_Down);
+        QCOMPARE(selectedNames(*w), QStringList{u"item 08.txt"_s});
+    }
+
+    void theFocusOfAnotherWidgetStays() {
+        auto w = open(few(), "list");
+        auto* box = w->findChild<QLineEdit*>(u"explorerSearch"_s);
+        QVERIFY(box);
+        box->setFocus();
+        QTRY_VERIFY(box->hasFocus());
+        roll(*w, -1);   // Details: a new view
+        QCOMPARE(where(*w), u"details"_s);
+        QVERIFY(box->hasFocus());
+        roll(*w, 3);
+        QVERIFY(box->hasFocus());
+    }
+
+    void aNameBeingEditedIsNotTakenAway() {
+        auto w = open(few(), "l");
+        auto* list = listOf(*w);
+        list->setCurrentIndex(named(*w, u"item 02.txt"_s));
+        list->edit(named(*w, u"item 02.txt"_s));
+        QTest::qWait(50);
+        QPointer<QTextEdit> editor = list->viewport()->findChild<QTextEdit*>();
+        QVERIFY(editor);
+        wheel(list->viewport(), 120, Ctrl, QPoint(list->viewport()->width() - 5, list->viewport()->height() - 5));
+        QTest::qWait(50);
+        QVERIFY(editor);
+        QCOMPARE(where(*w), u"l"_s);
+    }
+
+    // Windows: position' = (position + K) * row' / row - K, K = the viewport from the top of the first row down; whatever the pointer is on or is selected
+    void theListScrollsWithTheSizeOfItsRows() {
+        auto w = open(many(), "l");
+        const auto row = [&] { return qobject_cast<Fm::FolderItemDelegate*>(listOf(*w)->itemDelegateForColumn(0))->itemSize().height(); };
+        auto* bar = listOf(*w)->verticalScrollBar();
+        const int k = listOf(*w)->viewport()->height();
+        const QList<QPoint> pointers{{10, 10}, {400, 300}};
+        for(const int notch : {1, -1, -1, 1, 1}) {
+            for(const int from : {900, 20000, 61234}) {
+                for(const QPoint& at : pointers) {
+                    const QString before = where(*w);
+                    bar->setValue(from);
+                    const int old = row();
+                    roll(*w, notch, at);
+                    QVERIFY(row() != old);
+                    QCOMPARE(bar->value(), qRound((from + k) * double(row()) / old - k));
+                    roll(*w, -notch, at);
+                    QCOMPARE(where(*w), before == u"l"_s ? u"l@95"_s : before);   // (96 is not on the way back)
+                }
+            }
+            roll(*w, notch);
+        }
+        bar->setValue(0);   // the top stays the top
+        roll(*w, 3);
+        QCOMPARE(bar->value(), 0);
+        roll(*w, -3);
+        QCOMPARE(bar->value(), 0);
+        bar->setValue(bar->maximum());   // and the end is the end
+        roll(*w, -1);
+        QCOMPARE(bar->value(), bar->maximum());
+    }
+
+    void anotherModeStartsAtTheTop() {
+        auto w = open(many(), "m");
+        roll(*w, -5);
+        QCOMPARE(where(*w), u"m@33"_s);
+        const auto bars = [&] { return listOf(*w)->verticalScrollBar()->value() + listOf(*w)->horizontalScrollBar()->value(); };
+        const auto away = [&] { auto* l = listOf(*w); (l->verticalScrollBar()->maximum() > 0 ? l->verticalScrollBar() : l->horizontalScrollBar())->setValue(700); QVERIFY(bars() > 0); };
+        for(const auto& step : QList<QPair<int, QString>>{{-1, u"s@31"_s}, {1, u"m@33"_s}}) { away(); roll(*w, step.first); QCOMPARE(where(*w), step.second); QCOMPARE(bars(), 0); }
+        explorerApplyViewMode(w->currentPage(), "s");
+        QTest::qWait(50);
+        for(const auto& step : QList<QPair<int, QString>>{{-1, u"list"_s}, {-1, u"details"_s}, {1, u"list"_s}, {1, u"s"_s}}) { away(); roll(*w, step.first); QCOMPARE(where(*w), step.second); QCOMPARE(bars(), 0); }
+    }
+
+    // ---- remembered ------------------------------------------------------------------------------------------------------------------------
+    void theSizeIsRememberedPerFolderAndWrittenOnce() {
+        auto w = open(few(), "l");
+        store().flush();
+        roll(*w, 3);   // 96 -> 102 -> 110 -> 118
+        QCOMPARE(where(*w), u"l@118"_s);
+        QVERIFY(store().hasPendingWrite());
+        QCOMPARE(onDisk(few()).value(u"px"_s).toInt(), 0);   // not at every notch
+        w->currentPage()->chdir(fp(photos()));
+        QTest::qWait(200);
+        QCOMPARE(where(*w), QString::fromLatin1(Settings::factoryFolderViewDefault().mode));   // no default of the others
+        w->currentPage()->chdir(fp(few()));
+        QTest::qWait(200);
+        QCOMPARE(where(*w), u"l@118"_s);
+        QTRY_COMPARE(onDisk(few()).value(u"px"_s).toInt(), 118);
+        QCOMPARE(onDisk(few()).value(u"mode"_s).toString(), u"l"_s);
+        QVERIFY(!store().hasPendingWrite());
+        // Preferences applied: the size of the folder stays
+        w->currentPage()->updateFromSettings(st());
+        QCOMPARE(viewOf(*w)->nominalIconSize(viewOf(*w)->viewMode()).width(), 118);
+        // a choice in the menu forgets the size in between
+        explorerApplyViewMode(w->currentPage(), "l");
+        QCOMPARE(where(*w), u"l"_s);
+        QVERIFY(!store().lookup(few())->iconPx);
+        w->currentPage()->reload();
+        QTest::qWait(100);
+        QCOMPARE(viewOf(*w)->nominalIconSize(viewOf(*w)->viewMode()).width(), 96);
+    }
+
+    void closingRightAfterTheWheelLosesNothing() {
+        auto w = open(few(), "l");
+        roll(*w, 2);
+        w.reset();
+        store().flush();    // what aboutToQuit does
+        store().reload();   // the next start
+        w = open(few());
+        QCOMPARE(where(*w), u"l@110"_s);
+        QCOMPARE(listOf(*w)->iconSize().width(), View::iconEdgeBetween(110));
+    }
+
+    void withoutRememberingNothingIsWritten() {
+        st().setRememberFolderViews(false);
+        auto w = open(few(), "l");
+        roll(*w, 2);
+        QCOMPARE(where(*w), u"l@110"_s);
+        QCOMPARE(store().size(), 0);
+        QVERIFY(!store().hasPendingWrite());
+    }
+
+    // two tabs, then two processes (two stores over one file)
+    void twoTabsAndTwoProcesses() {
+        auto w = open(few(), "l");
+        w->addTab(fp(photos()));
+        QTest::qWait(300);
+        explorerApplyViewMode(w->currentPage(), "m");
+        roll(*w, 1);
+        QCOMPARE(where(*w), u"m@50"_s);
+        w->findChild<QTabBar*>(u"explorerTabs"_s)->setCurrentIndex(0);
+        QTest::qWait(100);
+        QCOMPARE(where(*w), u"l"_s);
+        roll(*w, 1);
+        QCOMPARE(store().lookup(photos())->iconPx, 50);
+        QCOMPARE(store().lookup(few())->iconPx, 102);
+
+        const QString file = fixture_.filePath(u"two.json"_s);
+        ExplorerFolderViews a(file), b(file);
+        a.rememberZoom(u"/x"_s, "l", 102);   // waits in A
+        b.rememberZoom(u"/y"_s, "m", 50);    // waits in B
+        ExplorerFolderViews::Columns columns;
+        columns.widths.insert(1, 222);
+        b.rememberColumns(u"/x"_s, columns);
+        b.flush();
+        a.rememberZoom(u"/x"_s, "l", 110);
+        QCOMPARE(a.lookup(u"/y"_s)->iconPx, 50);              // A saw what B wrote
+        QCOMPARE(a.lookup(u"/x"_s)->iconPx, 110);             // and kept its own waiting size
+        QCOMPARE(a.lookup(u"/x"_s)->columns.widths.value(1), 222);   // beside the columns of B
+        a.flush();
+        b.reload();
+        for(auto* s : {&a, &b}) {
+            QCOMPARE(s->lookup(u"/x"_s)->iconPx, 110);
+            QCOMPARE(s->lookup(u"/x"_s)->columns.widths.value(1), 222);
+            QCOMPARE(s->lookup(u"/y"_s)->iconPx, 50);
+        }
+    }
+
+    // the file of 0.5.0 is valid, a bad size is no size, and the file keeps the version 0.5.0 reads
+    void theFileOfOlderVersions() {
+        const QString file = fixture_.filePath(u"old.json"_s);
+        const auto write = [&](const QByteArray& json) { QFile f(file); if(f.open(QIODevice::WriteOnly)) f.write(json); };
+        write(R"({"version":2,"folders":{"/a":{"mode":"l","col":3,"ord":1,"t":5},"/b":{"mode":"m","px":9999,"t":5},"/c":{"mode":"m","px":"x","t":5},"/d":{"px":100,"col":1,"t":5}}})");
+        ExplorerFolderViews s(file);
+        QCOMPARE(s.lookup(u"/a"_s)->mode, QByteArray("l"));
+        QCOMPARE(s.lookup(u"/a"_s)->sortColumn, 3);
+        for(const char* k : {"/a", "/b", "/c", "/d"}) QCOMPARE(s.lookup(QString::fromLatin1(k))->iconPx, 0);
+        s.rememberZoom(u"/a"_s, "l", 118);
+        s.flush();
+        QFile f(file);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        const QJsonObject root = QJsonDocument::fromJson(f.readAll()).object();
+        QCOMPARE(root.value(u"version"_s).toInt(), 2);
+        const QJsonObject a = root.value(u"folders"_s).toObject().value(u"/a"_s).toObject();
+        QCOMPARE(a.value(u"mode"_s).toString(), u"l"_s);   // what 0.5.0 shows
+        QCOMPARE(a.value(u"px"_s).toInt(), 118);
+        QCOMPARE(a.value(u"col"_s).toInt(), 3);
+    }
+
+    // "Apply to Folders" takes the size along; "Reset Folders" forgets it; the default is saved and read again
+    void applyToFoldersTakesTheSize() {
+        auto w = open(few(), "l");
+        roll(*w, 4);
+        QCOMPARE(where(*w), u"l@126"_s);
+        auto* page = w->currentPage();
+        st().setFolderViewDefault({page->nearestExplorerViewModeId(), Fm::FolderModel::ColumnFileName, Qt::AscendingOrder, page->explorerViewIconPx()});
+        store().clear();
+        w->applyExplorerFolderDefaults(st(), false, true);
+        QCOMPARE(where(*w), u"l@126"_s);
+        page->chdir(fp(photos()));
+        QTest::qWait(200);
+        QCOMPARE(where(*w), u"l@126"_s);
+        QVERIFY(st().save(st().profileName()));
+        QVERIFY(st().load(st().profileName()));
+        QCOMPARE(st().folderViewDefault().iconPx, 126);
+        st().setFolderViewDefault(Settings::factoryFolderViewDefault());
+        store().clear();
+        w->applyExplorerFolderDefaults(st(), false, true);
+        QCOMPARE(where(*w), u"details"_s);
+        QVERIFY(st().save(st().profileName()));
+        QVERIFY(st().load(st().profileName()));
+        QCOMPARE(st().folderViewDefault(), Settings::factoryFolderViewDefault());
+    }
+
+    // ---- the other places ------------------------------------------------------------------------------------------------------------------
+    void thisPcWalksItsOwnModes() {
+        auto w = open(few());
+        w->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTest::qWait(300);
+        auto* page = w->findChild<ExplorerComputerPage*>();
+        QVERIFY(page && page->isVisible());
+        page->setModeId("xl");
+        const auto turn = [&](int units, Qt::KeyboardModifiers mods = Ctrl) { wheel(page->viewport(), units, mods); QCoreApplication::processEvents(); return QByteArray(page->currentModeId()); };
+        for(const char* id : {"l", "m", "s", "list", "details", "tiles", "content", "content"}) QCOMPARE(turn(-120), QByteArray(id));
+        QCOMPARE(checkedRow(*w), u"content"_s);
+        QCOMPARE(turn(-120, Qt::NoModifier), QByteArray("content"));
+        for(const char* id : {"tiles", "details"}) QCOMPARE(turn(120), QByteArray(id));
+        store().flush();
+        QCOMPARE(onDisk(u"computer:///"_s).value(u"mode"_s).toString(), u"details"_s);
+    }
+
+    void theResultsOfASearch() {
+        auto w = open(few(), "l");
+        auto* box = w->findChild<QLineEdit*>(u"explorerSearch"_s);
+        box->setFocus();
+        QTest::keyClicks(box, u"item"_s);
+        QTRY_VERIFY(w->currentPage()->searchActive() && w->currentPage()->searchSession()->finished());
+        QTRY_COMPARE(listOf(*w)->model()->rowCount(), 12);
+        const QString before = where(*w);
+        roll(*w, 1);
+        QVERIFY(where(*w) != before);
+        QCOMPARE(listOf(*w)->model()->rowCount(), 12);
+        QVERIFY(w->currentPage()->searchActive());
+    }
+
+    void theRecycleBin() {
+        if(qEnvironmentVariableIsEmpty("TRASHLIVE_HOME")) QSKIP("runs inside tests/nav/run-trashlive.sh");
+        const QString bin = qEnvironmentVariable("XDG_DATA_HOME") + u"/Trash"_s;
+        QVERIFY(QDir().mkpath(bin + u"/files"_s) && QDir().mkpath(bin + u"/info"_s));
+        QFile i(bin + u"/info/velho.txt.trashinfo"_s), f(bin + u"/files/velho.txt"_s);
+        QVERIFY(i.open(QIODevice::WriteOnly) && f.open(QIODevice::WriteOnly));
+        i.write("[Trash Info]\nPath=/home/u/velho.txt\nDeletionDate=2026-12-02T10:00:00\n");
+        i.close(); f.close();
+        auto w = open(few());
+        w->chdir(Fm::FilePath::fromUri("trash:///"));
+        QTRY_VERIFY_WITH_TIMEOUT(listOf(*w)->model()->rowCount() > 0 && explorerIsTrashRoot(w->currentPage()->path()), 30000);
+        QCOMPARE(where(*w), u"details"_s);
+        roll(*w, 3);
+        QCOMPARE(where(*w), u"s@18"_s);
+        roll(*w, -4);   // 17, 16, List, Details
+        QCOMPARE(where(*w), u"details"_s);
+        QVERIFY(qobject_cast<ExplorerFolderProxy*>(listOf(*w)->model())->trashOrigins());
+    }
+
+    // ---- the pictures and the time ---------------------------------------------------------------------------------------------------------
+    void onlyTheFinalSizeIsLoadedAndThePicturesNeverGo() {
+        auto w = open(photos(), "l");
+        auto* proxy = qobject_cast<ExplorerFolderProxy*>(listOf(*w)->model());
+        const auto pictures = [&] {
+            int n = 0;
+            for(int r = 0; r < 8; ++r) {
+                const QImage img = proxy->index(r, 0).data(Qt::DecorationRole).value<QIcon>().pixmap(QSize(300, 300)).toImage();
+                n += !img.isNull() && img.pixelColor(img.rect().center()).hsvSaturation() > 150 && qAbs(img.pixelColor(img.rect().center()).hsvHue() - r * 6) < 8;
+            }
+            return n;
+        };
+        QTRY_COMPARE_WITH_TIMEOUT(pictures(), 8, 20000);
+        QMap<int, int> loaded;
+        connect(qobject_cast<Fm::FolderModel*>(proxy->sourceModel()), &Fm::FolderModel::thumbnailLoaded, this, [&](const QModelIndex&, int size) { ++loaded[size]; });
+        for(int i = 0; i < 8; ++i) {
+            roll(*w, 1);
+            listOf(*w)->viewport()->repaint();
+            QCOMPARE(pictures(), 8);   // the ones that are there, at the new size
+            QTest::qWait(30);
+        }
+        const int px = viewOf(*w)->nominalIconSize(viewOf(*w)->viewMode()).width();
+        QCOMPARE(px, 168);
+        loaded.remove(96);   // (a picture of before that arrived late)
+        QCOMPARE(loaded.keys(), QList<int>());
+        QTRY_VERIFY_WITH_TIMEOUT(loaded.value(px) >= 8, 20000);
+        QCOMPARE(loaded.keys(), QList<int>{px});
+        QCOMPARE(pictures(), 8);
+        QVERIFY(!proxy->holdingThumbnails());
+    }
+
+    void theTimeOfTenNotches_data() {
+        QTest::addColumn<QString>("dir");
+        QTest::addColumn<QByteArray>("from");
+        QTest::addColumn<int>("way");
+        QTest::newRow("5000 files, from large icons") << many() << QByteArray("l") << -1;
+        QTest::newRow("5000 files, through the list to Details") << many() << QByteArray("s") << -1;
+        QTest::newRow("5000 files, from Details") << many() << QByteArray("details") << 1;
+        QTest::newRow("pictures") << photos() << QByteArray("l") << 1;
+    }
+    void theTimeOfTenNotches() {
+        QFETCH(QString, dir); QFETCH(QByteArray, from); QFETCH(int, way);
+        auto w = open(dir, from.constData());
+        QTest::qWait(1500);
+        double worst = 0, sum = 0;
+        for(int i = 0; i < 10; ++i) {
+            const double t = cpuMs();
+            wheel(listOf(*w)->viewport(), way * 120);
+            QCoreApplication::processEvents();
+            listOf(*w)->viewport()->repaint();
+            const double used = cpuMs() - t;
+            sum += used;
+            worst = qMax(worst, used);
+        }
+        qInfo("CPU of the GUI thread per notch: %.1f ms on average, %.1f ms at most", sum / 10, worst);
+        QVERIFY2(worst < 400, QByteArray::number(worst).constData());   // (Debug build, loaded machine)
+    }
+
+};
+
+int main(int argc, char** argv) {
+    QTemporaryDir config;
+    if(!config.isValid()) return 2;
+    const bool privateBin = !qEnvironmentVariableIsEmpty("TRASHLIVE_HOME");   // HOME, XDG_* and the D-Bus session are private already
+    if(!privateBin) {
+        qputenv("QT_QPA_PLATFORMTHEME", "");
+        qputenv("DBUS_SESSION_BUS_ADDRESS", (u"unix:path="_s + config.path() + u"/no-session-bus"_s).toUtf8());
+        qputenv("HOME", config.path().toUtf8());
+        qputenv("XDG_CONFIG_HOME", config.path().toUtf8());
+        qputenv("XDG_DATA_HOME", (config.path() + u"/data"_s).toUtf8());
+        qputenv("XDG_CACHE_HOME", (config.path() + u"/cache"_s).toUtf8());
+        qputenv("XDG_STATE_HOME", (config.path() + u"/state"_s).toUtf8());
+    }
+    PCManFM::Application app(argc, argv);
+    app.init();
+    app.settings().load(u"ctrl-wheel-test"_s);
+    Fm::FolderConfig::init((config.path() + u"/folders.conf"_s).toUtf8().constData());
+    app.setQuitOnLastWindowClosed(false);
+    CtrlWheelTest test;
+    return QTest::qExec(&test, argc, argv);
+}
+#include "tst_ctrlwheel.moc"

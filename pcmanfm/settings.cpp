@@ -73,6 +73,9 @@ static QByteArray folderModeOr(const QByteArray& id, const QByteArray& fallback)
     return spec && spec->available ? id : fallback;
 }
 
+// a size between two of the named modes, or 0
+static int defaultIconPx(int px) { return px >= ExplorerFolderViews::kMinIconPx && px <= ExplorerFolderViews::kMaxIconPx ? px : 0; }
+
 Settings::Settings():
     QObject(),
     fallbackIconThemeName_(),
@@ -415,6 +418,7 @@ std::optional<QHash<QString, QString>> valuesOnDisk(const QString& filePath, con
 
 const QString kClassicMenuKey = QStringLiteral("Behavior/ClassicContextMenu");
 const QString kDefaultViewKey = QStringLiteral("FolderView/DefaultView");
+const QString kDefaultIconSizeKey = QStringLiteral("FolderView/DefaultIconSize");
 const QString kDefaultSortColumnKey = QStringLiteral("FolderView/DefaultSortColumn");
 const QString kDefaultSortOrderKey = QStringLiteral("FolderView/DefaultSortOrder");
 }  // namespace
@@ -430,7 +434,7 @@ void Settings::refreshSharedChoices() {
     const DiskStamp now = stampOf(persistedFile_);
     if(now == DiskStamp{} || now == diskStamp_) return;   // no such file, or the one this process already knows
     diskStamp_ = now;   // taken before reading: a file replaced while it is read has another stamp at the next call
-    const auto onDisk = valuesOnDisk(persistedFile_, {kClassicMenuKey, kDefaultViewKey, kDefaultSortColumnKey, kDefaultSortOrderKey});
+    const auto onDisk = valuesOnDisk(persistedFile_, {kClassicMenuKey, kDefaultViewKey, kDefaultIconSizeKey, kDefaultSortColumnKey, kDefaultSortOrderKey});
     if(!onDisk) {
         diskStamp_ = {};
         return;
@@ -451,6 +455,8 @@ void Settings::refreshSharedChoices() {
     const auto column = onDisk->contains(kDefaultSortColumnKey) ? sortColumnFromString(onDisk->value(kDefaultSortColumnKey)) : factory.sortColumn;
     const auto order = onDisk->contains(kDefaultSortOrderKey) ? sortOrderFromString(onDisk->value(kDefaultSortOrderKey)) : factory.sortOrder;
     if(adopt(kDefaultViewKey, QString::fromLatin1(folderViewDefault_.mode), QString::fromLatin1(mode))) folderViewDefault_.mode = mode;
+    const int iconPx = defaultIconPx(onDisk->value(kDefaultIconSizeKey).toInt());
+    if(adopt(kDefaultIconSizeKey, folderViewDefault_.iconPx, iconPx)) folderViewDefault_.iconPx = iconPx;
     if(adopt(kDefaultSortColumnKey, QString::fromLatin1(sortColumnToString(folderViewDefault_.sortColumn)), QString::fromLatin1(sortColumnToString(column))))
         folderViewDefault_.sortColumn = column;
     if(adopt(kDefaultSortOrderKey, QString::fromLatin1(sortOrderToString(folderViewDefault_.sortOrder)), QString::fromLatin1(sortOrderToString(order))))
@@ -476,6 +482,7 @@ const Settings::FolderViewDefault& Settings::factoryFolderViewDefault() {
 void Settings::setFolderViewDefault(const FolderViewDefault& value) {
     folderViewDefault_ = value;
     folderViewDefault_.mode = folderModeOr(value.mode, factoryFolderViewDefault().mode);
+    folderViewDefault_.iconPx = folderViewDefault_.mode == value.mode ? defaultIconPx(value.iconPx) : 0;
 }
 
 bool Settings::load(QString profile) {
@@ -630,6 +637,7 @@ bool Settings::loadFile(QString filePath) {
     settings.beginGroup(QStringLiteral("FolderView"));
     folderViewDefault_ = factoryFolderViewDefault();
     folderViewDefault_.mode = folderModeOr(settings.value(QStringLiteral("DefaultView")).toString().toLatin1(), folderViewDefault_.mode);
+    folderViewDefault_.iconPx = defaultIconPx(settings.value(QStringLiteral("DefaultIconSize")).toInt());
     if(settings.contains(QStringLiteral("DefaultSortColumn"))) folderViewDefault_.sortColumn = sortColumnFromString(settings.value(QStringLiteral("DefaultSortColumn")).toString());
     if(settings.contains(QStringLiteral("DefaultSortOrder"))) folderViewDefault_.sortOrder = sortOrderFromString(settings.value(QStringLiteral("DefaultSortOrder")).toString());
     rememberFolderViews_ = settings.value(QStringLiteral("RememberViews"), true).toBool();
@@ -856,6 +864,7 @@ void Settings::writeValues(Writer& settings) {
     settings.beginGroup(QStringLiteral("FolderView"));
     // (Mode, ExplorerMode, SortColumn and SortOrder, the last view and sort used of 0.4.1 and older, stay in the file as they are.)
     settings.setChoice(QStringLiteral("DefaultView"), QString::fromLatin1(folderViewDefault_.mode), QString::fromLatin1(factoryFolderViewDefault().mode));
+    settings.setChoice(QStringLiteral("DefaultIconSize"), folderViewDefault_.iconPx, 0);
     settings.setChoice(QStringLiteral("DefaultSortColumn"), QString::fromLatin1(sortColumnToString(folderViewDefault_.sortColumn)), QString::fromLatin1(sortColumnToString(factoryFolderViewDefault().sortColumn)));
     settings.setChoice(QStringLiteral("DefaultSortOrder"), QString::fromLatin1(sortOrderToString(folderViewDefault_.sortOrder)), QString::fromLatin1(sortOrderToString(factoryFolderViewDefault().sortOrder)));
     settings.setValue(QStringLiteral("RememberViews"), rememberFolderViews_);

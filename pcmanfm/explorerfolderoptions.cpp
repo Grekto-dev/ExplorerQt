@@ -415,7 +415,7 @@ private:
         mode->addLayout(modeButtons);
         connect(useCurrent, &QPushButton::clicked, this, [this] {
             if(auto* current = window_->currentPage()) {
-                pendingView_ = Settings::FolderViewDefault{current->nearestExplorerViewModeId(), static_cast<Fm::FolderModel::ColumnId>(current->sortColumn()), current->sortOrder()};
+                pendingView_ = Settings::FolderViewDefault{current->nearestExplorerViewModeId(), static_cast<Fm::FolderModel::ColumnId>(current->sortColumn()), current->sortOrder(), current->explorerViewIconPx()};
             }
             updateDirty();
         });

@@ -1921,11 +1921,18 @@ void MainWindow::updateViewMenuForCurrentPage() {
             explorerMode = selected;
         }
         if(explorerViewModes_) {
+            // (Tiles and Content of This PC are not of the group: with one of them shown no row of the group stays marked)
+            const bool inGroup = !tabPage->isComputerPage() || explorerViewModeSpec(explorerMode.constData())->available;
             for(auto* action : explorerViewModes_->actions()) {
                 if(action->data().toByteArray() == explorerMode) {
                     action->setChecked(true);
                     break;
                 }
+            }
+            if(QAction* marked = explorerViewModes_->checkedAction(); marked && !inGroup) {
+                explorerViewModes_->setExclusive(false);
+                marked->setChecked(false);
+                explorerViewModes_->setExclusive(true);
             }
         }
         // This PC: every mode is a real layout of its own page; Blocos/Content (no libfm layout) are only enabled there

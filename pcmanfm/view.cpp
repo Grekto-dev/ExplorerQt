@@ -55,6 +55,8 @@
 #include <QMouseEvent>
 #include <QTreeView>
 #include <QListView>
+#include <QScrollBar>
+#include <QWheelEvent>
 #include <QPaintEvent>
 #include "explorercontent.h"
 #include "explorerdragdrop.h"
@@ -65,6 +67,8 @@
 #include <QMimeData>
 #include <QTimer>
 #include <libfm-qt6/fileoperation.h>
+#include <libfm-qt6/folderitemdelegate.h>
+#include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/proxyfoldermodel.h>
 #include <functional>
 #include <cstdlib>
@@ -300,6 +304,7 @@ bool View::event(QEvent* event) {
 
 void View::setViewMode(Fm::FolderView::ViewMode mode) {
     leftGesture_ = false;
+    if(zoomStep_ && mode == viewMode()) return;   // only the size changes: the same list, already dressed (dressing it again lays every item out again)
     // w28 (UBSan F2): libfm deletes the child view when the mode crosses list <-> tree, while childView() still points at it: the filter would be
     // called with a half-destroyed widget (no QAbstractScrollArea left). Leave the old child's events alone first; applyRubberBandStyle() below
     // installs the filter again on whichever child the view has afterwards.
@@ -322,11 +327,105 @@ int View::iconEdgeFor(Fm::FolderView::ViewMode mode, int nominalEdge) {
     return qRound(nominalEdge * ExplorerTokens::kLargeIconScale);
 }
 
-void View::setIconSize(Fm::FolderView::ViewMode mode, QSize size) {
+int View::iconEdgeBetween(int px) {
+    const int m = explorerViewModeSpec("m")->libfmIconPx, l = explorerViewModeSpec("l")->libfmIconPx, xl = explorerViewModeSpec("xl")->libfmIconPx;
+    if(px <= m || px >= xl) return px;
+    const double extra = l * (ExplorerTokens::kLargeIconScale - 1.0);   // at "l"; none at "m" and at "xl"
+    return qRound(px + extra * (px <= l ? double(px - m) / (l - m) : double(xl - px) / (xl - l)));
+}
+
+void View::setIconSize(Fm::FolderView::ViewMode mode, QSize size, bool between) {
     nominalIcon_[mode - FirstViewMode] = size;
-    const int edge = iconEdgeFor(mode, size.width());
+    between_[mode - FirstViewMode] = between;
+    const int edge = between ? iconEdgeBetween(size.width()) : iconEdgeFor(mode, size.width());
     Fm::FolderView::setIconSize(mode, edge == size.width() ? size : QSize(edge, edge));
     syncThumbnailSize();
+}
+
+// ---- p20: Ctrl + wheel (docs/fidelity/ctrl-wheel-zoom.md) ------------------------------------------------------------------------------------
+// The size of the icons changes in the view that is there; libfm makes another one only between Details and the rest, and that one starts with nothing
+// selected and nothing current.
+void View::beginZoomStep() {
+    zoomStep_.reset();
+    auto* child = childView();
+    if(!child || !model()) return;
+    ZoomStep step;
+    if(auto* selection = child->selectionModel()) {
+        step.selection = selection->selection();
+        step.current = selection->currentIndex();
+    }
+    step.place = zoomPlace();
+    step.focused = child->hasFocus();
+    zoomStep_ = step;
+    if(auto* proxy = dynamic_cast<ExplorerFolderProxy*>(model())) proxy->holdThumbnails();
+    // libfm tells every row changed at each new thumbnail size; the new layout asks every row anyway
+    model()->blockSignals(true);
+}
+
+// Where the list stands, for the rule of placeZoomStep(): the bar it scrolls with, the length of a row (icons) or of everything (small icons, whose columns
+// are as wide as their names) and the part of the viewport under the first row's top.
+View::ZoomPlace View::zoomPlace() const {
+    ZoomPlace p;
+    auto* list = qobject_cast<QListView*>(childView());
+    if(!list || !list->model() || list->model()->rowCount() == 0) return p;   // Details has one size: nothing to scale
+    const auto* delegate = qobject_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName));
+    if(list->viewMode() == QListView::IconMode && delegate) {
+        p.bar = list->verticalScrollBar();
+        p.unit = delegate->itemSize().height();
+        p.reach = list->viewport()->height() - (list->visualRect(list->model()->index(0, 0)).top() + p.bar->value());
+    }
+    else {
+        p.bar = list->horizontalScrollBar();
+        p.unit = p.bar->maximum() + p.bar->pageStep();
+        p.reach = list->viewport()->width();
+    }
+    p.value = p.bar->value();
+    return p;
+}
+
+// Windows scales the scroll position with the height of the rows, around the BOTTOM edge of the list, whatever is under the pointer or selected
+// (measured); a list at its top stays there. A step to another mode starts at the top.
+void View::placeZoomStep(const ZoomPlace& before, bool sameLayout) {
+    auto* child = childView();
+    const ZoomPlace now = zoomPlace();
+    if(sameLayout && before.bar && before.bar == now.bar && before.value > 0 && before.unit > 0) now.bar->setValue(qRound((before.value + before.reach) * now.unit / before.unit - before.reach));
+    else {
+        child->verticalScrollBar()->setValue(0);
+        child->horizontalScrollBar()->setValue(0);
+    }
+}
+
+void View::endZoomStep(bool sameLayout) {
+    if(!zoomStep_) return;
+    const ZoomStep step = *std::exchange(zoomStep_, std::nullopt);
+    model()->blockSignals(false);
+    auto* child = childView();
+    auto* selection = child ? child->selectionModel() : nullptr;
+    if(selection && selection->selection() != step.selection) {
+        // a list selects the name cells, the details view whole rows
+        const int last = qobject_cast<QTreeView*>(child) ? model()->columnCount() - 1 : 0;
+        QItemSelection rows;
+        for(const auto& range : step.selection) rows.select(model()->index(range.top(), 0), model()->index(range.bottom(), last));
+        selection->select(rows, QItemSelectionModel::ClearAndSelect);
+    }
+    if(selection && step.current.isValid() && selection->currentIndex() != step.current) selection->setCurrentIndex(step.current, QItemSelectionModel::NoUpdate);
+    if(child) {
+        if(step.focused && !child->hasFocus()) { child->show(); child->setFocus(); }   // (the new list of a step into or out of Details)
+        child->doItemsLayout();   // now: the place in the list is found in the new layout
+        placeZoomStep(step.place, sameLayout);
+    }
+    if(!zoomSettle_) {
+        zoomSettle_ = new QTimer(this);
+        zoomSettle_->setSingleShot(true);
+        zoomSettle_->setInterval(kZoomSettleMs);
+        connect(zoomSettle_, &QTimer::timeout, this, [this] {
+            auto* proxy = dynamic_cast<ExplorerFolderProxy*>(model());
+            if(!proxy) return;
+            proxy->releaseThumbnails();
+            if(childView()) childView()->viewport()->update();   // what is painted asks for its picture
+        });
+    }
+    zoomSettle_->start();
 }
 
 void View::setModel(Fm::ProxyFolderModel* model) {
@@ -472,6 +571,17 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
             // p12: slow click to rename; fed with the event as the user made it (routePointer may re-send it at another point and eat it)
             if(!routing_) ExplorerRename::trackSlowClick(this, child, event);
             if(routePointer(child, event)) return true;
+            if(event->type() == QEvent::Wheel) {
+                auto* wheel = static_cast<QWheelEvent*>(event);
+                const auto* delegate = qobject_cast<Fm::FolderItemDelegate*>(child->itemDelegateForColumn(Fm::FolderModel::ColumnFileName));
+                if(ExplorerZoom::wants(*wheel) && !(delegate && delegate->hasEditor())) {   // (libfm keeps the list still while a name is edited)
+                    const int steps = zoomWheel_.feed(*wheel);
+                    if(steps != 0) Q_EMIT zoomWheel(steps);
+                    wheel->accept();
+                    return true;   // the list does not scroll
+                }
+                zoomWheel_.reset();
+            }
             switch(event->type()) {
             case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter:
                 syncHoverRow(child, false);

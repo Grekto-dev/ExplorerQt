@@ -127,6 +127,8 @@ set(pcmanfm_CORE_SRCS
     preferencesdialog.cpp
     explorerfolderoptions.cpp
     explorerfolderviews.cpp
+    explorerzoom.cpp
+    explorerzoom.h
     explorerhomefilter.cpp
     explorercommandbarmodel.cpp
     explorerimageactions.cpp

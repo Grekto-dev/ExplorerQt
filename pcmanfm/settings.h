@@ -470,6 +470,7 @@ public:
         QByteArray mode;   // explorerViewModeSpec id of a mode folders have: xl, l, m, s, list, details
         Fm::FolderModel::ColumnId sortColumn;
         Qt::SortOrder sortOrder;
+        int iconPx = 0;    // p20: [FolderView] DefaultIconSize: "Apply to Folders" in a folder whose icons have a size between two modes; 0 = the size of the mode
         bool operator==(const FolderViewDefault& other) const = default;
     };
     // What a new profile starts with and "Restore Defaults" goes back to: the ONE place that says it (settings.cpp).
