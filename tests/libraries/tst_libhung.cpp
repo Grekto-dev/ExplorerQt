@@ -185,6 +185,7 @@ int runChild(int argc, char** argv) {
 
     // the actions of a library's menu that look at the folder
     app.settings().setTerminal(u"/bin/true"_s);
+    app.settings().setClassicContextMenu(true);   // Send to is a row of the classic menu of the pane
     using Cmd = ExplorerNavMenu::Cmd;
     const QPair<const char*, Cmd> actions_[] = {{"menu of a library: Open in Terminal", Cmd::Terminal},
                                                 {"menu of a library: Properties", Cmd::Properties},

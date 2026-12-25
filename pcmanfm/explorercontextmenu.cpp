@@ -1153,7 +1153,6 @@ QAction* addShowMoreRow(QMenu* menu, std::function<void(const QPoint&)> open) {
     return more;
 }
 
-void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks* modern);
 
 void styleModernFileList(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks& hooks) {
     styleFileMenuImpl(menu, parts, terminalConfigured, hooks, true);
