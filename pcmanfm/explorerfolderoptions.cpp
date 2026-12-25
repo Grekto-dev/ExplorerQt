@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "explorersearchmodel.h"
+#include "explorercontent.h"
 #include "explorerfolderviews.h"
 #include "explorerfolderoptions.h"
 
@@ -51,7 +52,6 @@ struct Options {
     // Factory values of the same keys as Settings::Settings(); a static struct because constructing a
     // Settings probes GIO (trash:///) synchronously.
     static constexpr Options defaults() { return {false, false, false, false, false, false, true, true, true}; }
-    static constexpr Fm::FolderView::ViewMode defaultViewMode() { return Fm::FolderView::DetailedListMode; }
 
     static Options read(const Settings& settings) {
         return {settings.openActivatedFoldersInNewWindow(), settings.singleClick(), settings.showHidden(),
@@ -392,19 +392,20 @@ private:
         auto* useCurrent = action(tr("Aplicar às Pastas"), QStringLiteral("applyFolderView"));
         auto* resetFolders = action(tr("Redefinir Pastas"), QStringLiteral("resetFolderView"));
         resetFolders->setToolTip(tr("Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta."));
+        // This PC, Home and the Recycle Bin have views of their own, which are not for the folders
+        const TabPage* shown = window_->currentPage();
+        useCurrent->setEnabled(shown && !shown->isComputerPage() && !shown->isHomePage() && !explorerIsTrashRoot(shown->path()));
         modeButtons->addWidget(useCurrent);
         modeButtons->addWidget(resetFolders);
         mode->addLayout(modeButtons);
         connect(useCurrent, &QPushButton::clicked, this, [this] {
             if(auto* current = window_->currentPage()) {
-                pendingMode_ = current->viewMode();
-                pendingModeId_ = current->explorerViewModeId() ? QByteArray(current->explorerViewModeId()) : QByteArray();
+                pendingView_ = Settings::FolderViewDefault{current->nearestExplorerViewModeId(), static_cast<Fm::FolderModel::ColumnId>(current->sortColumn()), current->sortOrder()};
             }
             updateDirty();
         });
         connect(resetFolders, &QPushButton::clicked, this, [this] {
-            pendingMode_ = Options::defaultViewMode();
-            pendingModeId_.clear();
+            pendingView_ = Settings::FolderViewDefault{};   // the folders forget what they had; the default chosen in Preferences stays
             updateDirty();
         });
 
@@ -463,7 +464,7 @@ private:
             alwaysIcons_->setChecked(defaults.iconsOnly);
             if(thumbCache_) thumbCache_->setChecked(true);   // default: the cache is kept (re-ticking never deletes or restores anything)
             rememberViews_->setChecked(defaults.rememberViews);
-            pendingMode_.reset();
+            pendingView_.reset();
             updateDirty();
         });
         layout->addStretch();
@@ -588,7 +589,7 @@ private:
 
     void updateDirty() {
         if(!apply_) return;
-        apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty()
+        apply_->setEnabled(controls() != saved_ || pendingView_.has_value() || clearPending_ || contextMenuStyleDirty()
                                || statusInfoDirty() || newTabDirty() || thumbCacheDirty() || searchCacheDirty());
         clear_->setText(clearPending_ ? tr("Pendente") : tr("Limpar"));
         // Like Windows' Limpar it is always available (the system's own recent list is not countable here): it only waits for Apply / OK.
@@ -641,9 +642,8 @@ private:
         if(hiddenChanged) settings_.setShowHidden(chosen.hidden);
         if(chosen.iconsOnly != saved_.iconsOnly) settings_.setShowThumbnails(!chosen.iconsOnly);
         if(chosen.rememberViews != saved_.rememberViews) settings_.setRememberFolderViews(chosen.rememberViews);
-        if(pendingMode_) {   // Windows' "Aplicar às Pastas" / "Redefinir Pastas": the mode of every folder, the remembered ones included
-            settings_.setViewMode(*pendingMode_);
-            settings_.setExplorerViewModeDefault(pendingModeId_);
+        if(pendingView_) {   // Windows' "Aplicar às Pastas" / "Redefinir Pastas": the view of every folder, the remembered ones included
+            if(!pendingView_->mode.isEmpty()) settings_.setFolderViewDefault(*pendingView_);
             ExplorerFolderViews::instance()->clear();   // modes, sorts and (wave 26) the columns of every folder
             settings_.setCustomColumnWidths(Settings::defaultColumnWidths());
             settings_.setHiddenColumns({});
@@ -677,10 +677,10 @@ private:
         for(auto* widget : QApplication::topLevelWidgets()) {
             if(auto* window = qobject_cast<MainWindow*>(widget)) {
                 if(liveSettingsChanged) window->updateFromSettings(settings_);
-                if(hiddenChanged || pendingMode_) window->applyExplorerFolderDefaults(settings_, hiddenChanged, pendingMode_.has_value());
+                if(hiddenChanged || pendingView_) window->applyExplorerFolderDefaults(settings_, hiddenChanged, pendingView_.has_value());
             }
         }
-        if(liveSettingsChanged || pendingMode_) {
+        if(liveSettingsChanged || pendingView_ || chosen.rememberViews != saved_.rememberViews) {
             // Same tail as the legacy thumbnails action; a no-op while this build has no desktop manager.
             if(liveSettingsChanged) static_cast<Application*>(qApp)->updateDesktopsFromSettings(false);
             for(auto* widget : QApplication::topLevelWidgets()) {
@@ -710,7 +710,7 @@ private:
             });
         }
         savedThumbCache_ = settings_.thumbnailCacheEnabled();
-        pendingMode_.reset();
+        pendingView_.reset();
         clearPending_ = false;
         saved_ = Options::read(settings_);
         savedClassicMenu_ = settings_.classicContextMenu();
@@ -723,8 +723,7 @@ private:
     MainWindow* const window_;
     Settings& settings_;
     Options saved_;
-    std::optional<Fm::FolderView::ViewMode> pendingMode_;
-    QByteArray pendingModeId_;   // Explorer id of the mode (empty = the plain default)
+    std::optional<Settings::FolderViewDefault> pendingView_;   // "Aplicar às Pastas" (the new default) / "Redefinir Pastas" (no mode: keep the default) waiting for Apply
     bool clearPending_ = false;
     bool placed_ = false;
     QPoint placedAt_;

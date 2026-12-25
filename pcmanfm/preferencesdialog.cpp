@@ -34,6 +34,10 @@
 #include "explorermessagebox.h"
 #include "explorerportalpage.h"
 #include "explorerlibrariespage.h"
+#include "explorercontent.h"
+#include "explorermenueditor.h"
+#include "mainwindow.h"
+#include <QCheckBox>
 #include <QGroupBox>
 #include <QFormLayout>
 #include <QHBoxLayout>
@@ -64,6 +68,7 @@ PreferencesDialog::PreferencesDialog(const QString& activePage, QWidget* parent)
     initLanguagePage(static_cast<Application*>(qApp)->settings());   // adds its list item before the list is measured
     initPortalPage();
     initLibrariesPage();
+    initFoldersPage();
 
     // resize the list widget according to the width of its content.
     ui.listWidget->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
@@ -218,6 +223,103 @@ void PreferencesDialog::initLibrariesPage() {
     ui.listWidget->addItem(tr("Bibliotecas"));
 }
 
+// Preferences > Folders: "Default folder view". The view and the sort of every folder the user did not adjust; what is changed inside a folder is
+// about that folder only and never comes here. Waits for OK / Apply like the .ui pages.
+void PreferencesDialog::initFoldersPage() {
+    auto* page = new QWidget(ui.stackedWidget);
+    page->setObjectName(QStringLiteral("foldersPage"));
+    auto* pageLayout = new QVBoxLayout(page);
+    auto* group = new QGroupBox(tr("Visualização padrão das pastas"), page);
+    auto* form = new QFormLayout(group);
+    form->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
+    const auto row = [&](const QString& text, const char* name) {
+        auto* label = new QLabel(text, group);
+        auto* combo = new QComboBox(group);
+        combo->setObjectName(QString::fromLatin1(name));
+        label->setBuddy(combo);
+        form->addRow(label, combo);
+        return combo;
+    };
+
+    // the names of the View menu, and only the modes a folder can have
+    defaultMode_ = row(tr("Modo de exibição:"), "defaultViewMode");
+    const QPair<const char*, QString> modes[] = {
+        {"xl", QCoreApplication::translate("PCManFM::MainWindow", "Ícones extra grandes")},
+        {"l", QCoreApplication::translate("PCManFM::MainWindow", "Ícones grandes")},
+        {"m", QCoreApplication::translate("PCManFM::MainWindow", "Ícones médios")},
+        {"s", QCoreApplication::translate("PCManFM::MainWindow", "Ícones pequenos")},
+        {"list", QCoreApplication::translate("PCManFM::MainWindow", "Lista")},
+        {"details", QCoreApplication::translate("PCManFM::MainWindow", "Detalhes")},
+    };
+    for(const auto& mode : modes) {
+        const auto* spec = explorerViewModeSpec(mode.first);
+        if(spec && spec->available) defaultMode_->addItem(mode.second, QByteArray(mode.first));
+    }
+    defaultSort_ = row(tr("Classificar por:"), "defaultSortColumn");
+    defaultSort_->addItem(QCoreApplication::translate("PCManFM::ExplorerContextMenu", "Nome"), int(Fm::FolderModel::ColumnFileName));
+    defaultSort_->addItem(QCoreApplication::translate("PCManFM::ExplorerContextMenu", "Data de modificação"), int(Fm::FolderModel::ColumnFileMTime));
+    defaultSort_->addItem(QCoreApplication::translate("PCManFM::ExplorerContextMenu", "Tipo"), int(Fm::FolderModel::ColumnFileType));
+    defaultSort_->addItem(QCoreApplication::translate("PCManFM::ExplorerContextMenu", "Tamanho"), int(Fm::FolderModel::ColumnFileSize));
+    defaultOrder_ = row(tr("Ordem:"), "defaultSortOrder");
+    defaultOrder_->addItem(QCoreApplication::translate("PCManFM::ExplorerContextMenu", "Crescente"), int(Qt::AscendingOrder));
+    defaultOrder_->addItem(QCoreApplication::translate("PCManFM::ExplorerContextMenu", "Decrescente"), int(Qt::DescendingOrder));
+
+    defaultViewNote_ = new QLabel(group);
+    defaultViewNote_->setObjectName(QStringLiteral("defaultViewNote"));
+    defaultViewNote_->setWordWrap(true);
+    form->addRow(defaultViewNote_);
+    auto* restore = new QPushButton(tr("Restaurar padrão"), group);
+    restore->setObjectName(QStringLiteral("restoreDefaultView"));
+    restore->setAutoDefault(false);
+    auto* restoreRow = new QHBoxLayout;
+    restoreRow->addStretch(1);
+    restoreRow->addWidget(restore);
+    form->addRow(restoreRow);
+    connect(restore, &QPushButton::clicked, this, [this] {
+        const Settings::FolderViewDefault& factory = Settings::factoryFolderViewDefault();
+        defaultMode_->setCurrentIndex(defaultMode_->findData(factory.mode));
+        defaultSort_->setCurrentIndex(defaultSort_->findData(int(factory.sortColumn)));
+        defaultOrder_->setCurrentIndex(defaultOrder_->findData(int(factory.sortOrder)));
+    });
+    pageLayout->addWidget(group);
+    pageLayout->addStretch(1);
+
+    // right after Display: the pages and the entries of the list go by the same index
+    const int at = ui.stackedWidget->indexOf(ui.displayPage) + 1;
+    ui.stackedWidget->insertWidget(at, page);
+    ui.listWidget->insertItem(at, tr("Pastas"));
+    syncFoldersPage();
+}
+
+void PreferencesDialog::syncFoldersPage() {
+    Settings& settings = static_cast<Application*>(qApp)->settings();
+    defaultViewNote_->setText(settings.rememberFolderViews()
+        ? tr("As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.")
+        : tr("A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela."));
+    // what the file says now, also when another process saved it; a pending change made here stays when the default is still the one that was shown
+    const Settings::FolderViewDefault inForce = settings.refreshFolderViewDefault();
+    if(inForce == shownDefault_) return;
+    shownDefault_ = inForce;
+    defaultMode_->setCurrentIndex(defaultMode_->findData(shownDefault_.mode));
+    // "Apply to Folders" can make another column the default (Owner, Date created...): it is listed while it is in force
+    while(defaultSort_->count() > 4) defaultSort_->removeItem(4);
+    if(defaultSort_->findData(int(shownDefault_.sortColumn)) < 0) {
+        const Fm::FolderModel columns;
+        defaultSort_->addItem(columns.headerData(shownDefault_.sortColumn, Qt::Horizontal, Qt::DisplayRole).toString(), int(shownDefault_.sortColumn));
+    }
+    defaultSort_->setCurrentIndex(defaultSort_->findData(int(shownDefault_.sortColumn)));
+    defaultOrder_->setCurrentIndex(defaultOrder_->findData(int(shownDefault_.sortOrder)));
+}
+
+bool PreferencesDialog::applyFoldersPage(Settings& settings) {
+    const Settings::FolderViewDefault chosen{defaultMode_->currentData().toByteArray(), static_cast<Fm::FolderModel::ColumnId>(defaultSort_->currentData().toInt()),
+                                             static_cast<Qt::SortOrder>(defaultOrder_->currentData().toInt())};
+    if(chosen == shownDefault_) return false;
+    settings.setFolderViewDefault(chosen);
+    shownDefault_ = chosen;
+    return true;
+}
+
 void PreferencesDialog::initIconThemes(Settings& settings) {
     // The application icon theme is Fluent (default) or the Windows icons the user downloads after the disclaimer popup. The choice is live and
     // immediate (it does not wait for OK, like "Remover ícones baixados"): selecting Windows from Fluent always opens the popup first.
@@ -255,6 +357,7 @@ void PreferencesDialog::initIconThemes(Settings& settings) {
     auto* remove = new QPushButton(ExplorerIconTheme::removeButtonText(), note);
     remove->setObjectName(QStringLiteral("iconThemeRemove"));
     remove->setAutoDefault(false);
+    remove->setToolTip(QCoreApplication::translate("ExplorerFolderOptions", "Volta ao tema Fluent e apaga os ícones do Windows baixados."));
     noteLayout->addWidget(noteLabel);
     noteLayout->addWidget(remove, 0, Qt::AlignLeft);
     ui.formLayout_2->insertRow(2, QString(), note);   // below the icon theme combo (row 1; row 0 is Tema)
@@ -369,6 +472,31 @@ void PreferencesDialog::initUiPage(Settings& settings) {
     ui.rememberWindowSize->setChecked(settings.rememberWindowSize());
     ui.fixedWindowWidth->setValue(settings.fixedWindowWidth());
     ui.fixedWindowHeight->setValue(settings.fixedWindowHeight());
+
+    // The two rows below were in Folder Options until 0.4.1 (same texts, names and effect: every open window follows on Apply).
+    shownStatusInfo_ = settings.centeredStatusInfo();
+    statusInfo_ = new QCheckBox(QCoreApplication::translate("ExplorerFolderOptions", "Mostrar número de itens e espaço livre na barra de status"), ui.groupBox_5);
+    statusInfo_->setObjectName(QStringLiteral("centeredStatusInfo"));
+    statusInfo_->setToolTip(QCoreApplication::translate("ExplorerFolderOptions", "Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre."));
+    statusInfo_->setChecked(shownStatusInfo_);
+    ui.formLayout_7->addRow(statusInfo_);
+
+    shownClassicMenu_ = settings.refreshClassicContextMenu();   // what the file says now, also when another process saved it
+    auto* menus = new QGroupBox(tr("Menus de contexto"), ui.uiPage);
+    auto* menusLayout = new QVBoxLayout(menus);
+    classicMenu_ = new QCheckBox(QCoreApplication::translate("ExplorerFolderOptions", "Usar menus de contexto clássicos\n(sem a barra de ações)").replace(QLatin1Char('\n'), QLatin1Char(' ')), menus);
+    classicMenu_->setObjectName(QStringLiteral("classicContextMenu"));
+    classicMenu_->setToolTip(QCoreApplication::translate("ExplorerFolderOptions", "Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas."));
+    classicMenu_->setChecked(shownClassicMenu_);
+    menusLayout->addWidget(classicMenu_);
+    auto* customize = new QPushButton(QCoreApplication::translate("ExplorerFolderOptions", "Personalizar…"), menus);
+    customize->setObjectName(QStringLiteral("customizeContextMenu"));
+    customize->setAutoDefault(false);
+    customize->setToolTip(QCoreApplication::translate("ExplorerFolderOptions", "Personalizar menu de contexto…\nReordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar."));
+    customize->setAccessibleName(QCoreApplication::translate("ExplorerFolderOptions", "Personalizar menu de contexto"));
+    connect(customize, &QPushButton::clicked, this, [this] { showExplorerMenuEditor(this); });
+    menusLayout->addWidget(customize, 0, Qt::AlignLeft);
+    ui.verticalLayout_5->insertWidget(1, menus);
 }
 
 void PreferencesDialog::initBehaviorPage(Settings& settings) {
@@ -377,23 +505,6 @@ void PreferencesDialog::initBehaviorPage(Settings& settings) {
     ui.ctrlRightClick->setChecked(settings.ctrlRightClick());
 
     ui.bookmarkOpenMethod->setCurrentIndex(settings.bookmarkOpenMethod());
-
-    ui.viewMode->addItem(tr("Icon View"), (int)Fm::FolderView::IconMode);
-    ui.viewMode->addItem(tr("Compact View"), (int)Fm::FolderView::CompactMode);
-    ui.viewMode->addItem(tr("Thumbnail View"), (int)Fm::FolderView::ThumbnailMode);
-    ui.viewMode->addItem(tr("Detailed List View"), (int)Fm::FolderView::DetailedListMode);
-    const Fm::FolderView::ViewMode modes[] = {
-        Fm::FolderView::IconMode,
-        Fm::FolderView::CompactMode,
-        Fm::FolderView::ThumbnailMode,
-        Fm::FolderView::DetailedListMode
-    };
-    for(std::size_t i = 0; i < G_N_ELEMENTS(modes); ++i) {
-        if(modes[i] == settings.viewMode()) {
-            ui.viewMode->setCurrentIndex(i);
-            break;
-        }
-    }
 
     ui.configmDelete->setChecked(settings.confirmDelete());
 
@@ -570,6 +681,9 @@ void PreferencesDialog::applyUiPage(Settings& settings) {
     settings.setRememberWindowSize(ui.rememberWindowSize->isChecked());
     settings.setFixedWindowWidth(ui.fixedWindowWidth->value());
     settings.setFixedWindowHeight(ui.fixedWindowHeight->value());
+    if(statusInfo_->isChecked() != shownStatusInfo_) settings.setCenteredStatusInfo(shownStatusInfo_ = statusInfo_->isChecked());
+    // menus are built at every popup: no window needs refreshing
+    if(classicMenu_->isChecked() != shownClassicMenu_) settings.setClassicContextMenu(shownClassicMenu_ = classicMenu_->isChecked());
 }
 
 void PreferencesDialog::applyBehaviorPage(Settings& settings) {
@@ -579,9 +693,6 @@ void PreferencesDialog::applyBehaviorPage(Settings& settings) {
 
     settings.setBookmarkOpenMethod(OpenDirTargetType(ui.bookmarkOpenMethod->currentIndex()));
 
-    // FIXME: bug here?
-    Fm::FolderView::ViewMode mode = Fm::FolderView::ViewMode(ui.viewMode->itemData(ui.viewMode->currentIndex()).toInt());
-    settings.setViewMode(mode);
     settings.setConfirmDelete(ui.configmDelete->isChecked());
 
     if(settings.supportTrash()) {
@@ -667,21 +778,25 @@ void PreferencesDialog::applySettings() {
     applyThumbnailPage(settings);
     applyVolumePage(settings);
     applyAdvancedPage(settings);
+    const bool viewDefaultChanged = applyFoldersPage(settings);
     if(libraries_) libraries_->apply();   // before the save: it may take places out of the hidden ones
 
     settings.save();
 
     Application* app = static_cast<Application*>(qApp);
     app->updateFromSettings();
+    if(viewDefaultChanged) {
+        for(auto* widget : QApplication::topLevelWidgets()) {
+            if(auto* window = qobject_cast<MainWindow*>(widget)) window->applyFolderViewDefault();
+        }
+    }
 }
 
 void PreferencesDialog::syncFolderOptions() {
     const Settings& settings = static_cast<Application*>(qApp)->settings();
     ui.singleClick->setChecked(settings.singleClick());
     ui.showThumbnails->setChecked(settings.showThumbnails());
-    if(const int i = ui.viewMode->findData(int(settings.viewMode())); i >= 0) {
-        ui.viewMode->setCurrentIndex(i);
-    }
+    syncFoldersPage();
 }
 
 void PreferencesDialog::accept() {

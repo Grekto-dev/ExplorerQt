@@ -105,6 +105,7 @@ public:
     void updateFromSettings(Settings& settings);
     // Folder Options only: refresh the requested defaults, never saved folder overrides.
     void applyExplorerFolderDefaults(Settings& settings, bool hiddenChanged, bool applyViewMode);
+    void applyFolderViewDefault();   // the open folders that were not adjusted show Settings::folderViewDefault()
 
     // Common tail for legacy actions and A09: restore the Details layout and sync the active tab's menu.
     void viewModeChanged(TabPage* page);

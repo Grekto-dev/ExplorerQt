@@ -153,6 +153,11 @@ public:
     static void forgetSessionStateForTesting();   // tests: what a restart forgets (the session-wide This PC mode)
     bool setExplorerViewMode(const char* id);
     const char* explorerViewModeId() const;
+    // explorerViewModeId(), or the nearest id when the view was set by a plain libfm mode (a folder with settings of its own)
+    const char* nearestExplorerViewModeId() const;
+    // The default view / sort of folders changed (Preferences, "Apply to Folders"): shows it here unless this folder has a choice of its own, part by
+    // part: a folder that remembers only a mode takes the new sort. Nothing is remembered. A running search is left alone until it ends.
+    void applyFolderViewDefault();
 
     void sort(int col, Qt::SortOrder order = Qt::AscendingOrder);
 
@@ -371,7 +376,9 @@ protected Q_SLOTS:
 private:
     void freeFolder();
     void clearExplorerViewMode();
-    void rememberViewMode(const QString& key, const char* id, const ExplorerViewModeSpec* spec);
+    void rememberViewMode(const QString& key, const char* id);
+    static Settings::FolderViewDefault folderViewDefaultFor(const Fm::FilePath& p);
+    bool defaultPending_ = false;              // applyFolderViewDefault() waits for the search to end
     static QString viewKey(const Fm::FilePath& p);
     // Wave 26: the columns of the details view (widths / order / hidden, by logical id) per folder, with the last choice as the default
     void applyDetailsColumns();                // folder entry > default set > what Settings holds; before the model reset and after a view switch
@@ -455,6 +462,7 @@ private:
     struct ExplorerViewChoice {
         Fm::FilePath path;
         const ExplorerViewModeSpec* spec;
+        bool fromDefault = false;   // the default of folders, not a choice made here: the icon sizes of Preferences apply to it
     };
     std::optional<ExplorerViewChoice> explorerViewChoice_;
     int lastSortColumn_ = -1;   // sort of the folder as loaded / last remembered (Wave 22)

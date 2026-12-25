@@ -14,7 +14,7 @@ The executable is `explorerqt` (package, desktop entry and D-Bus name `explorerq
 
 ## Windows icon theme (optional)
 
-Selected in Preferences and Folder Options (`[Appearance] IconTheme=fluent|windows`). Per role: an icon from the Hayden package downloaded on demand after a notice (HTTPS, pinned commit, sha256 table in `pcmanfm/data/windows-icons-manifest.json`; stored in `~/.local/share/explorerqt/icons-windows`), else the project's own redrawn SVGs (`icons/clean`, a Qt resource used only by this theme), else Fluent. The Windows icons are never in the repository or the packages. Role-to-source mapping, legal notes and gaps: [fidelity/icon-themes.md](fidelity/icon-themes.md), [fidelity/icons-clean.md](fidelity/icons-clean.md).
+Selected in Preferences (`[Appearance] IconTheme=fluent|windows`). Per role: an icon from the Hayden package downloaded on demand after a notice (HTTPS, pinned commit, sha256 table in `pcmanfm/data/windows-icons-manifest.json`; stored in `~/.local/share/explorerqt/icons-windows`), else the project's own redrawn SVGs (`icons/clean`, a Qt resource used only by this theme), else Fluent. The Windows icons are never in the repository or the packages. Role-to-source mapping, legal notes and gaps: [fidelity/icon-themes.md](fidelity/icon-themes.md), [fidelity/icons-clean.md](fidelity/icons-clean.md).
 
 ## Isolation limits
 

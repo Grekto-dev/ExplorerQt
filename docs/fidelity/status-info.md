@@ -10,7 +10,7 @@ Implementation: `pcmanfm/statusbar.{h,cpp}` (`setCenteredInfo`, `setFreeSpace`, 
 `tests/options/tst_explorerfolderoptions.cpp` (`centeredStatusInfoCheckbox…`).
 
 ## The option
-Folder Options › General › **«Mostrar o número de itens e o espaço livre na barra de status»** (Show the number of items and the free space in the status bar). When off (default) the bar is exactly what it was before (text on the left).
+Preferences › User Interface (Folder Options until 0.4.1) › **«Mostrar o número de itens e o espaço livre na barra de status»** (Show the number of items and the free space in the status bar). When off (default) the bar is exactly what it was before (text on the left).
 When on, the two texts on the left give way to **a single line**, centred in the middle of the **whole window** (the centre of the status bar, which has the width of the window;
 not the centre of the space left between the other items). It applies live in all windows (Apply/OK) and is saved in the profile.
 

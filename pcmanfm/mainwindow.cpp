@@ -2216,10 +2216,9 @@ void MainWindow::onTabPageSortFilterChanged() { // NOTE: This may be called from
         updateExplorerSearch();
         updateViewMenuForCurrentPage();
         ui.sidePane->setShowHidden(tabPage->showHidden());
-        if(!tabPage->hasCustomizedView() && !tabPage->hasInheritedCustomizedView()) { // remember sort settings globally
+        // The column and the order are the folder's own (TabPage::saveFolderSorting); the switches below have no per-folder store and stay global.
+        if(!tabPage->hasCustomizedView() && !tabPage->hasInheritedCustomizedView()) {
             Settings& settings = static_cast<Application*>(qApp)->settings();
-            settings.setSortColumn(static_cast<Fm::FolderModel::ColumnId>(tabPage->sortColumn()));
-            settings.setSortOrder(tabPage->sortOrder());
             settings.setSortFolderFirst(tabPage->sortFolderFirst());
             settings.setSortHiddenLast(tabPage->sortHiddenLast());
             settings.setSortCaseSensitive(tabPage->sortCaseSensitive());
@@ -2800,11 +2799,7 @@ void MainWindow::applyExplorerFolderDefaults(Settings& settings, bool hiddenChan
             }
             page->syncShowHiddenState(); // background tabs too: snapshot + status text
         }
-        // A tab already in the target libfm mode keeps its Explorer choice (e.g. Extra grandes).
-        if(applyViewMode && !(page->explorerViewModeId() && page->viewMode() == settings.viewMode())) {
-            page->setLegacyViewMode(settings.viewMode(), false);
-            viewModeChanged(page);
-        }
+        if(applyViewMode) page->applyFolderViewDefault();   // the folders were just forgotten: every one follows the default
     }
     if(auto* page = currentPage()) {
         if(hiddenChanged) {
@@ -2813,6 +2808,12 @@ void MainWindow::applyExplorerFolderDefaults(Settings& settings, bool hiddenChan
         }
         updateViewMenuForCurrentPage();
     }
+}
+
+// Preferences > Folders chose another default view: the folders that were adjusted keep theirs, and nobody loses the columns.
+void MainWindow::applyFolderViewDefault() {
+    for(auto* page : findChildren<TabPage*>()) page->applyFolderViewDefault();
+    updateViewMenuForCurrentPage();
 }
 
 void MainWindow::updateFromSettings(Settings& settings) {

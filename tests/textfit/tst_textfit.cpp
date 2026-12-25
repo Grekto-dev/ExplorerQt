@@ -39,6 +39,7 @@
 #include <QStackedWidget>
 #include <QTabWidget>
 #include <QRandomGenerator>
+#include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QTranslator>
@@ -817,6 +818,21 @@ private Q_SLOTS:
         prefs->close();
         QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);   // the dialog deletes itself on close: the next row must build a fresh one
         QVERIFY(!prefs);
+        {   // the Folders page has a longer note while "remember each folder's view settings" is off
+            app->settings().setRememberFolderViews(false);
+            const auto restore = qScopeGuard([app] { app->settings().setRememberFolderViews(true); });
+            app->preferences(QStringLiteral("folders"));
+            for(auto* w : QApplication::topLevelWidgets()) if(w->isVisible() && w->inherits("PCManFM::PreferencesDialog")) prefs = w;
+            QVERIFY(prefs && prefs->findChild<QWidget*>(QStringLiteral("foldersPage"))->isVisible());
+            QTest::qWait(20);
+            TextFit::Audit off(QStringLiteral("Preferências, Pastas"));
+            off.run(prefs);
+            for(const auto& i : off.issues()) problems << i.str();
+            problems += TextFit::screenLimitProblems(off.limited(), screenLimitNamed(), screenLimitCap());
+            count += off.checked();
+            prefs->close();
+            QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        }
         app->connectToServer();
         QPointer<QWidget> connect;
         for(auto* w : QApplication::topLevelWidgets()) if(w->isVisible() && w->inherits("PCManFM::ConnectServerDialog")) connect = w;

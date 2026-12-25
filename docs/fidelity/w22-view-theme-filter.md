@@ -2,8 +2,8 @@
 
 ## 1. Persistent view mode (and sorting)
 - `pcmanfm/explorerfolderviews.*`: `<profile>/folder-views.json` (QSaveFile = atomic, 0600, written IMMEDIATELY on every choice; at most 4000 folders, the oldest drop out first). Key = path (native or URI) as text: nothing touches disk/network besides the file itself. It stores the Explorer id (`xl l m s list details`; `tiles content` on This PC, key `computer:///`), the sort column and the sort order.
-- `[FolderView] ExplorerMode` in `settings.conf` = last choice = default for folders with no choice of their own (written together, `Settings::save()`); `[FolderView] RememberViews` (default on) = "Lembrar as configurações de exibição de cada pasta" (Remember each folder's view settings) (Folder Options > View mode). Off: nothing per folder; the global default keeps following the last choice.
-- "Aplicar às Pastas" (Apply to Folders) / "Redefinir Pastas" (Reset Folders) (Folder Options) forget everything remembered per folder; Reset also clears `ExplorerMode`.
+- The default of the folders with no choice of their own is chosen in Preferences > Folders since p19 (`folder-view-default.md`); until 0.4.1 it was the last choice made anywhere (`[FolderView] ExplorerMode`). `[FolderView] RememberViews` (default on) = "Lembrar as configurações de exibição de cada pasta" (Remember each folder's view settings) (Folder Options > View mode). Off: nothing per folder; every folder opens with the default.
+- "Aplicar às Pastas" (Apply to Folders) / "Redefinir Pastas" (Reset Folders) (Folder Options) forget everything remembered per folder; Apply also makes the current view and sort the default.
 - Home has no view modes (nothing to remember). libfm's "customized" folders (`dir-settings.conf`) stay as they were; the new store takes priority for mode and sorting.
 - Tests: `tests/content/tst_viewpersist.cpp` (`W22_MUTATE_NOWRITE=1` turns writing off: fails).
 
