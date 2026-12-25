@@ -33,6 +33,7 @@
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/core/terminal.h>
 #include "explorerterminal.h"
+#include "explorerzoom.h"
 #include <QFileInfo>
 #include <QProcess>
 #include <QStandardPaths>
@@ -72,9 +73,6 @@ static QByteArray folderModeOr(const QByteArray& id, const QByteArray& fallback)
     const ExplorerViewModeSpec* spec = explorerViewModeSpec(id.constData());
     return spec && spec->available ? id : fallback;
 }
-
-// a size between two of the named modes, or 0
-static int defaultIconPx(int px) { return px >= ExplorerFolderViews::kMinIconPx && px <= ExplorerFolderViews::kMaxIconPx ? px : 0; }
 
 Settings::Settings():
     QObject(),
@@ -455,8 +453,9 @@ void Settings::refreshSharedChoices() {
     const auto column = onDisk->contains(kDefaultSortColumnKey) ? sortColumnFromString(onDisk->value(kDefaultSortColumnKey)) : factory.sortColumn;
     const auto order = onDisk->contains(kDefaultSortOrderKey) ? sortOrderFromString(onDisk->value(kDefaultSortOrderKey)) : factory.sortOrder;
     if(adopt(kDefaultViewKey, QString::fromLatin1(folderViewDefault_.mode), QString::fromLatin1(mode))) folderViewDefault_.mode = mode;
-    const int iconPx = defaultIconPx(onDisk->value(kDefaultIconSizeKey).toInt());
+    const int written = onDisk->value(kDefaultIconSizeKey).toInt(), iconPx = ExplorerZoom::sizeIn(mode, written);
     if(adopt(kDefaultIconSizeKey, folderViewDefault_.iconPx, iconPx)) folderViewDefault_.iconPx = iconPx;
+    if(written != iconPx && folderViewDefault_.iconPx == 0) persisted_.remove(kDefaultIconSizeKey);   // left from another mode: the next save takes it out
     if(adopt(kDefaultSortColumnKey, QString::fromLatin1(sortColumnToString(folderViewDefault_.sortColumn)), QString::fromLatin1(sortColumnToString(column))))
         folderViewDefault_.sortColumn = column;
     if(adopt(kDefaultSortOrderKey, QString::fromLatin1(sortOrderToString(folderViewDefault_.sortOrder)), QString::fromLatin1(sortOrderToString(order))))
@@ -482,7 +481,7 @@ const Settings::FolderViewDefault& Settings::factoryFolderViewDefault() {
 void Settings::setFolderViewDefault(const FolderViewDefault& value) {
     folderViewDefault_ = value;
     folderViewDefault_.mode = folderModeOr(value.mode, factoryFolderViewDefault().mode);
-    folderViewDefault_.iconPx = folderViewDefault_.mode == value.mode ? defaultIconPx(value.iconPx) : 0;
+    folderViewDefault_.iconPx = ExplorerZoom::sizeIn(folderViewDefault_.mode, value.iconPx);
 }
 
 bool Settings::load(QString profile) {
@@ -637,7 +636,7 @@ bool Settings::loadFile(QString filePath) {
     settings.beginGroup(QStringLiteral("FolderView"));
     folderViewDefault_ = factoryFolderViewDefault();
     folderViewDefault_.mode = folderModeOr(settings.value(QStringLiteral("DefaultView")).toString().toLatin1(), folderViewDefault_.mode);
-    folderViewDefault_.iconPx = defaultIconPx(settings.value(QStringLiteral("DefaultIconSize")).toInt());
+    folderViewDefault_.iconPx = ExplorerZoom::sizeIn(folderViewDefault_.mode, settings.value(QStringLiteral("DefaultIconSize")).toInt());
     if(settings.contains(QStringLiteral("DefaultSortColumn"))) folderViewDefault_.sortColumn = sortColumnFromString(settings.value(QStringLiteral("DefaultSortColumn")).toString());
     if(settings.contains(QStringLiteral("DefaultSortOrder"))) folderViewDefault_.sortOrder = sortOrderFromString(settings.value(QStringLiteral("DefaultSortOrder")).toString());
     rememberFolderViews_ = settings.value(QStringLiteral("RememberViews"), true).toBool();

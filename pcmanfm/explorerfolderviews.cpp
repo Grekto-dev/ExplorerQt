@@ -6,6 +6,7 @@
 #include "explorerasyncsave.h"
 #include "explorerlibraries.h"
 #include "explorerquickaccess.h"
+#include "explorerzoom.h"
 
 #include <QCoreApplication>
 #include <QDateTime>
@@ -196,8 +197,7 @@ bool ExplorerFolderViews::readFile() {
         const QJsonObject o = it.value().toObject();
         Entry e;
         e.mode = o.value(QStringLiteral("mode")).toString().left(16).toLatin1();
-        e.iconPx = o.value(QStringLiteral("px")).toInt(0);
-        if(e.mode.isEmpty() || e.iconPx < kMinIconPx || e.iconPx > kMaxIconPx) e.iconPx = 0;
+        e.iconPx = ExplorerZoom::sizeIn(e.mode, o.value(QStringLiteral("px")).toInt(0));
         e.sortColumn = o.value(QStringLiteral("col")).toInt(-1);
         e.sortOrder = o.value(QStringLiteral("ord")).toInt(0) == int(Qt::DescendingOrder) ? int(Qt::DescendingOrder) : int(Qt::AscendingOrder);
         e.stamp = qint64(o.value(QStringLiteral("t")).toDouble());
@@ -362,7 +362,7 @@ bool ExplorerFolderViews::remember(const QString& key, const QByteArray& mode, i
 
 bool ExplorerFolderViews::rememberZoom(const QString& key, const QByteArray& mode, int iconPx) {
     if(key.isEmpty() || key.size() > 4096 || mode.isEmpty()) return false;
-    if(iconPx < kMinIconPx || iconPx > kMaxIconPx) iconPx = 0;
+    iconPx = ExplorerZoom::sizeIn(mode, iconPx);
     ensureLoaded();
     Entry e = entries_.value(key);
     if(e.mode == mode && e.iconPx == iconPx) return false;

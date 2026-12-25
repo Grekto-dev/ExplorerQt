@@ -1314,7 +1314,7 @@ void TabPage::applyViewIconSize(Fm::FolderView::ViewMode mode, const Settings& s
     const auto* spec = explorerViewModeFor(mode);
     // A mode picked in the folder has the size its name says. The default view uses the sizes of Preferences > Display, as an unadjusted folder always
     // did (the same numbers until the user changes them); "extra large" has no size of its own there.
-    const int own = spec ? explorerViewChoice_->iconPx : 0;   // Ctrl + wheel: between two of the named sizes
+    const int own = spec ? ExplorerZoom::sizeIn(spec->id, explorerViewChoice_->iconPx) : 0;   // Ctrl + wheel: between two of the named sizes
     if(spec && !own && explorerViewChoice_->fromDefault && qstrcmp(spec->id, "xl") != 0) spec = nullptr;
     if(spec) size = own ? own : spec->libfmIconPx;
     else if(mode == Fm::FolderView::IconMode) size = settings.bigIconSize();

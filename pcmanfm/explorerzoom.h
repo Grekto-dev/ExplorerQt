@@ -36,6 +36,8 @@ int positionOf(int px);   // the last position that is not bigger than px
 
 // The row of the View menu that is marked for a size: the biggest named size that is not bigger (44 px is "Small icons", 239 px "Large icons").
 QByteArray modeOfSize(int px);
+// `px` when icons of `mode` can have that size, else 0 (the size of the mode): what is read from a file may be left from another mode
+int sizeIn(const QByteArray& mode, int px);
 
 // How a stop is laid out. The name is under the icon from 33 px on, whatever row of the menu is marked, and beside it up to 32 px; every other mode is a
 // layout of its own.

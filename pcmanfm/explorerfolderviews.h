@@ -44,7 +44,6 @@ public:
     static constexpr int kVersion = 2;
     static constexpr int kMinColumnWidth = 20, kMaxColumnWidth = 4000, kMaxColumns = 64;
     static constexpr int kWriteDelayMs = 300;
-    static constexpr int kMinIconPx = 16, kMaxIconPx = 256;
 
     // Columns of a details view, by LOGICAL column id (Fm::FolderModel::ColumnId; the virtual pages use their own ids)
     struct Columns {
@@ -58,7 +57,7 @@ public:
 
     struct Entry {
         QByteArray mode;          // explorerViewModeSpec id ("xl", "l", "m", "s", "list", "details"; "tiles"/"content" on This PC); empty = not chosen
-        int iconPx = 0;           // p20: the size of the icons when it is not the one of `mode` (kMinIconPx..kMaxIconPx); 0 = the size of the mode
+        int iconPx = 0;           // p20: the size of the icons when it is not the one of `mode` (ExplorerZoom::sizeIn); 0 = the size of the mode
         int sortColumn = -1;      // Fm::FolderModel::ColumnId; -1 = not chosen
         int sortOrder = 0;        // Qt::SortOrder
         qint64 stamp = 0;         // last change (ms since epoch), for the size cap

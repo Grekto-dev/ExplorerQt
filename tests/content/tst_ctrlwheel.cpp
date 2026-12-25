@@ -946,11 +946,14 @@ private Q_SLOTS:
     void theFileOfOlderVersions() {
         const QString file = fixture_.filePath(u"old.json"_s);
         const auto write = [&](const QByteArray& json) { QFile f(file); if(f.open(QIODevice::WriteOnly)) f.write(json); };
-        write(R"({"version":2,"folders":{"/a":{"mode":"l","col":3,"ord":1,"t":5},"/b":{"mode":"m","px":9999,"t":5},"/c":{"mode":"m","px":"x","t":5},"/d":{"px":100,"col":1,"t":5}}})");
+        write(R"({"version":2,"folders":{"/a":{"mode":"l","col":3,"ord":1,"t":5},"/b":{"mode":"m","px":9999,"t":5},"/c":{"mode":"m","px":"x","t":5},"/d":{"px":100,"col":1,"t":5},"/e":{"mode":"details","px":77,"t":5},"/f":{"mode":"l","px":77,"t":5},"/g":{"mode":"m","px":77,"t":5}}})");
         ExplorerFolderViews s(file);
         QCOMPARE(s.lookup(u"/a"_s)->mode, QByteArray("l"));
         QCOMPARE(s.lookup(u"/a"_s)->sortColumn, 3);
-        for(const char* k : {"/a", "/b", "/c", "/d"}) QCOMPARE(s.lookup(QString::fromLatin1(k))->iconPx, 0);
+        for(const char* k : {"/a", "/b", "/c", "/d", "/e", "/f"}) QCOMPARE(s.lookup(QString::fromLatin1(k))->iconPx, 0);   // (77 px are medium icons)
+        QCOMPARE(s.lookup(u"/g"_s)->iconPx, 77);
+        s.rememberZoom(u"/h"_s, "list", 77);
+        QCOMPARE(s.lookup(u"/h"_s)->iconPx, 0);
         s.rememberZoom(u"/a"_s, "l", 118);
         s.flush();
         QFile f(file);
@@ -961,6 +964,55 @@ private Q_SLOTS:
         QCOMPARE(a.value(u"mode"_s).toString(), u"l"_s);   // what 0.5.0 shows
         QCOMPARE(a.value(u"px"_s).toInt(), 118);
         QCOMPARE(a.value(u"col"_s).toInt(), 3);
+        for(const char* k : {"/e", "/f"}) QVERIFY(!root.value(u"folders"_s).toObject().value(QString::fromLatin1(k)).toObject().contains(u"px"_s));
+    }
+
+    // 0.5.0 changes the mode of all folders and leaves the size it does not know: a size of another mode counts for nothing, and goes away
+    void aSizeOfAnotherModeIsIgnored() {
+        const QString file = Settings::profileDir(st().profileName()) + u"/settings.conf"_s;
+        QVERIFY(st().save(st().profileName()));
+        const auto back = qScopeGuard([&] { st().setFolderViewDefault(Settings::factoryFolderViewDefault()); st().save(st().profileName()); });
+        const auto put = [&](const char* mode) { QSettings f(file, QSettings::IniFormat); f.setValue(u"FolderView/DefaultView"_s, QString::fromLatin1(mode)); f.setValue(u"FolderView/DefaultIconSize"_s, 77); };
+        const auto onDisk = [&] { return QSettings(file, QSettings::IniFormat).contains(u"FolderView/DefaultIconSize"_s); };
+        for(const char* mode : {"details", "list", "l", "s"}) {
+            store().clear();
+            put(mode);
+            QVERIFY(st().load(st().profileName()));
+            QCOMPARE(st().folderViewDefault().iconPx, 0);
+            auto w = open(few());
+            QCOMPARE(where(*w), QString::fromLatin1(mode));
+            QCOMPARE(listOf(*w)->iconSize().width(), QByteArray(mode) == "l" ? View::iconEdgeFor(Fm::FolderView::ThumbnailMode, 96) : 16);
+            QVERIFY(st().save(st().profileName()));
+            QVERIFY(!onDisk());
+        }
+        put("m");
+        QVERIFY(st().load(st().profileName()));
+        QCOMPARE(st().folderViewDefault().iconPx, 77);
+        // changed by another process while this one runs
+        put("details");
+        QCOMPARE(st().refreshFolderViewDefault().iconPx, 0);
+        QCOMPARE(st().folderViewDefault().mode, QByteArray("details"));
+        QVERIFY(st().save(st().profileName()));
+        QVERIFY(!onDisk());
+        st().setFolderViewDefault({"list", Fm::FolderModel::ColumnFileName, Qt::AscendingOrder, 77});
+        QCOMPARE(st().folderViewDefault().iconPx, 0);
+    }
+
+    // the submenu of the classic menu of the right button marks what the menu View marks
+    void theClassicMenuMarksTheMode() {
+        const QList<QPair<int, const char*>> want{{16, "s"}, {38, "s"}, {47, "s"}, {48, "m"}, {72, "m"}, {95, "m"}, {96, "l"}, {126, "l"}, {255, "l"}, {256, "xl"}};
+        for(const auto& [px, id] : want) {
+            store().clear();
+            const bool named = px == 16 || px == 48 || px == 96 || px == 256;
+            if(named) store().remember(few(), id); else store().rememberZoom(few(), id, px);
+            auto w = open(few());
+            QCOMPARE(where(*w), QString::fromLatin1(id) + (named ? QString() : u'@' + QString::number(px)));
+            QMenu menu;
+            w->fillContextViewMenu(&menu);
+            QStringList marked;
+            for(const QAction* a : menu.actions()) if(a->isChecked()) marked << a->text();
+            QCOMPARE(marked, QStringList{[&] { for(const QAction* a : w->findChild<QMenu*>(u"menu_View_2"_s)->actions()) if(a->data().toByteArray() == id) return a->text(); return QString(); }()});
+        }
     }
 
     // "Apply to Folders" takes the size along; "Reset Folders" forgets it; the default is saved and read again

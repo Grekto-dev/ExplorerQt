@@ -33,6 +33,8 @@ QByteArray modeOfSize(int px) {
     return px >= 256 ? "xl" : px >= 96 ? "l" : px >= 48 ? "m" : "s";
 }
 
+int sizeIn(const QByteArray& mode, int px) { return px >= 16 && px <= 256 && modeOfSize(px) == mode ? px : 0; }
+
 // the modes under the smallest icons, from the nearest one down
 static const QByteArray kBelow[] = {"list", "details", "tiles", "content"};
 static constexpr int kBelowCount = int(std::size(kBelow));

@@ -52,3 +52,5 @@ Not measured: scale factors other than 100 %, a network place with items, Save A
 ## Resting the pointer, when one click opens
 
 With "one click opens", libfm selects the item on which the pointer rests. It also counted from the hover events Qt sends when the items move under a still pointer, so a turn of the wheel (with Ctrl, and without it in 0.5.0 too) put one more file in the selection, and Delete took it. `ExplorerHoverSelect` lets libfm's clock run only after the pointer moved to another place of the screen since the last turn of the wheel, scroll, change of size, mode or layout. The item and its place are looked at again when the clock ends. The same in Open and Save.
+
+A size is taken from a file only when its mode has it (`ExplorerZoom::sizeIn`: 77 px are medium icons). 0.5.0 changes `DefaultView` and leaves a `DefaultIconSize` it does not know; that size counts for nothing and the next save takes it out.
