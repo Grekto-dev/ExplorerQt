@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-25
+
+Patch release: a file dragged into another program and let go at once is now dropped, and a submenu on a second monitor is whole the first time it opens. The [release notes](docs/RELEASE_NOTES_0.4.1.md) list what is known not to work.
+
+### Fixed
+- Dragging a file into another program (a web browser in particular) and letting go at once now drops it. Before, the file was often not
+  taken unless it was held still over the target for a moment: the app's own drag card could take the drag while the pointer was moving
+  (this also affected quick drops inside the app), a browser's first answer to a drag is "no" and it was never asked again with a still
+  pointer, and a release that came before the answer cancelled the drag. Released over another program at a place that does not accept
+  files, the drag is now cancelled after up to half a second (two seconds for a program that does not answer at all).
+- Menus on a second monitor: the first time a submenu opened there, it could show a single row (for example "Send to" or "New" in the
+  classic context menu). Popups are now placed on their screen, whole, before they are shown.
+- **Tests and origin statistics:** CTEST_DEBUG CTest entries (CTEST_RELEASE in a Release configuration); 68.8 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.4.1.md](docs/RELEASE_NOTES_0.4.1.md#known-limitations).
+
 ## [0.4.0] - 2026-12-24
 
 Minor release: a selection rectangle and the Windows 11 right-click menus in This PC, and a new Libraries page in Preferences. The [release notes](docs/RELEASE_NOTES_0.4.0.md) list what is known not to work.
