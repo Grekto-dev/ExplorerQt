@@ -3,7 +3,12 @@
 #include "explorerhomepage.h"
 #include "explorerhomestore.h"
 #include "exploreranimation.h"
+#include "application.h"
+#include "explorerchrome.h"
 #include "explorercomputerpage.h"
+#include "explorercontextmenu.h"
+#include "explorerzip.h"
+#include "launcher.h"
 #include "explorerdatetime.h"
 #include "explorericons.h"
 #include "explorerlibraries.h"
@@ -12,7 +17,12 @@
 
 #include <libfm-qt6/core/filepath.h>
 
+#include <libfm-qt6/core/fileinfo.h>
+#include <libfm-qt6/filemenu.h>
 #include <QApplication>
+#include <QPointer>
+#include <QTimer>
+#include <gio/gio.h>
 #include <QClipboard>
 #include <QContextMenuEvent>
 #include <QFontMetrics>
@@ -673,7 +683,8 @@ void ExplorerHomePage::contextMenuEvent(QContextMenuEvent* e) {
     if(e->reason() == QContextMenuEvent::Keyboard && key.isEmpty()) key = current_;
     if(!key.isEmpty() && !selection_.contains(key)) select(key, Qt::NoModifier);
     if(!key.isEmpty()) current_ = key;
-    showMenuFor(key, e->globalPos());
+    const bool shift = e->reason() == QContextMenuEvent::Mouse && e->modifiers().testFlag(Qt::ShiftModifier);   // Shift + right click: the classic menu at once (as on Windows)
+    showMenuFor(key, e->globalPos(), shift || ExplorerContextMenu::classicEnabled(), shift);
     e->accept();
 }
 
@@ -691,108 +702,169 @@ void ExplorerHomePage::activateKey(const QString& key, OpenTarget target) {
     }
 }
 
-void ExplorerHomePage::copyPath(const QString& uri) {
-    const QUrl url(uri, QUrl::TolerantMode);
-    QApplication::clipboard()->setText(url.isLocalFile() ? url.toLocalFile() : uri);
+// What the page knows of an item, as the file menus want it: no I/O (a recent file may be on a mount that does not answer).
+static std::shared_ptr<const Fm::FileInfo> homeItemInfo(const QString& uri, const QString& name, const QString& mime) {
+    const Fm::FilePath path = Fm::FilePath::fromUri(uri.toUtf8().constData());
+    GFileInfo* gi = g_file_info_new();
+    const Fm::CStrPtr base = path.baseName();
+    g_file_info_set_name(gi, base ? base.get() : "");
+    g_file_info_set_display_name(gi, name.toUtf8().constData());
+    const bool dir = mime == QLatin1String("inode/directory");
+    // (not G_FILE_TYPE_DIRECTORY: for a local folder libfm then looks for its ".directory" file; the content type alone says "folder")
+    g_file_info_set_file_type(gi, dir ? G_FILE_TYPE_UNKNOWN : G_FILE_TYPE_REGULAR);
+    g_file_info_set_content_type(gi, mime.toUtf8().constData());
+    GIcon* icon = g_content_type_get_icon(mime.toUtf8().constData());
+    g_file_info_set_icon(gi, icon);
+    g_object_unref(icon);
+    return std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, path);
 }
 
-void ExplorerHomePage::copyItem(const QString& uri) {
-    auto* mime = new QMimeData;
-    const QUrl url(uri, QUrl::TolerantMode);
-    mime->setUrls({url});
-    mime->setData(QStringLiteral("x-special/gnome-copied-files"), QByteArray("copy\n") + url.toEncoded());
-    QApplication::clipboard()->setMimeData(mime);
-}
+QMenu* ExplorerHomePage::buildContextMenu(const QString& key) { return buildContextMenu(key, ExplorerContextMenu::classicEnabled(), false); }
 
-QMenu* ExplorerHomePage::buildContextMenu(const QString& key) {
+QMenu* ExplorerHomePage::buildBackgroundMenu(bool classic, bool extended) {   // measured: View / Sort by (grey) / Group by (grey), and in the classic menu Refresh || Paste (grey)
     auto* menu = new QMenu(this);
     menu->setObjectName(QStringLiteral("explorerHomeMenu"));
-    if(key.isEmpty()) {   // the page background (frame 46): View > / Sort by > and Group by > (grey) / Refresh || Paste (grey)
-        QMenu* view = menu->addMenu(tr("E&xibir"));
-        view->setObjectName(QStringLiteral("explorerHomeView"));
-        QAction* tiles = view->addAction(tr("Blocos"));
-        tiles->setCheckable(true);
-        tiles->setChecked(true);
-        QAction* content = view->addAction(tr("Conteúdo"));
-        content->setEnabled(false);   // the Home page has the one layout
-        QMenu* sort = menu->addMenu(tr("Classificar &por"));
-        sort->setEnabled(false);
-        QMenu* group = menu->addMenu(tr("Agrupar po&r"));
-        group->setEnabled(false);
-        QAction* refresh = menu->addAction(tr("&Atualizar"));
-        refresh->setObjectName(QStringLiteral("explorerHomeRefresh"));
-        connect(refresh, &QAction::triggered, this, [this] { this->refresh(); });
-        menu->addSeparator();
-        menu->addAction(tr("&Colar"))->setEnabled(false);
-        return menu;
-    }
-    const QString uri = uriOfKey(key);
-    auto add = [&](const QString& text, const char* name, std::function<void()> fn, bool bold = false) {
-        QAction* a = menu->addAction(text);
-        a->setObjectName(QString::fromLatin1(name));
-        if(bold) { QFont f = a->font(); f.setBold(true); a->setFont(f); }
-        connect(a, &QAction::triggered, this, [fn] { fn(); });
-        return a;
+    const auto sub = [&](const QString& label, const char* icon, bool enabled) {
+        auto* m = new QMenu(label, menu);
+        m->menuAction()->setEnabled(enabled);
+        if(!classic) m->menuAction()->setIcon(ExplorerContextMenu::modernRowIcon(QString::fromLatin1(icon)));
+        return m;
     };
-    auto* store = ExplorerHomeStore::instance();
-    if(keyIsTile(key)) {
-        const ExplorerHomeFolder* tile = nullptr;
-        for(const auto& t : std::as_const(tiles_)) if(t.uri == uri) tile = &t;
-        if(!tile) { delete menu; return nullptr; }
-        add(tr("&Abrir"), "explorerHomeOpen", [this, key] { activateKey(key, OpenTarget::Here); }, true);
-        add(tr("Abrir em nova &guia"), "explorerHomeNewTab", [this, key] { activateKey(key, OpenTarget::NewTab); });
-        add(tr("Abrir em nova jan&ela"), "explorerHomeNewWindow", [this, key] { activateKey(key, OpenTarget::NewWindow); });
-        if(tile->local && source_) {
-            if(tile->known) {   // a known folder is pinned: Desafixar hides it on the page
-                add(tr("&Desafixar do Acesso rápido"), "explorerHomeUnpin", [uri] { ExplorerHomeStore::instance()->setKnownUnpinned(uri, true); });
-            } else {
-                const bool pinned = source_->isPinned(uri);
-                if(!pinned) add(tr("Fixar no &Acesso rápido"), "explorerHomePin", [this, uri] {
-                    if(ExplorerHomeStore::instance()->isKnownUnpinned(uri)) ExplorerHomeStore::instance()->setKnownUnpinned(uri, false);   // a known folder comes back
-                    else if(source_) source_->setPinned(uri, true);
-                });
-                else add(tr("&Desafixar do Acesso rápido"), "explorerHomeUnpin", [this, uri] { if(source_) source_->setPinned(uri, false); });
-                if(!tile->pinned) add(tr("&Remover do Acesso rápido"), "explorerHomeRemoveFrequent", [uri] { ExplorerHomeStore::instance()->forgetFolder(uri); });
-            }
-        }
-        menu->addSeparator();
-        add(tr("Copiar como &caminho"), "explorerHomeCopyPath", [this, uri] { copyPath(uri); });
-        menu->addSeparator();
-        add(tr("&Copiar"), "explorerHomeCopy", [this, uri] { copyItem(uri); });
-        if(tile->local && showProperties) {
-            menu->addSeparator();
-            add(tr("Pro&priedades"), "explorerHomeProperties", [this, uri] { if(showProperties) showProperties(uri); });
-        }
-    } else {
-        const ExplorerHomeFile* row = nullptr;
-        for(const auto& r : std::as_const(rows_)) if(r.uri == uri) row = &r;
-        if(!row) { delete menu; return nullptr; }
-        add(tr("&Abrir"), "explorerHomeOpen", [this, key] { activateKey(key, OpenTarget::Here); }, true);
-        if(row->isDir) {
-            add(tr("Abrir em nova &guia"), "explorerHomeNewTab", [this, key] { activateKey(key, OpenTarget::NewTab); });
-            add(tr("Abrir em nova jan&ela"), "explorerHomeNewWindow", [this, key] { activateKey(key, OpenTarget::NewWindow); });
-        }
-        if(store->isFavorite(uri)) add(tr("Remover dos &Favoritos"), "explorerHomeUnfavorite", [uri] { ExplorerHomeStore::instance()->removeFavorite(uri); });
-        else add(tr("&Adicionar aos Favoritos"), "explorerHomeFavorite", [uri] { ExplorerHomeStore::instance()->addFavorite(uri); });
-        if(pill_ == Pill::Recent) add(tr("&Remover da lista"), "explorerHomeRemove", [uri] { ExplorerHomeStore::instance()->removeRecent(uri); });
-        menu->addSeparator();
-        add(tr("Copiar como &caminho"), "explorerHomeCopyPath", [this, uri] { copyPath(uri); });
-        menu->addSeparator();
-        add(tr("&Copiar"), "explorerHomeCopy", [this, uri] { copyItem(uri); });
-        if(row->local && !row->isDir) {
-            menu->addSeparator();
-            add(tr("Abrir &local do arquivo"), "explorerHomeOpenLocation", [this, uri] { Q_EMIT openLocationRequested(uri, int(OpenTarget::Here)); });
-        }
-        if(row->local && showProperties) {
-            menu->addSeparator();
-            add(tr("Pro&priedades"), "explorerHomeProperties", [this, uri] { if(showProperties) showProperties(uri); });
-        }
+    QMenu* view = sub(tr("E&xibir"), "view-small-icons", true);
+    view->setObjectName(QStringLiteral("explorerHomeView"));
+    QAction* tiles = view->addAction(tr("Blocos"));
+    tiles->setCheckable(true);
+    tiles->setChecked(true);
+    view->addAction(tr("Conteúdo"))->setEnabled(false);   // the Home page has the one layout
+    auto* refresh = new QAction(tr("&Atualizar"), menu);
+    refresh->setObjectName(QStringLiteral("explorerHomeRefresh"));
+    connect(refresh, &QAction::triggered, this, [this] { this->refresh(); });
+    auto* paste = new QAction(tr("&Colar"), menu);
+    paste->setEnabled(false);
+    ExplorerContextMenu::arrangeByRule(menu, {{QStringLiteral("view"), view->menuAction()}, {QStringLiteral("sort"), sub(tr("Classificar &por"), "sort", false)->menuAction()},
+                                              {QStringLiteral("group"), sub(tr("Agrupar po&r"), "group", false)->menuAction()}, {QStringLiteral("refresh"), refresh}, {QStringLiteral("paste"), paste}},
+                                       ExplorerMenuRules::Place::Home, ExplorerMenuRules::Kind::Background, classic, extended);
+    if(classic) ExplorerContextMenu::applyClassicStyle(menu);
+    else {
+        ExplorerContextMenu::addShowMoreRow(menu, [this](const QPoint& at) { showMenuFor(QString(), at, true, false); });
+        ExplorerContextMenu::useModernListStyle(menu);
     }
     return menu;
 }
 
-void ExplorerHomePage::showMenuFor(const QString& key, const QPoint& globalPos) {
-    QMenu* menu = buildContextMenu(key);
+// The menu of the tiles / recent files is the file menu of the folders (explorercontextmenu.cpp) with the rows of Place::Home: they are references to
+// items that live somewhere else, so nothing here cuts, deletes or renames.
+QMenu* ExplorerHomePage::buildContextMenu(const QString& key, bool classic, bool extended) {
+    if(key.isEmpty()) return buildBackgroundMenu(classic, extended);
+    const bool tiles = keyIsTile(key);
+    QStringList keys;   // the selection the item belongs to (tiles with tiles, files with files)
+    if(selection_.contains(key)) { for(const QString& k : orderedKeys()) if(selection_.contains(k) && keyIsTile(k) == tiles) keys << k; }
+    else keys << key;
+    Fm::FileInfoList files;
+    QStringList uris;
+    bool local = true, known = true, pinned = true, frequent = true, dirs = true;   // of every item
+    for(const QString& k : std::as_const(keys)) {
+        const QString uri = uriOfKey(k);
+        if(tiles) {
+            for(const auto& t : std::as_const(tiles_)) {
+                if(t.uri != uri) continue;
+                files.push_back(homeItemInfo(uri, t.name, QStringLiteral("inode/directory")));
+                local &= t.local; known &= t.known; frequent &= !t.pinned;
+                pinned &= t.known || (source_ && source_->isPinned(uri));
+                uris << uri;
+                break;
+            }
+        }
+        else for(const auto& r : std::as_const(rows_)) {
+            if(r.uri != uri) continue;
+            static const QMimeDatabase db;
+            const QString mime = r.isDir ? QStringLiteral("inode/directory") : r.mime.isEmpty() ? db.mimeTypeForFile(r.name, QMimeDatabase::MatchExtension).name() : r.mime;
+            files.push_back(homeItemInfo(uri, r.name, mime));
+            local &= r.local; dirs &= r.isDir;
+            uris << uri;
+            break;
+        }
+    }
+    if(files.empty()) return nullptr;
+    const bool one = uris.size() == 1;
+    const Fm::FileInfoPtr first = files.front();
+    auto* menu = new Fm::FileMenu(files, first, first->path().parent() ? first->path().parent() : first->path(), false, QString(), this);
+    menu->setObjectName(QStringLiteral("explorerHomeMenu"));
+    Launcher::guardFileMenu(menu, window());
+    const auto row = [&](const QString& text, const char* name, std::function<void()> fn) {
+        auto* a = new QAction(text, menu);
+        a->setObjectName(QString::fromLatin1(name));
+        connect(a, &QAction::triggered, a, std::move(fn));
+        return a;
+    };
+    // libfm's Open and Properties work on what it knows of the file (nothing, here): the page's own ways take their place
+    const auto takeOver = [&](QAction* a, const char* name, std::function<void()> fn) {
+        QObject::disconnect(a, &QAction::triggered, menu, nullptr);
+        a->setProperty("explorerOwnHandler", true);
+        a->setObjectName(QString::fromLatin1(name));
+        connect(a, &QAction::triggered, this, std::move(fn));
+    };
+    takeOver(menu->openAction(), "explorerHomeOpen", [this, keys] {
+        for(const QString& k : keys) activateKey(k, k == keys.first() ? OpenTarget::Here : OpenTarget::NewTab);
+    });
+    takeOver(menu->propertiesAction(), "explorerHomeProperties", [this, uris] { if(showProperties) showProperties(uris); });
+    menu->propertiesAction()->setVisible(local && bool(showProperties));
+    menu->copyAction()->setObjectName(QStringLiteral("explorerHomeCopy"));
+    for(QAction* a : {menu->cutAction(), menu->deleteAction(), menu->renameAction(), menu->pasteAction(), menu->createAction()}) if(a) a->setEnabled(false);
+
+    ExplorerContextMenu::FileMenuParts parts;
+    parts.place = ExplorerMenuRules::Place::Home;
+    parts.extended = extended;
+    auto* app = qobject_cast<Application*>(QCoreApplication::instance());
+    if(tiles || dirs) {
+        parts.newTab = row(tr("Abrir em nova &guia"), "explorerHomeNewTab", [this, key] { activateKey(key, OpenTarget::NewTab); });
+        parts.newWindow = row(tr("Abrir em nova jan&ela"), "explorerHomeNewWindow", [this, keys] { for(const QString& k : keys) activateKey(k, OpenTarget::NewWindow); });
+        if(app && local) parts.terminal = row(tr("Abrir no &Terminal"), "explorerHomeTerminal", [files] {
+            if(auto* a = qobject_cast<Application*>(QCoreApplication::instance())) for(const auto& f : files) a->openFolderInTerminal(f->path());
+        });
+    }
+    if(tiles && local && source_) {
+        if(pinned) parts.pin = row(tr("&Desafixar do Acesso rápido"), "explorerHomeUnpin", [this, uris] {
+            for(const QString& uri : uris) {   // a known folder is always pinned: unpinning hides it on the page
+                bool isKnown = false;
+                for(const auto& t : std::as_const(tiles_)) if(t.uri == uri) isKnown = t.known;
+                if(isKnown) ExplorerHomeStore::instance()->setKnownUnpinned(uri, true);
+                else if(source_) source_->setPinned(uri, false);
+            }
+        });
+        else parts.pin = row(tr("Fixar no &Acesso rápido"), "explorerHomePin", [this, uris] {
+            for(const QString& uri : uris) {
+                if(ExplorerHomeStore::instance()->isKnownUnpinned(uri)) ExplorerHomeStore::instance()->setKnownUnpinned(uri, false);   // a known folder comes back
+                else if(source_ && !source_->isPinned(uri)) source_->setPinned(uri, true);
+            }
+        });
+        if(frequent && !known && one) parts.remove = row(tr("&Remover do Acesso rápido"), "explorerHomeRemoveFrequent", [uris] { for(const QString& uri : uris) ExplorerHomeStore::instance()->forgetFolder(uri); });
+    }
+    if(!tiles) {
+        const auto* store = ExplorerHomeStore::instance();
+        const bool favorite = std::all_of(uris.begin(), uris.end(), [store](const QString& u) { return store->isFavorite(u); });
+        if(favorite) parts.favorite = row(tr("Remover dos &Favoritos"), "explorerHomeUnfavorite", [uris] { for(const QString& u : uris) ExplorerHomeStore::instance()->removeFavorite(u); });
+        else parts.favorite = row(tr("&Adicionar aos Favoritos"), "explorerHomeFavorite", [uris] { for(const QString& u : uris) ExplorerHomeStore::instance()->addFavorite(u); });
+        if(pill_ == Pill::Recent) parts.remove = row(tr("&Remover da lista"), "explorerHomeRemove", [uris] { for(const QString& u : uris) ExplorerHomeStore::instance()->removeRecent(u); });
+        if(local && one && !dirs) parts.openLocation = row(tr("Abrir &local do arquivo"), "explorerHomeOpenLocation", [this, uris] { Q_EMIT openLocationRequested(uris.first(), int(OpenTarget::Here)); });
+    }
+
+    const bool terminal = app && !app->settings().terminal().isEmpty();
+    if(classic) { ExplorerContextMenu::styleClassicFileMenu(menu, parts, terminal); return menu; }
+    ExplorerContextMenu::ModernListHooks hooks;
+    const QPointer<ExplorerHomePage> self(this);
+    if(local) hooks.compressToZip = [self, files] { ExplorerZip::compress(self, files.front()->path().parent(), files); };
+    hooks.showMore = [self, key](const QPoint& at) { QTimer::singleShot(0, qApp, [self, key, at] { if(self) self->showMenuFor(key, at, true, false); }); };
+    explorerStyleFileMenu(menu);
+    ExplorerContextMenu::styleModernFileList(menu, parts, terminal, hooks);
+    ExplorerContextMenu::customizeModernFileMenu(menu, parts);
+    return menu;
+}
+
+void ExplorerHomePage::showMenuFor(const QString& key, const QPoint& globalPos) { showMenuFor(key, globalPos, ExplorerContextMenu::classicEnabled(), false); }
+
+void ExplorerHomePage::showMenuFor(const QString& key, const QPoint& globalPos, bool classic, bool extended) {
+    QMenu* menu = buildContextMenu(key, classic, extended);
     if(!menu) return;
     menu->setAttribute(Qt::WA_DeleteOnClose);
     if(menuExec_) { menuExec_(menu, globalPos); return; }

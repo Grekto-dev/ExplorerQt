@@ -142,7 +142,7 @@ int runChild(int argc, char** argv) {
 
     step("Home page: Properties of a library tile");
     if(auto* page = w->findChild<ExplorerHomePage*>(); page && page->showProperties) {
-        page->showProperties(QUrl::fromLocalFile(base + u"/documents"_s).toString());
+        page->showProperties({QUrl::fromLocalFile(base + u"/documents"_s).toString()});
         QTest::qWait(900);
         for(QWidget* top : QApplication::topLevelWidgets())
             if(qobject_cast<QDialog*>(top) && top->isVisible()) top->close();

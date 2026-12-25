@@ -17,6 +17,12 @@
 #include "explorerpopupmotion.h"
 #include "explorerpopupwindow.h"
 #include "explorerzip.h"
+#include "explorerfileactions.h"
+#include "explorerhomestore.h"
+#include "explorermenurules.h"
+#include <QMimeData>
+#include <algorithm>
+#include <sys/stat.h>
 #include <QElapsedTimer>
 #include <QCursor>
 #include <memory>
@@ -28,6 +34,7 @@
 #include <libfm-qt6/core/filepath.h>
 #include <libfm-qt6/core/mimetype.h>
 #include <libfm-qt6/fileoperation.h>
+#include <libfm-qt6/utilities.h>
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/foldermenu.h>
 #include <QAction>
@@ -58,7 +65,15 @@
 
 namespace PCManFM {
 namespace ExplorerContextMenu {
+
+bool clipboardHasFiles() {
+    const QClipboard* cb = QApplication::clipboard();
+    const QMimeData* data = cb ? cb->mimeData() : nullptr;
+    return data && data->hasUrls();
+}
+
 namespace {
+namespace Rules = ExplorerMenuRules;
 
 QString nativePath(const Fm::FilePath& path) {
     if(!path || !path.isNative()) return {};
@@ -155,6 +170,23 @@ void createShortcuts(QWidget* parent, const Fm::FileInfoList& files, const QStri
     report(over, make());
 }
 
+
+bool shortcutFitsBeside(const Fm::FileInfoList& files) {
+    QSet<QString> dirs;
+    for(const auto& f : files) dirs.insert(QFileInfo(nativePath(f->path())).absolutePath());
+    return std::all_of(dirs.begin(), dirs.end(), [](const QString& dir) { return QFileInfo(dir).isWritable(); });
+}
+// Windows, where a shortcut cannot be made beside the item (read-only media, the Home page): asks, and puts it on the Desktop.
+void offerShortcutOnDesktop(QWidget* parent, const Fm::FileInfoList& files) {
+    const QString desktop = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
+    auto* box = new QMessageBox(QMessageBox::Question, QObject::tr("Criar atalho"), QObject::tr("Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?"),
+                                QMessageBox::Yes | QMessageBox::No, parent ? parent->window() : nullptr);
+    box->setObjectName(QStringLiteral("explorerShortcutOnDesktop"));
+    box->setAttribute(Qt::WA_DeleteOnClose);
+    const QPointer<QWidget> owner(parent);
+    QObject::connect(box, &QMessageBox::finished, box, [owner, files, desktop](int answer) { if(answer == QMessageBox::Yes) createShortcuts(owner, files, desktop); });
+    box->open();
+}
 
 // A submenu whose rows are made when it is about to open (QMenu::aboutToShow), not when the parent menu is built: a right click builds the menu,
 // a hover opens one submenu at most. `fillLazyMenus` runs the pending ones by hand (tests, and a caller that wants to read the rows).
@@ -451,6 +483,13 @@ void customizeFolderMenu(Fm::FolderMenu* menu, const QHash<QString, QAction*>& a
     customizeMenu(menu, actions, ctx, classic);
 }
 
+// The entries of `ids` that are in the menu: a row the table leaves out must not come back through the user's order.
+QHash<QString, QAction*> onlyShown(const QMenu* menu, QHash<QString, QAction*> ids) {
+    const QList<QAction*> shown = menu->actions();
+    ids.removeIf([&shown](const auto& it) { return !shown.contains(it.value()); });
+    return ids;
+}
+
 // Replaces the content of `menu` with the given groups (separators between non-empty groups) and styles it.
 void arrange(QMenu* menu, const QList<QList<QAction*>>& groups) {
     const QList<QAction*> old = menu->actions();
@@ -474,7 +513,7 @@ void arrange(QMenu* menu, const QList<QList<QAction*>>& groups) {
 // the application's own receivers by View, not to the menu: they are not here.
 void rewireLibfmRows(QMenu* menu) {
     const auto give = [menu](QAction* a, const char* slot) {
-        if(a && menu->actions().contains(a)) QObject::connect(a, SIGNAL(triggered(bool)), menu, slot, Qt::UniqueConnection);
+        if(a && menu->actions().contains(a) && !a->property("explorerOwnHandler").toBool()) QObject::connect(a, SIGNAL(triggered(bool)), menu, slot, Qt::UniqueConnection);
     };
     const auto named = [menu](const char* name) { return menu->findChild<QAction*>(QString::fromLatin1(name), Qt::FindDirectChildrenOnly); };
     if(auto* files = qobject_cast<Fm::FileMenu*>(menu)) {
@@ -799,7 +838,7 @@ void popupSendToMenu(QWidget* owner, const Fm::FileInfoList& files, const QPoint
     sub->popup(upward ? globalAnchor - QPoint(0, sub->sizeHint().height()) : globalAnchor);
 }
 
-void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks* modern);
+void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks& hooks, bool modern);
 
 bool classicEnabled() {
     auto* app = qobject_cast<Application*>(QCoreApplication::instance());
@@ -857,13 +896,18 @@ namespace {
 // ---- the list of the Windows 11 menus (docs/fidelity/context-menu-modern-list.md) -----------------------------------------------------------
 // The file menu's actions are built once for both layouts: the classic one (arranged by styleFileMenuImpl exactly as before) and the Windows 11
 // list (arranged below from the same objects: Windows rows without a Linux equivalent are omitted, never drawn dead).
-struct FileActions {
-    QAction *extractTo = nullptr, *extractHere = nullptr, *compress = nullptr, *newWindow = nullptr, *terminal = nullptr, *pin = nullptr, *editor = nullptr,
-            *copyPath = nullptr, *sendTo = nullptr, *shortcut = nullptr, *openWith = nullptr;
-    bool trash = false, allDirs = false, allNative = false, mixed = false, sameMime = false, allImages = false, compressMoved = false;
-    QList<QAction*> extras;
-    Fm::FileInfoList files, dirs, plainFiles;
-};
+// The actions a menu can offer, by the name the table of explorermenurules.cpp gives them. No entry = no such action for this target.
+using Rows = QHash<QString, QList<QAction*>>;
+void put(Rows& rows, const char* name, QAction* a) { if(a) rows[QString::fromLatin1(name)] << a; }
+QList<QList<QAction*>> layoutOf(const Rows& rows, const QList<QStringList>& rule) {
+    QList<QList<QAction*>> groups;
+    for(const QStringList& names : rule) {
+        QList<QAction*> group;
+        for(const QString& name : names) group << rows.value(name);
+        groups << group;
+    }
+    return groups;
+}
 
 // Base style of the modern list menus: no access-key underline until the keyboard drives the menu (as MnemonicStyle).
 class ModernMenuStyle final : public QProxyStyle {
@@ -1012,50 +1056,50 @@ QAction* compressRow(QMenu* menu, const Fm::FileInfoList& files, const ModernLis
     return a;
 }
 
-void arrangeModernFile(Fm::FileMenu* menu, const FileMenuParts& parts, const FileActions& f, const ModernListHooks& hooks) {
+// The icon and the shortcut of each row of the modern list (the text comes from the action).
+void decorateModernRows(const Rows& rows, bool one) {
     using Key = QKeySequence;
-    QList<QAction*> top, second;
-    if(f.trash) {   // an item of the Lixeira: Restaurar, Propriedades
-        decorate(menu->unTrashAction(), "recycle-restore-selected");
-        decorate(menu->propertiesAction(), "properties", Key(Qt::ALT | Qt::Key_Enter));
-        top << menu->unTrashAction() << menu->propertiesAction();
-    } else {
-        decorate(menu->openAction(), "open", Key(Qt::Key_Enter));
-        top << menu->openAction();
-        // Windows: "Abrir com" for one file only (not for a folder, not for several items)
-        if(f.openWith && f.files.size() == 1 && !f.files.front()->isDir()) { decorate(f.openWith, "open-with"); top << f.openWith; }
-        if(parts.openLocation) { decorate(parts.openLocation, "open"); top << parts.openLocation; }   // search results (Explorer: right after Open)
-        decorate(parts.newTab, "open-in-new-tab"); decorate(f.newWindow, "open-in-new-window");
-        top << parts.newTab << f.newWindow;
-        // Windows' "Compartilhar com ▸" is offered for files only; the real destinations here are the classic "Enviar para ▸" ones
-        if(f.sendTo && f.dirs.empty()) { f.sendTo->setText(QObject::tr("En&viar para")); decorate(f.sendTo, "share"); top << f.sendTo; }
-        decorate(f.extractTo, "extract-all"); top << f.extractTo;   // an archive: Windows "Extrair Tudo…"
-        if(f.allImages && !f.files.empty()) {   // Windows 11 shows the three image rows for pictures; they exist here only where the operation does
-            bool rotatable = false;
-            QList<QByteArray> mimes;
-            for(const auto& file : f.files) if(file->mimeType() && !file->isSymlink()) mimes << QByteArray(file->mimeType()->name());
-            rotatable = ExplorerImageRotate::anySupported(mimes);
-            const bool wallpaper = f.files.size() == 1 && f.allNative && f.files.front()->mimeType() && ExplorerWallpaper::mimeSupported(QByteArray(f.files.front()->mimeType()->name())) && ExplorerWallpaper::capabilityCached().available;
-            const auto row = [&](bool on, const std::function<void()>& fn, const QString& label, const char* icon, const char* name) {
-                if(!on || !fn) return;
-                auto* a = new QAction(label, menu); a->setObjectName(QString::fromLatin1(name)); a->setIcon(modernRowIcon(QString::fromLatin1(icon)));
-                QObject::connect(a, &QAction::triggered, a, fn); top << a;
-            };
-            row(wallpaper, hooks.setAsBackground, QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Definir como fundo de tela"), "set-as-wallpaper", "explorerModernWallpaper");
-            row(rotatable, hooks.rotateRight, QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Girar para a direita"), "rotate-right", "explorerModernRotateRight");
-            row(rotatable, hooks.rotateLeft, QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Girar para a esquerda"), "rotate-left", "explorerModernRotateLeft");
-        }
-        if(f.pin) { decorate(f.pin, f.pin->text().contains(QLatin1String("safixar")) ? "unpin" : "pin-to-quick-access"); top << f.pin; }
-        if(f.allNative && !f.files.empty()) if(QAction* c = compressRow(menu, f.files, hooks)) top << c;
-        // Ctrl+Shift+C is the window's "Copy full path", which exists for ONE selected item: with several the key does nothing, so the row does not show it
-        decorate(f.copyPath, "copy-as-path", f.files.size() == 1 ? Key(Qt::CTRL | Qt::SHIFT | Qt::Key_C) : Key()); top << f.copyPath;
-        decorate(menu->propertiesAction(), "properties", Key(Qt::ALT | Qt::Key_Enter)); top << menu->propertiesAction();
-        if(f.editor) { f.editor->setIcon(modernRowIcon(QStringLiteral("text-document"))); second << f.editor; }
-        decorate(f.terminal, "terminal"); second << f.terminal;
+    // Ctrl+Shift+C is the window's "Copy full path", which exists for ONE selected item: with several the key does nothing, so the row does not show it
+    const Key copyPath = one ? Key(Qt::CTRL | Qt::SHIFT | Qt::Key_C) : Key();
+    const struct { const char* row; const char* icon; Key keys; } looks[] = {
+        {"open", "open", Key(Qt::Key_Enter)}, {"openWithDefault", "open-with", Key(Qt::Key_Enter)}, {"openWith", "open-with", {}}, {"mount", "drive-optical", {}},
+        {"location", "open-file-location", {}}, {"targetLocation", "open-file-location", {}}, {"newTab", "open-in-new-tab", {}}, {"newWindow", "open-in-new-window", {}},
+        {"sendTo", "share", {}}, {"extractTo", "extract-all", {}}, {"wallpaper", "set-as-wallpaper", {}}, {"rotateRight", "rotate-right", {}}, {"rotateLeft", "rotate-left", {}},
+        {"favorite", "add-to-favorites", {}}, {"copyPath", "copy-as-path", copyPath}, {"properties", "properties", Key(Qt::ALT | Qt::Key_Enter)},
+        {"editor", "text-document", {}}, {"terminal", "terminal", {}}, {"restore", "recycle-restore-selected", {}}};
+    for(const auto& l : looks) for(QAction* a : rows.value(QString::fromLatin1(l.row))) decorate(a, l.icon, l.keys);
+    for(QAction* a : rows.value(QStringLiteral("pin"))) decorate(a, a->text().contains(QLatin1String("safixar")) ? "unpin" : "pin-to-quick-access");
+}
+}  // namespace
+
+namespace {
+// The engine knows the standard entries by id and puts everything else (the rows only the modern list has: Send to, Compress to, Copy as path, the
+// editor, the pictures' rows, the bridge) into ONE "other items" slot. The modern layout keeps those rows where Windows has them: the engine sees
+// the standard entries only, and each other row goes back right after the standard entry it followed (with the separator it had before it).
+template<class Run> void withForeignRowsKept(QMenu* menu, const QHash<QString, QAction*>& builtins, EMC::Surface surface, Run&& run) {
+    if(!EMC::changesMenu(ExplorerMenuStore::current(), surface)) { run(); return; }   // factory configuration: nothing to do, nothing to look at
+    QSet<QAction*> known;
+    for(QAction* a : builtins) if(a) known.insert(a);
+    struct Tok { QAction* row; bool sepBefore; QAction* anchor; };
+    QList<Tok> foreign;
+    QAction* last = nullptr; bool sep = false;
+    for(QAction* a : menu->actions()) {
+        if(a->isSeparator()) { sep = true; continue; }
+        if(known.contains(a)) { last = a; sep = false; continue; }
+        foreign << Tok{a, sep, last}; sep = false;
     }
-    QAction* more = showMoreRow(menu, hooks);
-    arrange(menu, {top, second, {more}});
-    useModernStyle(menu);
+    for(const Tok& t : std::as_const(foreign)) menu->removeAction(t.row);
+    run();
+    QHash<QAction*, QAction*> lastPut;   // anchor -> the row put after it last
+    for(const Tok& t : std::as_const(foreign)) {
+        const QList<QAction*> acts = menu->actions();
+        QAction* after = lastPut.contains(t.anchor) ? lastPut.value(t.anchor) : t.anchor;
+        const int i = after ? int(acts.indexOf(after)) : -1;
+        QAction* next = after ? (i >= 0 && i + 1 < acts.size() ? acts.at(i + 1) : nullptr) : (acts.isEmpty() ? nullptr : acts.first());
+        if(t.sepBefore) { auto* s = new QAction(menu); s->setSeparator(true); menu->insertAction(next, s); }
+        menu->insertAction(next, t.row);
+        lastPut.insert(t.anchor, t.row);
+    }
 }
 }  // namespace
 
@@ -1112,7 +1156,7 @@ QAction* addShowMoreRow(QMenu* menu, std::function<void(const QPoint&)> open) {
 void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks* modern);
 
 void styleModernFileList(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks& hooks) {
-    styleFileMenuImpl(menu, parts, terminalConfigured, &hooks);
+    styleFileMenuImpl(menu, parts, terminalConfigured, hooks, true);
 }
 
 void styleModernFolderList(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured, const Fm::FilePath& folder, const ModernListHooks& hooks) {
@@ -1147,11 +1191,16 @@ void styleModernFolderList(Fm::FolderMenu* menu, const FolderMenuParts& parts, b
     useModernStyle(menu);
     QAction* undoRow = trash ? nullptr : ExplorerUndo::undoAction(menu, folder);   // measured: after the Sort/Group group, before Novo
     QAction* redoRow = trash ? nullptr : ExplorerUndo::redoAction(menu, folder);
-    arrange(menu, {{view, menu->sortAction()}, trash ? trashRows + QList<QAction*>{menu->propertiesAction()} : QList<QAction*>{undoRow, redoRow, menu->createAction(), menu->propertiesAction()}, {terminal}, {more}});
+    Rows rows;
+    put(rows, "view", view); put(rows, "sort", menu->sortAction()); put(rows, "undo", undoRow); put(rows, "redo", redoRow);
+    if(menu->createAction() && menu->createAction()->isEnabled()) put(rows, "create", menu->createAction());   // measured: not there on read-only media
+    put(rows, "properties", menu->propertiesAction()); put(rows, "terminal", terminal); put(rows, "more", more);
+    rows[QStringLiteral("extras")] = trashRows;
+    arrange(menu, layoutOf(rows, Rules::rows(parts.place, Rules::Kind::Background, Rules::Look::Modern, parts.extended)));
     rewireLibfmRows(menu);
 }
 
-void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks* modern) {
+void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks& hooks, bool modern) {
     if(!menu || menu->property(modern ? "explorerModernListStyled" : "explorerClassicStyled").toBool()) return;
     menu->setProperty(modern ? "explorerModernListStyled" : "explorerClassicStyled", true);
 
@@ -1166,12 +1215,6 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
         else if(!isArchiveMime(f)) plainFiles.push_back(f);
     }
     const bool mixed = !allDirs && !dirs.empty();
-    bool sameMime = !files.empty(), allImages = !files.empty();
-    for(const auto& f : files) {
-        const char* name = f->mimeType() ? f->mimeType()->name() : "";
-        if(!f->mimeType() || !files.front()->mimeType() || qstrcmp(name, files.front()->mimeType()->name()) != 0 || f->isDir() != files.front()->isDir()) sameMime = false;
-        if(!f->mimeType() || !g_content_type_is_a(name, "image/*")) allImages = false;
-    }
 
     // libfm's archiver entries, recognised by their label (source or translated): moved to the "Extrair Tudo…" slot / Send to.
     const QSet<QString> extractToTexts = libfmTexts("Extract to..."), extractHereTexts = libfmTexts("Extract Here"), compressTexts = libfmTexts("Compress");
@@ -1190,18 +1233,42 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     // Everything libfm/View put in the menu that the classic layout does not name goes to the "extras" group.
     const QSet<QAction*> named{menu->openAction(), menu->openWithMenuAction(), menu->createAction(), menu->cutAction(), menu->copyAction(),
                                menu->pasteAction(), menu->deleteAction(), menu->unTrashAction(), menu->renameAction(), menu->propertiesAction(),
-                               parts.newTab, parts.newWindow, parts.terminal, parts.openLocation, extractTo, extractHere, compress};
+                               parts.newTab, parts.newWindow, parts.terminal, parts.openLocation, parts.targetLocation, extractTo, extractHere, compress};
     QList<QAction*> extras;
     for(QAction* a : menu->actions())
         if(!a->isSeparator() && !named.contains(a)) extras << a;
 
+    Rules::Facts facts;
+    facts.trash = trash;
+    facts.archive = extractTo || extractHere;
+    const Fm::MimeType* known = nullptr;   // a selection of one type is looked at once
+    for(const auto& f : files) {
+        if(f->isDir()) { ++facts.folders; continue; }
+        ++facts.files;
+        const auto& mt = f->mimeType();
+        if(known && mt.get() == known) continue;
+        const QString name = mt ? QString::fromUtf8(mt->name()) : QString();
+        if(!facts.mimes.contains(name)) facts.mimes << name;
+        known = mt.get();
+    }
+    if(files.size() == 1) {
+        facts.link = files.front()->isSymlink();
+        facts.runnable = files.front()->mode() & (S_IXUSR | S_IXGRP | S_IXOTH);
+        // libfm lists every program of the type in "Abrir com ▸", then its own "other applications" row: nothing before it = no program opens the file
+        const QMenu* with = menu->openWithMenuAction() ? menu->openWithMenuAction()->menu() : nullptr;
+        facts.associated = !with || with->actions().isEmpty() || !(with->actions().first()->isSeparator() || with->actions().first() == menu->openWithAction());
+    }
+    const Rules::Kind kind = Rules::kindOf(facts);
+    const bool pictures = kind == Rules::Kind::Picture || kind == Rules::Kind::Pictures;
+
     // Labels: Windows pt-BR wording, mnemonics chosen so the common ones are unique.
     if(auto* open = menu->openAction()) {
-        relabel(open, QObject::tr("&Abrir"));
-        if(!modern) {   // the classic menu bolds its default entry; the Windows 11 list has no bold row
-            QFont bold = open->font();
+        // no program for this type: "Abrir com" is the default row and opens the chooser, which is what a double click does
+        relabel(open, kind == Rules::Kind::Unassociated ? QObject::tr("Abrir co&m") : QObject::tr("&Abrir"));
+        if(QAction* main = trash ? menu->propertiesAction() : open; main && !modern) {   // the classic menu bolds what a double click does (in the Recycle Bin: Properties)
+            QFont bold = main->font();
             bold.setBold(true);
-            open->setFont(bold);
+            main->setFont(bold);
         }
     }
     relabel(menu->openWithMenuAction(), QObject::tr("Abrir co&m"));
@@ -1219,7 +1286,14 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     relabel(menu->renameAction(), QObject::tr("Re&nomear"));
     relabel(menu->propertiesAction(), QObject::tr("Pro&priedades"));
     relabel(menu->createAction(), QObject::tr("N&ovo"));
-    if(!modern) for(QAction* a : extras) a->setIcon(QIcon());
+    if(!modern) {
+        const QSet<QString> trustOne = libfmTexts("Trust this executable"), trustMany = libfmTexts("Trust selected executables");
+        for(QAction* a : extras) {
+            a->setIcon(QIcon());
+            if(trustOne.contains(a->text())) a->setText(QObject::tr("Confiar neste executável"));
+            else if(trustMany.contains(a->text())) a->setText(QObject::tr("Confiar nos executáveis selecionados"));
+        }
+    }
 
     // New entries, each bound to a real operation. Folders inside a mixed selection act on the folders only (reference: multi.png).
     QAction* newWindow = parts.newWindow;
@@ -1242,8 +1316,8 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
             terminal->setObjectName(QStringLiteral("explorerClassicTerminal"));
         }
     }
-    QAction* pin = nullptr;
-    if(!dirs.empty() && !trash && (allDirs || mixed)) {
+    QAction* pin = parts.pin;
+    if(!pin && !dirs.empty() && !trash && (allDirs || mixed)) {
         const Fm::FilePath first = dirs.front()->path();
         const bool pinned = pinnedIn(*Fm::Bookmarks::globalInstance(), first) || ExplorerLibraries::isMovedHere(nativePath(first));
         pin = makeAction(menu, pinned && dirs.size() == 1 ? QObject::tr("De&safixar do Acesso rápido") : QObject::tr("&Fixar no Acesso rápido"), [dirs] {
@@ -1303,55 +1377,103 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     else if(compress) compress->setVisible(false);       // lives in Send to > Compressed folder now
     QAction* shortcut = nullptr;
     if(!trash && allNative) {
-        shortcut = makeAction(menu, QObject::tr("Criar atal&ho"), [files, menu] { createShortcuts(menu->parentWidget(), files); });
+        const bool here = parts.place != Rules::Place::Home;   // a tile or a recent file of Home is not in a folder the user is looking at
+        shortcut = makeAction(menu, QObject::tr("Criar atal&ho"), [files, menu, here] {
+            if(here && shortcutFitsBeside(files)) createShortcuts(menu->parentWidget(), files);
+            else offerShortcutOnDesktop(menu->parentWidget(), files);
+        });
         shortcut->setObjectName(QStringLiteral("explorerClassicShortcut"));
-        bool writable = true;
-        for(const auto& f : files) writable = writable && QFileInfo(QFileInfo(nativePath(f->path())).absolutePath()).isWritable();
-        shortcut->setEnabled(writable);
     }
 
-    if(modern) {   // the Windows 11 list: same actions, other order/labels/icons (explorercontextmenu.cpp, styleModernFileListImpl)
-        FileActions fa;
-        fa.extractTo = extractTo; fa.extractHere = extractHere; fa.compress = compress; fa.newWindow = newWindow; fa.terminal = terminal; fa.pin = pin;
-        fa.editor = editor; fa.copyPath = copyPath; fa.sendTo = sendTo; fa.shortcut = shortcut; fa.trash = trash; fa.allDirs = allDirs; fa.allNative = allNative;
-        fa.mixed = mixed; fa.sameMime = sameMime; fa.allImages = allImages; fa.compressMoved = compressMoved; fa.extras = extras; fa.files = files;
-        fa.dirs = dirs; fa.plainFiles = plainFiles;
-        fa.openWith = sameMime ? menu->openWithMenuAction() : nullptr;
-        if(!sameMime && menu->openWithMenuAction()) menu->openWithMenuAction()->setVisible(false);
-        arrangeModernFile(menu, parts, fa, *modern);
+    // "Adicionar aos Favoritos": the Favorites list of the Home page (files only, as on Windows)
+    QAction* favorite = parts.favorite;
+    if(!favorite && !trash && allNative && dirs.empty()) {
+        QStringList uris;
+        for(const auto& f : files) uris << QString::fromUtf8(f->path().uri().get());
+        const auto* store = ExplorerHomeStore::instance();
+        const bool all = std::all_of(uris.begin(), uris.end(), [store](const QString& u) { return store->isFavorite(u); });
+        favorite = makeAction(menu, all ? QObject::tr("Remover dos &Favoritos") : QObject::tr("Adicionar aos &Favoritos"), [uris, all] {
+            for(const QString& u : uris) { if(all) ExplorerHomeStore::instance()->removeFavorite(u); else ExplorerHomeStore::instance()->addFavorite(u); }
+        });
+        favorite->setObjectName(QStringLiteral("explorerFavorite"));
+    }
+
+    Rows rows;
+    const auto row = [&](const char* id, const char* name, bool on, const std::function<void()>& fn, const QString& label) {
+        if(!on || !fn) return;
+        QAction* a = makeAction(menu, label, fn);
+        a->setObjectName(QString::fromLatin1(name));
+        put(rows, id, a);
+    };
+    if(pictures) {   // the three image rows exist only where the operation does
+        QList<QByteArray> mimes;
+        for(const auto& file : files) if(file->mimeType() && !file->isSymlink()) mimes << QByteArray(file->mimeType()->name());
+        const bool rotatable = ExplorerImageRotate::anySupported(mimes);
+        const bool wallpaper = files.size() == 1 && allNative && ExplorerWallpaper::mimeSupported(facts.mimes.first().toUtf8()) && ExplorerWallpaper::capabilityCached().available;
+        row("wallpaper", "explorerModernWallpaper", wallpaper, hooks.setAsBackground, QObject::tr("Definir como fundo da área de trabalho"));
+        row("rotateRight", "explorerModernRotateRight", rotatable, hooks.rotateRight, QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Girar para a direita"));
+        row("rotateLeft", "explorerModernRotateLeft", rotatable, hooks.rotateLeft, QCoreApplication::translate("PCManFM::ExplorerCommandBar", "Girar para a esquerda"));
+    }
+    const QPointer<QWidget> owner(menu->parentWidget());
+    if(kind == Rules::Kind::DiskImage && allNative) {
+        const QString image = nativePath(files.front()->path());
+        row("mount", "explorerMountImage", ExplorerFileActions::canMountImages(), [image, owner] { ExplorerFileActions::mountImage(owner, image); }, QObject::tr("&Montar"));
+    }
+    if(kind == Rules::Kind::Font && allNative) {
+        const Fm::FilePath font = files.front()->path();
+        row("installFont", "explorerInstallFont", ExplorerFileActions::canInstallFont(font), [font, owner] { ExplorerFileActions::installFont(owner, font); }, QObject::tr("&Instalar"));
+    }
+    put(rows, "open", menu->openAction()); put(rows, "openWithDefault", menu->openAction()); put(rows, "openWith", menu->openWithMenuAction());
+    put(rows, "location", parts.openLocation); if(!parts.openLocation) put(rows, "targetLocation", parts.targetLocation);
+    put(rows, "remove", parts.remove); put(rows, "newTab", parts.newTab); put(rows, "newWindow", newWindow); put(rows, "pin", pin); put(rows, "editor", editor); put(rows, "terminal", terminal);
+    put(rows, "favorite", favorite); put(rows, "extractTo", extractTo); put(rows, "extractHere", extractHere); put(rows, "copyPath", copyPath);
+    put(rows, "create", menu->createAction()); put(rows, "paste", menu->pasteAction());
+    QAction* cut = menu->cutAction();
+    if(!cut && trash && menu->deleteAction()) cut = makeAction(menu, QObject::tr("R&ecortar"), [files] { Fm::cutFilesToClipboard(files.paths()); });   // libfm has no Cut in the Recycle Bin
+    // measured on read-only media: what cannot be done to the item is not in the menu, never grey
+    for(const auto& [id, a] : {std::pair{"cut", cut}, {"copy", menu->copyAction()}, {"delete", menu->deleteAction()}, {"rename", menu->renameAction()}}) if(a && a->isEnabled()) put(rows, id, a);
+    put(rows, "restore", menu->unTrashAction()); put(rows, "shortcut", shortcut);
+    put(rows, "properties", menu->propertiesAction());
+    const Rules::Place place = trash ? Rules::Place::Trash : parts.place;
+    const auto& rule = Rules::rows(place, kind, modern ? Rules::Look::Modern : Rules::Look::Classic, parts.extended);
+
+    if(modern) {   // the Windows 11 list (Windows' "Compartilhar com ▸" is offered for files only; its real destinations here are the "Enviar para ▸" ones)
+        put(rows, "sendTo", sendTo);
+        if(allNative && !files.empty()) if(QAction* c = compressRow(menu, files, hooks)) put(rows, "compress", c);
+        put(rows, "more", showMoreRow(menu, hooks));
+        if(kind == Rules::Kind::Unassociated) rows.remove(QStringLiteral("open"));   // one action, one look
+        else rows.remove(QStringLiteral("openWithDefault"));
+        decorateModernRows(rows, files.size() == 1);
+        arrange(menu, layoutOf(rows, rule));
+        useModernStyle(menu);
         rewireLibfmRows(menu);
         return;
     }
-    // Reference order per type (docs/fidelity/context-menu-reference.md): [Open, new tab, new window, Pin, Edit, Terminal, (Open with)]
-    // For archives "Abrir com" moves down next to "Extrair Tudo…" (zip reference). Windows-only entries are omitted (kWindowsOnlyOmitted).
-    // Mixed types (folders + files, or several MIME types): the reference shows no "Abrir com" (multi-all.png).
-    QAction* openWith = sameMime ? menu->openWithMenuAction() : nullptr;
-    if(!sameMime && menu->openWithMenuAction()) menu->openWithMenuAction()->setVisible(false);
-    const bool archiveSlot = extractTo || extractHere;
-    QList<QAction*> top{menu->openAction(), parts.openLocation, parts.newTab, newWindow, pin, editor, terminal};
-    if(!archiveSlot && !allImages) top << openWith;
-    QList<QList<QAction*>> groups{top};
-    if(archiveSlot) groups << QList<QAction*>{extractTo, extractHere, openWith};
-    else if(allImages) groups << QList<QAction*>{openWith};   // jpg reference: Open with closes the [Transmitir, Defender, Open with] group, apart from Open
-    groups << QList<QAction*>{copyPath} << extras << QList<QAction*>{sendTo, menu->createAction()}
-           << QList<QAction*>{menu->cutAction(), menu->copyAction(), menu->pasteAction()}
-           << QList<QAction*>{menu->unTrashAction(), shortcut, menu->deleteAction(), menu->renameAction()}
-           << QList<QAction*>{menu->propertiesAction()};
-    arrange(menu, groups);
+    if(QAction* paste = menu->pasteAction(); paste && paste->isVisible() && !trash) paste->setVisible(clipboardHasFiles());   // measured: not there with nothing to paste
+    put(rows, "sendTo", sendTo);
+    rows[QStringLiteral("extras")] = extras;
+    arrange(menu, layoutOf(rows, rule));
     // User customisation (order + custom entries); standard entries stay. Before the style so custom submenus are adopted too.
-    customizeFileMenu(menu, {{QStringLiteral("open"), menu->openAction()}, {QStringLiteral("openNewTab"), parts.newTab}, {QStringLiteral("openNewWindow"), newWindow},
+    const QHash<QString, QAction*> ids = onlyShown(menu, {{QStringLiteral("open"), menu->openAction()}, {QStringLiteral("openNewTab"), parts.newTab}, {QStringLiteral("openNewWindow"), newWindow},
                              {QStringLiteral("pin"), pin}, {QStringLiteral("editor"), editor}, {QStringLiteral("terminal"), terminal},
                              {QStringLiteral("openWith"), menu->openWithMenuAction()}, {QStringLiteral("extractTo"), extractTo},
                              {QStringLiteral("extractHere"), extractHere}, {QStringLiteral("copyPath"), copyPath}, {QStringLiteral("sendTo"), sendTo},
                              {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("cut"), menu->cutAction()}, {QStringLiteral("copy"), menu->copyAction()},
                              {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("unTrash"), menu->unTrashAction()}, {QStringLiteral("shortcut"), shortcut},
                              {QStringLiteral("delete"), menu->deleteAction()}, {QStringLiteral("rename"), menu->renameAction()},
-                             {QStringLiteral("properties"), menu->propertiesAction()}}, true);
+                             {QStringLiteral("properties"), menu->propertiesAction()}});
+    // The rows the customisation has no name for (favourites, picture rows, mount, install, target) stay beside the entry they followed; the system's
+    // own extra rows keep going to the user's "Outros itens do sistema" slot.
+    QHash<QString, QAction*> handled = ids;
+    for(qsizetype i = 0; i < extras.size(); ++i) handled.insert(QStringLiteral("extra/%1").arg(i), extras.at(i));
+    withForeignRowsKept(menu, handled, EMC::Surface::Item, [&] { customizeFileMenu(menu, ids, true); });
     applyStyle(menu);   // last: the submenus (Open with, Send to, New) exist now and get the same style
     rewireLibfmRows(menu);
 }
 
-void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured) { styleFileMenuImpl(menu, parts, terminalConfigured, nullptr); }
+void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks& hooks) {
+    styleFileMenuImpl(menu, parts, terminalConfigured, hooks, false);
+}
 
 void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured, const Fm::FilePath& folder) {
     if(!menu || menu->property("explorerClassicStyled").toBool()) return;
@@ -1390,20 +1512,24 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
         refresh = makeAction(menu, QObject::tr("&Atualizar"), parts.refresh);
         refresh->setObjectName(QStringLiteral("explorerClassicRefresh"));
     }
-    // Reference order: View, Sort by, [Group by*], Refresh | [Customize*] | Paste, Open in Terminal | [Give access to*] |
-    // New | Properties. (*) omitted: kWindowsOnlyOmitted. Select all / Show hidden / libfm extras keep a group of their own
-    // where "Give access to" sits in the reference, so no real function is lost.
-    arrange(menu, {
-        {view, menu->sortAction(), refresh},
-        {menu->pasteAction(), ExplorerUndo::undoAction(menu, folder), ExplorerUndo::redoAction(menu, folder), terminal},   // measured: after Colar
-        {menu->selectAllAction(), menu->showHiddenAction()},
-        extras,
-        {menu->createAction()},
-        {menu->propertiesAction()}});
-    customizeFolderMenu(menu, {{QStringLiteral("view"), view}, {QStringLiteral("sort"), menu->sortAction()}, {QStringLiteral("refresh"), refresh},
+    QAction* paste = menu->pasteAction();
+    if(!menu->pasteAction()) {   // libfm makes none in the Recycle Bin / in results: Windows shows it there, grey
+        paste = makeAction(menu, QObject::tr("Co&lar"), [] {});
+        paste->setEnabled(false);
+    }
+    else paste->setEnabled(parts.place == Rules::Place::Folder && paste->isEnabled() && clipboardHasFiles());   // measured: always there, grey with nothing to paste
+    Rows rows;
+    put(rows, "view", view); put(rows, "sort", menu->sortAction()); put(rows, "refresh", refresh); put(rows, "paste", paste);
+    put(rows, "undo", ExplorerUndo::undoAction(menu, folder)); put(rows, "redo", ExplorerUndo::redoAction(menu, folder)); put(rows, "terminal", terminal);
+    put(rows, "selectAll", menu->selectAllAction()); put(rows, "showHidden", menu->showHiddenAction());
+    if(menu->createAction() && menu->createAction()->isEnabled()) put(rows, "create", menu->createAction());   // measured: not there on read-only media
+    put(rows, "properties", menu->propertiesAction());
+    rows[QStringLiteral("extras")] = extras;
+    arrange(menu, layoutOf(rows, Rules::rows(parts.place, Rules::Kind::Background, Rules::Look::Classic, parts.extended)));
+    customizeFolderMenu(menu, onlyShown(menu, {{QStringLiteral("view"), view}, {QStringLiteral("sort"), menu->sortAction()}, {QStringLiteral("refresh"), refresh},
                                {QStringLiteral("paste"), menu->pasteAction()}, {QStringLiteral("terminal"), terminal},
                                {QStringLiteral("selectAll"), menu->selectAllAction()}, {QStringLiteral("showHidden"), menu->showHiddenAction()},
-                               {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}, folder, true);
+                               {QStringLiteral("create"), menu->createAction()}, {QStringLiteral("properties"), menu->propertiesAction()}}), folder, true);
     applyStyle(menu);
     rewireLibfmRows(menu);
 }
@@ -1458,37 +1584,6 @@ void keepShowMoreLast(QMenu* menu) {
     while(!menu->actions().isEmpty() && menu->actions().last()->isSeparator()) menu->removeAction(menu->actions().last());
     menu->addSeparator();
     menu->addAction(more);
-}
-}  // namespace
-
-namespace {
-// The engine knows the standard entries by id and puts everything else (the rows only the modern list has: Send to, Compress to, Copy as path, the
-// editor, the pictures' rows, the bridge) into ONE "other items" slot. The modern layout keeps those rows where Windows has them: the engine sees
-// the standard entries only, and each other row goes back right after the standard entry it followed (with the separator it had before it).
-template<class Run> void withForeignRowsKept(QMenu* menu, const QHash<QString, QAction*>& builtins, EMC::Surface surface, Run&& run) {
-    if(!EMC::changesMenu(ExplorerMenuStore::current(), surface)) { run(); return; }   // factory configuration: nothing to do, nothing to look at
-    QSet<QAction*> known;
-    for(QAction* a : builtins) if(a) known.insert(a);
-    struct Tok { QAction* row; bool sepBefore; QAction* anchor; };
-    QList<Tok> foreign;
-    QAction* last = nullptr; bool sep = false;
-    for(QAction* a : menu->actions()) {
-        if(a->isSeparator()) { sep = true; continue; }
-        if(known.contains(a)) { last = a; sep = false; continue; }
-        foreign << Tok{a, sep, last}; sep = false;
-    }
-    for(const Tok& t : std::as_const(foreign)) menu->removeAction(t.row);
-    run();
-    QHash<QAction*, QAction*> lastPut;   // anchor -> the row put after it last
-    for(const Tok& t : std::as_const(foreign)) {
-        const QList<QAction*> acts = menu->actions();
-        QAction* after = lastPut.contains(t.anchor) ? lastPut.value(t.anchor) : t.anchor;
-        const int i = after ? int(acts.indexOf(after)) : -1;
-        QAction* next = after ? (i >= 0 && i + 1 < acts.size() ? acts.at(i + 1) : nullptr) : (acts.isEmpty() ? nullptr : acts.first());
-        if(t.sepBefore) { auto* s = new QAction(menu); s->setSeparator(true); menu->insertAction(next, s); }
-        menu->insertAction(next, t.row);
-        lastPut.insert(t.anchor, t.row);
-    }
 }
 }  // namespace
 
@@ -1563,6 +1658,12 @@ void customizeModernFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& part
     withForeignRowsKept(menu, modernIds, EMC::Surface::Background, [&] { customizeFolderMenu(menu, modernIds, folder, false); });
     keepShowMoreLast(menu);
     rewireLibfmRows(menu);
+}
+
+void arrangeByRule(QMenu* menu, const QHash<QString, QAction*>& actions, Rules::Place place, Rules::Kind kind, bool classic, bool extended) {
+    Rows rows;
+    for(auto it = actions.begin(); it != actions.end(); ++it) if(it.value()) rows[it.key()] << it.value();
+    arrange(menu, layoutOf(rows, Rules::rows(place, kind, classic ? Rules::Look::Classic : Rules::Look::Modern, extended)));
 }
 
 CustomizationStats customizationStats() { return stats(); }

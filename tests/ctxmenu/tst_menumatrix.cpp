@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Grekto
 // Which rows a right click shows, by place and by kind of item. Every menu is the REAL one: a real window (or the real Home / This PC page / navigation
 // pane), a real context-menu event on the item, and the popup that opens is read (rows, order, separators, default row, greyed rows, shortcuts, submenus).
-// MENUMATRIX_DUMP=<file> writes everything that was read as JSON.
+// MENUMATRIX_DUMP=<file> writes everything that was read as JSON. MENUMATRIX_BENCH=<runs> times the right click (CPU of the thread, event -> popup shown).
 // Private HOME / XDG / PATH / bus; the remote folder is a local one that a fake mount table declares as a network mount, remote URIs are synthetic
 // file informations (nothing is ever mounted or contacted), the drives are a fake source.
 #include "application.h"
@@ -34,7 +34,9 @@
 #include <QToolButton>
 #include <QTreeView>
 #include <QWidgetAction>
+#include <algorithm>
 #include <csignal>
+#include <ctime>
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/foldermodel.h>
@@ -80,6 +82,17 @@ QJsonArray iconRowOf(QMenu* menu) {
     for(auto* b : menu->findChildren<QToolButton*>()) if(b->objectName().startsWith(u"menu"_s)) out << b->accessibleName();
     return out;
 }
+
+// CPU time of this thread when the popup asked for it is shown (the menu is built, laid out and mapped), then the menu is closed.
+class ShownAt : public QObject {
+public:
+    qint64 ns = 0;
+    static qint64 cpu() { timespec t; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &t); return qint64(t.tv_sec) * 1000000000 + t.tv_nsec; }
+    bool eventFilter(QObject* o, QEvent* e) override {
+        if(e->type() == QEvent::Show && !ns) if(auto* m = qobject_cast<QMenu*>(o)) { ns = cpu(); QTimer::singleShot(0, m, &QMenu::close); }
+        return false;
+    }
+};
 
 class HomeSource : public ExplorerHomeSource {
 public:
@@ -215,6 +228,34 @@ private Q_SLOTS:
         w_.reset();
         if(const QString out = qEnvironmentVariable("MENUMATRIX_DUMP"); !out.isEmpty()) {
             QFile f(out); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(QJsonDocument(dump_).toJson(QJsonDocument::Indented));
+        }
+    }
+
+    void clickCost_data() { QTest::addColumn<QStringList>("names"); QTest::newRow("txt") << QStringList{u"texto.txt"_s}; QTest::newRow("jpg") << QStringList{u"foto.jpg"_s}; QTest::newRow("folder") << QStringList{u"Pasta"_s}; QTest::newRow("background") << QStringList(); }
+    void clickCost() {
+        const int runs = qEnvironmentVariableIntValue("MENUMATRIX_BENCH");
+        if(!runs) QSKIP("set MENUMATRIX_BENCH=<runs> to time the right click");
+        QFETCH(QStringList, names);
+        QVERIFY(openFolder(fx()));
+        auto* list = view()->childView();
+        list->selectionModel()->clearSelection();
+        if(!names.isEmpty()) list->selectionModel()->select(rowOf(names.first()), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        const QPoint at = names.isEmpty() ? QPoint(list->viewport()->width() - 4, list->viewport()->height() - 4) : list->visualRect(rowOf(names.first())).center();
+        QTest::qWait(400);
+        for(const bool classic : {true, false}) {
+            settings().setClassicContextMenu(classic);
+            QList<qint64> t;
+            for(int i = 0; i < runs + 3; ++i) {
+                ShownAt shown; qApp->installEventFilter(&shown);
+                QContextMenuEvent ev(QContextMenuEvent::Mouse, at, list->viewport()->mapToGlobal(at));
+                const qint64 from = ShownAt::cpu();
+                QApplication::sendEvent(list->viewport(), &ev);
+                qApp->removeEventFilter(&shown);
+                QCoreApplication::processEvents();
+                if(i >= 3) t << (shown.ns - from) / 1000;   // the first ones fill the caches
+            }
+            std::sort(t.begin(), t.end());
+            qInfo("CLICKCOST %s %s: median %lld us, min %lld us", QTest::currentDataTag(), classic ? "classic" : "modern", t[t.size() / 2], t[0]);
         }
     }
 

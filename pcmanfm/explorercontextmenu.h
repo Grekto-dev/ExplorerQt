@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #pragma once
+#include <QHash>
 #include <QIcon>
 #include <QKeySequence>
 #include <QPoint>
@@ -9,6 +10,7 @@
 #include <QStringList>
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/filepath.h>
+#include "explorermenurules.h"
 
 class QAction;
 class QMenu;
@@ -64,6 +66,12 @@ struct FileMenuParts {
     QAction* newWindow = nullptr;   // "Abrir em nova janela" (folders)
     QAction* terminal = nullptr;    // "Abrir no Terminal" (folders); hidden when no terminal command is configured
     QAction* openLocation = nullptr; // "Abrir local do arquivo" (one item of the box's search results, p12)
+    QAction* targetLocation = nullptr;   // the same for ONE symbolic link: the folder of what it points to
+    bool extended = false;          // the menu of Shift + right click
+    ExplorerMenuRules::Place place = ExplorerMenuRules::Place::Folder;
+    QAction* pin = nullptr;         // Home: its own pin / unpin (a known folder is unpinned another way); everywhere else the menu makes it
+    QAction* favorite = nullptr;    // Home: its own row (the list keeps its own addresses)
+    QAction* remove = nullptr;      // Home: "Remover da lista" / "Remover do Acesso rápido"
 };
 
 // Entries of the Windows menu with no real Linux function: NOT simulated, listed for the user to decide later.
@@ -95,6 +103,8 @@ struct FolderMenuParts {
     QAction* terminal = nullptr;                          // "Abrir no Terminal"
     std::function<void(QMenu*)> fillViewMenu;             // fills "Exibir ▸" with the real View modes (exclusive, ● on the current)
     std::function<void()> refresh;                        // "Atualizar"
+    bool extended = false;                                // the menu of Shift + right click
+    ExplorerMenuRules::Place place = ExplorerMenuRules::Place::Folder;
 };
 
 // What the Windows 11 (modern) list needs from the window: real operations on the current selection. An empty hook = the entry is omitted
@@ -126,7 +136,8 @@ Palette palette(bool dark);
 
 // Re-arranges an Fm::FileMenu in place (same QActions, same behaviour) into the Windows 10 order.
 // Idempotent. `terminalConfigured` hides "Abrir no Terminal" when there is no terminal command.
-void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured);
+// `hooks` gives the picture rows their operations (an empty hook = no row).
+void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks& hooks = ModernListHooks());
 // Same for the empty-area menu (no measured reference; same aesthetics).
 void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured, const Fm::FilePath& folder = Fm::FilePath());
 
@@ -184,6 +195,12 @@ QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files);
 // deletes itself when it closes, the FileMenu that asked is already gone).
 bool hasSendToTargets();
 void popupSendToMenu(QWidget* owner, const Fm::FileInfoList& files, const QPoint& globalAnchor, bool upward);
+
+// Puts the given actions (by the names of explorermenurules.cpp) in `menu`, in the order and groups of the table, for a menu the application builds itself.
+void arrangeByRule(QMenu* menu, const QHash<QString, QAction*>& actions, ExplorerMenuRules::Place place, ExplorerMenuRules::Kind kind, bool classic, bool extended);
+
+// The clipboard holds something "Colar" can use.
+bool clipboardHasFiles();
 
 // Pure helpers (also used by the tests).
 QString windowsQuotedPaths(const QStringList& paths);        // "C:\a"\n"C:\b" analogue: "/a"\n"/b"

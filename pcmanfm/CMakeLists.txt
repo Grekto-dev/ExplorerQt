@@ -11,6 +11,10 @@ set(pcmanfm_CORE_SRCS
     explorerzip.cpp
     explorerzip.h
     explorercontextmenu.h
+    explorerfileactions.cpp
+    explorerfileactions.h
+    explorermenurules.cpp
+    explorermenurules.h
     explorermenuconfig.cpp
     explorermenuconfig.h
     explorermenustore.cpp
