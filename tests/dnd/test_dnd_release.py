@@ -417,6 +417,24 @@ class DragReleaseInXephyr(unittest.TestCase):
         self.assert_exits_cleanly()
         self.assertNotIn('drop', [e['ev'] for e in self.events()])
 
+    def test_a_status_that_names_no_window_is_the_current_targets(self):
+        self.start_target('--delay', '100', '--zero-target')
+        self.start_drag()
+        self.travel((880, 300))
+        self.button(False)
+        released = time.monotonic()
+        self.assertLess(self.wait_for(('drop',))['t'] - released, 1.0, 'the "yes" was not believed until the deadline')
+        self.assert_dropped('a status without a window')
+
+    def test_a_refusal_for_the_whole_rectangle_is_cancelled_in_bounded_time(self):
+        self.start_target('--mode', 'refuse', '--same-answer', '--delay', '50')
+        self.start_drag()
+        self.travel((880, 300))
+        self.button(False)
+        released = time.monotonic()
+        self.assert_cancelled(released, 1.2)
+        self.assert_still_works()
+
     def test_a_quick_drop_inside_the_application_is_unchanged(self):
         self.start_drag()
         x, y = self.rows['pasta']

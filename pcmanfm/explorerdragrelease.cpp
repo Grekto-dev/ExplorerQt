@@ -45,7 +45,7 @@ public:
         if((event->response_type & ~0x80) != XCB_CLIENT_MESSAGE) return false;
         auto* m = reinterpret_cast<xcb_client_message_event_t*>(event);
         if(m->type != status_) return false;
-        statusTarget_ = m->data.data32[0];
+        statusTarget_ = m->data.data32[0];   // (0: some programs name no window; Qt takes that as the current one)
         accepted_ = m->data.data32[1] & 1;
         sameAnswer_ = QRect();
         if(!(m->data.data32[1] & 2))   // "do not tell me again while the pointer stays in this rectangle" (native root coordinates)
@@ -57,7 +57,7 @@ public:
         else if(!accepted_) repeatLater();
         else if(held_) repeat_.start(0);
         else repeat_.stop();
-        if(held_ && sinceRelease_.elapsed() >= kRefusedMs && refusals_ >= 2) deadline_.start(0);
+        if(held_ && sinceRelease_.elapsed() >= kRefusedMs && (refusals_ >= 2 || refusalCovers())) deadline_.start(0);
         return false;
     }
 
@@ -146,8 +146,15 @@ private:
 
     // the answer we hold is the target's answer for where the pointer is now
     bool answerIsCurrent() const {
-        if(statusTarget_ != target_) return false;
+        if(!statusFromTarget()) return false;
         return (!waiting_ && !unsent_) || (sameAnswer_.isValid() && sameAnswer_.contains(nativePosition()));
+    }
+
+    bool statusFromTarget() const { return statusTarget_ == XCB_NONE || statusTarget_ == target_; }
+
+    // a "no" that the program will not revise while the pointer stays where it is: Qt says nothing more, so waiting longer is useless
+    bool refusalCovers() const {
+        return !accepted_ && statusFromTarget() && sameAnswer_.isValid() && sameAnswer_.contains(nativePosition());
     }
 
     bool takesDrops(xcb_window_t w) const {
@@ -212,7 +219,7 @@ private:
         if(position != position_) { position_ = position; if(waiting_) unsent_ = true; step_ = 0; rest_.start(); }
         Session::instance().dropped();   // the card goes at once, and it is not in the way of the look-up below
         target_ = otherProgramAt(nativePosition());
-        const bool decided = !target_ || (answerIsCurrent() && (accepted_ || (step_ >= kRepeats && rest_.elapsed() >= kRefusedMs)));
+        const bool decided = !target_ || (answerIsCurrent() && (accepted_ || (rest_.elapsed() >= kRefusedMs && (step_ >= kRepeats || refusalCovers()))));
         if(decided) { end(); return false; }   // Qt drops or cancels right now, as before
         held_ = true;
         refusals_ = 0;
@@ -234,7 +241,7 @@ private:
         if(!held_) return;
         const qint64 left = kSilentMs - sinceRelease_.elapsed();
         // One "no" can be the answer to the first position of a program that is still thinking: a second one, or the long deadline, decides.
-        if(refusals_ < 2 && left > 0) { deadline_.start(int(left)); return; }
+        if(refusals_ < 2 && left > 0 && !refusalCovers()) { deadline_.start(int(left)); return; }
         finish();
     }
 

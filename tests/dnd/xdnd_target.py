@@ -7,6 +7,8 @@ One top-level window with XdndAware 5. Every XdndPosition is answered with an Xd
   --delay MS         the answer to a position leaves MS milliseconds after it arrived
   --accept-after MS  positions that arrive less than MS after the XdndEnter are refused (the data is not ready yet); later ones are accepted
   --mode MODE        accept | refuse (always refuses) | mute (never answers)
+  --zero-target      XdndStatus names no window (data32[0] = 0), as some programs do
+  --same-answer      XdndStatus carries the whole window as the "do not ask again while in here" rectangle
   --zone X Y W H     only positions inside this rectangle (window coordinates) are accepted
   --overlay          an invisible window that takes no drops lies on top (a notification, the desktop's own stage): the source looks beneath
 On XdndDrop it asks for text/uri-list with the drop's timestamp (the data must still be there), then sends XdndFinished.
@@ -31,6 +33,8 @@ def main():
     p.add_argument('--accept-after', type=float, default=0)
     p.add_argument('--mode', choices=('accept', 'refuse', 'mute'), default='accept')
     p.add_argument('--zone', nargs=4, type=int)
+    p.add_argument('--zero-target', action='store_true')
+    p.add_argument('--same-answer', action='store_true')
     p.add_argument('--overlay', action='store_true')   # a window that takes no drops lies over this one (a notification, a desktop's stage)
     p.add_argument('--log', required=True)
     a = p.parse_args()
@@ -78,7 +82,11 @@ def main():
         while due and due[0][0] <= now:
             _, src, accept = due.pop(0)
             last_accept = accept
-            send(src, 'XdndStatus', [win.id, 3 if accept else 0, 0, 0, action if accept else 0])
+            flags, rect = (3 if accept else 0), (0, 0)
+            if a.same_answer:
+                at = screen.root.translate_coords(win, 0, 0)
+                flags, rect = (1 if accept else 0), ((at.x << 16) | at.y, (w << 16) | h)
+            send(src, 'XdndStatus', [0 if a.zero_target else win.id, flags, *rect, action if accept else 0])
             note('status', accept=accept)
         if not d.pending_events():
             select.select([d.fileno()], [], [], max(0.0, due[0][0] - now) if due else 1.0)
