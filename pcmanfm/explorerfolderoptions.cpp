@@ -225,7 +225,7 @@ private:
     // A caption that shares its row with a control: QLabel asks for the width of a nicely balanced paragraph and would widen the page. Its longest word
     // is enough, the layout gives it the rest of the row.
     QLabel* caption(const QString& text) const {
-        auto* label = note(text);
+        auto* label = note(QString(text).replace(QLatin1String(" > "), QStringLiteral("\u00a0> ")));   // a path does not start a line with its ">"
         const QFontMetrics fm(u_.font);
         int word = 0;
         for(const auto& part : text.split(QLatin1Char(' '))) word = qMax(word, fm.horizontalAdvance(part));
