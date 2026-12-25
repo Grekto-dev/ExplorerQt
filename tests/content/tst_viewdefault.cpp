@@ -656,6 +656,41 @@ private Q_SLOTS:
         ExplorerAsyncSave::waitIdle();
         QCOMPARE(a.size(), 4);
     }
+
+    // Two applications at the same instant: the other one writes between the choice made here and the moment it lands. Both are kept, and seen.
+    void aWriteThatLandsMeanwhileIsKept() {
+        const QString file = g_fx + u"/instant.json"_s;
+        QFile::remove(file);
+        ExplorerFolderViews a(file);
+        QVERIFY(a.remember(u"/one"_s, "m"));
+        QVERIFY(a.remember(u"/gone"_s, "m"));
+        ExplorerAsyncSave::setEnabled(true);
+        ExplorerAsyncSave::setJobDelayForTests(200);
+        const auto off = qScopeGuard([] { ExplorerAsyncSave::waitIdle(); ExplorerAsyncSave::setJobDelayForTests(0); ExplorerAsyncSave::setEnabled(false); });
+        QVERIFY(a.remember(u"/here"_s, "l"));                      // on its way
+        QJsonObject root = QJsonDocument::fromJson(readAll(file)).object(), folders = root.value(u"folders"_s).toObject();
+        folders.insert(u"/there"_s, QJsonObject{{u"mode"_s, u"list"_s}, {u"t"_s, 1.7e12}});
+        folders.insert(u"/one"_s, QJsonObject{{u"mode"_s, u"xl"_s}, {u"t"_s, 1.7e12}});
+        folders.remove(u"/gone"_s);
+        root.insert(u"folders"_s, folders);
+        QSaveFile other(file);
+        QVERIFY(other.open(QIODevice::WriteOnly));
+        other.write(QJsonDocument(root).toJson(QJsonDocument::Compact));
+        QVERIFY(other.commit());
+        ExplorerAsyncSave::waitIdle();
+        for(ExplorerFolderViews* store : {&a, std::make_unique<ExplorerFolderViews>(file).release()}) {
+            QVERIFY(store->lookup(u"/here"_s).has_value());
+            QVERIFY2(store->lookup(u"/there"_s).has_value(), "the choice of the other application is lost");
+            QCOMPARE(store->lookup(u"/one"_s)->mode, QByteArray("xl"));
+            QVERIFY(!store->lookup(u"/gone"_s).has_value());
+            if(store != &a) delete store;
+        }
+        // "forget every folder" means every one, also what landed meanwhile
+        a.clear();
+        ExplorerAsyncSave::waitIdle();
+        ExplorerFolderViews c(file);
+        QCOMPARE(c.size(), 0);
+    }
 };
 
 // The folders: a, b, c with sizes and dates that make every order a different word. By name "abc"; by date, newest first "bca"; by size "cab".
