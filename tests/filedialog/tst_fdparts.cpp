@@ -591,7 +591,7 @@ private Q_SLOTS:
     }
 
     // ---- navigation pane ----
-    void navigationPaneListsThePlacesWithoutMenuOrDrops() {
+    void navigationPaneListsThePlacesWithoutDragsOrDrops() {
         ExplorerFdParts parts;
         showAndActivate(parts);
         QTRY_VERIFY(parts.navTree() != nullptr);
@@ -601,7 +601,6 @@ private Q_SLOTS:
         QTRY_COMPARE(parts.navPane()->width(), qMax(154, PCManFM::explorerNavWidthFor(parts.navTree())));
         QVERIFY(!nav->acceptDrops());
         QVERIFY(!nav->dragEnabled());
-        QCOMPARE(nav->contextMenuPolicy(), Qt::PreventContextMenu);
         QStringList labels;
         std::function<void(const QModelIndex&)> walk = [&](const QModelIndex& p) {
             for(int r = 0; r < nav->model()->rowCount(p); ++r) {
@@ -614,10 +613,18 @@ private Q_SLOTS:
         QVERIFY2(labels.contains(u"Início"_s), qPrintable(labels.join(u'|')));
         QVERIFY2(labels.contains(u"Este Computador"_s), qPrintable(labels.join(u'|')));
         QVERIFY(labels.indexOf(u"Início"_s) < labels.indexOf(u"Este Computador"_s));
-        // a right click opens nothing
+        Fixture fx;
+        parts.setDirectory(fx.path(QString()));
+        QTRY_VERIFY(!parts.isLoading());
+        // a right click offers what changes the pane, nothing that opens a window or touches a folder (every row: tst_fdnavsync)
         QContextMenuEvent ev(QContextMenuEvent::Mouse, QPoint(20, 20), nav->viewport()->mapToGlobal(QPoint(20, 20)));
         QApplication::sendEvent(nav->viewport(), &ev);
-        QVERIFY(QApplication::activePopupWidget() == nullptr);
+        QStringList offered;
+        if(auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget())) {
+            for(QAction* a : menu->actions()) offered << (a->isSeparator() ? u"-"_s : a->text().remove(u'&'));
+            menu->close();
+        }
+        QCOMPARE(offered, (QStringList{u"Expandir"_s, u"-"_s, u"Fixar pasta atual em Acesso rápido"_s}));
     }
     // No label of the pane is cut: the delegate's tooltip appears only for an ELIDED label (the nav tree's own rule), so a help event over every
     // row must show nothing. The pane widens for the longest label (pinned rows keep room for their pin, children for their indent), also with the

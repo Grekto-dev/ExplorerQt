@@ -47,7 +47,8 @@ flag test per painted file item and nothing else.
 `libraries.json` in the folder of the profile, plus `library-icons/`, written atomically (`QSaveFile`, on the settings writer thread).
 A missing, oversized or damaged file means the standard libraries; unknown keys, relative paths and unsafe icon names are ignored. With
 everything standard the file is removed. Before writing, the file is read again under a lock and only what this process changed is put over
-it, so two processes of one profile keep each other's choices. The file dialog that other programs use reads the same file and never writes it.
+it, so two processes of one profile keep each other's choices. The file dialog that other programs use reads the same file, follows it
+while it is open, and writes it only when a library is unpinned there (`file-dialog-parts.md`, 4.1).
 
 ```json
 { "version": 1,

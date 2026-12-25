@@ -93,6 +93,10 @@ if(EXPLORER_TEST_HOOKS)
     target_compile_definitions(fd_synth_icons PRIVATE WINDOWS_ICONS_MANIFEST_JSON="${PROJECT_SOURCE_DIR}/pcmanfm/data/windows-icons-manifest.json")
     set_tests_properties(fd-icons PROPERTIES TIMEOUT 600
         ENVIRONMENT "QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr1.json;QT_FONT_DPI=96;QT_SCALE_FACTOR=1")
+    # The navigation pane of the dialog is the pane of the main window: the app in this process, the real `--file-dialog` in another, one private profile.
+    fd_add_test(tst_fdnavsync fd-nav-sync)
+    target_compile_definitions(tst_fdnavsync PRIVATE EXPLORERQT_BINARY="$<TARGET_FILE:explorerqt>" HUNG_FUSE_SCRIPT="${PROJECT_SOURCE_DIR}/tests/startup/hung_fuse_ns.py")
+    add_dependencies(tst_fdnavsync explorerqt)
     # W70: thumbnails in the dialog (any mode, only the rows on screen, the option, the cache limits) + the bench behind the numbers of file-dialog-parts.md.
     # The hooks give it the loader's counters; the real `--file-dialog` process is the one of the build.
     fd_add_test(tst_fdthumbs fd-thumbs)

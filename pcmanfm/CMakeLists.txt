@@ -135,6 +135,7 @@ set(pcmanfm_CORE_SRCS
     explorerlanguage.cpp
     explorerlibraries.cpp
     explorerlibrariespage.cpp
+    explorerquickaccess.cpp
     explorertheme.cpp
     explorerproperties.cpp
     explorerattrjob.cpp

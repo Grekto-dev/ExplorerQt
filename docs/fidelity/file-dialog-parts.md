@@ -13,9 +13,10 @@ Measurements: `.state/p8/w31-ref/open-light/RESUMO.md` (round 1, light) and `rou
   the crumbs' QSS rules come from `explorerStyleSheet(dark)` (applied only to the address strip, not to the window). Proven by `stripAndBarsHaveTheMeasuredSizes`,
   `backForwardUp…`, `addressBarEditedByHandIsReported` (a `PathBar` loose in a plain `QWidget`, `QApplication` and not `PCManFM::Application`).
 - **Navigation pane.** `setupExplorerNav(Fm::SidePane*, nullptr)` + `explorerNavTree()` work with a hand-made `Fm::SidePane`: the two `qobject_cast<Application*>`
-  in `explorerstyle_nav.cpp` return null and the code already handles it (`terminalConfigured()`, `connectToServer`). What the pane brings **and the dialog turns off**: context menu
-  (mount/eject/hide/Delete/Properties/Empty Trash), drag out, drop in and open in a new tab/window (`chdirRequested(type != 0)` is ignored).
-  Proven by `navigationPaneListsThePlacesWithoutMenuOrDrops` and `navigationPaneItemNavigatesTheList`.
+  in `explorerstyle_nav.cpp` return null and the code already handles it (`terminalConfigured()`, `connectToServer`). What the pane brings **and the dialog turns off**: the menu
+  rows that act on what is behind a row (mount/eject/Delete/Properties/Empty Trash/open elsewhere), drag out, drop in and open in a new tab/window (`chdirRequested(type != 0)` is ignored).
+  The rows that change the pane itself stay (section 4.1).
+  Proven by `navigationPaneListsThePlacesWithoutDragsOrDrops` and `navigationPaneItemNavigatesTheList`.
 - **List.** `PCManFM::View`/`TabPage` do not fit (menus, DnD, launcher, `Application` casts): `ExplorerFdView : Fm::FolderView` reuses only free pieces of the app:
   `ExplorerContentStyle` (header, light/dark sort arrows, scroll bars), `explorerApplyContentTheme`, `explorerKeepDetailsOrder`, `ExplorerFolderProxy`
   (Type/Size/Date texts, icons from the app's set) and `ExplorerRename::EditorFilter` (inline rename with an invalid-character balloon). The `ExplorerContentStyle`s embed
@@ -74,8 +75,36 @@ Choice (what exists on Linux, coming from the app's `PlacesModel`, unchanged):
 - `Área de Trabalho, Downloads, Documentos, Imagens, Músicas, Vídeos`: the XDG folders that exist (same list as the app). User bookmarks (`gtk-3.0/bookmarks`) appear as in the app.
 - `Lixeira` (Trash): appears (an app place), but the Trash is `trash:///` (virtual): **clicking does not navigate** in phase 1. `Rede` (`network:///`): same (no remotes in phase 1).
 - `Este Computador` → navigates to **`/`** (there is no drives page in the dialog; INFERIDO). Mounted drives navigate normally; unmounted ones mount (libfm flow).
-- Initial scroll to `Vídeos`: done only when the scroll range leaves the row **exactly** at the top (a clamped value would cut a row in half); with few items the tree stays at the top.
+- Initial scroll to `Vídeos`: measured, **no longer done**. It assumed the Windows order of the libraries; with the order, the pinned folders and the hidden rows of the user it put
+  the first rows out of sight, and the pane of the app opens at the top.
   Draggable divider and minimum width: NOT MEASURED, not done.
+
+### 4.1 The pane is the pane of the app
+
+What the user did to the navigation pane of the main window is what every Open / Save dialog shows, also the one other programs get through the portal (profile of the opt-in record,
+`file-dialog-portal.md`), and what is pinned or unpinned in the dialog is what the app shows. Both build the pane with the same code from the same three stores; nothing is copied:
+
+| Store | Holds | Read / followed / written by |
+|---|---|---|
+| `gtk-3.0/bookmarks` | pinned folders, their names and order | `Fm::Bookmarks`; edits through `ExplorerQuickAccess` |
+| `settings.conf`, `[Places] HiddenPlaces` | places unpinned from the pane | `ExplorerQuickAccess` |
+| `libraries.json` + `library-icons/` | libraries: shown, folder, order, icon | `ExplorerLibraries` (`libraries.md`) |
+
+- **Writing.** A change is written at once: the file is read again under a lock (`flock` on its folder, no lock file) and only that change is put over it. Opening a dialog writes and
+  creates nothing; a profile folder that does not exist is created by the first change only.
+- **Following.** One inotify watch on the profile folder, no timer. A dialog that is open follows pins, unpins, libraries, light / dark and the icon theme; an app that is open
+  follows the dialog. While the profile folder does not exist, the nearest existing folder above it is watched.
+- **Menu in the dialog**: Expand / Collapse, Pin to / Unpin from Quick access, Pin current folder to Quick access, Copy as path; on the empty area, Expand all folders and Expand to
+  current folder. The other rows of the app's menu open windows or act on a folder, a drive or the Recycle Bin, and are left out.
+- **Different on purpose**: the width (each dialog key remembers its own); what is expanded and the two marks of the empty area belong to one window, in the app too, and every pane
+  opens with the defaults; `Home` opens the personal folder and `This PC` opens `/`; the Recycle Bin and Network do not navigate; no drag and drop, so pinned folders are reordered in the app.
+- **Limit**: pinning from the menu of a file or folder in the main window still goes through libfm's own save, which does not take the lock.
+- **Limit**: a pinned folder on a mount that never answers still stops the start of the dialog, and of the app: libfm looks for `<folder>/.directory` on the GUI thread when it reads the
+  bookmarks (`Fm::BookmarkItem`). Libraries on such a mount do not.
+
+Tests: `tst_fdnavsync` (CTest `fd-nav-sync`): the app and the real `--file-dialog` in two processes on one private profile, compared row by row (text, order, icon, pin, divider,
+target, expansion, current row, pixels) after each kind of change, for a dialog opened afterwards, one already open and one of the app itself; the menu, simultaneous writers, a
+library on a mount that never answers. Through the real portal backend: `portal-profile`, `test_the_navigation_pane_is_the_one_of_the_recorded_profile`.
 
 ## 5. Address bar and buttons (MEDIDO round2/E)
 
@@ -123,7 +152,7 @@ Creates `Nova pasta` (if it exists: `Nova pasta (2)`, `(3)`… — the numbered 
 | Rule | How | Test (RED by mutation seen) |
 |---|---|---|
 | No DnD (out and in) | `dragEnabled/acceptDrops` false on the list and the pane, `NoDragDrop`; `childDrag*Event` ignore | `noContextMenuNoDragNoLauncher` (mutates `dnd`/`dnd2`: fails at `!dragEnabled()`) |
-| No context menu | `contextMenuEvent` accepts and does nothing; `onFileClicked` only handles `ActivatedClick`; pane `PreventContextMenu` | `noContextMenu…` and `navigationPane…` (mutates `ctxview`, `navctx`: they fail) |
+| No context menu on the list | `contextMenuEvent` accepts and does nothing; `onFileClicked` only handles `ActivatedClick`; the pane keeps only the rows of section 4.1 | `noContextMenu…` (mutates `ctxview`: it fails) and `theMenuOfTheDialogOnlyOffersWhatAChooserCanDo` |
 | Hostile names | `explorerSafeText` + escaped tooltip + doubled `&` in menus; the returned value is always the real path | `tooltipsWithHostileNamesAreShownAsPlainText` (mutates `tips`) |
 | Remotes | `isRemote()` (`Environment::isRemoteMount`, otherwise `CrumbIO::isRemoteMountCached`, which never reads /proc nor blocks) refuses to navigate, create a folder and paste | `remotePlacesAreRefusedWithoutTouchingThem`, `newFolderRefuses…` (mutates `remote`) |
 | Folder that hangs | no I/O on the GUI thread: the listing is libfm's on a worker thread; the test defines `g_file_query_info` (3.5 s watchdog) and requires 0 calls on the GUI and 30+ 10 ms beats in 1 s | `aFolderThatDoesNotAnswerNeverBlocksTheGuiThread` (mutates `gui`: 1 call on the GUI) |

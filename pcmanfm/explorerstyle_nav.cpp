@@ -15,6 +15,7 @@
 #include "explorerdetailspane.h"
 #include "explorericons.h"
 #include "explorerlibraries.h"
+#include "explorerquickaccess.h"
 #include "explorerbounded.h"
 #include "exploreranimation.h"
 #include <libfm-qt6/sidepane.h>
@@ -49,6 +50,10 @@
 #include <QPointer>
 #include <QSplitter>
 #include <QDrag>
+#include <QCryptographicHash>
+#include <QImage>
+#include <QJsonArray>
+#include <QJsonObject>
 #include <QFileInfo>
 #include "explorerdragdrop.h"
 #include <QDragEnterEvent>
@@ -320,27 +325,9 @@ QString localPathOf(const Fm::FilePath& p) { return p && p.isNative() ? QString:
 QString uriOf(const Fm::FilePath& p) { return p ? QString::fromUtf8(p.toString().get()) : QString(); }
 
 // Quick access = the bookmarks of libfm (the same store as "Fixar no Acesso rápido" of the file menus).
-bool bookmarked(const Fm::FilePath& path) {
-    for(const auto& item : Fm::Bookmarks::globalInstance()->items()) if(item->path() == path) return true;
-    return false;
-}
-void saveBookmarksNow() {
-    // libfm-qt writes the file from a 0 ms timer and reloads it from a file-monitor callback: save synchronously so that memory and file
-    // agree before any pending event is processed (same as the classic file menu's pin action).
-    QMetaObject::invokeMethod(Fm::Bookmarks::globalInstance().get(), "save", Qt::DirectConnection);
-}
 void addBookmark(const Fm::FilePath& path) {
-    if(!path || bookmarked(path)) return;
-    if(path.isNative() && ExplorerLibraries::isMovedHere(QString::fromUtf8(path.localPath().get()))) return;   // the library's row is it
-    Fm::Bookmarks::globalInstance()->insert(path, QString::fromUtf8(path.baseName().get()).replace(QLatin1Char('\n'), QLatin1Char(' ')), -1);
-    saveBookmarksNow();
-}
-void removeBookmarks(const Fm::FilePath& path) {
-    auto bookmarks = Fm::Bookmarks::globalInstance();
-    std::vector<std::shared_ptr<const Fm::BookmarkItem>> found;       // every duplicate goes, not just the last one
-    for(const auto& item : bookmarks->items()) if(item->path() == path) found.push_back(item);
-    for(const auto& item : found) bookmarks->remove(item);
-    if(!found.empty()) saveBookmarksNow();
+    if(path && path.isNative() && ExplorerLibraries::isMovedHere(QString::fromUtf8(path.localPath().get()))) return;   // the library's row is it
+    ExplorerQuickAccess::pin(path);
 }
 // The item of a local path as FileInfo (the same object the file views hand to the Properties window / the rename dialog).
 std::shared_ptr<const Fm::FileInfo> fileInfoOf(const Fm::FilePath& path) {
@@ -407,20 +394,14 @@ public:
         // content moving under a still pointer changes what it is over
         connect(verticalScrollBar(), &QScrollBar::valueChanged, this, [this] { if(viewport()->underMouse()) updateCursor(viewport()->mapFromGlobal(QCursor::pos())); });
         applyStyle(ExplorerAnimation::darkMode());
-        // Libraries changed in Preferences: the model follows by itself (installItems); here the pictures, the current row and the
-        // places that had been unpinned and are asked for again.
+        // Libraries changed in Preferences or by another process: the model follows by itself (installItems); here the pictures and the current row.
         connect(ExplorerLibraries::instance(), &ExplorerLibraries::changed, this, [this] {
             viewport()->update();
-            QTimer::singleShot(0, this, [this] {
-                Fm::SidePane* sp = pane();
-                if(places_ && sp && sp->currentPath()) places_->setCurrentPath(sp->currentPath());
-                syncSelection();
-            });
+            QTimer::singleShot(0, this, [this] { findCurrent(); });
         });
-        connect(ExplorerLibraries::instance(), &ExplorerLibraries::placesShown, this, [this](const QStringList& places) {
-            Fm::PlacesProxyModel* pm = proxy();
-            if(!pm) return;
-            for(const QString& place : places) if(pm->isHidden(place)) { pm->setHidden(place, false); Q_EMIT places_->hiddenItemSet(place, false); }
+        connect(ExplorerQuickAccess::instance(), &ExplorerQuickAccess::hiddenChanged, this, [this](const QStringList& added, const QStringList& removed) {
+            for(const QString& place : added) showPlace(place, false);
+            for(const QString& place : removed) showPlace(place, true);
         });
     }
 
@@ -443,12 +424,57 @@ public:
                << connect(places_->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this] { syncSelection(); })
                << connect(places_, &QObject::destroyed, this, [this] { disconnectPlaces(); });
         setProperty("explorerNavConnections", int(conns_.size()));      // observable by the tests: constant over mode round trips
+        // the places the user unpinned, as the profile says now (the proxy of libfm is shared by every pane of the process and outlives them)
+        const auto* access = ExplorerQuickAccess::instance();
+        const auto hidden = access->hiddenPlaces();
+        for(const QString& place : hidden) showPlace(place, false);
+        if(auto* pm = proxy() ? qobject_cast<QStandardItemModel*>(proxy()->sourceModel()) : nullptr)
+            if(QStandardItem* root = pm->item(0))
+                for(int i = 0; i < root->rowCount(); ++i) {
+                    const QString place = uriOf(static_cast<Fm::PlacesModelItem*>(root->child(i, 0))->path());
+                    if(!place.startsWith(QLatin1String("menu:")) && !access->isHidden(place)) showPlace(place, true);
+                }
         rebuild();
+        findCurrent();
     }
 
     void applyStyle(bool dark) { setStyleSheet(explorerNavStyleSheet(dark)); viewport()->update(); }
+    // The pane of an Open / Save dialog: its menu only has what a chooser can do (see chooserOffers). Before the first menu.
+    void setChooser() { chooser_ = true; }
     // Test seam (explorerNavRunCommand): the same execute() the menu rows call, on a chosen node.
-    void runCommand(ExplorerNavMenu::Cmd cmd, const QModelIndex& node) { execute(cmd, QPersistentModelIndex(node), contextFor(node, false), volumeFacts(itemOf(node))); }
+    void runCommand(ExplorerNavMenu::Cmd cmd, const QModelIndex& node) { execute(cmd, targetOf(node), contextFor(node, false), volumeFacts(itemOf(node))); }
+
+#ifdef EXPLORER_TEST_HOOKS
+    QJsonArray snapshot() const {
+        QJsonArray rows;
+        std::function<void(const QModelIndex&, int)> walk = [&](const QModelIndex& parent, int depth) {
+            for(int r = 0; r < model_->rowCount(parent); ++r) {
+                const QModelIndex i = model_->index(r, 0, parent);
+                QStyleOptionViewItem option;
+                option.initFrom(this);
+                option.font = font();
+                option.fontMetrics = QFontMetrics(option.font);
+                option.state = QStyle::State_Enabled;
+                option.widget = nullptr;
+                option.rect = QRect(0, 0, 260, 0);
+                option.rect.setHeight(itemDelegate()->sizeHint(option, i).height());
+                QImage image(option.rect.size(), QImage::Format_ARGB32);
+                image.fill(explorerNavTokens(ExplorerAnimation::darkMode()).paneBackground);
+                { QPainter p(&image); itemDelegate()->paint(&p, option, i); }
+                const auto digest = [](const QImage& img) { return QString::fromLatin1(QCryptographicHash::hash(QByteArrayView(img.constBits(), img.sizeInBytes()), QCryptographicHash::Sha1).toHex().left(12)); };
+                rows.append(QJsonObject{{QStringLiteral("depth"), depth}, {QStringLiteral("text"), i.data().toString()}, {QStringLiteral("role"), i.data(kRoleKey).toString()},
+                    {QStringLiteral("pin"), i.data(kPinnedKey).toBool()}, {QStringLiteral("divider"), NavDelegate::startsGroup(i)}, {QStringLiteral("height"), option.rect.height()},
+                    {QStringLiteral("opens"), uriOf(pathOf(i))}, {QStringLiteral("expanded"), isExpanded(i)}, {QStringLiteral("current"), selectionModel()->isSelected(i)},
+                    {QStringLiteral("font"), QStringLiteral("%1 %2").arg(font().family()).arg(QFontInfo(font()).pixelSize())},
+                    {QStringLiteral("art"), digest(image.copy(kIconLeft + (depth ? kExplorerNavChildIndent : 0), 0, kExplorerNavIconSize, image.height()))},
+                    {QStringLiteral("pixels"), digest(image)}});
+                walk(i, depth + 1);
+            }
+        };
+        walk(QModelIndex(), 0);
+        return rows;
+    }
+#endif
 
 protected:
     void drawBranches(QPainter*, const QRect&, const QModelIndex&) const override {}
@@ -525,14 +551,15 @@ protected:
         ExplorerNavMenu::Hooks hooks;
         // the drive as it is while the menu opens: what Rename and Format act on, or nothing if another one took its place
         const ExplorerVolume::Facts volume = ctx.kind == ExplorerNavMenu::Kind::LocalDrive ? volumeFacts(itemOf(node)) : ExplorerVolume::Facts();
-        hooks.run = [this, target, ctx, volume](ExplorerNavMenu::Cmd cmd) { execute(cmd, target, ctx, volume); };
-        hooks.sendTo = [this, target](QMenu* parent) -> QMenu* {
+        hooks.run = [this, what = targetOf(node), ctx, volume](ExplorerNavMenu::Cmd cmd) { execute(cmd, what, ctx, volume); };
+        if(!chooser_) hooks.sendTo = [this, target](QMenu* parent) -> QMenu* {
             const auto info = pathOnlyInfoOf(pathOf(target));
             if(!info) return nullptr;
             Fm::FileInfoList list; list.push_back(info);
             return ExplorerContextMenu::buildSendToMenu(parent, list);
         };
         QMenu* menu = ExplorerNavMenu::buildMenu(ctx, hooks, this);
+        if(chooser_ && !keepChooserRows(menu)) { delete menu; e->accept(); return; }
         menu->setAttribute(Qt::WA_DeleteOnClose);
         if(node.isValid()) {
             setProperty("explorerNavCtx", QVariant::fromValue(target));
@@ -541,6 +568,31 @@ protected:
         }
         menu->popup(global);
         e->accept();
+    }
+    // What the menu of the pane offers in an Open / Save dialog: the rows that change the pane itself, and the path. Nothing that opens a window
+    // or a tab, or acts on the folder, the drive or the Recycle Bin behind the row. False when nothing usable is left.
+    static bool chooserOffers(ExplorerNavMenu::Cmd cmd) {
+        using ExplorerNavMenu::Cmd;
+        return cmd == Cmd::Expand || cmd == Cmd::Pin || cmd == Cmd::PinCurrent || cmd == Cmd::CopyPath || cmd == Cmd::ExpandAll || cmd == Cmd::ExpandToCurrent;
+    }
+    static bool keepChooserRows(QMenu* menu) {
+        const auto actions = menu->actions();
+        QAction* separator = nullptr;    // kept only between two rows
+        bool any = false, usable = false;
+        for(QAction* a : actions) {
+            if(a->isSeparator()) {
+                if(any && !separator) separator = a;
+                else delete a;
+            }
+            else if(const QVariant cmd = a->property("explorerNavCmd"); cmd.isValid() && chooserOffers(ExplorerNavMenu::Cmd(cmd.toInt()))) {
+                any = true;
+                separator = nullptr;
+                usable = usable || a->isEnabled();
+            }
+            else delete a;
+        }
+        delete separator;
+        return usable;
     }
     // The 32 px of a row without the padding above it (13 px above Home, the divider gap above This PC).
     QRect contentRect(const QModelIndex& i) const {
@@ -579,8 +631,15 @@ protected:
         ExplorerDnd::Session::instance().dropped();
         if(!pidx.isValid()) { e->ignore(); return; }
         if(e->mimeData()->hasFormat(QStringLiteral("application/x-bookmark-row"))) {
+            // what PlacesModel::mimeData() put there: the row and the path of the bookmark
+            QByteArray payload = e->mimeData()->data(QStringLiteral("application/x-bookmark-row"));
+            QDataStream stream(&payload, QIODevice::ReadOnly);
+            int from = -1;
+            char* path = nullptr;
+            stream >> from >> path;
+            const std::unique_ptr<char[]> owned(path);
             e->setDropAction(Qt::MoveAction);
-            e->setAccepted(places_->model()->dropMimeData(e->mimeData(), Qt::MoveAction, -1, -1, pidx));
+            e->setAccepted(path && ExplorerQuickAccess::movePinned(Fm::FilePath::fromPathStr(path), from, proxy()->mapToSource(pidx).row()));
             return;
         }
         Fm::PlacesModelItem* item = placesItem(pidx);
@@ -693,7 +752,7 @@ private:
         else c.kind = Kind::TreeFolder;
         // Quick access: local folders only (virtual places and unmounted volumes do not pin)
         c.pinnable = c.native && c.kind != Kind::Trash && c.kind != Kind::Network && c.kind != Kind::Computer;
-        c.pinned = c.pinnable && (node.data(kPinnedKey).toBool() || bookmarked(path) || ExplorerLibraries::isMovedHere(local));
+        c.pinned = c.pinnable && (node.data(kPinnedKey).toBool() || ExplorerQuickAccess::isPinned(path) || ExplorerLibraries::isMovedHere(local));
         if(c.kind == Kind::Home) {
             const Fm::FilePath cur = pane() ? pane()->currentPath() : Fm::FilePath();
             c.currentFolderPinnable = cur && cur.isNative();
@@ -746,12 +805,25 @@ private:
         box->open();
     }
 
-    // Executes a command of the menu on the node it was opened for (the node may be gone by now: nothing happens then).
-    void execute(ExplorerNavMenu::Cmd cmd, const QPersistentModelIndex& target, const ExplorerNavMenu::Context& ctx, const ExplorerVolume::Facts& volume) {
+    // What a menu was opened for. The tree may be rebuilt under an open menu (another process pinned something): the folder is known by then,
+    // only what needs the volume or the mount itself has nothing to act on any more.
+    struct Target {
+        QPersistentModelIndex node;
+        Fm::FilePath path;
+        bool generated = false;   // a place, not a bookmark
+        int library = -1;
+    };
+    Target targetOf(const QModelIndex& node) const {
+        Fm::PlacesModelItem* item = itemOf(node);
+        const bool generated = item && item->type() != Fm::PlacesModelItem::Bookmark;
+        return {node, pathOf(node), generated, generated ? ExplorerLibraries::idOfKey(item->data(kLibraryKey).toString()) : -1};
+    }
+    // Executes a command of the menu on the node it was opened for.
+    void execute(ExplorerNavMenu::Cmd cmd, const Target& target, const ExplorerNavMenu::Context& ctx, const ExplorerVolume::Facts& volume) {
         using ExplorerNavMenu::Cmd;
-        const QModelIndex node(target);
+        const QModelIndex node(target.node);
         Fm::SidePane* sp = pane();
-        const Fm::FilePath path = pathOf(node);
+        const Fm::FilePath path = target.path;
         Fm::PlacesModelItem* item = itemOf(node);
         opName_ = node.data(Qt::DisplayRole).toString();   // L4: the device / share the mount operation below reports on
         switch(cmd) {
@@ -761,7 +833,7 @@ private:
         case Cmd::PinCurrent: if(sp && sp->currentPath() && sp->currentPath().isNative()) addBookmark(sp->currentPath()); break;
         case Cmd::Pin:
             if(!path) break;
-            if(ctx.pinned) unpin(item, path); else pin(path);
+            if(ctx.pinned) unpin(target); else pin(path);
             break;
         case Cmd::Terminal: if(sp && path) Q_EMIT sp->openFolderInTerminalRequested(path); break;
         case Cmd::CopyPath: if(!localPathOf(path).isEmpty()) QApplication::clipboard()->setText(ExplorerContextMenu::windowsQuotedPaths({localPathOf(path)}), QClipboard::Clipboard); break;
@@ -816,12 +888,25 @@ private:
         start(op);
         QTimer::singleShot(0, op, [op] { op->wait(); });
     }
+    // Shows or hides a generated place on every pane of this process.
+    void showPlace(const QString& place, bool show) {
+        Fm::PlacesProxyModel* pm = proxy();
+        if(!pm || pm->isHidden(place) != show) return;
+        pm->setHidden(place, !show);
+        Q_EMIT places_->hiddenItemSet(place, !show);
+    }
+    // Lights the row of the folder shown: libfm looks for it when the folder changes, and the libraries may come later than that.
+    void findCurrent() {
+        Fm::SidePane* sp = pane();
+        if(places_ && sp && sp->currentPath()) places_->setCurrentPath(sp->currentPath());
+        syncSelection();
+    }
     // Fixar: a place hidden earlier is shown again, anything else becomes a bookmark. Desafixar: a system folder (the pinned XDG
     // places and the desktop, which are generated and not bookmarks) is hidden through the same "hidden places" setting libfm persists;
     // a bookmark is removed (all its duplicates).
     void pin(const Fm::FilePath& path) {
         const QString uri = uriOf(path);
-        if(Fm::PlacesProxyModel* pm = proxy(); pm && pm->isHidden(uri) && places_) { pm->setHidden(uri, false); Q_EMIT places_->hiddenItemSet(uri, false); return; }
+        if(Fm::PlacesProxyModel* pm = proxy(); pm && pm->isHidden(uri)) { ExplorerQuickAccess::instance()->setHidden(uri, false); return; }
         // a library switched off comes back as the library, not as a second (bookmark) row
         const ExplorerLibraries::State& state = ExplorerLibraries::instance()->state();
         for(int i = 0; i < ExplorerLibraries::kCount; ++i) {
@@ -833,14 +918,10 @@ private:
         }
         addBookmark(path);
     }
-    void unpin(Fm::PlacesModelItem* item, const Fm::FilePath& path) {
-        // Everything is read before the bookmark is removed: libfm rebuilds the places synchronously and `item` may be gone afterwards.
-        const bool generated = item && item->type() != Fm::PlacesModelItem::Bookmark;
-        const int library = generated ? ExplorerLibraries::idOfKey(item->data(kLibraryKey).toString()) : -1;
-        const QString uri = uriOf(path);
-        QPointer<Fm::PlacesView> view = places_;
-        Fm::PlacesProxyModel* pm = proxy();
-        if(bookmarked(path)) removeBookmarks(path);
+    void unpin(const Target& target) {
+        const Fm::FilePath path = target.path;
+        const int library = target.library;
+        ExplorerQuickAccess::unpin(path);
         // a drive (or a tree folder) a moved library points at: unpinning it is unpinning the library, not hiding the place
         if(library < 0 && ExplorerLibraries::unpinMovedHere(localPathOf(path))) return;
         if(library >= 0) {
@@ -852,7 +933,7 @@ private:
                 return;
             }
         }
-        if(generated && view && pm) { pm->setHidden(uri, true); Q_EMIT view->hiddenItemSet(uri, true); }
+        if(target.generated) ExplorerQuickAccess::instance()->setHidden(uriOf(path), true);
     }
 
     // Proxy index of the place a drop at `pos` would land on, or invalid when the PlacesView rules refuse it.
@@ -1199,6 +1280,7 @@ private:
     QPointer<Fm::PlacesView> places_;
     ExplorerNetErrors::Presenter* errors_ = nullptr;   // L4: the window's non-modal mount / eject error box
     QString opName_;                                    // L4: display name of the node the running command was opened for
+    bool chooser_ = false;
     bool expandAll_ = false;               // background menu marks: "Expandir todas as pastas" (off, as on Windows) and
     bool expandToCurrent_ = true;          // "Expandir para pasta atual" (on: the pane always showed the current folder; a mark now)
     QSet<QString> expandedKeys_;
@@ -1371,6 +1453,7 @@ void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter) {
         places->hide();
         tree->show();
         tree->attach(places);
+        ExplorerQuickAccess::instance()->follow();
     } else if(auto* tree = qobject_cast<QTreeView*>(pane->view())) {
         styleView(tree, ExplorerAnimation::darkMode());   // directory-tree mode keeps the libfm delegate, only the pane look changes
     }
@@ -1388,11 +1471,21 @@ void setupExplorerNav(Fm::SidePane* pane, QSplitter* splitter) {
     }
 }
 
+void explorerNavSetChooser(QTreeView* tree) {
+    if(tree && tree->objectName() == QLatin1String("explorerNavTree")) static_cast<NavTree*>(tree)->setChooser();
+}
+
 void explorerNavSetEmptyTrashTarget(std::function<QString(const QString&)> hook) { emptyTrashTargetHook() = std::move(hook); }
 
 void explorerNavRunCommand(QTreeView* tree, int cmd, const QModelIndex& node) {
     if(tree && tree->objectName() == QLatin1String("explorerNavTree")) static_cast<NavTree*>(tree)->runCommand(ExplorerNavMenu::Cmd(cmd), node);
 }
+
+#ifdef EXPLORER_TEST_HOOKS
+QJsonArray explorerNavSnapshotForTests(QTreeView* tree) {
+    return tree && tree->objectName() == QLatin1String("explorerNavTree") ? static_cast<NavTree*>(tree)->snapshot() : QJsonArray();
+}
+#endif
 
 int explorerNavWidthFor(QTreeView* tree) {
     if(!tree || !tree->model()) return 0;

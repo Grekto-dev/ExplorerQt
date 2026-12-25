@@ -104,7 +104,7 @@ It exits by itself after 2 min idle: first it **releases the name** on the bus, 
 
 ### 5.5 No history
 
-The backend writes nothing (no recents, no list of names, no log with paths/titles): only events on `stderr` (`accepted`, `cancel`, `delegating (reason)`, …). **PROVEN** `test_no_history_or_recent_files_are_written`. The CLI dialog has its own rule (design §6.4).
+The backend writes nothing (no recents, no list of names, no log with paths/titles): only events on `stderr` (`accepted`, `cancel`, `delegating (reason)`, …). **PROVEN** `test_no_history_or_recent_files_are_written`. The CLI dialog has its own rule (design §6.4); what the user pins or unpins on its navigation pane is kept, as in the app (`file-dialog-parts.md`, 4.1).
 
 ## 6. Files and CMake
 

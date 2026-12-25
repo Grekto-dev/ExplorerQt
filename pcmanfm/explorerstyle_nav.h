@@ -5,6 +5,7 @@
 
 #include <QByteArray>
 #include <QColor>
+#include <QJsonArray>
 #include <QList>
 #include <QModelIndex>
 #include <QString>
@@ -75,12 +76,19 @@ QTreeView* explorerNavTree(Fm::SidePane* pane);
 // child row), the label, the right pad and the pin of a pinned row; hidden rows and the children of a collapsed row are not counted (nothing of them
 // is on screen). The same constants as the delegate paints with.
 int explorerNavWidthFor(QTreeView* tree);
+// The pane belongs to an Open / Save dialog: its context menu keeps only the rows that change the pane itself (pin, unpin, expand) and "Copy as path".
+void explorerNavSetChooser(QTreeView* tree);
 // Test seam: runs a command of the pane menu (an ExplorerNavMenu::Cmd value) on `node` exactly as its menu row does (Delete, Rename and
 // Esvaziar Recycle Bin show real dialogs; the Windows tables only offer Delete/Rename on tree folders, which this tree never builds).
 void explorerNavRunCommand(QTreeView* tree, int cmd, const QModelIndex& node);
 // Test seam: maps the URI that "Esvaziar Lixeira" deletes ("trash:///") to another one, so that a test can drive the real confirmation and the real
 // deletion on a disposable folder and never on the bin of whoever runs it. An empty function restores the production behaviour.
 void explorerNavSetEmptyTrashTarget(std::function<QString(const QString&)> hook);
+#ifdef EXPLORER_TEST_HOOKS
+// What the tree shows, row by row (text, icon role, pin, divider, place a click opens, expansion, current row) with a digest of the pixels its
+// delegate paints for the row at a fixed width: two panes that give the same answer look the same.
+QJsonArray explorerNavSnapshotForTests(QTreeView* tree);
+#endif
 // Re-applies the stylesheet/tokens after a light<->dark change.
 void applyExplorerNavStyle(Fm::SidePane* pane, QWidget* statusBar, bool dark);
 

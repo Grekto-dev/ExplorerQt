@@ -3,6 +3,7 @@
 #include "explorerlibraries.h"
 #include "application.h"
 #include "explorerasyncsave.h"
+#include "explorerquickaccess.h"
 #include "settings.h"
 
 #include <libfm-qt6/core/filepath.h>
@@ -35,7 +36,6 @@
 #include <memory>
 
 #include <fcntl.h>
-#include <sys/file.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -260,19 +260,7 @@ QIcon iconFromData(const QByteArray& data) {
     return QIcon(new LibraryIconEngine(std::move(art)));
 }
 
-// Only a regular file of a bounded size is read: never a FIFO or a device. Asked of the file that was opened (without blocking), not of the
-// name, which may mean something else a moment later.
-QByteArray readBounded(const QString& file, qint64 limit) {
-    const int fd = ::open(QFile::encodeName(file).constData(), O_RDONLY | O_NONBLOCK | O_CLOEXEC | O_NOCTTY);
-    if(fd < 0) return {};
-    struct stat st {};
-    QFile f;
-    if(::fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || st.st_size > limit || !f.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {
-        ::close(fd);
-        return {};
-    }
-    return f.read(limit + 1);
-}
+QByteArray readBounded(const QString& file, qint64 limit) { return ExplorerLibraries::readRegularFile(file, limit); }
 
 bool safeIconName(const QString& name) {
     static const QRegularExpression accepted(QStringLiteral("^[a-z]+-[0-9a-f]{12}\\.(svg|png|ico)$"));
@@ -301,6 +289,24 @@ QByteArray toJson(const ExplorerLibraries::State& state) {
 }  // namespace
 
 ExplorerLibraries::ExplorerLibraries(QObject* parent) : QObject(parent) {}
+
+// Only a regular file of a bounded size is read: never a FIFO or a device. Asked of the file that was opened (without blocking), not of the
+// name, which may mean something else a moment later.
+QByteArray ExplorerLibraries::readRegularFile(const QString& file, qint64 limit) {
+    const int fd = ::open(QFile::encodeName(file).constData(), O_RDONLY | O_NONBLOCK | O_CLOEXEC | O_NOCTTY);
+    if(fd < 0) return {};
+    struct stat st {};
+    QFile f;
+    if(::fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || st.st_size > limit || !f.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {
+        ::close(fd);
+        return {};
+    }
+    return f.read(limit + 1);
+}
+
+bool ExplorerLibraries::keepsChoices() {
+    return !sDirectoryOverride.isEmpty() || !sProfile.isEmpty() || qobject_cast<Application*>(QCoreApplication::instance());
+}
 
 const char* ExplorerLibraries::key(Id id) {
     static const char* const keys[kCount] = {"desktop", "downloads", "documents", "pictures", "music", "videos"};
@@ -471,8 +477,26 @@ void ExplorerLibraries::load() {
     ExplorerAsyncSave::waitIdle();   // a write still queued is what must be read
     loadedProfile_ = profileOfThisProcess();
     loadedFrom_ = directory();
-    state_ = stored(loadedFrom_);
+    state_ = onDisk_ = stored(loadedFrom_);
     publish();
+}
+
+void ExplorerLibraries::refresh() {
+    behind_ = writing_ > 0;   // what is known here is newer than the file: looked at when it is written
+    if(behind_ || loadedFrom_ != directory()) return;
+    const State now = stored(loadedFrom_);
+    if(now == onDisk_) return;
+    onDisk_ = now;
+    if(now == state_) return;   // this process' own change
+    state_ = now;
+    publish();
+    Q_EMIT changed();
+}
+
+void ExplorerLibraries::written() {
+    --writing_;
+    ExplorerQuickAccess::instance()->follow();   // the profile may have just been created
+    if(writing_ == 0) refresh();
 }
 
 // What the file of the folder says now (a missing or damaged one: the standard libraries).
@@ -560,16 +584,14 @@ void ExplorerLibraries::apply(const State& requested, const QStringList& unhide)
     for(const Library& library : std::as_const(state_.libraries))
         if(!library.icon.isEmpty() && !library.iconData.isEmpty()) pictures.append({library.icon, library.iconData});
     publish();
-    // A process without an Application (the file dialog of other programs) never writes the profile: what is switched off on its pane
-    // lasts as long as that dialog, as the hidden places do.
-    if(stateChanged && (qobject_cast<Application*>(QCoreApplication::instance()) || !sDirectoryOverride.isEmpty())) {
+    if(stateChanged && keepsChoices()) {
         const QString folder = loadedFrom_;
         const State after = state_;
-        ExplorerAsyncSave::run([folder, before, after, pictures] {
+        ++writing_;
+        const bool deferred = ExplorerAsyncSave::run([folder, before, after, pictures] {
             // read, merge and write under a lock of the folder, so that two processes never write over each other
             QDir().mkpath(folder);
-            const int lock = ::open(QFile::encodeName(folder).constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-            if(lock >= 0) ::flock(lock, LOCK_EX);
+            const ExplorerFolderLock lock(folder);
             const State written = merged(stored(folder), before, after);
             const QString json = folder + QStringLiteral("/libraries.json");
             const QString icons = iconFolder(folder);
@@ -588,14 +610,12 @@ void ExplorerLibraries::apply(const State& requested, const QStringList& unhide)
             const QStringList stored = QDir(icons).entryList(QDir::Files);
             for(const QString& file : stored) if(safeIconName(file) && !used.contains(file)) QFile::remove(icons + u'/' + file);
             if(used.isEmpty()) QDir().rmdir(icons);
-            if(lock >= 0) ::close(lock);   // releases the lock
+            if(auto* app = QCoreApplication::instance(); app && QThread::currentThread() != app->thread())
+                QMetaObject::invokeMethod(app, [] { if(sInstance) sInstance->written(); }, Qt::QueuedConnection);
         });
+        if(!deferred) written();
     }
-    if(!places.isEmpty()) {
-        if(auto* app = qobject_cast<Application*>(QCoreApplication::instance()))
-            for(const QString& place : std::as_const(places)) app->settings().setHiddenPlace(place, false);
-        Q_EMIT placesShown(places);
-    }
+    for(const QString& place : std::as_const(places)) ExplorerQuickAccess::instance()->setHidden(place, false);
     Q_EMIT changed();
 }
 

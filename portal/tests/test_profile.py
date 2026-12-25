@@ -156,6 +156,26 @@ class ProfileIconsTests(Base):
         self.assertHayden(img, '(dark)')
         self.assertLess(ImageStat.Stat(img.convert('L')).mean[0], 115, 'the dialog is not dark')
 
+    def test_the_navigation_pane_is_the_one_of_the_recorded_profile(self):
+        """What the user did to the pane of the app (unpinned places, moved / hidden / reordered libraries, pinned folders) in the dialog of another application."""
+        sb = self.setup_case(self.PLAIN, self.PLAIN, record_profile='visual-preview')
+        home, conf = sb.env['HOME'], sb.env['XDG_CONFIG_HOME']
+        moved = os.path.join(home, 'Baixados')
+        os.makedirs(moved)
+        open(os.path.join(conf, 'explorerqt', 'visual-preview', 'settings.conf'), 'a').write('\n[Places]\nHiddenPlaces=%s\n' % os.path.join(home, 'Music'))
+        json.dump({'version': 1, 'order': ['videos', 'downloads', 'pictures', 'documents', 'music', 'desktop'],
+                   'libraries': {'downloads': {'path': moved}, 'pictures': {'visible': False}}},
+                  open(os.path.join(conf, 'explorerqt', 'visual-preview', 'libraries.json'), 'w'))
+        os.makedirs(os.path.join(conf, 'gtk-3.0'), exist_ok=True)
+        open(os.path.join(conf, 'gtk-3.0', 'bookmarks'), 'w').write('file://%s Work\n' % os.path.join(self.docs, 'Projetos'))
+        self.picture('nav-of-the-profile')
+        rows = [os.path.basename(r['opens']) for r in json.load(open(self.grab + '.json'))['nav'] if r['opens'].startswith(home + '/')]
+        self.assertEqual(rows, ['Videos', 'Baixados', 'Documents', 'Desktop', 'Projetos'])
+        self.write_record(sb)          # the default profile, untouched: only the pinned folders are the desktop's own
+        self.picture('nav-of-the-default')
+        rows = [os.path.basename(r['opens']) for r in json.load(open(self.grab + '.json'))['nav'] if r['opens'].startswith(home + '/')]
+        self.assertEqual(sorted(rows), ['Desktop', 'Documents', 'Downloads', 'Music', 'Pictures', 'Projetos', 'Videos'])
+
 
 class RememberedWidthsTests(ProfileIconsTests):
     """The dialog the REAL backend opens for another application remembers, per asking application (the app_id of the call), the widths of the columns and
