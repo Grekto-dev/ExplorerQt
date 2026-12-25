@@ -678,9 +678,8 @@ bool Settings::loadFile(QString filePath) {
             migratedKeys << QStringLiteral("FolderView/CustomColumnWidths");
         }
     }
-    hiddenColumns_ = settings.value(QStringLiteral("HiddenColumns"), QVariantList{
-        int(Fm::FolderModel::ColumnFileCrTime), int(Fm::FolderModel::ColumnFileDTime),
-        int(Fm::FolderModel::ColumnFileOwner), int(Fm::FolderModel::ColumnFileGroup)}).toList();
+    if(settings.contains(QStringLiteral("HiddenColumns"))) hiddenColumns_ = settings.value(QStringLiteral("HiddenColumns")).toList();
+    else setHiddenColumns(defaultHiddenColumns());
 
     settings.endGroup();
 
@@ -893,10 +892,8 @@ void Settings::writeValues(Writer& settings) {
 
     settings.endGroup();
 
-    settings.beginGroup(QStringLiteral("Places"));
-    QStringList hiddenPlacesList(hiddenPlaces_.begin(), hiddenPlaces_.end());
-    settings.setValue(QStringLiteral("HiddenPlaces"), hiddenPlacesList);
-    settings.endGroup();
+    // ([Places] HiddenPlaces is only read here. ExplorerQuickAccess writes it, one place at a time over what the file says: written from this copy, a
+    // process that had not heard of another one's change would undo it.)
 
     settings.beginGroup(QStringLiteral("Window"));
     settings.setValue(QStringLiteral("FixedWidth"), fixedWindowWidth_);

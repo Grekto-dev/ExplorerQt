@@ -20,6 +20,7 @@
 #include "explorerfileicon.h"
 #include "mainwindow.h"
 #include "explorerlibraries.h"
+#include "explorerquickaccess.h"
 #include "explorerbounded.h"
 #include "explorercomputerpage.h"
 #include <QFile>
@@ -1424,7 +1425,7 @@ void MainWindow::on_actionAddToBookmarks_triggered() {
             else {
                 bookmarkName = QString::fromUtf8(cwd.baseName().get());
             }
-            bookmarks_->insert(cwd, bookmarkName, -1);
+            ExplorerQuickAccess::pin(cwd, bookmarkName);
         }
     }
 }
@@ -2272,7 +2273,7 @@ void MainWindow::onSidePaneModeChanged(Fm::SidePane::Mode mode) {
 }
 
 void MainWindow::onSettingHiddenPlace(const QString& str, bool hide) {
-    static_cast<Application*>(qApp)->settings().setHiddenPlace(str, hide);
+    if(auto* access = ExplorerQuickAccess::instance(); access->isHidden(str) != hide) access->setHidden(str, hide);   // (the pane itself goes through it)
 }
 
 void MainWindow::on_actionSidePane_triggered(bool checked) {

@@ -18,6 +18,7 @@
 #include "explorersafetext.h"
 #include "explorerstyle_nav.h"
 #include "explorertokens.h"
+#include "settings.h"
 
 #include <libfm-qt6/cachedfoldermodel.h>
 #include <libfm-qt6/core/filepath.h>
@@ -350,7 +351,7 @@ ExplorerFdView::ExplorerFdView(QWidget* parent): Fm::FolderView(Fm::FolderView::
     setIconSize(Fm::FolderView::CompactMode, QSize(16, 16));
     setIconSize(Fm::FolderView::IconMode, QSize(48, 48));
     setIconSize(Fm::FolderView::ThumbnailMode, QSize(48, 48));
-    setHiddenColumns({int(Fm::FolderModel::ColumnFileCrTime), int(Fm::FolderModel::ColumnFileDTime), int(Fm::FolderModel::ColumnFileOwner), int(Fm::FolderModel::ColumnFileGroup)});
+    setHiddenColumns(PCManFM::Settings::defaultHiddenColumns());
     d->thumbTimer.setSingleShot(true);
     d->thumbTimer.setInterval(30);
     connect(&d->thumbTimer, &QTimer::timeout, this, [this] { refreshThumbnails(); });

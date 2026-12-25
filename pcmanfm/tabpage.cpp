@@ -20,6 +20,7 @@
 
 #include "tabpage.h"
 #include "explorerlibraries.h"
+#include "explorerquickaccess.h"
 #include "explorerbounded.h"
 #include <sys/stat.h>
 #include <unistd.h>
@@ -1928,10 +1929,7 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
         computerPage_->addNetworkLocation = [this] { Q_EMIT computerAddNetworkRequested(); };
         computerPage_->isPinned = [](const QString& uri) {
             const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
-            for(const auto& item : Fm::Bookmarks::globalInstance()->items()) {
-                if(item->path() == p) return true;
-            }
-            return p.isNative() && ExplorerLibraries::isMovedHere(QString::fromUtf8(p.localPath().get()));
+            return ExplorerQuickAccess::isPinned(p) || (p.isNative() && ExplorerLibraries::isMovedHere(QString::fromUtf8(p.localPath().get())));
         };
         computerPage_->showProperties = [this](const QString& uri) {
             // the mount root of a local volume (a sync query of a native root cannot stall); network roots offer no Properties
@@ -1947,22 +1945,10 @@ void TabPage::enterComputer(const Fm::FilePath& path) {
         }
         computerPage_->togglePin = [](const QString& uri) {
             const Fm::FilePath p = Fm::FilePath::fromUri(uri.toUtf8().constData());
-            auto bookmarks = Fm::Bookmarks::globalInstance();
-            std::vector<std::shared_ptr<const Fm::BookmarkItem>> existing;
-            for(const auto& item : bookmarks->items()) {
-                if(item->path() == p) existing.push_back(item);
-            }
             const QString local = p.isNative() ? QString::fromUtf8(p.localPath().get()) : QString();
             const bool library = ExplorerLibraries::unpinMovedHere(local);
-            if(!existing.empty()) {
-                for(const auto& item : existing) bookmarks->remove(item);
-            }
-            else if(!library && !ExplorerLibraries::showMovedHere(local)) {
-                QString name = QString::fromUtf8(p.baseName().get());
-                name.replace(QLatin1Char('\n'), QLatin1Char(' '));
-                bookmarks->insert(p, name, -1);
-            }
-            QMetaObject::invokeMethod(bookmarks.get(), "save", Qt::DirectConnection);
+            if(ExplorerQuickAccess::isPinned(p)) ExplorerQuickAccess::unpin(p);
+            else if(!library && !ExplorerLibraries::showMovedHere(local)) ExplorerQuickAccess::pin(p);
         };
     }
     if(!emptyModel_) {

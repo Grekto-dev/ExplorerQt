@@ -13,6 +13,7 @@
 #include "exploreranimation.h"
 #include "explorerchrome.h"
 #include "explorerlibraries.h"
+#include "explorerquickaccess.h"
 #include "explorercontextmenu.h"
 #include "explorerbreadcrumb.h"
 #include "explorertransient.h"
@@ -752,14 +753,8 @@ bool allFolders(const Fm::FileInfoList& files) {
     return std::all_of(files.begin(), files.end(), [](const auto& file) { return file->isDir(); });
 }
 
-void pinFolder(Fm::Bookmarks& bookmarks, const Fm::FilePath& path) {
-    if(!path || !path.isNative()) return;
-    const auto& items = bookmarks.items();
-    if(std::any_of(items.begin(), items.end(), [&](const auto& item) { return item->path() == path; })) return;
-    auto name = QString::fromUtf8(path.baseName().get());
-    // The existing libfm bookmark store is line-based.
-    name.replace(QLatin1Char('\n'), QLatin1Char(' ')).replace(QLatin1Char('\r'), QLatin1Char(' '));
-    bookmarks.insert(path, name, -1);
+void pinFolder(const Fm::FilePath& path) {
+    if(path && path.isNative()) ExplorerQuickAccess::pin(path);
 }
 
 // Wave 19: "Menu avançado" at the top-left of the strip, next to the first tab, like Chrome's tab-search button: a 28x28 rounded square (radius 8) with a
@@ -2178,8 +2173,8 @@ void MainWindow::setupExplorerChrome() {
     connect(pinAction, &QAction::triggered, this, [this] {
         if(auto* page = currentPage()) {
             const auto selected = page->selectedFiles();
-            if(selected.empty()) pinFolder(*bookmarks_, page->path());
-            else if(allFolders(selected)) for(const auto& file : selected) pinFolder(*bookmarks_, file->path());
+            if(selected.empty()) pinFolder(page->path());
+            else if(allFolders(selected)) for(const auto& file : selected) pinFolder(file->path());
         }
     });
     connect(pathAction, &QAction::triggered, this, [this] {

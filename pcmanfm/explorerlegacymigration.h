@@ -47,6 +47,10 @@ bool isOwnDesktopId(const char* desktopId);
 // A source folder that is itself a symbolic link (a dotfiles manager) is followed ONCE when its target is a folder of the user; links inside the
 // tree are never followed. The temporary folder is made by mkdtemp next to the destination, so a name planted beforehand is never used.
 Report migrate(const Roots& roots, qint64 maxBytes = Q_INT64_C(256) * 1024 * 1024);
+// For a process that is not the application (the file dialog of other programs) and is about to create the folder of the profile: migrate() leaves an
+// existing folder alone, so the settings of the former name are brought over first or never. The configuration only: the data is left for the
+// application, which looks at each of the two by itself. True when something was copied; one lstat() when the folder exists.
+bool migrateConfigBeforeFirstWrite();
 // Writes what happened to the log: one line (qInfo) when something was copied, and the skipped / failed items (qWarning, at most 20 lines).
 void logReport(const Report& report);
 
