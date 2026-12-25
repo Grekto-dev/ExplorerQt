@@ -1256,6 +1256,7 @@ void styleFileMenuImpl(Fm::FileMenu* menu, const FileMenuParts& parts, bool term
     // Labels: Windows pt-BR wording, mnemonics chosen so the common ones are unique.
     if(auto* open = menu->openAction()) {
         // no program for this type: "Abrir com" is the default row and opens the chooser, which is what a double click does
+        menu->setProperty("explorerOpensChooser", kind == Rules::Kind::Unassociated);
         relabel(open, kind == Rules::Kind::Unassociated ? QObject::tr("Abrir co&m") : QObject::tr("&Abrir"));
         if(QAction* main = trash ? menu->propertiesAction() : open; main && !modern) {   // the classic menu bolds what a double click does (in the Recycle Bin: Properties)
             QFont bold = main->font();

@@ -653,6 +653,12 @@ static ExplorerMenuRules::Place menuPlace(View* view) {
     return !path ? Place::Folder : path.hasUriScheme("trash") ? Place::Trash : path.hasUriScheme("network") ? Place::Network : Place::Folder;
 }
 
+bool View::confirmOpenMany(QWidget* window, qsizetype count) {
+    if(count <= 20) return true;
+    return QMessageBox::question(window, tr("Many files"), tr("Do you want to open these %1 files?", nullptr, int(count)).arg(count),
+                                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes;
+}
+
 void View::onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& fileInfo) {
     if(type == MiddleClick) {
         if(fileInfo && fileInfo->isDir()) {
@@ -672,15 +678,8 @@ void View::onFileClicked(int type, const std::shared_ptr<const Fm::FileInfo>& fi
                     return;
                 }
                 if(!files.empty()) {
-                    if(files.size() > 20) {
-                        QMessageBox::StandardButton r = QMessageBox::question(window(),
-                                                        tr("Many files"),
-                                                        tr("Do you want to open these %1 files?", nullptr, files.size()).arg(files.size()),
-                                                        QMessageBox::Yes | QMessageBox::No,
-                                                        QMessageBox::No);
-                        if(r == QMessageBox::No) {
-                            return;
-                        }
+                    if(!confirmOpenMany(window(), qsizetype(files.size()))) {
+                        return;
                     }
                     auto* launcher = dynamic_cast<Launcher*>(fileLauncher());
                     const auto& settings = static_cast<Application*>(qApp)->settings();

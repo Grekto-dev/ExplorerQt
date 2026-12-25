@@ -9,6 +9,8 @@
 #include "explorercontextmenu.h"
 #include "explorerzip.h"
 #include "launcher.h"
+#include "view.h"
+#include "explorercleanicon.h"
 #include "explorerdatetime.h"
 #include "explorericons.h"
 #include "explorerlibraries.h"
@@ -19,6 +21,7 @@
 
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/filemenu.h>
+#include <libfm-qt6/utilities.h>
 #include <QApplication>
 #include <QPointer>
 #include <QTimer>
@@ -489,7 +492,26 @@ void ExplorerHomePage::moveCurrent(int dx, int dy, Qt::KeyboardModifiers mods) {
     ensureVisible(current_);
 }
 
+// The window's Copy acts on the file list, which is empty behind this page: the key belongs to the page.
+bool ExplorerHomePage::event(QEvent* e) {
+    if(e->type() == QEvent::ShortcutOverride && static_cast<QKeyEvent*>(e)->matches(QKeySequence::Copy)) { e->accept(); return true; }
+    return QAbstractScrollArea::event(e);
+}
+
+QStringList ExplorerHomePage::selectedInOrder() const {
+    QStringList keys;
+    for(const QString& k : orderedKeys()) if(selection_.contains(k)) keys << k;
+    return keys;
+}
+
+void ExplorerHomePage::copySelection() {
+    Fm::FilePathList paths;
+    for(const QString& k : selectedInOrder()) paths.push_back(Fm::FilePath::fromUri(uriOfKey(k).toUtf8().constData()));
+    if(!paths.empty()) Fm::copyFilesToClipboard(paths);
+}
+
 void ExplorerHomePage::keyPressEvent(QKeyEvent* e) {
+    if(e->matches(QKeySequence::Copy)) { copySelection(); return; }
     const auto mods = e->modifiers();
     const QStringList order = orderedKeys();
     switch(e->key()) {
@@ -511,8 +533,10 @@ void ExplorerHomePage::keyPressEvent(QKeyEvent* e) {
     case Qt::Key_Return: case Qt::Key_Enter:
         if(!current_.isEmpty()) {
             if(mods & Qt::ControlModifier) activateKey(current_, OpenTarget::NewTab);
+            else if(selection_.contains(current_)) openKeys(selectedInOrder());   // as in a folder: Enter opens the selection
             else activateKey(current_, OpenTarget::Here);
         }
+        else openKeys(selectedInOrder());
         return;
     case Qt::Key_Space:
         if((mods & Qt::ControlModifier) && !current_.isEmpty()) { select(current_, Qt::ControlModifier); return; }
@@ -702,6 +726,25 @@ void ExplorerHomePage::activateKey(const QString& key, OpenTarget target) {
     }
 }
 
+void ExplorerHomePage::openKeys(const QStringList& keys) {
+    if(keys.isEmpty()) return;
+    const QPointer<ExplorerHomePage> self(this);
+    if(!View::confirmOpenMany(window(), keys.size()) || !self) return;
+    // read before anything opens: a file that opens becomes a recent one and the page lists its rows again
+    QStringList files, folders;
+    for(const QString& k : keys) {
+        const QString uri = uriOfKey(k);
+        bool folder = keyIsTile(k);
+        for(const auto& r : std::as_const(rows_)) if(!folder && r.uri == uri) folder = r.isDir;
+        (folder ? folders : files) << uri;
+    }
+    for(const QString& uri : std::as_const(files)) Q_EMIT openFileRequested(uri);
+    if(folders.isEmpty()) return;
+    // the first folder takes this tab; the window goes there from the event loop, and a new tab takes the focus: the others wait for their turn
+    Q_EMIT openFolderRequested(folders.takeFirst(), int(OpenTarget::Here));
+    if(!folders.isEmpty()) QTimer::singleShot(0, this, [this, folders] { for(const QString& uri : folders) Q_EMIT openFolderRequested(uri, int(OpenTarget::NewTab)); });
+}
+
 // What the page knows of an item, as the file menus want it: no I/O (a recent file may be on a mount that does not answer).
 static std::shared_ptr<const Fm::FileInfo> homeItemInfo(const QString& uri, const QString& name, const QString& mime) {
     const Fm::FilePath path = Fm::FilePath::fromUri(uri.toUtf8().constData());
@@ -803,8 +846,10 @@ QMenu* ExplorerHomePage::buildContextMenu(const QString& key, bool classic, bool
         a->setObjectName(QString::fromLatin1(name));
         connect(a, &QAction::triggered, this, std::move(fn));
     };
-    takeOver(menu->openAction(), "explorerHomeOpen", [this, keys] {
-        for(const QString& k : keys) activateKey(k, k == keys.first() ? OpenTarget::Here : OpenTarget::NewTab);
+    takeOver(menu->openAction(), "explorerHomeOpen", [this, keys, shown = QPointer<Fm::FileMenu>(menu)] {
+        // the row says "Open with" on a file no program opens: the list of programs, also for a program (whose execute bit the page does not know)
+        if(shown && shown->property("explorerOpensChooser").toBool() && shown->openWithAction()) shown->openWithAction()->trigger();
+        else openKeys(keys);
     });
     takeOver(menu->propertiesAction(), "explorerHomeProperties", [this, uris] { if(showProperties) showProperties(uris); });
     menu->propertiesAction()->setVisible(local && bool(showProperties));
@@ -821,6 +866,7 @@ QMenu* ExplorerHomePage::buildContextMenu(const QString& key, bool classic, bool
         if(app && local) parts.terminal = row(tr("Abrir no &Terminal"), "explorerHomeTerminal", [files] {
             if(auto* a = qobject_cast<Application*>(QCoreApplication::instance())) for(const auto& f : files) a->openFolderInTerminal(f->path());
         });
+        if(parts.terminal) parts.terminal->setIcon(ExplorerCleanIcon::cleanArt(QStringLiteral("terminal")));
     }
     if(tiles && local && source_) {
         if(pinned) parts.pin = row(tr("&Desafixar do Acesso rápido"), "explorerHomeUnpin", [this, uris] {

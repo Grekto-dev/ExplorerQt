@@ -181,6 +181,7 @@ protected:
     void leaveEvent(QEvent* event) override;
     void contextMenuEvent(QContextMenuEvent* event) override;
     void keyPressEvent(QKeyEvent* event) override;
+    bool event(QEvent* event) override;
     void focusInEvent(QFocusEvent* event) override;
     void focusOutEvent(QFocusEvent* event) override;
     bool viewportEvent(QEvent* event) override;
@@ -200,7 +201,10 @@ private:
     int rowTop(int i) const;               // content coordinates
     QRect toViewport(const QRect& r) const { return r.translated(0, -verticalScrollBar()->value()); }
     QStringList orderedKeys() const;
+    QStringList selectedInOrder() const;
     void select(const QString& key, Qt::KeyboardModifiers mods);
+    void openKeys(const QStringList& keys);   // the menu row and Enter; many items ask first
+    void copySelection();
     void moveCurrent(int dx, int dy, Qt::KeyboardModifiers mods);
     void ensureVisible(const QString& key);
     QRect rectOfKey(const QString& key) const;
