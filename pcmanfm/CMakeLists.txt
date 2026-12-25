@@ -82,6 +82,8 @@ set(pcmanfm_CORE_SRCS
     explorersafetext.cpp
     explorerdragdrop.cpp
     explorerdragdrop.h
+    explorerdragrelease.cpp
+    explorerdragrelease.h
     explorerrenameprompts.cpp
     explorernewmenu.cpp
     explorernewmenu.h

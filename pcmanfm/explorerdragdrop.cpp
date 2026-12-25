@@ -6,6 +6,7 @@
 #include "explorermessagebox.h"
 #include "exploreranimation.h"
 #include "explorersafetext.h"
+#include "explorerwindowshape.h"
 #include <libfm-qt6/fileoperation.h>
 #include <libfm-qt6/utilities.h>
 #include <QAbstractItemView>
@@ -354,9 +355,9 @@ void DragOverlay::relayout() {
     QRegion shape;
     if(hasCard_) {
         shape += rounded(cardRect(), 3);
-        // The card lies over the pointer (it ends 8 px below it). X11 finds the drop target by walking the windows under the pointer: a window
-        // there that is not the target's would swallow the drag. The pointer pixel (and one around it, hidden by the cursor arrow) is therefore
-        // NOT part of the shape, so the window under the pointer is the application's own (docs/fidelity/drag-drop.md).
+        // The card lies over the pointer (it ends 8 px below it). The window takes no input (setVisible), so an XDND source looks through it;
+        // the pointer pixel (and one around it, hidden by the cursor arrow) is left out of the shape too, for whatever looks at the bounding
+        // shape only (docs/fidelity/drag-drop.md).
         shape -= QRegion(QRect(origin_ - QPoint(1, 1), QSize(3, 3)));
     }
     if(!tip.isEmpty()) shape += rounded(tipRect(), 4);
@@ -366,6 +367,15 @@ void DragOverlay::relayout() {
 }
 
 void DragOverlay::moveToPointer(const QPoint& g) { move(g - origin_); }
+
+// Qt 6.8 loses Qt::WindowTransparentForInput when it re-creates the native window while showing it for the first time (the new X window keeps
+// the whole rectangle as input). The card follows the pointer with a delay, so while the pointer moved it was the window under it: the drag
+// left the real target for our own card, and a button released right after a movement dropped on nothing. An empty input region, set again at
+// every show (after the base call, which may re-create the window), makes the XDND source look through it.
+void DragOverlay::setVisible(bool visible) {
+    QWidget::setVisible(visible);
+    if(visible) ExplorerWindowShape::setInputRect(this, QRect());
+}
 
 void DragOverlay::paintEvent(QPaintEvent*) {
     QPainter p(this);

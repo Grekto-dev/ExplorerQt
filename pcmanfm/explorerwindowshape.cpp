@@ -114,7 +114,7 @@ void setInputRect(QWidget* window, const QRect& rect) {
     header.op = 0;        // ShapeSet
     header.kind = 2;      // ShapeInput
     header.ordering = 0;  // Unsorted
-    header.window = xcb_window_t(window->winId());
+    header.window = xcb_window_t(window->windowHandle()->winId());   // (Qt can re-create the native window without telling the widget)
     struct iovec parts[4] = {};
     parts[2].iov_base = &header; parts[2].iov_len = sizeof(header);
     parts[3].iov_base = &r;      parts[3].iov_len = sizeof(r);

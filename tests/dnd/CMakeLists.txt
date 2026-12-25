@@ -13,3 +13,12 @@ foreach(_dpr IN ITEMS 1.5 2)
     set_tests_properties(explorer-dnd-dpr-${_dpr} PROPERTIES TIMEOUT 200
         ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 endforeach()
+
+# p18: a release right after entering ANOTHER program must drop (docs/fidelity/drag-drop.md): the real app in a private Xephyr against a slow XDND
+# target. Skips (77) without a host display, Xephyr, metacity, dbus-daemon or python-xlib. Not in a distributable (Release) configuration.
+if(EXPLORER_TEST_HOOKS)
+    add_test(NAME dnd-release-xephyr COMMAND ${CMAKE_COMMAND} -E env "EXPLORER_BINARY=$<TARGET_FILE:explorerqt>"
+        ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_dnd_release.py)
+    set_tests_properties(dnd-release-xephyr PROPERTIES TIMEOUT 300 SKIP_RETURN_CODE 77 RUN_SERIAL TRUE
+        ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+endif()

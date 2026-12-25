@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerfdcli.h"
+#include "explorerdragrelease.h"
 #include "explorerlibraries.h"
 
 // FD-5: `explorerqt --file-dialog open|open-multiple|save|folder [options]` (docs/fidelity/file-dialog-design.md 4.1, docs/fidelity/file-dialog-core.md).
@@ -856,6 +857,7 @@ int runFileDialogCli(int& argc, char** argv) {
     QApplication::setStyle(new PCManFM::ProxyStyle());
     ExplorerMessageBoxFilter::install(&app);
     ExplorerDialogSkin::install(&app);
+    PCManFM::ExplorerDnd::installReleaseGuard(&app);   // (files can be dragged out of this dialog too)
     ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true);
     // Language, like the app (the portal backend runs this process: a pt-BR user must not see English): EXPLORERQT_LANG, else the language saved in the
     // settings.conf of the default profile / of `--profile NAME` (read only, nothing is created), else the desktop's locale. A language without a
