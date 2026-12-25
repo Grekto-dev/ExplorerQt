@@ -150,6 +150,12 @@ void ViewFrame::removeTopBar() {
 // static
 QPointer<MainWindow> MainWindow::lastActive_;
 
+// Tools > Open in Terminal shows the same drawing as the context menus, not the system theme's (which stays while an icon theme has none).
+static void useOwnTerminalIcon(QAction* action) {
+    const QIcon own = ExplorerIcons::icon(QStringLiteral("terminal"));
+    if(!own.isNull()) action->setIcon(own);
+}
+
 MainWindow::MainWindow(Fm::FilePath path):
     QMainWindow(),
     pathEntry_(nullptr),
@@ -210,6 +216,7 @@ MainWindow::MainWindow(Fm::FilePath path):
     ui.actionNetwork->setIcon(QIcon::fromTheme(QStringLiteral("network"), QIcon::fromTheme(QStringLiteral("folder-network"))));
     ui.actionApplications->setIcon(QIcon::fromTheme(QStringLiteral("system-software-install"),
         QIcon::fromTheme(QStringLiteral("applications-accessories"))));
+    useOwnTerminalIcon(ui.actionOpenTerminal);
 
     // side pane
     ui.sidePane->setVisible(settings.isSidePaneVisible());
@@ -2487,6 +2494,7 @@ bool MainWindow::event(QEvent* event) {
     case QEvent::ApplicationPaletteChange:
     case QEvent::ThemeChange:
         applyExplorerTheme();
+        useOwnTerminalIcon(ui.actionOpenTerminal);
         break;
     case QEvent::WindowActivate:
         lastActive_ = this;

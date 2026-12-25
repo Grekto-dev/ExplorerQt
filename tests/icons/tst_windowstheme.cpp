@@ -539,6 +539,26 @@ private Q_SLOTS:
         QVERIFY2(worst >= 4.5, qPrintable(QStringLiteral("combo text contrast %1:1").arg(worst)));
     }
 
+    // Tools > Open in Terminal has the app's drawing, not the system theme's, in a window opened before the switch and in one opened after it.
+    void theTerminalActionOfTheMenuHasTheDrawingOfTheApp() {
+        QTemporaryDir root; QVERIFY(root.isValid());
+        const auto here = Fm::FilePath::fromLocalPath(root.path().toUtf8().constData());
+        const auto image = [](const QIcon& icon) { return icon.pixmap(QSize(16, 16), 1.0).toImage().convertToFormat(QImage::Format_ARGB32); };
+        MainWindow before(here);
+        before.show();
+        QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
+        QVERIFY(ExplorerIcons::windowsSetActive());
+        QCoreApplication::processEvents();
+        MainWindow after(here);
+        const QImage want = image(ExplorerIcons::icon(QStringLiteral("terminal")));
+        QVERIFY(!want.isNull());
+        for(MainWindow* w : {&before, &after}) {
+            auto* action = w->findChild<QAction*>(QStringLiteral("actionOpenTerminal"));
+            QVERIFY(action);
+            QVERIFY2(image(action->icon()) == want, w == &before ? "window opened before the switch" : "window opened after the switch");
+        }
+    }
+
     // ---- legibility, text fit, DPR ---------------------------------------------------------------------------------------------------------
     void theDisclaimerIsLegibleAndFitsInLightAndDark_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
     void theDisclaimerIsLegibleAndFitsInLightAndDark() {
