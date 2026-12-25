@@ -60,7 +60,7 @@ Minor release: context menus that follow Windows 11 by place and by kind of item
 - Search: showing hidden files takes effect on the results at once, and Open file location selects a result that is in the searched folder itself.
 - Open in Terminal had no icon in several menus with the Fluent icon theme.
 - A command of your own placed right after Open in the modern context menu could end up further down.
-- **Tests and origin statistics:** CTEST_DEBUG CTest entries (CTEST_RELEASE in a Release configuration); 68.8 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+- **Tests and origin statistics:** 424 CTest entries (352 in a Release configuration); 68.8 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
 
 ### Known limitations
 
