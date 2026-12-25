@@ -157,7 +157,7 @@ Roles: **169**. Source in the Windows theme: **Hayden 47** · **Redraw 110** · 
 | `sort` | Redraw | `icons/clean/svg/sort.svg` |
 | `stop` | Fluent (no SVG: app painter) | — (the app draws it with its own painter) |
 | `terminal` | Redraw | `icons/clean/svg/terminal.svg` |
-| `unpin` | Fluent (no SVG: app painter) | — (the app draws it with its own painter) |
+| `unpin` | Redraw | `icons/clean/svg/unpin.svg` |
 | `view` | Redraw | `icons/clean/svg/view.svg` |
 | `view-compact` | Redraw | `icons/clean/svg/view-compact.svg` |
 | `view-content` | Redraw | `icons/clean/svg/view-content.svg` |

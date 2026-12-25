@@ -5711,6 +5711,30 @@
    "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3)"
   },
   {
+   "id": "unpin",
+   "family": "F5",
+   "ref_sha256": "c6ec81f7540c79247952aafc04c322c24143c7203d7c782219a4aa1e07a57163",
+   "refs": [
+    "p19/vm/nav-fixada-mod.png sha256:c6ec81f7540c79247952aafc04c322c24143c7203d7c782219a4aa1e07a57163"
+   ],
+   "method": "hand-drawn",
+   "author": "p19-fixmenus",
+   "date": "2026-12-25",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"ink_box_px\": \"16x16\", \"kind\": \"ink + accent\", \"note\": \"our own pin (pin-to-quick-access) in ink, with an accent stroke across it\", \"reference_theme\": \"dark (the light menu was not captured for this row)\", \"stroke_px\": 1, \"variant_theme\": \"light\", \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
+   "id": "unpin.dark",
+   "family": "F5",
+   "ref_sha256": "c6ec81f7540c79247952aafc04c322c24143c7203d7c782219a4aa1e07a57163",
+   "refs": [
+    "p19/vm/nav-fixada-mod.png sha256:c6ec81f7540c79247952aafc04c322c24143c7203d7c782219a4aa1e07a57163"
+   ],
+   "method": "hand-drawn",
+   "author": "p19-fixmenus",
+   "date": "2026-12-25",
+   "notes": "{\"accent_dark\": \"#4CC2FF\", \"accent_light\": \"#0078D4\", \"ink_box_px\": \"16x16\", \"kind\": \"ink + accent\", \"note\": \"our own pin (pin-to-quick-access) in ink, with an accent stroke across it\", \"reference_theme\": \"dark (the light menu was not captured for this row)\", \"stroke_px\": 1, \"variant_theme\": \"dark\", \"viewBox\": \"0 0 16 16\"}"
+  },
+  {
    "id": "up",
    "family": "F5",
    "ref_sha256": "70b9caf461f43699a7fff5da15e4c786b181adf27f2203e27ad4cac5ac4257fd",
