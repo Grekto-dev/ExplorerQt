@@ -10,6 +10,7 @@
 #include <QMouseEvent>
 #include <QPointer>
 #include <QTimer>
+#include <QWidget>
 #include <QWindow>
 #include <private/qdnd_p.h>              // the running QDrag, whoever started it
 #include <private/qhighdpiscaling_p.h>
@@ -56,7 +57,7 @@ public:
         else if(!accepted_) repeatLater();
         else if(held_) repeat_.start(0);
         else repeat_.stop();
-        if(held_ && refusals_ >= 2 && sinceRelease_.elapsed() >= kRefusedMs) deadline_.start(0);
+        if(held_ && sinceRelease_.elapsed() >= kRefusedMs && refusals_ >= 2) deadline_.start(0);
         return false;
     }
 
@@ -68,6 +69,13 @@ public:
             return false;
         }
         if(!active_ || !watched->isWindowType()) return false;
+        // The window the drag came from is going away. Its widgets (the QDrag among them) die with it, and a drag still running over them
+        // crashes or keeps a process without windows alive: a held release is decided now, a drag with the button still down is cancelled.
+        if((type == QEvent::Close || type == QEvent::Hide) && watched == (source_ ? source_.data() : window_.data())) {
+            if(held_) finish();
+            else { end(); QDrag::cancel(); }
+            return false;
+        }
         if(type != QEvent::MouseMove && type != QEvent::MouseButtonRelease && type != QEvent::MouseButtonPress) return false;
         if(!saying_ && !QDragManager::self()->object()) { end(); return false; }   // the drag ended some other way (Esc is Qt's own, ...)
         switch(type) {
@@ -109,6 +117,7 @@ private:
         if(!drag || !drag->mimeData() || !(drag->mimeData()->hasUrls() || drag->mimeData()->hasText())) return;   // (a torn-off tab is not data for others)
         end();
         active_ = true;
+        if(const auto* widget = qobject_cast<const QWidget*>(drag->source())) source_ = widget->window()->windowHandle();
         waiting_ = true;   // unknown: Qt has already spoken to the window under the pointer
         rest_.start();
         qApp->installNativeEventFilter(this);
@@ -128,6 +137,7 @@ private:
         release_.reset();
         receiver_.clear();
         window_.clear();
+        source_.clear();
     }
 
     QPoint nativePosition() const {
@@ -255,6 +265,7 @@ private:
     QTimer repeat_, deadline_;
     QElapsedTimer rest_, sinceRelease_;
     QPointer<QWindow> window_;              // receives the drag's mouse events
+    QPointer<QWindow> source_;              // the window of the widget that started the drag
     QPointer<QObject> receiver_;            // of the held release
     std::unique_ptr<QMouseEvent> release_;  // the held release
     QPointF position_{-1e9, -1e9};

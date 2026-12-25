@@ -12,6 +12,7 @@
 //    still waiting. A few repeats with growing pauses, then silence until the pointer moves;
 //  - holds a release over another program until that program has said yes for the final position, or a short deadline has passed
 //    (kRefusedMs once it keeps saying no, kSilentMs if it says nothing), and only then lets Qt drop or cancel.
+// Closing or hiding the window the drag came from ends the wait (and cancels a drag whose button is still down).
 // Targets inside this application answer at once and are never affected.
 #pragma once
 

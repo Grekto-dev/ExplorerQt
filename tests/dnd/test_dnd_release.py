@@ -26,6 +26,7 @@ from test_fd_xephyr import BINARY, HAVE_XLIB, HOST_DISPLAY, SKIP, Session, tool 
 if HAVE_XLIB:
     from Xlib import X, XK
     from Xlib.ext import xtest
+    from Xlib.protocol import event as xevent
 
 APP = (0, 0, 808, 600)          # where the application window is put
 TARGET = (840, 100, 400, 400)   # ... and the other program
@@ -378,6 +379,43 @@ class DragReleaseInXephyr(unittest.TestCase):
                 self.assert_dropped('flick with %s held' % modifier)
                 self.key(modifier, down=False)
                 self.assertEqual([e for e in self.events() if e['ev'] == 'position'][-1]['action'], action)
+
+    def close_window(self):
+        """What the window manager's close button sends."""
+        win = self.window('fx')
+        win.send_event(xevent.ClientMessage(window=win, client_type=self.d.intern_atom('WM_PROTOCOLS'),
+                                            data=(32, [self.d.intern_atom('WM_DELETE_WINDOW'), X.CurrentTime, 0, 0, 0])))
+        self.d.flush()
+
+    def assert_exits_cleanly(self):
+        try:
+            code = self.app.wait(5)
+        except subprocess.TimeoutExpired:
+            self.fail('the window was closed and the process is still running')
+        self.assertEqual(code, 0, 'the application did not end cleanly')
+
+    def actions(self):
+        return [e['action'] for e in self.events() if e['ev'] == 'position']
+
+    def test_closing_the_window_while_a_release_waits_ends_the_process(self):
+        self.start_target('--mode', 'mute')
+        self.start_drag()
+        self.travel((880, 300))
+        self.button(False)
+        time.sleep(0.25)
+        self.close_window()
+        self.assert_exits_cleanly()
+
+    def test_closing_the_window_during_the_drag_does_not_crash(self):
+        self.start_target()
+        self.start_drag()
+        self.travel((880, 300))
+        time.sleep(0.3)
+        self.close_window()
+        time.sleep(1.0)
+        self.button(False)
+        self.assert_exits_cleanly()
+        self.assertNotIn('drop', [e['ev'] for e in self.events()])
 
     def test_a_quick_drop_inside_the_application_is_unchanged(self):
         self.start_drag()
