@@ -333,6 +333,45 @@ private Q_SLOTS:
             QVERIFY(t.contains(S("Meu")));
         });
     }
+    // The rows of the per-type table (explorermenurules.cpp) and the user's own order live together: the user's order and entries win, the rows the
+    // configuration has no name for stay in the menu once, and a row the place rules out does not come back through the user's order.
+    void theRowsOfTheTypeTableRespectTheUsersOrder() {
+        EMC::Config c = EMC::defaultConfig();
+        const auto take = [&](const QString& id) { for(int i = 0; i < c.item.size(); ++i) if(c.item.at(i).id == id) return c.item.takeAt(i); return Entry(); };
+        const Entry properties = take(QStringLiteral("properties")), cut = take(QStringLiteral("cut"));
+        c.item.prepend(cut);
+        c.item.prepend(properties);                       // Properties, Cut, then the rest
+        const Entry mine = custom(S("custom.minha"), S("Minha entrada"), recorder_, {S("%f")});
+        c.item.insert(posAfter(c, QStringLiteral("copyPath")), mine);
+        store(c);
+        QVERIFY(QDir(root_->path()).mkdir(QStringLiteral("fechada")));
+        QVERIFY(QFile::copy(root_->filePath(QStringLiteral("a.txt")), root_->filePath(QStringLiteral("fechada/a.txt"))));
+        for(const bool classic : {true, false}) {
+            settings().setClassicContextMenu(classic);
+            MainWindow w(path(root_->path()));
+            w.resize(900, 600); w.show();
+            QStringList t;
+            rightClick(w, {QStringLiteral("a.txt")}, [&](QMenu* m) { t = texts(m); });
+            if(!classic) t.removeFirst();                 // the icon row
+            QVERIFY2(t.value(0) == QStringLiteral("Propriedades"), qPrintable(t.join(QLatin1Char('|'))));
+            if(classic) QCOMPARE(t.value(1), QStringLiteral("Recortar"));
+            for(const char* once : {"Adicionar aos Favoritos", "Minha entrada", "Copiar como caminho", "Abrir"}) QVERIFY2(t.count(QString::fromUtf8(once)) == 1, qPrintable(QString::fromUtf8(once) + S(": ") + t.join(QLatin1Char('|'))));
+            if(classic) QCOMPARE(t.indexOf(QStringLiteral("Minha entrada")), t.indexOf(QStringLiteral("Copiar como caminho")) + 1);
+            else QVERIFY(t.indexOf(QStringLiteral("Minha entrada")) > t.indexOf(QStringLiteral("Copiar como caminho")));   // (the modern list has no id for Copy as path)
+        }
+        settings().setClassicContextMenu(true);
+        const QString closed = root_->filePath(QStringLiteral("fechada"));
+        QVERIFY(QFile::setPermissions(closed, QFile::ReadOwner | QFile::ExeOwner));
+        {
+            MainWindow w(path(closed));
+            w.resize(900, 600); w.show();
+            QStringList t;
+            rightClick(w, {QStringLiteral("a.txt")}, [&](QMenu* m) { t = texts(m); });
+            QFile::setPermissions(closed, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+            QVERIFY2(t.contains(QStringLiteral("Minha entrada")) && t.contains(QStringLiteral("Copiar")), qPrintable(t.join(QLatin1Char('|'))));
+            for(const char* gone : {"Recortar", "Excluir", "Renomear"}) QVERIFY2(!t.contains(QString::fromUtf8(gone)), qPrintable(QString::fromUtf8(gone) + S(": ") + t.join(QLatin1Char('|'))));
+        }
+    }
     void theModernMenuIsCustomisedToo() {
         settings().setClassicContextMenu(false);
         Entry e = custom(S("custom.m"), S("Comando moderno"), recorder_);

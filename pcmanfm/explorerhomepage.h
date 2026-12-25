@@ -144,13 +144,14 @@ public:
     QString tileToolTip(int i) const;
     QString rowToolTip(int i) const;
     HitKind hit(const QPoint& viewportPos, int* index = nullptr) const;
-    QMenu* buildContextMenu(const QString& key);   // caller owns it; empty key = none
+    QMenu* buildContextMenu(const QString& key);   // caller owns it; empty key = the background; the look the user chose
+    QMenu* buildContextMenu(const QString& key, bool classic, bool extended);   // extended = Shift + right click
     void activateKey(const QString& key, OpenTarget target = OpenTarget::Here);
     void setMenuExecutor(std::function<void(QMenu*, const QPoint&)> exec) { menuExec_ = std::move(exec); }
     QSize sizeHint() const override { return QSize(900, 480); }
 
     // hooks the host wires
-    std::function<void(const QString& uri)> showProperties;
+    std::function<void(const QStringList& uris)> showProperties;
 
     // Wave 26: the widths of the two resizable columns of the Recent list, logical px: 0 = Name (from the header's text to where the date
     // column starts), 1 = Date accessed (to where Activity starts); dragged by their (invisible, like the Windows ones) dividers, double click
@@ -204,6 +205,8 @@ private:
     void ensureVisible(const QString& key);
     QRect rectOfKey(const QString& key) const;
     void showMenuFor(const QString& key, const QPoint& globalPos);
+    void showMenuFor(const QString& key, const QPoint& globalPos, bool classic, bool extended);
+    QMenu* buildBackgroundMenu(bool classic, bool extended);
     void notifyStatus();
     QString uriOfKey(const QString& key) const;
     bool keyIsTile(const QString& key) const { return key.startsWith(QLatin1String("q:")); }
@@ -215,8 +218,6 @@ private:
     void paintPlate(QPainter& p, const QRect& plate, bool selected, bool hover, bool current, const Tokens& t, bool borderOnHover);
     QIcon iconForRow(const ExplorerHomeFile& f) const;
     QString matchText(const QString& s) const;
-    void copyPath(const QString& uri);
-    void copyItem(const QString& uri);
 
     QPointer<ExplorerHomeSource> source_;
     ExplorerHomeSnapshot snap_;

@@ -2231,3 +2231,20 @@ add('PCManFM::ExplorerQuickAccess', [
     ('Acesso rápido', 'Quick access'),
     ('Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.', 'The change to Quick access could not be saved. Check the permission of the file %1.'),
 ])
+# Context menus by place and kind of item
+add('QObject', [
+    ('Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?', "A shortcut can't be created here. Do you want the shortcut to be placed on the desktop instead?"),
+    ('Confiar neste executável', 'Trust this executable'),
+    ('Confiar nos executáveis selecionados', 'Trust selected executables'),
+    ('Remover dos &Favoritos', 'Remove from &Favorites'),
+    ('Adicionar aos &Favoritos', 'Add to &Favorites'),
+    ('Definir como fundo da área de trabalho', 'Set as desktop background'),
+    ('&Montar', '&Mount'),
+    ('&Instalar', '&Install'),
+])
+add('PCManFM::View', [('Abrir &local de pasta', 'Open folder &location')])
+add('PCManFM::ExplorerHomePage', [('Abrir no &Terminal', 'Open in &Terminal')])
+add('PCManFM::ExplorerFileActions', [
+    ('Não foi possível montar %1.', "Couldn't mount %1."),
+    ('Não foi possível criar a pasta %1.', "Couldn't create the folder %1."),
+])

@@ -3828,6 +3828,10 @@ Do you want to permanently delete it?</translation>
         <source>Atividade</source>
         <translation>Activity</translation>
     </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Open in &amp;Terminal</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerIconTheme</name>
@@ -8325,6 +8329,10 @@ They might be useful if those folders are created again.</translation>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Open file &amp;location</translation>
     </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Open folder &amp;location</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::WindowsIconDownloader</name>
@@ -9468,6 +9476,38 @@ In terminal: %1   Wait for the end: %2
     <message>
         <source>Compactar para…</source>
         <translation>Compress to…</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>A shortcut can't be created here. Do you want the shortcut to be placed on the desktop instead?</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Trust this executable</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Trust selected executables</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Remove from &amp;Favorites</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Add to &amp;Favorites</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Set as desktop background</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Mount</translation>
+    </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Install</translation>
     </message>
 </context>
 <context>
@@ -10942,6 +10982,17 @@ Do you want to replace it?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>The change to Quick access could not be saved. Check the permission of the file %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Couldn't mount %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Couldn't create the folder %1.</translation>
     </message>
 </context>
 </TS>

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #pragma once
+#include <QHash>
 #include <QIcon>
 #include <QKeySequence>
 #include <QPoint>
@@ -9,6 +10,7 @@
 #include <QStringList>
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/core/filepath.h>
+#include "explorermenurules.h"
 
 class QAction;
 class QMenu;
@@ -64,6 +66,12 @@ struct FileMenuParts {
     QAction* newWindow = nullptr;   // "Abrir em nova janela" (folders)
     QAction* terminal = nullptr;    // "Abrir no Terminal" (folders); hidden when no terminal command is configured
     QAction* openLocation = nullptr; // "Abrir local do arquivo" (one item of the box's search results, p12)
+    QAction* targetLocation = nullptr;   // the same for ONE symbolic link: the folder of what it points to
+    bool extended = false;          // the menu of Shift + right click
+    ExplorerMenuRules::Place place = ExplorerMenuRules::Place::Folder;
+    QAction* pin = nullptr;         // Home: its own pin / unpin (a known folder is unpinned another way); everywhere else the menu makes it
+    QAction* favorite = nullptr;    // Home: its own row (the list keeps its own addresses)
+    QAction* remove = nullptr;      // Home: "Remover da lista" / "Remover do Acesso rápido"
 };
 
 // Entries of the Windows menu with no real Linux function: NOT simulated, listed for the user to decide later.
@@ -76,25 +84,29 @@ inline constexpr OmittedEntry kWindowsOnlyOmitted[] = {
     {"Incluir na biblioteca ▸", "folder", "Windows libraries"},
     {"Fixar em Iniciar", "folder, file", "Start menu"},
     {"Perguntar ao Copilot", "file", "Copilot"},
-    {"Compartilhar", "file", "Windows sharing"},
+    {"Compartilhar", "file (classic menu)", "the same destinations as Enviar para (Send to), right below it"},
+    {"Fixar na barra de tarefas / Solucionar problemas de compatibilidade / Executar como administrador", "program", "Windows task bar, compatibility layer; would run any file as root"},
+    {"Instalar para todos os usuários", "font", "needs administrator rights (Instalar, for this user, is there)"},
+    {"Gravar imagem do disco", "disk image", "writes over a disk: left to the disk tool, under Abrir com (Open with)"},
+    {"Salvar pesquisa", "search results, background", "Windows saved searches (.search-ms)"},
+    {"Abrir em novo processo / Abrir janela do PowerShell aqui", "Shift + right click", "one process serves every window; Abrir no Terminal (Open in Terminal) is the equivalent"},
     {"Dispositivo Bluetooth / Destinatário de email", "Enviar para ▸", "no equivalent"},
     {"Personalizar esta pasta…", "background", "Windows folder properties"},
     {"Agrupar por ▸", "background", "the folder model does not group"},
     {"Editar (verbo edit)", "txt", "duplicates \"Editar no editor de texto\" (Edit in the text editor); no separate verb on Linux"},
     {"Imprimir", "txt, jpg", "no safe/portable print command (lpr depends on a print queue); not simulated"},
     {"Editar com Fotos / Editar com o Paint / Edite com o Clipchamp", "jpg, mp3", "Windows apps; the real apps are under Abrir com ▸ (Open with)"},
-    {"Definir como fundo da área de trabalho", "jpg", "there is no real, safe command: it depends on the environment (Cinnamon/GNOME gsettings, xfconf...) and would change the user's wallpaper; not wired"},
-    {"Girar para a direita / esquerda", "jpg", "would need to rewrite the file (ImageMagick/exiftran), a destructive operation; not wired"},
     {"Adicione à fila de reprodução / Toque com o Reprodutor Multimídia", "mp3", "Windows players; the real player is under Abrir com ▸ (Open with)"},
     {"Transmitir para Dispositivo ▸", "jpg, mp3", "Windows DLNA/Miracast"},
     {"Abrir em nova guia / nova janela / Fixar no Acesso rápido (arquivo compactado)", "zip", "Windows treats .zip as a folder; here it is a file (the real Open uses the archiver)"},
-    {"Adicionar aos Favoritos", "file", "no real persistence"},
 };
 
 struct FolderMenuParts {
     QAction* terminal = nullptr;                          // "Abrir no Terminal"
     std::function<void(QMenu*)> fillViewMenu;             // fills "Exibir ▸" with the real View modes (exclusive, ● on the current)
     std::function<void()> refresh;                        // "Atualizar"
+    bool extended = false;                                // the menu of Shift + right click
+    ExplorerMenuRules::Place place = ExplorerMenuRules::Place::Folder;
 };
 
 // What the Windows 11 (modern) list needs from the window: real operations on the current selection. An empty hook = the entry is omitted
@@ -126,7 +138,8 @@ Palette palette(bool dark);
 
 // Re-arranges an Fm::FileMenu in place (same QActions, same behaviour) into the Windows 10 order.
 // Idempotent. `terminalConfigured` hides "Abrir no Terminal" when there is no terminal command.
-void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured);
+// `hooks` gives the picture rows their operations (an empty hook = no row).
+void styleClassicFileMenu(Fm::FileMenu* menu, const FileMenuParts& parts, bool terminalConfigured, const ModernListHooks& hooks = ModernListHooks());
 // Same for the empty-area menu (no measured reference; same aesthetics).
 void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, bool terminalConfigured, const Fm::FilePath& folder = Fm::FilePath());
 
@@ -184,6 +197,12 @@ QMenu* buildSendToMenu(QMenu* parent, const Fm::FileInfoList& files);
 // deletes itself when it closes, the FileMenu that asked is already gone).
 bool hasSendToTargets();
 void popupSendToMenu(QWidget* owner, const Fm::FileInfoList& files, const QPoint& globalAnchor, bool upward);
+
+// Puts the given actions (by the names of explorermenurules.cpp) in `menu`, in the order and groups of the table, for a menu the application builds itself.
+void arrangeByRule(QMenu* menu, const QHash<QString, QAction*>& actions, ExplorerMenuRules::Place place, ExplorerMenuRules::Kind kind, bool classic, bool extended);
+
+// The clipboard holds something "Colar" can use.
+bool clipboardHasFiles();
 
 // Pure helpers (also used by the tests).
 QString windowsQuotedPaths(const QStringList& paths);        // "C:\a"\n"C:\b" analogue: "/a"\n"/b"

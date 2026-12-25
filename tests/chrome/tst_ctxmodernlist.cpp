@@ -773,6 +773,7 @@ private Q_SLOTS:
         QApplication::clipboard()->setMimeData([&] { auto* md = new QMimeData; md->setUrls({QUrl::fromLocalFile(dir_.path() + u"/relatorio.txt"_s)}); return md; }());
         ECM::FolderMenuParts fp; fp.terminal = new QAction(u"Abrir no &Terminal"_s, menu);
         const Fm::FilePath here = Fm::FilePath::fromLocalPath(dir_.path().toUtf8().constData());
+        fp.extended = classic;   // Select all and Show hidden files are rows of the Shift + right click menu
         if(classic) ECM::styleClassicFolderMenu(menu, fp, true, here);
         else { PCManFM::explorerStyleFolderMenu(menu, QPoint(20, 10)); ECM::styleModernFolderList(menu, fp, true, here, hooks()); ECM::customizeModernFolderMenu(menu, fp, here); }
         const QList<QAction*> rows = menu->actions();

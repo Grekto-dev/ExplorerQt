@@ -60,15 +60,12 @@ of the address bar of the home folder.
 | Tooltips | pinned tile `Fixo` (Pinned) / `Caminho: Armazenado localmente` (Path: Stored locally); ordinary `Caminho: Imagens` (Path: Pictures); row `Caminho: …`; buttons `Abrir o local do arquivo` (Open file location) / `Confira mais ações para esse arquivo` (See more actions for this file) | plain text (`Qt::convertFromPlainText`) | `tooltipsAreThePathAndThePinnedWord` |
 | Status bar | `29 itens` (29 items) (9 tiles + 20 rows in the VM); `1 item selecionado` (1 item selected) + file size | `explorerStatusTotalText/SelectionText` | `geometryIsTheMeasuredOne`, `clickSelectsAndDoubleClickOpens` |
 
-Menus (what the app can do; the rest of the Windows menu — Scan with Defender, Give access to, Restore previous versions, Include in library, Pin to Start,
-Send to, Open in Terminal, Create shortcut, Open with…, Edit/Print/Ask Copilot — **does not exist here and was omitted**):
+Menus: the file menu of the folders with the rows of Home (`Place::Home` in `explorermenurules.cpp`), in the look the user chose; Shift + right click opens the classic one.
+The rows, compared with the reference, are in `context-menu-matrix.md`. Cut, Delete and Rename are never there: a tile or a recent file is a reference.
 
-* pinned tile: **Abrir** (Open) (bold) · Abrir em nova guia · Abrir em nova janela · Desafixar do Acesso rápido (Unpin from Quick access) ‖ Copiar como caminho (Copy as path) ‖ Copiar (Copy) ‖ Propriedades (Properties)
-  (on known folders, "Desafixar" hides them on the page — `home.conf [Quick] UnpinnedKnown`; the side bar's fixed list does not change);
-* frequent tile: Abrir · new tab · new window · **Fixar no Acesso rápido** (Pin to Quick access) · **Remover do Acesso rápido** (Remove from Quick access) ‖ …;
-* Recent row: Abrir · **Adicionar aos Favoritos** (or Remover dos Favoritos) · **Remover da lista** (Remove from list) ‖ Copiar como caminho ‖ Copiar ‖ Abrir local do arquivo (Open file location) ‖ Propriedades;
-  Favorites: **Remover dos Favoritos** (Remove from Favorites) in place of Remover da lista; the ··· button opens the same menu;
-* background: Exibir (View) ▸ (Blocos (Tiles) ✓, Conteúdo (Content) grayed) · Classificar por (Sort by) ▸ (grayed) · Agrupar por (Group by) ▸ (grayed) · **Atualizar** (Refresh) ‖ Colar (Paste) (grayed).
+* on known folders, "Desafixar" (Unpin) hides them on the page — `home.conf [Quick] UnpinnedKnown`; the side bar's fixed list does not change;
+* Favorites: **Remover dos Favoritos** (Remove from Favorites), no Remover da lista (Remove from list); the ··· button opens the same menu;
+* background: in the classic look also **Atualizar** (Refresh) and Colar (Paste) (grayed); Classificar por (Sort by) and Agrupar por (Group by) are grayed.
 
 Keyboard: arrows move the selection (tile grid; ↓ from the last tile enters the list), Home/End/PgUp/PgDn, Shift extends, Ctrl moves without selecting, **Enter** opens,
 **Ctrl+Enter** opens in a new tab, **Delete** = Remove from list / from Favorites (the file is never touched), Ctrl+A, Menu/Shift+F10, Backspace and the mouse buttons go back/forward.

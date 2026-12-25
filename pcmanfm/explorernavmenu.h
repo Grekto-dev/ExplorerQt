@@ -2,9 +2,9 @@
 // Copyright (C) 2026 Grekto
 // Phase 8 item 5: context menu of the navigation pane, one table per node type, measured on Windows 11 (26300, pt-BR, 96 dpi,
 // dark+light, with and without Shift): .state/p8/ref/REPORT.md §3.3 (rows, order, separators, bold/grey/arrow) and §3.1 (geometry).
-// The Windows menu of this surface is an owner-drawn classic menu in every configuration, so the app always gives it the classic
-// look (ExplorerContextMenu::applyClassicStyle: 36 px + widest text + 76 px width, 24 px rows, 7 px separators), independent of the
-// "menus clássicos" option that only governs the file-list menus.
+// The classic look (ExplorerContextMenu::applyClassicStyle: 36 px + widest text + 76 px width, 24 px rows, 7 px separators) is the one of the
+// "menus clássicos" option, of Shift + right click and of "Mostrar mais opções". Without them the pane has the Windows 11 menu, like the file list
+// (measured in December 2026, docs/fidelity/context-menu-matrix.md): modernEntries().
 //
 // The module has no dependency on the tree: `windowsRows()` is the measured table as is, `entries()` is what this app shows
 // (rows it cannot perform are left out, and `omitted()` says which and why), `buildMenu()` makes the styled QMenu and reports the
@@ -95,6 +95,10 @@ QString windowsText(Cmd cmd, const Context& ctx);
 const char* omissionReason(Cmd cmd, const Context& ctx);
 // The table after the omissions: no leading/trailing/double separators.
 QList<Entry> entries(const Context& ctx);
+// The rows of the Windows 11 menu of the node (without the icon row and "Mostrar mais opções"), after the omissions.
+QList<Entry> modernEntries(const Context& ctx);
+// The commands of its icon row: Cut, Copy, Rename, Delete, only those that apply.
+QList<Cmd> modernIconRow(const Context& ctx);
 // Rows of the Windows table the app leaves out for this node, with the reason.
 QList<Omitted> omitted(const Context& ctx);
 // Plain text (no access key) of a Windows row, for tables and tests.
@@ -112,8 +116,10 @@ struct Hooks {
     std::function<void(Cmd)> run;                         // called when a row is triggered
     std::function<QMenu*(QMenu* parent)> sendTo;          // builds "Enviar para ▸"; null result drops the row
 };
-// Builds the classic-styled popup. The caller pops it up. `parent` owns it (WA_DeleteOnClose is the caller's choice).
+// Builds the popup in the look the user chose (Shift + right click: always the classic one). The caller pops it up. `parent` owns it
+// (WA_DeleteOnClose is the caller's choice).
 QMenu* buildMenu(const Context& ctx, const Hooks& hooks, QWidget* parent);
+QMenu* buildMenu(const Context& ctx, const Hooks& hooks, QWidget* parent, bool classic);
 
 }  // namespace ExplorerNavMenu
 }  // namespace PCManFM

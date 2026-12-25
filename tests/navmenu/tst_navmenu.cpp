@@ -12,6 +12,7 @@
 #include <QDir>
 #include <QFont>
 #include <QMenu>
+#include <QToolButton>
 #include <QSet>
 #include <QTemporaryDir>
 #include <QTest>
@@ -328,7 +329,7 @@ private Q_SLOTS:
         NM::Context ctx = fullFolder(K::PinnedFolder); ctx.pinned = true; ctx.hasChildren = false;
         NM::Hooks hooks; hooks.run = [](C) {};
         hooks.sendTo = [](QMenu* parent) { auto* sub = new QMenu(parent); sub->addAction(QStringLiteral("Documentos")); return sub; };
-        QMenu* m = NM::buildMenu(ctx, hooks, nullptr);
+        QMenu* m = NM::buildMenu(ctx, hooks, nullptr, true);
         QVERIFY(m->property("explorerNavMenu").toBool());
         m->popup(QPoint(40, 40)); QTest::qWait(30);
         QVERIFY(m->isVisible());
@@ -347,17 +348,71 @@ private Q_SLOTS:
         delete m;
         // a bin with something in it: Esvaziar Recycle Bin is live and keeps its icon; Expandir of a parent is the bold default
         NM::Context trash = ctxOf(K::Trash); trash.trashEmpty = false; trash.hasChildren = true;
-        m = NM::buildMenu(trash, hooks, nullptr);
+        m = NM::buildMenu(trash, hooks, nullptr, true);
         QVERIFY(m->actions().first()->font().bold() && m->actions().first()->isEnabled());
         QAction* empty = nullptr; for(QAction* a : m->actions()) if(NM::plain(a->text()) == QLatin1String("Esvaziar Lixeira")) empty = a;
         QVERIFY(empty && empty->isEnabled() && !empty->icon().isNull());
+        delete m;
+    }
+    // ---- the Windows 11 menu of the pane (measured 2026-12-25, tests/ctxmenu/windows-menus.json): rows, icon row, the bridge to the classic one
+    static QString modernOf(const NM::Context& c) {
+        QStringList rows;
+        for(const NM::Entry& e : NM::modernEntries(c)) rows << (e.isSeparator() ? QStringLiteral("|") : NM::plain(e.text) + (e.bold ? QStringLiteral("*") : QString()));
+        QStringList icons;
+        for(C cmd : NM::modernIconRow(c)) icons << NM::plain(NM::windowsText(cmd, c));
+        return QStringLiteral("[") + icons.join(QStringLiteral(",")) + QStringLiteral("] ") + rows.join(QStringLiteral(","));
+    }
+    void theModernMenuHasTheMeasuredRows() {
+        NM::Context tree = fullFolder(K::TreeFolder); tree.hasChildren = false;
+        QCOMPARE(modernOf(tree), QStringLiteral("[Recortar,Copiar,Renomear,Excluir] Abrir em nova guia,Abrir em nova janela,Fixar no Acesso rápido,Copiar como caminho,Novo,Propriedades,|,Abrir no Terminal"));
+        NM::Context pinned = fullFolder(K::PinnedFolder); pinned.pinned = true; pinned.hasChildren = false;
+        QCOMPARE(modernOf(pinned), QStringLiteral("[Copiar] Abrir em nova guia,Abrir em nova janela,Desafixar do Acesso rápido,Copiar como caminho,Novo,Propriedades,|,Abrir no Terminal"));
+        NM::Context disk = fullFolder(K::LocalDrive); disk.hasChildren = true; disk.volumeLabel = disk.canRename = disk.canFormat = true; disk.canEject = false; disk.pinned = false;
+        QCOMPARE(modernOf(disk), QStringLiteral("[Copiar,Renomear] Expandir,|,Abrir em nova guia,Abrir em nova janela,Formatar...,Fixar no Acesso rápido,Novo,Propriedades"));
+        NM::Context cd = fullFolder(K::OpticalDrive); cd.hasChildren = true; cd.canEject = true; cd.pinned = false;
+        QCOMPARE(modernOf(cd), QStringLiteral("[Copiar] Expandir,|,Abrir em nova guia,Abrir em nova janela,Ejetar,Fixar no Acesso rápido,Propriedades"));
+        NM::Context net = fullFolder(K::NetworkDrive); net.hasChildren = true; net.canDisconnect = true; net.pinned = false;
+        QCOMPARE(modernOf(net), QStringLiteral("[Copiar] Expandir,|,Abrir em nova guia,Abrir em nova janela,Desconectar-se,Fixar no Acesso rápido,Novo,Propriedades"));
+        NM::Context bin = ctxOf(K::Trash); bin.trashEmpty = false; bin.hasChildren = false;
+        QCOMPARE(modernOf(bin), QStringLiteral("[] Abrir em nova guia,Abrir em nova janela,Esvaziar Lixeira"));
+        NM::Context pc = ctxOf(K::Computer); pc.hasChildren = true; pc.expanded = true;
+        QCOMPARE(modernOf(pc), QStringLiteral("[] Recolher,|,Abrir em nova guia,Abrir em nova janela,Adicionar um local de rede"));
+    }
+    void theModernMenuReportsItsCommandsAndLeadsToTheClassicOne() {
+        NM::Context ctx = fullFolder(K::TreeFolder);
+        QList<C> got;
+        NM::Hooks hooks; hooks.run = [&](C c) { got << c; };
+        QWidget host;
+        QMenu* m = NM::buildMenu(ctx, hooks, &host);          // no Application, no Shift: the modern look
+        QVERIFY(m->objectName() != QLatin1String("explorerClassicMenu"));
+        for(QAction* a : m->actions()) if(!a->isSeparator() && !a->menu() && a->property("explorerNavCmd").isValid()) a->trigger();
+        QVERIFY(got.contains(C::NewTab) && got.contains(C::CopyPath) && got.contains(C::Properties) && !got.contains(C::Delete));
+        got.clear();
+        for(const char* id : {"menuCut", "menuCopy", "menuRename", "menuDelete"}) {
+            m->popup(QPoint(20, 20)); QCoreApplication::processEvents();   // the icon row joins the menu when it is shown; a click closes the menu
+            auto* b = m->findChild<QToolButton*>(QString::fromLatin1(id));
+            QVERIFY2(b, id);
+            b->click();
+        }
+        QCOMPARE(got, (QList<C>{C::Cut, C::Copy, C::Rename, C::Delete}));
+        QAction* more = m->findChild<QAction*>(QStringLiteral("explorerShowMoreOptions"));
+        QVERIFY(more && m->actions().last() == more);
+        more->trigger();
+        auto* classic = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+        QVERIFY(classic && classic != m);
+        QCOMPARE(classic->objectName(), QStringLiteral("explorerClassicMenu"));
+        classic->close();
+        delete m;
+        ctx.shift = true;                                      // Shift + right click: the classic one at once
+        m = NM::buildMenu(ctx, hooks, &host);
+        QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu"));
         delete m;
     }
     void triggeringARowReportsItsCommandAndTheNewMenuHasOneFolderEntry() {
         NM::Context ctx = fullFolder(K::TreeFolder);
         QList<C> got;
         NM::Hooks hooks; hooks.run = [&](C c) { got << c; };
-        QMenu* m = NM::buildMenu(ctx, hooks, nullptr);
+        QMenu* m = NM::buildMenu(ctx, hooks, nullptr, true);
         for(QAction* a : m->actions()) if(!a->isSeparator() && !a->menu()) a->trigger();
         QCOMPARE(got.first(), C::NewTab);       // Expandir is grey (no children) and a grey row does not trigger
         QVERIFY(got.contains(C::NewTab) && got.contains(C::Properties) && got.contains(C::Delete) && got.contains(C::Rename));
@@ -367,7 +422,7 @@ private Q_SLOTS:
         delete m;
         // no real Send to target: the row (and its separators) disappear
         hooks.sendTo = [](QMenu*) -> QMenu* { return nullptr; };
-        m = NM::buildMenu(ctx, hooks, nullptr);
+        m = NM::buildMenu(ctx, hooks, nullptr, true);
         QStringList t; for(QAction* a : m->actions()) t << (a->isSeparator() ? QStringLiteral("-") : NM::plain(a->text()));
         QVERIFY(!t.contains(QStringLiteral("Enviar para")));
         for(int i = 1; i < t.size(); ++i) QVERIFY(!(t[i] == QLatin1String("-") && t[i - 1] == QLatin1String("-")));
