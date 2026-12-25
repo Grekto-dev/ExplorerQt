@@ -128,7 +128,6 @@ private:
     bool between_[NumViewModes] = {};
     void syncThumbnailSize();
     std::optional<ExplorerZoom::ListState> zoomStep_;
-    ExplorerZoom::Wheel zoomWheel_;
     QTimer* zoomSettle_ = nullptr;   // single shot, armed by a step only
     bool leftGesture_ = false;
     ExplorerDnd::AutoScroller* autoScroll_ = nullptr;

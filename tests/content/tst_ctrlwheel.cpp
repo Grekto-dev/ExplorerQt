@@ -19,7 +19,9 @@
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/folderitemdelegate.h>
 #include <libfm-qt6/foldermodel.h>
+#include <libfm-qt6/sidepane.h>
 #include <QtTest>
+#include <QHeaderView>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -319,7 +321,7 @@ private Q_SLOTS:
         QVERIFY(box->hasFocus());
     }
 
-    void aNameBeingEditedIsNotTakenAway() {
+    void aNameBeingEditedIsSaved() {
         auto w = open(few(), "l");
         auto* list = listOf(*w);
         list->setCurrentIndex(named(*w, u"item 02.txt"_s));
@@ -327,10 +329,51 @@ private Q_SLOTS:
         QTest::qWait(50);
         QPointer<QTextEdit> editor = list->viewport()->findChild<QTextEdit*>();
         QVERIFY(editor);
+        editor->setPlainText(u"outro nome.txt"_s);
         wheel(list->viewport(), 120, Ctrl, QPoint(list->viewport()->width() - 5, list->viewport()->height() - 5));
+        QTRY_VERIFY(!editor);
+        QTRY_VERIFY(QFile::exists(few() + u"/outro nome.txt"_s));
+        QTRY_COMPARE(where(*w), u"l@102"_s);
+        QVERIFY(QFile::rename(few() + u"/outro nome.txt"_s, few() + u"/item 02.txt"_s));
+        QTRY_VERIFY(named(*w, u"item 02.txt"_s).isValid());
+    }
+
+    // everything of the list answers, nothing beside it does; the pointer decides
+    void thePlacesOfTheWindow() {
+        auto w = open(many(), "l");
+        const auto change = [&](QWidget* over, QPoint at = QPoint()) {
+            const QString before = where(*w);
+            wheel(over, -120, Ctrl, at);
+            QTest::qWait(20);
+            return where(*w) != before;
+        };
+        auto* bar = listOf(*w)->verticalScrollBar();
+        QVERIFY(bar->isVisible());
+        const int value = bar->value();
+        QVERIFY(change(bar));
+        QCOMPARE(bar->value(), value);
+        QVERIFY(change(viewOf(*w), QPoint(4, 200)));   // the margin
+        QVERIFY(change(listOf(*w)->viewport(), QPoint(listOf(*w)->viewport()->width() - 2, 5)));
+        w->findChild<QLineEdit*>(u"explorerSearch"_s)->setFocus();
+        QVERIFY(change(listOf(*w)->viewport()));
+        for(const char* name : {"explorerSearch", "explorerStatusDetails", "explorerView", "explorerTabs"}) {
+            auto* other = w->findChild<QWidget*>(QString::fromLatin1(name));
+            QVERIFY2(other && other->isVisible(), name);
+            QVERIFY2(!change(other), name);
+        }
+        QVERIFY(!change(w->findChild<Fm::SidePane*>()));
+        // a rubber band goes on scrolling
+        const QPoint at = listOf(*w)->viewport()->rect().center();
+        QWheelEvent band(at, listOf(*w)->viewport()->mapToGlobal(at), {}, QPoint(0, -120), Qt::LeftButton, Ctrl, Qt::NoScrollPhase, false);
+        const QString before = where(*w);
+        QCoreApplication::sendEvent(listOf(*w)->viewport(), &band);
+        QTest::qWait(20);
+        QCOMPARE(where(*w), before);
+        explorerApplyViewMode(w->currentPage(), "details");
         QTest::qWait(50);
-        QVERIFY(editor);
-        QCOMPARE(where(*w), u"l"_s);
+        auto* header = qobject_cast<QTreeView*>(listOf(*w))->header()->viewport();
+        wheel(header, 120);
+        QTRY_COMPARE(where(*w), u"list"_s);
     }
 
     // Windows: position' = (position + K) * row' / row - K, K = the viewport from the top of the first row down; whatever the pointer is on or is selected
@@ -560,11 +603,34 @@ private Q_SLOTS:
         QTest::keyClicks(box, u"item"_s);
         QTRY_VERIFY(w->currentPage()->searchActive() && w->currentPage()->searchSession()->finished());
         QTRY_COMPARE(listOf(*w)->model()->rowCount(), 12);
-        const QString before = where(*w);
+        store().flush();
+        QCOMPARE(where(*w), u"l"_s);
         roll(*w, 1);
-        QVERIFY(where(*w) != before);
+        QCOMPARE(where(*w), u"l@102"_s);
+        roll(*w, -60);
+        QCOMPARE(where(*w), u"details"_s);
+        roll(*w, 2);
+        QCOMPARE(where(*w), u"s"_s);
         QCOMPARE(listOf(*w)->model()->rowCount(), 12);
         QVERIFY(w->currentPage()->searchActive());
+        QVERIFY(!store().hasPendingWrite());   // the folder that is searched keeps its own view
+        box->clear();
+        QTRY_VERIFY(!w->currentPage()->searchActive());
+        QTRY_COMPARE(where(*w), u"l"_s);
+        QCOMPARE(viewOf(*w)->viewMode(), Fm::FolderView::ThumbnailMode);
+        QCOMPARE(viewOf(*w)->nominalIconSize(viewOf(*w)->viewMode()).width(), 96);
+        QCOMPARE(checkedRow(*w), u"l"_s);
+        QTRY_COMPARE(listOf(*w)->model()->rowCount(), 13);
+    }
+
+    void anEmptyFolderStaysAsItIs() {
+        QVERIFY(QDir().mkpath(fixture_.filePath(u"few/Pasta"_s)));
+        auto w = open(few(), "l");
+        w->currentPage()->chdir(fp(fixture_.filePath(u"few/Pasta"_s)));
+        QTest::qWait(200);
+        QCOMPARE(where(*w), u"details"_s);
+        roll(*w, 3);
+        QCOMPARE(where(*w), u"details"_s);
     }
 
     // the list of the Open / Save dialog

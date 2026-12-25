@@ -3,6 +3,7 @@
 #include "explorerzoom.h"
 
 #include <QAbstractItemView>
+#include <QHeaderView>
 #include <QList>
 #include <QListView>
 #include <QTreeView>
@@ -81,7 +82,7 @@ QImage pictureFor(const QImage& picture, int madeFor, int edge) {
     return madeFor == edge || target == has ? picture : picture.scaled(target, target, Qt::KeepAspectRatio, Qt::SmoothTransformation);
 }
 
-ListState::ListState(const QAbstractItemView* view) : focused_(view->hasFocus()), place_(placeOf(view)) {
+ListState::ListState(const QAbstractItemView* view) : focused_(view->window()->focusWidget() == view), place_(placeOf(view)) {
     if(const auto* selection = view->selectionModel()) {
         selection_ = selection->selection();
         current_ = selection->currentIndex();
@@ -118,7 +119,7 @@ void ListState::restore(QAbstractItemView* view, bool sameLayout) const {
         selection->select(rows, QItemSelectionModel::ClearAndSelect);
     }
     if(selection && current_.isValid() && selection->currentIndex() != current_) selection->setCurrentIndex(current_, QItemSelectionModel::NoUpdate);
-    if(focused_ && !view->hasFocus()) {   // another list
+    if(focused_ && view->window()->focusWidget() != view) {   // another list
         view->show();
         view->setFocus();
     }
@@ -133,7 +134,40 @@ void ListState::restore(QAbstractItemView* view, bool sameLayout) const {
 }
 
 bool wants(const QWheelEvent& event) {
-    return event.modifiers().testFlag(Qt::ControlModifier);
+    return event.modifiers().testFlag(Qt::ControlModifier) && event.buttons() == Qt::NoButton;
+}
+
+WheelArea::WheelArea(QAbstractItemView* list, std::function<void(int)> turn) : QObject(list), list_(list), turn_(std::move(turn)) {
+    setObjectName(QStringLiteral("explorerWheelArea"));
+}
+
+void WheelArea::watch(QAbstractItemView* list, const std::function<void(int)>& turn) {
+    QObject* area = nullptr;
+    for(QObject* child : list->children()) if(dynamic_cast<WheelArea*>(child)) area = child;
+    if(!area) area = new WheelArea(list, turn);
+    QList<QObject*> over{list->viewport(), list->verticalScrollBar(), list->horizontalScrollBar(), list->parentWidget()};
+    if(auto* tree = qobject_cast<QTreeView*>(list)) over << tree->header()->viewport();
+    for(QObject* widget : std::as_const(over)) if(widget) widget->installEventFilter(area);
+}
+
+bool WheelArea::eventFilter(QObject* watched, QEvent* event) {
+    if(event->type() != QEvent::Wheel) return QObject::eventFilter(watched, event);
+    auto* turned = static_cast<QWheelEvent*>(event);
+    if(!wants(*turned)) {
+        wheel_.reset();
+        return false;
+    }
+    turned->accept();   // the list does not scroll
+    const int steps = wheel_.feed(*turned);
+    const auto* delegate = qobject_cast<Fm::FolderItemDelegate*>(list_->itemDelegateForColumn(0));
+    if(steps != 0 && delegate && delegate->hasEditor()) {
+        const QPointer<QObject> alive(this);
+        const QPointer<const QObject> editing(delegate);
+        list_->setFocus();   // saves the name (a question about it may be asked here)
+        if(!alive || !editing || delegate->hasEditor()) return true;
+    }
+    if(steps != 0) turn_(steps);
+    return true;
 }
 
 }   // namespace ExplorerZoom

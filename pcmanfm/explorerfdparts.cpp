@@ -25,7 +25,6 @@
 #include <libfm-qt6/cachedfoldermodel.h>
 #include <libfm-qt6/core/filepath.h>
 #include <libfm-qt6/core/folder.h>
-#include <libfm-qt6/folderitemdelegate.h>
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/pathbar.h>
 #include <libfm-qt6/pathedit.h>
@@ -67,7 +66,6 @@
 #include <QShortcut>
 #include <QStyleOptionViewItem>
 #include <QTimer>
-#include <QWheelEvent>
 #include <algorithm>
 #include <unordered_map>
 #include <iterator>
@@ -345,7 +343,6 @@ public:
     std::unique_ptr<ExplorerFdThumbs> thumbs;
     QTimer thumbTimer;                      // coalesces the refresh of the wanted rows (armed by a paint, never idle)
     bool thumbsPaused = true;               // the folder is loading: nothing is asked for (the listing is never made slower)
-    PCManFM::ExplorerZoom::Wheel wheel;
     QTimer zoomSettle;                      // runs from a step of the wheel until it rests: no picture is asked for meanwhile
     std::unordered_map<const Fm::FileInfo*, int> thumbRows;   // the rows asked for at the last refresh (proxy row), to repaint one when its picture arrives
 };
@@ -520,6 +517,7 @@ void ExplorerFdView::dress() {
     }
     child->viewport()->installEventFilter(this);
     child->installEventFilter(this);
+    PCManFM::ExplorerZoom::WheelArea::watch(child, [this](int steps) { Q_EMIT zoomWheel(steps); });
     child->setMouseTracking(true);
     child->viewport()->setMouseTracking(true);
     child->setAttribute(Qt::WA_Hover, true);
@@ -639,14 +637,6 @@ bool ExplorerFdView::eventFilter(QObject* watched, QEvent* e) {
         case QEvent::Resize:
             fitColumns();
             break;
-        case QEvent::Wheel: {
-            auto* wheel = static_cast<QWheelEvent*>(e);
-            const auto* delegate = qobject_cast<Fm::FolderItemDelegate*>(child->itemDelegateForColumn(Fm::FolderModel::ColumnFileName));
-            if(!PCManFM::ExplorerZoom::wants(*wheel) || (delegate && delegate->hasEditor())) { d->wheel.reset(); break; }
-            if(const int steps = d->wheel.feed(*wheel)) Q_EMIT zoomWheel(steps);
-            wheel->accept();
-            return true;
-        }
         case QEvent::Leave: case QEvent::HoverLeave:
             if(d->hover != -1) { d->hover = -1; child->setProperty("fdHoverRow", 0); child->viewport()->update(); }
             break;

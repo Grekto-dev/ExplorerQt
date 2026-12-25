@@ -85,8 +85,24 @@ private:
     Place place_;
 };
 
-// Ctrl held: the event is a size change, not a scroll.
+// Ctrl held, and no button of the mouse (a rubber band goes on scrolling): the event is a size change, not a scroll.
 bool wants(const QWheelEvent& event);
+
+// Hears Ctrl + wheel over everything of a list of files: the items, the empty area and the margin, the scroll bars, the header of Details. The pointer
+// decides, not the focus. A name being edited is saved first, as a click beside it does; if it cannot be, nothing changes. Belongs to the list and goes
+// with it: `turn` must not change the mode at once (libfm deletes the list that is handling the event).
+class WheelArea final : public QObject {
+public:
+    // Call it again after installing other event filters on the list: the last one is asked first.
+    static void watch(QAbstractItemView* list, const std::function<void(int steps)>& turn);
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
+private:
+    WheelArea(QAbstractItemView* list, std::function<void(int)> turn);
+    QAbstractItemView* list_;
+    std::function<void(int)> turn_;
+    Wheel wheel_;
+};
 
 }   // namespace ExplorerZoom
 }   // namespace PCManFM

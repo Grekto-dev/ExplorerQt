@@ -1354,6 +1354,7 @@ bool TabPage::setExplorerViewMode(const char* id) {
     if(!explorerViewModeFor(spec->libfmMode)) {
         clearExplorerViewMode();
     }
+    viewBeforeSearch_.reset();   // a choice of the menu is the folder's, also when it is made in the results
     explorerViewChoice_ = ExplorerViewChoice{currentPath, spec};
     setViewMode(spec->libfmMode);
     rememberViewMode(viewKey(currentPath), id);
@@ -1383,12 +1384,14 @@ bool TabPage::zoomBy(int steps) {
         return true;
     }
     const auto currentPath = path();
-    if(!currentPath) return false;
+    if(!currentPath || !proxyModel_ || proxyModel_->rowCount() == 0) return false;   // (Windows: nothing in an empty folder)
     const ExplorerZoom::Stop from{nearestExplorerViewModeId(), folderView_->nominalIconSize(folderView_->viewMode()).width()};
     const auto to = ExplorerZoom::walk(from, steps, [](const QByteArray& mode) { return explorerViewModeSpec(mode.constData())->available; });
     if(!to) return false;
     const auto* spec = explorerViewModeSpec(to->mode.constData());
     const int iconPx = to->px == spec->libfmIconPx ? 0 : to->px;
+    const bool results = searchActive();
+    if(results && !viewBeforeSearch_) viewBeforeSearch_ = ViewBeforeSearch{explorerViewChoice_, folderView_->viewMode()};
     folderView_->beginZoomStep();
     const ExplorerViewChoice choice{currentPath, spec, false, iconPx};
     if(!explorerViewModeFor(choice.libfmMode())) clearExplorerViewMode();
@@ -1396,7 +1399,8 @@ bool TabPage::zoomBy(int steps) {
     setViewMode(choice.libfmMode());
     if(auto* window = qobject_cast<MainWindow*>(this->window())) window->viewModeChanged(this);   // as after a choice in the View menu
     folderView_->endZoomStep(ExplorerZoom::layoutOf(from) == ExplorerZoom::layoutOf(*to));
-    if(remember) ExplorerFolderViews::instance()->rememberZoom(viewKey(currentPath), spec->id, iconPx);
+    if(results) search_->attachEmptyLabel(folderView_->childView()->viewport());   // (a step into or out of Details makes another list)
+    if(remember && !results) ExplorerFolderViews::instance()->rememberZoom(viewKey(currentPath), spec->id, iconPx);   // the size of the results is not the folder's
     return true;
 }
 
@@ -1613,6 +1617,7 @@ void TabPage::recordDetailsColumns() {
 
 void TabPage::setLegacyViewMode(Fm::FolderView::ViewMode mode, bool remember) {
     // Legacy commands opt out even when reselecting the same libfm mode.
+    viewBeforeSearch_.reset();
     clearExplorerViewMode();
     setViewMode(mode);
     if(remember && !computerActive_ && path()) {   // the status bar buttons / legacy actions are choices too (the nearest Explorer id)
@@ -2104,6 +2109,13 @@ void TabPage::onSearchActiveChanged(bool active) {
         applyingColumns_ = true;
         folderView_->setHiddenColumns(hiddenLogical_);
         applyingColumns_ = false;
+        if(viewBeforeSearch_) {
+            const ViewBeforeSearch before = *std::exchange(viewBeforeSearch_, std::nullopt);
+            clearExplorerViewMode();
+            explorerViewChoice_ = before.choice;
+            setViewMode(before.mode);
+            if(auto* window = qobject_cast<MainWindow*>(this->window())) window->viewModeChanged(this);
+        }
         applyDetailsColumns();
         if(defaultPending_) applyFolderViewDefault();   // the default changed during the search
     }

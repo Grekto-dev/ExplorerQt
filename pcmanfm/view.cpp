@@ -55,7 +55,6 @@
 #include <QMouseEvent>
 #include <QTreeView>
 #include <QListView>
-#include <QWheelEvent>
 #include <QPaintEvent>
 #include "explorercontent.h"
 #include "explorerdragdrop.h"
@@ -66,8 +65,6 @@
 #include <QMimeData>
 #include <QTimer>
 #include <libfm-qt6/fileoperation.h>
-#include <libfm-qt6/folderitemdelegate.h>
-#include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/proxyfoldermodel.h>
 #include <functional>
 #include <cstdlib>
@@ -127,6 +124,7 @@ void View::applyRubberBandStyle() {
     }
     child->viewport()->installEventFilter(this);
     child->installEventFilter(this);
+    ExplorerZoom::WheelArea::watch(child, [this](int steps) { Q_EMIT zoomWheel(steps); });
     // Phase 5 content: Explorer rows/header/scrollbars, local to this view (the QSS is ONE line for integration).
     explorerDark_ = ExplorerAnimation::darkMode();
     explorerApplyContentTheme(child, explorerDark_);
@@ -513,17 +511,6 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
             // p12: slow click to rename; fed with the event as the user made it (routePointer may re-send it at another point and eat it)
             if(!routing_) ExplorerRename::trackSlowClick(this, child, event);
             if(routePointer(child, event)) return true;
-            if(event->type() == QEvent::Wheel) {
-                auto* wheel = static_cast<QWheelEvent*>(event);
-                const auto* delegate = qobject_cast<Fm::FolderItemDelegate*>(child->itemDelegateForColumn(Fm::FolderModel::ColumnFileName));
-                if(ExplorerZoom::wants(*wheel) && !(delegate && delegate->hasEditor())) {   // (libfm keeps the list still while a name is edited)
-                    const int steps = zoomWheel_.feed(*wheel);
-                    if(steps != 0) Q_EMIT zoomWheel(steps);
-                    wheel->accept();
-                    return true;   // the list does not scroll
-                }
-                zoomWheel_.reset();
-            }
             switch(event->type()) {
             case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter:
                 syncHoverRow(child, false);

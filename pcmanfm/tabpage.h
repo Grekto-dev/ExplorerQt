@@ -473,6 +473,8 @@ private:
         Fm::FolderView::ViewMode libfmMode() const;
     };
     std::optional<ExplorerViewChoice> explorerViewChoice_;
+    struct ViewBeforeSearch { std::optional<ExplorerViewChoice> choice; Fm::FolderView::ViewMode mode; };
+    std::optional<ViewBeforeSearch> viewBeforeSearch_;   // p20: the wheel changed the results: the folder gets its own view back when the search ends
     std::optional<int> zoomSteps_;   // turns of the wheel waiting for the event loop
     int lastSortColumn_ = -1;   // sort of the folder as loaded / last remembered (Wave 22)
     int lastSortOrder_ = 0;
