@@ -55,7 +55,6 @@
 #include <QMouseEvent>
 #include <QTreeView>
 #include <QListView>
-#include <QScrollBar>
 #include <QWheelEvent>
 #include <QPaintEvent>
 #include "explorercontent.h"
@@ -343,77 +342,20 @@ void View::setIconSize(Fm::FolderView::ViewMode mode, QSize size, bool between) 
 }
 
 // ---- p20: Ctrl + wheel (docs/fidelity/ctrl-wheel-zoom.md) ------------------------------------------------------------------------------------
-// The size of the icons changes in the view that is there; libfm makes another one only between Details and the rest, and that one starts with nothing
-// selected and nothing current.
 void View::beginZoomStep() {
     zoomStep_.reset();
-    auto* child = childView();
-    if(!child || !model()) return;
-    ZoomStep step;
-    if(auto* selection = child->selectionModel()) {
-        step.selection = selection->selection();
-        step.current = selection->currentIndex();
-    }
-    step.place = zoomPlace();
-    step.focused = child->hasFocus();
-    zoomStep_ = step;
+    if(!childView() || !model()) return;
+    zoomStep_.emplace(childView());
     if(auto* proxy = dynamic_cast<ExplorerFolderProxy*>(model())) proxy->holdThumbnails();
     // libfm tells every row changed at each new thumbnail size; the new layout asks every row anyway
     model()->blockSignals(true);
 }
 
-// Where the list stands, for the rule of placeZoomStep(): the bar it scrolls with, the length of a row (icons) or of everything (small icons, whose columns
-// are as wide as their names) and the part of the viewport under the first row's top.
-View::ZoomPlace View::zoomPlace() const {
-    ZoomPlace p;
-    auto* list = qobject_cast<QListView*>(childView());
-    if(!list || !list->model() || list->model()->rowCount() == 0) return p;   // Details has one size: nothing to scale
-    const auto* delegate = qobject_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(Fm::FolderModel::ColumnFileName));
-    if(list->viewMode() == QListView::IconMode && delegate) {
-        p.bar = list->verticalScrollBar();
-        p.unit = delegate->itemSize().height();
-        p.reach = list->viewport()->height() - (list->visualRect(list->model()->index(0, 0)).top() + p.bar->value());
-    }
-    else {
-        p.bar = list->horizontalScrollBar();
-        p.unit = p.bar->maximum() + p.bar->pageStep();
-        p.reach = list->viewport()->width();
-    }
-    p.value = p.bar->value();
-    return p;
-}
-
-// Windows scales the scroll position with the height of the rows, around the BOTTOM edge of the list, whatever is under the pointer or selected
-// (measured); a list at its top stays there. A step to another mode starts at the top.
-void View::placeZoomStep(const ZoomPlace& before, bool sameLayout) {
-    auto* child = childView();
-    const ZoomPlace now = zoomPlace();
-    if(sameLayout && before.bar && before.bar == now.bar && before.value > 0 && before.unit > 0) now.bar->setValue(qRound((before.value + before.reach) * now.unit / before.unit - before.reach));
-    else {
-        child->verticalScrollBar()->setValue(0);
-        child->horizontalScrollBar()->setValue(0);
-    }
-}
-
 void View::endZoomStep(bool sameLayout) {
     if(!zoomStep_) return;
-    const ZoomStep step = *std::exchange(zoomStep_, std::nullopt);
+    const ExplorerZoom::ListState before = *std::exchange(zoomStep_, std::nullopt);
     model()->blockSignals(false);
-    auto* child = childView();
-    auto* selection = child ? child->selectionModel() : nullptr;
-    if(selection && selection->selection() != step.selection) {
-        // a list selects the name cells, the details view whole rows
-        const int last = qobject_cast<QTreeView*>(child) ? model()->columnCount() - 1 : 0;
-        QItemSelection rows;
-        for(const auto& range : step.selection) rows.select(model()->index(range.top(), 0), model()->index(range.bottom(), last));
-        selection->select(rows, QItemSelectionModel::ClearAndSelect);
-    }
-    if(selection && step.current.isValid() && selection->currentIndex() != step.current) selection->setCurrentIndex(step.current, QItemSelectionModel::NoUpdate);
-    if(child) {
-        if(step.focused && !child->hasFocus()) { child->show(); child->setFocus(); }   // (the new list of a step into or out of Details)
-        child->doItemsLayout();   // now: the place in the list is found in the new layout
-        placeZoomStep(step.place, sameLayout);
-    }
+    if(childView()) before.restore(childView(), sameLayout);
     if(!zoomSettle_) {
         zoomSettle_ = new QTimer(this);
         zoomSettle_->setSingleShot(true);

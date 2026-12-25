@@ -2,10 +2,14 @@
 // Copyright (C) 2026 Grekto
 #include "explorerzoom.h"
 
+#include <QAbstractItemView>
 #include <QList>
+#include <QListView>
+#include <QTreeView>
 #include <QWheelEvent>
 #include <cmath>
 #include <iterator>
+#include <libfm-qt6/folderitemdelegate.h>
 
 namespace PCManFM {
 namespace ExplorerZoom {
@@ -20,10 +24,8 @@ int positionOf(int px) {
 }
 
 QByteArray modeOfSize(int px) {
-    return px <= 32 ? "s" : px < 72 ? "m" : px < 176 ? "l" : "xl";
+    return px >= 256 ? "xl" : px >= 96 ? "l" : px >= 48 ? "m" : "s";
 }
-
-QByteArray layoutOf(const QByteArray& mode) { return mode == "m" || mode == "l" || mode == "xl" ? QByteArray("icons") : mode; }
 
 // the modes under the smallest icons, from the nearest one down
 static const QByteArray kBelow[] = {"list", "details", "tiles", "content"};
@@ -59,6 +61,8 @@ std::optional<Stop> walkNamed(const QByteArray& from, int steps) {
     return to == at ? std::nullopt : std::optional(Stop{way.at(to), 0});
 }
 
+QByteArray layoutOf(const Stop& stop) { return belowIndex(stop.mode) < 0 && stop.px >= kFirstIconsPx ? QByteArray("icons") : stop.mode; }
+
 int Wheel::feed(const QWheelEvent& event) {
     if(event.phase() == Qt::ScrollBegin || event.phase() == Qt::ScrollEnd || event.phase() == Qt::ScrollMomentum) rest_ = 0;
     const int delta = event.angleDelta().y();
@@ -69,6 +73,63 @@ int Wheel::feed(const QWheelEvent& event) {
     if(std::abs(rest_) < kNotch) return 0;
     rest_ = std::abs(delta) < kNotch ? rest_ % kNotch : 0;
     return delta > 0 ? 1 : -1;
+}
+
+QImage pictureFor(const QImage& picture, int madeFor, int edge) {
+    const int has = qMax(picture.width(), picture.height());
+    const int target = has < madeFor - 1 ? qMin(has, edge) : edge;
+    return madeFor == edge || target == has ? picture : picture.scaled(target, target, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+}
+
+ListState::ListState(const QAbstractItemView* view) : focused_(view->hasFocus()), place_(placeOf(view)) {
+    if(const auto* selection = view->selectionModel()) {
+        selection_ = selection->selection();
+        current_ = selection->currentIndex();
+    }
+}
+
+ListState::Place ListState::placeOf(const QAbstractItemView* view) {
+    Place p;
+    const auto* list = qobject_cast<const QListView*>(view);
+    if(!list || !list->model() || list->model()->rowCount() == 0) return p;   // Details has one size: nothing to scale
+    const auto* delegate = qobject_cast<const Fm::FolderItemDelegate*>(list->itemDelegateForColumn(0));
+    if(list->viewMode() == QListView::IconMode && delegate) {
+        p.bar = list->verticalScrollBar();
+        p.unit = delegate->itemSize().height();
+        p.reach = list->viewport()->height() - (list->visualRect(list->model()->index(0, 0)).top() + p.bar->value());
+    }
+    else {
+        p.bar = list->horizontalScrollBar();
+        p.unit = p.bar->maximum() + p.bar->pageStep();
+        p.reach = list->viewport()->width();
+    }
+    p.value = p.bar->value();
+    return p;
+}
+
+void ListState::restore(QAbstractItemView* view, bool sameLayout) const {
+    auto* selection = view->selectionModel();
+    if(selection && selection->selection() != selection_) {
+        // a list selects the name cells, the details view whole rows
+        const auto* model = view->model();
+        const int last = qobject_cast<const QTreeView*>(view) ? model->columnCount() - 1 : 0;
+        QItemSelection rows;
+        for(const auto& range : selection_) rows.select(model->index(range.top(), 0), model->index(range.bottom(), last));
+        selection->select(rows, QItemSelectionModel::ClearAndSelect);
+    }
+    if(selection && current_.isValid() && selection->currentIndex() != current_) selection->setCurrentIndex(current_, QItemSelectionModel::NoUpdate);
+    if(focused_ && !view->hasFocus()) {   // another list
+        view->show();
+        view->setFocus();
+    }
+    view->doItemsLayout();   // now: the bars get the ranges of the new size
+    const Place now = placeOf(view);
+    if(sameLayout && place_.bar && place_.bar == now.bar && place_.value > 0 && place_.unit > 0) {
+        now.bar->setValue(qRound((place_.value + place_.reach) * now.unit / place_.unit - place_.reach));
+        return;
+    }
+    view->verticalScrollBar()->setValue(0);
+    view->horizontalScrollBar()->setValue(0);
 }
 
 bool wants(const QWheelEvent& event) {

@@ -57,10 +57,14 @@ public:
     // The edge of the thumbnails in device pixels (the icon of the view mode x the device pixel ratio). A new edge forgets the cache and the requests;
     // 0 = nothing is asked for.
     void setEdge(int devicePixels);
+    // p20 (Ctrl + wheel): the same, but the pictures that are there stand in, at the new size, until their own arrive
+    void changeEdge(int devicePixels);
     int edge() const { return edge_; }
 
     // The picture of a row, or a null image (not read yet / not a picture / failed). Touches the entry (LRU). Starts nothing.
     QImage image(const Info& info) const;
+    // ... as it looks in a box of `edge` device pixels while the wheel turns (the pictures themselves are not read again at every notch)
+    QImage image(const Info& info, int edge) const;
 
     // The rows on and around the screen, the visible ones first; see the file comment. Rows beyond what the cache can hold are ignored.
     void setWanted(const std::vector<Info>& rows);
@@ -117,6 +121,8 @@ private:
     mutable std::list<Entry> lru_;   // most recently used first
     mutable std::unordered_map<const Fm::FileInfo*, std::list<Entry>::iterator> cache_;
     qint64 bytes_ = 0;
+    struct Kept { Info info; QImage image; int edge = 0; };
+    std::unordered_map<const Fm::FileInfo*, Kept> kept_;   // changeEdge(): at most what the cache held
     std::deque<Info> pending_;
     std::vector<Flight> inflight_;
     std::unordered_set<const Fm::FileInfo*> failedFiles_;   // files given up as stuck: never asked again until reset()

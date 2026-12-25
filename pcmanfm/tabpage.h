@@ -470,6 +470,7 @@ private:
         const ExplorerViewModeSpec* spec;
         bool fromDefault = false;   // the default of folders, not a choice made here: the icon sizes of Preferences apply to it
         int iconPx = 0;             // p20: a size between the named modes; 0 = the size of `spec`
+        Fm::FolderView::ViewMode libfmMode() const;
     };
     std::optional<ExplorerViewChoice> explorerViewChoice_;
     std::optional<int> zoomSteps_;   // turns of the wheel waiting for the event loop

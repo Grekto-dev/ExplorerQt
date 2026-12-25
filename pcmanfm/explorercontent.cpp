@@ -7,6 +7,7 @@
 #include "explorercontent.h"
 #include "explorerlibraries.h"
 #include "explorersearchmodel.h"
+#include "explorerzoom.h"
 #include "explorersafetext.h"
 #include "explorerdatetime.h"
 #include "explorertrashorigins.h"
@@ -567,7 +568,7 @@ void ExplorerFolderProxy::holdThumbnails() {
 
 void ExplorerFolderProxy::releaseThumbnails() { holding_ = false; }
 
-// The kept picture of an item at the size of now. A picture smaller than the box it was made for is as big as the file: it does not grow.
+// The kept picture of an item at the size of now.
 QImage ExplorerFolderProxy::keptThumbnail(const QModelIndex& index) const {
     const auto info = fileInfoFromIndex(index);
     const auto it = kept_.find(info.get());
@@ -575,9 +576,7 @@ QImage ExplorerFolderProxy::keptThumbnail(const QModelIndex& index) const {
     if(it == kept_.end() || box <= 0) return QImage();
     KeptThumbnail& k = it->second;
     if(k.scaledFor != box) {
-        const int edge = qMax(k.image.width(), k.image.height());
-        const int target = edge < k.size - 1 ? qMin(edge, box) : box;
-        k.scaled = target == edge ? k.image : k.image.scaled(target, target, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        k.scaled = ExplorerZoom::pictureFor(k.image, k.size, box);
         k.scaled.setDevicePixelRatio(qApp->devicePixelRatio());
         k.scaledFor = box;
     }

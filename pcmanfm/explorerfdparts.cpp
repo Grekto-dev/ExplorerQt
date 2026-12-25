@@ -18,11 +18,14 @@
 #include "explorersafetext.h"
 #include "explorerstyle_nav.h"
 #include "explorertokens.h"
+#include "explorerzoom.h"
 #include "settings.h"
+#include "view.h"
 
 #include <libfm-qt6/cachedfoldermodel.h>
 #include <libfm-qt6/core/filepath.h>
 #include <libfm-qt6/core/folder.h>
+#include <libfm-qt6/folderitemdelegate.h>
 #include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/pathbar.h>
 #include <libfm-qt6/pathedit.h>
@@ -64,6 +67,7 @@
 #include <QShortcut>
 #include <QStyleOptionViewItem>
 #include <QTimer>
+#include <QWheelEvent>
 #include <algorithm>
 #include <unordered_map>
 #include <iterator>
@@ -341,6 +345,8 @@ public:
     std::unique_ptr<ExplorerFdThumbs> thumbs;
     QTimer thumbTimer;                      // coalesces the refresh of the wanted rows (armed by a paint, never idle)
     bool thumbsPaused = true;               // the folder is loading: nothing is asked for (the listing is never made slower)
+    PCManFM::ExplorerZoom::Wheel wheel;
+    QTimer zoomSettle;                      // runs from a step of the wheel until it rests: no picture is asked for meanwhile
     std::unordered_map<const Fm::FileInfo*, int> thumbRows;   // the rows asked for at the last refresh (proxy row), to repaint one when its picture arrives
 };
 
@@ -355,6 +361,9 @@ ExplorerFdView::ExplorerFdView(QWidget* parent): Fm::FolderView(Fm::FolderView::
     d->thumbTimer.setSingleShot(true);
     d->thumbTimer.setInterval(30);
     connect(&d->thumbTimer, &QTimer::timeout, this, [this] { refreshThumbnails(); });
+    d->zoomSettle.setSingleShot(true);
+    d->zoomSettle.setInterval(PCManFM::View::kZoomSettleMs);
+    connect(&d->zoomSettle, &QTimer::timeout, this, [this] { syncThumbnailEdge(); });
     d->changedTimer.setSingleShot(true);
     d->changedTimer.setInterval(400);
     connect(&d->changedTimer, &QTimer::timeout, this, [this] { Q_EMIT userColumnsChanged(); });
@@ -390,6 +399,17 @@ void ExplorerFdView::setMode(Fm::FolderView::ViewMode mode) {
     dress();
 }
 
+void ExplorerFdView::zoomTo(Fm::FolderView::ViewMode mode, int px, bool sameLayout) {
+    const PCManFM::ExplorerZoom::ListState before(childView());
+    if(d->thumbs) d->zoomSettle.start();
+    {
+        const QSignalBlocker quiet(model());   // libfm tells every row changed at each thumbnail size; the new layout asks every row anyway
+        setIconSize(mode, QSize(px, px));
+        if(mode != viewMode()) setMode(mode);
+    }
+    before.restore(childView(), sameLayout);
+}
+
 void ExplorerFdView::useModel(Fm::ProxyFolderModel* model) {
     setModel(model);
     // W70: asked once, when the dialog is built; off = nothing below exists
@@ -397,7 +417,7 @@ void ExplorerFdView::useModel(Fm::ProxyFolderModel* model) {
         if(auto* proxy = dynamic_cast<FdProxy*>(model)) {
             d->thumbs = std::make_unique<ExplorerFdThumbs>();
             ExplorerFdThumbs* loader = d->thumbs.get();
-            proxy->thumbnail = [loader](const std::shared_ptr<const Fm::FileInfo>& info) { return loader->image(info); };
+            proxy->thumbnail = [this, loader](const std::shared_ptr<const Fm::FileInfo>& info) { return loader->image(info, qRound(iconSize(viewMode()).width() * qApp->devicePixelRatio())); };
             loader->onReady = [this](const std::shared_ptr<const Fm::FileInfo>& info) { onThumbnailReady(info); };
         }
     }
@@ -414,9 +434,9 @@ void ExplorerFdView::scheduleThumbnails() {
 }
 
 void ExplorerFdView::syncThumbnailEdge() {
-    if(!d->thumbs) return;
+    if(!d->thumbs || d->zoomSettle.isActive()) return;
     const int icon = iconSize(viewMode()).width();
-    d->thumbs->setEdge(qRound(icon * qApp->devicePixelRatio()));
+    d->thumbs->changeEdge(qRound(icon * qApp->devicePixelRatio()));
     d->thumbRows.clear();
     scheduleThumbnails();
 }
@@ -446,7 +466,7 @@ void ExplorerFdView::onThumbnailReady(const std::shared_ptr<const Fm::FileInfo>&
 }
 
 void ExplorerFdView::refreshThumbnails() {
-    if(!d->thumbs || d->thumbsPaused) return;
+    if(!d->thumbs || d->thumbsPaused || d->zoomSettle.isActive()) return;
     QAbstractItemView* c = childView();
     Fm::ProxyFolderModel* proxy = model();
     if(!c || !proxy || d->thumbs->edge() <= 0) return;
@@ -619,6 +639,14 @@ bool ExplorerFdView::eventFilter(QObject* watched, QEvent* e) {
         case QEvent::Resize:
             fitColumns();
             break;
+        case QEvent::Wheel: {
+            auto* wheel = static_cast<QWheelEvent*>(e);
+            const auto* delegate = qobject_cast<Fm::FolderItemDelegate*>(child->itemDelegateForColumn(Fm::FolderModel::ColumnFileName));
+            if(!PCManFM::ExplorerZoom::wants(*wheel) || (delegate && delegate->hasEditor())) { d->wheel.reset(); break; }
+            if(const int steps = d->wheel.feed(*wheel)) Q_EMIT zoomWheel(steps);
+            wheel->accept();
+            return true;
+        }
         case QEvent::Leave: case QEvent::HoverLeave:
             if(d->hover != -1) { d->hover = -1; child->setProperty("fdHoverRow", 0); child->viewport()->update(); }
             break;
@@ -691,6 +719,8 @@ public:
     int errorCode = 0;
     quint64 generation = 0;
     ViewMode mode = ViewMode::Details;
+    PCManFM::ExplorerZoom::Stop shown{"details", 16};   // the row of the view menu and the size of the icons
+    int zoomSteps = 0;                                    // turns of the wheel waiting for the event loop
     QString pendingEdit;                 // the "Nova pasta" waiting for its row
     int pendingTries = 0;
     QTimer pendingTimer;
@@ -997,11 +1027,11 @@ void ExplorerFdParts::Private::buildCommandBar() {
     viewMenu = new QMenu(viewButton);
     PCManFM::ExplorerAnimation::styleMenu(viewMenu);
     auto* group = new QActionGroup(viewMenu);
-    struct Mode { const char* text; ViewMode mode; Fm::FolderView::ViewMode libfm; int icon; };
+    struct Mode { const char* text; ViewMode mode; Fm::FolderView::ViewMode libfm; int icon; const char* id; };
     static const Mode modes[] = {
-        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones extra grandes"), ViewMode::Icons, Fm::FolderView::IconMode, 128}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones grandes"), ViewMode::Icons, Fm::FolderView::IconMode, 96},
-        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones médios"), ViewMode::Icons, Fm::FolderView::IconMode, 48}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones pequenos"), ViewMode::List, Fm::FolderView::CompactMode, 16},
-        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Lista"), ViewMode::List, Fm::FolderView::CompactMode, 16}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Detalhes"), ViewMode::Details, Fm::FolderView::DetailedListMode, 16}};
+        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones extra grandes"), ViewMode::Icons, Fm::FolderView::IconMode, 128, "xl"}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones grandes"), ViewMode::Icons, Fm::FolderView::IconMode, 96, "l"},
+        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones médios"), ViewMode::Icons, Fm::FolderView::IconMode, 48, "m"}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Ícones pequenos"), ViewMode::List, Fm::FolderView::CompactMode, 16, "s"},
+        {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Lista"), ViewMode::List, Fm::FolderView::CompactMode, 16, "list"}, {QT_TRANSLATE_NOOP("ExplorerFileDialog", "Detalhes"), ViewMode::Details, Fm::FolderView::DetailedListMode, 16, "details"}};
     for(const Mode& m : modes) {
         QAction* a = viewMenu->addAction(QCoreApplication::translate("ExplorerFileDialog", m.text));
         a->setCheckable(true);
@@ -1009,6 +1039,7 @@ void ExplorerFdParts::Private::buildCommandBar() {
         a->setChecked(m.mode == ViewMode::Details);
         QObject::connect(a, &QAction::triggered, q, [this, m] {
             mode = m.mode;
+            shown = {m.id, m.icon};
             viewButton->setIcon(viewGlyph(darkNow, mode == ViewMode::Icons ? 2 : 0));
             view->setIconSize(m.libfm, QSize(m.icon, m.icon));
             view->setMode(m.libfm);
@@ -1016,6 +1047,27 @@ void ExplorerFdParts::Private::buildCommandBar() {
             applyTabOrder();   // the new child view is a new widget at the end of the chain
         });
     }
+    // p20: Ctrl + wheel (docs/fidelity/ctrl-wheel-zoom.md), one turn of the event loop later: a step into or out of Details deletes the list under the wheel
+    QObject::connect(view, &ExplorerFdView::zoomWheel, q, [this](int steps) {
+        const bool queued = zoomSteps != 0;
+        zoomSteps += steps;
+        if(queued) return;
+        QTimer::singleShot(0, q, [this] {
+            const int turn = std::exchange(zoomSteps, 0);
+            const auto to = PCManFM::ExplorerZoom::walk(shown, turn, [](const QByteArray& id) { return id == "list" || id == "details"; });
+            if(!to) return;
+            const Mode* row = std::find_if(std::begin(modes), std::end(modes), [&](const Mode& m) { return to->mode == m.id; });
+            const QWidget* list = view->childView();
+            const auto before = std::exchange(shown, {to->mode, to->px > 0 ? to->px : row->icon});
+            const bool icons = PCManFM::ExplorerZoom::layoutOf(shown) == "icons";   // ("Small icons" too, from 33 px on)
+            const bool sameLayout = PCManFM::ExplorerZoom::layoutOf(before) == PCManFM::ExplorerZoom::layoutOf(shown);
+            mode = icons ? ViewMode::Icons : row->mode;
+            viewButton->setIcon(viewGlyph(darkNow, mode == ViewMode::Icons ? 2 : 0));
+            viewMenu->actions().at(int(row - std::begin(modes)))->setChecked(true);
+            view->zoomTo(icons ? Fm::FolderView::IconMode : row->libfm, shown.px, sameLayout);
+            if(view->childView() != list) { updateEmpty(); applyTabOrder(); }
+        });
+    });
     viewButton->setMenu(viewMenu);
     viewButton->setPopupMode(QToolButton::InstantPopup);
 

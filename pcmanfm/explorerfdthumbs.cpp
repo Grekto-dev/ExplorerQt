@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerfdthumbs.h"
+#include "explorerzoom.h"
 
 #include <libfm-qt6/core/thumbnailjob.h>
 
@@ -116,6 +117,15 @@ void ExplorerFdThumbs::setEdge(int devicePixels) {
     edge_ = devicePixels;
 }
 
+void ExplorerFdThumbs::changeEdge(int devicePixels) {
+    if(devicePixels == edge_) return;
+    auto kept = std::move(kept_);
+    for(const Entry& e : lru_) if(!e.image.isNull()) kept[e.info.get()] = Kept{e.info, e.image, edge_};
+    if(int(kept.size()) > kMaxEntries) kept.clear();
+    setEdge(devicePixels);
+    kept_ = std::move(kept);
+}
+
 void ExplorerFdThumbs::giveUp(const Flight& f) {
     int running = 0;
     if(f.state->compare_exchange_strong(running, 1)) { ++g_orphans; adjustPool(); }   // (a job that already ended has nothing to release)
@@ -132,6 +142,7 @@ void ExplorerFdThumbs::reset() {
     pending_.clear();
     cache_.clear();
     lru_.clear();
+    kept_.clear();
     bytes_ = 0;
 }
 
@@ -140,6 +151,18 @@ QImage ExplorerFdThumbs::image(const Info& info) const {
     if(it == cache_.end()) return QImage();
     lru_.splice(lru_.begin(), lru_, it->second);   // the rows being painted are the last to go
     return it->second->image;
+}
+
+QImage ExplorerFdThumbs::image(const Info& info, int edge) const {
+    QImage picture = image(info);
+    int madeFor = edge_;
+    if(picture.isNull()) {
+        const auto it = kept_.find(info.get());
+        if(it == kept_.end()) return picture;
+        picture = it->second.image;
+        madeFor = it->second.edge;
+    }
+    return PCManFM::ExplorerZoom::pictureFor(picture, madeFor, edge);
 }
 
 void ExplorerFdThumbs::setWanted(const std::vector<Info>& rows) {

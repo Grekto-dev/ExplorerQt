@@ -48,6 +48,8 @@ public:
     void setUserColumnWidths(const QList<int>& widths);
     // Switches the mode and re-dresses the (new) child view: style, theme, no drag, uniform rows, the measured columns.
     void setMode(Fm::FolderView::ViewMode mode);
+    // p20 (Ctrl + wheel): mode and size of one step; the selection, the current item and the focus stay, the pictures are read again when the wheel rests
+    void zoomTo(Fm::FolderView::ViewMode mode, int px, bool sameLayout);
     bool dark() const;
     int hoverRow() const;
     // W70 thumbnails: the dialog's own loader (explorerfdthumbs.h), null while the option is off. The owner pauses it while a folder is loading (nothing is
@@ -61,6 +63,7 @@ public:
 Q_SIGNALS:
     void userColumnsChanged();                              // the user changed a column width (debounced: once ~400 ms after the last change)
     void itemActivated(const QString& path, bool isDir);   // double click / Enter: the view itself opens nothing
+    void zoomWheel(int steps);                              // Ctrl + wheel over the list: > 0 = bigger
     void keyCommand(ExplorerFdView::Key key);               // Alt+Left / Alt+Right / Alt+Up|Backspace / F2 / Delete / F5 in the list
 
 protected:

@@ -1112,7 +1112,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         }
         if(chosen && chosen->available) {
             explorerViewChoice_ = ExplorerViewChoice{path(), chosen, fromDefault, fromDefault ? viewDefault.iconPx : remembered && !remembered->mode.isEmpty() ? remembered->iconPx : 0};
-            setViewMode(chosen->libfmMode);
+            setViewMode(explorerViewChoice_->libfmMode());
         }
         else {
             setViewMode(folderSettings_.viewMode());
@@ -1279,7 +1279,7 @@ void TabPage::updateFromSettings(Settings& settings) {
 }
 
 const ExplorerViewModeSpec* TabPage::explorerViewModeFor(Fm::FolderView::ViewMode mode) const {
-    if(explorerViewChoice_ && explorerViewChoice_->path == path() && explorerViewChoice_->spec->libfmMode == mode) {
+    if(explorerViewChoice_ && explorerViewChoice_->path == path() && explorerViewChoice_->libfmMode() == mode) {
         return explorerViewChoice_->spec;
     }
     return nullptr;
@@ -1294,6 +1294,11 @@ static const char* nearestModeId(Fm::FolderView::ViewMode mode) {
 const char* TabPage::nearestExplorerViewModeId() const {
     const char* id = explorerViewModeId();
     return id ? id : nearestModeId(folderView_->viewMode());
+}
+
+// "Small icons" from 33 px on have the name under the icon, like the bigger ones.
+Fm::FolderView::ViewMode TabPage::ExplorerViewChoice::libfmMode() const {
+    return iconPx >= ExplorerZoom::kFirstIconsPx && spec->libfmMode == Fm::FolderView::CompactMode ? Fm::FolderView::IconMode : spec->libfmMode;
 }
 
 const char* TabPage::explorerViewModeId() const {
@@ -1322,7 +1327,7 @@ void TabPage::applyViewIconSize(Fm::FolderView::ViewMode mode, const Settings& s
 
 void TabPage::clearExplorerViewMode() {
     if(explorerViewChoice_) {
-        const auto mode = explorerViewChoice_->spec->libfmMode;
+        const auto mode = explorerViewChoice_->libfmMode();
         explorerViewChoice_.reset();
         // libfm keeps a size per mode even when that mode is no longer visible.
         applyViewIconSize(mode, static_cast<Application*>(qApp)->settings());
@@ -1385,11 +1390,12 @@ bool TabPage::zoomBy(int steps) {
     const auto* spec = explorerViewModeSpec(to->mode.constData());
     const int iconPx = to->px == spec->libfmIconPx ? 0 : to->px;
     folderView_->beginZoomStep();
-    if(!explorerViewModeFor(spec->libfmMode)) clearExplorerViewMode();
-    explorerViewChoice_ = ExplorerViewChoice{currentPath, spec, false, iconPx};
-    setViewMode(spec->libfmMode);
+    const ExplorerViewChoice choice{currentPath, spec, false, iconPx};
+    if(!explorerViewModeFor(choice.libfmMode())) clearExplorerViewMode();
+    explorerViewChoice_ = choice;
+    setViewMode(choice.libfmMode());
     if(auto* window = qobject_cast<MainWindow*>(this->window())) window->viewModeChanged(this);   // as after a choice in the View menu
-    folderView_->endZoomStep(ExplorerZoom::layoutOf(from.mode) == ExplorerZoom::layoutOf(to->mode));
+    folderView_->endZoomStep(ExplorerZoom::layoutOf(from) == ExplorerZoom::layoutOf(*to));
     if(remember) ExplorerFolderViews::instance()->rememberZoom(viewKey(currentPath), spec->id, iconPx);
     return true;
 }
@@ -1438,7 +1444,7 @@ void TabPage::applyFolderViewDefault() {
     if(!(own && !own->mode.isEmpty()) && !shown) {
         clearExplorerViewMode();
         explorerViewChoice_ = ExplorerViewChoice{path(), spec, true, def.iconPx};
-        setViewMode(spec->libfmMode);
+        setViewMode(explorerViewChoice_->libfmMode());
     }
     if(auto* window = qobject_cast<MainWindow*>(this->window())) {
         window->viewModeChanged(this);   // the layout of a new tree, the tab icon, the checked rows of the menu

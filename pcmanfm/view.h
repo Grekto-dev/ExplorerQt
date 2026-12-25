@@ -25,13 +25,11 @@
 #include <libfm-qt6/core/filepath.h>
 #include "explorercontextmenu.h"
 #include "explorerzoom.h"
-#include <QItemSelection>
 #include <QUrl>
 #include <optional>
 #include <QPointer>
 
 class QLabel;
-class QScrollBar;
 class QTimer;
 
 
@@ -129,20 +127,7 @@ private:
     QSize nominalIcon_[NumViewModes];
     bool between_[NumViewModes] = {};
     void syncThumbnailSize();
-    struct ZoomPlace {
-        QPointer<QScrollBar> bar;
-        int value = 0, reach = 0;
-        double unit = 0;
-    };
-    ZoomPlace zoomPlace() const;
-    void placeZoomStep(const ZoomPlace& before, bool sameLayout);
-    struct ZoomStep {
-        QItemSelection selection;
-        QModelIndex current;
-        ZoomPlace place;
-        bool focused = false;
-    };
-    std::optional<ZoomStep> zoomStep_;
+    std::optional<ExplorerZoom::ListState> zoomStep_;
     ExplorerZoom::Wheel zoomWheel_;
     QTimer* zoomSettle_ = nullptr;   // single shot, armed by a step only
     bool leftGesture_ = false;

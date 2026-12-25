@@ -7,9 +7,14 @@
 
 #include <QByteArray>
 #include <QElapsedTimer>
+#include <QImage>
+#include <QItemSelection>
+#include <QPointer>
+#include <QScrollBar>
 #include <functional>
 #include <optional>
 
+class QAbstractItemView;
 class QWheelEvent;
 
 namespace PCManFM {
@@ -28,11 +33,13 @@ inline constexpr int kPositions = 78, kNotchPositions = 2;
 int sizeAt(int position);
 int positionOf(int px);   // the last position that is not bigger than px
 
-// The row of the View menu a size belongs to: up to 32 px "s" (the name beside the icon), from 33 px on the name is under it.
+// The row of the View menu that is marked for a size: the biggest named size that is not bigger (44 px is "Small icons", 239 px "Large icons").
 QByteArray modeOfSize(int px);
 
-// The sizes from 33 px on are one layout, whatever row of the menu they belong to; every other mode is its own.
-QByteArray layoutOf(const QByteArray& mode);
+// How a stop is laid out. The name is under the icon from 33 px on, whatever row of the menu is marked, and beside it up to 32 px; every other mode is a
+// layout of its own.
+inline constexpr int kFirstIconsPx = 33;
+QByteArray layoutOf(const Stop& stop);
 
 // Where `steps` notches (> 0: away from the user, bigger) lead from `from`. Below 16 px come List, Details, Tiles and Content; a mode `has` answers false for
 // is passed over. Nothing at the ends of the way.
@@ -52,6 +59,30 @@ public:
 private:
     int rest_ = 0;
     QElapsedTimer last_;
+};
+
+// A thumbnail made for a box of `madeFor` device pixels, for one of `edge`. A picture smaller than its box is as big as the file: it does not grow.
+QImage pictureFor(const QImage& picture, int madeFor, int edge);
+
+// What a step leaves as it is in a list of files: the selection, the current item and the focus. (The size changes in the list that is there; libfm makes
+// another one only between Details and the rest, and that one starts with nothing selected and nothing current.) The list is then placed as Windows does:
+// it scales the scroll position with the height of the rows, around the BOTTOM edge of the list, whatever is under the pointer or selected; a list at its
+// top stays there, and another layout starts at the top.
+class ListState {
+public:
+    explicit ListState(const QAbstractItemView* view);
+    void restore(QAbstractItemView* view, bool sameLayout) const;   // lays the list out
+private:
+    struct Place {
+        QPointer<QScrollBar> bar;
+        int value = 0, reach = 0;   // where it stands; the part of the viewport under the top of the first row
+        double unit = 0;            // the length of a row (icons) or of everything (small icons: the columns are as wide as their names)
+    };
+    static Place placeOf(const QAbstractItemView* view);
+    QItemSelection selection_;
+    QModelIndex current_;
+    bool focused_ = false;
+    Place place_;
 };
 
 // Ctrl held: the event is a size change, not a scroll.

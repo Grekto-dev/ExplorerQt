@@ -1917,6 +1917,12 @@ void MainWindow::updateViewMenuForCurrentPage() {
 
         Q_ASSERT(modeAction != nullptr);
         modeAction->setChecked(true);
+        if(tabPage->explorerViewIconPx() > 0) {   // a size of the wheel is none of the buttons of the status bar (Windows: both are released)
+            auto* group = modeAction->actionGroup();
+            group->setExclusive(false);
+            modeAction->setChecked(false);
+            group->setExclusive(true);
+        }
         if(const char* selected = tabPage->explorerViewModeId()) {
             explorerMode = selected;
         }

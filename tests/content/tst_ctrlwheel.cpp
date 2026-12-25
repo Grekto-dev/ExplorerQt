@@ -9,6 +9,9 @@
 #include "view.h"
 #include "explorercomputerpage.h"
 #include "explorercontent.h"
+#include "explorerfdcore.h"
+#include "explorerfdparts.h"
+#include "explorerfdthumbs.h"
 #include "explorerfolderviews.h"
 #include "explorersearchmodel.h"
 #include "explorerzoom.h"
@@ -27,6 +30,7 @@
 #include <QMenu>
 #include <QLineEdit>
 #include <QTabBar>
+#include <QToolButton>
 #include <QTreeView>
 #include <time.h>
 
@@ -120,7 +124,7 @@ private Q_SLOTS:
     static QString asMeasured(const ExplorerZoom::Stop& s) {   // "icons 96", as the fixture says it (icons: the name below, small: beside)
         const auto below = QList<QByteArray>{"list", "details", "tiles", "content"};
         if(below.contains(s.mode)) return QString::fromLatin1(s.mode);
-        return (s.mode == "s" ? u"small "_s : u"icons "_s) + QString::number(s.px);
+        return (ExplorerZoom::layoutOf(s) == "icons" ? u"icons "_s : u"small "_s) + QString::number(s.px);
     }
     static QString said(const QJsonValue& v) {
         const QString kind = v.toArray().at(0).toString();
@@ -190,6 +194,10 @@ private Q_SLOTS:
             const int px = viewOf(*w)->nominalIconSize(viewOf(*w)->viewMode()).width();
             const QByteArray id = w->currentPage()->explorerViewModeId();
             QCOMPARE(asMeasured({id, px}), want);
+            // the marked row: the biggest named size that is not bigger; the buttons of the status bar only for their own
+            QCOMPARE(checkedRow(*w), want == u"list" || want == u"details" ? want : px >= 256 ? u"xl"_s : px >= 96 ? u"l"_s : px >= 48 ? u"m"_s : u"s"_s);
+            QCOMPARE(w->findChild<QToolButton*>(u"explorerStatusLargeIcons"_s)->isChecked(), false);
+            QCOMPARE(w->findChild<QToolButton*>(u"explorerStatusDetails"_s)->isChecked(), want == u"details");
             QCOMPARE(viewOf(*w)->betweenModes(viewOf(*w)->viewMode()) ? View::iconEdgeBetween(px) : View::iconEdgeFor(viewOf(*w)->viewMode(), px), listOf(*w)->iconSize().width());
             auto* lv = qobject_cast<QListView*>(listOf(*w));
             QCOMPARE(lv != nullptr, want != u"details"_s);
@@ -342,7 +350,7 @@ private Q_SLOTS:
                     QVERIFY(row() != old);
                     QCOMPARE(bar->value(), qRound((from + k) * double(row()) / old - k));
                     roll(*w, -notch, at);
-                    QCOMPARE(where(*w), before == u"l"_s ? u"l@95"_s : before);   // (96 is not on the way back)
+                    QCOMPARE(where(*w), before == u"l"_s ? u"m@95"_s : before);   // (96 is not on the way back)
                 }
             }
             roll(*w, notch);
@@ -360,10 +368,10 @@ private Q_SLOTS:
     void anotherModeStartsAtTheTop() {
         auto w = open(many(), "m");
         roll(*w, -5);
-        QCOMPARE(where(*w), u"m@33"_s);
+        QCOMPARE(where(*w), u"s@33"_s);
         const auto bars = [&] { return listOf(*w)->verticalScrollBar()->value() + listOf(*w)->horizontalScrollBar()->value(); };
         const auto away = [&] { auto* l = listOf(*w); (l->verticalScrollBar()->maximum() > 0 ? l->verticalScrollBar() : l->horizontalScrollBar())->setValue(700); QVERIFY(bars() > 0); };
-        for(const auto& step : QList<QPair<int, QString>>{{-1, u"s@31"_s}, {1, u"m@33"_s}}) { away(); roll(*w, step.first); QCOMPARE(where(*w), step.second); QCOMPARE(bars(), 0); }
+        for(const auto& step : QList<QPair<int, QString>>{{-1, u"s@31"_s}, {1, u"s@33"_s}}) { away(); roll(*w, step.first); QCOMPARE(where(*w), step.second); QCOMPARE(bars(), 0); }
         explorerApplyViewMode(w->currentPage(), "s");
         QTest::qWait(50);
         for(const auto& step : QList<QPair<int, QString>>{{-1, u"list"_s}, {-1, u"details"_s}, {1, u"list"_s}, {1, u"s"_s}}) { away(); roll(*w, step.first); QCOMPARE(where(*w), step.second); QCOMPARE(bars(), 0); }
@@ -407,6 +415,34 @@ private Q_SLOTS:
         w = open(few());
         QCOMPARE(where(*w), u"l@110"_s);
         QCOMPARE(listOf(*w)->iconSize().width(), View::iconEdgeBetween(110));
+    }
+
+    // 44 px: marked as "Small icons", laid out like the bigger ones; the same after closing, and after "Apply to Folders"
+    void smallIconsWithTheNameBelowComeBack() {
+        auto w = open(few(), "m");
+        roll(*w, -1);
+        const auto check = [&] {
+            QCOMPARE(where(*w), u"s@44"_s);
+            QCOMPARE(viewOf(*w)->viewMode(), Fm::FolderView::IconMode);
+            QCOMPARE(listOf(*w)->iconSize().width(), 44);
+            QCOMPARE(checkedRow(*w), u"s"_s);
+        };
+        check();
+        w->currentPage()->updateFromSettings(st());
+        check();
+        w.reset();
+        store().flush();
+        store().reload();
+        w = open(few());
+        check();
+        w->findChild<QToolButton*>(u"explorerStatusLargeIcons"_s)->click();   // the button: its own size again
+        QCOMPARE(viewOf(*w)->nominalIconSize(viewOf(*w)->viewMode()).width(), 48);
+        QVERIFY(w->findChild<QToolButton*>(u"explorerStatusLargeIcons"_s)->isChecked());
+        QCOMPARE(store().lookup(few())->iconPx, 0);
+        st().setFolderViewDefault({"s", Fm::FolderModel::ColumnFileName, Qt::AscendingOrder, 44});
+        store().clear();
+        w->applyExplorerFolderDefaults(st(), false, true);
+        check();
     }
 
     void withoutRememberingNothingIsWritten() {
@@ -529,6 +565,80 @@ private Q_SLOTS:
         QVERIFY(where(*w) != before);
         QCOMPARE(listOf(*w)->model()->rowCount(), 12);
         QVERIFY(w->currentPage()->searchActive());
+    }
+
+    // the list of the Open / Save dialog
+    static QString markedIn(const ExplorerFdParts& p) { for(int i = 0; i < 6; ++i) if(p.viewMenu()->actions().at(i)->isChecked()) return QStringList{u"xl"_s, u"l"_s, u"m"_s, u"s"_s, u"list"_s, u"details"_s}.at(i); return {}; }
+    void theOpenDialogWalksTheSameWay() {
+        ExplorerFdParts parts;
+        parts.resize(704, 400);
+        parts.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&parts));
+        parts.activateWindow();
+        parts.setDirectory(few());
+        QTRY_COMPARE(parts.view()->childView()->model() ? parts.view()->childView()->model()->rowCount() : 0, 13);
+        const auto list = [&] { return parts.view()->childView(); };
+        const auto turn = [&](int n) { for(int i = 0; i < qAbs(n); ++i) { wheel(list()->viewport(), n > 0 ? 120 : -120); QCoreApplication::processEvents(); } };
+        list()->setFocus();
+        list()->setCurrentIndex(list()->model()->index(5, 0));
+        const QString name = list()->currentIndex().data().toString();
+        turn(-1);
+        QCOMPARE(markedIn(parts), u"details"_s);
+        const QList<QPair<QString, int>> way{{u"list"_s, 16}, {u"s"_s, 16}, {u"s"_s, 18}, {u"s"_s, 20}, {u"s"_s, 22}, {u"s"_s, 23}};
+        for(const auto& stop : way) {
+            turn(1);
+            QCOMPARE(markedIn(parts), stop.first);
+            QCOMPARE(list()->iconSize().width(), stop.second);
+            QCOMPARE(list()->currentIndex().data().toString(), name);
+            QCOMPARE(list()->selectionModel()->selectedIndexes().size(), 1);
+            QCOMPARE(QApplication::focusWidget(), list());
+        }
+        turn(60);
+        QCOMPARE(list()->iconSize().width(), 256);
+        QCOMPARE(markedIn(parts), u"xl"_s);
+        turn(-1);
+        QCOMPARE(list()->iconSize().width(), 239);
+        turn(-60);
+        QVERIFY(qobject_cast<QTreeView*>(list()));
+        QCOMPARE(markedIn(parts), u"details"_s);
+        QCOMPARE(list()->selectionModel()->selectedRows().size(), 1);
+        QCOMPARE(list()->currentIndex().siblingAtColumn(0).data().toString(), name);
+        QVERIFY(!list()->dragEnabled());
+        // a plain wheel does not
+        wheel(list()->viewport(), 120, Qt::NoModifier);
+        QCoreApplication::processEvents();
+        QVERIFY(qobject_cast<QTreeView*>(list()));
+    }
+
+    void theDialogReadsThePicturesOnceTheWheelRests() {
+        ExplorerFd::setThumbnailsProvider([] { return true; });
+        const auto off = qScopeGuard([] { ExplorerFd::setThumbnailsProvider({}); });
+        ExplorerFdParts parts;
+        parts.resize(704, 400);
+        parts.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&parts));
+        parts.viewMenu()->actions().at(1)->trigger();
+        parts.setDirectory(photos());
+        auto* view = parts.view();
+        QVERIFY(view->thumbnails());
+        const auto pictures = [&] { int n = 0; for(int r = 0; r < 4; ++r) n += view->model()->index(r, 0).data(Qt::DecorationRole).metaType() == QMetaType::fromType<QImage>(); return n; };
+        QTRY_COMPARE_WITH_TIMEOUT(pictures(), 4, 20000);
+        QTRY_COMPARE_WITH_TIMEOUT(view->thumbnails()->stats().inflight + view->thumbnails()->stats().pending, 0, 20000);
+        ExplorerFdThumbs::resetLogsForTests();
+        const int edge = view->thumbnails()->edge();
+        for(int i = 0; i < 5; ++i) {
+            wheel(view->childView()->viewport(), 120);
+            QCoreApplication::processEvents();
+            view->childView()->viewport()->repaint();
+            QTest::qWait(50);
+            QCOMPARE(pictures(), 4);
+            QCOMPARE(view->model()->index(0, 0).data(Qt::DecorationRole).value<QImage>().width(), view->childView()->iconSize().width());
+            QCOMPARE(view->thumbnails()->edge(), edge);
+            QCOMPARE(ExplorerFdThumbs::startedNamesForTests(), QStringList());
+        }
+        QTRY_COMPARE_WITH_TIMEOUT(view->thumbnails()->edge(), view->childView()->iconSize().width(), 3000);
+        QTRY_VERIFY_WITH_TIMEOUT(ExplorerFdThumbs::startedNamesForTests().size() >= 4, 20000);
+        QCOMPARE(pictures(), 4);
     }
 
     void theRecycleBin() {
