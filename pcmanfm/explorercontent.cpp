@@ -45,6 +45,7 @@
 #include <unistd.h>
 #include <QItemSelectionModel>
 #include <QListView>
+#include <QMetaMethod>
 #include <QSet>
 #include <libfm-qt6/folderitemdelegate.h>
 #include <QRegion>
@@ -382,7 +383,7 @@ QVariant ExplorerFolderProxy::data(const QModelIndex& index, int role) const {
     }
     const bool decoration = role == Qt::DecorationRole && col == 0;
     // p20: while the size changes libfm is not asked for a picture (the question itself starts loading it)
-    QVariant base = decoration && holding_ ? QSortFilterProxyModel::data(index, role) : Fm::ProxyFolderModel::data(index, role);
+    QVariant base = decoration && (holding_ || !asking_) ? QSortFilterProxyModel::data(index, role) : Fm::ProxyFolderModel::data(index, role);
     if(decoration && !kept_.empty()) {
         if(base.metaType() == QMetaType::fromType<QImage>()) kept_.erase(fileInfoFromIndex(index).get());   // its own picture arrived
         else if(const QImage picture = keptThumbnail(index); !picture.isNull()) base = picture;
@@ -567,6 +568,46 @@ void ExplorerFolderProxy::holdThumbnails() {
 }
 
 void ExplorerFolderProxy::releaseThumbnails() { holding_ = false; }
+
+bool ExplorerFolderProxy::pictureArriving() const {
+    static const int arrived = QMetaMethod::fromSignal(&Fm::FolderModel::thumbnailLoaded).methodIndex();
+    return sender() && sender() == sourceModel() && senderSignalIndex() == arrived;
+}
+
+void explorerHoldLayout(QAbstractItemView* view) {
+    if(auto* list = qobject_cast<QListView*>(view)) {
+        list->setLayoutMode(QListView::Batched);
+        list->setBatchSize(1);
+    }
+}
+
+bool explorerReleaseLayout(QAbstractItemView* view) {
+    auto* list = qobject_cast<QListView*>(view);
+    if(!list || list->layoutMode() != QListView::Batched) return false;
+    if(list->isHidden() && list->parentWidget() && list->parentWidget()->isVisible()) list->show();
+    list->setLayoutMode(QListView::SinglePass);
+    return true;
+}
+
+namespace {
+struct ListSlots : QAbstractItemView {   // (the slot is protected)
+    static constexpr auto changed() { return &ListSlots::dataChanged; }
+};
+}
+
+void explorerPaintPicturesOnly(QAbstractItemView* view) {
+    auto* list = qobject_cast<QListView*>(view);
+    auto* model = list ? list->model() : nullptr;
+    // the connection that QAbstractItemView::setModel made; there is none left when this ran already
+    if(!model || !QObject::disconnect(model, &QAbstractItemModel::dataChanged, list, ListSlots::changed())) return;
+    const auto* proxy = qobject_cast<const ExplorerFolderProxy*>(model);
+    QObject::connect(model, &QAbstractItemModel::dataChanged, list, [list, model, proxy](const QModelIndex& from, const QModelIndex& to, const QList<int>& roles) {
+        if(list->model() != model) return;
+        const bool picture = from == to && (roles == QList<int>{Qt::DecorationRole} || (proxy && proxy->pictureArriving()));
+        if(picture && list->viewMode() == QListView::ListMode) list->update(from);
+        else (list->*ListSlots::changed())(from, to, roles);
+    });
+}
 
 // The kept picture of an item at the size of now.
 QImage ExplorerFolderProxy::keptThumbnail(const QModelIndex& index) const {

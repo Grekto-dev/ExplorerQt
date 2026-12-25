@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerzoom.h"
+#include "explorercontent.h"
 
 #include <QAbstractItemView>
 #include <QApplication>
@@ -123,11 +124,12 @@ void ListState::restore(QAbstractItemView* view, bool sameLayout) const {
         for(const auto& range : selection_) rows.select(model->index(range.top(), 0), model->index(range.bottom(), last));
         selection->select(rows, QItemSelectionModel::ClearAndSelect);
     }
-    if(selection && current_.isValid() && selection->currentIndex() != current_) selection->setCurrentIndex(current_, QItemSelectionModel::NoUpdate);
-    if(focused_ && view->window()->focusWidget() != view) {   // another list
-        view->show();
-        view->setFocus();
+    if(selection && current_.isValid() && selection->currentIndex() != current_) {
+        const QSignalBlocker quiet(selection);   // it is the item it was; told of it, libfm's list scrolls there a moment later (and here the top is shown)
+        selection->setCurrentIndex(current_, QItemSelectionModel::NoUpdate);
     }
+    if(!explorerReleaseLayout(view) && view->isHidden() && view->parentWidget() && view->parentWidget()->isVisible()) view->show();   // (a new list of Details)
+    if(focused_ && view->window()->focusWidget() != view) view->setFocus();
     WheelArea* area = WheelArea::of(view);
     const bool keepsTop = area && area->keepsTop();
     if(area) area->setPlacing(true);

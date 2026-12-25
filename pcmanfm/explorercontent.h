@@ -213,6 +213,10 @@ public:
     void releaseThumbnails();
     bool holdingThumbnails() const { return holding_; }
     qsizetype keptThumbnails() const { return qsizetype(kept_.size()); }
+    // Off: data() gives the icons and the pictures that are there, and starts loading none.
+    void askForThumbnails(bool on) { asking_ = on; }
+    // True inside the dataChanged() that libfm emits for a picture that has arrived.
+    bool pictureArriving() const;
     // Debug 6 (QA2 F1): sorting by the Type column follows the TEXT the column shows (explorerTypeTextOfName), as Explorer does, not the
     // description of the MIME type the base class compares. Folders-first / hidden-last / the name tie-break are the base class's rules.
     void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
@@ -253,7 +257,7 @@ private:
     };
     QImage keptThumbnail(const QModelIndex& index) const;
     mutable std::unordered_map<const Fm::FileInfo*, KeptThumbnail> kept_;
-    bool holding_ = false;
+    bool holding_ = false, asking_ = true;
     // Type text per (MIME type, file suffix): the label depends on the suffix and on the default application of the type (which can also change: the
     // cache is dropped by Notifier::namesChanged, onAppNamesChanged). A 50 000-row sort asks it ~1.6 million times. Dropped by every sort().
     struct TypeKey {
@@ -270,6 +274,16 @@ private:
     mutable bool collatorReady_ = false;
     mutable Qt::CaseSensitivity collatorCase_ = Qt::CaseInsensitive;
 };
+
+// p20: what a list of files (a QListView of libfm) does more than once, or for more items than it has to.
+// A list in the making: every style, sheet and mode it is given lays all its items out at once. Between the two calls such a layout does one item. After
+// release (which shows a list that is new: its room is known only then) the caller lays the list out, once. False when it was not held.
+void explorerHoldLayout(QAbstractItemView* view);
+bool explorerReleaseLayout(QAbstractItemView* view);
+// QListView in the modes with the name beside the icon lays out ALL its items again whenever one of them changes. A picture that arrives changes no size
+// (libfm gives every icon the size of the mode): its item is painted and that is all. (That layout also asked for the picture of every item, so all the
+// pictures of the folder were loaded, not only the ones on the screen.) Call it after the list got its model; again does no harm.
+void explorerPaintPicturesOnly(QAbstractItemView* view);
 
 // Local style of a folder child view: Explorer rows (28 px, 2 px inset pill over all columns), header,
 // focus rectangle and the existing rubber band. Never installed application-wide.

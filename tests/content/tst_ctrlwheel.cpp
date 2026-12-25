@@ -35,10 +35,19 @@
 #include <QTabBar>
 #include <QToolButton>
 #include <QTreeView>
+#include <dlfcn.h>
 #include <time.h>
 
 using namespace PCManFM;
 using namespace Qt::StringLiterals;
+
+// Every layout of a list goes through here: libfm's list takes the function from the first library that has it, which is this program.
+static int g_layouts = 0;
+extern "C" __attribute__((visibility("default"), used)) void _ZN9QListView13doItemsLayoutEv(QListView* list) {   // QListView::doItemsLayout()
+    static const auto real = reinterpret_cast<void (*)(QListView*)>(::dlsym(RTLD_NEXT, "_ZN9QListView13doItemsLayoutEv"));
+    if(list->layoutMode() == QListView::SinglePass && list->model() && list->model()->rowCount() > 0) ++g_layouts;   // (a batch of one row costs nothing)
+    real(list);
+}
 
 namespace {
 double cpuMs() { timespec ts; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts); return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6; }
@@ -618,6 +627,28 @@ private Q_SLOTS:
         for(const auto& step : QList<QPair<int, QString>>{{-1, u"list"_s}, {-1, u"details"_s}, {1, u"list"_s}, {1, u"s"_s}}) { away(); roll(*w, step.first); QCOMPARE(where(*w), step.second); QCOMPARE(bars(), 0); }
     }
 
+    // ... and stays there: libfm's list scrolls to its current item a moment after it became current
+    void anotherModeStaysAtTheTopWithTheCurrentItemFarAway() {
+        auto w = open(many(), "details");
+        listOf(*w)->setFocus();
+        QTest::keyClick(listOf(*w), Qt::Key_End);
+        const QString last = listOf(*w)->currentIndex().siblingAtColumn(0).data().toString();
+        QCOMPARE(last, u"arquivo 4999.txt"_s);
+        for(const int notch : {1, 1, 1, -1, -1, -1, 1}) {
+            if(notch < 0) listOf(*w)->horizontalScrollBar()->setValue(4000);
+            const QString before = where(*w).section(u'@', 0, 0);
+            roll(*w, notch);
+            QTest::qWait(150);
+            if(before != where(*w).section(u'@', 0, 0)) QVERIFY2(listOf(*w)->horizontalScrollBar()->value() + listOf(*w)->verticalScrollBar()->value() == 0, qPrintable(where(*w)));
+            QCOMPARE(listOf(*w)->currentIndex().siblingAtColumn(0).data().toString(), last);
+            QCOMPARE(selectedNames(*w), QStringList{last});
+        }
+        QCOMPARE(where(*w), u"s"_s);
+        // the keyboard still brings the current item into view
+        QTest::keyClick(listOf(*w), Qt::Key_Up);
+        QTRY_VERIFY(listOf(*w)->viewport()->rect().intersects(listOf(*w)->visualRect(listOf(*w)->currentIndex())));
+    }
+
     // ---- remembered ------------------------------------------------------------------------------------------------------------------------
     void theSizeIsRememberedPerFolderAndWrittenOnce() {
         auto w = open(few(), "l");
@@ -1050,6 +1081,149 @@ private Q_SLOTS:
         QVERIFY(!proxy->holdingThumbnails());
     }
 
+    // a notch is one layout of the list, also into another mode, and the notches that wait are one together
+    void oneLayoutPerStep() {
+        auto w = open(photos(), "details");
+        QTest::qWait(300);
+        QStringList wrong;
+        QSize room = listOf(*w)->viewport()->size();
+        const auto step = [&](const char* what) {
+            QTest::qWait(ExplorerZoom::Wheel::kNotch);   // whatever a step leaves for later
+            const int want = qobject_cast<QListView*>(listOf(*w)) ? 1 : 0;
+            const QSize now = listOf(*w)->viewport()->size();   // a scroll bar that comes or goes leaves another room: laid out for it once more
+            if(g_layouts != want + (want && now != room ? 1 : 0) && g_layouts != want) wrong << QStringLiteral("%1 to %2: %3 layouts, %4x%5 -> %6x%7").arg(QLatin1String(what), where(*w)).arg(g_layouts).arg(room.width()).arg(room.height()).arg(now.width()).arg(now.height());
+            room = now;
+        };
+        for(const bool focused : {true, false}) {
+            if(focused) listOf(*w)->setFocus(); else w->findChild<QLineEdit*>(u"explorerSearch"_s)->setFocus();
+            for(int i = 0; i < 14; ++i) { g_layouts = 0; roll(*w, 1); step("up"); }
+            QCOMPARE(where(*w), u"s@41"_s);
+            for(int i = 0; i < 16; ++i) { g_layouts = 0; roll(*w, -1); step("down"); }
+            QCOMPARE(where(*w), u"details"_s);
+        }
+        const auto post = [&](int n) {
+            QWidget* vp = listOf(*w)->viewport();
+            const QPointF at(vp->rect().center());
+            for(int i = 0; i < n; ++i) QCoreApplication::postEvent(vp, new QWheelEvent(at, vp->mapToGlobal(at), {}, QPoint(0, 120), Qt::NoButton, Ctrl, Qt::NoScrollPhase, false));
+            g_layouts = 0;
+            QCoreApplication::processEvents();
+        };
+        post(10);
+        QTRY_COMPARE(where(*w), u"s@31"_s);
+        step("ten at once");
+        // the menu too
+        for(const char* id : {"details", "list", "l", "s", "xl"}) { room = listOf(*w)->viewport()->size(); g_layouts = 0; explorerApplyViewMode(w->currentPage(), id); step(id); }
+        QVERIFY2(wrong.isEmpty(), qPrintable(wrong.join(u"\n"_s)));
+    }
+
+    // A picture that arrives is painted; it does not lay the whole list out again. Every other change of a file still does.
+    void aPictureThatArrivesIsOnlyPainted() {
+        for(const char* id : {"list", "s"}) {
+            auto w = open(photos(), "details");
+            auto* proxy = qobject_cast<ExplorerFolderProxy*>(listOf(*w)->model());
+            int arrived = 0;
+            connect(qobject_cast<Fm::FolderModel*>(proxy->sourceModel()), &Fm::FolderModel::thumbnailLoaded, this, [&] { ++arrived; });
+            explorerApplyViewMode(w->currentPage(), id);
+            if(id[0] == 's') roll(*w, 6);
+            auto* list = qobject_cast<QListView*>(listOf(*w));
+            QVERIFY(list);
+            g_layouts = arrived = 0;
+            const auto hue = [&](int r) {   // of the picture as it is on the screen
+                const QRect item = list->visualRect(proxy->index(r, 0));
+                return list->viewport()->grab(QRect(item.left(), item.top(), list->iconSize().width() + 8, item.height())).toImage().pixelColor(list->iconSize().width() / 2 + 4, item.height() / 2);
+            };
+            QTRY_VERIFY_WITH_TIMEOUT(arrived >= 10, 20000);
+            QTRY_VERIFY_WITH_TIMEOUT([&] { for(int r = 1; r < 10; ++r) { const QColor c = hue(r); if(c.hsvSaturation() < 150 || qAbs(c.hsvHue() - r * 6) > 8) return false; } return true; }(), 20000);
+            QTest::qWait(300);
+            QVERIFY2(g_layouts <= 1, qPrintable(QStringLiteral("%1: %2 layouts for %3 pictures").arg(QLatin1String(id)).arg(g_layouts).arg(arrived)));
+            const auto rects = [&] { QList<QRect> out; for(int r = 0; r < proxy->rowCount(); ++r) out << list->visualRect(proxy->index(r, 0)); return out; };
+            const auto was = rects();
+            list->doItemsLayout();
+            QCOMPARE(rects(), was);   // nothing had moved
+            // a longer name does change the layout
+            const QString longName = photos() + u"/foto 00 com um nome bem mais comprido do que os outros todos.png"_s;
+            QVERIFY(QFile::rename(photos() + u"/foto 00.png"_s, longName));
+            const auto back = qScopeGuard([&] { QFile::rename(longName, photos() + u"/foto 00.png"_s); });
+            QTRY_VERIFY_WITH_TIMEOUT(list->visualRect(named(*w, QFileInfo(longName).fileName())).width() > was.first().width(), 10000);
+        }
+        QTest::qWait(300);
+    }
+
+    void aPictureThatArrivesInTheDialogIsOnlyPainted() {
+        ExplorerFd::setThumbnailsProvider([] { return true; });
+        const auto off = qScopeGuard([] { ExplorerFd::setThumbnailsProvider({}); });
+        ExplorerFdParts parts;
+        parts.resize(704, 400);
+        parts.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&parts));
+        parts.setDirectory(photos());
+        auto* view = parts.view();
+        QTRY_COMPARE_WITH_TIMEOUT(view->model()->rowCount(), 60, 10000);
+        QTest::qWait(300);
+        for(int i = 0; i < 7; ++i) {
+            g_layouts = 0;
+            wheel(view->childView()->viewport(), 120);
+            QCoreApplication::processEvents();
+            QTest::qWait(60);
+            QVERIFY2(g_layouts == 1 || (i == 0 && g_layouts == 2), qPrintable(QStringLiteral("notch %1: %2 layouts").arg(i).arg(g_layouts)));
+        }
+        g_layouts = 0;
+        const auto pictures = [&] { int n = 0; for(int r = 0; r < 4; ++r) n += view->model()->index(r, 0).data(Qt::DecorationRole).metaType() == QMetaType::fromType<QImage>(); return n; };
+        QTRY_COMPARE_WITH_TIMEOUT(view->thumbnails()->edge(), view->childView()->iconSize().width(), 3000);
+        QTRY_COMPARE_WITH_TIMEOUT(pictures(), 4, 20000);
+        QTest::qWait(300);
+        QVERIFY2(g_layouts <= 1, QByteArray::number(g_layouts).constData());
+    }
+
+    // ten notches at once end exactly as ten slow ones: size, selection, current item, focus, the place of the items and what is painted
+    void fastEndsAsSlow() {
+        struct End { QString view; QStringList selected; QString current; bool focused; QList<QRect> rects; QImage shot; };
+        const auto run = [&](const char* from, int notches, bool fast) {
+            store().clear();
+            auto w = open(photos(), from);
+            auto* list = listOf(*w);
+            list->setFocus();
+            list->selectionModel()->select(list->model()->index(3, 0), QItemSelectionModel::ClearAndSelect | (qobject_cast<QTreeView*>(list) ? QItemSelectionModel::Rows : QItemSelectionModel::NoUpdate));
+            list->selectionModel()->setCurrentIndex(list->model()->index(4, 0), QItemSelectionModel::NoUpdate);
+            QWidget* vp = list->viewport();
+            if(fast) {
+                const QPointF at(vp->rect().center());
+                for(int i = 0; i < qAbs(notches); ++i) QCoreApplication::postEvent(vp, new QWheelEvent(at, vp->mapToGlobal(at), {}, QPoint(0, notches > 0 ? 120 : -120), Qt::NoButton, Ctrl, Qt::NoScrollPhase, false));
+                QCoreApplication::processEvents();
+            }
+            else for(int i = 0; i < qAbs(notches); ++i) { roll(*w, notches > 0 ? 1 : -1); QTest::qWait(250); }   // (longer than the rest of the wheel)
+            const auto own = [&] {   // every picture on the screen is the one of this size
+                auto* proxy = qobject_cast<ExplorerFolderProxy*>(listOf(*w)->model());
+                auto* source = qobject_cast<Fm::FolderModel*>(proxy->sourceModel());
+                for(int r = 0; r < proxy->rowCount(); ++r) {
+                    if(!listOf(*w)->visualRect(proxy->index(r, 0)).intersects(listOf(*w)->viewport()->rect())) continue;
+                    const auto* item = source->itemFromIndex(proxy->mapToSource(proxy->index(r, 0)));
+                    if(std::none_of(item->thumbnails.cbegin(), item->thumbnails.cend(), [&](const auto& t) { return t.size == proxy->thumbnailSize() && t.status == Fm::FolderModelItem::ThumbnailLoaded; })) return false;
+                }
+                return !proxy->holdingThumbnails();
+            };
+            QTest::qWait(View::kZoomSettleMs + 100);
+            for(int i = 0; i < 200 && !own(); ++i) QTest::qWait(20);
+            QTest::qWait(200);
+            End e{where(*w) + (own() ? QString() : u" without its pictures"_s), selectedNames(*w), listOf(*w)->currentIndex().siblingAtColumn(0).data().toString(), QApplication::focusWidget() == listOf(*w), {}, listOf(*w)->viewport()->grab().toImage()};
+            for(int r = 0; r < listOf(*w)->model()->rowCount(); ++r) e.rects << listOf(*w)->visualRect(listOf(*w)->model()->index(r, 0));
+            return e;
+        };
+        for(const auto& c : QList<QPair<QByteArray, int>>{{"details", 10}, {"details", 14}, {"m", -12}, {"xl", -20}}) {
+            run(c.first.constData(), c.second, false);   // (the first time the pictures are made from the files, then from the thumbnail cache)
+            const End slow = run(c.first.constData(), c.second, false), fast = run(c.first.constData(), c.second, true);
+            QCOMPARE(fast.view, slow.view);
+            QCOMPARE(fast.selected, slow.selected);
+            QCOMPARE(fast.selected.size(), 1);
+            QCOMPARE(fast.current, slow.current);
+            QVERIFY(fast.focused && slow.focused);
+            QVERIFY(!fast.view.contains(u"without"_s));
+            QCOMPARE(fast.rects, slow.rects);
+            if(const QString to = qEnvironmentVariable("CTRL_WHEEL_SHOTS"); !to.isEmpty()) { fast.shot.save(to + u"/fast-"_s + QString::fromLatin1(c.first) + u".png"_s); slow.shot.save(to + u"/slow-"_s + QString::fromLatin1(c.first) + u".png"_s); }
+            QVERIFY2(fast.shot == slow.shot, qPrintable(QString::fromLatin1(c.first) + QString::number(c.second)));
+        }
+    }
+
     void theTimeOfTenNotches_data() {
         QTest::addColumn<QString>("dir");
         QTest::addColumn<QByteArray>("from");
@@ -1057,6 +1231,7 @@ private Q_SLOTS:
         QTest::newRow("5000 files, from large icons") << many() << QByteArray("l") << -1;
         QTest::newRow("5000 files, through the list to Details") << many() << QByteArray("s") << -1;
         QTest::newRow("5000 files, from Details") << many() << QByteArray("details") << 1;
+        QTest::newRow("pictures, from Details") << photos() << QByteArray("details") << 1;
         QTest::newRow("pictures") << photos() << QByteArray("l") << 1;
     }
     void theTimeOfTenNotches() {

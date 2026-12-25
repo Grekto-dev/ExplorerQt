@@ -45,4 +45,6 @@ Different from Windows: while a menu is open the wheel belongs to the menu (on X
 
 libfm drops the thumbnails of a size and loads them again at every new one. While the wheel turns nothing is loaded: the pictures that are there are drawn at the new size. 200 ms after the last notch the final size is loaded, for the items on screen, and each old picture stands in until its own arrives. The list is not made again for a size, and nothing runs at rest.
 
+A step is one layout of the list, also into another mode, and once more when a scroll bar comes or goes. (A new list used to be laid out five times: once for its style, twice for its sheet, when it was shown and at the end.) A picture that arrives in List or Small icons paints its item. Before, also in 0.5.0, each one laid all the items out again, and that layout asked for the picture of every item: all the pictures of the folder were loaded, one full layout for each. Release, 3000 photos, ten notches up from Details: 286 layouts of 6.1 s together before, 14 of 0.18 s now; the longest pause of the interface went from 100 to 48 ms.
+
 Not measured: scale factors other than 100 %, a network place with items, Save As, the place in a list after the arrow keys, in groups or with rows of different heights.

@@ -311,10 +311,21 @@ void View::setViewMode(Fm::FolderView::ViewMode mode) {
             if(old->viewport()) old->viewport()->removeEventFilter(this);
         }
     }
+    explorerHoldLayout(childView());   // the list of an icon mode and of the list modes is the same one
     Fm::FolderView::setViewMode(mode);
+    explorerHoldLayout(childView());
+    explorerPaintPicturesOnly(childView());
     installPlateSelection();   // a recreated child view has a new selection model
     syncThumbnailSize();   // libfm gives the thumbnail loader the edge of the mode, which in "Ícones grandes" is the (bigger) icon edge
     applyRubberBandStyle();
+    if(zoomStep_) return;   // ExplorerZoom::ListState::restore() lays it out
+    if(explorerReleaseLayout(childView())) {
+        auto* proxy = dynamic_cast<ExplorerFolderProxy*>(model());
+        const bool ask = proxy && !proxy->holdingThumbnails();
+        if(ask) proxy->askForThumbnails(false);   // the layout asks for the icon of every item; the ones that are painted ask for their picture
+        childView()->doItemsLayout();
+        if(ask) proxy->askForThumbnails(true);
+    }
 }
 
 int View::iconEdgeFor(Fm::FolderView::ViewMode mode, int nominalEdge) {
@@ -370,6 +381,7 @@ void View::endZoomStep(bool sameLayout) {
 
 void View::setModel(Fm::ProxyFolderModel* model) {
     Fm::FolderView::setModel(model);
+    explorerPaintPicturesOnly(childView());
     installPlateSelection();   // QAbstractItemView::setModel made a new selection model
     watchEmptyLabelSources();
     syncThumbnailSize();

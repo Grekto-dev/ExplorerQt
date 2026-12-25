@@ -73,7 +73,8 @@ set_tests_properties(explorer-view-default PROPERTIES ENVIRONMENT "EXPLORER_ICON
 add_executable(tst_ctrlwheel content/tst_ctrlwheel.cpp)
 target_compile_options(tst_ctrlwheel PRIVATE -fexceptions)
 target_compile_definitions(tst_ctrlwheel PRIVATE CTRL_WHEEL_JSON="${CMAKE_CURRENT_SOURCE_DIR}/content/ctrl-wheel-zoom.json")
-target_link_libraries(tst_ctrlwheel PRIVATE pcmanfm-core Qt6::Test)
+target_link_libraries(tst_ctrlwheel PRIVATE pcmanfm-core Qt6::Test ${CMAKE_DL_LIBS})
+target_link_options(tst_ctrlwheel PRIVATE -rdynamic)   # the test counts the layouts of the lists: libfm finds the function of the test
 add_test(NAME explorer-ctrl-wheel COMMAND tst_ctrlwheel)
 set_tests_properties(explorer-ctrl-wheel PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
 # Debugging 4: deleting the open folder from outside does not close the window; the tab goes to the nearest existing ancestor (docs/fidelity/folder-removed.md).

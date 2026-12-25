@@ -76,6 +76,7 @@ protected:
     bool event(QEvent* event) override;
 
 private:
+    void switchMode(Fm::FolderView::ViewMode mode, bool zooming);
     void dress();
     void healRows();
     void refreshThumbnails();

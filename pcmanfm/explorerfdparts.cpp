@@ -389,12 +389,18 @@ ExplorerFdView::~ExplorerFdView() = default;
 bool ExplorerFdView::dark() const { return paletteDark(); }
 int ExplorerFdView::hoverRow() const { return d->hover; }
 
-void ExplorerFdView::setMode(Fm::FolderView::ViewMode mode) {
+void ExplorerFdView::setMode(Fm::FolderView::ViewMode mode) { switchMode(mode, false); }
+
+void ExplorerFdView::switchMode(Fm::FolderView::ViewMode mode, bool zooming) {
+    using namespace PCManFM;
     if(auto* old = childView()) {   // libfm deletes the child when the mode crosses list <-> tree: leave its events alone first
         if(mode != viewMode()) { old->removeEventFilter(this); if(old->viewport()) old->viewport()->removeEventFilter(this); }
     }
+    explorerHoldLayout(childView());
     Fm::FolderView::setViewMode(mode);
+    explorerHoldLayout(childView());
     dress();
+    if(!zooming && explorerReleaseLayout(childView())) childView()->doItemsLayout();
 }
 
 void ExplorerFdView::zoomTo(Fm::FolderView::ViewMode mode, int px, bool sameLayout) {
@@ -403,7 +409,7 @@ void ExplorerFdView::zoomTo(Fm::FolderView::ViewMode mode, int px, bool sameLayo
     {
         const QSignalBlocker quiet(model());   // libfm tells every row changed at each thumbnail size; the new layout asks every row anyway
         setIconSize(mode, QSize(px, px));
-        if(mode != viewMode()) setMode(mode);
+        if(mode != viewMode()) switchMode(mode, true);   // laid out by restore()
     }
     before.restore(childView(), sameLayout);
 }
@@ -516,6 +522,7 @@ void ExplorerFdView::dress() {
         local->setParent(child);
         child->setStyle(local);
     }
+    PCManFM::explorerPaintPicturesOnly(child);
     child->viewport()->installEventFilter(this);
     child->installEventFilter(this);
     PCManFM::ExplorerZoom::WheelArea::watch(child, [this](int steps) { Q_EMIT zoomWheel(steps); });
