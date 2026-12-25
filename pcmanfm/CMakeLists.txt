@@ -35,6 +35,7 @@ set(pcmanfm_CORE_SRCS
     exploreranimation.cpp
     exploreranimationpolicy.cpp
     explorerpopupmotion.cpp
+    explorerpopupwindow.cpp
     explorerstyle_nav.cpp
     explorertransient.cpp
     explorertransient.h

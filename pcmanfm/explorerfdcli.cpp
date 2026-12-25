@@ -24,6 +24,7 @@
 #include "settings.h"
 #include "explorerlanguage.h"
 #include "explorermessagebox.h"
+#include "explorerpopupwindow.h"
 #include "explorersafetext.h"
 #include "explorertheme.h"
 
@@ -858,6 +859,7 @@ int runFileDialogCli(int& argc, char** argv) {
     ExplorerMessageBoxFilter::install(&app);
     ExplorerDialogSkin::install(&app);
     PCManFM::ExplorerDnd::installReleaseGuard(&app);   // (files can be dragged out of this dialog too)
+    PCManFM::ExplorerPopupWindow::install();   // menus of the chooser are whole on a second monitor too
     ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true);
     // Language, like the app (the portal backend runs this process: a pt-BR user must not see English): EXPLORERQT_LANG, else the language saved in the
     // settings.conf of the default profile / of `--profile NAME` (read only, nothing is created), else the desktop's locale. A language without a

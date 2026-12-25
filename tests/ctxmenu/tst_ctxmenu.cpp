@@ -41,6 +41,7 @@
 #include <QTest>
 #include <QUrl>
 #include <QTimer>
+#include <QToolButton>
 #include <functional>
 
 using namespace PCManFM;
@@ -108,6 +109,8 @@ struct NativeSizeSpy final : QObject {
     bool eventFilter(QObject* watched, QEvent* event) override {
         auto* sub = qobject_cast<QMenu*>(watched);
         const auto t = event->type();
+        if(sub && sub->isVisible() && t == QEvent::Paint && sub->height() < sub->sizeHint().height())
+            problems << QStringLiteral("%1: painted %2 px high, its rows need %3").arg(sub->objectName()).arg(sub->height()).arg(sub->sizeHint().height());
         if(sub && sub->isVisible() && (t == QEvent::Move || t == QEvent::Resize) && sub->windowHandle()) {
             const QSize native = sub->windowHandle()->geometry().size();
             if(native != sub->size())
@@ -1254,6 +1257,118 @@ private Q_SLOTS:
         }
     }
 
+    // Owner's recording (two monitors, classic menu, window on the second one): the first hover of Send to / New showed a one-row box.
+    // A popup's native window is created on the first screen; moving it to another one makes Qt hand the widget the window's OLD size
+    // (100 x 30) before the window is moved. Needs two screens: the `explorer-ctxmenu-second-monitor` entry (CTXMENU_TWO_SCREENS=1).
+    static QString whole(QMenu* m) {
+        const QSize want = m->sizeHint().expandedTo(m->minimumSize());
+        if(m->size() == want && m->windowHandle() && m->windowHandle()->geometry() == m->geometry()) return QString();
+        const QRect n = m->windowHandle() ? m->windowHandle()->geometry() : QRect();
+        return QStringLiteral("%1: menu %2x%3, its rows need %4x%5, native window %6x%7").arg(m->objectName()).arg(m->width()).arg(m->height())
+            .arg(want.width()).arg(want.height()).arg(n.width()).arg(n.height());
+    }
+    void popupsOnASecondMonitorAreShownWholeTheFirstTime_data() {
+        QTest::addColumn<bool>("classic");
+        QTest::addColumn<QStringList>("items");
+        for(const bool classic : {true, false}) {
+            const char* layout = classic ? "classic" : "modern";
+            QTest::addRow("%s background", layout) << classic << QStringList();
+            QTest::addRow("%s folder", layout) << classic << QStringList{QStringLiteral("Documentos")};
+            QTest::addRow("%s file", layout) << classic << QStringList{QStringLiteral("a.txt")};
+            QTest::addRow("%s selection", layout) << classic << QStringList{QStringLiteral("a.txt"), QStringLiteral("Documentos")};
+        }
+    }
+    void popupsOnASecondMonitorAreShownWholeTheFirstTime() {
+        if(QGuiApplication::screens().size() < 2) QSKIP("needs two screens: CTest entry explorer-ctxmenu-second-monitor");
+        QFETCH(bool, classic);
+        QFETCH(QStringList, items);
+        const QRect second = QGuiApplication::screens().at(1)->geometry();
+        settings().setClassicContextMenu(classic);
+        useDark();
+        MainWindow w(path(root_->path()));
+        w.setGeometry(second.adjusted(20, 20, -200, -100));
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        const auto restore = qScopeGuard([] { QCursor::setPos(0, 0); });
+        for(const bool keys : {false, true}) {
+            QCursor::setPos(second.topLeft() + QPoint(300, 120));
+            NativeSizeSpy spy;
+            QStringList problems;
+            rightClickMany(w, items, [&](QMenu* m) {
+                QVERIFY2(second.contains(m->pos()), qPrintable(QStringLiteral("the menu did not open on the second screen: %1,%2 %3x%4, cursor %5,%6")
+                             .arg(m->x()).arg(m->y()).arg(m->width()).arg(m->height()).arg(QCursor::pos().x()).arg(QCursor::pos().y())));
+                if(const QString p = whole(m); !p.isEmpty()) problems << QStringLiteral("root ") + p;
+                bool any = false;
+                for(QAction* a : m->actions()) any = any || (a->isVisible() && a->isEnabled() && a->menu());
+                if(!any) return;   // the modern list of a selection has no submenu
+                if(!keys) { hoverEverySubmenu(m, spy, problems); return; }
+                for(QAction* a : m->actions()) {
+                    if(!a->isVisible() || !a->isEnabled() || !a->menu()) continue;
+                    QMenu* sub = a->menu();
+                    sub->installEventFilter(&spy);
+                    m->setActiveAction(a);
+                    QTest::keyClick(m, Qt::Key_Right);
+                    QVERIFY(QTest::qWaitFor([&] { return sub->isVisible(); }, 3000));
+                    QTest::qWait(30);
+                    if(const QString p = whole(sub); !p.isEmpty()) problems << p;
+                    sub->removeEventFilter(&spy);
+                    sub->hide();
+                }
+            });
+            problems << spy.problems;
+            QVERIFY2(problems.isEmpty(), qPrintable((keys ? QStringLiteral("keyboard:\n") : QStringLiteral("pointer:\n")) + problems.join(QLatin1Char('\n'))));
+            if(QTest::currentTestFailed()) return;
+        }
+    }
+
+    // The other popups of the app open the same way (command bar drop-downs and their cascades, This PC): every top-level menu.
+    void otherMenusOnASecondMonitorAreShownWholeTheFirstTime() {
+        if(QGuiApplication::screens().size() < 2) QSKIP("needs two screens: CTest entry explorer-ctxmenu-second-monitor");
+        const QRect second = QGuiApplication::screens().at(1)->geometry();
+        useDark();
+        MainWindow w(path(root_->path()));
+        w.setGeometry(second.adjusted(20, 20, -200, -100));
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        const QPoint at = second.topLeft() + QPoint(200, 150);
+        QStringList problems;
+        int opened = 0, cascades = 0;
+        const auto check = [&](QMenu* menu) {
+            NativeSizeSpy spy;
+            menu->installEventFilter(&spy);
+            menu->popup(at);
+            QTest::qWait(30);
+            if(!menu->isVisible()) return;
+            ++opened;
+            if(const QString p = whole(menu); !p.isEmpty()) problems << p;
+            for(QAction* a : menu->actions()) {
+                if(!a->isVisible() || !a->isEnabled() || !a->menu()) continue;
+                QMenu* sub = a->menu();
+                sub->installEventFilter(&spy);
+                menu->setActiveAction(a);
+                QTest::keyClick(menu, Qt::Key_Right);
+                if(!QTest::qWaitFor([&] { return sub->isVisible(); }, 3000)) continue;
+                QTest::qWait(30);
+                ++cascades;
+                if(const QString p = whole(sub); !p.isEmpty()) problems << p;
+                sub->removeEventFilter(&spy);
+                sub->hide();
+            }
+            problems << spy.problems;
+            menu->removeEventFilter(&spy);
+            menu->hide();
+        };
+        for(QToolButton* b : w.findChildren<QToolButton*>())
+            if(b->menu() && b->isVisible() && b->objectName().startsWith(QLatin1String("explorer"))) check(b->menu());
+        for(const bool classic : {true, false}) {
+            QMenu computer(&w);
+            CM::customizeComputerMenu(&computer, {{QStringLiteral("Disco"), QStringLiteral("file:///")}}, classic);
+            check(&computer);
+        }
+        QVERIFY2(opened >= 4 && cascades >= 2, qPrintable(QStringLiteral("opened %1 menus, %2 cascades").arg(opened).arg(cascades)));
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(QLatin1Char('\n'))));
+    }
+
     static QWidget* shadowOf(QMenu* m) {
         for(QWidget* t : QApplication::topLevelWidgets())
             if(t->objectName() == QLatin1String("explorerMenuShadow") && t->property("owner").value<QObject*>() == m) return t;
@@ -1848,6 +1963,15 @@ int main(int argc, char** argv) {
             QFile f(cfg);
             if(!f.open(QIODevice::WriteOnly)) return 2;
             f.write("{\"screens\":[{\"name\":\"ctx-tall\",\"x\":0,\"y\":0,\"width\":2400,\"height\":3600,\"logicalDpi\":96,\"logicalBaseDpi\":96,\"dpr\":1}]}");
+            f.close();
+            platform = QByteArray("offscreen:configfile=") + cfg.toUtf8();
+        }
+        if(qEnvironmentVariable("CTXMENU_TWO_SCREENS") == QLatin1String("1")) {   // two monitors side by side, the owner's desk
+            const QString cfg = isolated.filePath(QStringLiteral("offscreen-two.json"));
+            QFile f(cfg);
+            if(!f.open(QIODevice::WriteOnly)) return 2;
+            f.write("{\"screens\":[{\"name\":\"first\",\"x\":0,\"y\":0,\"width\":1280,\"height\":1024,\"logicalDpi\":96,\"logicalBaseDpi\":96,\"dpr\":1},"
+                    "{\"name\":\"second\",\"x\":1280,\"y\":0,\"width\":1280,\"height\":1024,\"logicalDpi\":96,\"logicalBaseDpi\":96,\"dpr\":1}]}");
             f.close();
             platform = QByteArray("offscreen:configfile=") + cfg.toUtf8();
         }

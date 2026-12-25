@@ -19,6 +19,7 @@
 
 
 #include "explorerpopupmotion.h"
+#include "explorerpopupwindow.h"
 #include "application.h"
 #include "explorerdragrelease.h"
 #include "explorerbounded.h"
@@ -201,6 +202,7 @@ Application::Application(int& argc, char** argv):
     ExplorerDnd::installReleaseGuard(this);   // a release right after entering another program still drops (explorerdragrelease.h)
     ExplorerTransient::install(this);   // L7: libfm's drop menu, tooltips of the command bar, suggestion popup of the address bar
     ExplorerDialogSkin::install(this);   // generic QDialogs (About, Preferences, Open/Save, colour, font ...): same frame + controls; EXPLORER_DIALOG_SKIN=0 off
+    ExplorerPopupWindow::install();   // menus, submenus and tool tips are whole on a second monitor too, from their first frame
     ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true);   // existing Yes / No questions (libfm's delete / trash prompts too): Esc = No, never a destructive answer
     underWayland_ = QGuiApplication::platformName() == QStringLiteral("wayland");
 
