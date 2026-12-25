@@ -542,6 +542,37 @@ private Q_SLOTS:
         ExplorerHomeStore::instance()->addFavorite(QUrl::fromLocalFile(g_root + u"/fx/texto.txt"_s).toString());
         at(u"favorite-txt"_s, page->rowPlateRect(0).center());
     }
+    // The row of a recent file goes through the page only: with libfm's own handler still on it the program would start twice.
+    void openOnHomeStartsTheProgramOnce() {
+        QVERIFY(openAt(u"home:///"_s));
+        auto* page = w_->findChild<ExplorerHomePage*>();
+        QVERIFY(page);
+        page->setPill(ExplorerHomePage::Pill::Recent);
+        QTRY_VERIFY(page->rowCount() > 0);
+        const QString log = g_root + u"/editor.log"_s;
+        QFile old(g_root + u"/bin/editor"_s);
+        QVERIFY(old.open(QIODevice::ReadOnly));
+        const QByteArray script = old.readAll();
+        old.close();
+        put(old.fileName(), u"#!/bin/sh\necho \"$1\" >> %1\n"_s.arg(log).toUtf8(), true);
+        for(const bool classic : {true, false}) {
+            QFile::remove(log);
+            settings().setClassicContextMenu(classic);
+            const QPoint at = page->rowPlateRect(0).center();
+            QContextMenuEvent ev(QContextMenuEvent::Mouse, at, page->viewport()->mapToGlobal(at));
+            QApplication::sendEvent(page->viewport(), &ev);
+            QMenu* m = nullptr;
+            QTRY_VERIFY((m = qobject_cast<QMenu*>(QApplication::activePopupWidget())));
+            QAction* open = nullptr;
+            for(QAction* a : m->actions()) if(plain(a->text()) == u"Abrir"_s) open = a;
+            QVERIFY(open);
+            QTest::mouseClick(m, Qt::LeftButton, Qt::NoModifier, m->actionGeometry(open).center());
+            QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(log), 5000);
+            QTest::qWait(700);   // time for a second one
+            QCOMPARE(text(log), fx(u"texto.txt"_s) + u'\n');
+        }
+        put(old.fileName(), script, true);
+    }
     void computer() {
         QVERIFY(openAt(u"computer:///"_s));
         auto* page = w_->findChild<ExplorerComputerPage*>();
