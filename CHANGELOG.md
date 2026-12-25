@@ -18,7 +18,7 @@ Patch release: a file dragged into another program and let go at once is now dro
   files, the drag is now cancelled after up to half a second (two seconds for a program that does not answer at all).
 - Menus on a second monitor: the first time a submenu opened there, it could show a single row (for example "Send to" or "New" in the
   classic context menu). Popups are now placed on their screen, whole, before they are shown.
-- **Tests and origin statistics:** CTEST_DEBUG CTest entries (CTEST_RELEASE in a Release configuration); 68.8 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+- **Tests and origin statistics:** 404 CTest entries (338 in a Release configuration); 68.8 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
 
 ### Known limitations
 
