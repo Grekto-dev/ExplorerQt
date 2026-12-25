@@ -12,6 +12,7 @@
 #include "mainwindow.h"
 #include "tabpage.h"
 #include "view.h"
+#include "explorerasyncsave.h"
 #include "explorercontent.h"
 #include "explorerfolderoptions.h"
 #include "explorerfolderviews.h"
@@ -631,6 +632,29 @@ private Q_SLOTS:
         ExplorerFolderViews e(file);
         QCOMPARE(e.size(), 1);
         QVERIFY(e.lookup(u"/new-b"_s).has_value());
+    }
+
+    // The real application writes from a writer thread: a write of our own that lands later is neither lost nor taken for another process'.
+    void aDeferredWriteOfTheStoreIsOurOwn() {
+        const QString file = g_fx + u"/deferred.json"_s;
+        QFile::remove(file);
+        ExplorerFolderViews a(file);
+        QVERIFY(a.remember(u"/one"_s, "m"));
+        ExplorerAsyncSave::waitIdle();
+        ExplorerAsyncSave::setEnabled(true);
+        ExplorerAsyncSave::setJobDelayForTests(200);
+        const auto off = qScopeGuard([] { ExplorerAsyncSave::waitIdle(); ExplorerAsyncSave::setJobDelayForTests(0); ExplorerAsyncSave::setEnabled(false); });
+        QVERIFY(a.remember(u"/two"_s, "l"));
+        QVERIFY(a.lookup(u"/two"_s).has_value());                  // the file still says otherwise
+        QVERIFY(a.remember(u"/three"_s, "xl"));
+        QCOMPARE(a.size(), 3);
+        ExplorerAsyncSave::waitIdle();
+        QCOMPARE(a.size(), 3);
+        ExplorerFolderViews b(file);
+        QCOMPARE(b.size(), 3);
+        QVERIFY(b.remember(u"/four"_s, "s"));
+        ExplorerAsyncSave::waitIdle();
+        QCOMPARE(a.size(), 4);
     }
 };
 

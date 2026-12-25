@@ -1620,6 +1620,7 @@ private Q_SLOTS:
         QVERIFY(dialog && classicBox(dialog));
         QVERIFY2(!classicBox(dialog)->isChecked(), "the box showed the value this process read at start-up, not the file's");
         otherProcessSaves(true);
+        QVERIFY(isClassic(w1));   // a menu opened meanwhile: this process knows the new choice, the row still shows the old one
         press(dialog, QDialogButtonBox::Ok);
         QTRY_VERIFY(!dialog);
         QCOMPARE(classicOnDisk(), QStringLiteral("true"));

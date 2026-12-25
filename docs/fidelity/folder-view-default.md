@@ -22,6 +22,8 @@ Until 0.4.1 there was no such choice: the last mode picked in *any* folder, and 
 
 `Settings::factoryFolderViewDefault()` in `pcmanfm/settings.cpp` is the only place that says it: Details, by name, ascending.
 
+Measured on Windows 11 with new folders, never opened before: a common folder opens in Details, by name, ascending, not grouped. Windows also has templates, which this app does not: a folder with only pictures (or videos) opens in large icons, and Downloads is sorted and grouped by date modified, newest first. Here those folders open with the same default as the others.
+
 ## Storage
 
 `settings.conf`, `[FolderView]`: `DefaultView` (`xl l m s list details`), `DefaultSortColumn` (`name mtime type size`, or another column taken by Apply to Folders), `DefaultSortOrder` (`ascending descending`). A key is in the file only while its value is not the factory one, so a profile that never chose anything follows the factory default of the version it runs.
