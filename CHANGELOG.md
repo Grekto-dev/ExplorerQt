@@ -6,6 +6,66 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
+Minor release: context menus that follow Windows 11 by place and by kind of item, a default view for the folders you have not adjusted, and Folder Options with the layout of the Windows 11 window. The [release notes](docs/RELEASE_NOTES_0.5.0.md) say what to expect after updating and what is known not to work.
+
+### Added
+- Preferences > Folders: the default view, sort and order of the folders you have not adjusted, with **Restore default**.
+- Context menus: Add to Favorites / Remove from Favorites on files; Open file location on symbolic links (goes to the target and selects it); Mount on
+  disk images (needs `gnome-disk-image-mounter`); in the classic menu, Install on fonts (for the current user) and Set as desktop background and
+  Rotate on pictures; a menu on the empty area of search results.
+- Open / Save dialog: the menu of the navigation pane can pin and unpin. The change shows in the main window at once.
+- Preferences > User Interface: **Restore default** for the status bar, the context menus and what new tabs open.
+- Home: Ctrl+C copies the selected items.
+
+### Changed
+- **Context menus follow Windows 11 by place and by kind of item**, in the modern and in the classic look: common, read-only and network folders,
+  search results, Home, This PC, the Recycle Bin and the navigation pane. What was measured, adapted and left out is in
+  [context-menu-matrix.md](docs/fidelity/context-menu-matrix.md).
+  - Shift + right click opens the classic menu at once. Select all and Show hidden files and folders (empty area), and Open with and New (on a
+    folder), now show only that way.
+  - What cannot be done to an item (Cut, Delete or Rename in a read-only folder, Paste on a folder with nothing to paste) is left out instead of
+    shown grey.
+  - A file that no program opens has Open with as its first row.
+  - Home: folders and recent files have the rows of the file menus, also for several selected items. Cut, Delete and Rename are never there.
+  - Navigation pane: with the classic menus off, it has the Windows 11 menu.
+- **Changing the view or the sort inside a folder no longer changes the other folders.** After the update, folders you never adjusted open in
+  Details, by name; the folders you adjusted keep their view.
+- Apply to Folders also takes the sort of the current folder; Reset Folders goes back to the default chosen in Preferences.
+- Folder Options has the size, tabs, groups and settings tree of the Windows 11 window and no longer grows with long captions. It follows the light
+  or dark theme.
+- The status bar information and the classic context menus with **Customize…** moved from Folder Options to Preferences > User Interface. The icon
+  theme and "Open new tabs in", which were in both windows, are in Preferences only. The Preferences tab is now the link "Open Preferences…".
+- Recycle Bin: opening an item shows its properties instead of opening the file.
+- Create shortcut in a folder that cannot be written offers to put the shortcut on the Desktop.
+- Home: Enter opens all the selected items; opening more than 20 at once asks first, as in a folder.
+- New icon for Open in Terminal, drawn from scratch from measurements of the Windows 11 menus, and one for Unpin from Quick access.
+
+### Removed
+- Folder Options: two rows that could never be used, "Show libraries" (see Preferences > Libraries) and "Search with a virtual assistant and the
+  cloud".
+
+### Fixed
+- **A menu opened with Shift + right click could act on the wrong item.** In 0.4.1 and earlier, if another item was selected, the menu was for that
+  item and not for the one under the pointer: Delete, for example, sent the other file to the Recycle Bin. With nothing selected, the menu of the empty area opened.
+  The same happened with Ctrl. The menu is now always for the item under the pointer, or for the whole selection when that item is part of it.
+- Open / Save dialog: libraries unpinned from the navigation pane came back there, the text had another font, and an open dialog did not follow
+  changes. Its pane is now the one of the main window, also in the dialog other programs get.
+- Two running processes could undo each other's folder views, pinned folders and unpinned places.
+- After the last pinned folder was removed, a program started later could keep its pins in another file than the ones already open.
+- Pinning a folder while the bookmarks file cannot be written no longer shows it as pinned; a message names the file.
+- Preferences says when the settings could not be saved, and stays open so that you can try again.
+- Apply to Folders and Reset Folders revealed the Date created, Owner and Group columns, which are hidden by default.
+- Search: showing hidden files takes effect on the results at once, and Open file location selects a result that is in the searched folder itself.
+- Open in Terminal had no icon in several menus with the Fluent icon theme.
+- A command of your own placed right after Open in the modern context menu could end up further down.
+- **Tests and origin statistics:** CTEST_DEBUG CTest entries (CTEST_RELEASE in a Release configuration); 68.8 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.5.0.md](docs/RELEASE_NOTES_0.5.0.md#known-limitations).
+
 ## [0.4.1] - 2026-12-25
 
 Patch release: a file dragged into another program and let go at once is now dropped, and a submenu on a second monitor is whole the first time it opens. The [release notes](docs/RELEASE_NOTES_0.4.1.md) list what is known not to work.

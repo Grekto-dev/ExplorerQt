@@ -6,7 +6,7 @@
 
 > **Independent project.** ExplorerQt is not affiliated with, sponsored by or endorsed by Microsoft. "Windows" and "Explorer" are trademarks of Microsoft Corporation, used here only to say which look the program imitates. No asset taken from Windows is distributed with it (see [Windows icons](#windows-icons)); the bundled Fluent icons and Selawik font are Microsoft's open-source releases under the MIT and SIL OFL licenses.
 
-**Status:** version **0.4.1**, the sixteenth tagged release (0.4.0, 0.3.6, 0.3.5, 0.3.4, 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it). It works on X11 desktops, but it is a young project with rough edges: read [Known limitations](#known-limitations) before relying on it. Project page: <https://github.com/Grekto-dev/ExplorerQt>
+**Status:** version **0.5.0**, the seventeenth tagged release (0.4.1, 0.4.0, 0.3.6, 0.3.5, 0.3.4, 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it). It works on X11 desktops, but it is a young project with rough edges: read [Known limitations](#known-limitations) before relying on it. Project page: <https://github.com/Grekto-dev/ExplorerQt>
 
 ![ExplorerQt, light theme](docs/images/explorerqt-light.png)
 
@@ -25,10 +25,10 @@
 - The Recycle Bin shows the six columns of the Windows one (Name, Original Location, Date Deleted, Size, Item type, Date modified).
 - Copy, move and delete dialogs with progress, pause and conflict handling; a Properties window (General, Details, Security).
 - A Windows 11 style Open / Save / Select folder dialog, usable from the command line and, optionally, by other applications ([below](#open--save-dialog)).
-- Folder Options and a customizable context menu.
+- Folder Options, a default view for the folders you have not adjusted, and a customizable context menu.
 - Everything runs on top of the libfm-qt models (GLib/GIO): mounts, trash, MIME types and the "Open with" list are the desktop's own.
 - It does **not** register itself as the default folder handler on its own, does not replace your file manager or desktop session, and installs no services or autostart entries. An opt-in button in Preferences (*Other apps > Default file manager*) can make it the default for folders and put the previous choice back; only while it is the default does it ask for `org.freedesktop.FileManager1` (the service behind "Show in folder" of other programs), never queuing for it and giving it back when it quits. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) lists these isolation limits, and `scripts/check-isolation.py` can verify them on your machine.
-- The filter box searches the open folder only (it is not a recursive search).
+- In local folders the search box searches the sub-folders too, by name and by the text of documents; in This PC, Home, the Recycle Bin and network locations it only filters the items shown, by name.
 
 ## Install
 
@@ -37,7 +37,7 @@ Binary builds are published on the [Releases](https://github.com/Grekto-dev/Expl
 **`.deb` package** (Ubuntu 24.04 / Linux Mint 22, amd64):
 
 ```bash
-sudo apt install ./explorerqt_0.4.1_amd64.deb
+sudo apt install ./explorerqt_0.5.0_amd64.deb
 explorerqt
 ```
 
@@ -86,7 +86,7 @@ English is the default language: the app opens in English whatever the system lo
 
 ## Known limitations
 
-The full list, with the reasons, is in the [0.4.1 release notes](docs/RELEASE_NOTES_0.4.1.md#known-limitations). The ones that matter most:
+The full list, with the reasons, is in the [0.5.0 release notes](docs/RELEASE_NOTES_0.5.0.md#known-limitations). The ones that matter most:
 
 - X11 only; Wayland is untested.
 - Dropping files onto other programs was tested with Google Chrome 159 (Flatpak) and a test target in a nested X server, not with a real mouse in a real desktop session nor with other programs; a drag let go over another program that does not accept it is cancelled after up to 0.5 s (2 s if the program does not answer).
@@ -94,7 +94,9 @@ The full list, with the reasons, is in the [0.4.1 release notes](docs/RELEASE_NO
 - The file chooser portal was proven only in isolated test sessions, not on a full everyday desktop session; Firefox, Electron and GTK 4 applications are untested.
 - "Show in folder" from other programs opens ExplorerQt only after it was made the default file manager, and only when the request reaches it: through the program that owns `org.freedesktop.FileManager1` forwarding it to the default (the Cinnamon desktop does), or by ExplorerQt owning that name while it runs (when the current owner allows it). See [show-items.md](docs/fidelity/show-items.md).
 - The look was measured against one Windows 11 reference machine (100 % scale); other desktops' themes and fonts can differ.
-- The Windows 11 style context menu copies the Windows 11 list, but leaves out the entries that have no working equivalent on Linux (Send to My Phone, AI actions, Favorites...); they are listed in [context-menu-modern-list.md](docs/fidelity/context-menu-modern-list.md).
+- The context menus have the rows of Windows 11 for each place and kind of item, but leave out or adapt the ones that have no working equivalent on Linux (Microsoft Defender, Copilot, Print...). A share of a remote server, the computers of the Network view and the submenus outside a common folder were not measured on Windows. The lists are in [context-menu-matrix.md](docs/fidelity/context-menu-matrix.md).
+- Mounting a disk image from its menu needs `gnome-disk-image-mounter`.
+- A pinned folder on a mount that does not answer keeps the Open / Save dialog from opening and the application from starting.
 - Opening a folder of 50,000 files in Details view costs about 2.9 s of CPU on one core (Release build, files on tmpfs; the measurements are in the [0.2.0 release notes](docs/RELEASE_NOTES_0.2.0.md)).
 
 ## Origin and credits
@@ -105,7 +107,7 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 - **85.7 %** of the current application code (72,560 of 84,636 lines) was written after the fork, and 14.3 % of today's lines still come from PCManFM-Qt;
 - **68.8 %** of the original PCManFM-Qt 2.4.1 lines (12,076 of 17,542) are still present. The other 31.2 % are gone: 25.2 % (4,422 lines) were in 10 upstream files that were removed whole (PCManFM-Qt's desktop-manager mode, which ExplorerQt never compiled, and its old About page) and 6.0 % (1,053 lines) were removed or rewritten inside files that remain. Earlier versions of this file said 94.6 %, a measurement taken before that dead code and the desktop mode were removed; [docs/ORIGIN.md](docs/ORIGIN.md) explains the drop file by file. ExplorerQt remains a derivative of PCManFM-Qt and the attribution above is unchanged;
-- 209 test files with 107,642 lines, 404 CTest entries (338 in a Release configuration, which does not compile the test hooks; upstream had no automated tests at the fork point).
+- 209 test files with 107,642 lines, CTEST_DEBUG CTest entries (CTEST_RELEASE in a Release configuration, which does not compile the test hooks; upstream had no automated tests at the fork point).
 
 ## License
 
@@ -114,4 +116,4 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 ## More documentation
 
-[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.4.1](docs/RELEASE_NOTES_0.4.1.md) ([0.4.0](docs/RELEASE_NOTES_0.4.0.md), [0.3.6](docs/RELEASE_NOTES_0.3.6.md), [0.3.5](docs/RELEASE_NOTES_0.3.5.md), [0.3.4](docs/RELEASE_NOTES_0.3.4.md), [0.3.3](docs/RELEASE_NOTES_0.3.3.md), [0.3.2](docs/RELEASE_NOTES_0.3.2.md), [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.5](docs/RELEASE_NOTES_0.2.5.md), [0.2.4](docs/RELEASE_NOTES_0.2.4.md), [0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
+[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.5.0](docs/RELEASE_NOTES_0.5.0.md) ([0.4.1](docs/RELEASE_NOTES_0.4.1.md), [0.4.0](docs/RELEASE_NOTES_0.4.0.md), [0.3.6](docs/RELEASE_NOTES_0.3.6.md), [0.3.5](docs/RELEASE_NOTES_0.3.5.md), [0.3.4](docs/RELEASE_NOTES_0.3.4.md), [0.3.3](docs/RELEASE_NOTES_0.3.3.md), [0.3.2](docs/RELEASE_NOTES_0.3.2.md), [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.5](docs/RELEASE_NOTES_0.2.5.md), [0.2.4](docs/RELEASE_NOTES_0.2.4.md), [0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
