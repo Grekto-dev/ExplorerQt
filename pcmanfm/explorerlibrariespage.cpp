@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorerlibrariespage.h"
+#include "explorerquickaccess.h"
 #include "explorerbounded.h"
 #include "application.h"
 #include "explorerbreadcrumb.h"
@@ -211,6 +212,7 @@ ExplorerLibrariesPage::ExplorerLibrariesPage(QWidget* parent) : QWidget(parent) 
         base_ = current;
         rebuild();
     });
+    connect(ExplorerQuickAccess::instance(), &ExplorerQuickAccess::hiddenChanged, this, &ExplorerLibrariesPage::rebuild);
 
     rebuild();
     // six rows and the header, without a scroll bar
@@ -223,8 +225,7 @@ QString ExplorerLibrariesPage::pathIn(const State& state, Id id) const {
 }
 
 bool ExplorerLibrariesPage::isHiddenPlace(const QString& place) const {
-    auto* app = qobject_cast<Application*>(QCoreApplication::instance());
-    return app && app->settings().getHiddenPlaces().contains(place);
+    return ExplorerQuickAccess::instance()->isHidden(place);
 }
 
 bool ExplorerLibrariesPage::shownIn(const State& state, Id id) const {

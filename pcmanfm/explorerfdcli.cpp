@@ -11,6 +11,7 @@
 #include "application.h"
 #include "exploreranimation.h"
 #include "explorerbreadcrumb.h"
+#include "explorerchrome.h"
 #include "explorerappicon.h"
 #include "explorerdialogchrome.h"
 #include "explorerdialogskin.h"
@@ -25,14 +26,21 @@
 #include "explorerlanguage.h"
 #include "explorermessagebox.h"
 #include "explorerpopupwindow.h"
+#include "explorerquickaccess.h"
 #include "explorersafetext.h"
+#include "explorerstyle_nav.h"
 #include "explorertheme.h"
 
+#include <libfm-qt6/core/iconinfo.h>
 #include <libfm-qt6/core/thumbnailjob.h>
 #include <libfm-qt6/libfmqt.h>
 
 #include <QApplication>
 #include <QBuffer>
+#include <QContextMenuEvent>
+#include <QMenu>
+#include <QScrollBar>
+#include <QSocketNotifier>
 
 #include <memory>
 #include <QDir>
@@ -63,7 +71,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <functional>
 #include <time.h>
+#include <unistd.h>
 
 namespace ExplorerFdCli {
 
@@ -156,8 +166,9 @@ QString usageText() {
         "  --help                  this text\n"
         "\n"
         "Options also take the form --opt=value. Output: one path per line (--print0, --json: see above).\n"
-        "Exit code: 0 chosen, 1 cancelled, 2 usage error. Nothing is written (no history or recent files); only with --remember-key the\n"
-        "window memory (no folders, no file names) goes to file-dialog-windows.json of the profile, when that profile folder exists.\n");
+        "Exit code: 0 chosen, 1 cancelled, 2 usage error. Nothing is written (no history or recent files), except what the user pins or\n"
+        "unpins on the navigation pane and, with --remember-key, the window memory (no folders, no file names): it goes to\n"
+        "file-dialog-windows.json of the profile, when that profile folder exists.\n");
 }
 
 Parsed parseArguments(const QStringList& args) {
@@ -545,7 +556,6 @@ bool adoptCaller(QWidget* dialog, quint32 xid) {
 // window read the same pictures under the same rules.
 void installFdThumbnails(const QStringList& profileArgs) {
     bool show = true;
-    PCManFM::ExplorerLibraries::setProfile(PCManFM::ExplorerLanguage::profileFromArguments(profileArgs));   // the pane of this dialog shows the libraries of the profile
     const QString file = PCManFM::Settings::profileDir(PCManFM::ExplorerLanguage::profileFromArguments(profileArgs), true) + QStringLiteral("/settings.conf");
     if(QFileInfo(file).isFile()) {
         QSettings settings(file, QSettings::IniFormat);
@@ -558,6 +568,32 @@ void installFdThumbnails(const QStringList& profileArgs) {
         Fm::ThumbnailJob::setDiskCacheEnabled(settings.value(QStringLiteral("CacheEnabled"), true).toBool());
     }
     ExplorerFd::setThumbnailsProvider([show] { return show; });
+}
+
+// Light / dark and the icon theme changed in the app while the dialog is open: the same steps as in the app, nothing is saved.
+void followLook(const QStringList& profileArgs) {
+    using namespace PCManFM;
+    QObject::connect(ExplorerQuickAccess::instance(), &ExplorerQuickAccess::settingsFileChanged, qApp,
+                     [profileArgs, theme = ExplorerTheme::savedForDialog(profileArgs), windows = ExplorerIconTheme::savedWindowsChoice(profileArgs)]() mutable {
+        if(const ThemePreference now = ExplorerTheme::savedForDialog(profileArgs); now != theme) {
+            theme = now;
+            ExplorerTheme::apply(theme);
+        }
+        if(const bool now = ExplorerIconTheme::savedWindowsChoice(profileArgs); now != windows) {
+            windows = now;
+            ExplorerIconTheme::applyForDialog(profileArgs);
+            Fm::IconInfo::updateQIcons();
+            const auto tops = QApplication::topLevelWidgets();
+            for(QWidget* top : tops) {
+                QEvent event(QEvent::ThemeChange);
+                QCoreApplication::sendEvent(top, &event);
+                const auto children = top->findChildren<QWidget*>();
+                for(QWidget* child : children) child->update();
+                top->update();
+            }
+            Q_EMIT ExplorerIconTheme::instance()->changed();
+        }
+    });
 }
 
 void installFdEnvironment(const QString& memoryDir = QString()) {
@@ -674,6 +710,88 @@ Outcome runRealDialog(const Request& rq) {
         dlg.reject();   // a Cancel remembers too
         return o;
     }
+    // Test builds only: EXPLORERQT_FD_TEST_NAV=1 shows the REAL dialog and answers the commands that come on stdin, one JSON object per line, with one line
+    // on stdout each ("NAV {...}"): {"do":"snap"} the rows of the pane; "menu" / "trigger" (row, item) the real context menu of a row ("" = the empty area);
+    // "click" (row) a real click; "grab" (file) a picture of the pane; "quit".
+    if(qEnvironmentVariableIsSet("EXPLORERQT_FD_TEST_NAV")) {
+        dlg.show();
+        QEventLoop loop;
+        const auto pause = [](int ms) { QEventLoop w; QTimer::singleShot(ms, &w, &QEventLoop::quit); w.exec(); };
+        const auto rowOf = [](QTreeView* tree, const QString& text) {
+            std::function<QModelIndex(const QModelIndex&)> find = [&](const QModelIndex& parent) {
+                for(int r = 0; r < tree->model()->rowCount(parent); ++r) {
+                    const QModelIndex i = tree->model()->index(r, 0, parent);
+                    if(i.data().toString() == text) return i;
+                    if(const QModelIndex c = find(i); c.isValid()) return c;
+                }
+                return QModelIndex();
+            };
+            return find(QModelIndex());
+        };
+        const auto serve = [&](const QJsonObject& rq) {
+            QJsonObject answer;
+            QTreeView* tree = dlg.parts()->navTree();
+            const QString what = rq.value(QStringLiteral("do")).toString(), row = rq.value(QStringLiteral("row")).toString();
+            if(what == QLatin1String("quit") || !tree) { loop.quit(); return; }
+            QPoint at(60, tree->viewport()->height() - 3);
+            if(!row.isEmpty()) {
+                const QModelIndex i = rowOf(tree, row);
+                answer.insert(QStringLiteral("found"), i.isValid());
+                if(i.isValid()) { tree->expand(i.parent()); tree->scrollTo(i); const QRect r = tree->visualRect(i); at = QPoint(60, r.bottom() - 15); }
+            }
+            if(what == QLatin1String("menu") || what == QLatin1String("trigger")) {
+                QContextMenuEvent ev(QContextMenuEvent::Mouse, at, tree->viewport()->mapToGlobal(at));
+                QCoreApplication::sendEvent(tree->viewport(), &ev);
+                pause(60);
+                QJsonArray items;
+                const auto tops = QApplication::topLevelWidgets();
+                for(QWidget* w : tops) {
+                    auto* menu = qobject_cast<QMenu*>(w);
+                    if(!menu || !menu->isVisible()) continue;
+                    QAction* hit = nullptr;
+                    for(QAction* a : menu->actions()) {
+                        const QString text = a->text().remove(QLatin1Char('&'));
+                        items.append(a->isSeparator() ? QStringLiteral("-") : text);
+                        if(what == QLatin1String("trigger") && a->isEnabled() && text == rq.value(QStringLiteral("item")).toString()) hit = a;
+                    }
+                    if(hit) hit->trigger();
+                    answer.insert(QStringLiteral("triggered"), hit != nullptr);
+                    menu->close();
+                }
+                answer.insert(QStringLiteral("menu"), items);
+            }
+            else if(what == QLatin1String("click")) {
+                for(const auto type : {QEvent::MouseButtonPress, QEvent::MouseButtonRelease}) {
+                    QMouseEvent ev(type, QPointF(at), QPointF(tree->viewport()->mapToGlobal(at)), Qt::LeftButton, type == QEvent::MouseButtonPress ? Qt::LeftButton : Qt::NoButton, Qt::NoModifier);
+                    QCoreApplication::sendEvent(tree->viewport(), &ev);
+                }
+                pause(200);
+            }
+            else if(what == QLatin1String("grab")) answer.insert(QStringLiteral("saved"), dlg.parts()->navPane()->grab().save(rq.value(QStringLiteral("file")).toString()));
+            answer.insert(QStringLiteral("directory"), dlg.parts()->directory());
+            answer.insert(QStringLiteral("scroll"), tree->verticalScrollBar()->value());
+            answer.insert(QStringLiteral("rows"), PCManFM::explorerNavSnapshotForTests(tree));
+            const QByteArray line = "NAV " + QJsonDocument(answer).toJson(QJsonDocument::Compact) + '\n';
+            std::fwrite(line.constData(), 1, size_t(line.size()), stdout);
+            std::fflush(stdout);
+        };
+        do pause(50); while(dlg.inputShielded());   // a click made earlier is refused on purpose
+        QByteArray input;
+        QSocketNotifier commands(0, QSocketNotifier::Read);
+        QObject::connect(&commands, &QSocketNotifier::activated, &dlg, [&] {
+            char bytes[4096];
+            const ssize_t n = ::read(0, bytes, sizeof bytes);
+            if(n <= 0) { loop.quit(); return; }
+            input += QByteArray(bytes, n);
+            for(qsizetype end; (end = input.indexOf('\n')) >= 0;) {
+                const QJsonObject rq = QJsonDocument::fromJson(input.left(end)).object();
+                input.remove(0, end + 1);
+                serve(rq);
+            }
+        });
+        loop.exec();
+        return o;
+    }
     // Test builds only: EXPLORERQT_FD_TEST_GRAB=<file.png> shows the REAL dialog, waits EXPLORERQT_FD_TEST_GRAB_MS (default 1500) for the lists to fill,
     // writes a picture of it plus <file.png>.json (icon theme state in this process) and exits as if cancelled: the icon tests look at the pixels.
     if(const QByteArray grab = qgetenv("EXPLORERQT_FD_TEST_GRAB"); !grab.isEmpty()) {
@@ -692,6 +810,7 @@ Outcome runRealDialog(const Request& rq) {
             state.insert(QStringLiteral("thumbsLoaded"), st.loaded);
             state.insert(QStringLiteral("thumbsAbandoned"), st.abandoned);
         }
+        state.insert(QStringLiteral("nav"), PCManFM::explorerNavSnapshotForTests(dlg.parts()->navTree()));
         state.insert(QStringLiteral("windowsActive"), PCManFM::ExplorerIcons::windowsSetActive());
         state.insert(QStringLiteral("iconSet"), PCManFM::ExplorerIcons::iconSetName());
         state.insert(QStringLiteral("dark"), PCManFM::ExplorerAnimation::darkMode());
@@ -856,6 +975,7 @@ int runFileDialogCli(int& argc, char** argv) {
     QCoreApplication::setOrganizationName(QString());
     QGuiApplication::setApplicationDisplayName(QStringLiteral("ExplorerQt"));
     QApplication::setStyle(new PCManFM::ProxyStyle());
+    PCManFM::explorerInstallFonts();   // the font of the app, as in the dialogs the app itself opens
     ExplorerMessageBoxFilter::install(&app);
     ExplorerDialogSkin::install(&app);
     PCManFM::ExplorerDnd::installReleaseGuard(&app);   // (files can be dragged out of this dialog too)
@@ -866,6 +986,8 @@ int runFileDialogCli(int& argc, char** argv) {
     // catalogue (and C/POSIX) is English, never a half-translated mix.
     QStringList profileArgs{QStringLiteral("explorerqt")};
     profileArgs << args.mid(0, start);
+    // The navigation pane is the one of this profile: its libraries, its unpinned places; what is pinned or unpinned here is kept there.
+    PCManFM::ExplorerLibraries::setProfile(PCManFM::ExplorerLanguage::profileFromArguments(profileArgs));
     const QString choice = PCManFM::ExplorerLanguage::effectiveForDialog(profileArgs);
     QString locale = PCManFM::ExplorerLanguage::localeName(choice);
     QStringList dirs = PCManFM::Application::translationDirs();
@@ -936,6 +1058,7 @@ int runFileDialogCli(int& argc, char** argv) {
         const bool windowsIcons = PCManFM::ExplorerIconTheme::applyForDialog(profileArgs, &iconWhy);
         Q_UNUSED(windowsIcons);
     }
+    followLook(profileArgs);
     // The window memory of --remember-key lives in the folder of the profile the dialog already reads (`--profile NAME`, default `default`). The path is only
     // NAMED here: nothing is created (ExplorerFdMemory writes only into a folder that exists and is safe).
     installFdEnvironment(p.request.rememberKey.isEmpty() ? QString() : PCManFM::Settings::profileDir(PCManFM::ExplorerLanguage::profileFromArguments(profileArgs), false));

@@ -12,6 +12,7 @@
 #include "explorerfdthumbs.h"
 #include "explorerfileprompts.h"
 #include "explorericons.h"
+#include "explorericontheme.h"
 #include "explorerproperties.h"
 #include "explorerrenameprompts.h"
 #include "explorersafetext.h"
@@ -1059,14 +1060,13 @@ void ExplorerFdParts::Private::buildNavPane() {
     side->setMode(Fm::SidePane::ModePlaces);
     PCManFM::setupExplorerNav(side, nullptr);
     PCManFM::applyExplorerNavStyle(side, nullptr, paletteDark());
-    // the pane navigates and nothing else: no menu (mount / eject / hide / delete / properties), no drag out, no drop in
+    // the pane navigates and can be changed (its menu pins and unpins, for the app too); nothing else: no drag out, no drop in
     if(QTreeView* tree = PCManFM::explorerNavTree(side)) {
         tree->setAcceptDrops(false);
         tree->viewport()->setAcceptDrops(false);
         tree->setDragEnabled(false);
         tree->setDragDropMode(QAbstractItemView::NoDragDrop);
-        tree->setContextMenuPolicy(Qt::PreventContextMenu);
-        tree->viewport()->setContextMenuPolicy(Qt::PreventContextMenu);
+        PCManFM::explorerNavSetChooser(tree);
     }
     QObject::connect(side, &Fm::SidePane::chdirRequested, q, [this](int type, const Fm::FilePath& p) {
         if(type != 0) return;                      // no new tab / window in a dialog
@@ -1078,20 +1078,6 @@ void ExplorerFdParts::Private::buildNavPane() {
         if(p.hasUriScheme("computer")) { navigate(QStringLiteral("/"), true); return; }   // "Este Computador" = the root of the file system (no drives page)
         const auto local = p.isNative() ? p.localPath() : Fm::CStrPtr();
         if(local) navigate(QString::fromLocal8Bit(local.get()), true);   // trash:/// network:/// and other places: phase 1 has no remote / virtual folders
-    });
-    // MEASURED (round2/D): the Windows tree opens scrolled so that "Vídeos" is the first row. Done only when the scroll range lets the row land
-    // exactly on the top (a clamped scroll would cut a row in half).
-    QTimer::singleShot(60, q, [this] {
-        QTreeView* tree = PCManFM::explorerNavTree(side);
-        if(!tree) return;
-        const QString videos = QCoreApplication::translate("PCManFM::ExplorerNav", "Vídeos");
-        for(int r = 0; r < tree->model()->rowCount(); ++r) {
-            const QModelIndex idx = tree->model()->index(r, 0);
-            if(idx.data().toString() != videos) continue;
-            const int target = tree->verticalScrollBar()->value() + tree->visualRect(idx).top();
-            if(target > 0 && target <= tree->verticalScrollBar()->maximum()) tree->verticalScrollBar()->setValue(target);
-            break;
-        }
     });
 }
 
@@ -1238,6 +1224,7 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
 
     d->applyTabOrder();
     d->applyTheme();
+    connect(PCManFM::ExplorerIconTheme::instance(), &PCManFM::ExplorerIconTheme::changed, this, [this] { d->applyTheme(); });   // the pictures made above belong to one icon theme
     resize(704, 400);
 }
 

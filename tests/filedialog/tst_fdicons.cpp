@@ -30,6 +30,9 @@
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QThread>
+#include <QTimer>
+#include <cstdio>
 #include <functional>
 #include <memory>
 
@@ -244,6 +247,26 @@ private Q_SLOTS:
         const Child none = cli(u"open"_s, QString());
         QVERIFY2(!none.shot.isNull() && hasNoSyntheticColour(none.shot), qPrintable(none.err));
         QCOMPARE(none.state.value(u"windowsActive"_s).toBool(), false);
+    }
+    // The icon theme changed in the app while the dialog of another program is open: its pane follows, both ways.
+    void anOpenCommandLineDialogFollowsTheIconTheme() {
+        const QString file = g_home + u"/.config/explorerqt/default/settings.conf"_s;
+        for(const bool toWindows : {true, false}) {
+            writeSettings(u"default"_s, toWindows ? u"[Appearance]\nIconTheme=fluent\n"_s : u"[Appearance]\nIconTheme=windows\n"_s);
+            writeSettings(u"next"_s, toWindows ? u"[Appearance]\nIconTheme=windows\n"_s : u"[Appearance]\nIconTheme=fluent\n"_s);
+            bool switched = false;
+            QTimer::singleShot(2500, this, [&] { switched = ::rename(QFile::encodeName(g_home + u"/.config/explorerqt/next/settings.conf"_s).constData(), QFile::encodeName(file).constData()) == 0; });
+            QEventLoop loop;   // cli() waits without an event loop: it runs in a thread
+            Child c;
+            std::unique_ptr<QThread> thread(QThread::create([&] { c = cli(u"open"_s, QString(), {{u"EXPLORERQT_FD_TEST_GRAB_MS"_s, u"6000"_s}}); }));
+            connect(thread.get(), &QThread::finished, &loop, &QEventLoop::quit);
+            thread->start();
+            loop.exec();
+            thread->wait();
+            QVERIFY(switched);
+            QCOMPARE(c.state.value(u"windowsActive"_s).toBool(), toWindows);
+            QVERIFY2(!c.shot.isNull() && (toWindows ? hasEveryHaydenRole(c.shot) : hasNoSyntheticColour(c.shot)), qPrintable(c.err + report(c.shot)));
+        }
     }
     void theProfileOfTheCommandLineIsTheOneRead() {
         writeSettings(u"default"_s, u"[Appearance]\nIconTheme=fluent\n"_s);

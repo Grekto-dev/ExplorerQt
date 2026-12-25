@@ -76,24 +76,31 @@ public:
 
     // The profile of a process without an Application (the file dialog of other programs).
     static void setProfile(const QString& profile);
+    static QString directory();                    // the folder of the profile (it may not exist yet)
+    static bool keepsChoices();                    // false in a process that was given no profile (a test, a tool): it writes and follows nothing
+    static QByteArray readRegularFile(const QString& file, qint64 limit);   // never a FIFO, a device or more than `limit` bytes: empty then
+    // The file of the profile changed: takes over what another process of the same profile chose.
+    void refresh();
 #ifdef EXPLORER_TEST_HOOKS
     static void setDirectoryForTests(const QString& directory);   // empty = the profile again
 #endif
 
 Q_SIGNALS:
     void changed();
-    void placesShown(const QStringList& places);   // before changed(): take these out of the hidden places of the pane
 
 private:
     explicit ExplorerLibraries(QObject* parent);
     void load();
     void publish();
-    static QString directory();
+    void written();
     static State normalized(State state);
     static State stored(const QString& folder);
     static State merged(State disk, const State& before, const State& after);
 
     State state_;
+    State onDisk_;                 // as the file said when it was last read (a stored icon that cannot be drawn is still in it)
+    int writing_ = 0;              // own changes on their way to the disk
+    bool behind_ = false;          // the file changed meanwhile
     QString loadedFrom_;
     QString loadedProfile_;
 };
