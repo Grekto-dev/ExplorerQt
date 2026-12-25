@@ -331,6 +331,14 @@ void View::setModel(Fm::ProxyFolderModel* model) {
     installPlateSelection();   // QAbstractItemView::setModel made a new selection model
     watchEmptyLabelSources();
     syncThumbnailSize();
+    disconnect(hiddenConnection_);
+    if(model) hiddenConnection_ = connect(model, &Fm::ProxyFolderModel::sortFilterChanged, this, &View::syncSearchHidden);
+}
+
+// "Show hidden files" switched while the results of a search are on screen (menu, Ctrl+H, Folder Options): the search looks for them now.
+void View::syncSearchHidden() {
+    auto* page = qobject_cast<TabPage*>(parentWidget());
+    if(page && page->searchActive()) page->searchSession()->setShowHidden(model()->showHidden());
 }
 
 // libfm asks the model for thumbnails of the SAME edge as the icon of the mode. Where the icon edge was enlarged the thumbnails go back to the nominal

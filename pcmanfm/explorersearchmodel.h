@@ -61,6 +61,9 @@ public:
 
     // The typed text; an empty text ends the search at once, any other starts (or restarts) it after the debounce delay
     void setText(const QString& text, const Fm::FilePath& root, bool showHidden);
+    // The view shows / hides hidden items now. They are only in the results when the search looked for them, so showing them searches again, at once;
+    // hiding them is the work of the view's own filter.
+    void setShowHidden(bool show);
     QString text() const { return text_; }
     bool active() const { return active_; }          // results are shown (the model replaces the folder's)
     bool running() const { return job_ != nullptr; }

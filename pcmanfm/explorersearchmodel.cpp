@@ -228,6 +228,13 @@ void ExplorerSearchSession::setText(const QString& text, const Fm::FilePath& roo
     debounce_->start(debounceMs);
 }
 
+void ExplorerSearchSession::setShowHidden(bool show) {
+    if(!active_) return;
+    if(!show || showHidden_) { Q_EMIT progressChanged(); return; }   // (the number of items on screen changed)
+    showHidden_ = true;
+    startNow();
+}
+
 void ExplorerSearchSession::stop() {
     debounce_->stop();
     throttle_->stop();
