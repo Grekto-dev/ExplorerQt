@@ -54,3 +54,8 @@ target_include_directories(tst_menucmd PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
 target_link_libraries(tst_menucmd PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME menu-config-commands COMMAND tst_menucmd)
 set_tests_properties(menu-config-commands PROPERTIES TIMEOUT 240 ENVIRONMENT "${_ctxcfg_env}")
+
+# The editor in front of the Preferences it was asked from, as a real window manager stacks them (private Xephyr + metacity; skipped without a display).
+add_test(NAME menu-editor-front-xephyr COMMAND ${CMAKE_COMMAND} -E env "EXPLORER_BINARY=$<TARGET_FILE:explorerqt>"
+    ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/test_menu_editor_front_xephyr.py)
+set_tests_properties(menu-editor-front-xephyr PROPERTIES TIMEOUT 180 SKIP_RETURN_CODE 77 ENVIRONMENT "LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")

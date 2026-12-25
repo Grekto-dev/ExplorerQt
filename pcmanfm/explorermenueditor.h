@@ -135,13 +135,13 @@ private:
     Qt::Edges edgesAt(const QPoint& pos) const;
     QList<ExplorerMenuConfig::Entry>& rootList() { return working_.layout(surface_); }
 
-    void attachToModal(QWidget* modal);                                // transient window of an application-modal dialog (exempt from its input block)
+    void attachToDialog(QWidget* dialog);                              // transient window of the dialog it was asked from (above it; exempt from its input block)
     void reloadFromDisk();
     Conflict askConflict();
 
     ExplorerMenuConfig::Config working_, applied_;
     ExplorerMenuStore::Fingerprint openedFp_;                          // the file as this window last read/wrote it: another writer is detected by comparing
-    QPointer<QWidget> modalOwner_;
+    QPointer<QWidget> dialogOwner_;
     QList<ExplorerMenuConfig::Config> history_;
     int pos_ = 0;
     ExplorerMenuConfig::Surface surface_ = ExplorerMenuConfig::Surface::Item;

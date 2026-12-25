@@ -257,5 +257,6 @@ Verification (double build, private `HOME/XDG/TMPDIR` environment, offscreen, in
   the editor open** (the editor inherited the dialog's stylesheet proxy, whose base style the dialog erased; SIGSEGV in
   `QWidget::isActiveWindow` on the first event after OK; reproduced in the real application in Xephyr). The editor is now a **transient** top-level window
   of the Options (`QWindow::setTransientParent`: exempt from the modal window's blocking, without inheriting the style/stylesheet or depending on the
-  dialog's lifecycle) and goes back to the front when the dialog closes. Tests: `generalPageKeepsEveryControlWhole_andCustomizeOpensTheMenuEditor`
+  dialog's lifecycle) and goes back to the front when the dialog closes. The same holds for Preferences, which the menu opens without modality: a window
+  manager keeps a dialog without an owner above every plain window of the application, so the editor is transient for it too, when opened and when asked for again. Tests: `generalPageKeepsEveryControlWhole_andCustomizeOpensTheMenuEditor`
   (real Options button ▸ editor, real click, OK, the editor survives) and `openedFromAModalDialogItIsNotBlockedAndOutlivesIt`.

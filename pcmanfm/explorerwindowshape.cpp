@@ -134,6 +134,30 @@ void publishFrameExtents(QWidget* window, int left, int right, int top, int bott
     xcb_flush(c);
 }
 
+void publishTransientFor(QWidget* window, QWidget* owner) {
+    xcb_connection_t* c = x11Connection();
+    if(!c || !window->windowHandle()) return;
+    const xcb_window_t id = xcb_window_t(window->windowHandle()->winId());
+    const bool attached = owner && owner->windowHandle();
+    // A dialog that belongs to the whole application is stacked above every window of it that is not a dialog, whatever that one is transient for.
+    const xcb_atom_t type = atomOf(c, "_NET_WM_WINDOW_TYPE"), dialog = atomOf(c, "_NET_WM_WINDOW_TYPE_DIALOG"), normal = atomOf(c, "_NET_WM_WINDOW_TYPE_NORMAL");
+    std::vector<xcb_atom_t> types;
+    if(xcb_get_property_reply_t* r = xcb_get_property_reply(c, xcb_get_property(c, 0, id, type, XCB_ATOM_ATOM, 0, 16), nullptr)) {
+        const auto* atoms = static_cast<const xcb_atom_t*>(xcb_get_property_value(r));
+        if(r->format == 32) types.assign(atoms, atoms + xcb_get_property_value_length(r) / 4);   // the others are the ones Qt chose for the window
+        free(r);
+    }
+    types.erase(std::remove_if(types.begin(), types.end(), [&](xcb_atom_t a) { return a == dialog || a == normal; }), types.end());
+    types.push_back(attached ? dialog : normal);
+    xcb_change_property(c, XCB_PROP_MODE_REPLACE, id, type, XCB_ATOM_ATOM, 32, uint32_t(types.size()), types.data());
+    if(attached) {
+        const xcb_window_t above = xcb_window_t(owner->windowHandle()->winId());
+        xcb_change_property(c, XCB_PROP_MODE_REPLACE, id, XCB_ATOM_WM_TRANSIENT_FOR, XCB_ATOM_WINDOW, 32, 1, &above);
+    }
+    else xcb_delete_property(c, id, XCB_ATOM_WM_TRANSIENT_FOR);
+    xcb_flush(c);
+}
+
 }  // namespace ExplorerWindowShape
 
 using ExplorerWindowShape::Chrome;
