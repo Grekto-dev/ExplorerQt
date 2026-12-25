@@ -10,6 +10,7 @@
 #include "explorerdialogskin.h"
 #include "explorerfiledialog.h"
 #include "explorerfdparts.h"
+#include "explorerhomestore.h"
 #include "explorerlibraries.h"
 #include "explorerquickaccess.h"
 #include "explorerstyle_nav.h"
@@ -417,9 +418,11 @@ private Q_SLOTS:
 
     // ---- what the dialog leaves alone ----
     void openingTheDialogWritesNothing() {
-        window_.reset();   // the Home page of the app keeps its own history (home.conf) a moment later
-        QTest::qWait(1200);
+        window_.reset();
+        QTest::qWait(300);
+        ExplorerHomeStore::instance()->flushNow();   // the app itself writes its history (home.conf) 1.5 s after the last folder
         g_app->settings().save();
+        ExplorerAsyncSave::waitIdle();
         const auto before = digest(g_home);
         {
             Dialog dialog(at("Documents"));
