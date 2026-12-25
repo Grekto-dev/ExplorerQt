@@ -380,9 +380,11 @@ private Q_SLOTS:
         QVERIFY(menu(u"Início"_s).contains(u"Fixar pasta atual em Acesso rápido"_s));
         QCOMPARE(menu(QString()), (QStringList{u"Expandir todas as pastas"_s, u"Expandir para pasta atual"_s}));
         for(const QString& row : texts(dialog.rows()))
-            for(const QString& item : menu(row))
-                for(const char* never : {"nova guia", "nova janela", "Terminal", "Excluir", "Renomear", "Recortar", "Novo", "Ejetar", "Montar", "Formatar", "Desconectar", "Esvaziar", "Enviar", "Adicionar um local"})
+            for(const QString& item : menu(row)) {
+                QVERIFY2(!item.isEmpty(), qPrintable(row + u" has a row of icons"_s));
+                for(const char* never : {"Mostrar mais", "nova guia", "nova janela", "Terminal", "Excluir", "Renomear", "Recortar", "Novo", "Ejetar", "Montar", "Formatar", "Desconectar", "Esvaziar", "Enviar", "Adicionar um local"})
                     QVERIFY2(!item.contains(QString::fromUtf8(never), Qt::CaseInsensitive), qPrintable(row + u" > "_s + item));
+            }
     }
     void pinningAndUnpinningInTheDialogReachesTheAppThatIsOpen() {
         Dialog dialog(at("fx/Outra"));
@@ -638,7 +640,7 @@ private Q_SLOTS:
     }
     void everyWayToPinKeepsWhatAnotherProcessWritesMeanwhile() {
         QFETCH(int, way);
-        constexpr int kOther = 150, kHere = 20;
+        constexpr int kOther = 40, kHere = 20;
         window_->chdir(Fm::FilePath::fromUri("computer:///"));
         QTRY_VERIFY(window_->findChild<ExplorerComputerPage*>());
         auto* page = window_->findChild<ExplorerComputerPage*>();
@@ -663,7 +665,9 @@ private Q_SLOTS:
         };
         for(int i = 0; i < kHere; ++i) QDir().mkpath(at("fx/aqui") + QString::number(i));
         QProcess other;
-        other.start(QCoreApplication::applicationFilePath(), {u"--writer"_s, u"7"_s, QString::number(kOther)});
+        const QString stop = at("fx/pare");   // it goes on until this exists: the two overlap on a busy machine too
+        QFile::remove(stop);
+        other.start(QCoreApplication::applicationFilePath(), {u"--writer"_s, u"7"_s, QString::number(kOther), stop});
         QVERIFY(other.waitForStarted());
         QTRY_VERIFY(read(gtkFile()).contains("w7-1\n"));                    // it is at it
         for(int i = 0; i < kHere; ++i) {
@@ -671,10 +675,10 @@ private Q_SLOTS:
             if(i % 4 == 0) toggle(at("fx/aqui") + QString::number(i), false);
             QCoreApplication::processEvents();
         }
-        const bool overlapped = other.state() == QProcess::Running;
+        QCOMPARE(other.state(), QProcess::Running);
+        put(stop, "x");
         QTRY_COMPARE_WITH_TIMEOUT(other.state(), QProcess::NotRunning, 60000);
         QCOMPARE(other.exitCode(), 0);
-        QVERIFY2(overlapped, "the two did not write at the same time");
         QTRY_VERIFY(!names(gtkFile()).contains(u"aqui0"_s));
         QStringList want{u"Projetos"_s, u"Fotos da viagem"_s, u"Música nova"_s}, have = names(gtkFile());
         for(int i = 0; i < kHere; ++i) if(i % 4) want << u"aqui%1"_s.arg(i);
@@ -821,7 +825,7 @@ private Q_SLOTS:
 };
 
 int main(int argc, char** argv) {
-    if(argc == 4 && qstrcmp(argv[1], "--writer") == 0) {   // one of the processes of simultaneousWritersLoseNothing (HOME is the parent's private one)
+    if(argc >= 4 && qstrcmp(argv[1], "--writer") == 0) {   // one of the processes of simultaneousWritersLoseNothing (HOME is the parent's private one)
         QCoreApplication app(argc, argv);
         g_home = qEnvironmentVariable("HOME");
         QCoreApplication::setApplicationName(QStringLiteral("explorerqt"));
@@ -835,6 +839,12 @@ int main(int argc, char** argv) {
             QCoreApplication::processEvents();
             if(i % 5 == 0) { ExplorerQuickAccess::unpin(fp(path)); access->setHidden(path, false); }
             QCoreApplication::processEvents();
+        }
+        while(argc > 4 && !QFileInfo::exists(QString::fromLocal8Bit(argv[4]))) {   // and goes on writing, with a list that does not grow
+            ExplorerQuickAccess::pin(fp(at("fx/w7-x")));
+            QTest::qWait(5);
+            ExplorerQuickAccess::unpin(fp(at("fx/w7-x")));
+            QTest::qWait(5);
         }
         QTest::qWait(50);   // whatever libfm still wanted to write
         return 0;

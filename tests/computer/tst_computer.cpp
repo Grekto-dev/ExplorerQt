@@ -781,7 +781,13 @@ private Q_SLOTS:
         }
         Q_UNUSED(classic);
         {
-            QMenu* m = page->buildContextMenu(QString());
+            QMenu* m = page->buildContextMenu(QString(), false);
+            QCOMPARE(menuTexts(m), (QStringList{QStringLiteral("Exibir"), QStringLiteral("Classificar por"), QStringLiteral("Agrupar por"), QStringLiteral("-"),
+                                                QStringLiteral("Adicionar um local de rede"), QStringLiteral("-"), more}));
+            delete m;
+        }
+        {
+            QMenu* m = page->buildContextMenu(QString(), true);
             QCOMPARE(menuTexts(m), (QStringList{QStringLiteral("Exibir"), QStringLiteral("Classificar por"), QStringLiteral("Agrupar por"),
                                                 QStringLiteral("Atualizar"), QStringLiteral("-"), QStringLiteral("Colar"), QStringLiteral("-"),
                                                 QStringLiteral("Adicionar um local de rede")}));

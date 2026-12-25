@@ -946,7 +946,8 @@ private Q_SLOTS:
         auto bookmarks = Fm::Bookmarks::globalInstance();
         const auto cleanup = qScopeGuard([&] { for(const auto& b : std::vector<std::shared_ptr<const Fm::BookmarkItem>>(bookmarks->items())) if(b->name() == QStringLiteral("Zeta") || b->name() == QStringLiteral("Alfa")) bookmarks->remove(b); });
         int emissions = 0;
-        QObject::connect(bookmarks.get(), &Fm::Bookmarks::changed, bookmarks.get(), [&] { ++emissions; });
+        QObject counting;   // the bookmarks outlive this test: the connection must not
+        QObject::connect(bookmarks.get(), &Fm::Bookmarks::changed, &counting, [&] { ++emissions; });
         bookmarks->insert(fp(fx.filePath(QStringLiteral("zeta"))), QStringLiteral("Zeta"), -1);
         bookmarks->insert(fp(fx.filePath(QStringLiteral("alfa"))), QStringLiteral("Alfa"), -1);
         QTRY_VERIFY(findRow(tree, QStringLiteral("Alfa")).isValid());
