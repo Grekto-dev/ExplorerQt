@@ -200,13 +200,20 @@ class ContentTest : public QObject {
         });
     }
 
+    // Another default view for the folders, as Preferences > Folders sets it
+    static void setDefaultMode(const char* id) {
+        auto& st = static_cast<Application*>(qApp)->settings();
+        auto view = st.folderViewDefault();
+        view.mode = id;
+        st.setFolderViewDefault(view);
+    }
+
 private Q_SLOTS:
-    // Wave 22: the choice made in View persists (per folder + as the default of the others): every test starts without any of it.
+    // Wave 22: the choice made in View persists for the folder: every test starts without any of it.
     void init() {
         ExplorerFolderViews::instance()->clear();
         auto& st = static_cast<Application*>(qApp)->settings();
-        st.setExplorerViewModeDefault({});
-        st.setViewMode(Fm::FolderView::DetailedListMode);   // the global default follows the last choice: back to the file's own default
+        st.setFolderViewDefault(Settings::factoryFolderViewDefault());
         st.setRememberFolderViews(true);
     }
     void initTestCase() {
@@ -1323,15 +1330,15 @@ private Q_SLOTS:
         using Mode = Fm::FolderView::ViewMode;
         const auto mode = Mode(modeValue);
         auto& settings = static_cast<Application*>(qApp)->settings();
-        const auto oldMode = settings.viewMode();
+        const auto oldDefault = settings.folderViewDefault();
         const int big = settings.bigIconSize(), small = settings.smallIconSize(), thumb = settings.thumbnailIconSize();
         const auto restore = qScopeGuard([&] {
-            settings.setViewMode(oldMode);
+            settings.setFolderViewDefault(oldDefault);
             settings.setBigIconSize(big);
             settings.setSmallIconSize(small);
             settings.setThumbnailIconSize(thumb);
         });
-        settings.setViewMode(mode);
+        setDefaultMode(mode == Mode::IconMode ? "m" : mode == Mode::ThumbnailMode ? "l" : "list");
         settings.setBigIconSize(64);
         settings.setSmallIconSize(16); // Small and List differ only in the menu mark.
         settings.setThumbnailIconSize(96);
@@ -1357,16 +1364,15 @@ private Q_SLOTS:
         menuRow(choiceRow);
 
         const auto next = Fm::FilePath::fromLocalPath(target.path().toUtf8().constData());
-        // Wave 22 (user: the view mode must persist): the choice no longer ends at the folder boundary. A folder without a choice of its own starts
-        // in the last choice, and the folder where it was made keeps it when the tab comes back.
+        // p19: a folder without a choice of its own shows the default (at the icon size of Preferences > Display); the folder where the choice was made
+        // keeps it when the tab comes back.
         const auto chosenMode = tab->viewMode();
-        Q_UNUSED(mode); Q_UNUSED(defaultRow); Q_UNUSED(defaultPx);
         w.window->chdir(next);
         QTRY_VERIFY(tab->path() == next);
         QCOMPARE(w.window->currentPage(), tab);
-        QCOMPARE(tab->viewMode(), chosenMode);
-        QCOMPARE(w.view->childView()->iconSize(), QSize(choicePx, choicePx));
-        menuRow(choiceRow);
+        QCOMPARE(tab->viewMode(), mode);
+        QCOMPARE(w.view->childView()->iconSize(), edgeOf(mode, defaultPx));
+        menuRow(defaultRow);
 
         tab->backward();
         QTRY_VERIFY(tab->path() == original);
@@ -1385,15 +1391,15 @@ private Q_SLOTS:
         QFETCH(bool, removeFromActiveTab);
         using Mode = Fm::FolderView::ViewMode;
         auto& settings = static_cast<Application*>(qApp)->settings();
-        const auto oldMode = settings.viewMode();
+        const auto oldDefault = settings.folderViewDefault();
         const int oldSize = settings.thumbnailIconSize();
         const bool oldClose = settings.closeOnUnmount();
         const auto restore = qScopeGuard([&] {
-            settings.setViewMode(oldMode);
+            settings.setFolderViewDefault(oldDefault);
             settings.setThumbnailIconSize(oldSize);
             settings.setCloseOnUnmount(oldClose);
         });
-        settings.setViewMode(Mode::ThumbnailMode);
+        setDefaultMode("l");
         settings.setThumbnailIconSize(96);
         settings.setCloseOnUnmount(false);
 
@@ -1436,18 +1442,18 @@ private Q_SLOTS:
         // only the last resort (docs/fidelity/folder-removed.md), and "CloseOnUnmount" (set false above) is about unmounting, not about this.
         QTRY_VERIFY(removedTab && removedTab->path() == above);
         QCOMPARE(w.window->currentPage(), active);
-        // Wave 22: the fallback folder has no choice of its own: it starts in the last one (XL), not in the plain default
+        // p19: the fallback folder has no choice of its own: it shows the default ("large icons" here), not the last choice (XL)
         QCOMPARE(removedTab->viewMode(), Mode::ThumbnailMode);
-        QCOMPARE(removedTab->folderView()->childView()->iconSize(), QSize(256, 256));
+        QCOMPARE(removedTab->folderView()->childView()->iconSize(), edgeOf(Mode::ThumbnailMode, 96));
         QVERIFY(group->checkedAction());
-        QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray("xl"));
+        QCOMPARE(group->checkedAction()->data().toByteArray(), removeFromActiveTab ? QByteArray("l") : QByteArray("xl"));   // the menu is the active tab's
         if(!removeFromActiveTab) {
             QCOMPARE(xlToggled.size(), 0);
             QCOMPARE(active->folderView()->childView()->iconSize(), QSize(256, 256));
             tabs->setCurrentIndex(0);
             QCOMPARE(w.window->currentPage(), removedTab.data());
             QVERIFY(group->checkedAction());
-            QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray("xl"));
+            QCOMPARE(group->checkedAction()->data().toByteArray(), QByteArray("l"));
         }
         QCOMPARE(menuOpened.size(), 0);
         QCOMPARE(viewTriggered.size(), 0);
@@ -1464,14 +1470,14 @@ private Q_SLOTS:
         using Mode = Fm::FolderView::ViewMode;
         auto* app = static_cast<Application*>(qApp);
         auto& settings = app->settings();
-        const auto oldMode = settings.viewMode();
+        const auto oldDefault = settings.folderViewDefault();
         const int thumb = settings.thumbnailIconSize();
         const auto restore = qScopeGuard([&] {
-            settings.setViewMode(oldMode);
+            settings.setFolderViewDefault(oldDefault);
             settings.setThumbnailIconSize(thumb);
             settings.save();
         });
-        settings.setViewMode(Mode::ThumbnailMode);
+        setDefaultMode("l");
         settings.setThumbnailIconSize(96);
 
         QTemporaryDir source, target;
@@ -1500,7 +1506,7 @@ private Q_SLOTS:
         QTest::mouseClick(buttons->button(QDialogButtonBox::Ok), Qt::LeftButton);
         QVERIFY(!dialog || !dialog->isVisible());
         QCOMPARE(settings.thumbnailIconSize(), newDefault);
-        QCOMPARE(settings.viewMode(), Mode::ThumbnailMode);
+        QCOMPARE(settings.folderViewDefault().mode, QByteArray("l"));
         auto* tab = w.window->currentPage();
         QCOMPARE(tab->viewMode(), Mode::ThumbnailMode);
         QCOMPARE(w.view->childView()->iconSize(), QSize(256, 256));
@@ -1509,22 +1515,22 @@ private Q_SLOTS:
         const auto next = Fm::FilePath::fromLocalPath(target.path().toUtf8().constData());
         w.window->chdir(next);
         QTRY_VERIFY(tab->path() == next);
-        // Wave 22: the last choice (XL) is the default of a folder without one; the size slot of Preferences no longer decides
+        // p19: a folder without a choice shows the default, at the size chosen in Preferences
         QCOMPARE(tab->viewMode(), Mode::ThumbnailMode);
-        QCOMPARE(w.view->childView()->iconSize(), QSize(256, 256));
-        withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 0); });
+        QCOMPARE(w.view->childView()->iconSize(), edgeOf(Mode::ThumbnailMode, newDefault));
+        withViewMenu(w.window.get(), [&](QMenu* menu) { QCOMPARE(checkedViewRow(menu), 1); });
     }
 
     void visualViewKeepsLegacyFolderModePersistence() {
         using Mode = Fm::FolderView::ViewMode;
         auto& settings = static_cast<Application*>(qApp)->settings();
-        const auto oldMode = settings.viewMode();
+        const auto oldDefault = settings.folderViewDefault();
         const int thumb = settings.thumbnailIconSize();
         const auto restore = qScopeGuard([&] {
-            settings.setViewMode(oldMode);
+            settings.setFolderViewDefault(oldDefault);
             settings.setThumbnailIconSize(thumb);
         });
-        settings.setViewMode(Mode::DetailedListMode);
+        setDefaultMode("details");
         settings.setThumbnailIconSize(96);
 
         QTemporaryDir source;
@@ -1534,9 +1540,7 @@ private Q_SLOTS:
         first->setCustomizedView(true);
         settings.setRememberFolderViews(false);   // wave 22: this test is about the LEGACY customized-folder file only
         clickViewRow(w.window.get(), 0);
-        QCOMPARE(settings.viewMode(), Mode::ThumbnailMode);   // wave 22: the global default follows the last choice...
-        settings.setViewMode(Mode::DetailedListMode);          // ...put it back: the rest checks the legacy file against the plain defaults
-        settings.setExplorerViewModeDefault({});
+        QCOMPARE(settings.folderViewDefault().mode, QByteArray("details"));   // p19: the default does not follow the last choice
         QCOMPARE(settings.loadFolderSettings(first->path()).viewMode(), Mode::ThumbnailMode);
 
         auto* tabs = w.window->findChild<TabBar*>();

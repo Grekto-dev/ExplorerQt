@@ -463,30 +463,33 @@ public:
         splitView_ = split;
     }
 
-    Fm::FolderView::ViewMode viewMode() const {
-        return viewMode_;
+    // The view and the sort of the folders the user did not adjust: [FolderView] DefaultView / DefaultSortColumn / DefaultSortOrder. Chosen in
+    // Preferences > Folders or with "Apply to Folders", never by changing the view inside a folder (docs/fidelity/folder-view-default.md).
+    // The older keys Mode / ExplorerMode / SortColumn / SortOrder held the LAST view and sort used: they are not read nor written any more.
+    struct FolderViewDefault {
+        QByteArray mode;   // explorerViewModeSpec id of a mode folders have: xl, l, m, s, list, details
+        Fm::FolderModel::ColumnId sortColumn;
+        Qt::SortOrder sortOrder;
+        bool operator==(const FolderViewDefault& other) const = default;
+    };
+    // What a new profile starts with and "Restore Defaults" goes back to: the ONE place that says it (settings.cpp).
+    static const FolderViewDefault& factoryFolderViewDefault();
+    const FolderViewDefault& folderViewDefault() const {
+        return folderViewDefault_;
     }
+    // An unknown mode or one that folders do not have becomes the factory one.
+    void setFolderViewDefault(const FolderViewDefault& value);
+    // folderViewDefault(), after taking what another process of the same profile saved since this one read the file (one stat(); no unsaved choice
+    // of this process is lost). Called when a folder is opened and when Preferences shows the page.
+    const FolderViewDefault& refreshFolderViewDefault();
 
-    void setViewMode(Fm::FolderView::ViewMode viewMode) {
-        viewMode_ = viewMode;
-    }
-
-    // Wave 22: [FolderView] RememberViews (default true) = "Lembrar as configurações de exibição de cada pasta"; ExplorerMode = the Explorer
-    // mode id (xl, l, m, s, list, details) of the last choice, the default of folders that have none of their own.
+    // Wave 22: [FolderView] RememberViews (default true) = "Lembrar as configurações de exibição de cada pasta"
     bool rememberFolderViews() const {
         return rememberFolderViews_;
     }
 
     void setRememberFolderViews(bool value) {
         rememberFolderViews_ = value;
-    }
-
-    const QByteArray& explorerViewModeDefault() const {
-        return explorerViewModeDefault_;
-    }
-
-    void setExplorerViewModeDefault(const QByteArray& id) {
-        explorerViewModeDefault_ = id;
     }
 
     bool showHidden() const {
@@ -516,22 +519,6 @@ public:
         else {
             hiddenPlaces_.remove(str);
         }
-    }
-
-    Qt::SortOrder sortOrder() const {
-        return sortOrder_;
-    }
-
-    void setSortOrder(Qt::SortOrder sortOrder) {
-        sortOrder_ = sortOrder;
-    }
-
-    Fm::FolderModel::ColumnId sortColumn() const {
-        return sortColumn_;
-    }
-
-    void setSortColumn(Fm::FolderModel::ColumnId sortColumn) {
-        sortColumn_ = sortColumn;
     }
 
     bool sortFolderFirst() const {
@@ -934,7 +921,7 @@ public:
     // read again only when it was replaced) unless this process has an unsaved choice of its own, and returns the value now in force. No timer, no watcher.
     bool refreshClassicContextMenu();
 
-    // Folder Options > Geral: centred status-bar text with the item count and the free space of the folder's drive (off by default).
+    // Preferences > User Interface: centred status-bar text with the item count and the free space of the folder's drive (off by default).
     // w20 (H6): what "+", Ctrl+T and the tab strip's double click open: the Home page (default, as measured on Windows 11) or the current folder.
     bool newTabOpensHome() const {
         return newTabOpensHome_;
@@ -1030,7 +1017,7 @@ private:
     QMap<QString, QVariant> persisted_;
     QString persistedFile_;
     // Identity of `persistedFile_` (mtime, size, inode: a save replaces the file, so the inode changes) when this process last read it, or {} when
-    // unknown (after a save of its own); refreshClassicContextMenu() reads the key again only when the file on disk is another one.
+    // unknown (after a save of its own); refreshSharedChoices() reads its keys again only when the file on disk is another one.
     struct DiskStamp {
         qint64 mtimeNs = -1;
         qint64 size = -1;
@@ -1039,6 +1026,7 @@ private:
     };
     DiskStamp diskStamp_;
     static DiskStamp stampOf(const QString& path);   // {} when the file cannot be stat'ed
+    void refreshSharedChoices();   // the choices a running process follows when another one saves them
 
     int toIconSize(int size, IconType type) const;
 
@@ -1112,12 +1100,9 @@ private:
     bool showMenuBar_;
     bool splitView_;
 
-    Fm::FolderView::ViewMode viewMode_;
+    FolderViewDefault folderViewDefault_;
     bool rememberFolderViews_ = true;
-    QByteArray explorerViewModeDefault_;
     bool showHidden_;
-    Qt::SortOrder sortOrder_;
-    Fm::FolderModel::ColumnId sortColumn_;
     bool sortFolderFirst_;
     bool sortHiddenLast_;
     bool sortCaseSensitive_;

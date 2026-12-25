@@ -5,7 +5,7 @@
 #include "explorercontextmenu.h"
 #include "explorericons.h"
 #include "explorerasyncsave.h"
-#include "explorerfolderoptions.h"
+#include "preferencesdialog.h"
 #include "explorermenuconfig.h"
 #include "explorermenustore.h"
 #include "explorernewmenu.h"
@@ -1444,43 +1444,38 @@ private Q_SLOTS:
         QVERIFY(!QTest::currentTestFailed());
     }
 
-    void optionRowAppliesCancelsRestoresPersistsAndReachesOpenWindows() {
+    // The row is in Preferences > User Interface since p19 (Folder Options before)
+    static PreferencesDialog* preferences() {
+        static_cast<Application*>(qApp)->preferences(QStringLiteral("ui"));
+        for(auto* top : QApplication::topLevelWidgets()) if(auto* p = qobject_cast<PreferencesDialog*>(top); p && p->isVisible()) return p;
+        return nullptr;
+    }
+    static QCheckBox* classicBox(QDialog* d) { return d->findChild<QCheckBox*>(QStringLiteral("classicContextMenu")); }
+    static void press(QDialog* d, QDialogButtonBox::StandardButton b) { QTest::mouseClick(d->findChild<QDialogButtonBox*>()->button(b), Qt::LeftButton); }
+    static void clickBox(QCheckBox* b) { QTest::mouseClick(b, Qt::LeftButton, {}, QPoint(8, b->height() / 2)); }
+
+    void optionRowAppliesCancelsPersistsAndReachesOpenWindows() {
         MainWindow w1(path(root_->path()));
         MainWindow w2(path(root_->path()));
         w1.show(); w2.show();
-        const auto open = [&]() -> QDialog* { showExplorerFolderOptions(&w1); return w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")); };
-        const auto button = [](QDialog* d, QDialogButtonBox::StandardButton b) { return d->findChild<QDialogButtonBox*>()->button(b); };
-
-        auto* dialog = open();
+        QPointer<QDialog> dialog = preferences();
         QVERIFY(dialog);
-        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-        QVERIFY2(box, "Modo de Exibição must carry the context-menu style checkbox");   // moved from Geral in 0.2.4
-        QCOMPARE(QString(box->text()).replace(QLatin1Char('\n'), QLatin1Char(' ')), QStringLiteral("Usar menus de contexto clássicos (sem a barra de ações)"));   // wrapped on two lines to share the restore button's row
+        auto* box = classicBox(dialog);
+        QVERIFY2(box && box->isVisible(), "Preferences > User Interface must carry the context-menu style checkbox");
+        QCOMPARE(box->text(), QStringLiteral("Usar menus de contexto clássicos (sem a barra de ações)"));
         QVERIFY(!box->isChecked());
-        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        auto* tabs = dialog->findChild<QTabWidget*>();
-        tabs->setCurrentIndex(1);   // "Modo de Exibição"
-        QVERIFY(box->isVisibleTo(tabs->currentWidget()));
-        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreViewDefaults"));
-        QVERIFY(restore);
-        QVERIFY2(box->geometry().right() < restore->geometry().left(), "the new row must not overlap the restore button");
-        QVERIFY(restore->geometry().bottom() < tabs->currentWidget()->height());
-
-        box->setChecked(true);   // Cancel discards
-        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        QTest::keyClick(dialog, Qt::Key_Escape);
-        QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        clickBox(box);   // Cancel discards
+        QVERIFY(box->isChecked());
+        press(dialog, QDialogButtonBox::Cancel);
+        QTRY_VERIFY(!dialog);
         QVERIFY(!settings().classicContextMenu());
 
-        dialog = open();
-        box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-        QVERIFY(!box->isChecked());
-        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
-        restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreViewDefaults"));
-        box->setChecked(true);
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);   // Apply: live, dialog stays
+        dialog = preferences();
+        QVERIFY(!classicBox(dialog)->isChecked());
+        clickBox(classicBox(dialog));
+        press(dialog, QDialogButtonBox::Apply);   // Apply: live, dialog stays
+        QVERIFY(dialog && dialog->isVisible());
         QVERIFY(settings().classicContextMenu());
-        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
         const QString file = settings().profileDir(QStringLiteral("ctx-test")) + QStringLiteral("/settings.conf");
         QCOMPARE(QSettings(file, QSettings::IniFormat).value(QStringLiteral("Behavior/ClassicContextMenu")).toBool(), true);
 
@@ -1489,23 +1484,22 @@ private Q_SLOTS:
             rightClick(*win, QStringLiteral("Documentos"), [](QMenu* m) { QCOMPARE(m->objectName(), QStringLiteral("explorerClassicMenu")); });
         QVERIFY(!QTest::currentTestFailed());
 
-        QTest::mouseClick(restore, Qt::LeftButton);   // Restore Defaults
-        QVERIFY(!box->isChecked());
-        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        clickBox(classicBox(dialog));
         QVERIFY(settings().classicContextMenu());      // not applied until Apply/OK
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
-        QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        press(dialog, QDialogButtonBox::Ok);
+        QTRY_VERIFY(!dialog);
         QVERIFY(!settings().classicContextMenu());
         rightClick(w2, QStringLiteral("Documentos"), [](QMenu* m) { QVERIFY(m->objectName() != QLatin1String("explorerClassicMenu")); });
         QVERIFY(!QTest::currentTestFailed());
 
         // Persistence: a reload from disk keeps the user's last choice.
-        dialog = open();
-        dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"))->setChecked(true);
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        dialog = preferences();
+        clickBox(classicBox(dialog));
+        press(dialog, QDialogButtonBox::Ok);
         settings().setClassicContextMenu(false);
         settings().load(QStringLiteral("ctx-test"));
         QVERIFY(settings().classicContextMenu());
+        QTRY_VERIFY(!dialog);
     }
 
     // Bug report: "unticking the classic menus has no effect". Every process keeps its OWN copy of the Settings and used to write ALL of it: a second
@@ -1526,15 +1520,11 @@ private Q_SLOTS:
         MainWindow w1(path(root_->path()));
         MainWindow w2(path(root_->path()));
         w1.show(); w2.show();
-        showExplorerFolderOptions(&w1);
-        auto* dialog = w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
+        QPointer<QDialog> dialog = preferences();
         QVERIFY(dialog);
-        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-        QVERIFY(box && box->isChecked());
-        auto* apply = dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Apply);
-        box->setChecked(false);
-        QVERIFY(apply->isEnabled());
-        QTest::mouseClick(apply, Qt::LeftButton);
+        QVERIFY(classicBox(dialog) && classicBox(dialog)->isChecked());
+        clickBox(classicBox(dialog));
+        press(dialog, QDialogButtonBox::Apply);
         QVERIFY(!settings().classicContextMenu());
         QCOMPARE(classicOnDisk(), QStringLiteral("false"));   // (i) saved
 
@@ -1564,19 +1554,18 @@ private Q_SLOTS:
         QVERIFY(!QTest::currentTestFailed());
 
         // (iv) reopening the options shows the box unticked
-        QTest::mouseClick(dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok), Qt::LeftButton);
-        QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
-        showExplorerFolderOptions(&w1);
-        dialog = w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
+        press(dialog, QDialogButtonBox::Ok);
+        QTRY_VERIFY(!dialog);
+        dialog = preferences();
         QVERIFY(dialog);
-        QVERIFY(!dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"))->isChecked());
-        QTest::keyClick(dialog, Qt::Key_Escape);
-        QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QVERIFY(!classicBox(dialog)->isChecked());
+        press(dialog, QDialogButtonBox::Cancel);
+        QTRY_VERIFY(!dialog);
     }
 
     // Bug report (third time): "untick the classic menus, Apply/OK, and the new menu must show up at once". The choice is saved by the process that
     // owns the dialog, but a SECOND running process of the same profile (another D-Bus session, a window kept from before) holds its own copy of the
-    // settings read at start-up: its menus stayed classic for good, and its Folder Options showed the box ticked. The other process is played by
+    // settings read at start-up: its menus stayed classic for good, and its settings dialog showed the box ticked. The other process is played by
     // plain edits of the file (a new inode each time, like QSettings/QSaveFile); this one must follow the file at the next popup, without a restart.
     void aChoiceSavedByAnotherProcessReachesTheMenusAtOnce() {
         const QString file = settings().profileDir(QStringLiteral("ctx-test")) + QStringLiteral("/settings.conf");
@@ -1625,17 +1614,17 @@ private Q_SLOTS:
         QVERIFY2(isClassic(w1), "ticking the box in another process must reach this one too");
         QVERIFY(isClassic(w2));
 
-        // Folder Options opened here shows what the file says, and unticking there writes false for good
+        // Preferences opened here shows what the file says, and OK with the row untouched keeps what the other process chooses while it is open
         otherProcessSaves(false);
-        showExplorerFolderOptions(&w1);
-        auto* dialog = w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
-        QVERIFY(dialog);
-        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-        QVERIFY(box);
-        QVERIFY2(!box->isChecked(), "the box showed the value this process read at start-up, not the file's");
-        QVERIFY(!dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Apply)->isEnabled());
-        QTest::keyClick(dialog, Qt::Key_Escape);
-        QTRY_VERIFY(!w1.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QPointer<QDialog> dialog = preferences();
+        QVERIFY(dialog && classicBox(dialog));
+        QVERIFY2(!classicBox(dialog)->isChecked(), "the box showed the value this process read at start-up, not the file's");
+        otherProcessSaves(true);
+        QVERIFY(isClassic(w1));   // a menu opened meanwhile: this process knows the new choice, the row still shows the old one
+        press(dialog, QDialogButtonBox::Ok);
+        QTRY_VERIFY(!dialog);
+        QCOMPARE(classicOnDisk(), QStringLiteral("true"));
+        QVERIFY(isClassic(w1));
     }
 
     // A choice this process made and has not saved yet (the 1 s debounce) must survive another process saving something ELSE meanwhile: the file then

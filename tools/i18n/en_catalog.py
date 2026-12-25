@@ -174,18 +174,18 @@ add("ExplorerFolderOptions", [
     ("Personalizar menu de contexto", "Customize context menu"),
     ("Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas.", "Opens the classic menu directly on right-click, instead of the menu with the action bar. Applies to all open windows."),
     ("Modos de exibição de pasta", "Folder views"),
-    ("Você pode aplicar este modo de exibição (como Detalhes ou Ícones) a todas as pastas.",
-     "You can apply this view (such as Details or Icons) to all folders."),
-    ("Usa o modo atual em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.",
-     "Uses the current view for all folders and forgets the view, sorting and columns remembered for each one."),
+    ("Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências > Pastas.",
+     "Apply the view and sorting of this folder to all of them, or go back to the default in Preferences > Folders."),
+    ("Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.",
+     "Uses the current view and sorting for all folders and forgets the view, sorting and columns remembered for each one."),
+    ("Volta ao padrão escolhido em Preferências > Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.",
+     "Goes back to the default chosen in Preferences > Folders and forgets the view, sorting and columns remembered for each folder."),
     ("Painel de navegação", "Navigation pane"),
     ("Lembrar as configurações de exibição de cada pasta", "Remember each folder's view settings"),
     ("Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.",
      "On: the view (Icons, List, Details…) and the sorting chosen in each folder come back when it is opened again."),
     ("Aplicar às Pastas", "Apply to Folders"),
     ("Redefinir Pastas", "Reset Folders"),
-    ("Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.",
-     "Restores the default view and forgets the view and sorting remembered for each folder."),
     ("Configurações avançadas:", "Advanced settings:"),
     ("Arquivos e Pastas", "Files and Folders"),
     ("Exibir atributos de criptografia e compactação NTFS", "Show encrypted or compressed NTFS files in color"),
@@ -1342,8 +1342,6 @@ add("PCManFM::PreferencesDialog", [
     ("Tema de ícones:", "Icon theme:"),
 ])
 add("ExplorerFolderOptions", [
-    ("Tema de ícones:", "Icon theme:"),
-    ("Tema de ícones", "Icon theme"),
     ("Volta ao tema Fluent e apaga os ícones do Windows baixados.", "Goes back to the Fluent theme and deletes the downloaded Windows icons."),
 ])
 add("PCManFM::ExplorerProps::AttrDialog", [   # progress / report box of the recursive "Somente leitura" (w17a, M8)
@@ -1480,16 +1478,12 @@ add("PCManFM::ExplorerHomePage", [
     ("Abrir &local do arquivo", "Open file &location"),
 ])
 
-# w20: "Abrir novas abas em" (Behavior/NewTabOpensHome), Opções de Pasta > Geral and Preferências
-for _ctx in ("ExplorerFolderOptions", "PCManFM::PreferencesDialog"):
-    add(_ctx, [
-        ("Abrir novas abas em:", "Open new tabs in:"),
-        ("Início", "Home"),
-        ("Esta pasta", "This folder"),
-        ("O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.", "What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home."),
-    ])
-add("ExplorerFolderOptions", [
-    ("Abrir novas abas em", "Open new tabs in"),
+# w20: "Abrir novas abas em" (Behavior/NewTabOpensHome), Preferências
+add("PCManFM::PreferencesDialog", [
+    ("Abrir novas abas em:", "Open new tabs in:"),
+    ("Início", "Home"),
+    ("Esta pasta", "This folder"),
+    ("O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.", "What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home."),
 ])
 
 # w22: Preferências > Tema, Início > Filtro
@@ -2221,3 +2215,15 @@ add('PCManFM::ExplorerLibrariesPage', [
 ])
 # A library on a mount that does not answer
 add('PCManFM::ExplorerBounded', [('Não foi possível acessar “%1”: o local não respondeu.', 'Could not open “%1”: the location did not respond.')])
+# Preferences > Folders (the default view) and the context-menu group that came from Folder Options
+add('PCManFM::PreferencesDialog', [
+    ('Pastas', 'Folders'),
+    ('Visualização padrão das pastas', 'Default folder view'),
+    ('Modo de exibição:', 'View mode:'),
+    ('Classificar por:', 'Sort by:'),
+    ('Ordem:', 'Order:'),
+    ('Restaurar padrão', 'Restore default'),
+    ('As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.', 'Folders you have already adjusted do not change. What you change inside a folder applies to that folder only.'),
+    ('A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.', 'Remembering the view of each folder is turned off in Folder Options: every folder opens with this default, and what you change inside a folder lasts until you leave it.'),
+    ('Menus de contexto', 'Context menus'),
+])

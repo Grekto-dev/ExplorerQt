@@ -15,8 +15,10 @@
 #include <QJsonObject>
 #include <QSaveFile>
 #include <QStandardPaths>
+#include <QMutex>
 #include <QTimer>
 #include <algorithm>
+#include <sys/stat.h>
 
 namespace PCManFM {
 
@@ -24,7 +26,7 @@ static bool sWritingEnabled = true;
 
 void ExplorerFolderViews::setWritingEnabled(bool enabled) { sWritingEnabled = enabled; }
 
-ExplorerFolderViews::ExplorerFolderViews(const QString& file) : file_(file) {}
+ExplorerFolderViews::ExplorerFolderViews(const QString& file) : file_(file), landed_(std::make_shared<Landed>()) {}
 
 ExplorerFolderViews::~ExplorerFolderViews() {
     flush();
@@ -109,24 +111,70 @@ static ExplorerFolderViews::Columns columnsFromJson(const QJsonObject& o) {
     return ExplorerFolderViews::sanitized(c);
 }
 
+struct ExplorerFolderViews::Landed {
+    QMutex mutex;
+    Stamp stamp;
+    int underWay = 0;   // writes handed to the writer thread and not finished
+};
+
+bool ExplorerFolderViews::replacedByAnotherProcess() {
+    {
+        QMutexLocker lock(&landed_->mutex);
+        if(landed_->underWay > 0) return false;   // our own write is about to replace the file: what is in memory is the newest
+    }
+    struct stat st;
+    if(::stat(QFile::encodeName(fileName()).constData(), &st) != 0) return false;   // gone: keep what is in memory
+    const Stamp now{qint64(st.st_mtim.tv_sec) * 1000000000 + st.st_mtim.tv_nsec, qint64(st.st_size), quint64(st.st_ino)};
+    if(now == known_) return false;
+    known_ = now;
+    QMutexLocker lock(&landed_->mutex);
+    return now != landed_->stamp;
+}
+
 void ExplorerFolderViews::ensureLoaded() {
-    if(loaded_) return;
-    loaded_ = true;
+    if(!loaded_) {
+        loaded_ = true;
+        entries_.clear();
+        defaults_.clear();
+        waitingFolders_.clear();
+        waitingDefaults_.clear();
+        replacedByAnotherProcess();   // which file is being read, taken before reading it
+        readFile();
+        return;
+    }
+    if(!replacedByAnotherProcess()) return;
+    const QHash<QString, Entry> mine = entries_;
+    const QHash<QString, Columns> mineDefaults = defaults_;
     entries_.clear();
     defaults_.clear();
+    if(!readFile()) {   // not readable (any more): this process goes on with what it has
+        entries_ = mine;
+        defaults_ = mineDefaults;
+        return;
+    }
+    for(const QString& key : std::as_const(waitingFolders_)) {
+        Entry& e = entries_[key];
+        e.columns = mine.value(key).columns;
+        e.stamp = mine.value(key).stamp;
+    }
+    for(const QString& set : std::as_const(waitingDefaults_)) defaults_.insert(set, mineDefaults.value(set));
+}
+
+// Adds what the file holds to entries_ / defaults_. False when there is nothing it can use.
+bool ExplorerFolderViews::readFile() {
     keepOldFile_ = false;
     QFile f(fileName());   // a local file under ~/.config: the only file this class reads
-    if(!f.open(QIODevice::ReadOnly)) return;
+    if(!f.open(QIODevice::ReadOnly)) return false;
     QJsonParseError err;
     const QJsonDocument doc = QJsonDocument::fromJson(f.read(8 * 1024 * 1024), &err);
     if(err.error != QJsonParseError::NoError || !doc.isObject()) {   // corrupt / truncated / not ours: ignore it (kept as .bak before the first write)
         keepOldFile_ = f.size() > 0;
-        return;
+        return false;
     }
     const int version = doc.object().value(QStringLiteral("version")).toInt(1);
     if(version > kVersion || version < 1) {   // written by a later release: do not interpret it, do not destroy it
         keepOldFile_ = true;
-        return;
+        return false;
     }
     const QJsonObject folders = doc.object().value(QStringLiteral("folders")).toObject();
     for(auto it = folders.begin(); it != folders.end(); ++it) {
@@ -148,6 +196,7 @@ void ExplorerFolderViews::ensureLoaded() {
         if(!c.isEmpty()) defaults_.insert(it.key(), c);
     }
     trimToCap(QString());
+    return true;
 }
 
 void ExplorerFolderViews::trimToCap(const QString& keep) {
@@ -172,6 +221,8 @@ bool ExplorerFolderViews::write() {
     if(!sWritingEnabled) return false;
     dirty_ = false;
     if(timer_) timer_->stop();
+    waitingFolders_.clear();
+    waitingDefaults_.clear();
     QJsonObject folders;
     for(auto it = entries_.constBegin(); it != entries_.constEnd(); ++it) {
         QJsonObject o = columnsToJson(it->columns);
@@ -197,16 +248,30 @@ bool ExplorerFolderViews::write() {
         keepOldFile_ = false;
     }
     const QByteArray bytes = QJsonDocument(root).toJson(QJsonDocument::Compact);
-    const auto writeFile = [name, bytes]() -> bool {
+    const auto writeFile = [name, bytes, landed = landed_]() -> bool {
         QSaveFile out(name);   // temp file + rename: never a half-written store
         if(!out.open(QIODevice::WriteOnly)) return false;
         out.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
         out.write(bytes);
-        return out.commit();
+        out.flush();
+        struct stat st;
+        const bool known = ::fstat(out.handle(), &st) == 0;   // the rename of commit() keeps all three
+        if(!out.commit()) return false;
+        QMutexLocker lock(&landed->mutex);
+        landed->stamp = known ? Stamp{qint64(st.st_mtim.tv_sec) * 1000000000 + st.st_mtim.tv_nsec, qint64(st.st_size), quint64(st.st_ino)} : Stamp{};
+        return true;
     };
     // w28 (B6): the commit ends in fdatasync (6-34 ms): the writer thread does it when the application enabled it (the document above is already
     // a snapshot); the result of a deferred write is not known here
-    if(ExplorerAsyncSave::enabled()) { ExplorerAsyncSave::run([writeFile] { writeFile(); }); return true; }
+    if(ExplorerAsyncSave::enabled()) {
+        { QMutexLocker lock(&landed_->mutex); ++landed_->underWay; }
+        ExplorerAsyncSave::run([writeFile, landed = landed_] {
+            writeFile();
+            QMutexLocker lock(&landed->mutex);
+            --landed->underWay;
+        });
+        return true;
+    }
     return writeFile();
 }
 
@@ -217,13 +282,20 @@ void ExplorerFolderViews::scheduleWrite() {
         timer_ = new QTimer();
         timer_->setSingleShot(true);
         timer_->setInterval(kWriteDelayMs);
-        QObject::connect(timer_, &QTimer::timeout, timer_, [this] { if(dirty_) write(); });
+        QObject::connect(timer_, &QTimer::timeout, timer_, [this] {
+            if(!dirty_) return;
+            ensureLoaded();   // what another process wrote during the delay
+            write();
+        });
     }
     timer_->start();   // the debounce: restarts at every step of a drag
 }
 
 void ExplorerFolderViews::flush() {
-    if(dirty_) write();
+    if(dirty_) {
+        ensureLoaded();   // what another process wrote during the delay
+        write();
+    }
     ExplorerAsyncSave::waitIdle();   // (a deferred write of an earlier change is on disk when this returns)
 }
 
@@ -262,6 +334,7 @@ bool ExplorerFolderViews::rememberColumns(const QString& key, const Columns& col
     e.columns = c;
     e.stamp = QDateTime::currentMSecsSinceEpoch();
     entries_.insert(key, e);
+    waitingFolders_.insert(key);
     trimToCap(key);
     scheduleWrite();
     return true;
@@ -279,6 +352,7 @@ bool ExplorerFolderViews::rememberDefaultColumns(const QString& set, const Colum
     const Columns c = sanitized(columns);
     if(c.isEmpty() || (defaults_.contains(set) && defaults_.value(set) == c)) return false;
     defaults_.insert(set, c);
+    waitingDefaults_.insert(set);
     scheduleWrite();
     return true;
 }

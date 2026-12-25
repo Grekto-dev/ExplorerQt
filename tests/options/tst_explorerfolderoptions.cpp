@@ -247,14 +247,12 @@ private Q_SLOTS:
         QVERIFY(!box->button(QDialogButtonBox::Apply)->isEnabled());       // nothing changed yet
         delete dialog;
     }
-    // The measured property sheet, 382 x 488 (docs/fidelity/folder-options-look.md; tst_folderoptionslook has the details); the rows that are on their way
-    // to Preferences make it taller while they are here. Never taller than a small screen.
+    // The measured property sheet, 382 x 488 (docs/fidelity/folder-options-look.md; tst_folderoptionslook has the details).
     static void verifySheetSize(QDialog* dialog) {
         auto* chrome = ExplorerDialogSkin::chromeOf(dialog);
         QVERIFY2(chrome, "Opções de Pasta is dressed like every dialog (rounded frame, X in the theme)");
         const QSize size = chrome->visibleSize();
-        const bool moving = dialog->findChild<QWidget*>(QStringLiteral("folderOptionsMovedRows"));
-        QVERIFY2(size == QSize(382, 488) || (moving && size.width() <= 400 && size.height() > 488 && size.height() <= 600), qPrintable(QStringLiteral("visible size %1x%2").arg(size.width()).arg(size.height())));
+        QVERIFY2(size == QSize(382, 488), qPrintable(QStringLiteral("visible size %1x%2").arg(size.width()).arg(size.height())));
     }
     void separateModalFollowsTheAppWithThreeTabs_data() { QTest::addColumn<bool>("dark"); QTest::newRow("dark") << true; QTest::newRow("light") << false; }
     void separateModalFollowsTheAppWithThreeTabs() {
@@ -404,39 +402,45 @@ private Q_SLOTS:
         QTRY_VERIFY(window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")) == nullptr);
     }
 
-    // w20 (H6): "Abrir novas abas em: Início | Esta pasta" in Geral (and in Preferences): default Home; applied with Apply; Restore Defaults goes back.
-    void newTabChoiceIsInGeneralAndInPreferences() {
+    // p19 (owner): these choices live in Preferences only; Folder Options no longer shows them on any tab.
+    void theRowsMovedToPreferencesAreNotInFolderOptions() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        MainWindow window(path(root.path()));
+        window.show();
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        QStringList left;
+        for(const char* name : {"centeredStatusInfo", "iconTheme", "removeDownloadedIcons", "classicContextMenu", "customizeContextMenu", "newTabOpensHome"})
+            if(dialog->findChild<QWidget*>(QString::fromLatin1(name))) left << QString::fromLatin1(name);
+        QVERIFY2(left.isEmpty(), qPrintable(QStringLiteral("still in Folder Options: ") + left.join(QStringLiteral(", "))));
+        QTest::keyClick(dialog, Qt::Key_Escape);
+        auto* prefs = openPreferences(QStringLiteral("ui"));
+        QVERIFY(prefs);
+        for(const char* name : {"centeredStatusInfo", "iconTheme", "iconThemeRemove", "classicContextMenu", "customizeContextMenu", "newTabOpensHome"})
+            QVERIFY2(prefs->findChildren<QWidget*>(QString::fromLatin1(name)).size() == 1, name);
+        prefs->close();
+    }
+
+    // w20 (H6): "Abrir novas abas em: Início | Esta pasta": default Home; applied with Apply.
+    void newTabChoiceIsInPreferences() {
         QTemporaryDir root;
         QVERIFY(root.isValid());
         auto& settings = app()->settings();
         settings.setNewTabOpensHome(true);
-        MainWindow window(path(root.path()));
-        window.show();
-        QVERIFY(QTest::qWaitForWindowExposed(&window));
-        auto* dialog = open(window);
-        QVERIFY(dialog);
-        auto* combo = dialog->findChild<QComboBox*>(QStringLiteral("newTabOpensHome"));
-        QVERIFY2(combo, "Opções de Pasta > Geral has the choice");
+        auto* prefs = openPreferences(QStringLiteral("ui"));
+        QVERIFY(prefs);
+        auto* combo = prefs->findChild<QComboBox*>(QStringLiteral("newTabOpensHome"));
+        QVERIFY(combo && combo->isVisible());
         QCOMPARE(combo->count(), 2);
         QCOMPARE(combo->itemText(0), QStringLiteral("Início"));
         QCOMPARE(combo->itemText(1), QStringLiteral("Esta pasta"));
         QCOMPARE(combo->currentIndex(), 0);
-        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
         combo->setCurrentIndex(1);
-        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
         QVERIFY(settings.newTabOpensHome());                            // nothing is applied before Apply
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);
+        QTest::mouseClick(button(prefs, QDialogButtonBox::Apply), Qt::LeftButton);
         QVERIFY(!settings.newTabOpensHome());
-        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        auto* prefs = openPreferences();                                // Preferences shows the same value
-        QVERIFY(prefs);
-        auto* prefsCombo = prefs->findChild<QComboBox*>(QStringLiteral("newTabOpensHome"));
-        QVERIFY2(prefsCombo, "Preferências has the choice too");
-        QCOMPARE(prefsCombo->currentIndex(), 1);
         prefs->close();
-        QTest::mouseClick(dialog->findChild<QPushButton*>(QStringLiteral("restoreGeneralDefaults")), Qt::LeftButton);
-        QCOMPARE(combo->currentIndex(), 0);
-        QTest::keyClick(dialog, Qt::Key_Escape);
         settings.setNewTabOpensHome(true);
     }
 
@@ -585,7 +589,7 @@ private Q_SLOTS:
         QTRY_VERIFY(childIndex(page, QStringLiteral("visible")).isValid());
         QVERIFY(!childIndex(page, QStringLiteral(".secret")).isValid());
         page->setLegacyViewMode(Fm::FolderView::CompactMode);
-        app()->settings().setSortOrder(Qt::DescendingOrder); // not part of Folder Options
+        page->sort(Fm::FolderModel::ColumnFileName, Qt::DescendingOrder);   // "Aplicar às Pastas" takes the sort of the folder too
         MainWindow customWindow(customPath);
         customWindow.show();
         QCOMPARE(customWindow.currentPage()->viewMode(), Fm::FolderView::IconMode);
@@ -615,7 +619,8 @@ private Q_SLOTS:
         QVERIFY(!page->folderView()->model()->showThumbnails());
         window.addTab(path(root.path()));
         QTRY_COMPARE(window.currentPage()->viewMode(), Fm::FolderView::CompactMode);
-        QCOMPARE(app()->settings().sortOrder(), Qt::DescendingOrder);
+        QCOMPARE(window.currentPage()->sortOrder(), Qt::DescendingOrder);
+        QCOMPARE(app()->settings().folderViewDefault(), (Settings::FolderViewDefault{"list", Fm::FolderModel::ColumnFileName, Qt::DescendingOrder}));
         QVERIFY(!customWindow.currentPage()->showHidden());
         QCOMPARE(customWindow.currentPage()->viewMode(), Fm::FolderView::IconMode);
 
@@ -656,10 +661,11 @@ private Q_SLOTS:
         auto* resetFolders = dialog->findChild<QPushButton*>(QStringLiteral("resetFolderView"));
         QVERIFY(resetFolders);
         QTest::mouseClick(resetFolders, Qt::LeftButton);
+        app()->settings().setFolderViewDefault(Settings::factoryFolderViewDefault());   // the default is chosen in Preferences; "Redefinir Pastas" goes back to IT
         QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
         QTRY_VERIFY(!childIndex(page, QStringLiteral(".secret")).isValid());
         QVERIFY(page->folderView()->model()->showThumbnails());
-        QCOMPARE(app()->settings().sortOrder(), Qt::DescendingOrder);
+        QCOMPARE(page->sortOrder(), Qt::AscendingOrder);
         QVERIFY(app()->settings().searchRecursive());
         QCOMPARE(page->viewMode(), Fm::FolderView::DetailedListMode);
         QCOMPARE(customWindow.currentPage()->viewMode(), Fm::FolderView::IconMode);
@@ -676,7 +682,7 @@ private Q_SLOTS:
         QVERIFY(explorerApplyViewMode(page, "xl"));
         const QString key = QString::fromUtf8(page->path().toString().get());
         QVERIFY(ExplorerFolderViews::instance()->lookup(key).has_value());
-        QCOMPARE(app()->settings().explorerViewModeDefault(), QByteArray("xl"));
+        QCOMPARE(app()->settings().folderViewDefault(), Settings::factoryFolderViewDefault());   // p19: a choice made in a folder is not the default
 
         auto* dialog = open(window);
         QVERIFY(dialog);
@@ -689,7 +695,8 @@ private Q_SLOTS:
         QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
         QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
         QVERIFY2(!ExplorerFolderViews::instance()->lookup(key).has_value(), "Redefinir Pastas must forget the remembered folder");
-        QVERIFY(app()->settings().explorerViewModeDefault().isEmpty());
+        QCOMPARE(app()->settings().folderViewDefault(), Settings::factoryFolderViewDefault());
+        QCOMPARE(page->viewMode(), Fm::FolderView::DetailedListMode);
 
         dialog = open(window);
         QVERIFY(dialog);
@@ -704,10 +711,10 @@ private Q_SLOTS:
         app()->settings().setRememberFolderViews(true);
     }
 
-    static QWidget* openPreferences() {
-        app()->preferences(QString());
+    static QDialog* openPreferences(const QString& page = {}) {
+        app()->preferences(page);
         for(auto* top : QApplication::topLevelWidgets()) {
-            if(top->inherits("PCManFM::PreferencesDialog") && top->isVisible()) return top;
+            if(top->inherits("PCManFM::PreferencesDialog") && top->isVisible()) return static_cast<QDialog*>(top);
         }
         return nullptr;
     }
@@ -732,7 +739,7 @@ private Q_SLOTS:
         button(dialog, QDialogButtonBox::Ok)->click();
         QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
         QVERIFY(app()->settings().singleClick() && !app()->settings().showThumbnails());
-        QCOMPARE(app()->settings().viewMode(), Fm::FolderView::CompactMode);
+        QCOMPARE(app()->settings().folderViewDefault().mode, QByteArray("list"));
 
         // The still-open, non-modal Preferences must show the new values instead of its stale snapshot.
         QVERIFY(prefs->findChild<QCheckBox*>(QStringLiteral("singleClick"))->isChecked());
@@ -740,10 +747,10 @@ private Q_SLOTS:
         static_cast<QDialog*>(prefs)->accept();
         QVERIFY(app()->settings().singleClick());
         QVERIFY(!app()->settings().showThumbnails());
-        QCOMPARE(app()->settings().viewMode(), Fm::FolderView::CompactMode);
+        QCOMPARE(app()->settings().folderViewDefault().mode, QByteArray("list"));
         app()->settings().load(QStringLiteral("folder-options-test"));
         QVERIFY(app()->settings().singleClick() && !app()->settings().showThumbnails());
-        QCOMPARE(app()->settings().viewMode(), Fm::FolderView::CompactMode);
+        QCOMPARE(app()->settings().folderViewDefault().mode, QByteArray("list"));
     }
 
     void failedSaveReportsErrorAndStaysUnsaved() {
@@ -827,87 +834,64 @@ private Q_SLOTS:
         button(dialog, QDialogButtonBox::Ok)->click();
         QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
 
-        QCOMPARE(app()->settings().viewMode(), Fm::FolderView::ThumbnailMode);
+        QCOMPARE(app()->settings().folderViewDefault().mode, QByteArray("xl"));
         QVERIFY2(current->explorerViewModeId() && QByteArray(current->explorerViewModeId()) == "xl",
                  "Aplicar às Pastas must keep the current tab's Extra grandes choice");
         QVERIFY2(background->explorerViewModeId() && QByteArray(background->explorerViewModeId()) == "xl",
                  "...and the background tab's choice of the same libfm mode");
         QCOMPARE(legacy->viewMode(), Fm::FolderView::ThumbnailMode);
-        QVERIFY(!legacy->explorerViewModeId());
+        QCOMPARE(QByteArray(legacy->explorerViewModeId()), QByteArray("xl"));   // p19: the very mode, not only the libfm one it shares with "large"
         for(auto* page : {background, legacy, current}) QVERIFY(page->showHidden());
         QVERIFY2(background->statusText() != before, "background tab status text is stale after showing hidden items");
         QCOMPARE(background->statusText(), current->statusText());
         QCOMPARE(legacy->statusText(), current->statusText());
     }
 
-    // Wave 5, item B: "Mostrar o número de itens e o espaço livre na barra de status" (off by default, persisted, live in every window).
-    void centeredStatusInfoCheckboxIsOffByDefault_appliesCancelsRestoresAndPersists() {
+    // Wave 5, item B: "Mostrar o número de itens e o espaço livre na barra de status" (off by default, persisted, live in every window). In Preferences
+    // > User Interface since p19 (Folder Options before).
+    void centeredStatusInfoCheckboxIsOffByDefault_appliesCancelsAndPersists() {
         QTemporaryDir root;
         QVERIFY(root.isValid());
         auto& settings = app()->settings();
         settings.setCenteredStatusInfo(false);
         MainWindow window(path(root.path()));
+        MainWindow second(path(root.path()));
         window.show();
+        second.show();
         QVERIFY(!window.findChild<StatusBar*>()->centeredInfo());
-        auto* dialog = open(window);
-        QVERIFY(dialog);
-        verifySheetSize(dialog);
-        auto* tabs = dialog->findChild<QTabWidget*>();
-        tabs->setCurrentIndex(1);   // 0.2.4: the status-bar checkbox lives on \"Modo de Exibição\", no longer on Geral
-        QWidget* page = tabs->currentWidget();
-        auto* box = dialog->findChild<QCheckBox*>(QStringLiteral("centeredStatusInfo"));
-        QVERIFY2(box, "Modo de Exibição must carry the status-bar checkbox");
-        QCOMPARE(box->text(), QStringLiteral("Mostrar número de itens e espaço livre na barra de status"));
-        QVERIFY(box->isEnabled());
-        QVERIFY(!box->isChecked());                                   // default: off
-        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        QVERIFY(box->toolTip().contains(QStringLiteral("centralizado")));
-        // it fits: inside the page, as wide as its text, not overlapping its neighbours, and every line of its text visible
-        QVERIFY(box->isVisibleTo(page));
-        const QRect pageRect = page->rect();
-        const QRect boxRect(box->mapTo(page, QPoint(0, 0)), box->size());
-        QVERIFY2(pageRect.contains(boxRect), qPrintable(QStringLiteral("sticks out of the page: %1 %2").arg(boxRect.right()).arg(boxRect.bottom())));
-        QVERIFY2(box->width() >= box->sizeHint().width(), qPrintable(QStringLiteral("clipped: %1 < %2").arg(box->width()).arg(box->sizeHint().width())));
-        QVERIFY2(box->height() >= box->sizeHint().height(), qPrintable(QStringLiteral("cut: %1 < %2").arg(box->height()).arg(box->sizeHint().height())));
-        for(auto* other : page->findChildren<QAbstractButton*>()) {
-            if(other == box || !other->isVisibleTo(page)) continue;
-            QVERIFY2(!boxRect.intersects(QRect(other->mapTo(page, QPoint(0, 0)), other->size())), qPrintable(other->objectName() + QStringLiteral(" overlaps the status checkbox")));
-        }
-        if(!qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS").isEmpty()) QVERIFY(dialog->grab().save(QDir(qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS")).filePath(QStringLiteral("options-general-statusinfo.png"))));
+        const auto box = [](QDialog* d) { return d->findChild<QCheckBox*>(QStringLiteral("centeredStatusInfo")); };
+        const auto click = [](QAbstractButton* b) { QTest::mouseClick(b, Qt::LeftButton, {}, QPoint(8, b->height() / 2)); };
+        QPointer<QDialog> prefs = openPreferences(QStringLiteral("ui"));
+        QVERIFY(prefs);
+        QVERIFY2(box(prefs) && box(prefs)->isVisible(), "Preferences > User Interface must carry the status-bar checkbox");
+        QCOMPARE(box(prefs)->text(), QStringLiteral("Mostrar número de itens e espaço livre na barra de status"));
+        QVERIFY(!box(prefs)->isChecked());                              // default: off
+        QVERIFY(box(prefs)->toolTip().contains(QStringLiteral("centralizado")));
+        click(box(prefs));                                              // Cancel discards
+        QVERIFY(box(prefs)->isChecked());
+        QTest::mouseClick(button(prefs, QDialogButtonBox::Cancel), Qt::LeftButton);
+        QTRY_VERIFY(!prefs);
+        QVERIFY(!settings.centeredStatusInfo() && !window.findChild<StatusBar*>()->centeredInfo());
 
-        box->setChecked(true);                                        // Cancel discards
-        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        QTest::keyClick(dialog, Qt::Key_Escape);
-        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
-        QVERIFY(!settings.centeredStatusInfo());
-        QVERIFY(!window.findChild<StatusBar*>()->centeredInfo());
-
-        dialog = open(window);
-        box = dialog->findChild<QCheckBox*>(QStringLiteral("centeredStatusInfo"));
-        QVERIFY(!box->isChecked());
-        box->setChecked(true);
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Apply), Qt::LeftButton);   // Apply: live, the dialog stays
+        prefs = openPreferences(QStringLiteral("ui"));
+        QVERIFY(!box(prefs)->isChecked());
+        click(box(prefs));
+        QTest::mouseClick(button(prefs, QDialogButtonBox::Apply), Qt::LeftButton);   // Apply: live in every window, the dialog stays
+        QVERIFY(prefs && prefs->isVisible());
         QVERIFY(settings.centeredStatusInfo());
-        QVERIFY(window.findChild<StatusBar*>()->centeredInfo());
-        QVERIFY(!button(dialog, QDialogButtonBox::Apply)->isEnabled());
+        QVERIFY(window.findChild<StatusBar*>()->centeredInfo() && second.findChild<StatusBar*>()->centeredInfo());
         const QString file = settings.profileDir(QStringLiteral("folder-options-test")) + QStringLiteral("/settings.conf");
         QVERIFY(QSettings(file, QSettings::IniFormat).value(QStringLiteral("Behavior/CenteredStatusInfo")).toBool());   // persisted
         settings.load(QStringLiteral("folder-options-test"));                                                             // ...and read back
         QVERIFY(settings.centeredStatusInfo());
-        // a second window opened afterwards starts with it on
-        MainWindow second(path(root.path()));
-        QVERIFY(second.findChild<StatusBar*>()->centeredInfo());
+        MainWindow third(path(root.path()));                            // a window opened afterwards starts with it on
+        QVERIFY(third.findChild<StatusBar*>()->centeredInfo());
 
-        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreViewDefaults"));
-        QTest::mouseClick(restore, Qt::LeftButton);                   // Restore Defaults: off, applied only on Apply/OK
-        QVERIFY(!box->isChecked());
-        QVERIFY(button(dialog, QDialogButtonBox::Apply)->isEnabled());
-        QVERIFY(settings.centeredStatusInfo());
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
-        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        click(box(prefs));                                              // and off again
+        QTest::mouseClick(button(prefs, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!prefs);
         QVERIFY(!settings.centeredStatusInfo());
-        QVERIFY(!window.findChild<StatusBar*>()->centeredInfo());
-        QVERIFY(!second.findChild<StatusBar*>()->centeredInfo());     // every window follows
+        QVERIFY(!window.findChild<StatusBar*>()->centeredInfo() && !second.findChild<StatusBar*>()->centeredInfo());
         QVERIFY(!QSettings(file, QSettings::IniFormat).value(QStringLiteral("Behavior/CenteredStatusInfo")).toBool());
     }
 
@@ -1098,15 +1082,10 @@ private Q_SLOTS:
         QTRY_VERIFY(window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")) == nullptr);
     }
 
-    // Integration (wave 5 A+B+C on the same fixed 380x487 page): the real Geral page carries, at once, the new "status bar" check box and the
-    // "Personalizar…" button of the context-menu editor. Every control keeps its own room (nothing overlaps, nothing is cut), the dialog keeps its
-    // measured size, and the button really opens the editor window from this APPLICATION-MODAL dialog: usable at once (input is not blocked) and
-    // still there, as an independent window, once the dialog is gone.
-    void generalPageKeepsEveryControlWhole_andCustomizeOpensTheMenuEditor() {
+    // Both pages that used to carry the rows now in Preferences keep every control whole: nothing overlaps, sticks out or is cut.
+    void theFirstTwoPagesKeepEveryControlWhole() {
         QTemporaryDir root;
         QVERIFY(root.isValid());
-        ExplorerMenuStore::setFilePathOverride(root.filePath(QStringLiteral("ctx/context-menu.json")));
-        const auto resetStore = qScopeGuard([] { ExplorerMenuStore::setFilePathOverride(QString()); });
         MainWindow window(path(root.path()));
         window.show();
         QVERIFY(QTest::qWaitForWindowExposed(&window));
@@ -1115,94 +1094,35 @@ private Q_SLOTS:
         QVERIFY(QTest::qWaitForWindowExposed(dialog));
         verifySheetSize(dialog);
         auto* tabs = dialog->findChild<QTabWidget*>();
-        tabs->setCurrentIndex(1);   // 0.2.4: the status-bar, icon-theme and classic-menu rows moved from Geral to \"Modo de Exibição\"
-        QWidget* page = tabs->currentWidget();
-        auto* custom = dialog->findChild<QPushButton*>(QStringLiteral("customizeContextMenu"));
-        auto* statusBox = dialog->findChild<QCheckBox*>(QStringLiteral("centeredStatusInfo"));
-        auto* classic = dialog->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
-        auto* restore = dialog->findChild<QPushButton*>(QStringLiteral("restoreViewDefaults"));
-        auto* removeIcons = dialog->findChild<QPushButton*>(QStringLiteral("removeDownloadedIcons"));
-        QVERIFY(custom && statusBox && classic && restore && removeIcons);
-        for(QAbstractButton* b : {static_cast<QAbstractButton*>(custom), static_cast<QAbstractButton*>(statusBox), static_cast<QAbstractButton*>(classic), static_cast<QAbstractButton*>(restore), static_cast<QAbstractButton*>(removeIcons)}) {
-            QVERIFY2(b->isVisibleTo(page), qPrintable(b->objectName()));
-            QVERIFY2(page->rect().contains(QRect(b->mapTo(page, QPoint(0, 0)), b->size())), qPrintable(b->objectName() + QStringLiteral(" sticks out of the page")));
-            QVERIFY2(b->width() >= b->sizeHint().width() && b->height() >= b->sizeHint().height(), qPrintable(b->objectName() + QStringLiteral(" is smaller than its own size hint")));
-        }
-        QCOMPARE(custom->text(), QStringLiteral("Personalizar…"));
-        QVERIFY(custom->isEnabled());
-        // no two controls of the page overlap (the page is full: the checkbox, the button and the groups share it)
-        const QList<QAbstractButton*> all = page->findChildren<QAbstractButton*>();
-        for(int i = 0; i < all.size(); ++i) {
-            if(!all[i]->isVisibleTo(page)) continue;
-            const QRect a(all[i]->mapTo(page, QPoint(0, 0)), all[i]->size());
-            for(int j = i + 1; j < all.size(); ++j) {
-                if(!all[j]->isVisibleTo(page)) continue;
-                const QRect b(all[j]->mapTo(page, QPoint(0, 0)), all[j]->size());
-                QVERIFY2(!a.intersects(b), qPrintable(all[i]->objectName() + QStringLiteral(" (") + all[i]->text() + QStringLiteral(") overlaps ") + all[j]->objectName() + QStringLiteral(" (") + all[j]->text() + QLatin1Char(')')));
+        for(int tab : {0, 1}) {
+            tabs->setCurrentIndex(tab);
+            QWidget* page = tabs->currentWidget();
+            QList<QAbstractButton*> all;
+            for(auto* b : page->findChildren<QAbstractButton*>()) if(b->isVisibleTo(page) && !b->text().isEmpty()) all << b;
+            QVERIFY(all.size() > 3);
+            for(int i = 0; i < all.size(); ++i) {
+                QVERIFY2(all[i]->height() >= all[i]->sizeHint().height(), qPrintable(all[i]->text() + QStringLiteral(" is cut")));
+                const QRect a(all[i]->mapTo(page, QPoint(0, 0)), all[i]->size());
+                for(int j = i + 1; j < all.size(); ++j) {
+                    const QRect b(all[j]->mapTo(page, QPoint(0, 0)), all[j]->size());
+                    QVERIFY2(!a.intersects(b) || all[i]->parentWidget() != all[j]->parentWidget(), qPrintable(all[i]->text() + QStringLiteral(" overlaps ") + all[j]->text()));
+                }
             }
+            QVERIFY2(page->layout()->minimumSize().height() <= page->height(), qPrintable(QStringLiteral("page minimum %1 > page %2").arg(page->layout()->minimumSize().height()).arg(page->height())));
         }
-        // the layout itself fits the page (nothing is squeezed below its minimum)
-        QVERIFY2(page->layout()->minimumSize().height() <= page->height(), qPrintable(QStringLiteral("page minimum %1 > page %2").arg(page->layout()->minimumSize().height()).arg(page->height())));
-        // every check box keeps ALL the lines of its caption
-        for(auto* box : page->findChildren<QCheckBox*>()) {
-            if(!box->isVisibleTo(page) || box->text().isEmpty()) continue;
-            QVERIFY2(box->height() >= box->sizeHint().height(), qPrintable(box->text() + QStringLiteral(": cut ") + QString::number(box->height()) + QLatin1Char('<') + QString::number(box->sizeHint().height())));
-        }
-        // a real click (the window system path, at the indicator and on the text) toggles it: nothing sits on top of it
-        for(const QPoint at : {QPoint(8, statusBox->height() / 2), QPoint(statusBox->width() / 2, statusBox->height() / 2)}) {
-            QWidget* hit = page->childAt(statusBox->mapTo(page, at));
-            QVERIFY2(hit == statusBox, qPrintable(QStringLiteral("at %1,%2 the widget on top is %3 \"%4\"").arg(at.x()).arg(at.y()).arg(QString::fromLatin1(hit ? hit->metaObject()->className() : "null"), hit ? hit->objectName() : QString())));
-            QTest::mouseClick(statusBox, Qt::LeftButton, {}, at);
-            QVERIFY2(statusBox->isChecked(), "a click on the status-bar check box did not toggle it");
-            QTest::mouseClick(statusBox, Qt::LeftButton, {}, at);
-            QVERIFY(!statusBox->isChecked());
-        }
-        if(!qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS").isEmpty()) QVERIFY(dialog->grab().save(QDir(qEnvironmentVariable("EXPLORER_OPTIONS_ARTIFACTS")).filePath(QStringLiteral("options-general-everything.png"))));
-
-        // the button opens the editor as a TRANSIENT window of the modal dialog, and it is usable right away
-        const auto findEditor = [&]() -> QDialog* {
-            for(QWidget* w : QApplication::topLevelWidgets())
-                if(w->objectName() == QLatin1String("explorerMenuEditor") && w->isVisible()) return qobject_cast<QDialog*>(w);
-            return nullptr;
-        };
-        QVERIFY(!findEditor());
-        QTest::mouseClick(custom, Qt::LeftButton);
-        QDialog* editor = findEditor();
-        QVERIFY2(editor, "Personalizar… did not open the editor");
-        QPointer<QDialog> guard(editor);
-        QVERIFY(QTest::qWaitForWindowExposed(editor));
-        QVERIFY(!editor->parentWidget());                                   // not a child: a child crashed the application when Options was dismissed
-        QCOMPARE(editor->windowHandle()->transientParent(), dialog->windowHandle());
-        QCOMPARE(editor->windowModality(), Qt::NonModal);
-        auto* surfaces = editor->findChild<QTabBar*>(QStringLiteral("menuEditorSurfaces"));
-        QVERIFY(surfaces);
-        QCOMPARE(surfaces->currentIndex(), 0);
-        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(1).center());   // real input, delivered through the window system path
-        QTRY_COMPARE(surfaces->currentIndex(), 1);                                        // ...so the modal dialog does not block it
-        // the Options style sheet does not leak onto the editor (its buttons keep the editor's own look)
-        QVERIFY2(!editor->styleSheet().isEmpty(), "the editor styles itself");
-        // a second click on "Personalizar…" raises the same window instead of opening another
-        QTest::mouseClick(custom, Qt::LeftButton);
-        int editors = 0;
-        for(QWidget* w : QApplication::topLevelWidgets()) editors += w->objectName() == QLatin1String("explorerMenuEditor") && w->isVisible();
-        QCOMPARE(editors, 1);
-        // dismissing Options (which deletes it) leaves the editor open, alive and usable as an independent window
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
-        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
-        QCoreApplication::processEvents();
-        QVERIFY(guard);
-        QVERIFY(guard->isVisible());
-        QVERIFY(guard->windowFlags() & Qt::FramelessWindowHint);
-        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(0).center());
-        QTRY_COMPARE(surfaces->currentIndex(), 0);
-        QTest::qWait(50);                                                                 // events queued by the deletion are delivered: no dangling style
-        guard->close();
-        QTRY_VERIFY(!guard);
+        QTest::keyClick(dialog, Qt::Key_Escape);
     }
 
-    // Security review (10): the editor stays open after Options is dismissed; Options is reopened (application-modal again) and «Personalizar…» is
-    // clicked again. The existing, parentless editor is raised - and must take real input although the modal dialog is up.
-    void reopeningOptionsAndClickingCustomizeAgainLeavesTheOpenEditorUsable() {
+    // "Personalizar…" opens the context-menu editor from Preferences, also when Preferences is stacked over the APPLICATION-MODAL Folder Options:
+    // usable at once (input is not blocked), one window only, and still there, independent, once the dialogs are gone. (Security review 10: clicking
+    // it again from a new modal dialog raises the same editor, which must take real input.)
+    void customizeOpensTheMenuEditorFromPreferences_data() {
+        QTest::addColumn<bool>("overFolderOptions");
+        QTest::newRow("from the menu") << false;
+        QTest::newRow("over Folder Options") << true;
+    }
+    void customizeOpensTheMenuEditorFromPreferences() {
+        QFETCH(bool, overFolderOptions);
         QTemporaryDir root;
         QVERIFY(root.isValid());
         ExplorerMenuStore::setFilePathOverride(root.filePath(QStringLiteral("ctx/context-menu.json")));
@@ -1210,42 +1130,52 @@ private Q_SLOTS:
         MainWindow window(path(root.path()));
         window.show();
         QVERIFY(QTest::qWaitForWindowExposed(&window));
-        const auto findEditor = [&]() -> QDialog* {
+        const auto editors = [] {
+            QList<QDialog*> found;
             for(QWidget* w : QApplication::topLevelWidgets())
-                if(w->objectName() == QLatin1String("explorerMenuEditor") && w->isVisible()) return qobject_cast<QDialog*>(w);
-            return nullptr;
+                if(w->objectName() == QLatin1String("explorerMenuEditor") && w->isVisible()) found << qobject_cast<QDialog*>(w);
+            return found;
         };
-        // 1st time: Options -> Personalizar... -> dismiss Options: the editor lives on, independent
-        auto* dialog = open(window);
-        QVERIFY(dialog && QTest::qWaitForWindowExposed(dialog));
-        QTest::mouseClick(dialog->findChild<QPushButton*>(QStringLiteral("customizeContextMenu")), Qt::LeftButton);
-        QDialog* editor = findEditor();
-        QVERIFY(editor);
-        QPointer<QDialog> guard(editor);
-        QVERIFY(QTest::qWaitForWindowExposed(editor));
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
-        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
-        QTest::qWait(100);
-        QVERIFY(guard && guard->isVisible());
-        QVERIFY2(!guard->windowHandle()->transientParent(), "the editor must be independent once Options is gone");
-        // 2nd time: the editor is still open when Options is opened again and «Personalizar…» is clicked again
-        dialog = open(window);
-        QVERIFY(dialog && QTest::qWaitForWindowExposed(dialog));
-        QTest::mouseClick(dialog->findChild<QPushButton*>(QStringLiteral("customizeContextMenu")), Qt::LeftButton);
-        QCOMPARE(findEditor(), editor);                                     // the same window, raised (not a second one)
-        QCOMPARE(guard->windowHandle()->transientParent(), dialog->windowHandle());
-        auto* surfaces = guard->findChild<QTabBar*>(QStringLiteral("menuEditorSurfaces"));
-        QVERIFY(surfaces);
-        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(1).center());
-        QTRY_COMPARE(surfaces->currentIndex(), 1);                         // a real click is delivered: the modal dialog does not block it
-        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
-        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
-        QTest::qWait(100);
-        QVERIFY(guard && guard->isVisible());
-        QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(0).center());
-        QTRY_COMPARE(surfaces->currentIndex(), 0);
-        guard->close();
-        QTRY_VERIFY(!guard);
+        QPointer<QDialog> editor;
+        for(int round = 0; round < 2; ++round) {                            // the second time the editor of the first is still open
+            QDialog* options = nullptr;
+            if(overFolderOptions) {
+                options = open(window);
+                QVERIFY(options && QTest::qWaitForWindowExposed(options));
+                options->findChild<QTabWidget*>()->setCurrentIndex(3);
+                QTest::mouseClick(options->findChild<QPushButton*>(QStringLiteral("openPreferences")), Qt::LeftButton);
+            }
+            QPointer<QDialog> prefs = openPreferences(QStringLiteral("ui"));
+            QVERIFY(prefs && QTest::qWaitForWindowExposed(prefs));
+            QCOMPARE(prefs->windowModality(), overFolderOptions ? Qt::ApplicationModal : Qt::NonModal);
+            auto* custom = prefs->findChild<QPushButton*>(QStringLiteral("customizeContextMenu"));
+            QVERIFY(custom && custom->isVisible() && custom->isEnabled());
+            QCOMPARE(custom->text(), QStringLiteral("Personalizar…"));
+            QTest::mouseClick(custom, Qt::LeftButton);
+            QCOMPARE(editors().size(), 1);
+            if(round == 0) editor = editors().first();
+            else QCOMPARE(editors().first(), editor.data());                // the same window, raised (not a second one)
+            QVERIFY(QTest::qWaitForWindowExposed(editor));
+            QVERIFY(!editor->parentWidget());                               // not a child: a child crashed the application when the dialog was dismissed
+            if(overFolderOptions) QCOMPARE(editor->windowHandle()->transientParent(), prefs->windowHandle());
+            auto* surfaces = editor->findChild<QTabBar*>(QStringLiteral("menuEditorSurfaces"));
+            QVERIFY(surfaces);
+            QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(1).center());   // a real click is delivered: the modal dialog does not block it
+            QTRY_COMPARE(surfaces->currentIndex(), 1);
+            QTest::mouseClick(button(prefs, QDialogButtonBox::Ok), Qt::LeftButton);
+            QTRY_VERIFY(!prefs);
+            if(options) {
+                QTest::mouseClick(button(options, QDialogButtonBox::Ok), Qt::LeftButton);
+                QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+            }
+            QTest::qWait(100);                                              // events queued by the deletion are delivered: no dangling style
+            QVERIFY(editor && editor->isVisible());
+            QVERIFY2(!editor->windowHandle()->transientParent(), "the editor must be independent once the dialog is gone");
+            QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(0).center());
+            QTRY_COMPARE(surfaces->currentIndex(), 0);
+        }
+        editor->close();
+        QTRY_VERIFY(!editor);
     }
 
     void clearingHistoryIsLocalAndTransactional() {

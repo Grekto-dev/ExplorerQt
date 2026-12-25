@@ -80,7 +80,9 @@ the settings list the caption of the row in focus is white on blue.
   files, windows at logon, libraries, search index, compressed files. "Search with a virtual assistant and the cloud" was removed: Windows has no such row.
 - **Preferences** is not a tab any more. It is the link "Open Preferences…" in the free corner of General, on the row of Restore Defaults (on its own
   line when the two captions do not fit). The advanced menu still opens it.
-- **The rows that move to Preferences** sit in one block per page (`folderOptionsMovedRows`), outside the measured layout. The tests hide the block.
+- **Rows that Windows does not have** (status bar text, icon theme, classic context menus, new tabs) live in Preferences only.
+- **The text of the "Folder views" group** is ours: "Apply to Folders" also carries the sorting, and "Reset Folders" goes back to the default chosen in
+  Preferences > Folders.
 - **Pictures** are drawn in code; the folder is the project's own drawing, whatever the icon theme.
 - **Keyboard:** Tab stops at the chosen radio button of each group. In the settings list Up, Down, Home and End walk the rows without changing them and
   Space changes the row, as in the Windows tree. Each row is still a Tab stop (in Windows the tree is one).

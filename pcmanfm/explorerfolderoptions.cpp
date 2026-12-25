@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "explorersearchmodel.h"
+#include "explorercontent.h"
 #include "explorerfolderviews.h"
 #include "explorerfolderoptions.h"
 
@@ -10,7 +11,6 @@
 #include "explorerhomestore.h"
 #include "explorericons.h"
 #include "explorericontheme.h"
-#include "explorermenueditor.h"
 #include "explorermessagebox.h"
 #include "explorerthumbcache.h"
 #include "mainwindow.h"
@@ -58,7 +58,6 @@ struct Options {
     // Factory values of the same keys as Settings::Settings(); a static struct because constructing a
     // Settings probes GIO (trash:///) synchronously.
     static constexpr Options defaults() { return {false, false, false, false, false, false, true, true, true}; }
-    static constexpr Fm::FolderView::ViewMode defaultViewMode() { return Fm::FolderView::DetailedListMode; }
 
     static Options read(const Settings& settings) {
         return {settings.openActivatedFoldersInNewWindow(), settings.singleClick(), settings.showHidden(),
@@ -133,6 +132,7 @@ public:
             if((qobject_cast<QAbstractButton*>(control) && !control->property("listRow").toBool()) || qobject_cast<QComboBox*>(control)) cue->watch(control);
         }
 
+        connect(ExplorerIconTheme::instance(), &ExplorerIconTheme::changed, this, [this] { refreshGroupGlyphs(); });   // chosen in Preferences, which opens over this window
         loadControls(saved_);
         tabs_->tabBar()->setFocus(Qt::OtherFocusReason);
     }
@@ -307,16 +307,6 @@ private:
         row->addWidget(restore);
         page->addLayout(row);
     }
-    // Rows that Windows does not have and that move to Preferences: one block per page, outside the measured layout.
-    static QVBoxLayout* movedRows(QVBoxLayout* page, int index) {
-        auto* block = new QWidget;
-        block->setObjectName(QStringLiteral("folderOptionsMovedRows"));
-        auto* rows = new QVBoxLayout(block);
-        rows->setContentsMargins(0, 6, 0, 6);
-        rows->setSpacing(4);
-        page->insertWidget(index, block);
-        return rows;
-    }
 
     QWidget* generalPage() {
         auto* page = new QWidget;
@@ -378,7 +368,6 @@ private:
         privacy->addLayout(history);
         connect(clear_, &QPushButton::clicked, this, [this] { clearPending_ = true; updateDirty(); });
 
-        const int movedAt = layout->count();
         layout->addSpacing(u_(2));
         layout->addStretch();   // the buttons of the page sit at its lower edge
         auto* restore = restoreButton(QStringLiteral("restoreGeneralDefaults"), [this] {
@@ -387,7 +376,6 @@ private:
             (defaults.singleClick ? singleClick_ : doubleClick_)->setChecked(true);
             showRecent_->setChecked(defaults.showRecent);
             showFrequent_->setChecked(defaults.showFrequent);
-            restoreNewTab();
         });
         // The link takes the free corner beside the button, or its own line above when the two captions are too long for one.
         auto* link = preferencesLink();
@@ -395,113 +383,11 @@ private:
         const bool together = fm.horizontalAdvance(link->text()) + qMax(u_(92), fm.horizontalAdvance(restore->text())) + u_(6 + 14 + 8) <= u_(327);
         if(!together) layout->addWidget(link, 0, Qt::AlignLeft);
         addRestoreRow(layout, restore, 2, together ? link : nullptr);
-
-        buildNewTabRow(movedRows(layout, movedAt));   // on its way to Preferences: delete this line (and `movedAt`) with the row
         return page;
     }
 
-    // Icon theme row (Appearance/IconTheme): "Tema de ícones: [Fluent (padrão) | Windows]  [Remover ícones baixados]"; the note is a tooltip here.
-    // Self-contained like the rows around it, but IMMEDIATE (it does not wait for Apply / OK, nor does Restore Defaults touch it): selecting
-    // Windows opens the disclaimer popup and downloads, so it cannot be a deferred change. Same control, same state as Preferences (they
-    // follow ExplorerIconTheme::changed).
-    void buildIconSetRow(QVBoxLayout* layout) {
-        auto* row = new QHBoxLayout;
-        row->setSpacing(8);
-        auto* label = note(tr("Tema de ícones:"));
-        iconTheme_ = new QComboBox;
-        iconTheme_->setObjectName(QStringLiteral("iconTheme"));
-        iconTheme_->setAccessibleName(tr("Tema de ícones"));
-        iconTheme_->addItem(ExplorerIconTheme::comboFluentText(), QStringLiteral("fluent"));
-        iconTheme_->addItem(ExplorerIconTheme::comboWindowsText(), QStringLiteral("windows"));
-        iconTheme_->setToolTip(ExplorerIconTheme::windowsNote());
-        removeIcons_ = action(ExplorerIconTheme::removeButtonText(), QStringLiteral("removeDownloadedIcons"));
-        removeIcons_->setToolTip(tr("Volta ao tema Fluent e apaga os ícones do Windows baixados.") + QLatin1Char('\n') + ExplorerIconTheme::windowsNote());
-        row->addWidget(label);
-        row->addWidget(iconTheme_, 1);
-        row->addWidget(removeIcons_);
-        // The note "Os ícones do Windows são baixados após sua confirmação." is the tooltip and the accessible description of the combo and of
-        // the button; Preferences shows it as a visible line.
-        iconTheme_->setAccessibleDescription(ExplorerIconTheme::windowsNote());
-        removeIcons_->setAccessibleDescription(ExplorerIconTheme::windowsNote());
-        layout->addLayout(row);
-        syncIconTheme();
-        connect(iconTheme_, &QComboBox::activated, this, [this](int index) {
-            if(index == 1) ExplorerIconTheme::requestWindows(this);
-            else ExplorerIconTheme::useFluent();
-            syncIconTheme();
-            refreshGroupGlyphs();
-        });
-        connect(removeIcons_, &QPushButton::clicked, this, [this] { ExplorerIconTheme::removeDownloaded(); syncIconTheme(); refreshGroupGlyphs(); });
-        connect(ExplorerIconTheme::instance(), &ExplorerIconTheme::changed, this, [this] { syncIconTheme(); refreshGroupGlyphs(); });
-    }
-    void syncIconTheme() {
-        if(!iconTheme_) return;
-        const QSignalBlocker block(iconTheme_);
-        iconTheme_->setCurrentIndex(ExplorerIconTheme::windowsActive() ? 1 : 0);
-        removeIcons_->setEnabled(ExplorerIconTheme::hasDownloaded());
-    }
-    // "Mostrar número de itens e espaço livre na barra de status" (Behavior/CenteredStatusInfo, default off). Self-contained like the two rows
-    // above: own control, own saved value, own apply step (live: every window's status bar follows through MainWindow::updateFromSettings).
-    void buildStatusInfoRow(QVBoxLayout* layout) {
-        savedStatusInfo_ = settings_.centeredStatusInfo();
-        statusInfo_ = option<QCheckBox>(layout, tr("Mostrar número de itens e espaço livre na barra de status"), QStringLiteral("centeredStatusInfo"));
-        statusInfo_->setToolTip(tr("Mostra na barra de status, centralizado na janela, o número de itens da pasta e o espaço livre da unidade em que ela está (por exemplo, “9 itens, 52,5 GB livres”). Desmarcado, a barra mostra só o número de itens, à esquerda. Pastas virtuais, como Este Computador, não mostram espaço livre."));
-        statusInfo_->setChecked(savedStatusInfo_);
-    }
-    // w20 (H6) "Abrir novas abas em: [Início | Esta pasta]" (Behavior/NewTabOpensHome, default Home as measured on Windows 11): what "+", Ctrl+T and the
-    // double click on the tab strip open. Same shape as the rows around it: own control, own saved value, own apply step (read at each new tab: nothing to refresh).
-    void buildNewTabRow(QVBoxLayout* layout) {
-        savedNewTabHome_ = settings_.newTabOpensHome();
-        auto* row = new QHBoxLayout;
-        row->setSpacing(8);
-        auto* label = note(tr("Abrir novas abas em:"));
-        newTab_ = new QComboBox;
-        newTab_->setObjectName(QStringLiteral("newTabOpensHome"));
-        newTab_->setAccessibleName(tr("Abrir novas abas em"));
-        newTab_->addItem(tr("Início"), true);
-        newTab_->addItem(tr("Esta pasta"), false);
-        newTab_->setToolTip(tr("O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início."));
-        row->addWidget(label);
-        row->addWidget(newTab_, 1);
-        layout->addLayout(row);
-        newTab_->setCurrentIndex(savedNewTabHome_ ? 0 : 1);
-        connect(newTab_, &QComboBox::currentIndexChanged, this, [this] { updateDirty(); });
-    }
-    void restoreNewTab() { if(newTab_) newTab_->setCurrentIndex(0); }   // default: Home
-    bool newTabDirty() const { return newTab_ && newTab_->currentData().toBool() != savedNewTabHome_; }
-    void applyNewTab() { if(newTabDirty()) settings_.setNewTabOpensHome(newTab_->currentData().toBool()); }
-
-    void restoreStatusInfo() { if(statusInfo_) statusInfo_->setChecked(false); }   // default: off
-    bool statusInfoDirty() const { return statusInfo_ && statusInfo_->isChecked() != savedStatusInfo_; }
-    void applyStatusInfo() { if(statusInfoDirty()) settings_.setCenteredStatusInfo(statusInfo_->isChecked()); }   // the windows follow in apply()
-
-    // The icon theme changes at once (see buildIconSetRow): Restore Defaults, Apply and OK leave it as it is.
     void refreshGroupGlyphs() {
         for(auto* glyph : findChildren<QWidget*>(QStringLiteral("folderOptionsGlyph"))) glyph->update();
-    }
-
-    // "Menus de contexto" row (context-menu style). Self-contained: own control, own saved value, own apply step.
-    // On the "Modo de Exibição" page, next to the status info and icon theme rows (they were on the Geral page until 0.2.4).
-    void buildContextMenuStyleRow(QVBoxLayout* layout) {
-        savedClassicMenu_ = settings_.refreshClassicContextMenu();   // what the file says now, also when another process saved it
-        auto* row = new QHBoxLayout;
-        row->setSpacing(8);
-        classicMenu_ = option<QCheckBox>(row, tr("Usar menus de contexto clássicos\n(sem a barra de ações)"), QStringLiteral("classicContextMenu"));
-        customizeMenu_ = action(tr("Personalizar…"), QStringLiteral("customizeContextMenu"));
-        customizeMenu_->setToolTip(tr("Personalizar menu de contexto…\nReordenar, adicionar entradas e subentradas com comandos próprios, exportar e importar."));
-        customizeMenu_->setAccessibleName(tr("Personalizar menu de contexto"));
-        connect(customizeMenu_, &QPushButton::clicked, this, [this] { showExplorerMenuEditor(this); });
-        row->addWidget(customizeMenu_, 0, Qt::AlignVCenter);
-        layout->addLayout(row);
-        classicMenu_->setToolTip(tr("Abre direto o menu clássico ao clicar com o botão direito, em vez do menu com a barra de ações. Vale para todas as janelas abertas."));
-        classicMenu_->setChecked(savedClassicMenu_);
-    }
-    void restoreContextMenuStyle() { if(classicMenu_) classicMenu_->setChecked(false); }
-    bool contextMenuStyleDirty() const { return classicMenu_ && classicMenu_->isChecked() != savedClassicMenu_; }
-    // Menus are built at every popup, so no window needs refreshing.
-    void applyContextMenuStyle() {
-        if(!contextMenuStyleDirty()) return;
-        settings_.setClassicContextMenu(classicMenu_->isChecked());   // the saved value follows only a successful save (apply())
     }
 
     QWidget* viewPage() {
@@ -512,28 +398,29 @@ private:
         auto* what = new QHBoxLayout;
         what->setContentsMargins(u_.margins(54, 0, 0, 0));   // beside the picture; long buttons may run under it
         what->addStrut(u_(52));
-        what->addWidget(caption(tr("Você pode aplicar este modo de exibição (como Detalhes ou Ícones) a todas as pastas.")), 1, Qt::AlignTop);
+        what->addWidget(caption(tr("Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências > Pastas.")), 1, Qt::AlignTop);
         mode->addLayout(what);
         auto* modeButtons = new QHBoxLayout;
         modeButtons->setSpacing(u_(17));
         modeButtons->addStretch();
         auto* useCurrent = action(tr("Aplicar às Pastas"), QStringLiteral("applyFolderView"));
-        useCurrent->setToolTip(tr("Usa o modo atual em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma."));
+        useCurrent->setToolTip(tr("Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma."));
         auto* resetFolders = action(tr("Redefinir Pastas"), QStringLiteral("resetFolderView"));
-        resetFolders->setToolTip(tr("Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta."));
+        resetFolders->setToolTip(tr("Volta ao padrão escolhido em Preferências > Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta."));
+        // This PC, Home and the Recycle Bin have views of their own, which are not for the folders
+        const TabPage* shown = window_->currentPage();
+        useCurrent->setEnabled(shown && !shown->isComputerPage() && !shown->isHomePage() && !explorerIsTrashRoot(shown->path()));
         modeButtons->addWidget(useCurrent);
         modeButtons->addWidget(resetFolders);
         mode->addLayout(modeButtons);
         connect(useCurrent, &QPushButton::clicked, this, [this] {
             if(auto* current = window_->currentPage()) {
-                pendingMode_ = current->viewMode();
-                pendingModeId_ = current->explorerViewModeId() ? QByteArray(current->explorerViewModeId()) : QByteArray();
+                pendingView_ = Settings::FolderViewDefault{current->nearestExplorerViewModeId(), static_cast<Fm::FolderModel::ColumnId>(current->sortColumn()), current->sortOrder()};
             }
             updateDirty();
         });
         connect(resetFolders, &QPushButton::clicked, this, [this] {
-            pendingMode_ = Options::defaultViewMode();
-            pendingModeId_.clear();
+            pendingView_ = Settings::FolderViewDefault{};   // the folders forget what they had; the default chosen in Preferences stays
             updateDirty();
         });
 
@@ -588,24 +475,14 @@ private:
         layout->addSpacing(u_(17));
         addRestoreRow(layout, restoreButton(QStringLiteral("restoreViewDefaults"), [this] {
             const auto defaults = Options::defaults();
-            restoreContextMenuStyle();
-            restoreStatusInfo();
             (defaults.hidden ? showHidden_ : hideHidden_)->setChecked(true);
             alwaysIcons_->setChecked(defaults.iconsOnly);
             if(thumbCache_) thumbCache_->setChecked(true);   // default: the cache is kept (re-ticking never deletes or restores anything)
             rememberViews_->setChecked(defaults.rememberViews);
-            pendingMode_.reset();
+            pendingView_.reset();
             updateDirty();
         }), 1);
-        const int movedAt = layout->count();
         layout->addStretch();
-
-        // On their way to Preferences: delete this block with the rows.
-        rowHeight_ = 21;
-        auto* moved = movedRows(layout, movedAt);
-        buildStatusInfoRow(moved);
-        buildIconSetRow(moved);
-        buildContextMenuStyleRow(moved);
         return page;
     }
 
@@ -696,13 +573,7 @@ private:
     void refreshAfterPreferences() {
         if(apply_ && !apply_->isEnabled()) {
             saved_ = Options::read(settings_);
-            savedClassicMenu_ = settings_.refreshClassicContextMenu();
-            savedStatusInfo_ = settings_.centeredStatusInfo();
-            savedNewTabHome_ = settings_.newTabOpensHome();
             loadControls(saved_);
-            if(newTab_) newTab_->setCurrentIndex(savedNewTabHome_ ? 0 : 1);
-            if(classicMenu_) classicMenu_->setChecked(savedClassicMenu_);
-            if(statusInfo_) statusInfo_->setChecked(savedStatusInfo_);
             savedThumbCache_ = settings_.thumbnailCacheEnabled();
             if(thumbCache_) thumbCache_->setChecked(savedThumbCache_);
             updateDirty();
@@ -730,8 +601,7 @@ private:
 
     void updateDirty() {
         if(!apply_) return;
-        apply_->setEnabled(controls() != saved_ || pendingMode_.has_value() || clearPending_ || contextMenuStyleDirty()
-                               || statusInfoDirty() || newTabDirty() || thumbCacheDirty() || searchCacheDirty());
+        apply_->setEnabled(controls() != saved_ || pendingView_.has_value() || clearPending_ || thumbCacheDirty() || searchCacheDirty());
         clear_->setText(clearPending_ ? tr("Pendente") : tr("Limpar"));
         // Like Windows' Limpar it is always available (the system's own recent list is not countable here): it only waits for Apply / OK.
         clear_->setEnabled(!clearPending_);
@@ -777,22 +647,18 @@ private:
         }
         const auto chosen = controls();
         const bool hiddenChanged = chosen.hidden != saved_.hidden;
-        const bool liveSettingsChanged = chosen.singleClick != saved_.singleClick || chosen.iconsOnly != saved_.iconsOnly || statusInfoDirty();
+        const bool liveSettingsChanged = chosen.singleClick != saved_.singleClick || chosen.iconsOnly != saved_.iconsOnly;
         if(chosen.ownWindow != saved_.ownWindow) settings_.setOpenActivatedFoldersInNewWindow(chosen.ownWindow);
         if(chosen.singleClick != saved_.singleClick) settings_.setSingleClick(chosen.singleClick);
         if(hiddenChanged) settings_.setShowHidden(chosen.hidden);
         if(chosen.iconsOnly != saved_.iconsOnly) settings_.setShowThumbnails(!chosen.iconsOnly);
         if(chosen.rememberViews != saved_.rememberViews) settings_.setRememberFolderViews(chosen.rememberViews);
-        if(pendingMode_) {   // Windows' "Aplicar às Pastas" / "Redefinir Pastas": the mode of every folder, the remembered ones included
-            settings_.setViewMode(*pendingMode_);
-            settings_.setExplorerViewModeDefault(pendingModeId_);
+        if(pendingView_) {   // Windows' "Aplicar às Pastas" / "Redefinir Pastas": the view of every folder, the remembered ones included
+            if(!pendingView_->mode.isEmpty()) settings_.setFolderViewDefault(*pendingView_);
             ExplorerFolderViews::instance()->clear();   // modes, sorts and (wave 26) the columns of every folder
             settings_.setCustomColumnWidths(Settings::defaultColumnWidths());
             settings_.setHiddenColumns({});
         }
-        applyContextMenuStyle();
-        applyStatusInfo();
-        applyNewTab();
         if(thumbCacheDirty()) settings_.setThumbnailCacheEnabled(thumbCache_->isChecked());   // live at once (this process' windows and dialogs)
         const bool dropTextCache = textCache_ && savedTextCache_ && !textCache_->isChecked();
         if(textCache_) {
@@ -819,10 +685,10 @@ private:
         for(auto* widget : QApplication::topLevelWidgets()) {
             if(auto* window = qobject_cast<MainWindow*>(widget)) {
                 if(liveSettingsChanged) window->updateFromSettings(settings_);
-                if(hiddenChanged || pendingMode_) window->applyExplorerFolderDefaults(settings_, hiddenChanged, pendingMode_.has_value());
+                if(hiddenChanged || pendingView_) window->applyExplorerFolderDefaults(settings_, hiddenChanged, pendingView_.has_value());
             }
         }
-        if(liveSettingsChanged || pendingMode_) {
+        if(liveSettingsChanged || pendingView_ || chosen.rememberViews != saved_.rememberViews) {
             // Same tail as the legacy thumbnails action; a no-op while this build has no desktop manager.
             if(liveSettingsChanged) static_cast<Application*>(qApp)->updateDesktopsFromSettings(false);
             for(auto* widget : QApplication::topLevelWidgets()) {
@@ -852,12 +718,9 @@ private:
             });
         }
         savedThumbCache_ = settings_.thumbnailCacheEnabled();
-        pendingMode_.reset();
+        pendingView_.reset();
         clearPending_ = false;
         saved_ = Options::read(settings_);
-        savedClassicMenu_ = settings_.classicContextMenu();
-        savedStatusInfo_ = settings_.centeredStatusInfo();
-        savedNewTabHome_ = settings_.newTabOpensHome();
         loadControls(saved_);
         return true;
     }
@@ -865,18 +728,10 @@ private:
     MainWindow* const window_;
     Settings& settings_;
     Options saved_;
-    std::optional<Fm::FolderView::ViewMode> pendingMode_;
-    QByteArray pendingModeId_;   // Explorer id of the mode (empty = the plain default)
+    std::optional<Settings::FolderViewDefault> pendingView_;   // "Aplicar às Pastas" (the new default) / "Redefinir Pastas" (no mode: keep the default) waiting for Apply
     bool clearPending_ = false;
     bool placed_ = false;
     QPoint placedAt_;
-    QCheckBox* classicMenu_ = nullptr;
-    QPushButton* customizeMenu_ = nullptr;
-    bool savedClassicMenu_ = false;
-    QComboBox* iconTheme_ = nullptr;
-    QPushButton* removeIcons_ = nullptr;
-    QCheckBox* statusInfo_ = nullptr;
-    bool savedStatusInfo_ = false;
     QCheckBox* thumbCache_ = nullptr;
     QCheckBox* textCache_ = nullptr;
     QCheckBox* idleRefresh_ = nullptr;
@@ -885,8 +740,6 @@ private:
     int savedTextCacheMb_ = 256;
     bool savedThumbCache_ = true;
     bool purgeConfirmed_ = false;
-    QComboBox* newTab_ = nullptr;
-    bool savedNewTabHome_ = true;
     const Look::Scale u_;
     QWidget* sheet_ = nullptr;
     int sheetScheme_ = -1;

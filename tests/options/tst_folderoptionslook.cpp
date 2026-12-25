@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // The look of Folder Options against the numbers measured on the Windows 11 property sheet (docs/fidelity/folder-options-look.md). Rectangles are
 // pixels of the 382 x 488 frame at 100 % text; the colours are those of the light window (Windows has no dark one). Our own rows shift some groups:
-// the table says so where it happens. The rows that move to Preferences (block "folderOptionsMovedRows") are hidden first: Windows does not have them.
+// the table says so where it happens.
 #include "application.h"
 #include "explorerdialogchrome.h"
 #include "explorerdialogskin.h"
@@ -56,7 +56,7 @@ struct Sheet {
     std::unique_ptr<MainWindow> window;
     QPointer<QDialog> dialog;
     QTabWidget* tabs = nullptr;
-    explicit Sheet(bool movedRows = false) {
+    Sheet() {
         window = std::make_unique<MainWindow>(Fm::FilePath::fromLocalPath(dir.path().toUtf8().constData()));
         window->show();
         if(const double scale = textScale(); scale != 1.0) {   // after the window: its chrome puts the application font back to 9 pt
@@ -69,7 +69,6 @@ struct Sheet {
         if(!dialog) return;
         (void)QTest::qWaitForWindowExposed(dialog);
         tabs = dialog->findChild<QTabWidget*>();
-        if(!movedRows) for(auto* w : dialog->findChildren<QWidget*>(u"folderOptionsMovedRows"_s)) w->hide();
         QTest::qWait(100);
     }
     ~Sheet() { delete dialog.data(); }
@@ -277,7 +276,7 @@ private Q_SLOTS:
 
     // ---- every enabled control answers to a real click at its mark and turns Apply on; the way back turns it off
     void everyControlAnswersToTheMouse() {
-        Sheet s(true);
+        Sheet s;
         QVERIFY(s.dialog && s.tabs);
         auto* apply = s.dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Apply);
         int clicked = 0;
@@ -493,7 +492,7 @@ private Q_SLOTS:
             if(translator.load(qm.filePath(u"pcmanfm-qt_"_s + lang + u".qm"_s))) QCoreApplication::installTranslator(&translator);
             QGuiApplication::setLayoutDirection(QLocale(lang).textDirection());
             {
-                Sheet s;   // (the rows on their way out have their own page in Preferences)
+                Sheet s;
                 for(int page = 0; page < s.tabs->count(); ++page) {
                     s.tabs->setCurrentIndex(page);
                     QTest::qWait(1);
@@ -519,7 +518,7 @@ private Q_SLOTS:
         done();
     }
 
-    // Captures for the eye (FOLDEROPTIONS_SHOTS=<dir>): the pages, light and dark, without the rows that are on their way out.
+    // Captures for the eye (FOLDEROPTIONS_SHOTS=<dir>): the pages, light and dark.
     void captures() {
         const QString out = qEnvironmentVariable("FOLDEROPTIONS_SHOTS");
         if(out.isEmpty()) QSKIP("FOLDEROPTIONS_SHOTS is not set");
@@ -529,13 +528,13 @@ private Q_SLOTS:
             QCoreApplication::installTranslator(&translator);
             QGuiApplication::setLayoutDirection(QLocale(lang).textDirection());
         }
-        for(const bool moved : {false, true}) for(const bool dark : {false, true}) {
+        for(const bool dark : {false, true}) {
             QApplication::setPalette(scheme(dark));
-            Sheet s(moved);
+            Sheet s;
             for(int page = 0; page < s.tabs->count(); ++page) {
                 s.tabs->setCurrentIndex(page);
                 QTest::qWait(40);
-                QVERIFY(s.grab().save(QDir(out).filePath(u"%1-%2%3.png"_s.arg(dark ? u"dark"_s : u"light"_s).arg(page).arg(moved ? u"-moved"_s : QString()))));
+                QVERIFY(s.grab().save(QDir(out).filePath(u"%1-%2.png"_s.arg(dark ? u"dark"_s : u"light"_s).arg(page))));
             }
         }
         for(const bool dark : {false, true}) {   // the keyboard cues

@@ -4,7 +4,7 @@ Request (Wave 5, item C): in Folder Options ▸ General (the row moved to the **
 reordering, entries and sub-entries with their own commands, for which file types they appear, export/import JSON. The default
 items the menu already had **cannot be deleted, only rearranged**.
 
-Access: **Folder Options ▸ View ▸ `Personalizar…`** (Customize…), on the row of "Use classic context menus" (`explorerfolderoptions.cpp`,
+Access: **Preferences ▸ User Interface ▸ `Personalizar…`** (Customize…), under "Use classic context menus" (`preferencesdialog.cpp`; in Folder Options until 0.4.1,
 `buildContextMenuStyleRow`, called from the View page) (tooltip and accessible name: "Personalizar menu de contexto…" (Customize context menu…)). It applies to both the classic
 menu and the modern one, and to the folder background, files, folders and the drives of "This PC".
 

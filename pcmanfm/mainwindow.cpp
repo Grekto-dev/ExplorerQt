@@ -150,6 +150,12 @@ void ViewFrame::removeTopBar() {
 // static
 QPointer<MainWindow> MainWindow::lastActive_;
 
+// Tools > Open in Terminal shows the same drawing as the context menus, not the system theme's (which stays while an icon theme has none).
+static void useOwnTerminalIcon(QAction* action) {
+    const QIcon own = ExplorerIcons::icon(QStringLiteral("terminal"));
+    if(!own.isNull()) action->setIcon(own);
+}
+
 MainWindow::MainWindow(Fm::FilePath path):
     QMainWindow(),
     pathEntry_(nullptr),
@@ -210,6 +216,7 @@ MainWindow::MainWindow(Fm::FilePath path):
     ui.actionNetwork->setIcon(QIcon::fromTheme(QStringLiteral("network"), QIcon::fromTheme(QStringLiteral("folder-network"))));
     ui.actionApplications->setIcon(QIcon::fromTheme(QStringLiteral("system-software-install"),
         QIcon::fromTheme(QStringLiteral("applications-accessories"))));
+    useOwnTerminalIcon(ui.actionOpenTerminal);
 
     // side pane
     ui.sidePane->setVisible(settings.isSidePaneVisible());
@@ -2216,10 +2223,9 @@ void MainWindow::onTabPageSortFilterChanged() { // NOTE: This may be called from
         updateExplorerSearch();
         updateViewMenuForCurrentPage();
         ui.sidePane->setShowHidden(tabPage->showHidden());
-        if(!tabPage->hasCustomizedView() && !tabPage->hasInheritedCustomizedView()) { // remember sort settings globally
+        // The column and the order are the folder's own (TabPage::saveFolderSorting); the switches below have no per-folder store and stay global.
+        if(!tabPage->hasCustomizedView() && !tabPage->hasInheritedCustomizedView()) {
             Settings& settings = static_cast<Application*>(qApp)->settings();
-            settings.setSortColumn(static_cast<Fm::FolderModel::ColumnId>(tabPage->sortColumn()));
-            settings.setSortOrder(tabPage->sortOrder());
             settings.setSortFolderFirst(tabPage->sortFolderFirst());
             settings.setSortHiddenLast(tabPage->sortHiddenLast());
             settings.setSortCaseSensitive(tabPage->sortCaseSensitive());
@@ -2488,6 +2494,7 @@ bool MainWindow::event(QEvent* event) {
     case QEvent::ApplicationPaletteChange:
     case QEvent::ThemeChange:
         applyExplorerTheme();
+        useOwnTerminalIcon(ui.actionOpenTerminal);
         break;
     case QEvent::WindowActivate:
         lastActive_ = this;
@@ -2800,11 +2807,7 @@ void MainWindow::applyExplorerFolderDefaults(Settings& settings, bool hiddenChan
             }
             page->syncShowHiddenState(); // background tabs too: snapshot + status text
         }
-        // A tab already in the target libfm mode keeps its Explorer choice (e.g. Extra grandes).
-        if(applyViewMode && !(page->explorerViewModeId() && page->viewMode() == settings.viewMode())) {
-            page->setLegacyViewMode(settings.viewMode(), false);
-            viewModeChanged(page);
-        }
+        if(applyViewMode) page->applyFolderViewDefault();   // the folders were just forgotten: every one follows the default
     }
     if(auto* page = currentPage()) {
         if(hiddenChanged) {
@@ -2813,6 +2816,12 @@ void MainWindow::applyExplorerFolderDefaults(Settings& settings, bool hiddenChan
         }
         updateViewMenuForCurrentPage();
     }
+}
+
+// Preferences > Folders chose another default view: the folders that were adjusted keep theirs, and nobody loses the columns.
+void MainWindow::applyFolderViewDefault() {
+    for(auto* page : findChildren<TabPage*>()) page->applyFolderViewDefault();
+    updateViewMenuForCurrentPage();
 }
 
 void MainWindow::updateFromSettings(Settings& settings) {

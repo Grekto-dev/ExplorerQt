@@ -12,6 +12,10 @@
 // the destructor write what is pending. File version 2; a version 1 file is read as it is; a file of a LATER version (or an unreadable one) is
 // ignored and moved to <file>.bak before the first write, never overwritten blindly. At most kMaxEntries folders (the oldest go first), at most
 // 8 MiB read, every number clamped, every unknown field dropped.
+//
+// p19: several processes of one profile share the file. Each used to write its whole copy, so the folders another one had remembered since were lost
+// (and then followed the default view). Now a use of the store starts with one stat() of the file: when another process replaced it, it is read again
+// (keeping the column changes still waiting here), so what is written always starts from what is on disk. A deferred write is recognised as our own.
 #ifndef EXPLORERFOLDERVIEWS_H
 #define EXPLORERFOLDERVIEWS_H
 
@@ -19,7 +23,9 @@
 #include <QHash>
 #include <QList>
 #include <QMap>
+#include <QSet>
 #include <QString>
+#include <memory>
 #include <optional>
 
 class QTimer;
@@ -89,7 +95,19 @@ private:
     bool keepOldFile_ = false;   // the file on disk is of a later version / unreadable: moved to <file>.bak before the first write
     bool dirty_ = false;         // column changes waiting for the debounce
     QTimer* timer_ = nullptr;
+    // Which file it was (a write replaces it, so the inode changes); {} = none / not known
+    struct Stamp {
+        qint64 mtimeNs = -1, size = -1;
+        quint64 inode = 0;
+        bool operator==(const Stamp&) const = default;
+    };
+    struct Landed;               // the last write of this process that reached the disk (filled by the settings writer thread)
+    std::shared_ptr<Landed> landed_;
+    Stamp known_;                // the file `entries_` comes from / was written to
+    QSet<QString> waitingFolders_, waitingDefaults_;   // column changes not written yet: they survive reading the file again
     void ensureLoaded();
+    bool replacedByAnotherProcess();
+    bool readFile();
     void scheduleWrite();
     void trimToCap(const QString& keep);
 };

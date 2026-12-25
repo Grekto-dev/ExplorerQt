@@ -1043,7 +1043,7 @@ private Q_SLOTS:
         QCOMPARE(settings.windowHeight(), 650);
         QCOMPARE(settings.smallIconSize(), 16);
         QCOMPARE(settings.sidePaneIconSize(), 16);
-        QCOMPARE(settings.viewMode(), Fm::FolderView::DetailedListMode);
+        QCOMPARE(settings.folderViewDefault().mode, QByteArray("details"));
         QVERIFY(settings.switchToNewTab());
         QVERIFY(!settings.showMenuBar());
         QVERIFY(!settings.mountOnStartup());

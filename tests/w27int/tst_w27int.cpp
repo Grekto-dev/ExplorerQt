@@ -231,7 +231,8 @@ private Q_SLOTS:
         QCOMPARE(ExplorerTheme::toString(st().themePreference()), u"dark"_s);
         QVERIFY(st().windowsIconTheme());
         QCOMPARE(st().navPaneWidth(), 236);
-        QCOMPARE(QString::fromLatin1(st().explorerViewModeDefault()), u"details"_s);
+        QCOMPARE(st().folderViewDefault(), Settings::factoryFolderViewDefault());   // p19: the last mode used (ExplorerMode) is no default; the key stays in the file
+        QVERIFY(QSettings(profile() + u"/settings.conf"_s, QSettings::IniFormat).contains(u"FolderView/ExplorerMode"_s));
         auto* views = ExplorerFolderViews::instance();
         const auto a = views->lookup(uriOf(g_fx + u"/dst"_s));
         QVERIFY(a);

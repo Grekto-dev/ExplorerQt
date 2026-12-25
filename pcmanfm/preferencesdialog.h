@@ -23,6 +23,7 @@
 
 #include <QDialog>
 #include <QComboBox>
+#include "settings.h"
 #include "ui_preferences.h"
 #include <QString>
 
@@ -30,7 +31,6 @@ class ExplorerMessageBox;
 
 namespace PCManFM {
 
-class Settings;
 class ExplorerLibrariesPage;
 
 class PreferencesDialog : public QDialog {
@@ -69,6 +69,9 @@ private:
     void askToRestartForLanguage();   // opens the box above over this dialog (one at a time); "agora" restarts through Application::restartForLanguage()
     void initLanguagePage(Settings& settings);   // w29: Idioma (a page added in code; docs/fidelity/i18n-l7.md)
     void initPortalPage();   // w31 FD-9: "Usar este diálogo em outros aplicativos" (opt-in of the file portal; docs/fidelity/file-dialog-portal.md)
+    void initFoldersPage();   // Pastas: the default view and sort of the folders (docs/fidelity/folder-view-default.md)
+    void syncFoldersPage();   // the page shows the default in force (a pending change of the user is dropped only when that one changed)
+    bool applyFoldersPage(Settings& settings);   // true when the default changed
     void initLibrariesPage();   // Bibliotecas: the six user folders of the navigation pane (docs/fidelity/libraries.md)
     void initIconThemes(Settings& settings);
     void initArchivers(Settings& settings);
@@ -96,6 +99,16 @@ private:
 private:
     Ui::PreferencesDialog ui;
     ExplorerLibrariesPage* libraries_ = nullptr;
+    QComboBox* defaultMode_ = nullptr;
+    QComboBox* defaultSort_ = nullptr;
+    QComboBox* defaultOrder_ = nullptr;
+    QLabel* defaultViewNote_ = nullptr;
+    Settings::FolderViewDefault shownDefault_{};   // (no mode = not filled yet) what the page was filled with: OK writes the default only when the user changed it here
+    // Moved here from Folder Options (User Interface page). OK writes them only when the user changed them here.
+    QCheckBox* statusInfo_ = nullptr;
+    QCheckBox* classicMenu_ = nullptr;
+    bool shownStatusInfo_ = false;
+    bool shownClassicMenu_ = false;
     int warningCounter_;
 };
 

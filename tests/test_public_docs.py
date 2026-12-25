@@ -948,21 +948,15 @@ class PublicDocs(unittest.TestCase):
             self.assertNotRegex(body, r'(?i)pcmanfm-?qt|lxqt discussions')
         self.assertFalse((ROOT / '.github/ISSUE_TEMPLATE.md').exists(), 'the old single template hides the new ones')
 
-    # Clean-system test of 0.3.5: the docs sent users to Folder Options > General for the context-menu "Customize..." button; the code
-    # builds that row on the View page (moved there in 0.2.4). The access instructions must name the tab the code uses.
-    def test_the_docs_name_the_tab_that_holds_the_context_menu_customize_button(self):
-        source = text('pcmanfm/explorerfolderoptions.cpp')
-        pages = {m.group(1): m.start() for m in re.finditer(r'QWidget\* (\w+Page)\(\) \{', source)}
-        call = source.index('buildContextMenuStyleRow(moved);')
-        page = max((start, name) for name, start in pages.items() if start < call)[1]
-        self.assertEqual(page, 'viewPage')
-        self.assertIn('tabs_->addTab(viewPage(), tr("Modo de Exibição"));', source)
-        wrong = re.compile(r'General\s*(?:▸|>)\s*(?:`?Personalizar|Customi[sz]e)')
-        for rel in sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'docs').rglob('*.md')) + ['README.md', 'CHANGELOG.md']:
-            for n, line in enumerate(text(rel).splitlines(), 1):
-                if wrong.search(line) and 'then' not in line:
-                    self.fail(f'{rel}:{n} places "Customize..." on the General tab')
-        self.assertIn('Folder Options ▸ View ▸ `Personalizar…`', text('docs/fidelity/context-menu-customization.md'))
+    # Clean-system test of 0.3.5: the docs sent users to a tab that did not have the context-menu "Customize..." button. Since p19 the button is on the
+    # User Interface page of Preferences and Folder Options has none; the access instructions must say so.
+    def test_the_docs_name_the_page_that_holds_the_context_menu_customize_button(self):
+        prefs = text('pcmanfm/preferencesdialog.cpp')
+        functions = [(m.start(), m.group(1)) for m in re.finditer(r'^\w[\w:&* ]* PreferencesDialog::(\w+)\(', prefs, re.M)]
+        self.assertEqual(max(f for f in functions if f[0] < prefs.index('"customizeContextMenu"'))[1], 'initUiPage')
+        self.assertNotIn('customizeContextMenu', text('pcmanfm/explorerfolderoptions.cpp'))
+        self.assertIn('Preferences ▸ User Interface ▸ `Personalizar…`', text('docs/fidelity/context-menu-customization.md'))
+        self.assertIn('**Preferences ▸ User Interface**', text('docs/fidelity/context-menu-reference.md'))
 
 
 if __name__ == '__main__':

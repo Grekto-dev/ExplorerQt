@@ -1219,16 +1219,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Could not save the settings. The changes only apply to this session; check the permissions of the configuration folder and try Apply again.</translation>
     </message>
     <message>
-        <location line="-336"/>
-        <source>Tema de ícones:</source>
-        <translation>Icon theme:</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Tema de ícones</source>
-        <translation>Icon theme</translation>
-    </message>
-    <message>
         <location line="+5"/>
         <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
         <translation>Goes back to the Fluent theme and deletes the downloaded Windows icons.</translation>
@@ -1247,36 +1237,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <location line="-265"/>
         <source>Mostrar arquivos usados recentemente</source>
         <translation>Show recently used files</translation>
-    </message>
-    <message>
-        <location line="+97"/>
-        <source>Abrir novas abas em:</source>
-        <translation>Open new tabs in:</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Abrir novas abas em</source>
-        <translation>Open new tabs in</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Início</source>
-        <translation>Home</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Esta pasta</source>
-        <translation>This folder</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
-        <translation>What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home.</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta.</source>
-        <translation>Restores the default view and forgets the view and sorting remembered for each folder.</translation>
     </message>
     <message>
         <location line="+46"/>
@@ -1337,20 +1297,24 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Update searched folders in the background when the computer is idle</translation>
     </message>
     <message>
-        <source>Você pode aplicar este modo de exibição (como Detalhes ou Ícones) a todas as pastas.</source>
-        <translation>You can apply this view (such as Details or Icons) to all folders.</translation>
-    </message>
-    <message>
-        <source>Usa o modo atual em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
-        <translation>Uses the current view for all folders and forgets the view, sorting and columns remembered for each one.</translation>
-    </message>
-    <message>
         <source>Painel de navegação</source>
         <translation>Navigation pane</translation>
     </message>
     <message>
         <source>Cada biblioteca é mostrada ou ocultada na página Bibliotecas das Preferências.</source>
         <translation>Each library is shown or hidden on the Libraries page of Preferences.</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Apply the view and sorting of this folder to all of them, or go back to the default in Preferences &gt; Folders.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Uses the current view and sorting for all folders and forgets the view, sorting and columns remembered for each one.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Goes back to the default chosen in Preferences &gt; Folders and forgets the view, sorting and columns remembered for each folder.</translation>
     </message>
 </context>
 <context>
@@ -8069,26 +8033,6 @@ They might be useful if those folders are created again.</source>
 <context>
     <name>PCManFM::PreferencesDialog</name>
     <message>
-        <location filename="../preferencesdialog.cpp" line="+245"/>
-        <source>Icon View</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Compact View</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Thumbnail View</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Detailed List View</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location line="+54"/>
         <source>Montagem automática e execução de mídia continuam sob responsabilidade do sistema, não deste aplicativo.</source>
         <translation>Automatic mounting and media autorun remain the responsibility of the system, not of this application.</translation>
@@ -8197,6 +8141,42 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Bibliotecas</source>
         <translation>Libraries</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Default folder view</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>View mode:</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Sort by:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Order:</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restore default</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Folders</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Folders you have already adjusted do not change. What you change inside a folder applies to that folder only.</translation>
+    </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Remembering the view of each folder is turned off in Folder Options: every folder opens with this default, and what you change inside a folder lasts until you leave it.</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Context menus</translation>
     </message>
 </context>
 <context>
@@ -8506,11 +8486,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <location line="+5"/>
         <source>Open in new window</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Default view mode:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

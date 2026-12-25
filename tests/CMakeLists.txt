@@ -63,6 +63,12 @@ target_compile_options(tst_viewpersist PRIVATE -fexceptions)
 target_link_libraries(tst_viewpersist PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME explorer-view-persist COMMAND tst_viewpersist)
 set_tests_properties(explorer-view-persist PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
+# p19: the default view and sort of folders is a choice of Preferences; a change inside a folder is about that folder (docs/fidelity/folder-view-default.md).
+add_executable(tst_viewdefault content/tst_viewdefault.cpp)
+target_compile_options(tst_viewdefault PRIVATE -fexceptions)
+target_link_libraries(tst_viewdefault PRIVATE pcmanfm-core Qt6::Test)
+add_test(NAME explorer-view-default COMMAND tst_viewdefault)
+set_tests_properties(explorer-view-default PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
 # Debugging 4: deleting the open folder from outside does not close the window; the tab goes to the nearest existing ancestor (docs/fidelity/folder-removed.md).
 add_executable(tst_folderremoved content/tst_folderremoved.cpp)
 target_compile_options(tst_folderremoved PRIVATE -fexceptions)
