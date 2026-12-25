@@ -570,6 +570,18 @@ private Q_SLOTS:
             QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(log), 5000);
             QTest::qWait(700);   // time for a second one
             QCOMPARE(text(log), fx(u"texto.txt"_s) + u'\n');
+            // The menu may be gone before a second handler runs, which hides it: with the page silent, nobody else may open the file.
+            QFile::remove(log);
+            QScopedPointer<QMenu> quiet(page->buildContextMenu(ExplorerHomePage::rowKey(page->rowUris().first()), classic, false));
+            QAction* row = nullptr;
+            for(QAction* a : quiet->actions()) if(a->objectName() == u"explorerHomeOpen"_s) row = a;
+            QVERIFY(row);
+            {
+                const QSignalBlocker silent(page);
+                row->trigger();
+                QTest::qWait(700);
+            }
+            QVERIFY2(!QFile::exists(log), "libfm's own Open handler is still on the row");
         }
         put(old.fileName(), script, true);
     }
