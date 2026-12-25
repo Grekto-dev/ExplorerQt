@@ -435,6 +435,40 @@ class DragReleaseInXephyr(unittest.TestCase):
         self.assert_cancelled(released, 1.2)
         self.assert_still_works()
 
+    def test_modifiers_pressed_or_let_go_after_the_release_change_nothing(self):
+        for held, action in ((False, 'XdndActionCopy'), (True, 'XdndActionMove')):
+            with self.subTest(shift_at_release=held):
+                if self.target:
+                    self.kill(self.target)
+                    os.unlink(self.log)
+                    self.click((500, 450))
+                self.start_target('--accept-after', '300')
+                self.start_drag()
+                if held:
+                    self.key('Shift_L', down=True)
+                self.travel((880, 300))
+                self.button(False)
+                time.sleep(0.08)
+                before = len(self.actions())
+                self.key('Shift_L', down=not held)
+                time.sleep(1.0)
+                self.key('Shift_L', down=False)
+                self.assert_dropped('a drop that waited while Shift changed')
+                self.assertEqual(set(self.actions()[before - 1:]), {action}, 'the action changed after the button was released')
+
+    def test_shift_let_go_just_before_the_release_is_not_a_move(self):
+        self.start_target('--delay', '300')
+        self.start_drag()
+        self.travel((880, 300))
+        time.sleep(1.2)    # everything said so far is answered
+        self.key('Shift_L', down=True)
+        time.sleep(0.05)   # the target has not answered the "move" yet
+        self.key('Shift_L', down=False)
+        time.sleep(0.02)
+        self.button(False)
+        self.assert_dropped('Shift let go before the button')
+        self.assertEqual(self.actions()[-1], 'XdndActionCopy', 'dropped as a move although Shift was up')
+
     def test_a_quick_drop_inside_the_application_is_unchanged(self):
         self.start_drag()
         x, y = self.rows['pasta']

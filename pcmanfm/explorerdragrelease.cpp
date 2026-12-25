@@ -6,6 +6,7 @@
 #include <QDrag>
 #include <QElapsedTimer>
 #include <QGuiApplication>
+#include <QKeyEvent>
 #include <QMimeData>
 #include <QMouseEvent>
 #include <QPointer>
@@ -74,6 +75,19 @@ public:
         if((type == QEvent::Close || type == QEvent::Hide) && watched == (source_ ? source_.data() : window_.data())) {
             if(held_) finish();
             else { end(); QDrag::cancel(); }
+            return false;
+        }
+        if(type == QEvent::KeyPress || type == QEvent::KeyRelease) {
+            const int key = static_cast<QKeyEvent*>(event)->key();
+            // Once the button is up the action is settled: a Shift pressed now must not turn a copy into a move (Qt tells the target of
+            // every modifier change). Escape still reaches Qt and cancels.
+            if(held_) return key != Qt::Key_Escape;
+            if(key == Qt::Key_Shift || key == Qt::Key_Control || key == Qt::Key_Alt || key == Qt::Key_Meta || key == Qt::Key_AltGr) {
+                // Qt says the position again with the new action, unless it is still waiting: then it says nothing, and we have to.
+                if(waiting_) unsent_ = true;
+                else waiting_ = true;
+                step_ = 0;
+            }
             return false;
         }
         if(type != QEvent::MouseMove && type != QEvent::MouseButtonRelease && type != QEvent::MouseButtonPress) return false;
