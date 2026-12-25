@@ -48,3 +48,7 @@ libfm drops the thumbnails of a size and loads them again at every new one. Whil
 A step is one layout of the list, also into another mode, and once more when a scroll bar comes or goes. (A new list used to be laid out five times: once for its style, twice for its sheet, when it was shown and at the end.) A picture that arrives in List or Small icons paints its item. Before, also in 0.5.0, each one laid all the items out again, and that layout asked for the picture of every item: all the pictures of the folder were loaded, one full layout for each. Release, 3000 photos, ten notches up from Details: 286 layouts of 6.1 s together before, 14 of 0.18 s now; the longest pause of the interface went from 100 to 48 ms.
 
 Not measured: scale factors other than 100 %, a network place with items, Save As, the place in a list after the arrow keys, in groups or with rows of different heights.
+
+## Resting the pointer, when one click opens
+
+With "one click opens", libfm selects the item on which the pointer rests. It also counted from the hover events Qt sends when the items move under a still pointer, so a turn of the wheel (with Ctrl, and without it in 0.5.0 too) put one more file in the selection, and Delete took it. `ExplorerHoverSelect` lets libfm's clock run only after the pointer moved to another place of the screen since the last turn of the wheel, scroll, change of size, mode or layout. The item and its place are looked at again when the clock ends. The same in Open and Save.

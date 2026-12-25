@@ -165,7 +165,7 @@ if(EXPLORER_TEST_HOOKS)
         add_test(NAME nav-trash-live COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_trashlive>)
         set_tests_properties(nav-trash-live PROPERTIES TIMEOUT 300
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
-        add_test(NAME explorer-ctrl-wheel-trash COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_ctrlwheel> theRecycleBin)
+        add_test(NAME explorer-ctrl-wheel-trash COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_ctrlwheel> theRecycleBin deleteTakesWhatWasSelected)
         set_tests_properties(explorer-ctrl-wheel-trash PROPERTIES TIMEOUT 120
             ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         # w45: the Recycle Bin's own columns (Original Location, Date Deleted), same private-bin wrapper

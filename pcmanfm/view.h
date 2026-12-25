@@ -40,6 +40,8 @@ class FolderMenu;
 
 namespace PCManFM {
 
+class ExplorerHoverSelect;
+
 namespace ExplorerDnd { class AutoScroller; }
 class Settings;
 
@@ -128,6 +130,7 @@ private:
     bool between_[NumViewModes] = {};
     void syncThumbnailSize();
     std::optional<ExplorerZoom::ListState> zoomStep_;
+    ExplorerHoverSelect* hoverSelect_ = nullptr;
     QTimer* zoomSettle_ = nullptr;   // single shot, armed by a step only
     bool leftGesture_ = false;
     ExplorerDnd::AutoScroller* autoScroll_ = nullptr;

@@ -11,6 +11,7 @@
 #include "explorerappicons.h"
 #include "explorerfdthumbs.h"
 #include "explorerfolderviews.h"
+#include "explorerhoverselect.h"
 #include "explorerfileprompts.h"
 #include "explorericons.h"
 #include "explorericontheme.h"
@@ -342,6 +343,7 @@ public:
     QTimer changedTimer;                    // debounce of userColumnsChanged
     // W70 thumbnails (null = the option is off: no loader, no timer, no work)
     std::unique_ptr<ExplorerFdThumbs> thumbs;
+    PCManFM::ExplorerHoverSelect* hoverSelect = nullptr;
     QTimer thumbTimer;                      // coalesces the refresh of the wanted rows (armed by a paint, never idle)
     bool thumbsPaused = true;               // the folder is loading: nothing is asked for (the listing is never made slower)
     QTimer zoomSettle;                      // runs from a step of the wheel until it rests: no picture is asked for meanwhile
@@ -350,6 +352,7 @@ public:
 
 ExplorerFdView::ExplorerFdView(QWidget* parent): Fm::FolderView(Fm::FolderView::DetailedListMode, parent), d(new Private) {
     setObjectName(QStringLiteral("explorerFdView"));
+    d->hoverSelect = new PCManFM::ExplorerHoverSelect(this);
     setAcceptDrops(false);
     setIconSize(Fm::FolderView::DetailedListMode, QSize(16, 16));
     setIconSize(Fm::FolderView::CompactMode, QSize(16, 16));
@@ -396,6 +399,7 @@ void ExplorerFdView::switchMode(Fm::FolderView::ViewMode mode, bool zooming) {
     if(auto* old = childView()) {   // libfm deletes the child when the mode crosses list <-> tree: leave its events alone first
         if(mode != viewMode()) { old->removeEventFilter(this); if(old->viewport()) old->viewport()->removeEventFilter(this); }
     }
+    d->hoverSelect->park();
     explorerHoldLayout(childView());
     Fm::FolderView::setViewMode(mode);
     explorerHoldLayout(childView());
@@ -525,7 +529,11 @@ void ExplorerFdView::dress() {
     PCManFM::explorerPaintPicturesOnly(child);
     child->viewport()->installEventFilter(this);
     child->installEventFilter(this);
-    PCManFM::ExplorerZoom::WheelArea::watch(child, [this](int steps) { Q_EMIT zoomWheel(steps); });
+    PCManFM::ExplorerZoom::WheelArea::watch(child, [this](int steps) {
+        d->hoverSelect->park();
+        if(steps != 0) Q_EMIT zoomWheel(steps);
+    });
+    d->hoverSelect->watch(child);
     child->setMouseTracking(true);
     child->viewport()->setMouseTracking(true);
     child->setAttribute(Qt::WA_Hover, true);
@@ -634,6 +642,7 @@ bool ExplorerFdView::event(QEvent* e) {
 bool ExplorerFdView::eventFilter(QObject* watched, QEvent* e) {
     QAbstractItemView* child = childView();
     if(child && watched == child->viewport()) {
+        d->hoverSelect->viewportEvent(child, e);
         switch(e->type()) {
         case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter: {
             const QPoint pos = e->type() == QEvent::MouseMove ? static_cast<QMouseEvent*>(e)->position().toPoint() : static_cast<QHoverEvent*>(e)->position().toPoint();

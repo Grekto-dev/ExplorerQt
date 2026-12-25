@@ -57,6 +57,7 @@
 #include <QListView>
 #include <QPaintEvent>
 #include "explorercontent.h"
+#include "explorerhoverselect.h"
 #include "explorerdragdrop.h"
 #include <QChildEvent>
 #include <QFileInfo>
@@ -91,6 +92,7 @@ View::View(Fm::FolderView::ViewMode _mode, QWidget* parent):
 
     // Keep the observed selection treatment local to this folder view. Each
     // child style gets an independent base, never qApp's shared style.
+    hoverSelect_ = new ExplorerHoverSelect(this);
     applyRubberBandStyle();
 
     Settings& settings = static_cast<Application*>(qApp)->settings();
@@ -124,7 +126,11 @@ void View::applyRubberBandStyle() {
     }
     child->viewport()->installEventFilter(this);
     child->installEventFilter(this);
-    ExplorerZoom::WheelArea::watch(child, [this](int steps) { Q_EMIT zoomWheel(steps); });
+    ExplorerZoom::WheelArea::watch(child, [this](int steps) {
+        hoverSelect_->park();
+        if(steps != 0) Q_EMIT zoomWheel(steps);
+    });
+    hoverSelect_->watch(child);
     // Phase 5 content: Explorer rows/header/scrollbars, local to this view (the QSS is ONE line for integration).
     explorerDark_ = ExplorerAnimation::darkMode();
     explorerApplyContentTheme(child, explorerDark_);
@@ -311,6 +317,7 @@ void View::setViewMode(Fm::FolderView::ViewMode mode) {
             if(old->viewport()) old->viewport()->removeEventFilter(this);
         }
     }
+    if(hoverSelect_) hoverSelect_->park();
     explorerHoldLayout(childView());   // the list of an icon mode and of the list modes is the same one
     Fm::FolderView::setViewMode(mode);
     explorerHoldLayout(childView());
@@ -522,6 +529,7 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
         if(watched == child->viewport()) {
             // p12: slow click to rename; fed with the event as the user made it (routePointer may re-send it at another point and eat it)
             if(!routing_) ExplorerRename::trackSlowClick(this, child, event);
+            if(hoverSelect_) hoverSelect_->viewportEvent(child, event);
             if(routePointer(child, event)) return true;
             switch(event->type()) {
             case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter:
@@ -1050,7 +1058,7 @@ void View::updateFromSettings(Settings& settings) {
 
     setMargins(settings.folderViewCellMargins());
 
-    setAutoSelectionDelay(settings.singleClick() ? settings.autoSelectionDelay() : 0);
+    hoverSelect_->setDelay(settings.singleClick() ? settings.autoSelectionDelay() : 0);
 
     setCtrlRightClick(settings.ctrlRightClick());
 

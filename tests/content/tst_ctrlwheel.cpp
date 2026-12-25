@@ -26,6 +26,8 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QCursor>
+#include <QHoverEvent>
 #include <QListView>
 #include <QScrollBar>
 #include <QTemporaryDir>
@@ -35,6 +37,9 @@
 #include <QTabBar>
 #include <QToolButton>
 #include <QTreeView>
+#include <QWindow>
+#include <functional>
+#include <tuple>
 #include <dlfcn.h>
 #include <time.h>
 
@@ -114,6 +119,79 @@ class CtrlWheelTest : public QObject {
     QString few() const { return fixture_.filePath(u"few"_s); }
     QString many() const { return fixture_.filePath(u"many"_s); }
     QString photos() const { return fixture_.filePath(u"photos"_s); }
+
+    static constexpr int kDwell = 200;
+    struct OneClick {
+        OneClick() { st().setSingleClick(true); st().setAutoSelectionDelay(kDwell); }
+        ~OneClick() { st().setSingleClick(false); st().setAutoSelectionDelay(600); QCursor::setPos(0, 0); }
+    };
+    static QStringList selectedIn(QAbstractItemView* list) {
+        QStringList out;
+        for(const QModelIndex& i : list->selectionModel()->selectedIndexes()) if(i.column() == 0) out << i.data().toString();
+        out.sort();
+        return out;
+    }
+    static QStringList selectThree(QAbstractItemView* list) {
+        const auto rows = qobject_cast<QTreeView*>(list) ? QItemSelectionModel::Rows : QItemSelectionModel::NoUpdate;
+        list->setFocus();
+        list->selectionModel()->clearSelection();
+        for(const int r : {1, 3, 5}) list->selectionModel()->select(list->model()->index(r, 0), QItemSelectionModel::Select | rows);
+        list->selectionModel()->setCurrentIndex(list->model()->index(5, 0), QItemSelectionModel::NoUpdate);
+        return selectedIn(list);
+    }
+    static QPoint overItem(QAbstractItemView* list, int row) {
+        const QRect r = list->visualRect(list->model()->index(row, 0));
+        return list->viewport()->mapToGlobal(QPoint(r.left() + qMin(r.width(), 120) / 2, qobject_cast<QTreeView*>(list) ? r.center().y() : r.top() + qMin(r.height() / 2, 30)));
+    }
+    // what Qt sends by itself when things move under the pointer
+    static void sameHover(QAbstractItemView* list) {
+        const QPointF global = QCursor::pos(), local = list->viewport()->mapFromGlobal(global);
+        QHoverEvent e(QEvent::HoverMove, local, global, local);
+        QCoreApplication::sendEvent(list->viewport(), &e);
+    }
+    void restingPointerIn(const std::function<QAbstractItemView*()>& list, const QString& place) {
+        for(const auto& c : QList<std::tuple<const char*, int, Qt::KeyboardModifiers>>{{"Ctrl + wheel up", 120, Ctrl}, {"Ctrl + wheel down", -120, Ctrl}, {"Shift + wheel", -120, Qt::ShiftModifier}, {"wheel", -120, Qt::NoModifier}, {"wheel back", 120, Qt::NoModifier}}) {
+            const QString what = place + u", "_s + QLatin1String(std::get<0>(c));
+            QCursor::setPos(list()->viewport()->mapToGlobal(list()->viewport()->rect().bottomRight() - QPoint(2, 2)));
+            QTest::qWait(kDwell + 60);
+            const QStringList want = selectThree(list());
+            QCOMPARE(want.size(), 3);
+            QCursor::setPos(overItem(list(), 8));   // it moved, and rests from now on
+            QTest::qWait(30);
+            for(int i = 0; i < 3; ++i) { wheel(list()->viewport(), std::get<1>(c), std::get<2>(c)); QTest::qWait(20); sameHover(list()); }
+            QTest::qWait(kDwell * 3);
+            sameHover(list());
+            QTest::qWait(kDwell * 2);
+            QVERIFY2(selectedIn(list()) == want, qPrintable(what + u": "_s + selectedIn(list()).join(u',')));
+        }
+        // things move without the wheel: another mode or size of the window, the keyboard, the scroll bar
+        auto* bar = list()->verticalScrollBar()->maximum() > 0 ? list()->verticalScrollBar() : list()->horizontalScrollBar();
+        const QStringList want = selectThree(list());
+        QCursor::setPos(overItem(list(), 9));
+        QTest::qWait(30);
+        if(bar->maximum() > 0) { const int was = bar->value(); bar->setValue(was > 0 ? 0 : bar->maximum()); QVERIFY(bar->value() != was); }
+        else { qInfo().noquote() << place << "has nothing to scroll"; wheel(list()->viewport(), -120, Qt::NoModifier); }
+        sameHover(list());
+        QTest::qWait(kDwell * 4);
+        QVERIFY2(selectedIn(list()) == want, qPrintable(place + u", scroll bar: "_s + selectedIn(list()).join(u',')));
+        if(bar->maximum() > 0) {   // there and back: the same item in the same place, but the pointer did not move since
+            QCursor::setPos(overItem(list(), bar->value() == 0 ? 9 : list()->model()->rowCount() - 5));
+            QTest::qWait(30);
+            const int was = bar->value();
+            bar->setValue(was > 0 ? was - 1 : was + 1);
+            bar->setValue(was);
+            QTest::qWait(kDwell * 4);
+            QVERIFY2(selectedIn(list()) == want, qPrintable(place + u", there and back: "_s + selectedIn(list()).join(u',')));
+        }
+        // the pointer moves and rests: that still selects
+        bar->setValue(0);
+        QTest::qWait(50);
+        QTest::keyRelease(list()->window()->windowHandle(), Qt::Key_Control, Qt::NoModifier);   // nothing is held
+        QCOMPARE(QGuiApplication::keyboardModifiers(), Qt::KeyboardModifiers(Qt::NoModifier));
+        const QString name = list()->model()->index(7, 0).data().toString();
+        QCursor::setPos(overItem(list(), 7));
+        QTRY_VERIFY2(selectedIn(list()) == QStringList{name}, qPrintable(place + u", moved: "_s + selectedIn(list()).join(u',')));
+    }
 
 private Q_SLOTS:
     void initTestCase() {
@@ -647,6 +725,93 @@ private Q_SLOTS:
         // the keyboard still brings the current item into view
         QTest::keyClick(listOf(*w), Qt::Key_Up);
         QTRY_VERIFY(listOf(*w)->viewport()->rect().intersects(listOf(*w)->visualRect(listOf(*w)->currentIndex())));
+    }
+
+    // ---- one click opens, resting the pointer selects (libfm) ------------------------------------------------------------------------------
+    // Only a pointer that MOVED may select by resting: items that pass under a still one are not chosen by the user
+    void aRestingPointerDoesNotSelectWhatPassesUnderIt() {
+        const OneClick on;
+        for(const char* id : {"l", "m", "s", "list", "details"}) {
+            auto w = open(photos(), id);
+            if(QByteArray(id) != "l" && QByteArray(id) != "m") { w->resize(620, 560); QTest::qWait(200); }   // there is something to scroll
+            restingPointerIn([&] { return listOf(*w); }, QString::fromLatin1(id));
+            if(QTest::currentTestFailed()) return;
+        }
+        auto w = open(photos(), "l");
+        auto* box = w->findChild<QLineEdit*>(u"explorerSearch"_s);
+        box->setFocus();
+        QTest::keyClicks(box, u"foto"_s);
+        QTRY_VERIFY(w->currentPage()->searchActive() && w->currentPage()->searchSession()->finished());
+        QTRY_COMPARE(listOf(*w)->model()->rowCount(), 60);
+        QTest::qWait(200);
+        restingPointerIn([&] { return listOf(*w); }, u"search"_s);
+    }
+    // the menu changes the mode, the window its size
+    void aRestingPointerAndAnotherLayout() {
+        const OneClick on;
+        auto w = open(photos(), "l");
+        for(const char* id : {"list", "m", "details", "s", "xl"}) {
+            const QStringList want = selectThree(listOf(*w));
+            QCursor::setPos(overItem(listOf(*w), 6));
+            QTest::qWait(30);
+            const ExplorerZoom::ListState keep(listOf(*w));
+            explorerApplyViewMode(w->currentPage(), id);
+            keep.restore(listOf(*w), false);   // (the menu itself drops the selection)
+            QTest::qWait(20);
+            sameHover(listOf(*w));
+            QTest::qWait(kDwell * 4);
+            QVERIFY2(selectedIn(listOf(*w)) == want, qPrintable(QLatin1String(id) + u": "_s + selectedIn(listOf(*w)).join(u',')));
+        }
+        explorerApplyViewMode(w->currentPage(), "m");
+        QTest::qWait(100);
+        const QStringList want = selectThree(listOf(*w));
+        QCursor::setPos(overItem(listOf(*w), 14));
+        QTest::qWait(30);
+        w->resize(w->width() - 170, w->height());
+        QTest::qWait(30);
+        sameHover(listOf(*w));
+        QTest::qWait(kDwell * 4);
+        QVERIFY2(selectedIn(listOf(*w)) == want, qPrintable(selectedIn(listOf(*w)).join(u',')));
+    }
+    void aRestingPointerInTheOpenDialog() {
+        const OneClick on;
+        ExplorerFdParts parts;
+        parts.view()->setAutoSelectionDelay(kDwell);
+        parts.setMultiSelection(true);
+        parts.resize(704, 400);
+        parts.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&parts));
+        parts.setDirectory(photos());
+        QTRY_COMPARE_WITH_TIMEOUT(parts.view()->model()->rowCount(), 60, 10000);
+        for(const int row : {5, 4, 2}) {
+            parts.viewMenu()->actions().at(row)->trigger();
+            QTest::qWait(150);
+            restingPointerIn([&] { return parts.view()->childView(); }, QStringLiteral("dialog, row %1").arg(row));
+            if(QTest::currentTestFailed()) return;
+        }
+    }
+    // three selected, the wheel, Delete: three files in the bin
+    void deleteTakesWhatWasSelected() {
+        if(qEnvironmentVariableIsEmpty("TRASHLIVE_HOME")) QSKIP("runs inside tests/nav/run-trashlive.sh");
+        const OneClick on;
+        st().setConfirmTrash(false);
+        for(const auto mods : {Qt::KeyboardModifiers(Ctrl), Qt::KeyboardModifiers(Qt::NoModifier)}) {
+            const QString dir = qEnvironmentVariable("HOME") + (mods ? u"/apagar-ctrl"_s : u"/apagar"_s);
+            QVERIFY(QDir().mkpath(dir));
+            for(int i = 0; i < 80; ++i) { QFile f(dir + u"/arq %1.txt"_s.arg(i, 2, 10, QLatin1Char('0'))); QVERIFY(f.open(QIODevice::WriteOnly)); }
+            auto w = open(dir, "details");
+            const QStringList want = selectThree(listOf(*w));
+            QCursor::setPos(overItem(listOf(*w), 9));
+            QTest::qWait(30);
+            for(int i = 0; i < 5; ++i) { wheel(listOf(*w)->viewport(), mods ? 120 : -120, mods); QTest::qWait(20); sameHover(listOf(*w)); }
+            QTest::qWait(kDwell * 4);
+            QTest::keyClick(listOf(*w), Qt::Key_Delete);
+            QTRY_VERIFY2_WITH_TIMEOUT(!QFile::exists(dir + u'/' + want.last()), qPrintable(where(*w) + u' ' + selectedNames(*w).join(u',') + (QApplication::activeModalWidget() ? u" box: "_s + QApplication::activeModalWidget()->windowTitle() : QString()) + (listOf(*w)->hasFocus() ? QString() : u" no focus"_s)), 15000);
+            QTest::qWait(500);
+            QStringList gone;
+            for(int i = 0; i < 80; ++i) { const QString n = u"arq %1.txt"_s.arg(i, 2, 10, QLatin1Char('0')); if(!QFile::exists(dir + u'/' + n)) gone << n; }
+            QCOMPARE(gone, want);
+        }
     }
 
     // ---- remembered ------------------------------------------------------------------------------------------------------------------------

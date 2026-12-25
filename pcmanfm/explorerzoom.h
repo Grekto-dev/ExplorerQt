@@ -97,7 +97,7 @@ bool wants(const QWheelEvent& event);
 // with it: `turn` must not change the mode at once (libfm deletes the list that is handling the event).
 class WheelArea final : public QObject {
 public:
-    // Call it again after installing other event filters on the list: the last one is asked first.
+    // Call it again after installing other event filters on the list: the last one is asked first. `turn` hears 0 for a turn that is no step yet.
     static void watch(QAbstractItemView* list, const std::function<void(int steps)>& turn);
     static WheelArea* of(const QAbstractItemView* list);
     bool keepsTop() const { return keepsTop_; }

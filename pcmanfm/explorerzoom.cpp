@@ -221,7 +221,7 @@ bool WheelArea::eventFilter(QObject* watched, QEvent* event) {
         }
         if(!alive || !editing || asked || delegate->hasEditor()) return true;
     }
-    if(steps != 0) turn_(steps);
+    turn_(steps);
     return true;
 }
 
