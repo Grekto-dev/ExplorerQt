@@ -953,7 +953,7 @@ class PublicDocs(unittest.TestCase):
     def test_the_docs_name_the_tab_that_holds_the_context_menu_customize_button(self):
         source = text('pcmanfm/explorerfolderoptions.cpp')
         pages = {m.group(1): m.start() for m in re.finditer(r'QWidget\* (\w+Page)\(\) \{', source)}
-        call = source.index('buildContextMenuStyleRow(layout);')
+        call = source.index('buildContextMenuStyleRow(moved);')
         page = max((start, name) for name, start in pages.items() if start < call)[1]
         self.assertEqual(page, 'viewPage')
         self.assertIn('tabs_->addTab(viewPage(), tr("Modo de Exibição"));', source)

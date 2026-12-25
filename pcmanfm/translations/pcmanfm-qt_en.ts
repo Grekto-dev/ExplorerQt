@@ -1169,11 +1169,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Show libraries</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <source>As bibliotecas não estão disponíveis.</source>
-        <translation>Libraries are not available.</translation>
-    </message>
-    <message>
         <location line="+19"/>
         <source>Como pesquisar</source>
         <translation>How to search</translation>
@@ -1214,16 +1209,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>Search does not read inside compressed files.</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Pesquisar com assistente virtual e nuvem</source>
-        <translation>Search with a virtual assistant and the cloud</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>A busca não usa assistentes virtuais nem serviços de conta na nuvem.</source>
-        <translation>Search does not use virtual assistants or cloud account services.</translation>
-    </message>
-    <message>
         <location line="+78"/>
         <source>Pendente</source>
         <translation>Pending</translation>
@@ -1247,21 +1232,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <location line="+5"/>
         <source>Volta ao tema Fluent e apaga os ícones do Windows baixados.</source>
         <translation>Goes back to the Fluent theme and deletes the downloaded Windows icons.</translation>
-    </message>
-    <message>
-        <location line="-204"/>
-        <source>Preferências</source>
-        <translation>Preferences</translation>
-    </message>
-    <message>
-        <location line="+419"/>
-        <source>Preferências do aplicativo</source>
-        <translation>App preferences</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.</source>
-        <translation>Behavior, display, user interface, thumbnails, volume and the other advanced settings of the app.</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1302,11 +1272,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <location line="+1"/>
         <source>O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.</source>
         <translation>What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home.</translation>
-    </message>
-    <message>
-        <location line="+59"/>
-        <source>Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.</source>
-        <translation>Use the current view for all folders and forget the view and sorting remembered for each one. It does not erase the saved columns.</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -1370,6 +1335,22 @@ Reorder, add entries and subentries with your own commands, export and import.</
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Update searched folders in the background when the computer is idle</translation>
+    </message>
+    <message>
+        <source>Você pode aplicar este modo de exibição (como Detalhes ou Ícones) a todas as pastas.</source>
+        <translation>You can apply this view (such as Details or Icons) to all folders.</translation>
+    </message>
+    <message>
+        <source>Usa o modo atual em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Uses the current view for all folders and forgets the view, sorting and columns remembered for each one.</translation>
+    </message>
+    <message>
+        <source>Painel de navegação</source>
+        <translation>Navigation pane</translation>
+    </message>
+    <message>
+        <source>Cada biblioteca é mostrada ou ocultada na página Bibliotecas das Preferências.</source>
+        <translation>Each library is shown or hidden on the Libraries page of Preferences.</translation>
     </message>
 </context>
 <context>

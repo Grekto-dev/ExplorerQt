@@ -362,6 +362,11 @@ void Skin::applyLook() {
     else if(isAppFileDialog(d) && dark_) {
         theme.footer = QColor(0x38, 0x38, 0x38);   // the same measured dark band; the dialog paints its own children (list, fields, buttons): no sheet rule of the toolkit's
     }
+    else if(d->property("explorerPropertySheet").toBool()) {   // a classic property sheet (Folder Options): one flat body, no strip under the buttons
+        if(!dark_) theme.body = QColor(0xf0, 0xf0, 0xf0);
+        theme.footer = theme.body;
+        theme.footerSeparator = QColor(Qt::transparent);
+    }
     chrome_->setTheme(theme);
     d->setPalette(ExplorerDialogSkin::paletteFor(dark_));
     QString generic = ExplorerDialogSkin::styleSheetFor(dark_);

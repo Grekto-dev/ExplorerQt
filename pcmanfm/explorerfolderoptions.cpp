@@ -6,6 +6,7 @@
 #include "application.h"
 #include "explorerdialogchrome.h"
 #include "explorerdialogskin.h"
+#include "explorerfolderoptionslook.h"
 #include "explorerhomestore.h"
 #include "explorericons.h"
 #include "explorericontheme.h"
@@ -22,6 +23,7 @@
 #include <QDialogButtonBox>
 #include <QGroupBox>
 #include <QGuiApplication>
+#include <QKeyEvent>
 #include <QScreen>
 #include <QLabel>
 #include <QMessageBox>
@@ -30,6 +32,7 @@
 #include <QPushButton>
 #include <QRadioButton>
 #include <QScrollArea>
+#include <QScrollBar>
 #include <QSpinBox>
 #include <QTabBar>
 #include <QTabWidget>
@@ -39,8 +42,12 @@
 namespace PCManFM {
 namespace {
 
-constexpr int kPageWidth = 376;    // client of the tab widget: the window is ~400 px wide (it grows with the text)
-constexpr int kPageHeight = 468;   // ... and ~556 px high (was 487): rows breathe, nothing is squeezed at 120 % / 150 % text
+namespace Look = FolderOptionsLook;
+
+// The measured property sheet (docs/fidelity/folder-options-look.md): a 382 x 488 window at 100 %. Numbers in the page builders are pixels of that
+// capture; `u_` turns them into pixels at the application's text size.
+constexpr int kSheetWidth = 366, kSheetHeight = 412;   // tabs + page
+constexpr int kGroupGap = 19;                          // from the lower line of a group to the upper line of the next one
 
 struct Options {
     bool ownWindow, singleClick, hidden, iconsOnly, recursive, searchHidden;
@@ -74,36 +81,57 @@ public:
         setWindowModality(Qt::ApplicationModal);
         setAttribute(Qt::WA_DeleteOnClose);
         setAttribute(Qt::WA_AlwaysShowToolTips);
+        setProperty("explorerPropertySheet", true);   // the skin paints one flat body (#F0F0F0) down to the buttons
 
         auto* root = new QVBoxLayout(this);
-        root->setContentsMargins(12, 10, 12, 12);
-        root->setSpacing(10);
+        root->setContentsMargins(0, 0, 0, 0);
         // Not resizable (like the Windows property sheet) but never smaller than its content: the window follows the layout's size, at any font size,
         // DPR and style sheet (a fixed pixel size would clip the text at 120 % / 150 %).
         root->setSizeConstraint(QLayout::SetFixedSize);
 
-        tabs_ = new QTabWidget;
+        // One child carries the font (8 pt under the 9 pt title) and the style sheet of the property sheet: both reach every control, and neither
+        // reaches the windows opened over this one (they are children of the dialog, not of `sheet_`).
+        sheet_ = new QWidget;
+        sheet_->setObjectName(QStringLiteral("folderOptionsSheet"));
+        sheet_->setFont(u_.font);
+        root->addWidget(sheet_);
+        auto* sheet = new QVBoxLayout(sheet_);
+        sheet->setContentsMargins(u_.margins(6, 7, 7, 8));
+        sheet->setSpacing(u_(8));
+
+        tabs_ = new Look::TabWidget(u_);
         tabs_->setObjectName(QStringLiteral("folderOptionsTabWidget"));
         tabs_->tabBar()->setObjectName(QStringLiteral("folderOptionsTabs"));
         tabs_->tabBar()->setExpanding(false);
         tabs_->tabBar()->setUsesScrollButtons(false);
-        tabs_->setMinimumSize(kPageWidth, kPageHeight);   // the height the text needs room for: about 15 % more than the old 487 px window
-        root->addWidget(tabs_, 1);
+        tabs_->setFont(u_.font);
+        tabs_->tabBar()->setFont(u_.font);
+        tabs_->setMinimumSize(u_(kSheetWidth), u_(kSheetHeight));
+        auto* tabsRow = new QHBoxLayout;
+        tabsRow->setContentsMargins(u_.margins(0, 0, 1, 0));   // the buttons end one pixel beyond the page
+        tabsRow->addWidget(tabs_);
+        sheet->addLayout(tabsRow, 1);
         tabs_->addTab(generalPage(), tr("Geral"));
         tabs_->addTab(viewPage(), tr("Modo de Exibição"));
         tabs_->addTab(searchPage(), tr("Pesquisar"));
-        tabs_->addTab(preferencesPage(), tr("Preferências"));
 
         auto* box = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Apply);
         box->button(QDialogButtonBox::Ok)->setText(tr("OK"));
         box->button(QDialogButtonBox::Cancel)->setText(tr("Cancelar"));
         apply_ = box->button(QDialogButtonBox::Apply);
         apply_->setText(tr("Aplicar"));
-        box->button(QDialogButtonBox::Ok)->setDefault(true);
         connect(box, &QDialogButtonBox::accepted, this, &ExplorerFolderOptions::accept);
         connect(box, &QDialogButtonBox::rejected, this, &QDialog::reject);
         connect(apply_, &QPushButton::clicked, this, &ExplorerFolderOptions::apply);
-        root->addWidget(box);
+        box->layout()->setSpacing(u_(8));
+        box->layout()->setContentsMargins(0, 0, 0, 0);
+        sheet->addWidget(box);
+        box->button(QDialogButtonBox::Ok)->setDefault(true);   // once it is in the dialog: that makes it the button the default comes back to
+        applySheet();
+        auto* cue = new Look::FocusCue(sheet_);
+        for(auto* control : sheet_->findChildren<QWidget*>()) {
+            if((qobject_cast<QAbstractButton*>(control) && !control->property("listRow").toBool()) || qobject_cast<QComboBox*>(control)) cue->watch(control);
+        }
 
         loadControls(saved_);
         tabs_->tabBar()->setFocus(Qt::OtherFocusReason);
@@ -134,10 +162,32 @@ protected:
         move(r.topLeft());
         placedAt_ = pos();
     }
-    // The group illustrations are drawn for the scheme in force: they follow it live.
+    // The sheet follows the scheme in force live (the pictures and the tabs read it at every paint).
     bool event(QEvent* event) override {
-        if(event->type() == QEvent::ApplicationPaletteChange || event->type() == QEvent::ThemeChange) refreshGroupGlyphs();
+        if((event->type() == QEvent::ApplicationPaletteChange || event->type() == QEvent::ThemeChange) && sheet_) applySheet();
         return QDialog::event(event);
+    }
+    void applySheet() {
+        const bool dark = ExplorerDialogTheme::paletteIsDark();
+        if(sheetScheme_ != int(dark)) {
+            sheetScheme_ = int(dark);
+            sheet_->setStyleSheet(Look::styleSheet(dark, u_));
+        }
+        refreshGroupGlyphs();
+    }
+    // The settings list is a tree in Windows: the up and down arrows walk its rows (they never choose a radio button on the way; Space does).
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if(event->type() != QEvent::KeyPress || !advancedRows_.contains(qobject_cast<QAbstractButton*>(watched))) return QDialog::eventFilter(watched, event);
+        const int key = static_cast<QKeyEvent*>(event)->key();
+        if(key != Qt::Key_Up && key != Qt::Key_Down && key != Qt::Key_Home && key != Qt::Key_End) return QDialog::eventFilter(watched, event);
+        QList<QAbstractButton*> rows;
+        for(auto* row : std::as_const(advancedRows_)) if(row->isEnabled()) rows << row;
+        const int at = rows.indexOf(static_cast<QAbstractButton*>(watched));
+        const int to = key == Qt::Key_Home ? 0 : key == Qt::Key_End ? rows.size() - 1 : qBound(0, at + (key == Qt::Key_Down ? 1 : -1), int(rows.size()) - 1);
+        rows.at(to)->setFocus(Qt::TabFocusReason);
+        advanced_->ensureWidgetVisible(rows.at(to), 0, u_(2));
+        advanced_->horizontalScrollBar()->setValue(advanced_->horizontalScrollBar()->minimum());
+        return true;
     }
 
     void accept() override {
@@ -145,42 +195,44 @@ protected:
     }
 
 private:
-    static QVBoxLayout* pageLayout(QWidget* page) {
+    // `left` and `right` are the distances from the inside of the page to the lines of its groups.
+    QVBoxLayout* pageLayout(QWidget* page, int left, int top, int right, int bottom) const {
         auto* layout = new QVBoxLayout(page);
-        layout->setContentsMargins(14, 10, 14, 8);
-        layout->setSpacing(6);
+        layout->setContentsMargins(u_.margins(left, top, right, bottom));
+        layout->setSpacing(0);
         return layout;
     }
+    int titleHalf() const { return QFontMetrics(u_.font).height() / 2; }   // a group's line runs through the middle of its title
 
-    // Group illustrations follow the active icon set (ExplorerIcons name) AND the scheme in force (the dark artwork has light lips/strokes that vanish
-    // on a light pane and the other way round); a legacy resource path still works. Names without such a file fall back to icon().
-    static QPixmap groupGlyph(const QString& nameOrPath) {
-        const bool dark = ExplorerDialogTheme::paletteIsDark();
-        if(!nameOrPath.startsWith(QLatin1Char(':')) && ExplorerIcons::hasWindowsArt(nameOrPath)) return ExplorerIcons::icon(nameOrPath).pixmap(27, 27);   // the user's Windows icon
-        const QString art = nameOrPath.startsWith(QLatin1Char(':')) ? nameOrPath : ExplorerIcons::resourcePath(nameOrPath, dark, 32);   // the 32 px hinted redrawn art (whole-pixel lip) scaled to 27, when the Windows theme has it
-        const QIcon icon = art.isEmpty() ? ExplorerIcons::icon(nameOrPath) : QIcon(art);
-        return icon.pixmap(27, 27);
-    }
-
-    static QVBoxLayout* group(QVBoxLayout* parent, const QString& caption, const QString& glyph = {}) {
+    // A group whose upper line is `gap` px below what precedes it. `text` = from its left line to the first column, `top` / `bottom` = room inside.
+    QVBoxLayout* group(QVBoxLayout* parent, const QString& caption, int gap, const QMargins& room) const {
         auto* box = new QGroupBox(caption);
         auto* layout = new QVBoxLayout(box);
-        layout->setContentsMargins(glyph.isEmpty() ? 10 : 46, 5, 10, 6);
-        if(!glyph.isEmpty()) {
-            auto* illustration = new QLabel(box);
-            illustration->setObjectName(QStringLiteral("folderOptionsGlyph"));
-            illustration->setProperty("iconName", glyph);
-            illustration->setPixmap(groupGlyph(glyph));
-            illustration->setGeometry(10, 20, 28, 28);
-        }
-        layout->setSpacing(3);
+        layout->setContentsMargins(u_.margins(room.left(), room.top(), room.right(), room.bottom()));
+        layout->setSpacing(0);
+        parent->addSpacing(qMax(0, u_(gap) - 1 - titleHalf()));
         parent->addWidget(box);
         return layout;
     }
+    // Room up to the lower line of a group that is taller than its rows (`inside` = px between its two lines, `used` = what is there).
+    void fillGroup(QVBoxLayout* groupLayout, int inside, int used) const { groupLayout->addSpacing(qMax(u_(7), u_(inside) - used)); }
 
     static QLabel* note(const QString& text) {
         auto* label = new QLabel(text);
         label->setWordWrap(true);
+        return label;
+    }
+    // A caption that shares its row with a control: QLabel asks for the width of a nicely balanced paragraph and would widen the page. Its longest word
+    // is enough, the layout gives it the rest of the row.
+    QLabel* caption(const QString& text) const {
+        auto* label = note(text);
+        const QFontMetrics fm(u_.font);
+        int word = 0;
+        for(const auto& part : text.split(QLatin1Char(' '))) word = qMax(word, fm.horizontalAdvance(part));
+        label->setMinimumWidth(word + 2);
+        QSizePolicy policy = label->sizePolicy();
+        policy.setHorizontalPolicy(QSizePolicy::Ignored);
+        label->setSizePolicy(policy);
         return label;
     }
 
@@ -190,10 +242,16 @@ private:
         widget->setAccessibleDescription(reason);
     }
 
+    // A check box or radio button in a row of `rowHeight_` px, its caption broken at `wrapWidth_` (0 = one line).
     template<class Button>
     Button* option(QBoxLayout* layout, const QString& text, const QString& name = {}, const QString& reason = {}) {
-        auto* control = new Button(text);
+        const QString caption = Look::wrapped(text, u_.font, u_(wrapWidth_));
+        auto* control = new Look::Mark<Button>(caption);
         control->setObjectName(name);
+        const QFontMetrics fm(u_.font);
+        const int more = int(caption.count(QLatin1Char('\n')));
+        control->setMinimumHeight(qMax(u_(rowHeight_), fm.height()) + more * fm.lineSpacing());
+        if(more > 0) control->setProperty("rowHeight", rowHeight_);   // the box stays on the first line
         layout->addWidget(control);
         if(reason.isEmpty()) {
             connect(control, &QAbstractButton::toggled, this, &ExplorerFolderOptions::updateDirty);
@@ -204,63 +262,126 @@ private:
         return control;
     }
 
+    // Rows of the settings list: 16 px, one step of 19 px per level (level 1 = the first folder).
+    void advancedHeader(QVBoxLayout* list, int level, const QString& text, Look::Picture::Kind kind) const {
+        auto* row = new QHBoxLayout;
+        row->setContentsMargins(u_.margins(1 + 19 * (level - 1), 0, 4, 0));
+        row->setSpacing(u_(4));
+        row->addWidget(new Look::Picture(kind, u_(16)));
+        auto* label = new QLabel(text);
+        label->setMinimumHeight(u_(16));
+        row->addWidget(label, 1);
+        list->addLayout(row);
+    }
+    template<class Button>
+    Button* advancedRow(QVBoxLayout* list, int level, const QString& text, const QString& name = {}, const QString& reason = {}) {
+        auto* row = new QHBoxLayout;
+        row->setContentsMargins(u_.margins(3 + 19 * (level - 1), 0, 4, 0));
+        auto* control = option<Button>(row, text, name, reason);
+        row->addStretch();
+        list->addLayout(row);
+        control->setProperty("listRow", true);   // its focus is the blue row of the tree
+        advancedRows_ << control;
+        control->installEventFilter(this);
+        return control;
+    }
+
     QPushButton* action(const QString& text, const QString& name) {
         auto* result = new QPushButton(text);
         result->setObjectName(name);
-        result->setAutoDefault(false);
+        result->setAutoDefault(true);   // as in Windows the blue border and Enter go with the focus; without one they are OK's
         return result;
     }
 
     template<class Restore>
-    void restoreButton(QVBoxLayout* page, const QString& id, Restore restore) {
+    QPushButton* restoreButton(const QString& id, Restore restore) {
         auto* button = action(tr("Restaurar Padrões"), id);
-        page->addWidget(button, 0, Qt::AlignRight);
         connect(button, &QPushButton::clicked, this, restore);
+        return button;
+    }
+    void addRestoreRow(QVBoxLayout* page, QPushButton* restore, int right, QWidget* atStart = nullptr) const {
+        auto* row = new QHBoxLayout;
+        row->setContentsMargins(u_.margins(0, 0, right, 0));
+        if(atStart) row->addWidget(atStart);
+        row->addStretch();
+        row->addWidget(restore);
+        page->addLayout(row);
+    }
+    // Rows that Windows does not have and that move to Preferences: one block per page, outside the measured layout.
+    static QVBoxLayout* movedRows(QVBoxLayout* page, int index) {
+        auto* block = new QWidget;
+        block->setObjectName(QStringLiteral("folderOptionsMovedRows"));
+        auto* rows = new QVBoxLayout(block);
+        rows->setContentsMargins(0, 6, 0, 6);
+        rows->setSpacing(4);
+        page->insertWidget(index, block);
+        return rows;
     }
 
     QWidget* generalPage() {
         auto* page = new QWidget;
-        auto* layout = pageLayout(page);
-        layout->setSpacing(6);   // (the old 487 px page squeezed this to 1 px between the groups; wave 19 gives the rows their room back)
-        const auto tighten = [](QVBoxLayout* groupLayout) { groupLayout->setSpacing(3); };
+        auto* layout = pageLayout(page, 14, 6, 21, 6);
+        rowHeight_ = 21;
+        wrapWidth_ = 250;
         auto* startup = new QHBoxLayout;
-        startup->addWidget(note(tr("Abrir o gerenciador de arquivos em:")), 1);
+        startup->setSpacing(u_(6));
+        startup->addStrut(u_(30));
+        startup->addWidget(caption(tr("Abrir o gerenciador de arquivos em:")), 1);
         auto* startValue = new QComboBox;
+        startValue->setMinimumWidth(u_(178));
         startValue->setAccessibleName(tr("Abrir o gerenciador de arquivos em"));
         startValue->addItem(tr("Pasta pessoal"));
         unavailable(startValue, tr("As páginas Início e Este Computador não são opções de inicialização deste aplicativo."));
-        startup->addWidget(startValue, 1);
+        auto* startColumn = new QVBoxLayout;
+        startColumn->setSpacing(0);
+        startColumn->addSpacing(u_(6));
+        startColumn->addWidget(startValue);
+        startup->addLayout(startColumn);
+        startup->setAlignment(startColumn, Qt::AlignTop);
         layout->addLayout(startup);
 
-        auto* browse = group(layout, tr("Navegar nas pastas"), QStringLiteral("folder"));
-        tighten(browse);
+        auto* browse = group(layout, tr("Navegar nas pastas"), 8, {50, 6, 7, 5});
+        (new Look::Picture(Look::Picture::Window, u_(32), browse->parentWidget()))->pin(u_(10), titleHalf() + u_(14));
         sameWindow_ = option<QRadioButton>(browse, tr("Abrir pastas na mesma janela"));
         ownWindow_ = option<QRadioButton>(browse, tr("Abrir pastas em nova janela"), QStringLiteral("openOwnWindow"));
         ownWindow_->setToolTip(tr("Ao abrir um item de pasta na lista. A barra de endereço, a lateral, Abrir em nova aba e o item Abrir do menu de contexto não seguem esta opção."));
 
-        auto* clicks = group(layout, tr("Clicar nos itens como a seguir"), QStringLiteral("text-document"));
-        tighten(clicks);
+        auto* clicks = group(layout, tr("Clicar nos itens como a seguir"), kGroupGap, {50, 9, 7, 5});
+        (new Look::Picture(Look::Picture::Click, u_(32), clicks->parentWidget()))->pin(u_(10), titleHalf() + u_(15));
+        rowHeight_ = 20;
         singleClick_ = option<QRadioButton>(clicks, tr("Clicar uma vez para abrir um item"), QStringLiteral("openSingleClick"));
         singleClick_->setToolTip(tr("O atraso para selecionar ao apontar é definido em Preferências."));
-        auto* underlines = option<QCheckBox>(clicks, tr("Sublinhar títulos de ícones ao apontar"), {},
+        auto* underlineRow = new QWidget;   // its own parent: not one of the two exclusive choices
+        auto* underline = new QVBoxLayout(underlineRow);
+        underline->setContentsMargins(u_.margins(19, 0, 0, 0));
+        rowHeight_ = 16;
+        wrapWidth_ -= 19;
+        option<QRadioButton>(underline, tr("Sublinhar títulos de ícones ao apontar"), QStringLiteral("underlineOnHover"),
             tr("A seleção ao apontar pode ser configurada, mas sublinhar títulos não é suportado."));
-        underlines->setContentsMargins(16, 0, 0, 0);
+        rowHeight_ = 21;
+        wrapWidth_ += 19;
+        clicks->addWidget(underlineRow);
         doubleClick_ = option<QRadioButton>(clicks, tr("Clicar duas vezes para abrir um item"));
 
-        auto* privacy = group(layout, tr("Privacidade"), QStringLiteral("documents"));
-        privacy->setSpacing(3);
+        auto* privacy = group(layout, tr("Privacidade"), kGroupGap, {50, 6, 7, 7});
+        (new Look::Picture(Look::Picture::History, u_(32), privacy->parentWidget()))->pin(u_(10), titleHalf() + u_(10));
         showRecent_ = option<QCheckBox>(privacy, tr("Mostrar arquivos usados recentemente"), QStringLiteral("showRecentFiles"));
         showFrequent_ = option<QCheckBox>(privacy, tr("Mostrar pastas usadas frequentemente"), QStringLiteral("showFrequentFolders"));
         option<QCheckBox>(privacy, tr("Mostrar recomendações da conta"), {}, tr("Recomendações de nuvem e de conta online não estão disponíveis."));
+        privacy->addSpacing(u_(3));
         auto* history = new QHBoxLayout;
-        history->addWidget(note(tr("Limpar arquivos e buscas recentes")), 1);
+        history->setSpacing(u_(6));
+        history->addWidget(caption(tr("Limpar arquivos e buscas recentes")), 1, Qt::AlignTop);
         clear_ = action(tr("Limpar"), QStringLiteral("clearAppHistory"));
         clear_->setToolTip(tr("Limpa os arquivos e buscas recentes do aplicativo. A limpeza é confirmada ao Aplicar ou pressionar OK; não afeta o histórico do sistema."));
-        history->addWidget(clear_);
+        history->addWidget(clear_, 0, Qt::AlignTop);
         privacy->addLayout(history);
         connect(clear_, &QPushButton::clicked, this, [this] { clearPending_ = true; updateDirty(); });
-        layout->addStretch();
-        restoreButton(layout, QStringLiteral("restoreGeneralDefaults"), [this] {
+
+        const int movedAt = layout->count();
+        layout->addSpacing(u_(2));
+        layout->addStretch();   // the buttons of the page sit at its lower edge
+        auto* restore = restoreButton(QStringLiteral("restoreGeneralDefaults"), [this] {
             const auto defaults = Options::defaults();
             (defaults.ownWindow ? ownWindow_ : sameWindow_)->setChecked(true);
             (defaults.singleClick ? singleClick_ : doubleClick_)->setChecked(true);
@@ -268,7 +389,14 @@ private:
             showFrequent_->setChecked(defaults.showFrequent);
             restoreNewTab();
         });
-        buildNewTabRow(layout);             // stacks above the restore button (takes the item just added)
+        // The link takes the free corner beside the button, or its own line above when the two captions are too long for one.
+        auto* link = preferencesLink();
+        const QFontMetrics fm(u_.font);
+        const bool together = fm.horizontalAdvance(link->text()) + qMax(u_(92), fm.horizontalAdvance(restore->text())) + u_(6 + 14 + 8) <= u_(327);
+        if(!together) layout->addWidget(link, 0, Qt::AlignLeft);
+        addRestoreRow(layout, restore, 2, together ? link : nullptr);
+
+        buildNewTabRow(movedRows(layout, movedAt));   // on its way to Preferences: delete this line (and `movedAt`) with the row
         return page;
     }
 
@@ -324,9 +452,6 @@ private:
     // double click on the tab strip open. Same shape as the rows around it: own control, own saved value, own apply step (read at each new tab: nothing to refresh).
     void buildNewTabRow(QVBoxLayout* layout) {
         savedNewTabHome_ = settings_.newTabOpensHome();
-        auto* below = layout->takeAt(layout->count() - 1);
-        auto* stack = new QVBoxLayout;
-        stack->setSpacing(4);
         auto* row = new QHBoxLayout;
         row->setSpacing(8);
         auto* label = note(tr("Abrir novas abas em:"));
@@ -338,9 +463,7 @@ private:
         newTab_->setToolTip(tr("O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início."));
         row->addWidget(label);
         row->addWidget(newTab_, 1);
-        stack->addLayout(row);
-        stack->addItem(below);
-        layout->addLayout(stack);
+        layout->addLayout(row);
         newTab_->setCurrentIndex(savedNewTabHome_ ? 0 : 1);
         connect(newTab_, &QComboBox::currentIndexChanged, this, [this] { updateDirty(); });
     }
@@ -354,8 +477,7 @@ private:
 
     // The icon theme changes at once (see buildIconSetRow): Restore Defaults, Apply and OK leave it as it is.
     void refreshGroupGlyphs() {
-        for(auto* glyph : findChildren<QLabel*>(QStringLiteral("folderOptionsGlyph")))
-            glyph->setPixmap(groupGlyph(glyph->property("iconName").toString()));
+        for(auto* glyph : findChildren<QWidget*>(QStringLiteral("folderOptionsGlyph"))) glyph->update();
     }
 
     // "Menus de contexto" row (context-menu style). Self-contained: own control, own saved value, own apply step.
@@ -384,12 +506,19 @@ private:
 
     QWidget* viewPage() {
         auto* page = new QWidget;
-        auto* layout = pageLayout(page);
-        auto* mode = group(layout, tr("Modos de exibição de pasta"), QStringLiteral("folder"));
-        mode->addWidget(note(tr("Use o modo atual em todas as pastas e esqueça o modo e a classificação lembrados em cada uma. Não apaga as colunas salvas.")));
+        auto* layout = pageLayout(page, 18, 0, 16, 0);
+        auto* mode = group(layout, tr("Modos de exibição de pasta"), 16, {14, 7, 14, 8});
+        (new Look::Picture(Look::Picture::FolderView, u_(32), mode->parentWidget()))->pin(u_(16), titleHalf() + u_(16));
+        auto* what = new QHBoxLayout;
+        what->setContentsMargins(u_.margins(54, 0, 0, 0));   // beside the picture; long buttons may run under it
+        what->addStrut(u_(52));
+        what->addWidget(caption(tr("Você pode aplicar este modo de exibição (como Detalhes ou Ícones) a todas as pastas.")), 1, Qt::AlignTop);
+        mode->addLayout(what);
         auto* modeButtons = new QHBoxLayout;
+        modeButtons->setSpacing(u_(17));
         modeButtons->addStretch();
         auto* useCurrent = action(tr("Aplicar às Pastas"), QStringLiteral("applyFolderView"));
+        useCurrent->setToolTip(tr("Usa o modo atual em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma."));
         auto* resetFolders = action(tr("Redefinir Pastas"), QStringLiteral("resetFolderView"));
         resetFolders->setToolTip(tr("Restaura o modo de exibição padrão e esquece o modo e a classificação lembrados em cada pasta."));
         modeButtons->addWidget(useCurrent);
@@ -409,53 +538,55 @@ private:
         });
 
         auto* advanced = new QLabel(tr("Configurações avançadas:"));
+        advanced->setMinimumHeight(u_(17));
+        layout->addSpacing(u_(8));
         layout->addWidget(advanced);
-        auto* scroll = new QScrollArea;
-        scroll->setWidgetResizable(true);
-        scroll->setMinimumHeight(180);   // grows with the page, scrolls when the text needs more
-        scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-        scroll->setAccessibleName(advanced->text());
+        advanced_ = new QScrollArea;
+        advanced_->setObjectName(QStringLiteral("folderOptionsAdvanced"));
+        advanced_->setWidgetResizable(true);
+        advanced_->setFrameShape(QFrame::StyledPanel);
+        advanced_->setFixedHeight(u_(195));   // longer captions and more rows scroll, both ways, as in Windows
+        advanced_->setMinimumWidth(u_(320));
+        advanced_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+        advanced_->setFocusPolicy(Qt::NoFocus);
+        advanced_->setAccessibleName(advanced->text());
         auto* items = new QWidget;
         items->setObjectName(QStringLiteral("folderOptionsAdvancedList"));
         auto* list = new QVBoxLayout(items);
-        list->setContentsMargins(8, 4, 8, 4);
-        list->setSpacing(3);
-        list->addWidget(new QLabel(tr("Arquivos e Pastas")));
-        option<QCheckBox>(list, tr("Exibir atributos de criptografia e compactação NTFS"), {},
-                          tr("A opção depende de recursos do NTFS que este aplicativo não integra."));
-        option<QCheckBox>(list, tr("Mostrar notificações do provedor de sincronização"), {},
-                          tr("Provedores de armazenamento em nuvem não estão integrados."));
-        option<QCheckBox>(list, tr("Ocultar arquivos protegidos do sistema operacional"), {},
-                          tr("A proteção de arquivos do sistema não é configurada aqui."));
-        auto* hiddenGroup = new QWidget;
-        auto* hiddenItems = new QVBoxLayout(hiddenGroup);
-        hiddenItems->setContentsMargins(13, 0, 0, 0);
-        hiddenItems->setSpacing(3);
-        list->addWidget(new QLabel(tr("Pastas e arquivos ocultos")));
-        showHidden_ = option<QRadioButton>(hiddenItems, tr("Mostrar arquivos e pastas ocultos"), QStringLiteral("showHiddenFolders"));
-        hideHidden_ = option<QRadioButton>(hiddenItems, tr("Não mostrar arquivos e pastas ocultos"));
+        list->setContentsMargins(0, 0, 0, u_(2));
+        list->setSpacing(0);
+        rowHeight_ = 16;
+        wrapWidth_ = 0;
+        advancedHeader(list, 1, tr("Arquivos e Pastas"), Look::Picture::Folder);
+        advancedRow<QCheckBox>(list, 2, tr("Exibir atributos de criptografia e compactação NTFS"), {},
+                               tr("A opção depende de recursos do NTFS que este aplicativo não integra."));
+        advancedRow<QCheckBox>(list, 2, tr("Mostrar notificações do provedor de sincronização"), {},
+                               tr("Provedores de armazenamento em nuvem não estão integrados."));
+        advancedRow<QCheckBox>(list, 2, tr("Ocultar arquivos protegidos do sistema operacional"), {},
+                               tr("A proteção de arquivos do sistema não é configurada aqui."));
+        advancedHeader(list, 2, tr("Pastas e arquivos ocultos"), Look::Picture::Folder);
+        showHidden_ = advancedRow<QRadioButton>(list, 3, tr("Mostrar arquivos e pastas ocultos"), QStringLiteral("showHiddenFolders"));
+        hideHidden_ = advancedRow<QRadioButton>(list, 3, tr("Não mostrar arquivos e pastas ocultos"));
         showHidden_->setToolTip(tr("Define o padrão das pastas sem exibição personalizada."));
-        list->addWidget(hiddenGroup);
-        alwaysIcons_ = option<QCheckBox>(list, tr("Sempre mostrar ícones, nunca miniaturas"), QStringLiteral("alwaysIcons"));
+        advancedRow<QCheckBox>(list, 2, tr("Restaurar janelas de pastas anteriores no logon"), {},
+                               tr("O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências."));
+        alwaysIcons_ = advancedRow<QCheckBox>(list, 2, tr("Sempre mostrar ícones, nunca miniaturas"), QStringLiteral("alwaysIcons"));
         // w78: the thumbnail cache of the freedesktop spec (~/.cache/thumbnails, shared with other programs). Its own row like the status-info one
         // (not part of `Options`): unticked = the cache is neither read nor written and, on Apply / OK, deleted after a confirmation.
         savedThumbCache_ = settings_.thumbnailCacheEnabled();
-        thumbCache_ = option<QCheckBox>(list, tr("Guardar miniaturas em cache"), QStringLiteral("thumbnailCache"));
+        thumbCache_ = advancedRow<QCheckBox>(list, 2, tr("Guardar miniaturas em cache"), QStringLiteral("thumbnailCache"));
         thumbCache_->setToolTip(tr("As miniaturas ficam em ~/.cache/thumbnails e são usadas também por outros programas. Ao desmarcar e aplicar, esse cache é apagado."));
         thumbCache_->setChecked(savedThumbCache_);
         connect(thumbCache_, &QCheckBox::toggled, this, [this] { purgeConfirmed_ = false; });
-        rememberViews_ = option<QCheckBox>(list, tr("Lembrar as configurações de exibição de cada pasta"), QStringLiteral("rememberFolderViews"));
+        rememberViews_ = advancedRow<QCheckBox>(list, 2, tr("Lembrar as configurações de exibição de cada pasta"), QStringLiteral("rememberFolderViews"));
         rememberViews_->setToolTip(tr("Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo."));
-        option<QCheckBox>(list, tr("Restaurar janelas de pastas anteriores no logon"), {},
-                          tr("O aplicativo não controla o logon; reabrir abas do próprio aplicativo é uma opção nas Preferências."));
-        option<QCheckBox>(list, tr("Mostrar bibliotecas"), {}, tr("As bibliotecas não estão disponíveis."));
+        advancedHeader(list, 1, tr("Painel de navegação"), Look::Picture::FolderTree);
+        advancedRow<QCheckBox>(list, 2, tr("Mostrar bibliotecas"), {}, tr("Cada biblioteca é mostrada ou ocultada na página Bibliotecas das Preferências."));
         list->addStretch();
-        scroll->setWidget(items);
-        layout->addWidget(scroll);
-        buildStatusInfoRow(layout);         // the rows that used to sit at the bottom of the Geral page (moved here, same controls and names)
-        buildIconSetRow(layout);
-        buildContextMenuStyleRow(layout);
-        restoreButton(layout, QStringLiteral("restoreViewDefaults"), [this] {
+        advanced_->setWidget(items);
+        layout->addWidget(advanced_);
+        layout->addSpacing(u_(17));
+        addRestoreRow(layout, restoreButton(QStringLiteral("restoreViewDefaults"), [this] {
             const auto defaults = Options::defaults();
             restoreContextMenuStyle();
             restoreStatusInfo();
@@ -465,21 +596,41 @@ private:
             rememberViews_->setChecked(defaults.rememberViews);
             pendingMode_.reset();
             updateDirty();
-        });
+        }), 1);
+        const int movedAt = layout->count();
         layout->addStretch();
+
+        // On their way to Preferences: delete this block with the rows.
+        rowHeight_ = 21;
+        auto* moved = movedRows(layout, movedAt);
+        buildStatusInfoRow(moved);
+        buildIconSetRow(moved);
+        buildContextMenuStyleRow(moved);
         return page;
     }
 
     QWidget* searchPage() {
         auto* page = new QWidget;
-        auto* layout = pageLayout(page);
-        auto* engine = group(layout, tr("Como pesquisar"));
-        engine->addWidget(note(tr("A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos.")));
-        option<QCheckBox>(engine, tr("Usar o índice de pesquisa do sistema"), QStringLiteral("windowsSearchIndexer"),
+        auto* layout = pageLayout(page, 14, 0, 14, 6);
+        rowHeight_ = 21;
+        wrapWidth_ = 288;
+        auto* engine = group(layout, tr("Como pesquisar"), 19, {18, 10, 7, 0});
+        engine->parentWidget()->setToolTip(tr("A caixa da barra pesquisa a pasta atual e todas as subpastas, pelo nome e pelo texto dos documentos."));
+        auto* index = option<QCheckBox>(engine, tr("Usar o índice de pesquisa do sistema"), QStringLiteral("windowsSearchIndexer"),
             tr("O aplicativo não usa um indexador de pesquisa do sistema."));
+        fillGroup(engine, 41, index->minimumHeight());
 
-        // p12: what the recursive search keeps between searches (no index, no daemon: docs/fidelity/search.md)
-        auto* speed = group(layout, tr("Pesquisas mais rápidas"));
+        rowHeight_ = 18;
+        auto* search = group(layout, tr("Ao localizar arquivos (sem índice)"), 20, {18, 9, 7, 0});
+        recursive_ = option<QCheckBox>(search, tr("Pesquisar também nas subpastas"), QStringLiteral("searchRecursive"));
+        searchHidden_ = option<QCheckBox>(search, tr("Incluir arquivos e pastas ocultos"), QStringLiteral("searchHidden"));
+        auto* archives = option<QCheckBox>(search, tr("Pesquisar dentro de arquivos compactados (ZIP, CAB…)"), {},
+            tr("A busca não lê o interior de arquivos compactados."));
+        fillGroup(search, 78, recursive_->minimumHeight() + searchHidden_->minimumHeight() + archives->minimumHeight());
+
+        // p12: what the recursive search keeps between searches (no index, no daemon: docs/fidelity/search.md). Windows has nothing below the
+        // second group: ours goes there and leaves the measured ones where they are.
+        auto* speed = group(layout, tr("Pesquisas mais rápidas"), 20, {18, 10, 7, 9});
         savedTextCache_ = settings_.searchTextCache();
         savedTextCacheMb_ = settings_.searchTextCacheMb();
         savedIdleRefresh_ = settings_.searchIdleRefresh();
@@ -487,7 +638,9 @@ private:
         textCache_->setToolTip(tr("O texto de PDFs e documentos já lidos fica em ~/.cache/explorerqt/search. Ao desmarcar e aplicar, esse cache é apagado."));
         textCache_->setChecked(savedTextCache_);
         auto* sizeRow = new QHBoxLayout;
-        auto* sizeLabel = note(tr("Tamanho máximo (MB):"));
+        sizeRow->setContentsMargins(u_.margins(17, 2, 0, 2));
+        sizeRow->setSpacing(u_(8));
+        auto* sizeLabel = caption(tr("Tamanho máximo (MB):"));
         textCacheMb_ = new QSpinBox;
         textCacheMb_->setObjectName(QStringLiteral("searchTextCacheMb"));
         textCacheMb_->setRange(16, 16384);
@@ -504,36 +657,25 @@ private:
         idleRefresh_ = option<QCheckBox>(speed, tr("Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso"), QStringLiteral("searchIdleRefresh"));
         idleRefresh_->setChecked(savedIdleRefresh_);
 
-        auto* search = group(layout, tr("Ao localizar arquivos (sem índice)"));
-        recursive_ = option<QCheckBox>(search, tr("Pesquisar também nas subpastas"), QStringLiteral("searchRecursive"));
-        searchHidden_ = option<QCheckBox>(search, tr("Incluir arquivos e pastas ocultos"), QStringLiteral("searchHidden"));
-        option<QCheckBox>(search, tr("Pesquisar dentro de arquivos compactados (ZIP, CAB…)"), {},
-            tr("A busca não lê o interior de arquivos compactados."));
-        option<QCheckBox>(search, tr("Pesquisar com assistente virtual e nuvem"), {},
-            tr("A busca não usa assistentes virtuais nem serviços de conta na nuvem."));
-        restoreButton(layout, QStringLiteral("restoreSearchDefaults"), [this] {
+        layout->addSpacing(u_(10));
+        addRestoreRow(layout, restoreButton(QStringLiteral("restoreSearchDefaults"), [this] {
             const auto defaults = Options::defaults();
             recursive_->setChecked(defaults.recursive);
             searchHidden_->setChecked(defaults.searchHidden);
-        });
+        }), 1);
         layout->addStretch();
         return page;
     }
 
-    // "Preferências": the Preferences window (Application::preferences, the same one the advanced menu opens) is reachable from here too.
-    // Windows 11's Folder Options has no such tab: the button is the whole page, with one line saying what it opens.
-    QWidget* preferencesPage() {
-        auto* page = new QWidget;
-        auto* layout = pageLayout(page);
-        auto* what = group(layout, tr("Preferências do aplicativo"));
-        what->addWidget(note(tr("Comportamento, exibição, interface do usuário, miniaturas, volume e as demais configurações avançadas do aplicativo.")));
+    // The way to the Preferences window (Application::preferences, the same one the advanced menu opens). Windows 11's Folder Options has no such page, so
+    // it is not a tab: a link in the free corner of Geral, left of "Restaurar Padrões", in every other respect the button it always was.
+    QPushButton* preferencesLink() {
         auto* open = action(tr("Abrir Preferências…"), QStringLiteral("openPreferences"));
         open->setToolTip(tr("Abre a janela de Preferências sobre esta. As alterações feitas aqui continuam pendentes até Aplicar ou OK."));
         open->setAccessibleDescription(open->toolTip());
+        open->setCursor(Qt::PointingHandCursor);
         connect(open, &QPushButton::clicked, this, &ExplorerFolderOptions::openPreferences);
-        what->addWidget(open, 0, Qt::AlignLeft);
-        layout->addStretch();
-        return page;
+        return open;
     }
 
     // Stacked MODAL over this window (Windows' property sheets open their child dialogs this way): this window and its pending choices stay as they are, OK /
@@ -745,6 +887,12 @@ private:
     bool purgeConfirmed_ = false;
     QComboBox* newTab_ = nullptr;
     bool savedNewTabHome_ = true;
+    const Look::Scale u_;
+    QWidget* sheet_ = nullptr;
+    int sheetScheme_ = -1;
+    int rowHeight_ = 21, wrapWidth_ = 0;   // of the options the page builder is adding
+    QScrollArea* advanced_ = nullptr;
+    QList<QAbstractButton*> advancedRows_;
     QTabWidget* tabs_ = nullptr;
     QPointer<QDialog> preferences_;
     QPushButton *apply_ = nullptr, *clear_ = nullptr;
