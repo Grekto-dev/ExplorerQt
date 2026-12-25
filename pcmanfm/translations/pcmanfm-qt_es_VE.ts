@@ -1870,6 +1870,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>Bibliotecas</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>La opción de recordar la vista de cada carpeta está desactivada en Opciones de carpeta: todas las carpetas se abren con estos valores predeterminados, y lo que cambie dentro de una carpeta dura hasta que salga de ella.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Las carpetas que ya ajustó no cambian. Lo que cambie dentro de una carpeta se aplica solo a esa carpeta.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Ordenar por:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Menús contextuales</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Modo de vista:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Orden:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Carpetas</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restaurar valores predeterminados</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Vista predeterminada de las carpetas</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Vuelve a los valores predeterminados: la barra de estado, los menús contextuales y lo que abren las pestañas nuevas. Surte efecto con Aceptar o Aplicar.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2005,6 +2045,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Abrir &amp;ubicación del archivo</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Abrir &amp;ubicación de la carpeta</translation>
     </message>
 </context>
 <context>
@@ -2971,6 +3015,38 @@ En terminal: %1   Esperar al final: %2
         <source>Compactar para…</source>
         <translation>Comprimir en…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Instalar</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Montar</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Agregar a &amp;Favoritos</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Confiar en este ejecutable</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Confiar en los ejecutables seleccionados</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Establecer como fondo de escritorio</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>No se puede crear un acceso directo aquí. ¿Desea colocar el acceso directo en el escritorio?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Quitar de &amp;Favoritos</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3926,6 +4002,18 @@ Reordene, añada entradas y subentradas con sus propios comandos, exporte e impo
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Actualizar en segundo plano las carpetas buscadas cuando el equipo esté inactivo</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Aplique la vista y el orden de esta carpeta a todas, o vuelva a los valores predeterminados de Preferencias &gt; Carpetas.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Usa la vista y el orden actuales en todas las carpetas y olvida la vista, el orden y las columnas recordados para cada una.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Vuelve a los valores predeterminados elegidos en Preferencias &gt; Carpetas y olvida la vista, el orden y las columnas recordados para cada carpeta.</translation>
     </message>
 </context>
 <context>
@@ -5070,6 +5158,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Atividade</source>
         <translation>Actividad</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Abrir en &amp;Terminal</translation>
     </message>
 </context>
 <context>
@@ -9800,6 +9892,36 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>El nombre es demasiado largo para este sistema de archivos.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 ya está instalada.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>No se pudo crear la carpeta %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>No se pudo instalar %1: el archivo de la fuente no se encontró o no se puede leer.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>No se pudo montar %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Acceso rápido</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>No se pudo guardar el cambio en Acceso rápido. Compruebe el permiso del archivo %1.</translation>
     </message>
 </context>
 </TS>

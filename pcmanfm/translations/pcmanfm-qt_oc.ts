@@ -1872,6 +1872,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>Bibliotècas</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>L'opcion de se remembrar de la vista de cada dossièr es desactivada dins Opcions de dossièr : totes los dossièrs se dobrisson amb aquesta vista per defaut, e çò que cambiatz dins un dossièr dura fins que ne sortiscatz.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Los dossièrs qu'avètz ja ajustats càmbian pas. Çò que cambiatz dins un dossièr s'aplica sonque a aqueste dossièr.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Classar per :</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Menuts contextuals</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Mòde d'afichatge :</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Òrdre :</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Dossièrs</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restablir la valor per defaut</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Vista per defaut dels dossièrs</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Torna a las valors per defaut : la barra d'estat, los menuts contextuals e çò que dobrisson los onglets novèls. S'aplica amb D’acòrdi o Aplicar.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2007,6 +2047,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Dobrir l'&amp;emplaçament del fichièr</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Dobrir l'&amp;emplaçament del dossièr</translation>
     </message>
 </context>
 <context>
@@ -2973,6 +3017,38 @@ Dins un terminal : %1   Esperar la fin : %2
         <source>Compactar para…</source>
         <translation>Compressar en…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Installar</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Montar</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Apondre als &amp;favorits</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Far fisança a aqueste executable</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Far fisança als executables seleccionats</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Definir coma fons del burèu</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Se pòt pas crear un acorchi aquí. Volètz plaçar l'acorchi sul burèu ?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Levar dels &amp;favorits</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3928,6 +4004,18 @@ Reordenar, apondre d'entradas e de sosentradas amb vòstras pròprias comandas, 
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Actualizar en rèireplan los dossièrs recercats quand l'ordenador es inactiu</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Aplicatz la vista e lo classament d'aqueste dossièr a totes los dossièrs, o tornatz a la valor per defaut de Preferéncias &gt; Dossièrs.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Utiliza la vista e lo classament actuals per totes los dossièrs e doblida la vista, lo classament e las colomnas memorizats per cadun.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Torna a la valor per defaut causida dins Preferéncias &gt; Dossièrs e doblida la vista, lo classament e las colomnas memorizats per cada dossièr.</translation>
     </message>
 </context>
 <context>
@@ -5072,6 +5160,10 @@ Volètz lo suprimir definitivament ?</translation>
     <message>
         <source>Atividade</source>
         <translation>Activitat</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Dobrir dins lo &amp;Terminal</translation>
     </message>
 </context>
 <context>
@@ -9802,6 +9894,36 @@ Volètz lo remplaçar ?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Lo nom es tròp long per aqueste sistèma de fichièrs.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>La poliça %1 es ja installada.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Impossible de crear lo dossièr %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Impossible d'installar %1 : lo fichièr de poliça es pas estat trobat o se pòt pas legir.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Impossible de montar %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Accès rapid</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Impossible d'enregistrar la modificacion dins Accès rapid. Verificatz la permission del fichièr %1.</translation>
     </message>
 </context>
 </TS>

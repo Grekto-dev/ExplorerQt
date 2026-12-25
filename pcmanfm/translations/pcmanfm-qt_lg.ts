@@ -1631,6 +1631,22 @@ Biyinza kuyamba ssinga amaterekero ago gaba gakomezedwawo.</translation>
         <source>Idioma:</source>
         <translation>Olulimi:</translation>
     </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Sengeka ku:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Ffoolodo</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Zzaawo ebyasooka</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Endabika ya ffoolodo eya bulijjo</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -1754,6 +1770,10 @@ Biyinza kuyamba ssinga amaterekero ago gaba gakomezedwawo.</translation>
         <location filename="../view.cpp" line="164"/>
         <source>Show in New Win&amp;dow</source>
         <translation>Yoleseza mu D&amp;dirisa Ppya</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Ggulawo &amp;ekifo kya ffoolodo</translation>
     </message>
 </context>
 <context>
@@ -2555,6 +2575,18 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
     <message>
         <source>Início</source>
         <translation>Awaka</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Yongera ku &amp;Byagalibwa</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Ekkubo ettono teriyinza kukolebwa wano. Oyagala liteekebwe ku desikitoppu?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Ggyawo ku &amp;Byagalibwa</translation>
     </message>
 </context>
 <context>
@@ -3390,6 +3422,10 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
         <source>Nome</source>
         <translation>Erinnya</translation>
     </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ggulawo mu &amp;Terminal</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerIconTheme</name>
@@ -4031,6 +4067,20 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
     <message>
         <source>Ícone:</source>
         <translation>Kafaananyi:</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Tekisobose kukola ffoolodo %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Okuyingira amangu</translation>
     </message>
 </context>
 </TS>

@@ -1895,6 +1895,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>المكتبات</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>تذكّر طريقة عرض كل مجلد متوقف في خيارات المجلد: تُفتح جميع المجلدات بهذا الإعداد الافتراضي، وما تغيّره داخل مجلد يبقى ساريًا حتى تغادره.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>المجلدات التي سبق أن ضبطتها لا تتغير. ما تغيّره داخل مجلد ينطبق على ذلك المجلد فقط.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>ترتيب حسب:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>قوائم السياق</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>وضع العرض:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>الترتيب:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>المجلدات</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>استعادة الافتراضي</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>العرض الافتراضي للمجلدات</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>يعود إلى الإعداد الافتراضي: شريط الحالة وقوائم السياق وما تفتحه علامات التبويب الجديدة. يسري عند النقر فوق «OK» أو «تطبيق».</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2046,6 +2086,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>فتح &amp;موقع الملف</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>فتح &amp;موقع المجلد</translation>
     </message>
 </context>
 <context>
@@ -3021,6 +3065,38 @@ Em terminal: %1   Esperar o fim: %2
         <source>Compactar para…</source>
         <translation>ضغط إلى…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;تثبيت</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;تركيب</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>إضافة إلى ال&amp;مفضلة</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>الوثوق بهذا الملف التنفيذي</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>الوثوق بالملفات التنفيذية المحددة</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>تعيين كخلفية لسطح المكتب</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>لا يمكن إنشاء اختصار هنا. هل تريد وضع الاختصار على سطح المكتب بدلاً من ذلك؟</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>إزالة من ال&amp;مفضلة</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3976,6 +4052,18 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>تحديث المجلدات التي تم البحث فيها في الخلفية عندما يكون الكمبيوتر خاملاً</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>طبّق طريقة عرض هذا المجلد وترتيبه على جميع المجلدات، أو عُد إلى الإعداد الافتراضي في التفضيلات &gt; المجلدات.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>يستخدم العرض والترتيب الحاليين لجميع المجلدات وينسى العرض والترتيب والأعمدة المحفوظة لكل مجلد.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>يعود إلى الإعداد الافتراضي المحدد في التفضيلات &gt; المجلدات وينسى العرض والترتيب والأعمدة المحفوظة لكل مجلد.</translation>
     </message>
 </context>
 <context>
@@ -5120,6 +5208,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Atividade</source>
         <translation>النشاط</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>فتح في ال&amp;طرفية</translation>
     </message>
 </context>
 <context>
@@ -9850,6 +9942,36 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>الاسم طويل جدًا بالنسبة إلى نظام الملفات هذا.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 مثبّت بالفعل.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>تعذّر إنشاء المجلد %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>تعذّر تثبيت %1: لم يتم العثور على ملف الخط أو لا يمكن قراءته.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>تعذّر تركيب %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>الوصول السريع</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>تعذّر حفظ التغيير في الوصول السريع. تحقق من إذن الملف %1.</translation>
     </message>
 </context>
 </TS>

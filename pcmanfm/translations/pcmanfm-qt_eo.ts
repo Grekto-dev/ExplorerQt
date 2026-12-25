@@ -1872,6 +1872,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>Bibliotekoj</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>La memorado de la vido de ĉiu dosierujo estas malŝaltita en Dosierujaj opcioj: ĉiu dosierujo malfermiĝas kun ĉi tiu implicita vido, kaj tio, kion vi ŝanĝas en dosierujo, validas ĝis vi forlasas ĝin.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Dosierujoj, kiujn vi jam agordis, ne ŝanĝiĝas. Tio, kion vi ŝanĝas en dosierujo, validas nur por tiu dosierujo.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Ordigi laŭ:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Kuntekstmenuoj</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Vida reĝimo:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Ordo:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Dosierujoj</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restarigi implicitan</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Implicita vido de dosierujoj</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Revenas al la implicita agordo: la statusbreto, la kuntekstmenuoj kaj tio, kion novaj langetoj malfermas. Efektiviĝas per Bone aŭ Apliki.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2007,6 +2047,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Malfermi &amp;lokon de dosiero</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Malfermi &amp;lokon de dosierujo</translation>
     </message>
 </context>
 <context>
@@ -2973,6 +3017,38 @@ En terminalo: %1   Atendi finon: %2
         <source>Compactar para…</source>
         <translation>Densigi al…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Instali</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Surmeti</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;Aldoni al plej ŝatataj</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Fidi ĉi tiun plenumeblan dosieron</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Fidi la elektitajn plenumeblajn dosierojn</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Agordi kiel labortablan fonon</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Ne eblas krei ŝparvojon ĉi tie. Ĉu vi volas anstataŭe meti la ŝparvojon sur la labortablon?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Forigi el &amp;plej ŝatataj</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3928,6 +4004,18 @@ Rearanĝi, aldoni erojn kaj subĉerojn per viaj propraj komandoj, eksporti kaj i
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Ĝisdatigi serĉitajn dosierujojn fone kiam la komputilo estas neaktiva</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Apliku la vidon kaj ordigon de ĉi tiu dosierujo al ĉiuj, aŭ revenu al la implicita agordo en Agordoj &gt; Dosierujoj.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Uzas la nunajn vidon kaj ordigon por ĉiuj dosierujoj kaj forgesas la vidon, ordigon kaj kolumnojn memoritajn por ĉiu el ili.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Revenas al la implicita agordo elektita en Agordoj &gt; Dosierujoj kaj forgesas la vidon, ordigon kaj kolumnojn memoritajn por ĉiu dosierujo.</translation>
     </message>
 </context>
 <context>
@@ -5072,6 +5160,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Atividade</source>
         <translation>Agado</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Malfermi en &amp;Terminalo</translation>
     </message>
 </context>
 <context>
@@ -9802,6 +9894,36 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>La nomo estas tro longa por ĉi tiu dosiersistemo.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 jam estas instalita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Ne eblis krei la dosierujon %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Ne eblis instali %1: la tipara dosiero ne troviĝis aŭ ne legeblas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Ne eblis surmeti %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Rapida aliro</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Ne eblis konservi la ŝanĝon en Rapida aliro. Kontrolu la permeson de la dosiero %1.</translation>
     </message>
 </context>
 </TS>

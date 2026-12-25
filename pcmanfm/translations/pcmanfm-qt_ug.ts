@@ -1870,6 +1870,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>ئامبارلار</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>ھەر بىر قىسقۇچنىڭ كۆرۈنۈشىنى ئەستە ساقلاش «قىسقۇچ تاللانمىلىرى» دا تاقالغان: بارلىق قىسقۇچلار مۇشۇ كۆڭۈلدىكى بىلەن ئېچىلىدۇ، قىسقۇچ ئىچىدە قىلغان ئۆزگەرتىشىڭىز ئۇنىڭدىن چىققۇچە كۈچكە ئىگە بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>سىز ئاللىبۇرۇن تەڭشىگەن قىسقۇچلار ئۆزگەرمەيدۇ. قىسقۇچ ئىچىدە قىلغان ئۆزگەرتىشىڭىز پەقەت شۇ قىسقۇچقىلا ئىشلىتىلىدۇ.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>تەرتىپلەش ئاساسى:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>مەزمۇن تىزىملىكلىرى</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>كۆرۈنۈش ھالىتى:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>تەرتىپ:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>قىسقۇچلار</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>كۆڭۈلدىكىنى ئەسلىگە كەلتۈر</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>قىسقۇچلارنىڭ كۆڭۈلدىكى كۆرۈنۈشى</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>كۆڭۈلدىكىگە قايتىدۇ: ھالەت بالدىقى، مەزمۇن تىزىملىكلىرى ۋە يېڭى بەتكۈچلەردە ئېچىلىدىغان ئورۇن. «OK» ياكى «ئىشلەت» نى باسقاندا كۈچكە ئىگە بولىدۇ.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2001,6 +2041,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>ھۆججەت &amp;ئورنىنى ئاچ</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>قىسقۇچ &amp;ئورنىنى ئاچ</translation>
     </message>
 </context>
 <context>
@@ -2967,6 +3011,38 @@ Em terminal: %1   Esperar o fim: %2
         <source>Compactar para…</source>
         <translation>پىرىسلاش…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;قاچىلا</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;ئۇلا</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;ياقتۇرىدىغانلارغا قوش</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>بۇ ئىجرا ھۆججىتىگە ئىشەن</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>تاللانغان ئىجرا ھۆججەتلىرىگە ئىشەن</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>ئۈستەل يۈزى تەگلىكى قىلىپ بەلگىلە</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>بۇ يەردە تېزلەتمە قۇرغىلى بولمايدۇ. تېزلەتمىنى ئۈستەل يۈزىگە قويامسىز؟</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>&amp;ياقتۇرىدىغانلاردىن ئېلىۋەت</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3922,6 +3998,18 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>كومپيۇتېر بىكار تۇرغاندا ئىزدەلگەن قىسقۇچلارنى ئارقا سۇپىدا يېڭىلاش</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>بۇ قىسقۇچنىڭ كۆرۈنۈشى ۋە تەرتىپىنى بارلىق قىسقۇچلارغا ئىشلىتىڭ ياكى «تەڭشەكلەر &gt; قىسقۇچلار» دىكى كۆڭۈلدىكىگە قايتىڭ.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>نۆۋەتتىكى كۆرۈنۈش ۋە تەرتىپنى بارلىق قىسقۇچلارغا ئىشلىتىدۇ ھەمدە ھەر بىر قىسقۇچ ئۈچۈن ئەستە ساقلانغان كۆرۈنۈش، تەرتىپ ۋە ئىستونلارنى ئۇنتۇيدۇ.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>«تەڭشەكلەر &gt; قىسقۇچلار» دا تاللانغان كۆڭۈلدىكىگە قايتىدۇ ھەمدە ھەر بىر قىسقۇچ ئۈچۈن ئەستە ساقلانغان كۆرۈنۈش، تەرتىپ ۋە ئىستونلارنى ئۇنتۇيدۇ.</translation>
     </message>
 </context>
 <context>
@@ -5066,6 +5154,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Atividade</source>
         <translation>پائالىيەت</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;تېرمىنالدا ئاچ</translation>
     </message>
 </context>
 <context>
@@ -9796,6 +9888,36 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>ئات بۇ ھۆججەت سىستېمىسى ئۈچۈن بەك ئۇزۇن.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 ئاللىبۇرۇن قاچىلانغان.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>%1 قىسقۇچىنى قۇرغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>%1 نى قاچىلىغىلى بولمىدى: خەت نۇسخىسى ھۆججىتى تېپىلمىدى ياكى ئۇنى ئوقۇغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>%1 نى ئۇلىغىلى بولمىدى.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>تېز زىيارەت</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>«تېز زىيارەت» تىكى ئۆزگەرتىشنى ساقلىغىلى بولمىدى. %1 ھۆججىتىنىڭ ئىجازىتىنى تەكشۈرۈڭ.</translation>
     </message>
 </context>
 </TS>

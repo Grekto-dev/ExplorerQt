@@ -1897,6 +1897,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>ბიბლიოთეკები</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>თითოეული საქაღალდის ხედის დამახსოვრება გამორთულია ფანჯარაში „საქაღალდის პარამეტრები“: ყველა საქაღალდე ამ ნაგულისხმევით იხსნება, ხოლო საქაღალდეში შეტანილი ცვლილება მოქმედებს მისგან გასვლამდე.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>საქაღალდეები, რომლებიც უკვე მოირგეთ, არ იცვლება. საქაღალდეში შეტანილი ცვლილება მხოლოდ ამ საქაღალდეზე მოქმედებს.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>დახარისხება:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>კონტექსტური მენიუები</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>ხედის რეჟიმი:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>თანმიმდევრობა:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>საქაღალდეები</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>ნაგულისხმევის აღდგენა</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>საქაღალდეების ნაგულისხმევი ხედი</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>აღადგენს ნაგულისხმევს: სტატუსის ზოლს, კონტექსტურ მენიუებსა და იმას, თუ რას ხსნის ახალი ჩანართები. ძალაში შედის ღილაკით OK ან „გამოყენება“.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2032,6 +2072,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>ფაილის &amp;მდებარეობის გახსნა</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>საქაღალდის &amp;მდებარეობის გახსნა</translation>
     </message>
 </context>
 <context>
@@ -3009,6 +3053,38 @@ Em terminal: %1   Esperar o fim: %2
         <source>Compactar para…</source>
         <translation>შეკუმშვა…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;დაყენება</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;მიმაგრება (mount)</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;რჩეულებში დამატება</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>ამ გამშვები ფაილის ნდობა</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>მონიშნული გამშვები ფაილების ნდობა</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>სამუშაო მაგიდის ფონად დაყენება</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>აქ მალსახმობის შექმნა შეუძლებელია. გსურთ მალსახმობის სამუშაო მაგიდაზე განთავსება?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>&amp;რჩეულებიდან ამოშლა</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3964,6 +4040,18 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>მოძიებული საქაღალდეების ფონურად განახლება, როცა კომპიუტერი უქმადაა</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>გამოიყენეთ ამ საქაღალდის ხედი და დახარისხება ყველა საქაღალდისთვის ან დაუბრუნდით ნაგულისხმევს გვერდზე პარამეტრები &gt; საქაღალდეები.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>იყენებს მიმდინარე ხედსა და დახარისხებას ყველა საქაღალდისთვის და ივიწყებს თითოეულისთვის დამახსოვრებულ ხედს, დახარისხებასა და სვეტებს.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>უბრუნდება ნაგულისხმევს, რომელიც არჩეულია გვერდზე პარამეტრები &gt; საქაღალდეები, და ივიწყებს თითოეული საქაღალდისთვის დამახსოვრებულ ხედს, დახარისხებასა და სვეტებს.</translation>
     </message>
 </context>
 <context>
@@ -5108,6 +5196,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Atividade</source>
         <translation>აქტივობა</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;ტერმინალში გახსნა</translation>
     </message>
 </context>
 <context>
@@ -9838,6 +9930,36 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>სახელი ძალიან გრძელია ამ ფაილური სისტემისთვის.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 უკვე დაყენებულია.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>საქაღალდის შექმნა ვერ მოხერხდა: %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>%1: დაყენება ვერ მოხერხდა, რადგან შრიფტის ფაილი ვერ მოიძებნა ან ვერ იკითხება.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>მიმაგრება ვერ მოხერხდა: %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>სწრაფი წვდომა</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>ცვლილების შენახვა განყოფილებაში „სწრაფი წვდომა“ ვერ მოხერხდა. შეამოწმეთ ფაილის ნებართვა: %1.</translation>
     </message>
 </context>
 </TS>

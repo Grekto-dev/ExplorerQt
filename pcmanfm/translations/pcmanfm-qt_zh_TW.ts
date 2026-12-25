@@ -1898,6 +1898,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>媒體櫃</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>「資料夾選項」中已關閉記住每個資料夾檢視的功能：所有資料夾都會以此預設值開啟，您在資料夾中所做的變更只會維持到您離開該資料夾為止。</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>您已調整過的資料夾不會變更。您在資料夾中所做的變更只會套用到該資料夾。</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>排序依據：</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>快顯功能表</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>檢視模式：</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>順序：</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>資料夾</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>還原預設值</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>預設資料夾檢視</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>將狀態列、快顯功能表和新索引標籤開啟的內容回復為預設值。按一下「確定」或「套用」後生效。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2029,6 +2069,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>開啟檔案位置(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>開啟資料夾位置(&amp;L)</translation>
     </message>
 </context>
 <context>
@@ -3006,6 +3050,38 @@ Em terminal: %1   Esperar o fim: %2
         <source>Compactar para…</source>
         <translation>壓縮到…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>安裝(&amp;I)</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>掛載(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>新增至我的最愛(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>信任此可執行檔</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>信任選取的可執行檔</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>設定為桌面背景</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>無法在此建立捷徑。您要改將捷徑放在桌面上嗎？</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>從我的最愛移除(&amp;F)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3961,6 +4037,18 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>電腦閒置時在背景更新搜尋過的資料夾</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>將此資料夾的檢視和排序套用到所有資料夾，或回復為 偏好設定 &gt; 資料夾 中的預設值。</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>在所有資料夾使用目前的檢視和排序，並忘記為每個資料夾記住的檢視、排序和欄位。</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>回復為在 偏好設定 &gt; 資料夾 中選擇的預設值，並忘記為每個資料夾記住的檢視、排序和欄位。</translation>
     </message>
 </context>
 <context>
@@ -5105,6 +5193,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Atividade</source>
         <translation>活動</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>在終端機中開啟(&amp;T)</translation>
     </message>
 </context>
 <context>
@@ -9835,6 +9927,36 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>名稱對此檔案系統而言太長。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 已安裝。</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>無法建立資料夾 %1。</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>無法安裝 %1：找不到字型檔案或無法讀取。</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>無法掛載 %1。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>快速存取</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>無法儲存對快速存取的變更。請檢查檔案 %1 的權限。</translation>
     </message>
 </context>
 </TS>

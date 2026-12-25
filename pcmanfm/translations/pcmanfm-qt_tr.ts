@@ -1898,6 +1898,46 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <source>Bibliotecas</source>
         <translation>Kitaplıklar</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Her klasörün görünümünü hatırlama özelliği Klasör Seçenekleri penceresinde kapalı: tüm klasörler bu varsayılanla açılır ve bir klasörün içinde yaptığınız değişiklik, o klasörden çıkana kadar geçerli olur.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Daha önce ayarladığınız klasörler değişmez. Bir klasörün içinde yaptığınız değişiklik yalnızca o klasör için geçerlidir.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Sıralama ölçütü:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Bağlam menüleri</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Görünüm modu:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Sıra:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Klasörler</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Varsayılanı geri yükle</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Varsayılan klasör görünümü</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Varsayılana döner: durum çubuğu, bağlam menüleri ve yeni sekmelerin ne açacağı. Tamam veya Uygula ile geçerli olur.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2029,6 +2069,10 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Dosya &amp;konumunu aç</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Klasör &amp;konumunu aç</translation>
     </message>
 </context>
 <context>
@@ -3006,6 +3050,38 @@ Terminalde: %1   Bitmesini bekle: %2
         <source>Compactar para…</source>
         <translation>Şuraya sıkıştır…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Yükle</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Bağla</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;Sık Kullanılanlara ekle</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Bu yürütülebilir dosyaya güven</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Seçili yürütülebilir dosyalara güven</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Masaüstü arka planı olarak ayarla</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Burada kısayol oluşturulamıyor. Kısayolun masaüstüne yerleştirilmesini ister misiniz?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>&amp;Sık Kullanılanlardan kaldır</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3961,6 +4037,18 @@ Girdileri yeniden sıralayın, kendi komutlarınızla girdi ve alt girdi ekleyin
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Bilgisayar boştayken aranan klasörleri arka planda güncelle</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Bu klasörün görünümünü ve sıralamasını tüm klasörlere uygulayın veya Tercihler &gt; Klasörler sayfasındaki varsayılana dönün.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Geçerli görünümü ve sıralamayı tüm klasörlerde kullanır; her klasör için hatırlanan görünümü, sıralamayı ve sütunları unutur.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Tercihler &gt; Klasörler sayfasında seçilen varsayılana döner; her klasör için hatırlanan görünümü, sıralamayı ve sütunları unutur.</translation>
     </message>
 </context>
 <context>
@@ -5105,6 +5193,10 @@ Kalıcı olarak silmek istiyor musunuz?</translation>
     <message>
         <source>Atividade</source>
         <translation>Etkinlik</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;Terminalde aç</translation>
     </message>
 </context>
 <context>
@@ -9835,6 +9927,36 @@ Diğer uygulamalardaki “Klasörde göster”, istek varsayılan dosya yönetic
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Ad bu dosya sistemi için çok uzun.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 zaten yüklü.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>%1 klasörü oluşturulamadı.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>%1 yüklenemedi: yazı tipi dosyası bulunamadı veya okunamıyor.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>%1 bağlanamadı.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Hızlı erişim</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Hızlı erişim bölümündeki değişiklik kaydedilemedi. %1 dosyasının iznini denetleyin.</translation>
     </message>
 </context>
 </TS>

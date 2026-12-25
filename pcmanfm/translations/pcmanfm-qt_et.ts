@@ -1897,6 +1897,46 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <source>Bibliotecas</source>
         <translation>Teegid</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Iga kausta vaate meeldejätmine on aknas Kausta suvandid välja lülitatud: kõik kaustad avanevad selle vaikevaatega ja kaustas tehtud muudatused kehtivad seni, kuni kaustast lahkute.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Kaustad, mida olete juba kohandanud, ei muutu. Kaustas tehtud muudatused kehtivad ainult selle kausta kohta.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Järjesta:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Kontekstimenüüd</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Vaaterežiim:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Järjestus:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Kaustad</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Taasta vaikimisi</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Kaustade vaikevaade</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Taastab vaikeseaded: olekuriba, kontekstimenüüd ja selle, mida uued vahekaardid avavad. Jõustub nupuga OK või Rakenda.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2032,6 +2072,10 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Ava faili &amp;asukoht</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Ava kausta &amp;asukoht</translation>
     </message>
 </context>
 <context>
@@ -3008,6 +3052,38 @@ Terminalis: %1   Oota lõpuni: %2
         <source>Compactar para…</source>
         <translation>Tihenda…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Paigalda</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Haagi</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;Lisa lemmikutesse</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Usalda seda käivitatavat faili</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Usalda valitud käivitatavaid faile</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Määra töölaua taustaks</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Siia ei saa otseteed luua. Kas soovite otsetee paigutada hoopis töölauale?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Eemalda &amp;lemmikutest</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3963,6 +4039,18 @@ Järjesta kirjeid ümber, lisa kirjeid ja alamkirjeid oma käskudega, ekspordi j
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Värskenda otsitud kaustu taustal, kui arvuti on jõude</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Rakendage selle kausta vaade ja sortimine kõigile kaustadele või minge tagasi vaikeseadele, mis on määratud jaotises Eelistused &gt; Kaustad.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Kasutab praegust vaadet ja sortimist kõigis kaustades ning unustab iga kausta jaoks meelde jäetud vaate, sortimise ja veerud.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Läheb tagasi vaikeseadele, mis on valitud jaotises Eelistused &gt; Kaustad, ning unustab iga kausta jaoks meelde jäetud vaate, sortimise ja veerud.</translation>
     </message>
 </context>
 <context>
@@ -5107,6 +5195,10 @@ Kas soovite selle jäädavalt kustutada?</translation>
     <message>
         <source>Atividade</source>
         <translation>Tegevus</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ava &amp;terminalis</translation>
     </message>
 </context>
 <context>
@@ -9837,6 +9929,36 @@ Teistes rakendustes „Kuva kaustas“ avab ExplorerQt valitud failiga, kui pär
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Nimi on selle failisüsteemi jaoks liiga pikk.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 on juba installitud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Kausta %1 ei saanud luua.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Üksust %1 ei saanud installida: fondifaili ei leitud või seda ei saa lugeda.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Üksust %1 ei saanud haakida.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Kiirpääs</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Kiirpääsu muudatust ei saanud salvestada. Kontrollige faili %1 õigusi.</translation>
     </message>
 </context>
 </TS>

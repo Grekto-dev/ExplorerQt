@@ -1898,6 +1898,46 @@ Ak ich odstránite, nebudú sa dať použiť pri znovuvytvorení priečinkov.</t
         <source>Bibliotecas</source>
         <translation>Knižnice</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Pamätanie zobrazenia jednotlivých priečinkov je v okne Možnosti Prieskumníka vypnuté: každý priečinok sa otvorí s týmto predvoleným nastavením a zmeny vykonané v priečinku platia, kým ho neopustíte.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Priečinky, ktoré ste už upravili, sa nezmenia. Zmeny vykonané v priečinku platia iba preň.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Zoradiť podľa:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Kontextové ponuky</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Režim zobrazenia:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Poradie:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Priečinky</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Obnoviť predvolené</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Predvolené zobrazenie priečinkov</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Obnoví predvolené nastavenie: stavový riadok, kontextové ponuky a to, čo otvárajú nové karty. Prejaví sa po potvrdení tlačidlom OK alebo Použiť.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2037,6 +2077,10 @@ Ak ich odstránite, nebudú sa dať použiť pri znovuvytvorení priečinkov.</t
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Otvoriť &amp;umiestnenie súboru</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Otvoriť &amp;umiestnenie priečinka</translation>
     </message>
 </context>
 <context>
@@ -3013,6 +3057,38 @@ V termináli: %1   Čakať na dokončenie: %2
         <source>Compactar para…</source>
         <translation>Komprimovať do…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>Na&amp;inštalovať</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Pripojiť</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Pridať medzi &amp;obľúbené</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Dôverovať tomuto spustiteľnému súboru</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Dôverovať vybratým spustiteľným súborom</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Nastaviť ako pozadie pracovnej plochy</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Odkaz sa tu nedá vytvoriť. Chcete namiesto toho umiestniť odkaz na pracovnú plochu?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Odstrániť z &amp;obľúbených</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3968,6 +4044,18 @@ Zmeňte poradie, pridajte položky a podpoložky s vlastnými príkazmi, exportu
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Aktualizovať prehľadávané priečinky na pozadí, keď je počítač nečinný</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Použite zobrazenie a zoradenie tohto priečinka pre všetky priečinky alebo sa vráťte na predvolené nastavenie v časti Predvoľby &gt; Priečinky.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Použije aktuálne zobrazenie a zoradenie pre všetky priečinky a zabudne zobrazenie, zoradenie a stĺpce zapamätané pre jednotlivé priečinky.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Vráti sa na predvolené nastavenie vybraté v časti Predvoľby &gt; Priečinky a zabudne zobrazenie, zoradenie a stĺpce zapamätané pre jednotlivé priečinky.</translation>
     </message>
 </context>
 <context>
@@ -5112,6 +5200,10 @@ Chcete ho natrvalo odstrániť?</translation>
     <message>
         <source>Atividade</source>
         <translation>Aktivita</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Otvoriť v &amp;termináli</translation>
     </message>
 </context>
 <context>
@@ -9842,6 +9934,36 @@ Chcete ho nahradiť?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Názov je pre tento systém súborov príliš dlhý.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>Písmo %1 je už nainštalované.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Priečinok %1 sa nepodarilo vytvoriť.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Písmo %1 sa nepodarilo nainštalovať: súbor písma sa nenašiel alebo sa nedá prečítať.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>%1 sa nepodarilo pripojiť.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Rýchly prístup</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Zmenu v časti Rýchly prístup sa nepodarilo uložiť. Skontrolujte povolenie súboru %1.</translation>
     </message>
 </context>
 </TS>

@@ -1888,6 +1888,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>Mga Library</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Naka-off ang pagtanda sa view ng bawat folder sa Mga Opsyon sa Folder: bumubukas ang lahat ng folder gamit ang default na ito, at ang binago mo sa loob ng isang folder ay tatagal hanggang sa umalis ka roon.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Hindi nagbabago ang mga folder na naisaayos mo na. Ang binago mo sa loob ng isang folder ay para lang sa folder na iyon.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>I-uri ayon sa:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Mga context menu</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Mode ng view:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Pagkakasunod-sunod:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Mga Folder</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Ibalik ang default</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Default na view ng folder</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Ibinabalik sa default ang status bar, ang mga context menu at kung ano ang binubuksan ng mga bagong tab. Magkakabisa kapag pinindot ang OK o Ilapat.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2023,6 +2063,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Buksan ang &amp;lokasyon ng file</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Buksan ang &amp;lokasyon ng folder</translation>
     </message>
 </context>
 <context>
@@ -2990,6 +3034,38 @@ Sa terminal: %1   Hintaying matapos: %2
         <source>Compactar para…</source>
         <translation>I-compress sa…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;I-install</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>I-&amp;mount</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;Idagdag sa Mga Paborito</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Pagkatiwalaan ang executable na ito</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Pagkatiwalaan ang mga napiling executable</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Itakda bilang background ng desktop</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Hindi makagawa ng shortcut dito. Gusto mo bang ilagay na lang ang shortcut sa desktop?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Alisin sa &amp;Mga Paborito</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3945,6 +4021,18 @@ Muling ayusin, magdagdag ng mga entry at subentry gamit ang sarili mong mga comm
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>I-update sa background ang mga hinanap na folder kapag idle ang computer</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Ilapat ang view at pag-uuri ng folder na ito sa lahat ng folder, o bumalik sa default sa Mga Kagustuhan &gt; Mga Folder.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Ginagamit ang kasalukuyang view at pag-uuri sa lahat ng folder at kinakalimutan ang view, pag-uuri at mga column na natandaan para sa bawat isa.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Bumabalik sa default na pinili sa Mga Kagustuhan &gt; Mga Folder at kinakalimutan ang view, pag-uuri at mga column na natandaan para sa bawat folder.</translation>
     </message>
 </context>
 <context>
@@ -5089,6 +5177,10 @@ Gusto mo ba itong permanenteng tanggalin?</translation>
     <message>
         <source>Caminho: %1</source>
         <translation>Path: %1</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Buksan sa &amp;Terminal</translation>
     </message>
 </context>
 <context>
@@ -9819,6 +9911,36 @@ Ang “Ipakita sa folder” sa ibang app ay nagbubukas ng ExplorerQt na nakapili
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Masyadong mahaba ang pangalan para sa file system na ito.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>Naka-install na ang %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Hindi magawa ang folder na %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Hindi ma-install ang %1: hindi nahanap o hindi mabasa ang file ng font.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Hindi ma-mount ang %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Mabilis na access</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Hindi mai-save ang pagbabago sa Mabilis na access. Tingnan ang pahintulot ng file na %1.</translation>
     </message>
 </context>
 </TS>

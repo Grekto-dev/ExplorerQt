@@ -1897,6 +1897,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>ライブラリ</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>フォルダー オプションで、各フォルダーの表示方法を記憶する設定がオフになっています。すべてのフォルダーがこの既定値で開き、フォルダー内で行った変更はそのフォルダーを離れるまで有効です。</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>既に調整したフォルダーは変更されません。フォルダー内で行った変更は、そのフォルダーにのみ適用されます。</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>並べ替え:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>コンテキスト メニュー</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>表示モード:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>順序:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>フォルダー</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>既定値に戻す</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>フォルダーの既定の表示方法</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>ステータス バー、コンテキスト メニュー、新しいタブで開く場所を既定値に戻します。[OK] または [適用] をクリックすると有効になります。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2028,6 +2068,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>ファイルの場所を開く(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>フォルダーの場所を開く(&amp;L)</translation>
     </message>
 </context>
 <context>
@@ -3005,6 +3049,38 @@ Em terminal: %1   Esperar o fim: %2
         <source>Compactar para…</source>
         <translation>圧縮先…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>インストール(&amp;I)</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>マウント(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>お気に入りに追加(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>この実行可能ファイルを信頼する</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>選択した実行可能ファイルを信頼する</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>デスクトップの背景として設定</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>ここにショートカットを作成することはできません。代わりにデスクトップにショートカットを作成しますか?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>お気に入りから削除(&amp;F)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3960,6 +4036,18 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>コンピューターがアイドル状態のときに、検索したフォルダーをバックグラウンドで更新する</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>このフォルダーの表示方法と並べ替えをすべてのフォルダーに適用するか、設定 &gt; フォルダー の既定値に戻します。</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>現在の表示方法と並べ替えをすべてのフォルダーで使用し、フォルダーごとに記憶された表示方法、並べ替え、列を消去します。</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>設定 &gt; フォルダー で選択した既定値に戻し、フォルダーごとに記憶された表示方法、並べ替え、列を消去します。</translation>
     </message>
 </context>
 <context>
@@ -5104,6 +5192,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Atividade</source>
         <translation>アクティビティ</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>ターミナルで開く(&amp;T)</translation>
     </message>
 </context>
 <context>
@@ -9834,6 +9926,36 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>このファイル システムには名前が長すぎます。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 は既にインストールされています。</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>フォルダー %1 を作成できませんでした。</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>%1 をインストールできませんでした: フォント ファイルが見つからないか、読み取ることができません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>%1 をマウントできませんでした。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>クイック アクセス</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>クイック アクセスへの変更を保存できませんでした。ファイル %1 のアクセス許可を確認してください。</translation>
     </message>
 </context>
 </TS>

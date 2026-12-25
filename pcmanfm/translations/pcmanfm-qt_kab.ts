@@ -1639,6 +1639,38 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
         <source>Bibliotecas</source>
         <translation>Tilbaditin</translation>
     </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Ikaramen i tsagneḍ yakan ur ttbeddilen ara. Ayen ara tbeddleḍ deg ukaram yerza akaram-nni kan.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Smizzwer s:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Umuɣen n ugbur</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Askar n uskan:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Amizzwer:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Ikaramen</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Err-d ayen yellan s wudem amezwer</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Askan amezwer n ikaramen</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -1756,6 +1788,10 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Ldi &amp;adig n ufaylu</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Ldi &amp;adig n ukaram</translation>
     </message>
 </context>
 <context>
@@ -2587,6 +2623,34 @@ lxsudo dbus-run-session -- %s</translation>
         <source>Compactar para…</source>
         <translation>Sekkr ɣer…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Sebded</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Rnu ɣer &amp;inurifen</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Ttkel ɣef ufaylu-a n uselkem</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Ttkel ɣef yifuyla n uselkem yettwafernen</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Sbadu d agilal n tfelwit</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Ur izmir ara ad yettwasnulfu unegzum dagi. Tebɣiḍ ad yettwasers unegzum ɣef tfelwit?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Kkes seg &amp;inurifen</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3174,6 +3238,10 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Lembrar as configurações de exibição de cada pasta</source>
         <translation>Cfu ɣef yiɣewwaren n uskan n yal akaram</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Snes askan d usmizzwer n ukaram-a ɣef ikaramen meṛṛa, neɣ uɣal ɣer umezwer deg Ismenyifen &gt; Ikaramen.</translation>
     </message>
 </context>
 <context>
@@ -3950,6 +4018,10 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Atividade</source>
         <translation>Armud</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Ldi deg &amp;tdiwent</translation>
     </message>
 </context>
 <context>
@@ -5461,6 +5533,21 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Isem ɣezzif aṭas i unagraw-a n yifuyla.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 yettwasebded yakan.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Ur izmir ara ad yettwasnulfu ukaram %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Ur izmir ara ad yettwasebded %1: afaylu n tsefsit ur yettwaf ara neɣ ur izmir ara ad yettwaɣer.</translation>
     </message>
 </context>
 </TS>

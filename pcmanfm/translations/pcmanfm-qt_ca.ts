@@ -1898,6 +1898,46 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
         <source>Bibliotecas</source>
         <translation>Biblioteques</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>L'opció de recordar la vista de cada carpeta està desactivada a Opcions de carpeta: totes les carpetes s'obren amb aquest valor predeterminat, i el que canvieu dins d'una carpeta dura fins que en sortiu.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Les carpetes que ja heu ajustat no canvien. El que canvieu dins d'una carpeta només s'aplica a aquella carpeta.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Ordena per:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Menús contextuals</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Mode de visualització:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Ordre:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Carpetes</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restaura el valor predeterminat</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Vista predeterminada de les carpetes</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Torna al valor predeterminat: la barra d'estat, els menús contextuals i el que obren les pestanyes noves. Té efecte en prémer OK o Aplica.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2034,6 +2074,10 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Obre la &amp;ubicació del fitxer</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Obre la &amp;ubicació de la carpeta</translation>
     </message>
 </context>
 <context>
@@ -3012,6 +3056,38 @@ Al terminal: %1   Espera el final: %2
         <source>Compactar para…</source>
         <translation>Comprimeix a…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Instal·la</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Munta</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;Afegeix als preferits</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Confia en aquest executable</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Confia en els executables seleccionats</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Estableix com a fons de l'escriptori</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>No es pot crear una drecera aquí. Voleu col·locar la drecera a l'escriptori?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Elimina dels &amp;preferits</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3967,6 +4043,18 @@ Reordena, afegeix entrades i subentrades amb les teves pròpies ordres, exporta 
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Actualitza en segon pla les carpetes cercades quan l'ordinador estigui inactiu</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Apliqueu la vista i l'ordenació d'aquesta carpeta a totes, o torneu al valor predeterminat de Preferències &gt; Carpetes.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Fa servir la vista i l'ordenació actuals a totes les carpetes i oblida la vista, l'ordenació i les columnes recordades per a cadascuna.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Torna al valor predeterminat triat a Preferències &gt; Carpetes i oblida la vista, l'ordenació i les columnes recordades per a cada carpeta.</translation>
     </message>
 </context>
 <context>
@@ -5111,6 +5199,10 @@ Voleu suprimir-lo definitivament?</translation>
     <message>
         <source>Atividade</source>
         <translation>Activitat</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Obre al &amp;terminal</translation>
     </message>
 </context>
 <context>
@@ -9841,6 +9933,36 @@ Voleu substituir-lo?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>El nom és massa llarg per a aquest sistema de fitxers.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 ja està instal·lat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>No s'ha pogut crear la carpeta %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>No s'ha pogut instal·lar %1: el fitxer del tipus de lletra no s'ha trobat o no es pot llegir.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>No s'ha pogut muntar %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Accés ràpid</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>No s'ha pogut desar el canvi a Accés ràpid. Comproveu els permisos del fitxer %1.</translation>
     </message>
 </context>
 </TS>

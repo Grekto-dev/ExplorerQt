@@ -1880,6 +1880,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>Söfn</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Slökkt er á því að muna sýn hverrar möppu í glugganum Möppuvalkostir: allar möppur opnast með þessu sjálfgildi og það sem þú breytir inni í möppu gildir þar til þú ferð úr henni.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Möppur sem þú hefur þegar lagað breytast ekki. Það sem þú breytir inni í möppu gildir aðeins um þá möppu.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Raða eftir:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Samhengisvalmyndir</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Sýnarhamur:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Röð:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Möppur</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Endurheimta sjálfgildi</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Sjálfgefin möppusýn</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Fer aftur í sjálfgildin: stöðustikuna, samhengisvalmyndirnar og það sem nýir flipar opna. Tekur gildi með Í lagi eða Nota.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2015,6 +2055,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Opna &amp;staðsetningu skráar</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Opna &amp;staðsetningu möppu</translation>
     </message>
 </context>
 <context>
@@ -2981,6 +3025,38 @@ Em terminal: %1   Esperar o fim: %2
         <source>Compactar para…</source>
         <translation>Þjappa í…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Setja upp</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Tengja</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Bæta við &amp;eftirlæti</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Treysta þessari keyrsluskrá</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Treysta völdum keyrsluskrám</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Stilla sem skjáborðsbakgrunn</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Ekki er hægt að búa til flýtivísun hér. Viltu setja flýtivísunina á skjáborðið í staðinn?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Fjarlægja úr &amp;eftirlæti</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3936,6 +4012,18 @@ Endurraða, bæta við færslum og undirfærslum með eigin skipunum, flytja út
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Uppfæra leitaðar möppur í bakgrunni þegar tölvan er aðgerðalaus</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Notaðu sýn og röðun þessarar möppu á allar möppur, eða farðu aftur í sjálfgildið undir Stillingar &gt; Möppur.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Notar núverandi sýn og röðun fyrir allar möppur og gleymir sýn, röðun og dálkum sem munað er fyrir hverja þeirra.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Fer aftur í sjálfgildið sem valið er undir Stillingar &gt; Möppur og gleymir sýn, röðun og dálkum sem munað er fyrir hverja möppu.</translation>
     </message>
 </context>
 <context>
@@ -5080,6 +5168,10 @@ Viltu eyða henni varanlega?</translation>
     <message>
         <source>Atividade</source>
         <translation>Virkni</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Opna í &amp;útstöð</translation>
     </message>
 </context>
 <context>
@@ -9810,6 +9902,36 @@ Viltu skipta því út?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Heitið er of langt fyrir þetta skráakerfi.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 er þegar uppsett.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Ekki tókst að búa til möppuna %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Ekki tókst að setja upp %1: leturskráin fannst ekki eða ekki er hægt að lesa hana.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Ekki tókst að tengja %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Skjótaðgangur</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Ekki tókst að vista breytinguna í hlutanum Skjótaðgangur. Athugaðu heimildir skrárinnar %1.</translation>
     </message>
 </context>
 </TS>

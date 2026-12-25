@@ -1880,6 +1880,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>Leabharlanna</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Tá cuimhneamh ar amharc gach fillteáin múchta in Roghanna Fillteáin: osclaítear gach fillteán leis an réamhshocrú seo, agus maireann aon rud a athraíonn tú laistigh d'fhillteán go dtí go bhfágann tú é.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Ní athraíonn na fillteáin atá coigeartaithe agat cheana. Ní bhaineann aon rud a athraíonn tú laistigh d'fhillteán ach leis an bhfillteán sin.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Sórtáil de réir:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Roghchláir chomhthéacs</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Mód amhairc:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Ord:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Fillteáin</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Athchuir an réamhshocrú</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Amharc réamhshocraithe na bhfillteán</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Filleann sé ar an réamhshocrú: an barra stádais, na roghchláir chomhthéacs agus an rud a osclaíonn cluaisíní nua. Tagann sé i bhfeidhm le OK nó Cuir i bhfeidhm.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2019,6 +2059,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Oscail &amp;suíomh an chomhaid</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Oscail &amp;suíomh an fhillteáin</translation>
     </message>
 </context>
 <context>
@@ -2985,6 +3029,38 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
         <source>Compactar para…</source>
         <translation>Comhbhrúigh go…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Suiteáil</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Feistigh</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Cuir le &amp;Ceanáin</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Cuir muinín san inrite seo</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Cuir muinín sna hinritigh roghnaithe</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Socraigh mar chúlra na deisce</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Ní féidir aicearra a chruthú anseo. An bhfuil fonn ort an t-aicearra a chur ar an deasc ina ionad sin?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Bain de &amp;Cheanáin</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3940,6 +4016,18 @@ Athordaigh, cuir iontrálacha agus fo-iontrálacha le d’orduithe féin, easpó
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Nuashonraigh fillteáin chuardaithe sa chúlra nuair atá an ríomhaire díomhaoin</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Cuir amharc agus sórtáil an fhillteáin seo i bhfeidhm ar gach fillteán, nó fill ar an réamhshocrú in Sainroghanna &gt; Fillteáin.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Úsáideann sé an t-amharc agus an tsórtáil reatha do gach fillteán agus déanann sé dearmad ar an amharc, ar an tsórtáil agus ar na colúin a cuimhníodh do gach ceann.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Filleann sé ar an réamhshocrú a roghnaíodh in Sainroghanna &gt; Fillteáin agus déanann sé dearmad ar an amharc, ar an tsórtáil agus ar na colúin a cuimhníodh do gach fillteán.</translation>
     </message>
 </context>
 <context>
@@ -5084,6 +5172,10 @@ Ar mhaith leat é a scriosadh go buan?</translation>
     <message>
         <source>Atividade</source>
         <translation>Gníomhaíocht</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Oscail sa &amp;Teirminéal</translation>
     </message>
 </context>
 <context>
@@ -9814,6 +9906,36 @@ Osclaíonn “Taispeáin san fhillteán” in aipeanna eile ExplorerQt agus an c
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Tá an t-ainm rófhada don chóras comhad seo.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>Tá %1 suiteáilte cheana.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Níorbh fhéidir an fillteán %1 a chruthú.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Níorbh fhéidir %1 a shuiteáil: níor aimsíodh comhad an chló nó ní féidir é a léamh.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Níorbh fhéidir %1 a fheistiú.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Rochtain thapa</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Níorbh fhéidir an t-athrú ar Rochtain thapa a shábháil. Seiceáil cead an chomhaid %1.</translation>
     </message>
 </context>
 </TS>

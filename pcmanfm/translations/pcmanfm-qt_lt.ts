@@ -1897,6 +1897,46 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <source>Bibliotecas</source>
         <translation>Bibliotekos</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Kiekvieno aplanko rodinio įsiminimas išjungtas lange „Aplanko parinktys“: visi aplankai atidaromi su šiuo numatytuoju rodiniu, o tai, ką pakeičiate aplanke, galioja, kol iš jo išeinate.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Aplankai, kuriuos jau pritaikėte, nesikeičia. Tai, ką pakeičiate aplanke, taikoma tik tam aplankui.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Rikiuoti pagal:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Kontekstiniai meniu</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Rodinio režimas:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Tvarka:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Aplankai</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Atkurti numatytąjį</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Numatytasis aplankų rodinys</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Atkuria numatytąsias nuostatas: būsenos juostą, kontekstinius meniu ir tai, ką atidaro nauji skirtukai. Įsigalioja paspaudus Gerai arba Taikyti.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2036,6 +2076,10 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Atidaryti failo &amp;vietą</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Atidaryti aplanko &amp;vietą</translation>
     </message>
 </context>
 <context>
@@ -3014,6 +3058,38 @@ Terminale: %1   Laukti pabaigos: %2
         <source>Compactar para…</source>
         <translation>Suglaudinti į…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>Į&amp;diegti</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Prijungti</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;Pridėti prie mėgstamiausių</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Pasitikėti šiuo vykdomuoju failu</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Pasitikėti pasirinktais vykdomaisiais failais</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Nustatyti kaip darbalaukio foną</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Čia negalima sukurti nuorodos. Ar norite nuorodą padėti darbalaukyje?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Pašalinti iš &amp;mėgstamiausių</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3969,6 +4045,18 @@ Pakeiskite tvarką, pridėkite įrašų ir poįrašių su savo komandomis, ekspo
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Atnaujinti ieškotus aplankus fone, kai kompiuteris neveikia</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Taikykite šio aplanko rodinį ir rikiavimą visiems aplankams arba grįžkite prie numatytųjų nuostatų, nurodytų Nuostatos &gt; Aplankai.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Naudoja dabartinį rodinį ir rikiavimą visuose aplankuose ir pamiršta kiekvienam iš jų įsimintą rodinį, rikiavimą ir stulpelius.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Grįžta prie numatytųjų nuostatų, pasirinktų Nuostatos &gt; Aplankai, ir pamiršta kiekvienam aplankui įsimintą rodinį, rikiavimą ir stulpelius.</translation>
     </message>
 </context>
 <context>
@@ -5113,6 +5201,10 @@ Ar norite jį ištrinti visam laikui?</translation>
     <message>
         <source>Atividade</source>
         <translation>Veikla</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Atidaryti &amp;terminale</translation>
     </message>
 </context>
 <context>
@@ -9843,6 +9935,36 @@ Ar norite jį pakeisti?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Pavadinimas per ilgas šiai failų sistemai.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 jau įdiegta.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Nepavyko sukurti aplanko %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Nepavyko įdiegti %1: šrifto failas nerastas arba jo negalima perskaityti.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Nepavyko prijungti %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Sparčioji prieiga</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Nepavyko įrašyti srities „Sparčioji prieiga“ pakeitimo. Patikrinkite failo %1 leidimus.</translation>
     </message>
 </context>
 </TS>

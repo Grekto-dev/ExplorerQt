@@ -1897,6 +1897,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>ספריות</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>האפשרות לזכור את התצוגה של כל תיקיה כבויה בחלון אפשרויות סייר הקבצים: כל התיקיות נפתחות עם ברירת מחדל זו, ומה שתשנה בתוך תיקיה יישאר בתוקף עד שתצא ממנה.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>תיקיות שכבר התאמת אינן משתנות. מה שתשנה בתוך תיקיה יחול על אותה תיקיה בלבד.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>מיין לפי:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>תפריטי הקשר</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>מצב תצוגה:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>סדר:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>תיקיות</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>שחזר ברירת מחדל</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>תצוגת ברירת המחדל של תיקיות</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>חוזר לברירת המחדל: שורת המצב, תפריטי ההקשר ומה שנפתח בלשוניות חדשות. ייכנס לתוקף בלחיצה על אישור או על החל.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2032,6 +2072,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>פתח &amp;מיקום קובץ</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>פתח &amp;מיקום תיקיה</translation>
     </message>
 </context>
 <context>
@@ -3011,6 +3055,38 @@ Em terminal: %1   Esperar o fim: %2
         <source>Compactar para…</source>
         <translation>דחוס אל…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>ה&amp;תקן</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;הרכב</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>הוסף ל&amp;מועדפים</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>תן אמון בקובץ הפעלה זה</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>תן אמון בקובצי ההפעלה שנבחרו</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>הגדר כרקע שולחן העבודה</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>לא ניתן ליצור כאן קיצור דרך. האם ברצונך למקם את קיצור הדרך בשולחן העבודה במקום זאת?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>הסר מה&amp;מועדפים</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3966,6 +4042,18 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>עדכון ברקע של התיקיות שבהן חיפשת כשהמחשב אינו פעיל</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>החל את התצוגה והמיון של תיקיה זו על כל התיקיות, או חזור לברירת המחדל שבדף העדפות &gt; תיקיות.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>משתמש בתצוגה ובמיון הנוכחיים בכל התיקיות ושוכח את התצוגה, המיון והעמודות שנשמרו לכל אחת מהן.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>חוזר לברירת המחדל שנבחרה בדף העדפות &gt; תיקיות ושוכח את התצוגה, המיון והעמודות שנשמרו לכל תיקיה.</translation>
     </message>
 </context>
 <context>
@@ -5110,6 +5198,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Atividade</source>
         <translation>פעילות</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>פתח ב&amp;טרמינל</translation>
     </message>
 </context>
 <context>
@@ -9840,6 +9932,36 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>השם ארוך מדי עבור מערכת קבצים זו.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>הגופן %1 כבר מותקן.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>לא ניתן היה ליצור את התיקיה %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>לא ניתן היה להתקין את %1: קובץ הגופן לא נמצא או שלא ניתן לקרוא אותו.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>לא ניתן היה להרכיב את %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>גישה מהירה</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>לא ניתן היה לשמור את השינוי באזור גישה מהירה. בדוק את ההרשאה של הקובץ %1.</translation>
     </message>
 </context>
 </TS>

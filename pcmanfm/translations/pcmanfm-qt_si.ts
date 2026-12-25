@@ -1891,6 +1891,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>පුස්තකාල</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>එක් එක් ෆෝල්ඩරයේ දසුන මතක තබා ගැනීම ෆෝල්ඩර විකල්ප තුළ අක්‍රිය කර ඇත: සියලු ෆෝල්ඩර මෙම පෙරනිමියෙන් විවෘත වන අතර, ෆෝල්ඩරයක් තුළ ඔබ කරන වෙනස්කම් පවතින්නේ ඔබ එයින් ඉවත් වන තුරු පමණි.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>ඔබ දැනටමත් සකසා ඇති ෆෝල්ඩර වෙනස් නොවේ. ෆෝල්ඩරයක් තුළ ඔබ කරන වෙනස්කම් අදාළ වන්නේ එම ෆෝල්ඩරයට පමණි.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>අනුපිළිවෙල:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>සන්දර්භ මෙනු</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>දසුන් ප්‍රකාරය:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>අනුක්‍රමය:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>ෆෝල්ඩර</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>පෙරනිමි යළි ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>පෙරනිමි ෆෝල්ඩර දසුන</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>තත්ව තීරුව, සන්දර්භ මෙනු සහ නව ටැබ විවෘත කරන දේ පෙරනිමියට ආපසු හරවයි. OK හෝ යොදන්න ක්ලික් කළ විට බලාත්මක වේ.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2026,6 +2066,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>ගොනු &amp;ස්ථානය විවෘත කරන්න</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>ෆෝල්ඩර &amp;ස්ථානය විවෘත කරන්න</translation>
     </message>
 </context>
 <context>
@@ -2993,6 +3037,38 @@ Em terminal: %1   Esperar o fim: %2
         <source>Compactar para…</source>
         <translation>සම්පීඩනය කරන්න…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;ස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;සවි කරන්න</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;ප්‍රියතමයට එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>මෙම ක්‍රියාත්මක කළ හැකි ගොනුව විශ්වාස කරන්න</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>තෝරාගත් ක්‍රියාත්මක කළ හැකි ගොනු විශ්වාස කරන්න</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>ඩෙස්ක්ටොප් පසුබිම ලෙස සකසන්න</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>මෙහි කෙටිමඟක් සෑදිය නොහැක. ඒ වෙනුවට කෙටිමඟ ඩෙස්ක්ටොප් මත තැබීමට ඔබට අවශ්‍යද?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>&amp;ප්‍රියතමයෙන් ඉවත් කරන්න</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3948,6 +4024,18 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>පරිගණකය අක්‍රිය විට සෙවූ ෆෝල්ඩර පසුබිමේ යාවත්කාලීන කරන්න</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>මෙම ෆෝල්ඩරයේ දසුන සහ අනුපිළිවෙල සියලු ෆෝල්ඩරවලට යොදන්න, නැතහොත් මනාපයන් &gt; ෆෝල්ඩර හි පෙරනිමියට ආපසු යන්න.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>වත්මන් දසුන සහ අනුපිළිවෙල සියලු ෆෝල්ඩර සඳහා භාවිතා කරන අතර එක් එක් ෆෝල්ඩරය සඳහා මතක තබාගත් දසුන, අනුපිළිවෙල සහ තීරු අමතක කරයි.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>මනාපයන් &gt; ෆෝල්ඩර හි තෝරාගත් පෙරනිමියට ආපසු යන අතර එක් එක් ෆෝල්ඩරය සඳහා මතක තබාගත් දසුන, අනුපිළිවෙල සහ තීරු අමතක කරයි.</translation>
     </message>
 </context>
 <context>
@@ -5092,6 +5180,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Atividade</source>
         <translation>ක්‍රියාකාරකම</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>&amp;ටර්මිනලයේ විවෘත කරන්න</translation>
     </message>
 </context>
 <context>
@@ -9822,6 +9914,36 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>මෙම ගොනු පද්ධතියට නම දිග වැඩිය.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 දැනටමත් ස්ථාපනය කර ඇත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>%1 ෆෝල්ඩරය සෑදිය නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>%1 ස්ථාපනය කළ නොහැකි විය: අකුරු ගොනුව හමු නොවීය හෝ කියවිය නොහැක.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>%1 සවි කළ නොහැකි විය.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>ඉක්මන් ප්‍රවේශය</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>ඉක්මන් ප්‍රවේශය සඳහා වූ වෙනස සුරැකිය නොහැකි විය. %1 ගොනුවේ අවසර පරීක්ෂා කරන්න.</translation>
     </message>
 </context>
 </TS>

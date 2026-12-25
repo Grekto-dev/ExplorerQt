@@ -1897,6 +1897,46 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <source>Bibliotecas</source>
         <translation>Thư viện</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Tính năng nhớ dạng xem của từng thư mục đang tắt trong Tùy chọn Thư mục: mọi thư mục đều mở với mặc định này và những gì bạn thay đổi trong một thư mục chỉ có hiệu lực cho đến khi bạn rời khỏi thư mục đó.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Các thư mục bạn đã điều chỉnh sẽ không thay đổi. Những gì bạn thay đổi trong một thư mục chỉ áp dụng cho thư mục đó.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Sắp xếp theo:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Menu ngữ cảnh</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Chế độ xem:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Thứ tự:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Thư mục</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Khôi phục mặc định</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Dạng xem thư mục mặc định</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Quay lại mặc định: thanh trạng thái, menu ngữ cảnh và nội dung mà thẻ mới mở ra. Có hiệu lực khi bấm OK hoặc Áp dụng.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2028,6 +2068,10 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Mở &amp;vị trí tệp</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Mở &amp;vị trí thư mục</translation>
     </message>
 </context>
 <context>
@@ -3005,6 +3049,38 @@ Trong terminal: %1   Đợi kết thúc: %2
         <source>Compactar para…</source>
         <translation>Nén vào…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Cài đặt</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Gắn kết</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Thêm vào Mục &amp;yêu thích</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Tin cậy tệp thực thi này</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Tin cậy các tệp thực thi đã chọn</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Đặt làm hình nền máy tính</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Không thể tạo lối tắt ở đây. Bạn có muốn đặt lối tắt trên màn hình nền không?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Xóa khỏi Mục &amp;yêu thích</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3960,6 +4036,18 @@ Sắp xếp lại, thêm mục và mục con với lệnh của riêng bạn, xu
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Cập nhật các thư mục đã tìm trong nền khi máy tính không hoạt động</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Áp dụng dạng xem và cách sắp xếp của thư mục này cho tất cả thư mục, hoặc quay lại mặc định trong Tùy chọn ứng dụng &gt; Thư mục.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Dùng dạng xem và cách sắp xếp hiện tại cho tất cả thư mục, đồng thời quên dạng xem, cách sắp xếp và các cột đã nhớ cho từng thư mục.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Quay lại mặc định đã chọn trong Tùy chọn ứng dụng &gt; Thư mục, đồng thời quên dạng xem, cách sắp xếp và các cột đã nhớ cho từng thư mục.</translation>
     </message>
 </context>
 <context>
@@ -5104,6 +5192,10 @@ Bạn có muốn xóa vĩnh viễn nó không?</translation>
     <message>
         <source>Atividade</source>
         <translation>Hoạt động</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Mở trong &amp;Terminal</translation>
     </message>
 </context>
 <context>
@@ -9834,6 +9926,36 @@ Bạn có muốn thay thế nó không?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Tên quá dài đối với hệ thống tệp này.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 đã được cài đặt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Không thể tạo thư mục %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Không thể cài đặt %1: không tìm thấy hoặc không đọc được tệp phông chữ.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Không thể gắn kết %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Truy nhập nhanh</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Không thể lưu thay đổi trong Truy nhập nhanh. Hãy kiểm tra quyền của tệp %1.</translation>
     </message>
 </context>
 </TS>

@@ -1895,6 +1895,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>라이브러리</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>폴더 옵션에서 각 폴더의 보기 기억이 꺼져 있습니다. 모든 폴더가 이 기본값으로 열리며, 폴더 안에서 변경한 내용은 그 폴더를 나갈 때까지만 유지됩니다.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>이미 조정한 폴더는 변경되지 않습니다. 폴더 안에서 변경한 내용은 해당 폴더에만 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>정렬 기준:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>상황에 맞는 메뉴</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>보기 모드:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>순서:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>폴더</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>기본값 복원</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>기본 폴더 보기</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>상태 표시줄, 상황에 맞는 메뉴, 새 탭에서 열리는 항목을 기본값으로 되돌립니다. 확인 또는 적용을 누르면 적용됩니다.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2026,6 +2066,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>파일 위치 열기(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>폴더 위치 열기(&amp;L)</translation>
     </message>
 </context>
 <context>
@@ -3003,6 +3047,38 @@ Em terminal: %1   Esperar o fim: %2
         <source>Compactar para…</source>
         <translation>압축 대상…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>설치(&amp;I)</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>마운트(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>즐겨찾기에 추가(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>이 실행 파일 신뢰</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>선택한 실행 파일 신뢰</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>바탕 화면 배경으로 설정</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>여기에 바로 가기를 만들 수 없습니다. 대신 바탕 화면에 바로 가기를 만드시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>즐겨찾기에서 제거(&amp;F)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3958,6 +4034,18 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>컴퓨터가 유휴 상태일 때 검색한 폴더를 백그라운드에서 업데이트</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>이 폴더의 보기와 정렬을 모든 폴더에 적용하거나 기본 설정 &gt; 폴더의 기본값으로 되돌립니다.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>현재 보기와 정렬을 모든 폴더에 사용하고 각 폴더에 기억된 보기, 정렬 및 열을 지웁니다.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>기본 설정 &gt; 폴더에서 선택한 기본값으로 되돌리고 각 폴더에 기억된 보기, 정렬 및 열을 지웁니다.</translation>
     </message>
 </context>
 <context>
@@ -5102,6 +5190,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Atividade</source>
         <translation>활동</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>터미널에서 열기(&amp;T)</translation>
     </message>
 </context>
 <context>
@@ -9832,6 +9924,36 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>이 파일 시스템에서 사용하기에는 이름이 너무 깁니다.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1이(가) 이미 설치되어 있습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>%1 폴더를 만들 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>%1을(를) 설치할 수 없습니다. 글꼴 파일을 찾을 수 없거나 읽을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>%1을(를) 마운트할 수 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>빠른 실행</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>빠른 실행의 변경 내용을 저장할 수 없습니다. %1 파일의 권한을 확인하세요.</translation>
     </message>
 </context>
 </TS>

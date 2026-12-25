@@ -1748,6 +1748,42 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>Bibliotecas</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Li memoration del vise de chascun folder es desactivat in Optiones de folder: omni folders es apertet con ti standard, e to quo vu changea in un folder dura til que vu forlassa it.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Folders queles vu ja ha adjustat ne changea. To quo vu changea in un folder vale solmen por ti folder.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Ordinar per:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Menús contextual</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Mode de vise:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Órdine:</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restituer standard</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Vise standard de folders</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Retorna al standard: li barre de statu, li menús contextual e to quo nov tabs aperte. It prende efecte con OK o Applicar.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -1875,6 +1911,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Aperter &amp;loc del file</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Aperter &amp;loc del folder</translation>
     </message>
 </context>
 <context>
@@ -2809,6 +2849,30 @@ In terminal: %1   Atender li fine: %2
         <source>Compactar para…</source>
         <translation>Comprimer in…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Installar</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Montar</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;Adjunter a Favorites</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Definir quam fond del Pupitre</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>On ne posse crear un ligament ci. Esque vu vole plazzar li ligament sur li Pupitre?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Remover de &amp;Favorites</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3616,6 +3680,18 @@ Riordinar, adjunter entrates e sub-entrates con vor propri comandes, exportar e 
     <message>
         <source>Ligado: o modo (Ícones, Lista, Detalhes…) e a classificação escolhidos em cada pasta voltam quando ela é aberta de novo.</source>
         <translation>Activ: li vise (Icones, Liste, Detallies…) e li ordination selectet in chascun folder retorna quande it es reapertet.</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Applicar li vise e li ordination de ti folder a omnis, o retornar al standard in Preferenties &gt; Folders.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Usa li actual vise e ordination por omni folders e oblivia li vise, li ordination e li columnes memorat por chascun.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Retorna al standard selectet in Preferenties &gt; Folders e oblivia li vise, li ordination e li columnes memorat por chascun folder.</translation>
     </message>
 </context>
 <context>
@@ -4644,6 +4720,10 @@ Esque vu vole deleter it permanentmen?</translation>
     <message>
         <source>Atividade</source>
         <translation>Activité</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Aperter in &amp;Terminal</translation>
     </message>
 </context>
 <context>
@@ -7683,6 +7763,36 @@ Contenta vu remplazzar it?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Li nómine es tro long por ti sistema de files.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 ja es installat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Ne esset possibil crear li folder %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Ne esset possibil installar %1: li file del font ne esset trovat o ne posse esser leet.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Ne esset possibil montar %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Accesse rapid</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>On ne posset salvar li change in Accesse rapid. Verificar li permission del file %1.</translation>
     </message>
 </context>
 </TS>

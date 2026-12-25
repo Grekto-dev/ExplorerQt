@@ -1880,6 +1880,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>Knjižnice</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Pomnjenje pogleda vsake mape je izklopljeno v oknu Možnosti mape: vse mape se odprejo s temi privzetimi nastavitvami, spremembe v mapi pa veljajo, dokler je ne zapustite.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Mape, ki ste jih že prilagodili, se ne spremenijo. Spremembe v mapi veljajo samo za to mapo.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Razvrsti po:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Kontekstni meniji</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Način pogleda:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Vrstni red:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Mape</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Obnovi privzeto</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Privzeti pogled map</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Povrne privzeto: vrstico stanja, kontekstne menije in to, kar odprejo novi zavihki. Začne veljati, ko izberete OK ali Uporabi.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2023,6 +2063,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Odpri &amp;mesto datoteke</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Odpri &amp;mesto mape</translation>
     </message>
 </context>
 <context>
@@ -2989,6 +3033,38 @@ V terminalu: %1   Počakaj na konec: %2
         <source>Compactar para…</source>
         <translation>Stisni v…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Namesti</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Priklopi</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Dodaj med &amp;priljubljene</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Zaupaj tej izvedljivi datoteki</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Zaupaj izbranim izvedljivim datotekam</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Nastavi kot ozadje namizja</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Tukaj ni mogoče ustvariti bližnjice. Ali želite bližnjico namesto tega postaviti na namizje?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Odstrani iz &amp;priljubljenih</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3944,6 +4020,18 @@ Preuredite, dodajte vnose in podvnose z lastnimi ukazi, izvozite in uvozite.</tr
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Posodabljaj preiskane mape v ozadju, ko je računalnik nedejaven</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Uporabite pogled in razvrščanje te mape za vse mape ali se vrnite na privzeto v razdelku Nastavitve &gt; Mape.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Uporabi trenutni pogled in razvrščanje za vse mape ter pozabi pogled, razvrščanje in stolpce, shranjene za vsako od njih.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Vrne se na privzeto, izbrano v razdelku Nastavitve &gt; Mape, ter pozabi pogled, razvrščanje in stolpce, shranjene za vsako mapo.</translation>
     </message>
 </context>
 <context>
@@ -5088,6 +5176,10 @@ Ali jo želite trajno izbrisati?</translation>
     <message>
         <source>Atividade</source>
         <translation>Dejavnost</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Odpri v &amp;terminalu</translation>
     </message>
 </context>
 <context>
@@ -9818,6 +9910,36 @@ Ali ga želite zamenjati?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Ime je predolgo za ta datotečni sistem.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>Pisava %1 je že nameščena.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Mape %1 ni bilo mogoče ustvariti.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Pisave %1 ni bilo mogoče namestiti: datoteke s pisavo ni bilo mogoče najti ali je ni mogoče prebrati.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>%1 ni bilo mogoče priklopiti.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Hitri dostop</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Spremembe v razdelku Hitri dostop ni bilo mogoče shraniti. Preverite dovoljenje za datoteko %1.</translation>
     </message>
 </context>
 </TS>

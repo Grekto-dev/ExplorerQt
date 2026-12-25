@@ -1897,6 +1897,46 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
         <source>Bibliotecas</source>
         <translation>Biblioteker</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Husking av visningen for hver mappe er slått av i Mappealternativer: Alle mapper åpnes med denne standarden, og det du endrer i en mappe, gjelder til du forlater den.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Mapper du allerede har tilpasset, endres ikke. Det du endrer i en mappe, gjelder bare for den mappen.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Sorter etter:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Hurtigmenyer</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Visningsmodus:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Rekkefølge:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Mapper</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Gjenopprett standard</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Standard mappevisning</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Går tilbake til standarden: statuslinjen, hurtigmenyene og hva nye faner åpner. Trer i kraft med OK eller Bruk.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2032,6 +2072,10 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Åpne &amp;filplassering</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Åpne &amp;mappeplassering</translation>
     </message>
 </context>
 <context>
@@ -3004,6 +3048,38 @@ I terminal: %1   Vent til slutt: %2
         <source>Compactar para…</source>
         <translation>Komprimer til…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Installer</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Monter</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Legg til i &amp;favoritter</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Stol på denne kjørbare filen</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Stol på valgte kjørbare filer</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Angi som skrivebordsbakgrunn</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Det kan ikke opprettes en snarvei her. Vil du plassere snarveien på skrivebordet i stedet?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Fjern fra &amp;favoritter</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3959,6 +4035,18 @@ Endre rekkefølge, legg til oppføringer og underoppføringer med dine egne komm
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Oppdater søkte mapper i bakgrunnen når datamaskinen er inaktiv</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Bruk visningen og sorteringen i denne mappen på alle mapper, eller gå tilbake til standarden i Innstillinger &gt; Mapper.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Bruker gjeldende visning og sortering for alle mapper og glemmer visningen, sorteringen og kolonnene som er husket for hver av dem.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Går tilbake til standarden som er valgt i Innstillinger &gt; Mapper, og glemmer visningen, sorteringen og kolonnene som er husket for hver mappe.</translation>
     </message>
 </context>
 <context>
@@ -5103,6 +5191,10 @@ Vil du slette den permanent?</translation>
     <message>
         <source>Atividade</source>
         <translation>Aktivitet</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Åpne i &amp;Terminal</translation>
     </message>
 </context>
 <context>
@@ -9833,6 +9925,36 @@ Vil du erstatte den?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Navnet er for langt for dette filsystemet.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 er allerede installert.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Kunne ikke opprette mappen %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Kunne ikke installere %1: Skriftfilen ble ikke funnet eller kan ikke leses.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Kunne ikke montere %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Hurtigtilgang</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Endringen i Hurtigtilgang kunne ikke lagres. Kontroller tillatelsen for filen %1.</translation>
     </message>
 </context>
 </TS>

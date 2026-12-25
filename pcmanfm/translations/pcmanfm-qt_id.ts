@@ -1898,6 +1898,46 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <source>Bibliotecas</source>
         <translation>Pustaka</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Pengingatan tampilan setiap folder dinonaktifkan di Opsi Folder: semua folder dibuka dengan bawaan ini, dan perubahan yang Anda buat di dalam folder berlaku sampai Anda meninggalkannya.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Folder yang sudah Anda sesuaikan tidak berubah. Perubahan yang Anda buat di dalam folder hanya berlaku untuk folder tersebut.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Urutkan menurut:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Menu konteks</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Mode tampilan:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Urutan:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Pulihkan bawaan</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Tampilan folder bawaan</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Kembali ke bawaan: bilah status, menu konteks, dan apa yang dibuka tab baru. Berlaku setelah memilih OK atau Terapkan.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2029,6 +2069,10 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Buka &amp;lokasi berkas</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Buka &amp;lokasi folder</translation>
     </message>
 </context>
 <context>
@@ -3006,6 +3050,38 @@ Di terminal: %1   Tunggu hingga selesai: %2
         <source>Compactar para…</source>
         <translation>Kompres ke…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Instal</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Pasang</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Tambahkan ke &amp;Favorit</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Percayai berkas yang dapat dijalankan ini</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Percayai berkas yang dapat dijalankan yang dipilih</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Atur sebagai latar belakang desktop</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Pintasan tidak dapat dibuat di sini. Apakah Anda ingin menempatkan pintasan di desktop?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Hapus dari &amp;Favorit</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3961,6 +4037,18 @@ Urutkan ulang, tambahkan entri dan subentri dengan perintah Anda sendiri, ekspor
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Perbarui folder yang dicari di latar belakang saat komputer menganggur</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Terapkan tampilan dan urutan folder ini ke semua folder, atau kembali ke bawaan di Preferensi &gt; Folder.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Menggunakan tampilan dan urutan saat ini untuk semua folder dan melupakan tampilan, urutan, dan kolom yang diingat untuk masing-masing folder.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Kembali ke bawaan yang dipilih di Preferensi &gt; Folder dan melupakan tampilan, urutan, dan kolom yang diingat untuk setiap folder.</translation>
     </message>
 </context>
 <context>
@@ -5105,6 +5193,10 @@ Apakah Anda ingin menghapusnya secara permanen?</translation>
     <message>
         <source>Atividade</source>
         <translation>Aktivitas</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Buka di &amp;Terminal</translation>
     </message>
 </context>
 <context>
@@ -9835,6 +9927,36 @@ Apakah Anda ingin menggantinya?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Nama terlalu panjang untuk sistem file ini.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 sudah terinstal.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Tidak dapat membuat folder %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Tidak dapat menginstal %1: berkas font tidak ditemukan atau tidak dapat dibaca.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Tidak dapat memasang %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Akses cepat</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Perubahan pada Akses cepat tidak dapat disimpan. Periksa izin berkas %1.</translation>
     </message>
 </context>
 </TS>

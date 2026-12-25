@@ -1899,6 +1899,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>Библиотеки</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Запоминание представления каждой папки отключено в окне «Параметры Проводника»: все папки открываются с этими значениями по умолчанию, а изменения, сделанные в папке, действуют, пока вы из неё не выйдете.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Папки, которые вы уже настроили, не изменяются. Изменения, сделанные в папке, действуют только для неё.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Сортировка:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Контекстные меню</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Режим просмотра:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Порядок:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Папки</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Восстановить значения по умолчанию</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Представление папок по умолчанию</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Возвращает значения по умолчанию: строку состояния, контекстные меню и то, что открывают новые вкладки. Вступает в силу после нажатия кнопки «OK» или «Применить».</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2038,6 +2078,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Открыть &amp;расположение файла</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Открыть &amp;расположение папки</translation>
     </message>
 </context>
 <context>
@@ -3015,6 +3059,38 @@ Em terminal: %1   Esperar o fim: %2
         <source>Compactar para…</source>
         <translation>Сжать в…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Установить</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Подключить</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Добавить в &amp;избранное</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Доверять этому исполняемому файлу</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Доверять выбранным исполняемым файлам</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Сделать фоном рабочего стола</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Здесь нельзя создать ярлык. Поместить ярлык на рабочий стол?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Удалить из &amp;избранного</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3970,6 +4046,18 @@ Reordenar, adicionar entradas e subentradas com comandos próprios, exportar e i
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Обновлять папки, в которых выполнялся поиск, в фоновом режиме, когда компьютер простаивает</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Примените представление и сортировку этой папки ко всем папкам или вернитесь к значениям по умолчанию в разделе «Параметры &gt; Папки».</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Использует текущие представление и сортировку для всех папок и забывает представление, сортировку и столбцы, запомненные для каждой из них.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Возвращает значения по умолчанию, выбранные в разделе «Параметры &gt; Папки», и забывает представление, сортировку и столбцы, запомненные для каждой папки.</translation>
     </message>
 </context>
 <context>
@@ -5114,6 +5202,10 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Atividade</source>
         <translation>Действие</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Открыть в &amp;терминале</translation>
     </message>
 </context>
 <context>
@@ -9844,6 +9936,36 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Имя слишком длинное для этой файловой системы.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>Шрифт %1 уже установлен.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Не удалось создать папку %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Не удалось установить %1: файл шрифта не найден или не может быть прочитан.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Не удалось подключить %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Быстрый доступ</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Не удалось сохранить изменение в разделе «Быстрый доступ». Проверьте разрешения для файла %1.</translation>
     </message>
 </context>
 </TS>

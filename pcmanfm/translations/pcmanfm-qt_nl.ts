@@ -1896,6 +1896,46 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <source>Bibliotecas</source>
         <translation>Bibliotheken</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Het onthouden van de weergave van elke map is uitgeschakeld in Mapopties: elke map wordt geopend met deze standaardweergave, en wat u in een map wijzigt, geldt totdat u de map verlaat.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Mappen die u al hebt aangepast, veranderen niet. Wat u in een map wijzigt, geldt alleen voor die map.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Sorteren op:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Contextmenu's</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Weergavemodus:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Volgorde:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Mappen</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Standaard herstellen</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Standaardweergave van mappen</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Herstelt de standaardinstelling van de statusbalk, de contextmenu's en wat nieuwe tabbladen openen. Wordt van kracht met OK of Toepassen.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2031,6 +2071,10 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Bestands&amp;locatie openen</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Map&amp;locatie openen</translation>
     </message>
 </context>
 <context>
@@ -3008,6 +3052,38 @@ In terminal: %1   Wachten tot het klaar is: %2
         <source>Compactar para…</source>
         <translation>Comprimeren naar…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Installeren</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Koppelen</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;Toevoegen aan Favorieten</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Dit uitvoerbare bestand vertrouwen</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Geselecteerde uitvoerbare bestanden vertrouwen</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Als bureaubladachtergrond instellen</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Er kan hier geen snelkoppeling worden gemaakt. Wilt u de snelkoppeling in plaats daarvan op het bureaublad plaatsen?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Verwijderen uit &amp;Favorieten</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3963,6 +4039,18 @@ Items opnieuw ordenen, items en subitems met eigen opdrachten toevoegen, exporte
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Doorzochte mappen op de achtergrond bijwerken wanneer de computer inactief is</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Pas de weergave en sortering van deze map toe op alle mappen, of ga terug naar de standaardinstelling in Voorkeuren &gt; Mappen.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Gebruikt de huidige weergave en sortering voor alle mappen en vergeet de weergave, sortering en kolommen die voor elke map zijn onthouden.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Gaat terug naar de standaardinstelling die is gekozen in Voorkeuren &gt; Mappen en vergeet de weergave, sortering en kolommen die voor elke map zijn onthouden.</translation>
     </message>
 </context>
 <context>
@@ -5107,6 +5195,10 @@ Wilt u het bestand definitief verwijderen?</translation>
     <message>
         <source>Atividade</source>
         <translation>Activiteit</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Openen in &amp;terminal</translation>
     </message>
 </context>
 <context>
@@ -9837,6 +9929,36 @@ Wilt u het vervangen?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>De naam is te lang voor dit bestandssysteem.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 is al geïnstalleerd.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Kan de map %1 niet maken.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Kan %1 niet installeren: het lettertypebestand is niet gevonden of kan niet worden gelezen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Kan %1 niet koppelen.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Snelle toegang</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>De wijziging in Snelle toegang kan niet worden opgeslagen. Controleer de machtigingen van het bestand %1.</translation>
     </message>
 </context>
 </TS>

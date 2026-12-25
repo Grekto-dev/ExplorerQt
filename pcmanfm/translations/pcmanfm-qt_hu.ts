@@ -1889,6 +1889,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>Könyvtárak</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Az egyes mappák nézetének megjegyzése ki van kapcsolva a Mappabeállítások ablakban: minden mappa ezzel az alapértelmezéssel nyílik meg, és amit egy mappán belül módosít, az a mappa elhagyásáig érvényes.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>A már módosított mappák nem változnak. Amit egy mappán belül módosít, az csak arra a mappára érvényes.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Rendezés:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Helyi menük</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Nézetmód:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Sorrend:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Mappák</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Alapértelmezés visszaállítása</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Mappák alapértelmezett nézete</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Visszaállítja az alapértelmezést: az állapotsort, a helyi menüket és azt, hogy mit nyitnak meg az új lapok. Az OK vagy az Alkalmaz gombbal lép érvénybe.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2020,6 +2060,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Fájl &amp;helyének megnyitása</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Mappa &amp;helyének megnyitása</translation>
     </message>
 </context>
 <context>
@@ -2987,6 +3031,38 @@ Terminálban: %1   Várakozás a befejezésre: %2
         <source>Compactar para…</source>
         <translation>Tömörítés…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Telepítés</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Csatolás</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Hozzáadás a &amp;Kedvencekhez</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>A végrehajtható fájl megbízhatónak jelölése</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>A kijelölt végrehajtható fájlok megbízhatónak jelölése</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Beállítás asztali háttérként</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Itt nem hozható létre parancsikon. Szeretné inkább az asztalon elhelyezni a parancsikont?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Eltávolítás a &amp;Kedvencekből</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3942,6 +4018,18 @@ Bejegyzések átrendezése, bejegyzések és albejegyzések hozzáadása saját 
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>A keresett mappák frissítése a háttérben, amikor a számítógép tétlen</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Alkalmazza ennek a mappának a nézetét és rendezését az összes mappára, vagy térjen vissza a Beállítások &gt; Mappák oldalon megadott alapértelmezéshez.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Az aktuális nézetet és rendezést használja minden mappában, és elfelejti az egyes mappákhoz megjegyzett nézetet, rendezést és oszlopokat.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Visszatér a Beállítások &gt; Mappák oldalon választott alapértelmezéshez, és elfelejti az egyes mappákhoz megjegyzett nézetet, rendezést és oszlopokat.</translation>
     </message>
 </context>
 <context>
@@ -5086,6 +5174,10 @@ Szeretné véglegesen törölni?</translation>
     <message>
         <source>Atividade</source>
         <translation>Tevékenység</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Megnyitás a &amp;terminálban</translation>
     </message>
 </context>
 <context>
@@ -9816,6 +9908,36 @@ A „Megjelenítés a mappában” más alkalmazásokban kijelölt fájllal nyit
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>A név túl hosszú ehhez a fájlrendszerhez.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>A(z) %1 már telepítve van.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>A(z) %1 mappát nem sikerült létrehozni.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>A(z) %1 telepítése nem sikerült: a betűtípusfájl nem található vagy nem olvasható.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>A(z) %1 csatolása nem sikerült.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Gyorselérés</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>A Gyorselérés módosítását nem sikerült menteni. Ellenőrizze a(z) %1 fájl engedélyét.</translation>
     </message>
 </context>
 </TS>

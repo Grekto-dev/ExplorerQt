@@ -1897,6 +1897,46 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
         <source>Bibliotecas</source>
         <translation>Kirjastot</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Kansiokohtaisen näkymän muistaminen on poistettu käytöstä kohdassa Kansion asetukset: kaikki kansiot avautuvat tällä oletuksella, ja kansiossa tekemäsi muutokset ovat voimassa, kunnes poistut kansiosta.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Jo mukauttamasi kansiot eivät muutu. Kansiossa tekemäsi muutokset koskevat vain kyseistä kansiota.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Lajitteluperuste:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Kontekstivalikot</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Näkymätila:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Järjestys:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Kansiot</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Palauta oletus</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Kansioiden oletusnäkymä</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Palauttaa oletukset: tilarivin, kontekstivalikot ja sen, mitä uudet välilehdet avaavat. Tulee voimaan, kun valitset OK tai Käytä.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2032,6 +2072,10 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Avaa tiedoston &amp;sijainti</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Avaa kansion &amp;sijainti</translation>
     </message>
 </context>
 <context>
@@ -3009,6 +3053,38 @@ Päätteessä: %1   Odota valmistumista: %2
         <source>Compactar para…</source>
         <translation>Pakkaa…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Asenna</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Liitä asemaan</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Lisää &amp;suosikkeihin</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Luota tähän suoritettavaan tiedostoon</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Luota valittuihin suoritettaviin tiedostoihin</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Aseta työpöydän taustaksi</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Pikakuvaketta ei voi luoda tähän. Haluatko sijoittaa pikakuvakkeen sen sijaan työpöydälle?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Poista &amp;suosikeista</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3964,6 +4040,18 @@ Järjestä uudelleen, lisää kohtia ja alikohtia omilla komennoillasi, vie ja t
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Päivitä haetut kansiot taustalla, kun tietokone on käyttämättä</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Käytä tämän kansion näkymää ja lajittelua kaikissa kansioissa tai palaa oletukseen, joka on määritetty kohdassa Asetukset &gt; Kansiot.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Käyttää nykyistä näkymää ja lajittelua kaikissa kansioissa ja unohtaa kullekin kansiolle muistetun näkymän, lajittelun ja sarakkeet.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Palaa oletukseen, joka on valittu kohdassa Asetukset &gt; Kansiot, ja unohtaa kullekin kansiolle muistetun näkymän, lajittelun ja sarakkeet.</translation>
     </message>
 </context>
 <context>
@@ -5108,6 +5196,10 @@ Haluatko poistaa sen pysyvästi?</translation>
     <message>
         <source>Atividade</source>
         <translation>Toiminta</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Avaa &amp;päätteessä</translation>
     </message>
 </context>
 <context>
@@ -9838,6 +9930,36 @@ Haluatko korvata sen?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Nimi on liian pitkä tälle tiedostojärjestelmälle.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 on jo asennettu.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Kansiota %1 ei voitu luoda.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Fonttia %1 ei voitu asentaa: fonttitiedostoa ei löytynyt tai sitä ei voi lukea.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Kohdetta %1 ei voitu liittää asemaan.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Pikakäyttö</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Pikakäytön muutosta ei voitu tallentaa. Tarkista tiedoston %1 käyttöoikeus.</translation>
     </message>
 </context>
 </TS>

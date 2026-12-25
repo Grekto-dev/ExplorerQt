@@ -1897,6 +1897,46 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <source>Bibliotecas</source>
         <translation>Biblioteci</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Memorarea vizualizării fiecărui folder este dezactivată în Opțiuni folder: toate folderele se deschid cu această vizualizare implicită, iar ceea ce modificați într-un folder rămâne valabil până când îl părăsiți.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Folderele pe care le-ați ajustat deja nu se modifică. Ceea ce modificați într-un folder se aplică numai acelui folder.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Sortare după:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Meniuri contextuale</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Mod de vizualizare:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Ordine:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Foldere</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Restabilire valoare implicită</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Vizualizare implicită a folderelor</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Revine la valorile implicite: bara de stare, meniurile contextuale și ce deschid filele noi. Se aplică la apăsarea pe OK sau Aplicare.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2036,6 +2076,10 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Deschidere &amp;locație fișier</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Deschidere &amp;locație folder</translation>
     </message>
 </context>
 <context>
@@ -3003,6 +3047,38 @@ Em terminal: %1   Esperar o fim: %2
         <source>Compactar para…</source>
         <translation>Comprimare în…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Instalare</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Montare</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Adăugare la &amp;Preferate</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Acordare încredere acestui executabil</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Acordare încredere executabilelor selectate</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Setare ca fundal pentru desktop</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Nu se poate crea o comandă rapidă aici. Doriți să plasați comanda rapidă pe desktop?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Eliminare din &amp;Preferate</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3958,6 +4034,18 @@ Reordonați, adăugați intrări și subintrări cu propriile comenzi, exportaț
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Actualizează în fundal dosarele căutate când computerul este inactiv</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Aplicați vizualizarea și sortarea acestui folder la toate folderele sau reveniți la valoarea implicită din Preferințe &gt; Foldere.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Utilizează vizualizarea și sortarea curente pentru toate folderele și uită vizualizarea, sortarea și coloanele memorate pentru fiecare.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Revine la valoarea implicită aleasă în Preferințe &gt; Foldere și uită vizualizarea, sortarea și coloanele memorate pentru fiecare folder.</translation>
     </message>
 </context>
 <context>
@@ -5102,6 +5190,10 @@ Doriți să îl ștergeți definitiv?</translation>
     <message>
         <source>Atividade</source>
         <translation>Activitate</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Deschidere în &amp;Terminal</translation>
     </message>
 </context>
 <context>
@@ -9832,6 +9924,36 @@ Doriți să-l înlocuiți?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Numele este prea lung pentru acest sistem de fișiere.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>Fontul %1 este deja instalat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Nu s-a putut crea folderul %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Nu s-a putut instala %1: fișierul de font nu a fost găsit sau nu poate fi citit.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Nu s-a putut monta %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Acces rapid</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Modificarea din Acces rapid nu a putut fi salvată. Verificați permisiunea fișierului %1.</translation>
     </message>
 </context>
 </TS>

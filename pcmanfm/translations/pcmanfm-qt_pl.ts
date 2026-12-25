@@ -1897,6 +1897,46 @@ Mogą się one przydać, jeśli te katalogi zostaną stworzone ponownie.</transl
         <source>Bibliotecas</source>
         <translation>Biblioteki</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Zapamiętywanie widoku każdego folderu jest wyłączone w oknie Opcje folderów: wszystkie foldery otwierają się z tymi ustawieniami domyślnymi, a zmiany wprowadzone w folderze obowiązują do momentu jego opuszczenia.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Foldery, które już dostosowano, nie zmieniają się. Zmiany wprowadzone w folderze dotyczą tylko tego folderu.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Sortuj według:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Menu kontekstowe</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Tryb widoku:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Kolejność:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Foldery</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Przywróć domyślne</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Domyślny widok folderów</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Przywraca ustawienia domyślne: pasek stanu, menu kontekstowe i to, co otwierają nowe karty. Zmiany zaczną obowiązywać po wybraniu przycisku OK lub Zastosuj.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2036,6 +2076,10 @@ Mogą się one przydać, jeśli te katalogi zostaną stworzone ponownie.</transl
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Otwórz &amp;lokalizację pliku</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Otwórz &amp;lokalizację folderu</translation>
     </message>
 </context>
 <context>
@@ -3013,6 +3057,38 @@ W terminalu: %1   Czekaj na zakończenie: %2
         <source>Compactar para…</source>
         <translation>Kompresuj do…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>Za&amp;instaluj</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Zamontuj</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Dodaj do &amp;ulubionych</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Ufaj temu plikowi wykonywalnemu</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Ufaj zaznaczonym plikom wykonywalnym</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Ustaw jako tło pulpitu</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Nie można utworzyć skrótu w tym miejscu. Czy chcesz zamiast tego umieścić skrót na pulpicie?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Usuń z &amp;ulubionych</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3968,6 +4044,18 @@ Zmieniaj kolejność, dodawaj pozycje i podpozycje z własnymi poleceniami, eksp
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Aktualizuj przeszukane foldery w tle, gdy komputer jest bezczynny</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Zastosuj widok i sortowanie tego folderu do wszystkich folderów lub wróć do ustawień domyślnych w obszarze Preferencje &gt; Foldery.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Używa bieżącego widoku i sortowania we wszystkich folderach oraz usuwa widok, sortowanie i kolumny zapamiętane dla każdego z nich.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Przywraca ustawienia domyślne wybrane w obszarze Preferencje &gt; Foldery oraz usuwa widok, sortowanie i kolumny zapamiętane dla każdego folderu.</translation>
     </message>
 </context>
 <context>
@@ -5112,6 +5200,10 @@ Czy chcesz go trwale usunąć?</translation>
     <message>
         <source>Atividade</source>
         <translation>Aktywność</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Otwórz w &amp;terminalu</translation>
     </message>
 </context>
 <context>
@@ -9842,6 +9934,36 @@ Czy chcesz go zamienić?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Nazwa jest za długa dla tego systemu plików.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>Czcionka %1 jest już zainstalowana.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Nie można utworzyć folderu %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Nie można zainstalować czcionki %1: nie znaleziono pliku czcionki lub nie można go odczytać.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Nie można zamontować %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Szybki dostęp</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Nie można zapisać zmiany w obszarze Szybki dostęp. Sprawdź uprawnienia do pliku %1.</translation>
     </message>
 </context>
 </TS>

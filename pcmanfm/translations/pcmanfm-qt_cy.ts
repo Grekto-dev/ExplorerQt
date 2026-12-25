@@ -1870,6 +1870,46 @@ They might be useful if those folders are created again.</source>
         <source>Bibliotecas</source>
         <translation>Llyfrgelloedd</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Mae cofio golwg pob ffolder wedi'i ddiffodd yn Dewisiadau Ffolder: mae pob ffolder yn agor gyda'r rhagosodiad hwn, ac mae'r hyn rydych yn ei newid mewn ffolder yn para nes i chi ei gadael.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Nid yw'r ffolderi rydych eisoes wedi'u haddasu yn newid. Mae'r hyn rydych yn ei newid mewn ffolder yn berthnasol i'r ffolder honno yn unig.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Trefnu yn ôl:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Dewislenni cyd-destun</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Modd golwg:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Trefn:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Ffolderi</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Adfer y rhagosodiad</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Golwg ragosodedig y ffolderi</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Mae'n mynd yn ôl i'r rhagosodiad: y bar statws, y dewislenni cyd-destun a'r hyn y mae tabiau newydd yn ei agor. Daw i rym gyda OK neu Gweithredu.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2017,6 +2057,10 @@ They might be useful if those folders are created again.</source>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Agor &amp;lleoliad y ffeil</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Agor &amp;lleoliad y ffolder</translation>
     </message>
 </context>
 <context>
@@ -2983,6 +3027,38 @@ Yn y derfynell: %1   Aros am y diwedd: %2
         <source>Compactar para…</source>
         <translation>Cywasgu i…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Gosod</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Gosod</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>Ychwanegu at &amp;Ffefrynnau</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Ymddiried yn y ffeil weithredadwy hon</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Ymddiried yn y ffeiliau gweithredadwy a ddewiswyd</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Gosod fel cefndir y penbwrdd</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Ni ellir creu llwybr byr yma. Hoffech chi roi'r llwybr byr ar y penbwrdd yn lle hynny?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Tynnu o'r &amp;Ffefrynnau</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3938,6 +4014,18 @@ Aildrefnu, ychwanegu cofnodion ac is-gofnodion gyda'ch gorchmynion eich hun, all
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Diweddaru'r ffolderi a chwiliwyd yn y cefndir pan fydd y cyfrifiadur yn segur</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Gweithredwch olwg a threfn y ffolder hon i bob ffolder, neu ewch yn ôl i'r rhagosodiad yn Dewisiadau &gt; Ffolderi.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Mae'n defnyddio'r olwg a'r drefn gyfredol ar gyfer pob ffolder ac yn anghofio'r olwg, y drefn a'r colofnau a gofiwyd ar gyfer pob un.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Mae'n mynd yn ôl i'r rhagosodiad a ddewiswyd yn Dewisiadau &gt; Ffolderi ac yn anghofio'r olwg, y drefn a'r colofnau a gofiwyd ar gyfer pob ffolder.</translation>
     </message>
 </context>
 <context>
@@ -5082,6 +5170,10 @@ Ydych chi eisiau ei dileu'n barhaol?</translation>
     <message>
         <source>Atividade</source>
         <translation>Gweithgarwch</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Agor yn y &amp;Derfynell</translation>
     </message>
 </context>
 <context>
@@ -9812,6 +9904,36 @@ Mae “Dangos yn y ffolder” mewn cymwysiadau eraill yn agor ExplorerQt gyda'r 
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Mae'r enw'n rhy hir i'r system ffeiliau hon.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>Mae %1 eisoes wedi'i osod.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Methwyd creu'r ffolder %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Methwyd gosod %1: ni chanfuwyd ffeil y ffont neu ni ellir ei darllen.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Methwyd gosod %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Mynediad cyflym</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Doedd dim modd cadw'r newid i Fynediad cyflym. Gwiriwch ganiatâd y ffeil %1.</translation>
     </message>
 </context>
 </TS>

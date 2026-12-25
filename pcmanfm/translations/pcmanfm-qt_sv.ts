@@ -1897,6 +1897,46 @@ Det kan vara bra att behålla dom om mapparna återskapas.</translation>
         <source>Bibliotecas</source>
         <translation>Bibliotek</translation>
     </message>
+    <message>
+        <source>A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.</source>
+        <translation>Alternativet att komma ihåg vyn för varje mapp är avstängt i Mappalternativ: alla mappar öppnas med den här standardvyn, och det du ändrar i en mapp gäller tills du lämnar den.</translation>
+    </message>
+    <message>
+        <source>As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.</source>
+        <translation>Mappar som du redan har anpassat ändras inte. Det du ändrar i en mapp gäller bara för den mappen.</translation>
+    </message>
+    <message>
+        <source>Classificar por:</source>
+        <translation>Sortera efter:</translation>
+    </message>
+    <message>
+        <source>Menus de contexto</source>
+        <translation>Snabbmenyer</translation>
+    </message>
+    <message>
+        <source>Modo de exibição:</source>
+        <translation>Visningsläge:</translation>
+    </message>
+    <message>
+        <source>Ordem:</source>
+        <translation>Ordning:</translation>
+    </message>
+    <message>
+        <source>Pastas</source>
+        <translation>Mappar</translation>
+    </message>
+    <message>
+        <source>Restaurar padrão</source>
+        <translation>Återställ standard</translation>
+    </message>
+    <message>
+        <source>Visualização padrão das pastas</source>
+        <translation>Standardvy för mappar</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Återställer standardvärdena för statusfältet, snabbmenyerna och vad nya flikar öppnar. Börjar gälla när du klickar på OK eller Verkställ.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2032,6 +2072,10 @@ Det kan vara bra att behålla dom om mapparna återskapas.</translation>
     <message>
         <source>Abrir &amp;local do arquivo</source>
         <translation>Öppna filens &amp;plats</translation>
+    </message>
+    <message>
+        <source>Abrir &amp;local de pasta</source>
+        <translation>Öppna mappens &amp;plats</translation>
     </message>
 </context>
 <context>
@@ -3009,6 +3053,38 @@ I terminal: %1   Vänta på slutet: %2
         <source>Compactar para…</source>
         <translation>Komprimera till…</translation>
     </message>
+    <message>
+        <source>&amp;Instalar</source>
+        <translation>&amp;Installera</translation>
+    </message>
+    <message>
+        <source>&amp;Montar</source>
+        <translation>&amp;Montera</translation>
+    </message>
+    <message>
+        <source>Adicionar aos &amp;Favoritos</source>
+        <translation>&amp;Lägg till i favoriter</translation>
+    </message>
+    <message>
+        <source>Confiar neste executável</source>
+        <translation>Lita på den här körbara filen</translation>
+    </message>
+    <message>
+        <source>Confiar nos executáveis selecionados</source>
+        <translation>Lita på markerade körbara filer</translation>
+    </message>
+    <message>
+        <source>Definir como fundo da área de trabalho</source>
+        <translation>Ange som skrivbordsbakgrund</translation>
+    </message>
+    <message>
+        <source>Não é possível criar um atalho aqui. Deseja colocar o atalho na área de trabalho?</source>
+        <translation>Det går inte att skapa en genväg här. Vill du placera genvägen på skrivbordet i stället?</translation>
+    </message>
+    <message>
+        <source>Remover dos &amp;Favoritos</source>
+        <translation>Ta bort från &amp;favoriter</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -3964,6 +4040,18 @@ Ordna om, lägg till poster och underposter med egna kommandon, exportera och im
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Uppdatera sökta mappar i bakgrunden när datorn är inaktiv</translation>
+    </message>
+    <message>
+        <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
+        <translation>Använd den här mappens vy och sortering för alla mappar, eller gå tillbaka till standardvärdet i Inställningar &gt; Mappar.</translation>
+    </message>
+    <message>
+        <source>Usa o modo e a classificação atuais em todas as pastas e esquece o modo, a classificação e as colunas lembrados em cada uma.</source>
+        <translation>Använder den aktuella vyn och sorteringen för alla mappar och glömmer den vy, den sortering och de kolumner som sparats för varje mapp.</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão escolhido em Preferências &gt; Pastas e esquece o modo, a classificação e as colunas lembrados em cada pasta.</source>
+        <translation>Går tillbaka till det standardvärde som valts i Inställningar &gt; Mappar och glömmer den vy, den sortering och de kolumner som sparats för varje mapp.</translation>
     </message>
 </context>
 <context>
@@ -5108,6 +5196,10 @@ Vill du ta bort den permanent?</translation>
     <message>
         <source>Atividade</source>
         <translation>Aktivitet</translation>
+    </message>
+    <message>
+        <source>Abrir no &amp;Terminal</source>
+        <translation>Öppna i &amp;Terminal</translation>
     </message>
 </context>
 <context>
@@ -9838,6 +9930,36 @@ Vill du ersätta den?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Namnet är för långt för det här filsystemet.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerFileActions</name>
+    <message>
+        <source>%1 já está instalada.</source>
+        <translation>%1 är redan installerat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível criar a pasta %1.</source>
+        <translation>Det gick inte att skapa mappen %1.</translation>
+    </message>
+    <message>
+        <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
+        <translation>Det gick inte att installera %1: teckensnittsfilen hittades inte eller kan inte läsas.</translation>
+    </message>
+    <message>
+        <source>Não foi possível montar %1.</source>
+        <translation>Det gick inte att montera %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Snabbåtkomst</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>Det gick inte att spara ändringen i Snabbåtkomst. Kontrollera behörigheterna för filen %1.</translation>
     </message>
 </context>
 </TS>
