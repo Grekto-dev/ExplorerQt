@@ -1059,7 +1059,7 @@ void decorateModernRows(const Rows& rows, bool one) {
         {"location", "open-file-location", {}}, {"targetLocation", "open-file-location", {}}, {"newTab", "open-in-new-tab", {}}, {"newWindow", "open-in-new-window", {}},
         {"sendTo", "share", {}}, {"extractTo", "extract-all", {}}, {"wallpaper", "set-as-wallpaper", {}}, {"rotateRight", "rotate-right", {}}, {"rotateLeft", "rotate-left", {}},
         {"favorite", "add-to-favorites", {}}, {"copyPath", "copy-as-path", copyPath}, {"properties", "properties", Key(Qt::ALT | Qt::Key_Enter)},
-        {"editor", "text-document", {}}, {"terminal", "terminal", {}}, {"restore", "recycle-restore-selected", {}}};
+        {"editor", "text-document", {}}, {"terminal", "terminal", {}}, {"restore", "recycle-restore-selected", {}}, {"remove", "close", {}}};
     for(const auto& l : looks) for(QAction* a : rows.value(QString::fromLatin1(l.row))) decorate(a, l.icon, l.keys);
     for(QAction* a : rows.value(QStringLiteral("pin"))) decorate(a, a->text().contains(QLatin1String("safixar")) ? "unpin" : "pin-to-quick-access");
 }
@@ -1073,11 +1073,12 @@ template<class Run> void withForeignRowsKept(QMenu* menu, const QHash<QString, Q
     if(!EMC::changesMenu(ExplorerMenuStore::current(), surface)) { run(); return; }   // factory configuration: nothing to do, nothing to look at
     QSet<QAction*> known;
     for(QAction* a : builtins) if(a) known.insert(a);
-    struct Tok { QAction* row; bool sepBefore; QAction* anchor; };
+    struct Tok { QAction* row; bool sepBefore; QAction* anchor; bool sepAfter = false; };
     QList<Tok> foreign;
     QAction* last = nullptr; bool sep = false;
     for(QAction* a : menu->actions()) {
         if(a->isSeparator()) { sep = true; continue; }
+        if(sep && !foreign.isEmpty() && foreign.last().anchor == last) foreign.last().sepAfter = true;
         if(known.contains(a)) { last = a; sep = false; continue; }
         foreign << Tok{a, sep, last}; sep = false;
     }
@@ -1087,10 +1088,13 @@ template<class Run> void withForeignRowsKept(QMenu* menu, const QHash<QString, Q
     for(const Tok& t : std::as_const(foreign)) {
         const QList<QAction*> acts = menu->actions();
         QAction* after = lastPut.contains(t.anchor) ? lastPut.value(t.anchor) : t.anchor;
-        const int i = after ? int(acts.indexOf(after)) : -1;
+        int i = after ? int(acts.indexOf(after)) : -1;
+        // the entries the user put right after the anchor stay there: the kept rows go after them
+        if(i >= 0 && !lastPut.contains(t.anchor)) while(i + 1 < acts.size() && !acts.at(i + 1)->isSeparator() && !known.contains(acts.at(i + 1))) ++i;
         QAction* next = after ? (i >= 0 && i + 1 < acts.size() ? acts.at(i + 1) : nullptr) : (acts.isEmpty() ? nullptr : acts.first());
         if(t.sepBefore) { auto* s = new QAction(menu); s->setSeparator(true); menu->insertAction(next, s); }
         menu->insertAction(next, t.row);
+        if(t.sepAfter && next && !next->isSeparator()) { auto* s = new QAction(menu); s->setSeparator(true); menu->insertAction(next, s); }   // the group ends where it ended
         lastPut.insert(t.anchor, t.row);
     }
 }
@@ -1486,7 +1490,7 @@ void styleClassicFolderMenu(Fm::FolderMenu* menu, const FolderMenuParts& parts, 
     if(terminal) terminal->setVisible(terminalConfigured);
     relabel(menu->createAction(), QObject::tr("N&ovo"));
     relabel(menu->propertiesAction(), QObject::tr("Pro&priedades"));
-    for(QAction* a : extras) a->setIcon(QIcon());
+    for(QAction* a : extras) a->setIcon(a->objectName() == QLatin1String("explorerEmptyTrash") ? modernRowIcon(QStringLiteral("recycle-empty")) : QIcon());   // measured: with the Terminal, the one picture
 
     // View ▸ (real View modes) and Refresh: new entries bound to the existing window actions.
     QAction* view = nullptr;

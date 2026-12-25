@@ -27,7 +27,7 @@ enum class Kind {
     Pictures,
     Archive,
     DiskImage,
-    Program,        // a binary: no "Abrir com"
+    Program,        // a binary with the executable bit: "Abrir com" right after "Abrir" (Windows has none)
     Font,
     Folder,
     Folders,

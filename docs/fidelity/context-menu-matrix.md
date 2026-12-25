@@ -10,7 +10,9 @@ of This PC have their own tables (`explorernavmenu.cpp`, `explorercomputermenu.c
 
 Rules measured on Windows and followed here:
 
-- Shift + right click opens the classic menu at once.
+- Shift + right click opens the classic menu at once. With or without Shift or Ctrl, the menu is the one of the item under the pointer: an item outside the
+  selection is selected first, one inside it keeps the whole selection. (Ctrl + right click was not measured on Windows.)
+- In the classic menu only Open in Terminal and Empty Recycle Bin have a picture; in the Windows 11 look every row that has a drawing shows it.
 - A file that no program opens has **Abrir com** (Open with) as its default row, not Abrir (Open).
 - What cannot be done to the item (Cut, Delete, Rename on read-only media) is not in the menu; it is not shown grey. Paste is not on a folder when the clipboard has no
   files; on the empty area it is always there, grey when there is nothing to paste.
@@ -41,7 +43,7 @@ Rows that depend on the system (a terminal, a text editor, a program to mount im
 | mp4 | [Recortar, Copiar, Renomear, Compartilhar, Excluir] Abrir · Abrir com ▸ · Enviar para ▸ · Adicionar aos Favoritos · Compactar para… ▸ · Copiar como caminho · Propriedades ‖ Mostrar mais opções | **Abrir** · Adicionar aos Favoritos · Abrir com ▸ ‖ Copiar como caminho ‖ Enviar para ▸ ‖ Recortar · Copiar ‖ Criar atalho · Excluir · Renomear ‖ Propriedades |
 | zip | [Recortar, Copiar, Renomear, Compartilhar, Excluir] Abrir · Abrir com ▸ · Enviar para ▸ · Extrair Tudo… · Adicionar aos Favoritos · Compactar para… ▸ · Copiar como caminho · Propriedades ‖ Mostrar mais opções | **Abrir** · Adicionar aos Favoritos ‖ Extrair Tudo… · Extrair aqui · Abrir com ▸ ‖ Copiar como caminho ‖ Enviar para ▸ ‖ Recortar · Copiar ‖ Criar atalho · Excluir · Renomear ‖ Propriedades |
 | 7z | [Recortar, Copiar, Renomear, Compartilhar, Excluir] Abrir · Abrir com ▸ · Enviar para ▸ · Extrair Tudo… · Adicionar aos Favoritos · Compactar para… ▸ · Copiar como caminho · Propriedades ‖ Mostrar mais opções | **Abrir** · Adicionar aos Favoritos ‖ Extrair Tudo… · Extrair aqui · Abrir com ▸ ‖ Copiar como caminho ‖ Enviar para ▸ ‖ Recortar · Copiar ‖ Criar atalho · Excluir · Renomear ‖ Propriedades |
-| elf | [Recortar, Copiar, Renomear, Compartilhar, Excluir] Abrir · Enviar para ▸ · Adicionar aos Favoritos · Compactar para… ▸ · Copiar como caminho · Propriedades ‖ Mostrar mais opções | **Abrir** · Adicionar aos Favoritos ‖ Copiar como caminho ‖ Confiar neste executável ‖ Enviar para ▸ ‖ Recortar · Copiar ‖ Criar atalho · Excluir · Renomear ‖ Propriedades |
+| elf | [Recortar, Copiar, Renomear, Compartilhar, Excluir] Abrir · Abrir com ▸ · Enviar para ▸ · Adicionar aos Favoritos · Compactar para… ▸ · Copiar como caminho · Propriedades ‖ Mostrar mais opções | **Abrir** · Abrir com ▸ · Adicionar aos Favoritos ‖ Copiar como caminho ‖ Confiar neste executável ‖ Enviar para ▸ ‖ Recortar · Copiar ‖ Criar atalho · Excluir · Renomear ‖ Propriedades |
 | iso | [Recortar, Copiar, Renomear, Compartilhar, Excluir] Abrir · Montar ‖ Abrir com ▸ · Enviar para ▸ · Adicionar aos Favoritos · Compactar para… ▸ · Copiar como caminho · Propriedades ‖ Mostrar mais opções | **Abrir** · Montar · Adicionar aos Favoritos · Abrir com ▸ ‖ Copiar como caminho ‖ Enviar para ▸ ‖ Recortar · Copiar ‖ Criar atalho · Excluir · Renomear ‖ Propriedades |
 | ttf | [Recortar, Copiar, Renomear, Compartilhar, Excluir] Abrir · Abrir com ▸ · Enviar para ▸ · Adicionar aos Favoritos · Compactar para… ▸ · Copiar como caminho · Propriedades ‖ Mostrar mais opções | **Abrir** · Adicionar aos Favoritos · Instalar · Abrir com ▸ ‖ Copiar como caminho ‖ Enviar para ▸ ‖ Recortar · Copiar ‖ Criar atalho · Excluir · Renomear ‖ Propriedades |
 | lnk-file | [Recortar, Copiar, Renomear, Compartilhar, Excluir] Abrir · Abrir com ▸ · Enviar para ▸ · Abrir local do arquivo · Adicionar aos Favoritos · Compactar para… ▸ · Copiar como caminho · Propriedades ‖ Editar no editor de texto ‖ Mostrar mais opções | **Abrir** · Abrir local do arquivo · Editar no editor de texto · Adicionar aos Favoritos · Abrir com ▸ ‖ Copiar como caminho ‖ Enviar para ▸ ‖ Recortar · Copiar ‖ Criar atalho · Excluir · Renomear ‖ Propriedades |
@@ -129,9 +131,10 @@ Novo (New) on a folder. They are functions of this application that the measured
 | Compartilhar com ▸ (Share with) | Enviar para ▸ (Send to) | the real destinations of this system |
 | Editar no Bloco de Notas (Edit in Notepad) | Editar no editor de texto (Edit in the text editor) | the default text editor; on text files only, unless the option of the menu editor says otherwise |
 | Montar (Mount), default row of a disk image | second row, after Abrir (Open) | a double click opens the image with the program associated with it. Uses `gnome-disk-image-mounter`; no row without it |
-| Instalar (Install) on a font | copies the font to the fonts folder of the user | no administrator rights needed |
+| (no Open with on a program) | Abrir com ▸ (Open with) right after Abrir (Open), on a program with the executable bit (ELF, AppImage, `.exe`) | on Linux that is where the Wine that runs a `.exe` is chosen; Open runs the file itself, after asking |
+| Instalar (Install) on a font | copies the font (of a link, the font it leads to) to the fonts folder of the user | no administrator rights needed |
 | Visualizar (Preview), default row of a font | Abrir (Open) | same action |
-| Abrir local do arquivo (Open file location) on a .lnk | on a symbolic link | shows the target, selected, in its folder |
+| Abrir local do arquivo (Open file location) on a .lnk | on a symbolic link | shows the target, selected, in its folder; the place is looked up when the row is clicked, away from the interface |
 
 ## Omitted
 

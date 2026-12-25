@@ -33,7 +33,8 @@ constexpr Rule kRules[] = {
     {Place::Folder, Kind::Archive, "open openWith sendTo extractTo" MODERN_LOCATION " favorite" MODERN_TAIL,
                                    "open targetLocation favorite | extractTo extractHere openWith" CLASSIC_TAIL},
     {Place::Folder, Kind::DiskImage, "open mount | openWith sendTo" MODERN_LOCATION " favorite" MODERN_TAIL, "open mount targetLocation favorite openWith" CLASSIC_TAIL},
-    {Place::Folder, Kind::Program, "open sendTo" MODERN_LOCATION " favorite" MODERN_TAIL, "open targetLocation favorite" CLASSIC_TAIL},
+    // (on purpose not as measured: Windows has no Open with on a program; here it is how a .exe gets its Wine and a program its sandbox or debugger)
+    {Place::Folder, Kind::Program, "open openWith sendTo" MODERN_LOCATION " favorite" MODERN_TAIL, "open openWith targetLocation favorite" CLASSIC_TAIL},
     {Place::Folder, Kind::Font, "open openWith sendTo" MODERN_LOCATION " favorite" MODERN_TAIL, "open targetLocation favorite installFont openWith" CLASSIC_TAIL},
     {Place::Folder, Kind::Folder, "open newTab newWindow location pin" MODERN_TAIL, "open newTab newWindow pin terminal openWith*" CLASSIC_FOLDER_TAIL},
     {Place::Folder, Kind::Folders, "open newWindow pin" MODERN_TAIL, "open newWindow pin terminal openWith*" CLASSIC_FOLDER_TAIL},
