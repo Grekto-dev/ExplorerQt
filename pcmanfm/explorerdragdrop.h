@@ -133,6 +133,7 @@ public:
     static QColor tipInk();
     static QColor cardBadge();
     static QColor cardBorder();   // follows the theme (see the .cpp)
+    void setVisible(bool visible) override;   // X11: never the XDND target (see the .cpp)
 protected:
     void paintEvent(QPaintEvent*) override;
 private:
