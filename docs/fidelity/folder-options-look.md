@@ -77,7 +77,8 @@ the settings list the caption of the row in focus is white on blue.
 
 - **Options that Windows has there and this app does not support** stay, disabled, with the reason in the tooltip: start folder, underline (now a radio
   button as in Windows, not chosen, because the app does not underline), account recommendations, NTFS colours, sync provider notifications, protected
-  files, windows at logon, libraries, search index, compressed files. "Search with a virtual assistant and the cloud" was removed: Windows has no such row.
+  files, windows at logon, search index, compressed files. The category "Navigation pane" is left out: its only row here would be the libraries, which are
+  chosen one by one in Preferences > Libraries. "Search with a virtual assistant and the cloud" was removed: Windows has no such row.
 - **Preferences** is not a tab any more. It is the link "Open Preferences…" in the free corner of General, on the row of Restore Defaults (on its own
   line when the two captions do not fit). The advanced menu still opens it.
 - **Rows that Windows does not have** (status bar text, icon theme, classic context menus, new tabs) live in Preferences only.

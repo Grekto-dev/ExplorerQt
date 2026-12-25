@@ -62,7 +62,7 @@ protected Q_SLOTS:
     void lockMargins(bool lock);
     void terminalChanged(int index);
     void terminalContextMenu(const QPoint& p);
-    void applySettings();
+    bool applySettings();   // false when the choices could not be written
 
 private:
     QComboBox* newTabOpens_ = nullptr;   // w20 (H6): "Abrir novas abas em: Início | Esta pasta" (Behavior/NewTabOpensHome)
@@ -93,6 +93,7 @@ private:
     void applyAdvancedPage(Settings& settings);
 
     void initFromSettings();
+    bool saveSettings();   // false, and a warning over this window, when the file could not be written
 
     void restartWarning(bool warn);
 

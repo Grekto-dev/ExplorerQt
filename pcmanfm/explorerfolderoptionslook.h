@@ -357,7 +357,7 @@ protected:
 // The pictures of the groups and of the settings list. Drawn here (no file, no Windows artwork): they follow the scheme and any scale.
 class Picture final : public QWidget {
 public:
-    enum Kind { Window, Click, History, FolderView, Folder, FolderTree };
+    enum Kind { Window, Click, History, FolderView, Folder };
     Picture(Kind kind, int edge, QWidget* parent = nullptr) : QWidget(parent), kind_(kind) {
         setObjectName(QStringLiteral("folderOptionsGlyph"));
         setAttribute(Qt::WA_TransparentForMouseEvents);
@@ -400,7 +400,7 @@ protected:
         const Colors c = Colors::of(dark);
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
-        const qreal box = kind_ == Folder || kind_ == FolderTree ? 16 : 32;
+        const qreal box = kind_ == Folder ? 16 : 32;
         p.scale(width() / box, height() / box);
         switch(kind_) {
         case Window: {
@@ -458,12 +458,6 @@ protected:
         }
         case Folder:
             folder(p, dark, QRect(1, 1, 14, 14));
-            break;
-        case FolderTree:
-            p.setPen(QPen(c.ink, 1));
-            p.drawPolyline(QPolygonF({{4.5, 7}, {4.5, 12.5}, {8, 12.5}}));
-            folder(p, dark, QRect(0, 0, 9, 9));
-            folder(p, dark, QRect(7, 7, 9, 9));
             break;
         }
     }

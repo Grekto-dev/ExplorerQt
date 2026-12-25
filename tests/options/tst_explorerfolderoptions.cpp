@@ -42,6 +42,10 @@
 #include "explorermenueditor.h"
 #include "explorermenustore.h"
 #include <QMessageBox>
+#include <QSet>
+#include <QScrollArea>
+#include <QTreeView>
+#include <QHeaderView>
 #include <unistd.h>
 #include <QFileInfo>
 #include <QSettings>
@@ -803,6 +807,117 @@ private Q_SLOTS:
         settings.load(QStringLiteral("folder-options-test"));
     }
 
+    // The rows that moved to Preferences kept their warning: what could not be written is said, OK does not close over it and the retry writes.
+    void preferencesTellWhenTheyCannotSave() {
+        if(::geteuid() == 0) QSKIP("permissions are not enforced for root");
+        auto& settings = app()->settings();
+        QVERIFY(settings.save());
+        const QString file = settings.profileDir(QStringLiteral("folder-options-test")) + QStringLiteral("/settings.conf");
+        const auto restore = qScopeGuard([&] { QFile::setPermissions(file, QFile::ReadOwner | QFile::WriteOwner); });
+        QPointer<QDialog> prefs = openPreferences(QStringLiteral("ui"));
+        QVERIFY(prefs);
+        const auto errorBox = [&] { return prefs->findChild<QMessageBox*>(QStringLiteral("preferencesSaveError")); };
+        QVERIFY(QFile::setPermissions(file, QFile::ReadOwner));
+        prefs->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"))->click();
+        for(const auto role : {QDialogButtonBox::Apply, QDialogButtonBox::Ok}) {
+            QTest::mouseClick(button(prefs, role), Qt::LeftButton);
+            QTRY_VERIFY2(errorBox() && errorBox()->isVisible(), "nothing was written and nothing was said");
+            QVERIFY(!errorBox()->text().isEmpty());
+            QVERIFY2(prefs && prefs->isVisible(), "OK must not close the window when saving failed");
+            errorBox()->close();
+            QTRY_VERIFY(!errorBox());
+        }
+        const auto onDisk = [&] { QFile f(file); return f.open(QIODevice::ReadOnly) && f.readAll().contains("ClassicContextMenu=true"); };   // (a QSettings shows what waits, too)
+        QVERIFY(!onDisk());
+        QFile::setPermissions(file, QFile::ReadOwner | QFile::WriteOwner);
+        QTest::mouseClick(button(prefs, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!prefs);
+        QVERIFY(onDisk());
+    }
+
+    // "Restore defaults" of Folder Options covered these three; so does the page they live on now. It waits for OK / Apply like the rest.
+    void theInterfacePageRestoresTheRowsThatMovedThere() {
+        auto& settings = app()->settings();
+        settings.setCenteredStatusInfo(true);
+        settings.setClassicContextMenu(true);
+        settings.setNewTabOpensHome(false);
+        settings.setShowTabClose(false);
+        QVERIFY(settings.save());
+        for(const bool accept : {false, true}) {
+            QPointer<QDialog> prefs = openPreferences(QStringLiteral("ui"));
+            QVERIFY(prefs);
+            auto* restore = prefs->findChild<QPushButton*>(QStringLiteral("restoreUiDefaults"));
+            QVERIFY2(restore && restore->isVisible(), "no way back to the defaults");
+            auto* status = prefs->findChild<QCheckBox*>(QStringLiteral("centeredStatusInfo"));
+            auto* classic = prefs->findChild<QCheckBox*>(QStringLiteral("classicContextMenu"));
+            auto* tabs = prefs->findChild<QComboBox*>(QStringLiteral("newTabOpensHome"));
+            QVERIFY(status->isChecked() && classic->isChecked() && !tabs->currentData().toBool());
+            QTest::mouseClick(restore, Qt::LeftButton);
+            QVERIFY(!status->isChecked() && !classic->isChecked() && tabs->currentData().toBool());
+            QVERIFY(settings.centeredStatusInfo() && settings.classicContextMenu() && !settings.newTabOpensHome());   // not before OK
+            QTest::mouseClick(button(prefs, accept ? QDialogButtonBox::Ok : QDialogButtonBox::Cancel), Qt::LeftButton);
+            QTRY_VERIFY(!prefs);
+            QCOMPARE(settings.centeredStatusInfo(), !accept);
+            QCOMPARE(settings.classicContextMenu(), !accept);
+            QCOMPARE(settings.newTabOpensHome(), accept);
+        }
+        QVERIFY(!settings.showTabClose());                                 // what the button does not name is left alone
+        settings.load(QStringLiteral("folder-options-test"));
+        QVERIFY(!settings.centeredStatusInfo() && !settings.classicContextMenu() && settings.newTabOpensHome());
+    }
+
+    // Neither button uncovers the columns that are hidden from the start (Date created, Date deleted, Owner, Group); one the user showed is hidden again.
+    void applyAndResetFoldersKeepTheFactoryColumns_data() {
+        QTest::addColumn<QString>("action");
+        QTest::newRow("Apply to Folders") << QStringLiteral("applyFolderView");
+        QTest::newRow("Reset Folders") << QStringLiteral("resetFolderView");
+    }
+    void applyAndResetFoldersKeepTheFactoryColumns() {
+        QFETCH(QString, action);
+        using M = Fm::FolderModel;
+        const QSet<int> factory{int(M::ColumnFileCrTime), int(M::ColumnFileDTime), int(M::ColumnFileOwner), int(M::ColumnFileGroup)};
+        QTemporaryDir root;
+        QVERIFY(root.isValid() && QDir(root.path()).mkdir(QStringLiteral("a")));
+        MainWindow window(path(root.path()));
+        window.resize(1300, 600);
+        window.show();
+        auto* page = window.currentPage();
+        QVERIFY(explorerApplyViewMode(page, "details"));
+        QTRY_VERIFY(qobject_cast<QTreeView*>(page->folderView()->childView()));
+        const auto hidden = [&] {
+            auto* header = qobject_cast<QTreeView*>(page->folderView()->childView())->header();
+            QSet<int> out;
+            for(int i = 0; i < header->count(); ++i) if(header->isSectionHidden(i)) out << i;
+            return out;
+        };
+        QTRY_COMPARE(hidden(), factory);
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
+        QTest::mouseClick(dialog->findChild<QPushButton*>(action), Qt::LeftButton);
+        QTest::mouseClick(button(dialog, QDialogButtonBox::Ok), Qt::LeftButton);
+        QTRY_VERIFY(!window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions")));
+        QTest::qWait(60);
+        QCOMPARE(hidden(), factory);
+        app()->settings().load(QStringLiteral("folder-options-test"));     // and after the application is started again
+        const auto stored = app()->settings().getHiddenColumns();
+        QCOMPARE(QSet<int>(stored.begin(), stored.end()), factory);
+    }
+
+    // The list ends with what can be used: no heading over a single row that can never be ticked.
+    void theAdvancedListHasNoDeadCategory() {
+        QTemporaryDir root;
+        MainWindow window(path(root.path()));
+        window.show();
+        auto* dialog = open(window);
+        QVERIFY(dialog);
+        dialog->findChild<QTabWidget*>()->setCurrentIndex(1);
+        const auto rows = dialog->findChild<QScrollArea*>(QStringLiteral("folderOptionsAdvanced"))->findChildren<QAbstractButton*>();
+        QVERIFY(!rows.isEmpty());
+        QVERIFY2(rows.last()->isEnabled(), qPrintable(rows.last()->text()));
+        QTest::keyClick(dialog, Qt::Key_Escape);
+    }
+
     void applyToFoldersKeepsExplorerViewChoiceAndRefreshesBackgroundTabs() {
         QTemporaryDir root;
         QVERIFY(root.isValid());
@@ -1157,7 +1272,8 @@ private Q_SLOTS:
             else QCOMPARE(editors().first(), editor.data());                // the same window, raised (not a second one)
             QVERIFY(QTest::qWaitForWindowExposed(editor));
             QVERIFY(!editor->parentWidget());                               // not a child: a child crashed the application when the dialog was dismissed
-            if(overFolderOptions) QCOMPARE(editor->windowHandle()->transientParent(), prefs->windowHandle());
+            // over the window it was asked from, modal or not: without this the window manager keeps the dialog above the editor
+            QCOMPARE(editor->windowHandle()->transientParent(), prefs->windowHandle());
             auto* surfaces = editor->findChild<QTabBar*>(QStringLiteral("menuEditorSurfaces"));
             QVERIFY(surfaces);
             QTest::mouseClick(surfaces, Qt::LeftButton, {}, surfaces->tabRect(1).center());   // a real click is delivered: the modal dialog does not block it

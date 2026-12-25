@@ -1164,11 +1164,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
         <translation>The application does not control logon; reopening its own tabs is an option in Preferences.</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Mostrar bibliotecas</source>
-        <translation>Show libraries</translation>
-    </message>
-    <message>
         <location line="+19"/>
         <source>Como pesquisar</source>
         <translation>How to search</translation>
@@ -1295,14 +1290,6 @@ Reorder, add entries and subentries with your own commands, export and import.</
     <message>
         <source>Atualizar em segundo plano as pastas pesquisadas quando o computador estiver ocioso</source>
         <translation>Update searched folders in the background when the computer is idle</translation>
-    </message>
-    <message>
-        <source>Painel de navegação</source>
-        <translation>Navigation pane</translation>
-    </message>
-    <message>
-        <source>Cada biblioteca é mostrada ou ocultada na página Bibliotecas das Preferências.</source>
-        <translation>Each library is shown or hidden on the Libraries page of Preferences.</translation>
     </message>
     <message>
         <source>Aplique o modo de exibição e a classificação desta pasta a todas, ou volte ao padrão de Preferências &gt; Pastas.</source>
@@ -8178,6 +8165,10 @@ They might be useful if those folders are created again.</source>
         <source>Menus de contexto</source>
         <translation>Context menus</translation>
     </message>
+    <message>
+        <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
+        <translation>Goes back to the default: the status bar, the context menus and what new tabs open. Takes effect with OK or Apply.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::StatusBar</name>
@@ -10921,6 +10912,17 @@ Do you want to replace it?</translation>
     <message>
         <source>Não foi possível acessar “%1”: o local não respondeu.</source>
         <translation>Could not open “%1”: the location did not respond.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerQuickAccess</name>
+    <message>
+        <source>Acesso rápido</source>
+        <translation>Quick access</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
+        <translation>The change to Quick access could not be saved. Check the permission of the file %1.</translation>
     </message>
 </context>
 </TS>
