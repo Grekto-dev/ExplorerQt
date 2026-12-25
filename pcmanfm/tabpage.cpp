@@ -29,6 +29,7 @@
 #include <QHeaderView>
 #include <QTreeView>
 #include "launcher.h"
+#include "mainwindow.h"
 #include "explorercomputerpage.h"
 #include "explorertypeahead.h"
 #include "explorerhomepage.h"
@@ -142,7 +143,7 @@ TabPage::TabPage(QWidget* parent):
     verticalLayout->setContentsMargins(0, 0, 0, 0);
     verticalLayout->setSpacing(0);
 
-    folderView_ = new View(settings.viewMode(), this);
+    folderView_ = new View(explorerViewModeSpec(settings.folderViewDefault().mode.constData())->libfmMode, this);
     folderView_->setMargins(settings.folderViewCellMargins());
     folderView_->setShadowHidden(settings.shadowHidden());
     // newView->setColumnWidth(Fm::FolderModel::ColumnName, 200);
@@ -1069,7 +1070,14 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         proxyFilter_->filterFullName(true);
     }
 
+    settings.refreshFolderViewDefault();   // another process of this profile may have chosen another one
     folderSettings_ = settings.loadFolderSettings(path());
+    const bool ownSettings = folderSettings_.isCustomized() || folderSettings_.inheritedPath().isValid();
+    const Settings::FolderViewDefault viewDefault = folderViewDefaultFor(path());
+    if(!ownSettings) {
+        folderSettings_.setSortColumn(viewDefault.sortColumn);
+        folderSettings_.setSortOrder(viewDefault.sortOrder);
+    }
     // Wave 22: what the user chose in View / by clicking a column header in THIS folder (per-folder store, no disk access beyond its file)
     std::optional<ExplorerFolderViews::Entry> remembered;
     if(settings.rememberFolderViews()) {
@@ -1095,11 +1103,12 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         if(remembered && !remembered->mode.isEmpty()) {
             chosen = explorerViewModeSpec(remembered->mode.constData());
         }
-        else if(!folderSettings_.isCustomized() && !folderSettings_.inheritedPath().isValid() && !settings.explorerViewModeDefault().isEmpty()) {
-            chosen = explorerViewModeSpec(settings.explorerViewModeDefault().constData());   // the last choice is the default of folders without one
+        const bool fromDefault = !(chosen && chosen->available) && !ownSettings;
+        if(fromDefault) {
+            chosen = explorerViewModeSpec(viewDefault.mode.constData());
         }
         if(chosen && chosen->available) {
-            explorerViewChoice_ = ExplorerViewChoice{path(), chosen};
+            explorerViewChoice_ = ExplorerViewChoice{path(), chosen, fromDefault};
             setViewMode(chosen->libfmMode);
         }
         else {
@@ -1273,6 +1282,17 @@ const ExplorerViewModeSpec* TabPage::explorerViewModeFor(Fm::FolderView::ViewMod
     return nullptr;
 }
 
+// The mode ids of the plain libfm modes (the status bar buttons, folders with settings of their own).
+static const char* nearestModeId(Fm::FolderView::ViewMode mode) {
+    return mode == Fm::FolderView::DetailedListMode ? "details" : mode == Fm::FolderView::CompactMode ? "list"
+           : mode == Fm::FolderView::IconMode ? "m" : "l";
+}
+
+const char* TabPage::nearestExplorerViewModeId() const {
+    const char* id = explorerViewModeId();
+    return id ? id : nearestModeId(folderView_->viewMode());
+}
+
 const char* TabPage::explorerViewModeId() const {
     if(computerActive_) {
         return computerPage_->currentModeId();
@@ -1283,7 +1303,11 @@ const char* TabPage::explorerViewModeId() const {
 
 void TabPage::applyViewIconSize(Fm::FolderView::ViewMode mode, const Settings& settings) {
     int size = settings.smallIconSize();
-    if(const auto* spec = explorerViewModeFor(mode)) size = spec->libfmIconPx;
+    const auto* spec = explorerViewModeFor(mode);
+    // A mode picked in the folder has the size its name says. The default view uses the sizes of Preferences > Display, as an unadjusted folder always
+    // did (the same numbers until the user changes them); "extra large" has no size of its own there.
+    if(spec && explorerViewChoice_->fromDefault && qstrcmp(spec->id, "xl") != 0) spec = nullptr;
+    if(spec) size = spec->libfmIconPx;
     else if(mode == Fm::FolderView::IconMode) size = settings.bigIconSize();
     else if(mode == Fm::FolderView::ThumbnailMode) size = settings.thumbnailIconSize();
     const QSize pixels(size, size);
@@ -1309,7 +1333,7 @@ bool TabPage::setExplorerViewMode(const char* id) {
         const bool ok = computerPage_->setModeId(id);
         if(ok) {
             sComputerMode = id;
-            rememberViewMode(QStringLiteral("computer:///"), id, nullptr);
+            rememberViewMode(QStringLiteral("computer:///"), id);
         }
         return ok;
     }
@@ -1323,31 +1347,64 @@ bool TabPage::setExplorerViewMode(const char* id) {
     }
     explorerViewChoice_ = ExplorerViewChoice{currentPath, spec};
     setViewMode(spec->libfmMode);
-    rememberViewMode(viewKey(currentPath), id, spec);
+    rememberViewMode(viewKey(currentPath), id);
     return true;
 }
 
-// Wave 22: the user's choice survives closing the app. Per folder (when "Lembrar as configurações de exibição de cada pasta" is on) and as the
-// default of the folders that have none; both written at once (store: atomic file; Settings: its own file), never at exit only.
+// Wave 22: the user's choice survives closing the app, for the folder it was made in (when "Lembrar as configurações de exibição de cada pasta" is
+// on), written at once. It is never the default of the other folders: that one is chosen in Preferences (Settings::folderViewDefault()). With the
+// option off a choice lasts while the folder is open.
 QString TabPage::viewKey(const Fm::FilePath& p) {
     return p ? QString::fromUtf8(p.toString().get()) : QString();
 }
 
-void TabPage::rememberViewMode(const QString& key, const char* id, const ExplorerViewModeSpec* spec) {
-    Settings& settings = static_cast<Application*>(qApp)->settings();
-    if(settings.rememberFolderViews()) {
+void TabPage::rememberViewMode(const QString& key, const char* id) {
+    if(static_cast<Application*>(qApp)->settings().rememberFolderViews()) {
         ExplorerFolderViews::instance()->remember(key, QByteArray(id));
     }
-    if(spec) {   // the global default is a folder mode: This PC's own ids (tiles, content) are not one
-        settings.setViewMode(spec->libfmMode);
-        settings.setExplorerViewModeDefault(QByteArray(id));
-        settings.save();
+}
+
+// What a folder without a choice of its own shows. The Recycle Bin is not a common folder: its columns (Original Location, Date Deleted) are the
+// point of it, so it opens in Details, by name, whatever the default of the folders is.
+Settings::FolderViewDefault TabPage::folderViewDefaultFor(const Fm::FilePath& p) {
+    if(explorerIsTrashRoot(p)) return {QByteArrayLiteral("details"), Fm::FolderModel::ColumnFileName, Qt::AscendingOrder};
+    return static_cast<Application*>(qApp)->settings().folderViewDefault();
+}
+
+void TabPage::applyFolderViewDefault() {
+    if(homeActive_ || computerActive_ || !folder_ || hasCustomizedView() || hasInheritedCustomizedView()) {
+        return;
+    }
+    if(searchActive()) {
+        defaultPending_ = true;   // the results keep their order and their view: see onSearchActiveChanged()
+        return;
+    }
+    defaultPending_ = false;
+    const Settings::FolderViewDefault def = folderViewDefaultFor(path());
+    std::optional<ExplorerFolderViews::Entry> own;
+    if(static_cast<Application*>(qApp)->settings().rememberFolderViews()) {
+        own = ExplorerFolderViews::instance()->lookup(viewKey(path()));
+    }
+    if(!(own && own->sortColumn >= 0) && (folderSettings_.sortColumn() != def.sortColumn || folderSettings_.sortOrder() != def.sortOrder)) {
+        lastSortColumn_ = int(def.sortColumn);   // not a choice made in this folder: saveFolderSorting() must not remember it
+        lastSortOrder_ = int(def.sortOrder);
+        proxyModel_->sort(def.sortColumn, def.sortOrder);
+    }
+    const auto* spec = explorerViewModeSpec(def.mode.constData());
+    const bool shown = explorerViewChoice_ && explorerViewChoice_->spec == spec && explorerViewChoice_->fromDefault;
+    if(!(own && !own->mode.isEmpty()) && !shown) {
+        clearExplorerViewMode();
+        explorerViewChoice_ = ExplorerViewChoice{path(), spec, true};
+        setViewMode(spec->libfmMode);
+    }
+    if(auto* window = qobject_cast<MainWindow*>(this->window())) {
+        window->viewModeChanged(this);   // the layout of a new tree, the tab icon, the checked rows of the menu
     }
 }
 
 // ---- Wave 26: the columns of the details view -----------------------------------------------------------------------------------------------
 // Widths (logical px), order and hidden columns are remembered per folder (when "Lembrar as configurações de exibição de cada pasta" is on)
-// and as the default of the folders that have none: the last change anywhere, like the view mode. All by LOGICAL column id: libfm keeps its
+// and as the default of the folders that have none: the last change anywhere. All by LOGICAL column id: libfm keeps its
 // widths per VISUAL position and (for the header menu) hides by visual index, which is wrong as soon as a column is not where its id says.
 void TabPage::loadBaseColumns() {
     Settings& settings = static_cast<Application*>(qApp)->settings();
@@ -1510,18 +1567,14 @@ void TabPage::setLegacyViewMode(Fm::FolderView::ViewMode mode, bool remember) {
     clearExplorerViewMode();
     setViewMode(mode);
     if(remember && !computerActive_ && path()) {   // the status bar buttons / legacy actions are choices too (the nearest Explorer id)
-        const char* id = mode == Fm::FolderView::DetailedListMode ? "details" : mode == Fm::FolderView::CompactMode ? "list"
-                       : mode == Fm::FolderView::IconMode ? "m" : "l";
-        rememberViewMode(viewKey(path()), id, explorerViewModeSpec(id));
+        rememberViewMode(viewKey(path()), nearestModeId(mode));
     }
 }
 
 void TabPage::setViewMode(Fm::FolderView::ViewMode mode) {
     if(computerActive_) {
         // status-bar buttons / legacy actions: closest This PC modes (mapping NOT measured)
-        const char* id = mode == Fm::FolderView::DetailedListMode ? "details" : mode == Fm::FolderView::CompactMode ? "list"
-                       : mode == Fm::FolderView::IconMode ? "m" : "l";
-        setExplorerViewMode(id);
+        setExplorerViewMode(nearestModeId(mode));
         return;
     }
     Settings& settings = static_cast<Application*>(qApp)->settings();
@@ -1736,9 +1789,9 @@ void TabPage::setCustomizedView(bool value, bool recursive) {
         settings.clearFolderSettings(path());
         // get folderSettings_ again because, although it isn't customized, it may be inherited
         folderSettings_ = settings.loadFolderSettings(path());
-        // settings may change temporarily by connecting to the signal TabPage::sortFilterChanged,
-        // which will be emitted below (that happens in MainWindow::onTabPageSortFilterChanged,
-        // for example), so we should remember its relevant values before proceeding
+        // folderSettings_ and the settings follow every signal TabPage::sortFilterChanged that is emitted
+        // below (saveFolderSorting(), MainWindow::onTabPageSortFilterChanged), so we should remember the
+        // relevant values before proceeding
         bool showHidden = folderSettings_.showHidden();
         bool sortCaseSensitive = folderSettings_.sortCaseSensitive();
         bool sortFolderFirst = folderSettings_.sortFolderFirst();
@@ -1750,8 +1803,11 @@ void TabPage::setCustomizedView(bool value, bool recursive) {
         setSortCaseSensitive(sortCaseSensitive);
         setSortFolderFirst(sortFolderFirst);
         setSortHiddenLast(sortHiddenLast);
+        lastSortColumn_ = int(sortColumn); // going back to the default (or to the inherited settings) is no choice made in this folder: do not remember it
+        lastSortOrder_ = int(sortOrder);
         sort(sortColumn, sortOrder);
         setViewMode(viewMode);
+        applyFolderViewDefault();   // the exact mode ("Small icons" and "List" share a libfm mode)
     }
 }
 
@@ -2014,6 +2070,7 @@ void TabPage::onSearchActiveChanged(bool active) {
         folderView_->setHiddenColumns(hiddenLogical_);
         applyingColumns_ = false;
         applyDetailsColumns();
+        if(defaultPending_) applyFolderViewDefault();   // the default changed during the search
     }
     updateSearchStatus();
 }

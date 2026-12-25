@@ -73,7 +73,7 @@ Contributing and the test suite: [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/VE
 
 ## Windows icons
 
-The app has two icon themes, chosen in **Preferences** and in **Folder Options > General** (applied live in every window; stored as `[Appearance] IconTheme=fluent|windows` in `settings.conf`):
+The app has two icon themes, chosen in **Preferences > Display** (applied live in every window; stored as `[Appearance] IconTheme=fluent|windows` in `settings.conf`):
 
 - **Fluent** (default): the [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) by Microsoft, **MIT** licensed and built into the program (notices in `icons/fluent/LICENSE`, `icons/fluent/NOTICE` and [packaging/THIRD_PARTY_NOTICES.md](packaging/THIRD_PARTY_NOTICES.md)).
 - **Windows** (optional, three layers per role): an icon from the downloaded Hayden package where one exists; otherwise **the project's own redrawn icons** (`icons/clean`, hand-drawn SVGs, built into the program and used only by this theme); otherwise Fluent. The system drive of this theme is a Tux drawing supplied by the project owner, not the Windows logo.

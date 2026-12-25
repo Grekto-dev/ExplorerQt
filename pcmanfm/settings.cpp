@@ -21,6 +21,7 @@
 #include "settings.h"
 #include "explorerasyncsave.h"
 #include <memory>
+#include "explorercontent.h"
 #include "explorerlanguage.h"
 #include <QDir>
 #include <QFile>
@@ -65,6 +66,12 @@ inline static Qt::SortOrder sortOrderFromString(const QString str);
 
 inline static const char* sortColumnToString(Fm::FolderModel::ColumnId value);
 inline static Fm::FolderModel::ColumnId sortColumnFromString(const QString str);
+
+// `id` when it is a view mode folders have, else `fallback`
+static QByteArray folderModeOr(const QByteArray& id, const QByteArray& fallback) {
+    const ExplorerViewModeSpec* spec = explorerViewModeSpec(id.constData());
+    return spec && spec->available ? id : fallback;
+}
 
 Settings::Settings():
     QObject(),
@@ -115,10 +122,8 @@ Settings::Settings():
     sidePaneMode_(Fm::SidePane::ModePlaces),
     showMenuBar_(false),
     splitView_(false),
-    viewMode_(Fm::FolderView::DetailedListMode),
+    folderViewDefault_(factoryFolderViewDefault()),
     showHidden_(false),
-    sortOrder_(Qt::AscendingOrder),
-    sortColumn_(Fm::FolderModel::ColumnFileName),
     sortFolderFirst_(true),
     sortHiddenLast_(false),
     sortCaseSensitive_(false),
@@ -349,6 +354,15 @@ public:
         if(persisted_ && persisted_->contains(full) && persisted_->value(full) == value && target_->contains(key)) return;   // not ours to write
         target_->setValue(key, value);
     }
+    // A key the file has only while the value is not the factory one (missing = factory). Touched only when this process changed it: a file without the
+    // key may be another process going back to the factory value.
+    void setChoice(const QString& key, const QVariant& value, const QVariant& factory) {
+        const QString full = groups_.isEmpty() ? key : groups_.join(QLatin1Char('/')) + QLatin1Char('/') + key;
+        current_.insert(full, value);
+        if(!target_ || (persisted_ && persisted_->contains(full) && persisted_->value(full) == value)) return;
+        if(value == factory) target_->remove(key);
+        else target_->setValue(key, value);
+    }
     const QMap<QString, QVariant>& current() const { return current_; }
 
 private:
@@ -377,20 +391,32 @@ bool sameAsOnDisk(const QVariant& onDisk, const QVariant& memory) {
     }
 }
 
-// What the file says about the context-menu style (false when the key is absent), read as plain text: a QSettings object would share one parsed
-// copy per path with the writer thread's pending ones, and its sync() could write that thread's keys from the GUI thread. No value when unreadable.
-std::optional<bool> classicContextMenuOnDisk(const QString& filePath) {
+// The lines of `keys` ("Group/key") that the file has, read as plain text: a QSettings object would share one parsed copy per path with the writer
+// thread's pending ones, and its sync() could write that thread's keys from the GUI thread. A key that is not there is missing from the answer; no
+// value at all when the file cannot be read.
+std::optional<QHash<QString, QString>> valuesOnDisk(const QString& filePath, const QStringList& keys) {
     QFile file(filePath);
     if(!file.open(QIODevice::ReadOnly)) return std::nullopt;
-    bool inBehavior = false;
-    const QByteArray key = "ClassicContextMenu=";
+    QHash<QString, QString> found;
+    QString group;
     for(const QByteArray& raw : file.readAll().split('\n')) {
         const QByteArray line = raw.trimmed();
-        if(line.startsWith('[')) inBehavior = line == "[Behavior]";
-        else if(inBehavior && line.startsWith(key)) return QVariant(QString::fromUtf8(line.mid(key.size()).trimmed())).toBool();
+        if(line.startsWith('[')) {
+            group = QString::fromUtf8(line.mid(1, line.size() - 2));
+            continue;
+        }
+        const qsizetype equals = line.indexOf('=');
+        if(equals <= 0) continue;
+        const QString key = group + QLatin1Char('/') + QString::fromUtf8(line.left(equals));
+        if(keys.contains(key)) found.insert(key, QString::fromUtf8(line.mid(equals + 1).trimmed()));
     }
-    return false;
+    return found;
 }
+
+const QString kClassicMenuKey = QStringLiteral("Behavior/ClassicContextMenu");
+const QString kDefaultViewKey = QStringLiteral("FolderView/DefaultView");
+const QString kDefaultSortColumnKey = QStringLiteral("FolderView/DefaultSortColumn");
+const QString kDefaultSortOrderKey = QStringLiteral("FolderView/DefaultSortOrder");
 }  // namespace
 
 Settings::DiskStamp Settings::stampOf(const QString& path) {
@@ -399,23 +425,57 @@ Settings::DiskStamp Settings::stampOf(const QString& path) {
     return {qint64(st.st_mtim.tv_sec) * 1000000000 + st.st_mtim.tv_nsec, qint64(st.st_size), quint64(st.st_ino)};
 }
 
-bool Settings::refreshClassicContextMenu() {
-    if(persistedFile_.isEmpty()) return classicContextMenu_;
+void Settings::refreshSharedChoices() {
+    if(persistedFile_.isEmpty()) return;
     const DiskStamp now = stampOf(persistedFile_);
-    if(now == DiskStamp{} || now == diskStamp_) return classicContextMenu_;   // no such file, or the one this process already knows
+    if(now == DiskStamp{} || now == diskStamp_) return;   // no such file, or the one this process already knows
     diskStamp_ = now;   // taken before reading: a file replaced while it is read has another stamp at the next call
-    const std::optional<bool> onDisk = classicContextMenuOnDisk(persistedFile_);
+    const auto onDisk = valuesOnDisk(persistedFile_, {kClassicMenuKey, kDefaultViewKey, kDefaultSortColumnKey, kDefaultSortOrderKey});
     if(!onDisk) {
         diskStamp_ = {};
-        return classicContextMenu_;
+        return;
     }
-    const QString key = QStringLiteral("Behavior/ClassicContextMenu");
-    const bool known = persisted_.contains(key) ? persisted_.value(key).toBool() : classicContextMenu_;   // what this process last read or wrote
-    if(*onDisk != known && classicContextMenu_ == known) {   // another process changed it, and this one has no unsaved choice to keep
-        classicContextMenu_ = *onDisk;
-        persisted_.insert(key, *onDisk);   // not ours to write back
-    }
+    // `mine` = the value in force here, `theirs` = the file's, both as the file stores them. Taken only when another process changed it (it differs from
+    // what this one last read or wrote) and this one has no unsaved choice to keep; then it is not ours to write back.
+    const auto adopt = [this](const QString& key, const QVariant& mine, const QVariant& theirs) {
+        const QVariant known = persisted_.contains(key) ? persisted_.value(key) : mine;
+        if(theirs == known || mine != known) return false;
+        persisted_.insert(key, theirs);
+        return true;
+    };
+    const bool classic = QVariant(onDisk->value(kClassicMenuKey)).toBool();   // false when the key is absent
+    if(adopt(kClassicMenuKey, classicContextMenu_, classic)) classicContextMenu_ = classic;
+
+    const FolderViewDefault factory = factoryFolderViewDefault();   // a missing key is the factory value
+    const QByteArray mode = folderModeOr(onDisk->value(kDefaultViewKey).toLatin1(), factory.mode);
+    const auto column = onDisk->contains(kDefaultSortColumnKey) ? sortColumnFromString(onDisk->value(kDefaultSortColumnKey)) : factory.sortColumn;
+    const auto order = onDisk->contains(kDefaultSortOrderKey) ? sortOrderFromString(onDisk->value(kDefaultSortOrderKey)) : factory.sortOrder;
+    if(adopt(kDefaultViewKey, QString::fromLatin1(folderViewDefault_.mode), QString::fromLatin1(mode))) folderViewDefault_.mode = mode;
+    if(adopt(kDefaultSortColumnKey, QString::fromLatin1(sortColumnToString(folderViewDefault_.sortColumn)), QString::fromLatin1(sortColumnToString(column))))
+        folderViewDefault_.sortColumn = column;
+    if(adopt(kDefaultSortOrderKey, QString::fromLatin1(sortOrderToString(folderViewDefault_.sortOrder)), QString::fromLatin1(sortOrderToString(order))))
+        folderViewDefault_.sortOrder = order;
+}
+
+bool Settings::refreshClassicContextMenu() {
+    refreshSharedChoices();
     return classicContextMenu_;
+}
+
+const Settings::FolderViewDefault& Settings::refreshFolderViewDefault() {
+    refreshSharedChoices();
+    return folderViewDefault_;
+}
+
+// "Details", by name, A to Z: what a common folder opens with in the Explorer of Windows 11.
+const Settings::FolderViewDefault& Settings::factoryFolderViewDefault() {
+    static const FolderViewDefault factory{QByteArrayLiteral("details"), Fm::FolderModel::ColumnFileName, Qt::AscendingOrder};
+    return factory;
+}
+
+void Settings::setFolderViewDefault(const FolderViewDefault& value) {
+    folderViewDefault_ = value;
+    folderViewDefault_.mode = folderModeOr(value.mode, factoryFolderViewDefault().mode);
 }
 
 bool Settings::load(QString profile) {
@@ -444,7 +504,7 @@ bool Settings::saveDeferred() {
 }
 
 bool Settings::loadFile(QString filePath) {
-    const DiskStamp stamp = stampOf(filePath);   // before the read: a file replaced meanwhile is seen as new by refreshClassicContextMenu()
+    const DiskStamp stamp = stampOf(filePath);   // before the read: a file replaced meanwhile is seen as new by refreshSharedChoices()
     QSettings settings(filePath, QSettings::IniFormat);
     settings.beginGroup(QStringLiteral("System"));
     fallbackIconThemeName_ = settings.value(QStringLiteral("FallbackIconThemeName")).toString();
@@ -568,12 +628,12 @@ bool Settings::loadFile(QString filePath) {
     settings.endGroup();
 
     settings.beginGroup(QStringLiteral("FolderView"));
-    viewMode_ = viewModeFromString(settings.value(QStringLiteral("Mode"), QStringLiteral("detailed")).toString());
+    folderViewDefault_ = factoryFolderViewDefault();
+    folderViewDefault_.mode = folderModeOr(settings.value(QStringLiteral("DefaultView")).toString().toLatin1(), folderViewDefault_.mode);
+    if(settings.contains(QStringLiteral("DefaultSortColumn"))) folderViewDefault_.sortColumn = sortColumnFromString(settings.value(QStringLiteral("DefaultSortColumn")).toString());
+    if(settings.contains(QStringLiteral("DefaultSortOrder"))) folderViewDefault_.sortOrder = sortOrderFromString(settings.value(QStringLiteral("DefaultSortOrder")).toString());
     rememberFolderViews_ = settings.value(QStringLiteral("RememberViews"), true).toBool();
-    explorerViewModeDefault_ = settings.value(QStringLiteral("ExplorerMode")).toString().left(16).toLatin1();
     showHidden_ = settings.value(QStringLiteral("ShowHidden"), false).toBool();
-    sortOrder_ = sortOrderFromString(settings.value(QStringLiteral("SortOrder")).toString());
-    sortColumn_ = sortColumnFromString(settings.value(QStringLiteral("SortColumn")).toString());
     sortFolderFirst_ = settings.value(QStringLiteral("SortFolderFirst"), true).toBool();
     sortHiddenLast_ = settings.value(QStringLiteral("SortHiddenLast"), false).toBool();
     sortCaseSensitive_ = settings.value(QStringLiteral("SortCaseSensitive"), false).toBool();
@@ -795,12 +855,12 @@ void Settings::writeValues(Writer& settings) {
     settings.endGroup();
 
     settings.beginGroup(QStringLiteral("FolderView"));
-    settings.setValue(QStringLiteral("Mode"), QString::fromUtf8(viewModeToString(viewMode_)));
+    // (Mode, ExplorerMode, SortColumn and SortOrder, the last view and sort used of 0.4.1 and older, stay in the file as they are.)
+    settings.setChoice(QStringLiteral("DefaultView"), QString::fromLatin1(folderViewDefault_.mode), QString::fromLatin1(factoryFolderViewDefault().mode));
+    settings.setChoice(QStringLiteral("DefaultSortColumn"), QString::fromLatin1(sortColumnToString(folderViewDefault_.sortColumn)), QString::fromLatin1(sortColumnToString(factoryFolderViewDefault().sortColumn)));
+    settings.setChoice(QStringLiteral("DefaultSortOrder"), QString::fromLatin1(sortOrderToString(folderViewDefault_.sortOrder)), QString::fromLatin1(sortOrderToString(factoryFolderViewDefault().sortOrder)));
     settings.setValue(QStringLiteral("RememberViews"), rememberFolderViews_);
-    settings.setValue(QStringLiteral("ExplorerMode"), QString::fromLatin1(explorerViewModeDefault_));
     settings.setValue(QStringLiteral("ShowHidden"), showHidden_);
-    settings.setValue(QStringLiteral("SortOrder"), QString::fromUtf8(sortOrderToString(sortOrder_)));
-    settings.setValue(QStringLiteral("SortColumn"), QString::fromUtf8(sortColumnToString(sortColumn_)));
     settings.setValue(QStringLiteral("SortFolderFirst"), sortFolderFirst_);
     settings.setValue(QStringLiteral("SortHiddenLast"), sortHiddenLast_);
     settings.setValue(QStringLiteral("SortCaseSensitive"), sortCaseSensitive_);
@@ -1310,9 +1370,9 @@ FolderSettings Settings::loadFolderSettings(const Fm::FilePath& path) const {
     }
     if(!customized && !inheritedPath.isValid()) {
         // the folder is not customized and does not inherit settings; use the general settings
-        settings.setSortOrder(sortOrder());
-        settings.setSortColumn(sortColumn());
-        settings.setViewMode(viewMode());
+        settings.setSortOrder(folderViewDefault_.sortOrder);
+        settings.setSortColumn(folderViewDefault_.sortColumn);
+        settings.setViewMode(explorerViewModeSpec(folderViewDefault_.mode.constData())->libfmMode);
         settings.setShowHidden(showHidden());
         settings.setSortFolderFirst(sortFolderFirst());
         settings.setSortHiddenLast(sortHiddenLast());

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Wave 22 (user): "a mudança do modo de visualização seja persistente". The mode picked in View (every Explorer id) and the sort chosen in a
-// folder survive closing the window / the app, per folder, with the last choice as the default of folders that have none; the store file is
-// written at once and atomically. Real offscreen windows, the production path (explorerApplyViewMode = the menu's), the store re-read from disk
+// folder survive closing the window / the app, per folder (p19: the default of the others is chosen in Preferences, tst_viewdefault); the store file
+// is written at once and atomically. Real offscreen windows, the production path (explorerApplyViewMode = the menu's), the store re-read from disk
 // between "sessions". W22_MUTATE_NOWRITE=1 switches the file writing off (the RED mutation).
 #include "application.h"
 #include "mainwindow.h"
@@ -55,7 +55,7 @@ private Q_SLOTS:
         }
         if(qEnvironmentVariableIntValue("W22_MUTATE_NOWRITE")) ExplorerFolderViews::setWritingEnabled(false);
     }
-    void init() { ExplorerFolderViews::instance()->clear(); auto& s = static_cast<Application*>(qApp)->settings(); s.setRememberFolderViews(true); s.setExplorerViewModeDefault({}); s.setViewMode(Fm::FolderView::DetailedListMode); }
+    void init() { ExplorerFolderViews::instance()->clear(); auto& s = static_cast<Application*>(qApp)->settings(); s.setRememberFolderViews(true); s.setFolderViewDefault(Settings::factoryFolderViewDefault()); }
 
     // every mode of the menu, in a folder, then close and reopen
     void everyModeSurvivesClosingAndReopening_data() {
@@ -69,7 +69,7 @@ private Q_SLOTS:
         QCOMPARE(QByteArray(idOf(*w)), id);
         const auto* spec = explorerViewModeSpec(id.constData());
         const auto mode = w->currentPage()->viewMode();
-        // another folder gets another choice: the default of folders without one moves away, so only the per-folder memory can bring A back
+        // another folder gets another choice: only the per-folder memory can bring A back
         w->currentPage()->chdir(fp(dir(3)));
         QTest::qWait(300);
         QVERIFY(explorerApplyViewMode(w->currentPage(), id == "list" ? "xl" : "list"));
@@ -109,16 +109,15 @@ private Q_SLOTS:
         QCOMPARE(QByteArray(idOf(*w)), QByteArray("l"));
     }
 
-    // (c) the last choice is the default of a folder that has none, and it is in settings.conf at once
-    void theLastChoiceIsTheDefaultOfFoldersWithoutOne() {
+    // p19: a choice made in a folder is no default for the others, and settings.conf hears nothing of it
+    void theChoiceOfAFolderIsNotTheDefaultOfTheOthers() {
         auto w = open(dir(0));
         QVERIFY(explorerApplyViewMode(w->currentPage(), "xl"));
-        QSettings ini(static_cast<Application*>(qApp)->settings().profileDir(static_cast<Application*>(qApp)->settings().profileName()) + u"/settings.conf"_s, QSettings::IniFormat);
-        QCOMPARE(ini.value(u"FolderView/ExplorerMode"_s).toString(), u"xl"_s);   // on disk BEFORE the window closes
-        QCOMPARE(ini.value(u"FolderView/Mode"_s).toString(), u"thumbnail"_s);
         restart(w);
         w = open(dir(3));   // never visited
-        QCOMPARE(QByteArray(idOf(*w)), QByteArray("xl"));
+        QCOMPARE(QByteArray(idOf(*w)), Settings::factoryFolderViewDefault().mode);
+        QSettings ini(static_cast<Application*>(qApp)->settings().profileDir(static_cast<Application*>(qApp)->settings().profileName()) + u"/settings.conf"_s, QSettings::IniFormat);
+        QVERIFY(!ini.contains(u"FolderView/ExplorerMode"_s) && !ini.contains(u"FolderView/DefaultView"_s));
     }
 
     // the store file is on disk the moment the choice is made (the app may be killed), atomic, and 0600
@@ -175,7 +174,7 @@ private Q_SLOTS:
         QCOMPARE(QByteArray(idOf(*w)), QByteArray("details"));
     }
 
-    // "Lembrar as configurações de exibição de cada pasta" off: nothing per folder (the default still follows the last choice)
+    // "Lembrar as configurações de exibição de cada pasta" off: nothing per folder (the other folders keep the default)
     void withRememberingOffNothingIsKeptPerFolder() {
         static_cast<Application*>(qApp)->settings().setRememberFolderViews(false);
         auto w = open(dir(0));

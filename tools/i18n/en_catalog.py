@@ -1344,8 +1344,6 @@ add("PCManFM::PreferencesDialog", [
     ("Tema de ícones:", "Icon theme:"),
 ])
 add("ExplorerFolderOptions", [
-    ("Tema de ícones:", "Icon theme:"),
-    ("Tema de ícones", "Icon theme"),
     ("Volta ao tema Fluent e apaga os ícones do Windows baixados.", "Goes back to the Fluent theme and deletes the downloaded Windows icons."),
 ])
 add("PCManFM::ExplorerProps::AttrDialog", [   # progress / report box of the recursive "Somente leitura" (w17a, M8)
@@ -1482,16 +1480,12 @@ add("PCManFM::ExplorerHomePage", [
     ("Abrir &local do arquivo", "Open file &location"),
 ])
 
-# w20: "Abrir novas abas em" (Behavior/NewTabOpensHome), Opções de Pasta > Geral and Preferências
-for _ctx in ("ExplorerFolderOptions", "PCManFM::PreferencesDialog"):
-    add(_ctx, [
-        ("Abrir novas abas em:", "Open new tabs in:"),
-        ("Início", "Home"),
-        ("Esta pasta", "This folder"),
-        ("O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.", "What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home."),
-    ])
-add("ExplorerFolderOptions", [
-    ("Abrir novas abas em", "Open new tabs in"),
+# w20: "Abrir novas abas em" (Behavior/NewTabOpensHome), Preferências
+add("PCManFM::PreferencesDialog", [
+    ("Abrir novas abas em:", "Open new tabs in:"),
+    ("Início", "Home"),
+    ("Esta pasta", "This folder"),
+    ("O que o botão +, Ctrl+T e o clique duplo na barra de abas abrem: a página Início ou a pasta da aba atual. Alt+Home sempre abre o Início.", "What the + button, Ctrl+T and a double click on the tab strip open: the Home page or the folder of the current tab. Alt+Home always opens Home."),
 ])
 
 # w22: Preferências > Tema, Início > Filtro
@@ -2223,3 +2217,15 @@ add('PCManFM::ExplorerLibrariesPage', [
 ])
 # A library on a mount that does not answer
 add('PCManFM::ExplorerBounded', [('Não foi possível acessar “%1”: o local não respondeu.', 'Could not open “%1”: the location did not respond.')])
+# Preferences > Folders (the default view) and the context-menu group that came from Folder Options
+add('PCManFM::PreferencesDialog', [
+    ('Pastas', 'Folders'),
+    ('Visualização padrão das pastas', 'Default folder view'),
+    ('Modo de exibição:', 'View mode:'),
+    ('Classificar por:', 'Sort by:'),
+    ('Ordem:', 'Order:'),
+    ('Restaurar padrão', 'Restore default'),
+    ('As pastas que você já ajustou não mudam. O que você muda dentro de uma pasta vale só para ela.', 'Folders you have already adjusted do not change. What you change inside a folder applies to that folder only.'),
+    ('A opção de lembrar a exibição de cada pasta está desligada em Opções de Pasta: todas as pastas abrem com este padrão, e o que você muda dentro de uma pasta vale até sair dela.', 'Remembering the view of each folder is turned off in Folder Options: every folder opens with this default, and what you change inside a folder lasts until you leave it.'),
+    ('Menus de contexto', 'Context menus'),
+])

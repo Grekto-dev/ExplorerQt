@@ -5,7 +5,6 @@
 // driven like a user; the network is a loopback server with SYNTHETIC icons (no Windows icon anywhere).
 #include "application.h"
 #include "exploreraddressicon.h"
-#include "explorerfolderoptions.h"
 #include "explorericontheme.h"
 #include "explorericonframe.h"
 #include "explorericons.h"
@@ -472,87 +471,63 @@ private Q_SLOTS:
     }
 
     // ---- the two settings pages ------------------------------------------------------------------------------------------------------------
-    void preferencesAndFolderOptionsShowAndDriveTheSameChoice() {
-        QTemporaryDir root; QVERIFY(root.isValid());
-        MainWindow window(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData()));
-        window.show();
-        QVERIFY(QTest::qWaitForWindowExposed(&window));
-        showExplorerFolderOptions(&window);
-        auto* options = window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
-        QVERIFY(options);
+    void preferencesShowsAndDrivesTheChoice() {
         PreferencesDialog prefs(QStringLiteral("display"));
-        auto* prefsCombo = prefs.findChild<QComboBox*>(QStringLiteral("iconTheme"));
-        auto* optionsCombo = options->findChild<QComboBox*>(QStringLiteral("iconTheme"));
-        auto* prefsRemove = prefs.findChild<QPushButton*>(QStringLiteral("iconThemeRemove"));
-        auto* optionsRemove = options->findChild<QPushButton*>(QStringLiteral("removeDownloadedIcons"));
-        auto* prefsNote = prefs.findChild<QLabel*>(QStringLiteral("iconThemeNote"));
-        QVERIFY(prefsCombo && optionsCombo && prefsRemove && optionsRemove && prefsNote);
-        for(QComboBox* c : {prefsCombo, optionsCombo}) {
-            QCOMPARE(c->count(), 2);
-            QCOMPARE(c->itemText(0), QStringLiteral("Fluent (padrão)"));
-            QCOMPARE(c->itemText(1), QStringLiteral("Windows"));
-            QCOMPARE(c->currentIndex(), 0);                                           // Fluent by default
-        }
-        QCOMPARE(prefsNote->text(), QStringLiteral("Os ícones do Windows são baixados após sua confirmação."));
-        // Folder Options is a fixed 487 px page with no room for another line: the same note is the tooltip / description there
-        QCOMPARE(optionsCombo->toolTip(), prefsNote->text());
-        QCOMPARE(optionsCombo->accessibleDescription(), prefsNote->text());
-        QVERIFY(optionsRemove->toolTip().contains(prefsNote->text()));
-        QVERIFY(!prefsRemove->isEnabled() && !optionsRemove->isEnabled());           // nothing downloaded yet
-        // picking Windows in Preferences opens the popup; Cancel puts both combos back on Fluent
-        Seen seen;
-        QTimer::singleShot(0, [&] { prefsCombo->setCurrentIndex(1); Q_EMIT prefsCombo->activated(1); });
-        QTimer poll; poll.setInterval(15);
+        prefs.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&prefs));
+        auto* combo = prefs.findChild<QComboBox*>(QStringLiteral("iconTheme"));
+        auto* remove = prefs.findChild<QPushButton*>(QStringLiteral("iconThemeRemove"));
+        auto* note = prefs.findChild<QLabel*>(QStringLiteral("iconThemeNote"));
+        QVERIFY(combo && remove && note && combo->isVisible() && remove->isVisible() && note->isVisible());
+        QCOMPARE(combo->count(), 2);
+        QCOMPARE(combo->itemText(0), QStringLiteral("Fluent (padrão)"));
+        QCOMPARE(combo->itemText(1), QStringLiteral("Windows"));
+        QCOMPARE(combo->currentIndex(), 0);                                           // Fluent by default
+        QCOMPARE(note->text(), QStringLiteral("Os ícones do Windows são baixados após sua confirmação."));
+        QVERIFY(!remove->toolTip().isEmpty());
+        QVERIFY(!remove->isEnabled());                                                // nothing downloaded yet
+        const auto answer = [](int which, int* count) {   // the popup, answered with a click
+            auto* timer = new QTimer(qApp);
+            timer->setInterval(15);
+            connect(timer, &QTimer::timeout, timer, [which, count] {
+                auto* box = qobject_cast<ExplorerMessageBox*>(QApplication::activeModalWidget());
+                if(box && box->isVisible() && box->objectName() == QLatin1String("windowsIconsDisclaimer")) { ++*count; QTest::mouseClick(box->button(which), Qt::LeftButton); }
+            });
+            timer->start();
+            return timer;
+        };
+        // picking Windows opens the popup; Cancel puts the combo back on Fluent
         int popups = 0;
-        connect(&poll, &QTimer::timeout, &poll, [&] {
-            auto* box = qobject_cast<ExplorerMessageBox*>(QApplication::activeModalWidget());
-            if(box && box->isVisible() && box->objectName() == QLatin1String("windowsIconsDisclaimer")) { ++popups; QTest::mouseClick(box->button(ExplorerIconTheme::kBoxCancel), Qt::LeftButton); }
-        });
-        poll.start();
+        QTimer* cancel = answer(ExplorerIconTheme::kBoxCancel, &popups);
+        QTimer::singleShot(0, [&] { combo->setCurrentIndex(1); Q_EMIT combo->activated(1); });
         QTRY_COMPARE_WITH_TIMEOUT(popups, 1, 5000);
-        QTRY_COMPARE(prefsCombo->currentIndex(), 0);
-        QCOMPARE(optionsCombo->currentIndex(), 0);
+        QTRY_COMPARE(combo->currentIndex(), 0);
         QVERIFY(!ExplorerIcons::windowsSetActive());
-        poll.stop();
-        // the same through Folder Options, this time accepting: both pages follow, the remove buttons light up
-        QTimer::singleShot(0, [&] { optionsCombo->setCurrentIndex(1); Q_EMIT optionsCombo->activated(1); });
-        QTimer accept; accept.setInterval(15);
-        connect(&accept, &QTimer::timeout, &accept, [&] {
-            auto* box = qobject_cast<ExplorerMessageBox*>(QApplication::activeModalWidget());
-            if(box && box->isVisible() && box->objectName() == QLatin1String("windowsIconsDisclaimer")) QTest::mouseClick(box->button(ExplorerIconTheme::kBoxDownload), Qt::LeftButton);
-        });
-        accept.start();
+        delete cancel;
+        // accepting downloads and applies; the remove button lights up
+        int accepted = 0;
+        QTimer* download = answer(ExplorerIconTheme::kBoxDownload, &accepted);
+        QTimer::singleShot(0, [&] { combo->setCurrentIndex(1); Q_EMIT combo->activated(1); });
         QTRY_VERIFY_WITH_TIMEOUT(ExplorerIcons::windowsSetActive(), 15000);
-        accept.stop();
-        QCOMPARE(prefsCombo->currentIndex(), 1);
-        QCOMPARE(optionsCombo->currentIndex(), 1);
-        QVERIFY(prefsRemove->isEnabled() && optionsRemove->isEnabled());
-        // Remover (Preferences): back to Fluent, cache gone, both pages follow
-        QTest::mouseClick(prefsRemove, Qt::LeftButton);
+        delete download;
+        QCOMPARE(combo->currentIndex(), 1);
+        QVERIFY(remove->isEnabled());
+        // Remover: back to Fluent, cache gone
+        QTest::mouseClick(remove, Qt::LeftButton);
         QVERIFY(!ExplorerIcons::windowsSetActive());
-        QCOMPARE(prefsCombo->currentIndex(), 0);
-        QCOMPARE(optionsCombo->currentIndex(), 0);
-        QVERIFY(!prefsRemove->isEnabled() && !optionsRemove->isEnabled());
+        QCOMPARE(combo->currentIndex(), 0);
+        QVERIFY(!remove->isEnabled());
         QVERIFY(!QFileInfo::exists(WindowsIcons::cacheRoot()));
-        // choosing Fluent again is immediate and never asks
-        QTest::mouseClick(optionsRemove, Qt::LeftButton);                                // disabled: nothing happens
-        QVERIFY(!ExplorerIcons::windowsSetActive());
-        delete options;
     }
-    // The dialog is pinned light (a Windows property sheet), so the combo must not take the dark scheme's field colours: dark text on a dark field was ~2:1.
-    void folderOptionsIconThemeComboIsLegibleInBothSchemes_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
-    void folderOptionsIconThemeComboIsLegibleInBothSchemes() {
+    void theIconThemeComboIsLegibleInBothSchemes_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void theIconThemeComboIsLegibleInBothSchemes() {
         QFETCH(bool, dark);
         QApplication::setPalette(palette(dark));
-        QTemporaryDir root; QVERIFY(root.isValid());
-        MainWindow window(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData()));
-        window.show();
-        QVERIFY(QTest::qWaitForWindowExposed(&window));
-        showExplorerFolderOptions(&window);
-        auto* options = window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
-        QVERIFY(options);
+        PreferencesDialog prefs(QStringLiteral("display"));
+        prefs.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&prefs));
         QTest::qWait(150);
-        auto* combo = options->findChild<QComboBox*>(QStringLiteral("iconTheme"));
+        auto* combo = prefs.findChild<QComboBox*>(QStringLiteral("iconTheme"));
         QVERIFY(combo);
         const QImage shot = combo->grab().toImage();
         QHash<QRgb, int> histogram;
@@ -562,38 +537,26 @@ private Q_SLOTS:
         double worst = 0;
         for(int y = 3; y < shot.height() - 3; ++y) for(int x = 3; x < shot.width() - 24; ++x) worst = qMax(worst, contrast(QColor(shot.pixel(x, y)), QColor(background)));
         QVERIFY2(worst >= 4.5, qPrintable(QStringLiteral("combo text contrast %1:1").arg(worst)));
-        delete options;
     }
-    void folderOptionsKeepsTheMeasuredPageSizeAndEveryControlWhole() {
+
+    // Tools > Open in Terminal has the app's drawing, not the system theme's, in a window opened before the switch and in one opened after it.
+    void theTerminalActionOfTheMenuHasTheDrawingOfTheApp() {
         QTemporaryDir root; QVERIFY(root.isValid());
-        MainWindow window(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData()));
-        window.show();
-        QVERIFY(QTest::qWaitForWindowExposed(&window));
-        showExplorerFolderOptions(&window);
-        auto* options = window.findChild<QDialog*>(QStringLiteral("explorerFolderOptions"));
-        QVERIFY(options);
-        QTest::qWait(100);
-        auto* optionTabs = options->findChild<QTabWidget*>();
-        QVERIFY(optionTabs);
-        for(int pageIndex : {0, 1}) {   // Geral and, since 0.2.4, Modo de Exibição (it holds the icon theme and classic menu rows)
-        optionTabs->setCurrentIndex(pageIndex);
-        QTest::qWait(50);
-        for(auto* w : options->findChildren<QWidget*>()) {
-            if(!w->isVisibleTo(options) || w->objectName().startsWith(QLatin1String("qt_"))) continue;
-            if(auto* label = qobject_cast<QLabel*>(w)) {
-                if(label->text().isEmpty() || label->pixmap().isNull() == false) continue;
-                QVERIFY2(label->height() >= label->fontMetrics().height() - 1, qPrintable(label->text()));
-            }
-            if(auto* button = qobject_cast<QPushButton*>(w)) QVERIFY2(button->width() >= button->fontMetrics().horizontalAdvance(button->text()), qPrintable(button->text() + QStringLiteral(" is cut")));
+        const auto here = Fm::FilePath::fromLocalPath(root.path().toUtf8().constData());
+        const auto image = [](const QIcon& icon) { return icon.pixmap(QSize(16, 16), 1.0).toImage().convertToFormat(QImage::Format_ARGB32); };
+        MainWindow before(here);
+        before.show();
+        QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
+        QVERIFY(ExplorerIcons::windowsSetActive());
+        QCoreApplication::processEvents();
+        MainWindow after(here);
+        const QImage want = image(ExplorerIcons::icon(QStringLiteral("terminal")));
+        QVERIFY(!want.isNull());
+        for(MainWindow* w : {&before, &after}) {
+            auto* action = w->findChild<QAction*>(QStringLiteral("actionOpenTerminal"));
+            QVERIFY(action);
+            QVERIFY2(image(action->icon()) == want, w == &before ? "window opened before the switch" : "window opened after the switch");
         }
-        }
-        for(const char* name : {"iconTheme", "removeDownloadedIcons", "classicContextMenu", "customizeContextMenu", "restoreViewDefaults"}) {
-            auto* c = options->findChild<QWidget*>(QString::fromLatin1(name));
-            QVERIFY2(c && c->isVisibleTo(options), name);
-            QVERIFY2(options->rect().contains(c->mapTo(options, QPoint(0, 0))) && options->rect().contains(c->mapTo(options, c->rect().bottomRight())), name);
-            QVERIFY2(c->height() >= c->fontMetrics().height(), name);
-        }
-        delete options;
     }
 
     // ---- legibility, text fit, DPR ---------------------------------------------------------------------------------------------------------
