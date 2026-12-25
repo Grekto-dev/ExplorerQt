@@ -1295,7 +1295,8 @@ private Q_SLOTS:
             NativeSizeSpy spy;
             QStringList problems;
             rightClickMany(w, items, [&](QMenu* m) {
-                QVERIFY2(second.contains(m->pos()), "the menu did not open on the second screen");
+                QVERIFY2(second.contains(m->pos()), qPrintable(QStringLiteral("the menu did not open on the second screen: %1,%2 %3x%4, cursor %5,%6")
+                             .arg(m->x()).arg(m->y()).arg(m->width()).arg(m->height()).arg(QCursor::pos().x()).arg(QCursor::pos().y())));
                 if(const QString p = whole(m); !p.isEmpty()) problems << QStringLiteral("root ") + p;
                 bool any = false;
                 for(QAction* a : m->actions()) any = any || (a->isVisible() && a->isEnabled() && a->menu());
