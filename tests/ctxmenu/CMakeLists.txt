@@ -39,3 +39,13 @@ target_link_libraries(tst_sendzip PRIVATE pcmanfm-core Qt6::Test)
 add_test(NAME sendto-zip COMMAND tst_sendzip)
 set_tests_properties(sendto-zip PROPERTIES TIMEOUT 180 SKIP_RETURN_CODE 77
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+
+# Which rows a right click shows, by place and by kind of item (real windows, real right clicks).
+if(EXPLORER_TEST_HOOKS)
+    add_executable(tst_menumatrix tst_menumatrix.cpp)
+    target_include_directories(tst_menumatrix PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+    target_link_libraries(tst_menumatrix PRIVATE pcmanfm-core Qt6::Test)
+    add_test(NAME explorer-ctxmenu-matrix COMMAND tst_menumatrix)
+    set_tests_properties(explorer-ctxmenu-matrix PROPERTIES TIMEOUT 300
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_SCALE_FACTOR=1;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+endif()
