@@ -20,6 +20,7 @@
 
 #include "explorerpopupmotion.h"
 #include "application.h"
+#include "explorerdragrelease.h"
 #include "explorerbounded.h"
 #include "explorerlibraries.h"
 #include "explorerappicon.h"
@@ -197,6 +198,7 @@ Application::Application(int& argc, char** argv):
     // ExplorerMessageBoxFilter::kEnabledByDefault / setEnabled() / EXPLORER_MSGBOX_SKIN=0|1.
     ExplorerMessageBoxFilter::install(this);
     installEventFilter(new MenuMnemonicFilter(this));   // V4: access-key underlines of menus only after a key press
+    ExplorerDnd::installReleaseGuard(this);   // a release right after entering another program still drops (explorerdragrelease.h)
     ExplorerTransient::install(this);   // L7: libfm's drop menu, tooltips of the command bar, suggestion popup of the address bar
     ExplorerDialogSkin::install(this);   // generic QDialogs (About, Preferences, Open/Save, colour, font ...): same frame + controls; EXPLORER_DIALOG_SKIN=0 off
     ExplorerMessageBoxFilter::setYesNoEscapeIsNo(true);   // existing Yes / No questions (libfm's delete / trash prompts too): Esc = No, never a destructive answer
