@@ -6,6 +6,37 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-25
+
+Minor release: Ctrl + mouse wheel changes the size of the icons, as on Windows 11. It also fixes a selection that could change by itself with single-click opening. The [release notes](docs/RELEASE_NOTES_0.6.0.md) say what to expect after updating and what is known not to work.
+
+### Added
+- **Ctrl + mouse wheel changes the size of the icons, as on Windows 11**: from 256 down to 16 px in the same steps, then List and Details. It works in
+  folders, search results, the Recycle Bin, This PC and the Open / Save dialog, with the pointer anywhere over the list. The selection and the focus
+  stay as they are. Measurements and differences: [ctrl-wheel-zoom.md](docs/fidelity/ctrl-wheel-zoom.md).
+- Each folder remembers its exact size, and **Apply to Folders** takes the size along. The Open / Save dialog keeps its own sizes, apart from the main
+  window.
+
+### Changed
+- The Large icons button of the status bar shows icons of 96 px, as on Windows, and is pressed only at that size. It used to show 48 px.
+- In Small icons, rows grow with the icon when it is bigger than 16 px, also when that size comes from Preferences.
+
+### Fixed
+- **With "Single-click to open an item" on, turning the wheel could change what was selected, and Delete then took the wrong files.** The file that
+  stopped under a pointer you had not moved was selected: in place of your selection, or added to it while Ctrl was held. This happens in 0.5.0, and
+  probably in earlier versions, which have the same code. The pointer now has to move before resting it selects anything, also in the Open / Save
+  dialog. The default, double-click to open, was not affected.
+- Folders with many pictures in List and Small icons: each thumbnail that arrived laid out the whole list again, and the pictures of the entire folder
+  were loaded. Now only the ones on the screen are.
+- This PC: with Tiles or Content shown, the View menu also marked a second view.
+- The Open / Save dialog that other programs get did not remember its size, position and columns when the profile folder was writable by your own
+  private group (mode 775, which Linux Mint and Ubuntu create by default).
+- **Tests and origin statistics:** CTEST_DEBUG CTest entries (CTEST_RELEASE in a Release configuration); 68.3 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.6.0.md](docs/RELEASE_NOTES_0.6.0.md#known-limitations).
+
 ## [0.5.0] - 2026-12-25
 
 Minor release: context menus that follow Windows 11 by place and by kind of item, a default view for the folders you have not adjusted, and Folder Options with the layout of the Windows 11 window. The [release notes](docs/RELEASE_NOTES_0.5.0.md) say what to expect after updating and what is known not to work.

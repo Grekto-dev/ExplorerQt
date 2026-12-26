@@ -6,7 +6,7 @@
 
 > **Independent project.** ExplorerQt is not affiliated with, sponsored by or endorsed by Microsoft. "Windows" and "Explorer" are trademarks of Microsoft Corporation, used here only to say which look the program imitates. No asset taken from Windows is distributed with it (see [Windows icons](#windows-icons)); the bundled Fluent icons and Selawik font are Microsoft's open-source releases under the MIT and SIL OFL licenses.
 
-**Status:** version **0.5.0**, the seventeenth tagged release (0.4.1, 0.4.0, 0.3.6, 0.3.5, 0.3.4, 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it). It works on X11 desktops, but it is a young project with rough edges: read [Known limitations](#known-limitations) before relying on it. Project page: <https://github.com/Grekto-dev/ExplorerQt>
+**Status:** version **0.6.0**, the eighteenth tagged release (0.5.0, 0.4.1, 0.4.0, 0.3.6, 0.3.5, 0.3.4, 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it). It works on X11 desktops, but it is a young project with rough edges: read [Known limitations](#known-limitations) before relying on it. Project page: <https://github.com/Grekto-dev/ExplorerQt>
 
 ![ExplorerQt, light theme](docs/images/explorerqt-light.png)
 
@@ -19,6 +19,7 @@
 - Tabs, an address bar with breadcrumbs, a navigation sidebar, a command bar and context menus laid out like the Windows 11 Explorer. The command bar follows the folder and the selection (for example *Empty Recycle Bin* and *Restore* in the Recycle Bin, *Eject* on removable drives, *Rotate* and *Set as desktop background* on pictures).
 - Light and dark themes that follow the desktop setting live, or can be pinned in Preferences.
 - Details, list, tiles and icon views with persistent column widths, inline rename, a details pane and a status bar.
+- Ctrl + mouse wheel changes the size of the icons, in the steps of Windows 11, and each folder remembers its own ([how it works](docs/fidelity/ctrl-wheel-zoom.md)).
 - Home page (Quick access, Recent, Favorites, Shared) and a This PC page with drives.
 - Folders update by themselves when another program creates, renames or deletes files (inotify through GIO; no polling on local folders).
 - Files get the icon, and the Type column the name, of the application that opens them by default, as the Windows File Explorer does; thumbnails are kept.
@@ -37,7 +38,7 @@ Binary builds are published on the [Releases](https://github.com/Grekto-dev/Expl
 **`.deb` package** (Ubuntu 24.04 / Linux Mint 22, amd64):
 
 ```bash
-sudo apt install ./explorerqt_0.5.0_amd64.deb
+sudo apt install ./explorerqt_0.6.0_amd64.deb
 explorerqt
 ```
 
@@ -86,7 +87,7 @@ English is the default language: the app opens in English whatever the system lo
 
 ## Known limitations
 
-The full list, with the reasons, is in the [0.5.0 release notes](docs/RELEASE_NOTES_0.5.0.md#known-limitations). The ones that matter most:
+The full list, with the reasons, is in the [0.6.0 release notes](docs/RELEASE_NOTES_0.6.0.md#known-limitations). The ones that matter most:
 
 - X11 only; Wayland is untested.
 - Dropping files onto other programs was tested with Google Chrome 159 (Flatpak) and a test target in a nested X server, not with a real mouse in a real desktop session nor with other programs; a drag let go over another program that does not accept it is cancelled after up to 0.5 s (2 s if the program does not answer).
@@ -95,6 +96,7 @@ The full list, with the reasons, is in the [0.5.0 release notes](docs/RELEASE_NO
 - "Show in folder" from other programs opens ExplorerQt only after it was made the default file manager, and only when the request reaches it: through the program that owns `org.freedesktop.FileManager1` forwarding it to the default (the Cinnamon desktop does), or by ExplorerQt owning that name while it runs (when the current owner allows it). See [show-items.md](docs/fidelity/show-items.md).
 - The look was measured against one Windows 11 reference machine (100 % scale); other desktops' themes and fonts can differ.
 - The context menus have the rows of Windows 11 for each place and kind of item, but leave out or adapt the ones that have no working equivalent on Linux (Microsoft Defender, Copilot, Print...). A share of a remote server, the computers of the Network view and the submenus outside a common folder were not measured on Windows. The lists are in [context-menu-matrix.md](docs/fidelity/context-menu-matrix.md).
+- Ctrl + mouse wheel was not tried with a real touchpad or high resolution wheel, only with simulated events.
 - Mounting a disk image from its menu needs `gnome-disk-image-mounter`.
 - A pinned folder on a mount that does not answer keeps the Open / Save dialog from opening and the application from starting.
 - Opening a folder of 50,000 files in Details view costs about 2.9 s of CPU on one core (Release build, files on tmpfs; the measurements are in the [0.2.0 release notes](docs/RELEASE_NOTES_0.2.0.md)).
@@ -107,7 +109,7 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 - **86.3 %** of the current application code (75,220 of 87,204 lines) was written after the fork, and 13.7 % of today's lines still come from PCManFM-Qt;
 - **68.3 %** of the original PCManFM-Qt 2.4.1 lines (11,984 of 17,542) are still present. The other 31.7 % are gone: 25.2 % (4,422 lines) were in 10 upstream files that were removed whole (PCManFM-Qt's desktop-manager mode, which ExplorerQt never compiled, and its old About page) and 6.5 % (1,145 lines) were removed or rewritten inside files that remain. Earlier versions of this file said 94.6 %, a measurement taken before that dead code and the desktop mode were removed; [docs/ORIGIN.md](docs/ORIGIN.md) explains the drop file by file. ExplorerQt remains a derivative of PCManFM-Qt and the attribution above is unchanged;
-- 215 test files with 111,645 lines, 424 CTest entries (352 in a Release configuration, which does not compile the test hooks; upstream had no automated tests at the fork point).
+- 215 test files with 111,645 lines, CTEST_DEBUG CTest entries (CTEST_RELEASE in a Release configuration, which does not compile the test hooks; upstream had no automated tests at the fork point).
 
 ## License
 
@@ -116,4 +118,4 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 ## More documentation
 
-[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.5.0](docs/RELEASE_NOTES_0.5.0.md) ([0.4.1](docs/RELEASE_NOTES_0.4.1.md), [0.4.0](docs/RELEASE_NOTES_0.4.0.md), [0.3.6](docs/RELEASE_NOTES_0.3.6.md), [0.3.5](docs/RELEASE_NOTES_0.3.5.md), [0.3.4](docs/RELEASE_NOTES_0.3.4.md), [0.3.3](docs/RELEASE_NOTES_0.3.3.md), [0.3.2](docs/RELEASE_NOTES_0.3.2.md), [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.5](docs/RELEASE_NOTES_0.2.5.md), [0.2.4](docs/RELEASE_NOTES_0.2.4.md), [0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
+[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.6.0](docs/RELEASE_NOTES_0.6.0.md) ([0.5.0](docs/RELEASE_NOTES_0.5.0.md), [0.4.1](docs/RELEASE_NOTES_0.4.1.md), [0.4.0](docs/RELEASE_NOTES_0.4.0.md), [0.3.6](docs/RELEASE_NOTES_0.3.6.md), [0.3.5](docs/RELEASE_NOTES_0.3.5.md), [0.3.4](docs/RELEASE_NOTES_0.3.4.md), [0.3.3](docs/RELEASE_NOTES_0.3.3.md), [0.3.2](docs/RELEASE_NOTES_0.3.2.md), [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.5](docs/RELEASE_NOTES_0.2.5.md), [0.2.4](docs/RELEASE_NOTES_0.2.4.md), [0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
