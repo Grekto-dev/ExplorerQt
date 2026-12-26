@@ -9,6 +9,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QTranslator>
 #include <QtTest>
 
 using namespace Qt::StringLiterals;
@@ -16,6 +17,8 @@ using namespace PCManFM::ExplorerCommandBarModel;
 
 namespace {
 
+// The windows of the first two measurements were sized with their invisible borders, 7 px on each side; the widths of commandbar-wide.json are the visible ones.
+constexpr int kInvisibleBorders = 14;
 constexpr auto kFixtureSha256 = "72f77dde5ca41e688b07adbe8be6d44a87252f26b26f26794d7c801f6568de5b";
 
 QString fixturePath() { return QStringLiteral(COMMANDBAR_FIXTURE_DIR) + u"/commandbar-by-folder.json"_s; }
@@ -49,10 +52,10 @@ bool contextFor(const QString& nature, const QString& sel, Context* c) {
     else if(sel == u"todos"_s) c->selected = 4;
     else if(sel == u"varias-unidades"_s) c->selected = 2;
     if(sel == u"pasta"_s) c->hasFolder = true;
-    if(sel == u"imagem"_s) c->allImages = true;
-    if(sel == u"zip"_s) c->singleArchive = true;
-    if(c->place == Place::Folder && nature == u"capturas"_s && sel == u"varios"_s) c->allImages = true;   // the two files of Capturas de Tela are images
-    if(c->place == Place::Gallery) c->allImages = true;                                                   // the Gallery holds pictures only
+    if(sel == u"imagem"_s) c->allImages = c->rotatable = true;
+    if(sel == u"zip"_s) c->allArchives = true;
+    if(c->place == Place::Folder && nature == u"capturas"_s && sel == u"varios"_s) c->allImages = c->rotatable = true;   // the two files of Capturas de Tela are images
+    if(c->place == Place::Gallery) c->allImages = c->rotatable = true;                                                   // the Gallery holds pictures only
     if(c->place == Place::DriveRoot) { c->hasFolder = true; c->canRename = false; }                       // C:\ holds the protected system folders (INFERRED, see the doc)
     if(c->place == Place::Computer && sel == u"unidade-CD"_s) c->canRename = false;                       // an optical drive has no label to set
     return true;
@@ -68,6 +71,8 @@ QList<Cell> allCells() {
     }
     return cells;
 }
+
+bool textIn(const QJsonArray& buttons, const QString& text) { for(const QJsonValue& v : buttons) if(v.toObject()[u"texto"_s].toString() == text) return true; return false; }
 
 QStringList describe(const QList<Button>& bar) {
     QStringList out;
@@ -116,6 +121,47 @@ bool ejectContext(const QString& key, Context* c) {
     return true;
 }
 
+// ---- p21: a window of 1900 px and more ----
+constexpr auto kWideSha256 = "5125ba891663d7a5627495200510109ca9bc9762697a1490edc556b20af513b9";
+QString widePath() { return QStringLiteral(COMMANDBAR_FIXTURE_DIR) + u"/commandbar-wide.json"_s; }
+QJsonObject loadWide() {
+    QFile f(widePath());
+    if(!f.open(QIODevice::ReadOnly)) return {};
+    return QJsonDocument::fromJson(f.readAll()).object();
+}
+// "jpg", "zip+txt", "3 jpg", "Imagens / mp3", "unidade C:"... -> the model's input: what the app reads from the selection (MainWindow::explorerCommandContext).
+bool wideContext(const QString& name, Context* c) {
+    *c = Context();
+    if(name == u"Este Computador / nada"_s) { c->place = Place::Computer; return true; }
+    if(name.startsWith(u"unidade"_s)) {
+        c->place = Place::Computer;
+        c->selected = c->drivesSelected = 1;
+        c->ejectable = name.contains(u"CD"_s);
+        c->canRename = !c->ejectable;
+        return true;
+    }
+    if(name.startsWith(u"Lixeira"_s)) { c->place = Place::Trash; c->selected = name.endsWith(u"item"_s) ? 1 : 0; return true; }
+    if(name.startsWith(u"Inicio"_s)) { c->place = Place::Home; c->selected = name.endsWith(u"nada"_s) ? 0 : 1; return true; }
+    if(name.startsWith(u"Galeria"_s)) { c->place = Place::Gallery; return true; }
+    if(name.startsWith(u"Rede"_s)) { c->place = Place::Network; return true; }
+    QString items = name.section(u" / "_s, -1);
+    if(items == u"nada"_s) return true;
+    int count = 1;
+    if(items.size() > 2 && items[0].isDigit() && items[1] == u' ') { count = items[0].digitValue(); items = items.mid(2); }
+    QStringList types = items.split(u'+');
+    c->selected = qMax(count, int(types.size()));
+    const auto all = [&](const QStringList& set) { return std::all_of(types.begin(), types.end(), [&](const QString& t) { return set.contains(t); }); };
+    const QStringList turned = {u"jpg"_s, u"png"_s, u"bmp"_s, u"tif"_s, u"heic"_s};
+    c->hasFolder = types.contains(u"pasta"_s) || types.contains(u"pastas"_s);
+    c->allImages = all(turned + QStringList{u"gif"_s, u"webp"_s});
+    c->rotatable = c->allImages && std::any_of(types.begin(), types.end(), [&](const QString& t) { return turned.contains(t); });
+    c->allArchives = all({u"zip"_s, u"7z"_s, u"rar"_s, u"tar.gz"_s});
+    c->diskImage = c->selected == 1 && all({u"iso"_s, u"vhdx"_s});
+    static const QStringList plain = {u"svg"_s, u"ico"_s, u"exe"_s, u"msi"_s, u"bat"_s, u"ps1"_s, u"url"_s, u"ttf"_s, u"txt"_s, u"pdf"_s, u"docx"_s, u"xlsx"_s, u"mp3"_s, u"mp4"_s, u"wav"_s,
+                                      u"avi"_s, u"lnk"_s, u"pasta"_s, u"pastas"_s};
+    return c->allImages || c->allArchives || c->diskImage || std::any_of(types.begin(), types.end(), [](const QString& t) { return plain.contains(t); });
+}
+
 QStringList textsOf(const QList<Button>& bar) { QStringList t; for(const Button& b : bar) t << b.text; return t; }
 
 }  // namespace
@@ -144,24 +190,90 @@ private Q_SLOTS:
         QVERIFY2(contextFor(nature, sel, &ctx), qPrintable(nature));
         const Layout lay = layout(ctx);   // unlimited width = the VM window (1440 px)
 
-        // The VM keeps "Girar para a direita" on the bar in 1 of ~9 measurements of an image (INDEX.md): the matrix has it once (comum/imagem), the other
-        // eight put it in "···". The model puts it in the menu; it is compared there, not in the bar.
+        // "Girar para a direita" is on the bar of the VM in comum/imagem, right after "Girar para a esquerda" (149 px). The other image cells were read before
+        // the VM had put it there (rotateRightWasReadOnTheBarOnce): the button is expected in all of them, in that place.
         QStringList expected;
-        bool expectRotateRightInMenu = false;
-        for(const QJsonValue& v : buttons) {
-            const QJsonObject o = v.toObject();
-            if(o[u"texto"_s].toString() == u"Girar para a direita"_s) { expectRotateRightInMenu = true; continue; }
+        QList<int> widths;
+        for(int i = 0; i < buttons.size(); ++i) {
+            const QJsonObject o = buttons[i].toObject();
+            widths << o[u"largura"_s].toInt();
             expected << o[u"texto"_s].toString() + (o[u"menu"_s].toBool() ? u"▾"_s : QString()) + (o[u"habilitado"_s].toBool() ? QString() : u"(desab.)"_s)
                         + (o[u"separador_depois"_s].toBool() ? u"┃"_s : QString());
+            if(o[u"texto"_s].toString() == u"Girar para a esquerda"_s && !textIn(buttons, u"Girar para a direita"_s)) { expected << u"Girar para a direita"_s; widths << 149; }
         }
         QCOMPARE(describe(lay.bar), expected);
-        for(int i = 0, k = 0; i < buttons.size(); ++i) {   // widths: the bar of the app is laid out from them
-            if(buttons[i].toObject()[u"texto"_s].toString() == u"Girar para a direita"_s) continue;
-            QCOMPARE(lay.bar[k++].width, buttons[i].toObject()[u"largura"_s].toInt());
-        }
-        QCOMPARE(has(lay.overflow, Id::RotateRight), ctx.allImages && ctx.place != Place::Home);
-        if(expectRotateRightInMenu) QVERIFY(has(lay.overflow, Id::RotateRight));
+        QList<int> got;
+        for(const Button& b : lay.bar) got << b.width;
+        QCOMPARE(got, widths);
+        QVERIFY(lay.overflow.isEmpty());   // no width given: nothing is left out
         QVERIFY(lay.measured);
+    }
+    void rotateRightWasReadOnTheBarOnce() {
+        QStringList with, without;
+        for(const Cell& c : allCells()) {
+            if(!textIn(c.buttons, u"Girar para a esquerda"_s)) continue;
+            (textIn(c.buttons, u"Girar para a direita"_s) ? with : without) << c.nature + u'/' + c.sel;
+        }
+        QCOMPARE(with, QStringList{u"comum/imagem"_s});
+        QCOMPARE(without.size(), 8);
+    }
+
+    // ---- p21: the bar in a WIDE window, by type (tests/commandbar/commandbar-wide.json, 68 cases, and the width at which each button leaves) ----
+    void wideFixtureIsTheMeasuredOne() {
+        QFile f(widePath());
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QCOMPARE(QString::fromLatin1(QCryptographicHash::hash(f.readAll(), QCryptographicHash::Sha256).toHex()), QString::fromLatin1(kWideSha256));
+        QCOMPARE(loadWide()[u"casos"_s].toArray().size(), 68);
+    }
+    void everyWideCaseMatches_data() {
+        QTest::addColumn<QJsonObject>("cell");
+        const QJsonArray cells = loadWide()[u"casos"_s].toArray();
+        for(const QJsonValue& v : cells) QTest::newRow(qPrintable(v.toObject()[u"caso"_s].toString())) << v.toObject();
+    }
+    void everyWideCaseMatches() {
+        QFETCH(QJsonObject, cell);
+        Context c;
+        QVERIFY2(wideContext(cell[u"caso"_s].toString(), &c), "unknown case");
+        c.width = 1900;
+        const Layout lay = layout(c);
+        QStringList want, got;
+        const QJsonArray buttons = cell[u"barra"_s].toArray();
+        for(const QJsonValue& v : buttons) {
+            const QJsonObject o = v.toObject();
+            const QString name = o[u"nome"_s].toString();
+            if(name == u"Gravar"_s) continue;   // burning a disc: the app has no such command (declared in the doc)
+            want << u"%1 %2%3"_s.arg(name).arg(o[u"largura"_s].toInt()).arg(o[u"ligado"_s].toBool() ? QString() : u" off"_s);
+        }
+        for(const Button& b : lay.bar) {
+            if(b.id < Id::Sort || b.id == Id::More || b.id == Id::Details) continue;
+            const int width = b.id == Id::Eject ? kEjectMeasuredWidth : b.width;
+            got << u"%1 %2%3"_s.arg(b.text).arg(width).arg(b.enabled ? QString() : u" off"_s);
+        }
+        QCOMPARE(got, want);
+        QVERIFY(lay.overflow.isEmpty());
+        QStringList on, wantOn;
+        for(const Button& b : lay.bar) if(b.id < Id::Sort && b.enabled) on << b.text;
+        const QJsonArray fixed = cell[u"fixos_ligados"_s].toArray();
+        for(const QJsonValue& v : fixed) wantOn << v.toString();
+        if(cell[u"caso"_s].toString() == u"Inicio / pasta fixada"_s) { QCOMPARE(wantOn, QStringList{u"Copiar"_s}); wantOn.clear(); }   // not copied from here (declared in the doc)
+        QCOMPARE(on, wantOn);
+    }
+    void everyButtonLeavesAtItsMeasuredWidth_data() {
+        QTest::addColumn<QString>("what"); QTest::addColumn<QString>("button"); QTest::addColumn<int>("width");
+        const QJsonObject all = loadWide()[u"largura_minima_para_aparecer"_s].toObject();
+        for(auto s = all.begin(); s != all.end(); ++s) {
+            const QJsonObject one = s.value().toObject();
+            for(auto b = one.begin(); b != one.end(); ++b)
+                if(b.key() != u"Gravar"_s) QTest::newRow(qPrintable(s.key() + u" / "_s + b.key())) << s.key() << b.key() << b.value().toInt();
+        }
+    }
+    void everyButtonLeavesAtItsMeasuredWidth() {
+        QFETCH(QString, what); QFETCH(QString, button); QFETCH(int, width);
+        Context c;
+        QVERIFY2(wideContext(what == u"lixeira com item selecionado"_s ? u"Lixeira / item"_s : what, &c), qPrintable(what));
+        int first = 0;
+        for(int w = 2000; w > 300; --w) { c.width = w; if(!textsOf(layout(c).bar).contains(button)) { first = w + 1; break; } }
+        QVERIFY2(qAbs(first - width) <= 3, qPrintable(u"on the bar from %1 px, measured %2"_s.arg(first).arg(width)));
     }
 
     // ---- the three rules the user named, one by one ----
@@ -218,11 +330,11 @@ private Q_SLOTS:
 
     // ---- narrow window: the measured order of retreat (nwm-*-900/640/480 of the VM, an image selected in a plain folder) ----
     void narrowWindowRetreatsInTheMeasuredOrder() {
-        Context c; c.selected = 1; c.allImages = true;
-        const auto bar = [&](int width) { c.width = width; return layout(c); };
+        Context c; c.selected = 1; c.allImages = c.rotatable = true;
+        const auto bar = [&](int window) { c.width = window - kInvisibleBorders; return layout(c); };
 
         Layout l = bar(1440);
-        QVERIFY(has(l.bar, Id::SetAsBackground) && has(l.bar, Id::RotateLeft) && !has(l.bar, Id::RotateRight));
+        QVERIFY(has(l.bar, Id::SetAsBackground) && has(l.bar, Id::RotateLeft) && has(l.bar, Id::RotateRight));
         QVERIFY(!l.sortAsSubmenu);
 
         l = bar(900);   // Definir / Girar leave first; the menu lists Definir, Girar esq., Girar dir. in that order
@@ -247,7 +359,7 @@ private Q_SLOTS:
                                    QString::number(int(Id::Rename)), QString::number(int(Id::More)), QString::number(int(Id::Details))}));
     }
     void detailsAndMoreNeverLeave() {
-        Context c; c.selected = 1; c.allImages = true;
+        Context c; c.selected = 1; c.allImages = c.rotatable = true;
         for(int w : {1440, 900, 760, 640, 480, 300}) {
             c.width = w;
             const Layout l = layout(c);
@@ -256,7 +368,93 @@ private Q_SLOTS:
             QVERIFY(find(l.bar, Id::New));
         }
     }
-    void anUnlimitedWidthNeverOverflowsExceptRotateRight() {
+    // Whatever is selected and however wide the bar: what is in "···" is there because the next button in line does not fit, and a wider bar never shows less.
+    void nothingIsInTheMoreMenuWhileThereIsRoomForIt_data() {
+        QTest::addColumn<QString>("what");
+        QTest::addColumn<bool>("appMetrics");
+        for(const char* what : {"image", "gif", "zip", "iso", "bin", "bin-selection", "usb", "file", "home", "gallery-image"})
+            for(const bool app : {false, true}) QTest::addRow("%s-%s", what, app ? "app" : "vm") << QString::fromLatin1(what) << app;
+    }
+    void nothingIsInTheMoreMenuWhileThereIsRoomForIt() {
+        QFETCH(QString, what);
+        QFETCH(bool, appMetrics);
+        Context c;
+        c.selected = 1;
+        if(what == u"image"_s) c.allImages = c.rotatable = true;
+        else if(what == u"gif"_s) c.allImages = true;
+        else if(what == u"zip"_s) c.allArchives = true;
+        else if(what == u"iso"_s) c.diskImage = true;
+        else if(what == u"bin"_s) { c.place = Place::Trash; c.selected = 0; }
+        else if(what == u"bin-selection"_s) c.place = Place::Trash;
+        else if(what == u"usb"_s) { c.place = Place::Computer; c.drivesSelected = 1; c.ejectable = true; }
+        else if(what == u"home"_s) c.place = Place::Home;
+        else if(what == u"gallery-image"_s) { c.place = Place::Gallery; c.allImages = c.rotatable = true; }
+        if(appMetrics) c.metrics = {8, 12, 0, 0, 5, 5, 0};
+        const QList<Button> whole = layout(c).bar;
+        const auto ids = [](const QList<Button>& l) { QList<int> out; for(const Button& b : l) out << int(b.id); return out; };
+        // who leaves, in order: the group of the selection from the right, View, Sort, Delete, Share
+        QList<int> line;
+        for(int i = int(whole.size()) - 1; i >= 0; --i) if(isContextual(whole[i].id)) line << int(whole[i].id);
+        line << int(Id::View) << int(Id::Sort) << int(Id::Delete) << int(Id::Share);
+        int before = -1;
+        for(int width = 300; width <= 2000; ++width) {
+            c.width = width;
+            const Layout l = layout(c);
+            const QByteArray at = QByteArray::number(width);
+            const int out = int(l.overflow.size());
+            QVERIFY2(before < 0 || out <= before, at.constData());
+            before = out;
+            QList<int> gone = ids(l.overflow), expected = line.mid(0, out);
+            std::sort(gone.begin(), gone.end()); std::sort(expected.begin(), expected.end());
+            QCOMPARE(gone, expected);
+            QCOMPARE(l.bar.size() + l.overflow.size(), whole.size());
+            if(out < line.size()) QVERIFY2(requiredWidth(l.bar, c.metrics) <= width, at.constData());
+            if(!out) continue;
+            // one more button would not fit: the bar with the last one to leave put back in its place
+            QList<Button> more;
+            for(const Button& b : whole) if(has(l.bar, b.id) || int(b.id) == line[out - 1]) more << b;
+            for(int i = 0; i + 1 < more.size(); ++i)   // Compartilhar, back without Excluir, is the one before the divider
+                if(more[i].id == Id::Share && more[i + 1].id != Id::Delete && more[i + 1].id != Id::More) more[i].dividerAfter = true;
+            const int need = requiredWidth(more, c.metrics);
+            QVERIFY2(need > width, qPrintable(u"%1 px: %2 fits and is in the menu"_s.arg(width).arg(sourceText(Id(line[out - 1])))));
+        }
+        QCOMPARE(before, 0);   // everything is on a wide bar
+    }
+    void theMenuKeepsTheOrderOfTheBar() {
+        Context c; c.selected = 1; c.allImages = c.rotatable = true;
+        for(int width = 900; width < 1500; ++width) {
+            c.width = width;
+            const Layout l = layout(c);
+            const QStringList all = {u"Definir como fundo de tela"_s, u"Girar para a esquerda"_s, u"Girar para a direita"_s};
+            QStringList shown;
+            for(const Button& b : l.bar) if(isContextual(b.id)) shown << b.text;
+            QCOMPARE(shown + textsOf(l.overflow), all);
+        }
+    }
+    void theIconButtonsGiveUpRoomOnlyWhenTheBarOfThePlaceNeedsIt() {
+        Context c; c.selected = 1;
+        const int need = requiredWidth(layout(c).bar);
+        c.allImages = c.rotatable = true;                                   // what is selected does not count
+        c.width = need; QVERIFY(!needsCompactPitch(c));
+        c.width = need - 1; QVERIFY(needsCompactPitch(c));
+        c.width = 0; QVERIFY(!needsCompactPitch(c));          // no opinion before the first layout
+        c = Context(); c.place = Place::Trash; c.selected = 1;
+        c.width = need; QVERIFY(!needsCompactPitch(c));
+    }
+    void aMeasuredWidthBelongsToTheMeasuredLabel() {
+        for(Id id : {Id::New, Id::Sort, Id::View, Id::Details, Id::EmptyTrash, Id::RestoreAll, Id::RestoreSelected, Id::SetAsBackground, Id::RotateLeft, Id::RotateRight, Id::ExtractAll, Id::Eject})
+            QVERIFY2(showsMeasuredText(id), qPrintable(sourceText(id)));
+        struct Other : QTranslator {
+            bool isEmpty() const override { return false; }
+            QString translate(const char*, const char* s, const char*, int) const override { return qstrcmp(s, "Girar para a direita") ? QString() : u"Rotate right"_s; }
+        } other;
+        QCoreApplication::installTranslator(&other);
+        const bool right = showsMeasuredText(Id::RotateRight), left = showsMeasuredText(Id::RotateLeft);
+        QCoreApplication::removeTranslator(&other);
+        QVERIFY(!right);
+        QVERIFY(left);
+    }
+    void anUnlimitedWidthNeverOverflows() {
         Context c; c.place = Place::Trash; c.selected = 2;
         const Layout l = layout(c);
         QVERIFY(l.overflow.isEmpty());
@@ -357,7 +555,7 @@ private Q_SLOTS:
             QVERIFY(ejectContext(keys.value(k.key()), &ctx));
             const QJsonObject widths = k.value().toObject();
             for(auto w = widths.begin(); w != widths.end(); ++w) {
-                ctx.width = w.key().toInt();
+                ctx.width = w.key().toInt() - kInvisibleBorders;
                 const Layout lay = layout(ctx);
                 QCOMPARE(has(lay.bar, Id::Eject), w.value().toObject()[u"ejetar_na_barra"_s].toBool());
                 QStringList names;
@@ -368,17 +566,18 @@ private Q_SLOTS:
             }
         }
         Context ctx; QVERIFY(ejectContext(u"pc/usb"_s, &ctx));
-        // The VM keeps Ejetar at a 925 px window and drops it at 900 (the JSON: 1100 yes, 900 no). The model sat at 913 px of bar with the VM's 79 px button; the 14 px of left padding the
-        // user asked for make the button 93 wide, so it now leaves 14 px higher: present from 927, gone at 926 (2 px above the VM's 925 point, still far from 1100 and from 900).
-        ctx.width = 1100; QVERIFY(has(layout(ctx).bar, Id::Eject));
-        ctx.width = 927; QVERIFY(has(layout(ctx).bar, Id::Eject));
-        ctx.width = 926; QVERIFY(!has(layout(ctx).bar, Id::Eject));
-        ctx.width = 913; QVERIFY(!has(layout(ctx).bar, Id::Eject));   // where it left before the request
-        ctx.width = 900; QVERIFY(!has(layout(ctx).bar, Id::Eject));
+        // The VM keeps Ejetar at a 925 px window (911 visible) and drops it at 900 (886). The 14 px of left padding the user asked for move that by 14 px here.
+        const auto leavesBelow = [&ctx] { for(int width = 1400; width > 300; --width) { ctx.width = width; if(!has(layout(ctx).bar, Id::Eject)) return width + 1; } return 0; };
+        const int ours = leavesBelow();
+        ctx.widths[int(Id::Eject)] = kEjectMeasuredWidth;
+        const int measured = leavesBelow();
+        QVERIFY2(measured > 900 - kInvisibleBorders && measured <= 925 - kInvisibleBorders, qPrintable(QString::number(measured)));
+        QCOMPARE(ours, measured + 14);
+        ctx.width = 900 - kInvisibleBorders;
         const Layout lay = layout(ctx);
         QCOMPARE(int(lay.overflow.value(0).id), int(Id::Eject));   // the first entry of "···"
         QVERIFY(!lay.sortAsSubmenu);
-        ctx.width = 640;
+        ctx.width = 640 - kInvisibleBorders;
         const Layout narrow640 = layout(ctx);
         QVERIFY(narrow640.sortAsSubmenu && narrow640.viewAsSubmenu);                  // 'Sort › · View › · Ejetar'
         QCOMPARE(int(narrow640.overflow.value(0).id), int(Id::Eject));
