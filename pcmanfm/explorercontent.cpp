@@ -323,9 +323,10 @@ ExplorerFolderProxy::ExplorerFolderProxy(QObject* parent) : Fm::ProxyFolderModel
 
 void ExplorerFolderProxy::onAppNamesChanged() {
     typeTexts_.clear();
+    const int column = Fm::FolderModel::ColumnFileType;
+    refilterColumn(column);
     const int rows = rowCount();
     if(rows <= 0) return;
-    const int column = Fm::FolderModel::ColumnFileType;
     Q_EMIT dataChanged(index(0, column), index(rows - 1, column), {Qt::DisplayRole});
     if(sortColumn() == column) invalidate();   // the order is by the text shown: it moved with the names
 }
@@ -458,7 +459,107 @@ bool ExplorerFolderProxy::filterAcceptsRow(int sourceRow, const QModelIndex& sou
         const auto info = search_->fileInfoFromIndex(search_->index(sourceRow, 0));
         if(info && search_->isGone(info.get())) return false;
     }
-    return Fm::ProxyFolderModel::filterAcceptsRow(sourceRow, sourceParent);
+    if(!Fm::ProxyFolderModel::filterAcceptsRow(sourceRow, sourceParent)) return false;
+    return columnFilters_.isEmpty() || passesColumnFilters(sourceRow, -1);   // no filter: one test per row
+}
+
+// ---- the filter of the column titles --------------------------------------------------------------------------------------------------------
+bool ExplorerFolderProxy::isFilterColumn(int column) const {
+    if(column < 0 || column >= columnCount()) return false;
+    return !(search_ && column == kRelevanceColumn);
+}
+
+#ifdef EXPLORER_TEST_HOOKS
+static int g_columnGroupCalls = 0;
+int explorerColumnGroupCallsForTests() { return g_columnGroupCalls; }
+#endif
+
+// The group of one item in one column.
+ExplorerFilterGroup ExplorerFolderProxy::groupOf(int column, int sourceRow) const {
+#ifdef EXPLORER_TEST_HOOKS
+    ++g_columnGroupCalls;
+#endif
+    auto* source = static_cast<Fm::FolderModel*>(sourceModel());
+    const QModelIndex index = source->index(sourceRow, column);
+    const auto info = source->fileInfoFromIndex(index);
+    if(!info) return ExplorerFilterGroup();
+    switch(column) {
+    case Fm::FolderModel::ColumnFileName: return ExplorerFilterRules::nameGroup(info->displayName());
+    case Fm::FolderModel::ColumnFileSize: return info->isDir() ? ExplorerFilterRules::unspecifiedGroup() : ExplorerFilterRules::sizeGroup(quint64(info->size()));
+    case Fm::FolderModel::ColumnFileType: return ExplorerFilterRules::textGroup(typeTextOfInfo(*info));
+    case Fm::FolderModel::ColumnFileMTime: return ExplorerFilterRules::dateGroup(qint64(info->mtime()), calendar_);
+    case Fm::FolderModel::ColumnFileCrTime: return ExplorerFilterRules::dateGroup(qint64(info->crtime()), calendar_);
+    case Fm::FolderModel::ColumnFileDTime: return ExplorerFilterRules::dateGroup(qint64(info->dtime()), calendar_);
+    default: break;
+    }
+    if(column == Fm::FolderModel::ColumnFileOwner) {
+        if(search_) return ExplorerFilterRules::textGroup(searchFolderText(*info));
+        if(trashRoot_ && origins_) return ExplorerFilterRules::textGroup(origins_->textOf(info->name()));
+    }
+    return ExplorerFilterRules::textGroup(index.data(Qt::DisplayRole).toString());
+}
+
+bool ExplorerFolderProxy::passesColumnFilters(int sourceRow, int exceptColumn) const {
+    for(auto it = columnFilters_.cbegin(), end = columnFilters_.cend(); it != end; ++it) {
+        if(it.key() == exceptColumn) continue;
+        const ExplorerFilterGroup group = groupOf(it.key(), sourceRow);
+        if(group.label.isEmpty() || !it.value().contains(group.key)) return false;
+    }
+    return true;
+}
+
+QVector<ExplorerFilterGroup> ExplorerFolderProxy::columnFilterGroups(int column) const {
+    auto* source = qobject_cast<Fm::FolderModel*>(sourceModel());
+    if(!source || !isFilterColumn(column)) return {};
+    if(columnFilters_.isEmpty()) calendar_ = ExplorerFilterRules::Calendar::at(QDateTime::currentDateTime(), QLocale().firstDayOfWeek());
+    QHash<QString, ExplorerFilterGroup> found;
+    for(int row = 0, rows = source->rowCount(); row < rows; ++row) {
+        if(search_) {
+            const auto info = search_->fileInfoFromIndex(search_->index(row, 0));
+            if(info && search_->isGone(info.get())) continue;
+        }
+        if(!Fm::ProxyFolderModel::filterAcceptsRow(row, QModelIndex()) || !passesColumnFilters(row, column)) continue;
+        const ExplorerFilterGroup group = groupOf(column, row);
+        if(!group.label.isEmpty() && !found.contains(group.key)) found.insert(group.key, group);
+    }
+    auto& known = knownGroups_[column];
+    for(const QString& key : columnFilters_.value(column))
+        if(!found.contains(key) && known.contains(key)) found.insert(key, known.value(key));
+    known = found;
+    QVector<ExplorerFilterGroup> groups(found.cbegin(), found.cend());
+    QCollator collator;
+    collator.setNumericMode(true);
+    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    std::sort(groups.begin(), groups.end(), [&collator](const ExplorerFilterGroup& a, const ExplorerFilterGroup& b) {
+        return a.order != b.order ? a.order < b.order : collator.compare(a.label, b.label) < 0;
+    });
+    return groups;
+}
+
+// One new layout for any change: a row-by-row removal would cost a pass of the view for every run of hidden rows.
+void ExplorerFolderProxy::setColumnFilter(int column, const QSet<QString>& keys) {
+    if(!isFilterColumn(column) || columnFilters_.value(column) == keys) return;
+    if(columnFilters_.isEmpty()) calendar_ = ExplorerFilterRules::Calendar::at(QDateTime::currentDateTime(), QLocale().firstDayOfWeek());
+    Q_EMIT columnFilterAboutToChange();
+    if(keys.isEmpty()) columnFilters_.remove(column);
+    else columnFilters_.insert(column, keys);
+    invalidate();
+    Q_EMIT columnFilterChanged();
+}
+
+void ExplorerFolderProxy::clearColumnFilters() {
+    if(columnFilters_.isEmpty()) return;
+    Q_EMIT columnFilterAboutToChange();
+    columnFilters_.clear();
+    invalidate();
+    Q_EMIT columnFilterChanged();
+}
+
+void ExplorerFolderProxy::refilterColumn(int column) {
+    if(!columnFilters_.contains(column)) return;
+    Q_EMIT columnFilterAboutToChange();
+    invalidate();
+    Q_EMIT columnFilterChanged();
 }
 
 bool ExplorerFolderProxy::lessThan(const QModelIndex& left, const QModelIndex& right) const {
@@ -520,6 +621,10 @@ Qt::ItemFlags ExplorerFolderProxy::flags(const QModelIndex& index) const {
 }
 
 void ExplorerFolderProxy::setSourceModel(QAbstractItemModel* model) {
+    if(model != sourceModel()) {   // another folder: what was checked for the last one is not about this one
+        columnFilters_.clear();
+        knownGroups_.clear();
+    }
     folderModelSource_ = qobject_cast<Fm::FolderModel*>(model) != nullptr;
     kept_.clear();   // the pictures of another folder
     holding_ = false;
@@ -548,6 +653,7 @@ void ExplorerFolderProxy::setSourceModel(QAbstractItemModel* model) {
 }
 
 void ExplorerFolderProxy::onOriginsChanged() {
+    refilterColumn(Fm::FolderModel::ColumnFileOwner);
     const int rows = rowCount();
     if(rows <= 0) return;
     Q_EMIT dataChanged(index(0, Fm::FolderModel::ColumnFileOwner), index(rows - 1, Fm::FolderModel::ColumnFileOwner), {Qt::DisplayRole});
@@ -865,6 +971,7 @@ void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOptio
             const int margin = r.left() <= 0 ? header->property(kHeaderMargin).toInt() : 0;   // the first title begins at the edge of the list (HeaderTracker)
             if(option->state & (State_MouseOver | State_Sunken))
                 explorerPaintHeaderPlate(painter, r.adjusted(-margin, 0, 0, 0), option->state & State_Sunken, ExplorerAnimation::darkMode());
+            explorerPaintFilterTitle(painter, header, ho->section, r.adjusted(-margin, 0, 0, 0), option->state, ExplorerAnimation::darkMode());
             painter->restore();
             if(ho->sortIndicator != QStyleOptionHeader::None) {
                 QStyleOptionHeader arrow = *ho;
@@ -882,6 +989,10 @@ void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOptio
         const bool first = ho->position == QStyleOptionHeader::Beginning || ho->position == QStyleOptionHeader::OnlyOneSection;
         QRect textRect = option->rect.adjusted(first ? kTextPad + 8 : kTextPad - 1, 0, -kTextPad, 0);
         textRect.setHeight(qMin(textRect.height(), kHeaderDrawHeight) - kHeaderLabelLift);   // lifts the label: VM ink centre 12.0 below the header top, was 14.0
+        if(const int room = explorerFilterTitleRoom(header, ho->section, option->state); room > 0) {   // the title ends where the arrow's line is
+            if(header->isRightToLeft()) textRect.setLeft(qMax(textRect.left(), option->rect.left() + room + 2));
+            else textRect.setRight(qMin(textRect.right(), option->rect.right() - room - 2));
+        }
         painter->save();
         painter->setPen(t.headerText);
         painter->setFont(ho->fontMetrics.height() > 0 ? painter->font() : painter->font());
@@ -1927,9 +2038,13 @@ private:
             const QHeaderView* header = tracker_->header_;
             const int first = header->logicalIndexAt(0);
             const bool pressed = first >= 0 && first == tracker_->pressed_;
-            if(first < 0 || (!pressed && first != tracker_->lit_)) return;
+            const auto* filter = ExplorerColumnFilterHeader::of(header);
+            const bool focus = first >= 0 && filter && filter->focusSection() == first;
+            if(first < 0 || (!pressed && !focus && first != tracker_->lit_)) return;
             QPainter p(this);
-            explorerPaintHeaderPlate(&p, QRect(0, 0, width() + header->sectionSize(first), kHeaderDrawHeight), pressed, ExplorerAnimation::darkMode());
+            const QRect cell(0, 0, width() + header->sectionSize(first), kHeaderDrawHeight);
+            if(focus && !pressed) explorerPaintFilterFocus(&p, cell, ExplorerAnimation::darkMode());
+            else explorerPaintHeaderPlate(&p, cell, pressed, ExplorerAnimation::darkMode());
         }
         bool event(QEvent* event) override {   // it belongs to the title: so does what the pointer does here
             QWidget* titles = tracker_->header_->viewport();
@@ -2025,6 +2140,7 @@ void explorerTrackHeader(QTreeView* tree) {
     header->viewport()->setMouseTracking(true);
     header->setAttribute(Qt::WA_Hover, true);
     if(!header->findChild<QObject*>(QStringLiteral("explorerHeaderTracker"), Qt::FindDirectChildrenOnly)) new HeaderTracker(tree);
+    ExplorerColumnFilterHeader::install(tree);   // the arrow of each title (its filter of the viewport runs before the tracker's)
 }
 
 void explorerKeepDetailsOrder(QTreeView* tree) {

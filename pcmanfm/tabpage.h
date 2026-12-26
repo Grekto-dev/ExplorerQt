@@ -378,6 +378,7 @@ protected Q_SLOTS:
     void onFilesAdded(const Fm::FileInfoList files);
     void onFilterStringChanged(QString str);
     void onLosingFilterBarFocus();
+    void onColumnFilterChanged();   // p21: the counts and the selection follow the filter of the column titles
 
 private:
     void freeFolder();

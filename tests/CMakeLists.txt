@@ -87,6 +87,14 @@ foreach(_dpr 1 1.5 2)
     add_test(NAME explorer-header-hover-dpr-${_dpr} COMMAND tst_headerhover)
     set_tests_properties(explorer-header-hover-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
 endforeach()
+# p21: the filter of the column titles, with a real pointer; nothing hidden is selected or reached by an action (docs/fidelity/column-filter.md).
+add_executable(tst_columnfilter content/tst_columnfilter.cpp)
+target_compile_options(tst_columnfilter PRIVATE -fexceptions)
+target_link_libraries(tst_columnfilter PRIVATE pcmanfm-core Qt6::Test)
+foreach(_dpr 1 1.5 2)
+    add_test(NAME explorer-column-filter-dpr-${_dpr} COMMAND tst_columnfilter)
+    set_tests_properties(explorer-column-filter-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
+endforeach()
 # Debugging 4: deleting the open folder from outside does not close the window; the tab goes to the nearest existing ancestor (docs/fidelity/folder-removed.md).
 add_executable(tst_folderremoved content/tst_folderremoved.cpp)
 target_compile_options(tst_folderremoved PRIVATE -fexceptions)
@@ -180,6 +188,9 @@ if(EXPLORER_TEST_HOOKS)
             ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         add_test(NAME explorer-header-hover-trash COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_headerhover> theRecycleBin)
         set_tests_properties(explorer-header-hover-trash PROPERTIES TIMEOUT 120
+            ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+        add_test(NAME explorer-column-filter-trash COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_columnfilter> theRecycleBin)
+        set_tests_properties(explorer-column-filter-trash PROPERTIES TIMEOUT 120
             ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         # w45: the Recycle Bin's own columns (Original Location, Date Deleted), same private-bin wrapper
         add_executable(tst_trashcols nav/tst_trashcols.cpp)

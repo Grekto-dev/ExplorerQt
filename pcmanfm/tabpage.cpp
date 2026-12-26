@@ -141,6 +141,9 @@ TabPage::TabPage(QWidget* parent):
         }
     });
 
+    // p21: a column filter changes what is shown, not the folder's sort: only the counts follow (the selection is kept by the header's arrows)
+    connect(static_cast<ExplorerFolderProxy*>(proxyModel_), &ExplorerFolderProxy::columnFilterChanged, this, &TabPage::onColumnFilterChanged);
+
     verticalLayout = new QVBoxLayout(this);
     verticalLayout->setContentsMargins(0, 0, 0, 0);
     verticalLayout->setSpacing(0);
@@ -1764,6 +1767,21 @@ void TabPage::saveFolderSorting() {
             ExplorerFolderViews::instance()->remember(viewKey(path()), QByteArray(), col, ord);
         }
     }
+}
+
+void TabPage::onColumnFilterChanged() {
+    QToolTip::showText(QPoint(), QString());
+    if(searchActive()) updateSearchStatus();
+    else {
+        statusText_[StatusTextNormal] = formatStatusText();
+        Q_EMIT statusChanged(StatusTextNormal, statusText_[StatusTextNormal]);
+    }
+    // after the header has put the selection back (it listens to the same signal, and was connected later)
+    QTimer::singleShot(0, this, [this] {
+        onSelChanged();
+        const QModelIndex current = folderView_->selectionModel()->currentIndex();
+        if(current.isValid()) folderView_->childView()->scrollTo(current, QAbstractItemView::EnsureVisible);
+    });
 }
 
 void TabPage::applyFilter() {
