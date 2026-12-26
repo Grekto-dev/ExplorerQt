@@ -2275,3 +2275,9 @@ add('PCManFM::ExplorerColumnFilter', [
     ('Próxima semana', 'Next week'),
     ('Alguma data futura', 'Sometime in the future'),
 ])
+add('PCManFM::ExplorerColumnFilter', [
+    ('0 - 16 GB', '0 - 16 GB'),
+    ('16 GB - 80 GB', '16 GB - 80 GB'),
+    ('Mais de 80 GB', 'Over 80 GB'),
+    ('%1% - %2% livres', '%1% - %2% free'),
+])

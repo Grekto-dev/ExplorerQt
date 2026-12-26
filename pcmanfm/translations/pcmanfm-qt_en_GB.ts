@@ -11089,5 +11089,21 @@ Do you want to replace it?</translation>
         <source>Filtrar coluna</source>
         <translation>Filter column</translation>
     </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Over 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% free</translation>
+    </message>
 </context>
 </TS>
