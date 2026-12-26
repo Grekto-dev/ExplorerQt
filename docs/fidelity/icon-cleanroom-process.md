@@ -29,3 +29,20 @@ An independent drawing protects against file copying, but does **not** prevent a
 from being considered derivative or confusable. This set is a visual-fidelity experiment. Do not publish
 a release/.deb containing these icons without an explicit decision from the project owner, and keep Fluent (MIT) as the
 default alternative theme.
+
+## Drawings made without any reference
+
+Where a drawing made from a reference came too close to a vendor mark, it is replaced by one of our own made from a written description only:
+no capture, no vendor file and not the previous drawing. The provenance entry keeps `method: "hand-drawn"`, has empty `refs`/`references`,
+records the SHA-256 of the drawing itself as `ref_sha256` (there is no capture to point at; `--ref-dir` does not apply to these entries) and says
+in `notes` what was drawn and what was left out.
+
+| Name (with its `@16` and `@32`) | Drawing | Left out |
+|---|---|---|
+| `audio` | sheet with two beamed notes | ring, disc, play badge, product gradient |
+| `video` | sheet with a frame of film and a play triangle | ring, disc, product gradient |
+| `image` | sheet with a framed picture, one sun and one hill of a single colour | coloured tile, banded or graded hill |
+| `file-ps1` | sheet with a neutral dark terminal window and `>_` | slanted blue parallelogram, product colours and logo |
+
+These four no longer follow the similarity comparison of rule 4. In the Windows theme a downloaded icon still wins over `audio`, `video` and
+`image` (see `icon-themes.md`).
