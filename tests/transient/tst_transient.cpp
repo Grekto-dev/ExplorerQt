@@ -787,6 +787,26 @@ private Q_SLOTS:
         QCOMPARE(pop->mapToGlobal(QPoint(0, 0)), anchor->mapToGlobal(QPoint(0, anchor->height())));
         pop->hide();
     }
+    // p21 (docs/fidelity/wheel-scroll.md): 15 % of the height a notch, gliding, as one of the newer pages of Windows
+    void theWheelGlidesOverTheSuggestions() {
+        MainWindow* w = open(false);
+        QWidget* anchor = nullptr;
+        Fm::PathEdit* edit = addressEditor(w, &anchor);
+        QVERIFY(edit);
+        QListView* pop = suggest(edit, 60);
+        QVERIFY(pop && pop->isVisible());
+        auto* bar = pop->verticalScrollBar();
+        QVERIFY(bar->maximum() > 500);   // in px, not in rows
+        bar->setValue(0);
+        const int px = qRound(0.15 * pop->viewport()->height());
+        QTest::wheelEvent(pop->windowHandle(), pop->rect().center(), QPoint(0, -120));
+        QVERIFY(bar->value() < px);
+        QTRY_COMPARE(bar->value(), px);
+        QVERIFY(pop->isVisible());
+        QTest::wheelEvent(pop->windowHandle(), pop->rect().center(), QPoint(0, 120));
+        QTRY_COMPARE(bar->value(), 0);
+        pop->hide();
+    }
     void suggestPopupDoesNotTakeTheFocusFromTheField() {
         MainWindow* w = open(false);
         QWidget* anchor = nullptr;
