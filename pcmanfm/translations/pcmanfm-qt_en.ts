@@ -8173,6 +8173,54 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Goes back to the default: the status bar, the context menus and what new tabs open. Takes effect with OK or Apply.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Mouse wheel scrolling</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Same as Windows (default)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Custom</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Each notch scrolls:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Lines</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>One screen</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Lines per notch</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Smooth scrolling</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Speed:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Slow</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Fast</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::StatusBar</name>
@@ -8625,11 +8673,6 @@ They might be useful if those folders are created again.</source>
     <message>
         <location line="+7"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Disable smooth scrolling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

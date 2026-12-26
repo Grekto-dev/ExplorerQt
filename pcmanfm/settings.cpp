@@ -426,7 +426,7 @@ ExplorerScroll::Choice wheelFrom(const std::function<QVariant(const QString& key
         return fine ? std::clamp(n, low, high) : missing;
     };
     const QVariant mode = value(kWheelKeys.at(0));
-    const bool old = !mode.isValid() && !flag(5, true);   // "Disable smooth scrolling" of 0.6.0 and older
+    const bool old = !mode.isValid() && !flag(5, true);   // the check box of 0.6.0 and older
     c.custom = old || mode.toString() == QLatin1String("custom");
     c.lines = number(1, c.lines, 1, ExplorerScroll::Choice::kMaxLines);
     c.page = flag(2, c.page);

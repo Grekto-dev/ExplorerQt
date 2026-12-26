@@ -43,6 +43,7 @@ ALLOW = [
     # -- the optional third-party icon theme that is literally called Windows (the id, the combo label and the downloaded icons are the owner's) --
     ("ExplorerAboutDialog", "Ícones do Windows", "About heading for the optional downloaded icon theme named Windows"),
     ("ExplorerAboutDialog", "Os ícones do Windows não fazem parte", "About text of that theme: says they are not part of ExplorerQt (what they are is the name of the theme)"),
+    ("PCManFM::PreferencesDialog", "Como no Windows (padrão)", "choice of the mouse wheel: the scrolling measured on Windows, against the user's own numbers (owner's wording)"),
     ("PCManFM::Application", "Os ícones do Windows baixados não passaram", "notice about the downloaded icons of the theme named Windows"),
     ("PCManFM::Application", "Usar ícones do Windows", "title of the box of the theme named Windows"),
     ("PCManFM::ExplorerIconTheme", "Usar ícones do Windows", "title of the download window / consent box of the theme named Windows"),

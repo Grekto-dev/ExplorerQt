@@ -457,7 +457,7 @@ void PreferencesDialog::initDisplayPage(Settings& settings) {
     });
 }
 
-// Display > "Rolagem com a roda do mouse", in the place of "Disable smooth scrolling". Waits for OK / Apply like the rest of the page.
+// Display > "Rolagem com a roda do mouse", in the place of the check box that turned the smooth scrolling off. Waits for OK / Apply like the rest of the page.
 void PreferencesDialog::initWheelGroup(const Settings& settings) {
     auto* group = new QGroupBox(tr("Rolagem com a roda do mouse"), ui.displayPage);
     group->setObjectName(QStringLiteral("wheelGroup"));
