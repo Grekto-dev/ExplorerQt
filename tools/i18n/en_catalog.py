@@ -2252,3 +2252,18 @@ add('PCManFM::ExplorerFileActions', [
     ('Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.', "Couldn't install %1: the font file was not found or can't be read."),
     ('%1 já está instalada.', '%1 is already installed.'),
 ])
+# Preferences > Display: the mouse wheel
+add('PCManFM::PreferencesDialog', [
+    ('Rolagem com a roda do mouse', 'Mouse wheel scrolling'),
+    ('Como no Windows (padrão)', 'Same as Windows (default)'),
+    ('Personalizada', 'Custom'),
+    ('Cada giro rola:', 'Each notch scrolls:'),
+    ('Linhas', 'Lines'),
+    ('Uma tela', 'One screen'),
+    ('Linhas por giro', 'Lines per notch'),
+    ('Rolagem suave', 'Smooth scrolling'),
+    ('Velocidade:', 'Speed:'),
+    ('Lenta', 'Slow'),
+    ('Normal', 'Normal'),
+    ('Rápida', 'Fast'),
+])

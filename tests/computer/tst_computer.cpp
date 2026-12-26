@@ -1145,6 +1145,71 @@ private Q_SLOTS:
         QVERIFY(page->selectionBandRect().isNull());
         release({20, 200});
     }
+    // p21 (docs/fidelity/wheel-scroll.md): three rows of tiles a notch, or as many as fit less one; a whole one at the edge it moves to; at once
+    void theWheelGoesByRows_data() {
+        QTest::addColumn<QByteArray>("mode");
+        QTest::addColumn<int>("covered");
+        QTest::newRow("tiles") << QByteArray("tiles") << 0;
+        QTest::newRow("small") << QByteArray("s") << 0;
+        QTest::newRow("content") << QByteArray("content") << 0;
+        QTest::newRow("details, under its header") << QByteArray("details") << 31;
+    }
+    void theWheelGoesByRows() {
+        QFETCH(QByteArray, mode); QFETCH(int, covered);
+        for(int i = 0; i < 40; ++i) source->list << make(QStringLiteral("v%1").arg(i), QStringLiteral("Volume %1").arg(i, 2, 10, QLatin1Char('0')), ExplorerDriveEntry::Removable, 10, 0.3);
+        Q_EMIT source->changed();
+        show(true, QSize(400, 330));                         // one column
+        page->setModeId(mode.constData());
+        QScrollBar* bar = page->verticalScrollBar();
+        QVERIFY(bar->maximum() > 300);
+        const auto notch = [&](int units) {
+            const QPoint at(200, 200);
+            QTest::wheelEvent(page->windowHandle(), at, QPoint(0, units));
+        };
+        const auto edge = [&](bool bottom) {                 // is one of the tiles at the edge?
+            for(int i = 0; i < 40; ++i) {
+                const QRect r = page->tileRect(QStringLiteral("v%1").arg(i));
+                if(bottom ? r.bottom() + 1 == page->viewport()->height() : r.top() == covered) return true;
+            }
+            return false;
+        };
+        const int pitch = page->tileRect(QStringLiteral("v31")).top() - page->tileRect(QStringLiteral("v30")).top();
+        notch(-120);
+        notch(-120);
+        for(int i = 0; i < 2; ++i) {
+            const int before = bar->value();
+            notch(-120);
+            QCOMPARE(bar->value(), before + 3 * pitch);
+            QVERIFY(edge(true));
+        }
+        notch(120);
+        QVERIFY(edge(false));
+        const int before = bar->value();
+        notch(120);
+        QCOMPARE(bar->value(), before - 3 * pitch);
+        for(int i = 0; i < 20; ++i) notch(120);
+        QCOMPARE(bar->value(), 0);
+        for(int i = 0; i < 40; ++i) notch(-120);
+        QCOMPARE(bar->value(), bar->maximum());
+    }
+    void theWheelGoesByColumnsInList() {
+        for(int i = 0; i < 40; ++i) source->list << make(QStringLiteral("v%1").arg(i), QStringLiteral("Volume %1").arg(i, 2, 10, QLatin1Char('0')), ExplorerDriveEntry::Removable, 10, 0.3);
+        Q_EMIT source->changed();
+        show(true, QSize(400, 330));
+        page->setModeId("list");
+        QScrollBar* bar = page->horizontalScrollBar();
+        QVERIFY(bar->maximum() > 600);
+        const auto notch = [&](int units) { QTest::wheelEvent(page->windowHandle(), QPoint(200, 200), QPoint(0, units)); };
+        notch(-120);
+        const int at = bar->value();
+        QVERIFY(at > 0);
+        notch(-120);
+        QCOMPARE(bar->value(), at + 252);
+        notch(120);
+        QCOMPARE(bar->value(), at);
+        notch(120);
+        QCOMPARE(bar->value(), 0);
+    }
     void theViewScrollsWhileTheRectangleIsDraggedAtAnEdge() {
         for(int i = 0; i < 20; ++i) source->list << make(QStringLiteral("v%1").arg(i), QStringLiteral("Volume %1").arg(i, 2, 10, QLatin1Char('0')), ExplorerDriveEntry::Removable, 10, 0.3);
         Q_EMIT source->changed();

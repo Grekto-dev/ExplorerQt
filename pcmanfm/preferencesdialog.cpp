@@ -42,6 +42,8 @@
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QPushButton>
+#include <QRadioButton>
+#include <QSpinBox>
 #include <QMenu>
 #include <QMessageBox>
 #include <QDir>
@@ -444,7 +446,7 @@ void PreferencesDialog::initDisplayPage(Settings& settings) {
     ui.showFullNames->setChecked(settings.showFullNames());
     ui.shadowHidden->setChecked(settings.shadowHidden());
     ui.noItemTooltip->setChecked(settings.noItemTooltip());
-    ui.noScrollPerPixel->setChecked(!settings.scrollPerPixel());
+    initWheelGroup(settings);
 
     // app restart warning
     connect(ui.showFullNames, &QAbstractButton::toggled, [this, &settings] (bool checked) {
@@ -453,6 +455,85 @@ void PreferencesDialog::initDisplayPage(Settings& settings) {
     connect(ui.shadowHidden, &QAbstractButton::toggled, [this, &settings] (bool checked) {
        restartWarning(settings.shadowHidden() != checked);
     });
+}
+
+// Display > "Rolagem com a roda do mouse", in the place of the check box that turned the smooth scrolling off. Waits for OK / Apply like the rest of the page.
+void PreferencesDialog::initWheelGroup(const Settings& settings) {
+    auto* group = new QGroupBox(tr("Rolagem com a roda do mouse"), ui.displayPage);
+    group->setObjectName(QStringLiteral("wheelGroup"));
+    auto* form = new QFormLayout(group);
+    wheelWindows_ = new QRadioButton(tr("Como no Windows (padrão)"), group);
+    wheelWindows_->setObjectName(QStringLiteral("wheelWindows"));
+    wheelCustom_ = new QRadioButton(tr("Personalizada"), group);
+    wheelCustom_->setObjectName(QStringLiteral("wheelCustom"));
+    form->addRow(wheelWindows_);
+    form->addRow(wheelCustom_);
+
+    auto* unitLabel = new QLabel(tr("Cada giro rola:"), group);
+    wheelUnit_ = new QComboBox(group);
+    wheelUnit_->setObjectName(QStringLiteral("wheelUnit"));
+    wheelUnit_->addItem(tr("Linhas"), false);
+    wheelUnit_->addItem(tr("Uma tela"), true);
+    unitLabel->setBuddy(wheelUnit_);
+    wheelLines_ = new QSpinBox(group);
+    wheelLines_->setObjectName(QStringLiteral("wheelLines"));
+    wheelLines_->setAccessibleName(tr("Linhas por giro"));
+    wheelLines_->setRange(1, ExplorerScroll::Choice::kMaxLines);
+    auto* amount = new QHBoxLayout;
+    amount->addWidget(wheelUnit_);
+    amount->addWidget(wheelLines_);
+    amount->addStretch(1);
+    form->addRow(unitLabel, amount);
+
+    wheelSmooth_ = new QCheckBox(tr("Rolagem suave"), group);
+    wheelSmooth_->setObjectName(QStringLiteral("wheelSmooth"));
+    form->addRow(wheelSmooth_);
+    auto* speedLabel = new QLabel(tr("Velocidade:"), group);
+    wheelSpeed_ = new QComboBox(group);
+    wheelSpeed_->setObjectName(QStringLiteral("wheelSpeed"));
+    wheelSpeed_->addItem(tr("Lenta"), ExplorerScroll::Choice::kSlow);
+    wheelSpeed_->addItem(tr("Normal"), ExplorerScroll::Choice::kNormal);
+    wheelSpeed_->addItem(tr("Rápida"), ExplorerScroll::Choice::kFast);
+    speedLabel->setBuddy(wheelSpeed_);
+    auto* speed = new QHBoxLayout;
+    speed->addWidget(wheelSpeed_);
+    speed->addStretch(1);
+    form->addRow(speedLabel, speed);
+
+    const auto enable = [this, unitLabel, speedLabel] {
+        const bool own = wheelCustom_->isChecked();
+        unitLabel->setEnabled(own);
+        wheelUnit_->setEnabled(own);
+        wheelLines_->setEnabled(own && !wheelUnit_->currentData().toBool());
+        wheelSmooth_->setEnabled(own);
+        speedLabel->setEnabled(own && wheelSmooth_->isChecked());
+        wheelSpeed_->setEnabled(own && wheelSmooth_->isChecked());
+    };
+    connect(wheelCustom_, &QRadioButton::toggled, group, enable);
+    connect(wheelUnit_, &QComboBox::currentIndexChanged, group, enable);
+    connect(wheelSmooth_, &QCheckBox::toggled, group, enable);
+    showWheelChoice(settings.wheelScroll());
+    enable();
+    ui.verticalLayout_7->insertWidget(ui.verticalLayout_7->indexOf(ui.groupBox_9) + 1, group);
+}
+
+void PreferencesDialog::showWheelChoice(const ExplorerScroll::Choice& choice) {
+    shownWheel_ = choice;
+    (choice.custom ? wheelCustom_ : wheelWindows_)->setChecked(true);
+    wheelUnit_->setCurrentIndex(wheelUnit_->findData(choice.page));
+    wheelLines_->setValue(choice.lines);
+    wheelSmooth_->setChecked(choice.smooth);
+    wheelSpeed_->setCurrentIndex(wheelSpeed_->findData(choice.speed));
+}
+
+ExplorerScroll::Choice PreferencesDialog::chosenWheel() const {
+    ExplorerScroll::Choice c;
+    c.custom = wheelCustom_->isChecked();
+    c.page = wheelUnit_->currentData().toBool();
+    c.lines = wheelLines_->value();
+    c.smooth = wheelSmooth_->isChecked();
+    c.speed = wheelSpeed_->currentData().toInt();
+    return c;
 }
 
 void PreferencesDialog::initUiPage(Settings& settings) {
@@ -683,7 +764,7 @@ void PreferencesDialog::applyDisplayPage(Settings& settings) {
     settings.setShowFullNames(ui.showFullNames->isChecked());
     settings.setShadowHidden(ui.shadowHidden->isChecked());
     settings.setNoItemTooltip(ui.noItemTooltip->isChecked());
-    settings.setScrollPerPixel(!ui.noScrollPerPixel->isChecked());
+    if(const auto wheel = chosenWheel(); wheel != shownWheel_) settings.setWheelScroll(shownWheel_ = wheel);
     settings.setFolderViewCellMargins(QSize(ui.hMargin->value(), ui.vMargin->value()));
 }
 

@@ -60,6 +60,7 @@ Effects beyond the text: the Home page filter (`explorerhomefilter.cpp`) now als
 | `PCManFM::ExplorerIconTheme` | Os ícones do Windows são baixados após | tooltip of the theme named Windows |
 | `PCManFM::ExplorerIconTheme` | Windows | label of the icon theme combo: the name of the theme (owner's decision, see docs/fidelity/brand-text.md) |
 | `ExplorerFolderOptions` | Volta ao tema Fluent e apaga os ícones do Windows | tooltip of 'Remover ícones baixados' (the theme named Windows) |
+| `PCManFM::PreferencesDialog` | Como no Windows (padrão) | choice of the mouse wheel (`wheel-scroll.md`): the scrolling measured on Windows, against the user's own numbers (owner's wording) |
 | `PCManFM::ExplorerNavMenu` | Abrir janela do Power&Shell aqui | label of a row of the measured reference table that the app omits (omitted() is used by tests only): never shown |
 | `PCManFM::ExplorerNavMenu` | Verificar com o Microsoft Defender | same: omitted row of the reference table, never shown |
 | `PCManFM::ExplorerNavMenu` | Ligar BitLoc&ker | same: omitted row of the reference table, never shown |

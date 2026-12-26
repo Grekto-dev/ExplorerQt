@@ -423,13 +423,6 @@
               </property>
              </widget>
             </item>
-            <item row="5" column="0" colspan="5">
-             <widget class="QCheckBox" name="noScrollPerPixel">
-              <property name="text">
-               <string>Disable smooth scrolling</string>
-              </property>
-             </widget>
-            </item>
             <item row="6" column="0">
              <spacer name="verticalSpacer_7">
               <property name="orientation">

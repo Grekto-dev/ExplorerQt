@@ -414,6 +414,27 @@ std::optional<QHash<QString, QString>> valuesOnDisk(const QString& filePath, con
     return found;
 }
 
+QString wheelMode(const ExplorerScroll::Choice& choice) { return choice.custom ? QStringLiteral("custom") : QStringLiteral("windows"); }
+const QStringList kWheelKeys{QStringLiteral("FolderView/WheelScroll"), QStringLiteral("FolderView/WheelLines"), QStringLiteral("FolderView/WheelPage"),
+                             QStringLiteral("FolderView/WheelSmooth"), QStringLiteral("FolderView/WheelSpeed"), QStringLiteral("FolderView/ScrollPerPixel")};
+ExplorerScroll::Choice wheelFrom(const std::function<QVariant(const QString& key)>& value) {
+    ExplorerScroll::Choice c;
+    const auto flag = [&](int key, bool missing) { const QVariant v = value(kWheelKeys.at(key)); return v.isValid() ? v.toBool() : missing; };
+    const auto number = [&](int key, int missing, int low, int high) {
+        bool fine = false;
+        const int n = value(kWheelKeys.at(key)).toInt(&fine);
+        return fine ? std::clamp(n, low, high) : missing;
+    };
+    const QVariant mode = value(kWheelKeys.at(0));
+    const bool old = !mode.isValid() && !flag(5, true);   // the check box of 0.6.0 and older
+    c.custom = old || mode.toString() == QLatin1String("custom");
+    c.lines = number(1, c.lines, 1, ExplorerScroll::Choice::kMaxLines);
+    c.page = flag(2, c.page);
+    c.smooth = flag(3, !old);
+    c.speed = number(4, c.speed, ExplorerScroll::Choice::kSlow, ExplorerScroll::Choice::kFast);
+    return c;
+}
+
 const QString kClassicMenuKey = QStringLiteral("Behavior/ClassicContextMenu");
 const QString kDefaultViewKey = QStringLiteral("FolderView/DefaultView");
 const QString kDefaultIconSizeKey = QStringLiteral("FolderView/DefaultIconSize");
@@ -432,7 +453,7 @@ void Settings::refreshSharedChoices() {
     const DiskStamp now = stampOf(persistedFile_);
     if(now == DiskStamp{} || now == diskStamp_) return;   // no such file, or the one this process already knows
     diskStamp_ = now;   // taken before reading: a file replaced while it is read has another stamp at the next call
-    const auto onDisk = valuesOnDisk(persistedFile_, {kClassicMenuKey, kDefaultViewKey, kDefaultIconSizeKey, kDefaultSortColumnKey, kDefaultSortOrderKey});
+    const auto onDisk = valuesOnDisk(persistedFile_, QStringList{kClassicMenuKey, kDefaultViewKey, kDefaultIconSizeKey, kDefaultSortColumnKey, kDefaultSortOrderKey} + kWheelKeys);
     if(!onDisk) {
         diskStamp_ = {};
         return;
@@ -460,6 +481,30 @@ void Settings::refreshSharedChoices() {
         folderViewDefault_.sortColumn = column;
     if(adopt(kDefaultSortOrderKey, QString::fromLatin1(sortOrderToString(folderViewDefault_.sortOrder)), QString::fromLatin1(sortOrderToString(order))))
         folderViewDefault_.sortOrder = order;
+
+    // the wheel: all of it or nothing (setWheelScroll() leaves no key in persisted_ while its choice is not written)
+    if(persisted_.contains(kWheelKeys.first())) {
+        const ExplorerScroll::Choice theirs = wheelFrom([&onDisk](const QString& key) { return onDisk->contains(key) ? QVariant(onDisk->value(key)) : QVariant(); });
+        if(theirs != wheelScroll_) {
+            wheelScroll_ = theirs;
+            scrollPerPixel_ = QVariant(onDisk->value(kWheelKeys.last(), QStringLiteral("true"))).toBool();
+            ChangedKeysWriter now;
+            writeValues(now);
+            for(const QString& key : kWheelKeys) persisted_.insert(key, now.current().value(key));
+        }
+    }
+}
+
+ExplorerScroll::Choice Settings::readWheelScroll(const QSettings& settings) {
+    return wheelFrom([&settings](const QString& key) { return settings.value(key); });
+}
+
+// The keys are written together or not at all: a part of them beside what another process saved would be a choice nobody made.
+void Settings::setWheelScroll(const ExplorerScroll::Choice& choice) {
+    if(choice == wheelScroll_) return;
+    wheelScroll_ = choice;
+    scrollPerPixel_ = !choice.custom || choice.smooth;
+    for(const QString& key : kWheelKeys) persisted_.remove(key);
 }
 
 bool Settings::refreshClassicContextMenu() {
@@ -651,6 +696,7 @@ bool Settings::loadFile(QString filePath) {
     shadowHidden_ = settings.value(QStringLiteral("ShadowHidden"), true).toBool();
     noItemTooltip_ = settings.value(QStringLiteral("NoItemTooltip"), false).toBool();
     scrollPerPixel_ = settings.value(QStringLiteral("ScrollPerPixel"), true).toBool();
+    wheelScroll_ = readWheelScroll(QSettings(filePath, QSettings::IniFormat));
 
     // override config in libfm's FmConfig
     bigIconSize_ = toIconSize(settings.value(QStringLiteral("BigIconSize"), 48).toInt(), Big);
@@ -878,6 +924,12 @@ void Settings::writeValues(Writer& settings) {
     settings.setValue(QStringLiteral("ShadowHidden"), shadowHidden_);
     settings.setValue(QStringLiteral("NoItemTooltip"), noItemTooltip_);
     settings.setValue(QStringLiteral("ScrollPerPixel"), scrollPerPixel_);
+    const ExplorerScroll::Choice wheel;
+    settings.setChoice(QStringLiteral("WheelScroll"), wheelMode(wheelScroll_), wheelMode(wheel));
+    settings.setChoice(QStringLiteral("WheelLines"), wheelScroll_.lines, wheel.lines);
+    settings.setChoice(QStringLiteral("WheelPage"), wheelScroll_.page, wheel.page);
+    settings.setChoice(QStringLiteral("WheelSmooth"), wheelScroll_.smooth, wheel.smooth);
+    settings.setChoice(QStringLiteral("WheelSpeed"), wheelScroll_.speed, wheel.speed);
 
     // override config in libfm's FmConfig
     settings.setValue(QStringLiteral("BigIconSize"), bigIconSize_);

@@ -74,6 +74,9 @@ private:
     bool applyFoldersPage(Settings& settings);   // true when the default changed
     void initLibrariesPage();   // Bibliotecas: the six user folders of the navigation pane (docs/fidelity/libraries.md)
     void initIconThemes(Settings& settings);
+    void initWheelGroup(const Settings& settings);   // Display: "Rolagem com a roda do mouse" (docs/fidelity/wheel-scroll.md)
+    void showWheelChoice(const ExplorerScroll::Choice& choice);
+    ExplorerScroll::Choice chosenWheel() const;
     void initArchivers(Settings& settings);
     void initDisplayPage(Settings& settings);
     void initUiPage(Settings& settings);
@@ -110,6 +113,13 @@ private:
     QCheckBox* classicMenu_ = nullptr;
     bool shownStatusInfo_ = false;
     bool shownClassicMenu_ = false;
+    QRadioButton* wheelWindows_ = nullptr;
+    QRadioButton* wheelCustom_ = nullptr;
+    QComboBox* wheelUnit_ = nullptr;
+    QSpinBox* wheelLines_ = nullptr;
+    QCheckBox* wheelSmooth_ = nullptr;
+    QComboBox* wheelSpeed_ = nullptr;
+    ExplorerScroll::Choice shownWheel_;   // what the group was filled with: OK writes the choice only when the user changed it here
     int warningCounter_;
 };
 

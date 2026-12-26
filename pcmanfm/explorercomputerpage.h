@@ -24,6 +24,7 @@
 #include <functional>
 #include "explorerneterrors.h"
 #include "explorervolumeactions.h"
+#include "explorerscroll.h"
 #include "explorerzoom.h"
 #include <memory>
 
@@ -387,6 +388,7 @@ private:
     QList<Group> groups_;
     QSet<int> collapsedKeys_;      // group keys collapsed by the user (survive rebuilds)
     QSet<QString> selection_;
+    std::optional<ExplorerScroll::Units> scrollUnits(Qt::Orientation orientation) const;
     ExplorerZoom::Wheel zoomWheel_;
     QString currentId_;
     QString anchorId_;
