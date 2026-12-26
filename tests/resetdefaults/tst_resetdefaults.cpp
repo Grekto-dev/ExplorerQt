@@ -563,6 +563,13 @@ private Q_SLOTS:
         QVERIFY(backups().isEmpty());
     }
 
+    void aLibraryUnpinnedElsewhereAMomentAgoComesBackToo() {
+        loadProfile(fresh_);
+        put(conf(), read(conf()) + "\n[Places]\nHiddenPlaces=file:///tmp, " + ExplorerLibraries::placeOf(ExplorerLibraries::defaultPath(ExplorerLibraries::Videos)).toUtf8() + "\n");
+        QVERIFY(ExplorerResetDefaults::run({}).done);   // before the news of the file is heard here
+        QCOMPARE(keysOf(read(conf())).value(u"Places/HiddenPlaces"_s), QByteArray("file:///tmp"));
+    }
+
     void theLastThreeCopiesAreKept() {
         for(const char* name : {"backup-20200101-000000", "backup-20210101-000000", "backup-20220101-000000", "backup-mine"}) put(inProfile(QLatin1String(name)) + u"/f"_s, "x");
         QVERIFY(ExplorerResetDefaults::run({}).done);
