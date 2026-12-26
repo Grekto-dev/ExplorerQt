@@ -39,6 +39,9 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
   stopped under a pointer you had not moved was selected: in place of your selection, or added to it while Ctrl was held. This happens in 0.5.0, and
   probably in earlier versions, which have the same code. The pointer now has to move before resting it selects anything, also in the Open / Save
   dialog. The default, double-click to open, was not affected.
+- Another view mode picked from the menu, with a shortcut or in the status bar keeps the selected files. Switching to or from Details used to drop
+  them.
+- With "Single-click to open an item" on, closing a menu with Esc could leave only the file under the pointer selected.
 - Folders with many pictures in List and Small icons: each thumbnail that arrived laid out the whole list again, and the pictures of the entire folder
   were loaded. Now only the ones on the screen are.
 - This PC: with Tiles or Content shown, the View menu also marked a second view.
@@ -48,7 +51,7 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 ### Tests and origin
 
 - **426 CTest entries** (353 in a Release configuration, which does not compile the test hooks).
-- **Origin of the code:** 68.3 % of the original PCManFM-Qt lines are still present and 86.3 % of today's application code (75,220 of 87,204 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+- **Origin of the code:** 68.3 % of the original PCManFM-Qt lines are still present and 86.4 % of today's application code (76,355 of 88,337 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
 
 ## What to check
 
