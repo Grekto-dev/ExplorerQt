@@ -8230,6 +8230,14 @@ They might be useful if those folders are created again.</translation>
         <source>Rápida</source>
         <translation>Fast</translation>
     </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Reset everything…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Puts all options of every page back to default. Asks for confirmation first.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::StatusBar</name>
@@ -11044,6 +11052,67 @@ Do you want to replace it?</translation>
     <message>
         <source>%1 já está instalada.</source>
         <translation>%1 is already installed.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Also forget the view of each folder</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Also delete the customizations of the context menu</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>The copy of the settings could not be saved in the folder %1. Nothing was reset.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>The settings could not be saved in the folder %1. Nothing was reset.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Reset everything</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Reset all options to their defaults?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Goes back to default: everything in Preferences and in Folder Options, such as the theme, the icons, the panes and how the libraries appear.
+
+Does not change: the language, your files, favorites and pinned folders, recent items, icons already downloaded, the default file manager and the integration with other applications.
+
+A copy of the current settings is saved first.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Reset</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>All options are back to their defaults.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>The copy of the previous settings is in:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>The window corners, the full file names and the dimming of hidden items change completely only when the program is restarted.</translation>
     </message>
 </context>
 </TS>

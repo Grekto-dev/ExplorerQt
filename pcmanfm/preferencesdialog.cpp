@@ -34,10 +34,15 @@
 #include "explorermessagebox.h"
 #include "explorerportalpage.h"
 #include "explorerlibrariespage.h"
+#include "explorerresetdefaults.h"
 #include "explorercontent.h"
 #include "explorermenueditor.h"
 #include "mainwindow.h"
 #include <QCheckBox>
+#include <QDoubleSpinBox>
+#include <QLineEdit>
+#include <QRadioButton>
+#include <QSpinBox>
 #include <QGroupBox>
 #include <QFormLayout>
 #include <QHBoxLayout>
@@ -84,6 +89,13 @@ PreferencesDialog::PreferencesDialog(const QString& activePage, QWidget* parent)
     ui.terminal->setInsertPolicy(QComboBox::NoInsert);
 
     initFromSettings();
+
+    // At the other end of the footer, away from OK / Cancel / Apply, and on every page
+    auto* resetAll = ui.buttonBox->addButton(tr("Redefinir tudo…"), QDialogButtonBox::ResetRole);
+    resetAll->setObjectName(QStringLiteral("resetEverything"));
+    resetAll->setAutoDefault(false);
+    resetAll->setToolTip(tr("Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes."));
+    connect(resetAll, &QPushButton::clicked, this, &PreferencesDialog::askToResetEverything);
 
     // The choices are translated and can be longer than the width the layout gave the box ("Открывать в текущей вкладке"):
     // let each non-editable combo be as wide as its longest item instead of cutting the text.
@@ -908,6 +920,61 @@ void PreferencesDialog::syncFolderOptions() {
     ui.singleClick->setChecked(settings.singleClick());
     ui.showThumbnails->setChecked(settings.showThumbnails());
     syncFoldersPage();
+}
+
+// The question and the notice are shown modal and answered through finished(), like the one of the language: closing this window deletes them.
+void PreferencesDialog::askToResetEverything() {
+    if(findChild<ExplorerMessageBox*>(QStringLiteral("resetEverythingBox"), Qt::FindDirectChildrenOnly)) return;
+    ExplorerMessageBox* box = ExplorerResetDefaults::createQuestion(this);
+    connect(box, &QDialog::finished, this, [this, box](int id) {
+        box->setObjectName(QString());
+        box->deleteLater();
+        if(id != ExplorerResetDefaults::kBoxReset) return;
+        ExplorerMessageBox* notice = ExplorerResetDefaults::createNotice(ExplorerResetDefaults::run(ExplorerResetDefaults::choiceIn(box)), this);
+        connect(notice, &QDialog::finished, notice, &QObject::deleteLater);
+        notice->setWindowModality(Qt::ApplicationModal);
+        notice->show();
+    });
+    box->setWindowModality(Qt::ApplicationModal);
+    box->show();
+}
+
+// A second window, never shown, is filled from the settings the usual way and its controls are copied one by one, by name: a control added to a page
+// later is reloaded without being listed here. (Languages and Other applications act at once and have nothing pending.)
+void PreferencesDialog::reloadControls() {
+    const PreferencesDialog fresh;
+    const auto each = [&](auto* type, const auto& copy) {
+        using Control = std::remove_pointer_t<decltype(type)>;
+        const auto controls = ui.stackedWidget->findChildren<Control*>();
+        for(Control* control : controls) {
+            if(control->objectName().isEmpty() || control->objectName().startsWith(QLatin1String("qt_"))) continue;   // (parts of another control)
+            if(const auto* from = fresh.ui.stackedWidget->template findChild<Control*>(control->objectName())) copy(control, from);
+        }
+    };
+    if(ui.lockMargins->isChecked()) lockMargins(false);
+    each(static_cast<QCheckBox*>(nullptr), [](QCheckBox* to, const QCheckBox* from) { to->setChecked(from->isChecked()); });
+    each(static_cast<QRadioButton*>(nullptr), [](QRadioButton* to, const QRadioButton* from) { if(from->isChecked()) to->setChecked(true); });
+    each(static_cast<QSpinBox*>(nullptr), [](QSpinBox* to, const QSpinBox* from) { to->setValue(from->value()); });
+    each(static_cast<QDoubleSpinBox*>(nullptr), [](QDoubleSpinBox* to, const QDoubleSpinBox* from) { to->setValue(from->value()); });
+    each(static_cast<QComboBox*>(nullptr), [](QComboBox* to, const QComboBox* from) {
+        to->setCurrentIndex(from->currentIndex());
+        if(to->isEditable()) to->setEditText(from->currentText());
+    });
+    each(static_cast<QLineEdit*>(nullptr), [](QLineEdit* to, const QLineEdit* from) { if(!to->isReadOnly()) to->setText(from->text()); });
+    shownStatusInfo_ = fresh.shownStatusInfo_;
+    shownClassicMenu_ = fresh.shownClassicMenu_;
+    shownDefault_ = {};
+    syncFoldersPage();
+    warningCounter_ = 0;   // what is on the screen is what the settings say
+    ui.warningLabel->hide();
+
+    const int at = ui.stackedWidget->indexOf(libraries_), current = ui.stackedWidget->currentIndex();
+    auto* old = libraries_;
+    libraries_ = new ExplorerLibrariesPage(ui.stackedWidget);   // its pending choices go with the old page
+    ui.stackedWidget->insertWidget(at, libraries_);
+    ui.stackedWidget->removeWidget(old);
+    ui.stackedWidget->setCurrentIndex(current);
+    delete old;
 }
 
 void PreferencesDialog::accept() {

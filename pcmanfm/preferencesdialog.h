@@ -47,6 +47,8 @@ public:
     // Folder Options changed these keys while this non-modal window was open: refresh only them,
     // leaving any unsaved edit on other pages alone, so accepting here cannot restore the old values.
     void syncFolderOptions();
+    // Everything was reset ("Reset everything…" here or in another process): every control shows the value in force, pending changes are dropped.
+    void reloadControls();
 
     // Wave 31: the question asked after the user picks ANOTHER interface language ("restart the program to apply it correctly"): a modal
     // ExplorerMessageBox with "Reiniciar agora" and "Reiniciar depois"; the default, Esc and the X are "depois". Built here, in one place, so the
@@ -66,6 +68,7 @@ protected Q_SLOTS:
 
 private:
     QComboBox* newTabOpens_ = nullptr;   // w20 (H6): "Abrir novas abas em: Início | Esta pasta" (Behavior/NewTabOpensHome)
+    void askToResetEverything();   // the button of the footer (explorerresetdefaults.h)
     void askToRestartForLanguage();   // opens the box above over this dialog (one at a time); "agora" restarts through Application::restartForLanguage()
     void initLanguagePage(Settings& settings);   // w29: Idioma (a page added in code; docs/fidelity/i18n-l7.md)
     void initPortalPage();   // w31 FD-9: "Usar este diálogo em outros aplicativos" (opt-in of the file portal; docs/fidelity/file-dialog-portal.md)
