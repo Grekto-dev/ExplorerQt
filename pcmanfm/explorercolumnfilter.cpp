@@ -16,10 +16,6 @@
 #include <QWheelEvent>
 
 namespace PCManFM {
-namespace {
-QString ftr(const char* source) { return QCoreApplication::translate("PCManFM::ExplorerColumnFilter", source); }
-}
-
 // ---- the groups -----------------------------------------------------------------------------------------------------------------------------
 namespace ExplorerFilterRules {
 
@@ -63,35 +59,35 @@ ExplorerFilterGroup nameGroup(const QString& displayName) {
             return {QString::fromLatin1(r.key), QString(QLatin1Char(r.first)).toUpper() + QStringLiteral(" \u2013 ") + QString(QLatin1Char(r.last)).toUpper(), order};
         ++order;
     }
-    return {QStringLiteral("other"), ftr("Outros"), order};
+    return {QStringLiteral("other"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Outros"), order};
 }
 
 ExplorerFilterGroup sizeGroup(quint64 bytes) {
     constexpr quint64 KB = 1024, MB = KB * 1024, GB = MB * 1024;
-    if(bytes == 0) return {QStringLiteral("empty"), ftr("Vazio (0 KB)"), 0};
-    if(bytes <= 16 * KB) return {QStringLiteral("tiny"), ftr("Minúsculo (0 a 16 KB)"), 1};
-    if(bytes <= MB) return {QStringLiteral("small"), ftr("Pequeno (16 KB a 1 MB)"), 2};
-    if(bytes <= 128 * MB) return {QStringLiteral("medium"), ftr("Médio (1 a 128 MB)"), 3};
-    if(bytes <= GB) return {QStringLiteral("large"), ftr("Grande (128 MB a 1 GB)"), 4};
-    if(bytes <= 4 * GB) return {QStringLiteral("huge"), ftr("Enorme (1 a 4 GB)"), 5};
-    return {QStringLiteral("giant"), ftr("Gigante (superior a 4 GB)"), 6};
+    if(bytes == 0) return {QStringLiteral("empty"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Vazio (0 KB)"), 0};
+    if(bytes <= 16 * KB) return {QStringLiteral("tiny"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Minúsculo (0 a 16 KB)"), 1};
+    if(bytes <= MB) return {QStringLiteral("small"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Pequeno (16 KB a 1 MB)"), 2};
+    if(bytes <= 128 * MB) return {QStringLiteral("medium"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Médio (1 a 128 MB)"), 3};
+    if(bytes <= GB) return {QStringLiteral("large"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Grande (128 MB a 1 GB)"), 4};
+    if(bytes <= 4 * GB) return {QStringLiteral("huge"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Enorme (1 a 4 GB)"), 5};
+    return {QStringLiteral("giant"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Gigante (superior a 4 GB)"), 6};
 }
 
-ExplorerFilterGroup unspecifiedGroup() { return {QStringLiteral("unspecified"), ftr("Não Especificado"), 100}; }
+ExplorerFilterGroup unspecifiedGroup() { return {QStringLiteral("unspecified"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Não Especificado"), 100}; }
 
 ExplorerFilterGroup dateGroup(qint64 secs, const Calendar& c) {
     if(secs <= 0) return unspecifiedGroup();
     // the names and the order (oldest first) are the list's on the reference; last year and before are all "a long time ago"
-    if(secs >= c.afterTomorrow) return {QStringLiteral("future"), ftr("Alguma data futura"), 9};
-    if(secs >= c.tomorrow) return {QStringLiteral("tomorrow"), ftr("Amanhã"), 8};
-    if(secs >= c.today) return {QStringLiteral("today"), ftr("Hoje"), 7};
-    if(secs >= c.yesterday) return {QStringLiteral("yesterday"), ftr("Ontem"), 6};
-    if(secs >= c.week) return {QStringLiteral("week"), ftr("Anteriormente nesta semana"), 5};
-    if(secs >= c.lastWeek) return {QStringLiteral("lastweek"), ftr("Semana passada"), 4};
-    if(secs >= c.month) return {QStringLiteral("month"), ftr("Anteriormente neste mês"), 3};
-    if(secs >= c.lastMonth) return {QStringLiteral("lastmonth"), ftr("Último mês"), 2};
-    if(secs >= c.year) return {QStringLiteral("year"), ftr("Anteriormente neste ano"), 1};
-    return {QStringLiteral("older"), ftr("Há muito tempo"), 0};
+    if(secs >= c.afterTomorrow) return {QStringLiteral("future"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Alguma data futura"), 9};
+    if(secs >= c.tomorrow) return {QStringLiteral("tomorrow"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Amanhã"), 8};
+    if(secs >= c.today) return {QStringLiteral("today"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Hoje"), 7};
+    if(secs >= c.yesterday) return {QStringLiteral("yesterday"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Ontem"), 6};
+    if(secs >= c.week) return {QStringLiteral("week"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Anteriormente nesta semana"), 5};
+    if(secs >= c.lastWeek) return {QStringLiteral("lastweek"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Semana passada"), 4};
+    if(secs >= c.month) return {QStringLiteral("month"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Anteriormente neste mês"), 3};
+    if(secs >= c.lastMonth) return {QStringLiteral("lastmonth"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Último mês"), 2};
+    if(secs >= c.year) return {QStringLiteral("year"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Anteriormente neste ano"), 1};
+    return {QStringLiteral("older"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Há muito tempo"), 0};
 }
 
 ExplorerFilterGroup textGroup(const QString& text) {
@@ -133,7 +129,7 @@ ExplorerColumnFilterPopup::ExplorerColumnFilterPopup(QWidget* parent) : QWidget(
     bar_->setStyleSheet(explorerScrollBarStyleSheet(false));
     bar_->hide();
     connect(bar_, &QScrollBar::valueChanged, this, qOverload<>(&QWidget::update));
-    setAccessibleName(ftr("Filtrar coluna"));
+    setAccessibleName(QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Filtrar coluna"));
 }
 
 void ExplorerColumnFilterPopup::setRows(const QVector<Row>& rows) {
