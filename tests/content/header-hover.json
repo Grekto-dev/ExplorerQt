@@ -1,0 +1,63 @@
+{
+ "what": "The titles of the columns of Windows 11 Explorer (Details), measured at 100 % on 2026-12-26. Colours are of the pixels; px of the window.",
+ "height": 25,
+ "light": {
+  "rest": "#ffffff",
+  "divider": "#e5e5e5",
+  "text": "#4c607a",
+  "hover": "#d9ebf9",
+  "pressed": "#bcdcf4",
+  "corners": [
+   [
+    "#f2f8fd",
+    "#dcecf9"
+   ],
+   [
+    "#dcecf9",
+    "#d9ebf9"
+   ]
+  ]
+ },
+ "dark": {
+  "rest": "#191919",
+  "divider": "#636363",
+  "text": "#dedede",
+  "hover": "#434343",
+  "pressed": "#838383",
+  "corners": [
+   [
+    "#434343",
+    "#434343"
+   ],
+   [
+    "#434343",
+    "#434343"
+   ]
+  ]
+ },
+ "plate": {
+  "covers_own_divider": true,
+  "covers_previous_divider": false,
+  "first_title_begins_at_the_edge_of_the_list": true
+ },
+ "divider": {
+  "lights": "the title it resizes",
+  "cursor": "resize"
+ },
+ "fade_ms": 0,
+ "dragging_a_divider": "the title it resizes keeps the hover colour",
+ "arrow_of_the_first_title": {
+  "column": [
+   168,
+   439
+  ],
+  "apex_x": 315
+ },
+ "filter_button": {
+  "width": 15,
+  "line_light": "#c3d3e0",
+  "line_dark": "#565656",
+  "drawn_by_the_app": false,
+  "why": "it opens the filter of the column, which the application does not have"
+ }
+}

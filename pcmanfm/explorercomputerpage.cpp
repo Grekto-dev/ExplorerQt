@@ -20,6 +20,7 @@
 
 #include <QApplication>
 #include <QContextMenuEvent>
+#include <QCursor>
 #include <QFontMetrics>
 #include <QHelpEvent>
 #include <QIcon>
@@ -45,7 +46,9 @@ using namespace ExplorerComputerMetrics;
 namespace {
 // Marquee auto-scroll (NOT measured): the margin and the tick of Qt's item views; the step grows with the distance into / past the edge.
 constexpr int kBandScrollMargin = 16, kBandScrollMaxStep = 48, kBandScrollIntervalMs = 50;
-constexpr int kDetailsHeaderBottom = 6 + 25;   // the Details column header covers the top of the viewport
+constexpr int kFirstTitleInset = 24;          // measured: the arrow of the first title is centred on what follows its indent
+constexpr int kColumnTitleHeight = 25;        // measured: the titles of the columns, y136..160 of the window
+constexpr int kDetailsHeaderBottom = 6 + kColumnTitleHeight;   // the Details column header covers the top of the viewport
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -128,7 +131,7 @@ struct ExplorerComputerPage::Tokens {
         // measured in dark only (marquee / Ctrl / Shift frames); light keeps one look for every selected tile (NOT MEASURED)
         otherSelFill = dark ? QColor(98, 98, 98) : selFill;
         otherSelBorder = dark ? QColor(96, 205, 255) : selBorder;
-        columnText = secondary;
+        columnText = c.headerText;
     }
 };
 
@@ -150,6 +153,7 @@ ExplorerComputerPage::ExplorerComputerPage(ExplorerComputerSource* source, QWidg
     connect(verticalScrollBar(), &QScrollBar::valueChanged, this, [this] { placeRenameEditor(); });
     connect(horizontalScrollBar(), &QScrollBar::valueChanged, this, [this] { placeRenameEditor(); });
     connect(horizontalScrollBar(), &QScrollBar::valueChanged, viewport(), qOverload<>(&QWidget::update));
+    connect(horizontalScrollBar(), &QScrollBar::valueChanged, this, &ExplorerComputerPage::followColumnUnderPointer);
     for(QScrollBar* bar : {verticalScrollBar(), horizontalScrollBar()})   // the band follows a scroll (wheel or auto-scroll) under a still pointer
         connect(bar, &QScrollBar::valueChanged, this, [this] { if(band_.active) updateBandSelection(); });
     bandScrollTimer_.setParent(this);   // a member: it leaves the child list before QObject would delete it
@@ -341,6 +345,7 @@ void ExplorerComputerPage::rebuild() {
     horizontalScrollBar()->setSingleStep(kPitchX / 2);
     placeRenameEditor();
     if(band_.active) updateBandSelection();   // the items moved under the rectangle (resize, volume added / removed)
+    followColumnUnderPointer();   // another mode, another width
     viewport()->update();
 }
 
@@ -577,6 +582,29 @@ int ExplorerComputerPage::dividerAt(const QPoint& vp) const {
     const int hs = horizontalScrollBar()->value();
     for(int i = 0; i < 4; ++i) if(qAbs(vp.x() - (colRight(i) - hs)) <= 3) return i;
     return -1;
+}
+
+// As on Windows a title and the divider on its right are one cell (the divider is drawn right after the width of the column), and the first one
+// begins at the edge of the list.
+QRect ExplorerComputerPage::columnCell(int i) const {
+    const int hs = horizontalScrollBar()->value();
+    return QRect(QPoint((i > 0 ? colRight(i - 1) + 1 : 0) - hs, 0), QPoint(colRight(i) - hs, kColumnTitleHeight - 1));
+}
+
+int ExplorerComputerPage::columnAt(const QPoint& vp) const {
+    if(mode_ != Mode::Details || vp.y() < 0 || vp.y() >= kColumnTitleHeight) return -1;
+    if(const int i = dividerAt(vp); i >= 0) return i;   // where a divider can be dragged: the title it resizes
+    for(int i = 0; i < 4; ++i) if(columnCell(i).contains(vp)) return i;
+    return -1;
+}
+
+void ExplorerComputerPage::setHoverColumn(int i) {
+    if(i == hoverColumn_) return;
+    for(const int cell : {std::exchange(hoverColumn_, i), i}) if(cell >= 0) viewport()->update(columnCell(cell));
+}
+
+void ExplorerComputerPage::followColumnUnderPointer() {
+    setHoverColumn(mode_ == Mode::Details && viewport()->underMouse() ? columnAt(viewport()->mapFromGlobal(QCursor::pos())) : -1);
 }
 
 void ExplorerComputerPage::fitColumn(int i) {   // double click on a divider: the width the content needs
@@ -1177,6 +1205,7 @@ void ExplorerComputerPage::mouseMoveEvent(QMouseEvent* event) {
         if(event->buttons() & Qt::LeftButton) moveBand(event->position().toPoint());
         else endBand();   // the release was lost (grab taken by another window)
     }
+    setHoverColumn(band_.active ? -1 : columnAt(event->position().toPoint()));
     viewport()->setCursor(!band_.active && dividerAt(event->position().toPoint()) >= 0 ? Qt::SplitHCursor : Qt::ArrowCursor);
     QString id;
     int group = -1;
@@ -1205,6 +1234,7 @@ void ExplorerComputerPage::focusOutEvent(QFocusEvent* e) { QAbstractScrollArea::
 
 bool ExplorerComputerPage::viewportEvent(QEvent* event) {
     if(event->type() == QEvent::UngrabMouse) endBand();
+    if(event->type() == QEvent::Leave) setHoverColumn(-1);
     if(band_.active && (event->type() == QEvent::ContextMenu || event->type() == QEvent::ToolTip)) { event->accept(); return true; }
     if(event->type() == QEvent::ToolTip) {
         auto* he = static_cast<QHelpEvent*>(event);
@@ -1446,20 +1476,18 @@ void ExplorerComputerPage::paintDetailsRow(QPainter& p, const Item& it, const QR
 void ExplorerComputerPage::paintColumnHeader(QPainter& p, const QRect& r, const Tokens& t) {
     p.fillRect(r, t.bg);
     const QFont f = textFont();
-    const QFontMetrics fm(f, viewport());
     p.setFont(f);
     p.setPen(t.columnText);
-    const int base = r.y() + (r.height() + fm.ascent() - fm.descent()) / 2;
     const int hs = horizontalScrollBar()->value();
     const struct { int left; int right; const char* title; } cols[] = {
         {kLeftMargin, colRight(0), QT_TR_NOOP("Nome")}, {colRight(0), colRight(1), QT_TR_NOOP("Tipo")}, {colRight(1), colRight(2), QT_TR_NOOP("Tamanho Total")}, {colRight(2), colRight(3), QT_TR_NOOP("Espaço livre")}};
-    for(const auto& c : cols) {
-        p.drawText(QPoint(c.left - hs + (c.left == kLeftMargin ? 16 : 7), base), tr(c.title));
-        p.fillRect(QRect(c.right - hs, r.y(), 1, r.height()), t.divider);
-    }
+    for(const auto& c : cols) p.fillRect(QRect(c.right - hs, r.y(), 1, kColumnTitleHeight), t.divider);
+    if(hoverColumn_ >= 0) explorerPaintHeaderPlate(&p, columnCell(hoverColumn_), false, dark());
+    for(const auto& c : cols)   // as high as the titles of a folder (tst_headerhover compares them)
+        p.drawText(QRect(c.left - hs + (c.left == kLeftMargin ? 16 : 7), r.y(), kColumnMax, kColumnTitleHeight), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextSingleLine, tr(c.title));
     // sort arrow of the active column, centred at the top edge like the Win32 header (UNMEASURED beyond the Name column)
     const int idx = sort_ == Sort::Name ? 0 : sort_ == Sort::Type ? 1 : sort_ == Sort::TotalSize ? 2 : 3;
-    const int cx = (cols[idx].left + cols[idx].right) / 2 - hs;
+    const int cx = ((idx > 0 ? cols[idx].left : kFirstTitleInset) + cols[idx].right) / 2 - hs;
     p.setRenderHint(QPainter::Antialiasing, true);
     p.setPen(QPen(t.chevron, 1.0));
     const bool asc = order_ == Qt::AscendingOrder;
@@ -1486,9 +1514,13 @@ void ExplorerComputerPage::paintHeader(QPainter& p, const Group& g, const QRect&
 }
 
 void ExplorerComputerPage::paintEvent(QPaintEvent* event) {
-    Q_UNUSED(event);
     const Tokens t(dark());
     QPainter p(viewport());
+    if(mode_ == Mode::Details && event->rect().bottom() < kDetailsHeaderBottom) {   // only titles changed: the drives below are not drawn again
+        p.setRenderHint(QPainter::TextAntialiasing, true);
+        paintColumnHeader(p, QRect(0, 0, viewport()->width(), kDetailsHeaderBottom), t);
+        return;
+    }
     p.fillRect(viewport()->rect(), t.bg);
     const int hs = horizontalScrollBar()->value(), vs = verticalScrollBar()->value();
     p.setRenderHint(QPainter::TextAntialiasing, true);
