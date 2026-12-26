@@ -12,6 +12,7 @@
 #include <QKeySequence>
 #include <QMimeData>
 #include "explorercolumnfilter.h"
+#include <QCoreApplication>
 #include "explorercontent.h"
 #include "explorericons.h"
 #include "explorerstyle_nav.h"
@@ -227,13 +228,21 @@ void ExplorerComputerPage::refresh() {
 }
 
 namespace {
-// The group of a drive in one column of Details (Name, Type, Total Size, Free space). The groups of This PC were NOT measured: those of a folder.
+// The group of a drive in one column of Details (Name, Type, Total Size, Free space). Measured on This PC: Total Size "0 - 16 GB" and
+// "16 GB - 80 GB", Free space in tenths ("10% - 19% livres"), what has neither is "Não Especificado". NOT measured: drives over 80 GB.
 ExplorerFilterGroup driveGroup(const ExplorerDriveEntry& e, int column) {
-    switch(column) {
-    case 0: return ExplorerFilterRules::nameGroup(e.name);
-    case 1: return ExplorerFilterRules::textGroup(e.typeText());
-    default: return hasCapacity(e) ? ExplorerFilterRules::sizeGroup(quint64(column == 2 ? e.total : e.free)) : ExplorerFilterRules::unspecifiedGroup();
+    if(column == 0) return ExplorerFilterRules::nameGroup(e.name);
+    if(column == 1) return ExplorerFilterRules::textGroup(e.typeText());
+    if(!hasCapacity(e) || e.total <= 0) return ExplorerFilterRules::unspecifiedGroup();
+    if(column == 2) {
+        constexpr qint64 GB = qint64(1) << 30;
+        if(e.total <= 16 * GB) return {QStringLiteral("to16"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "0 - 16 GB"), 0};
+        if(e.total <= 80 * GB) return {QStringLiteral("to80"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "16 GB - 80 GB"), 1};
+        return {QStringLiteral("over80"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Mais de 80 GB"), 2};
     }
+    const int tenth = qBound(0, int(double(e.free) * 10 / double(e.total)), 9);
+    return {QStringLiteral("free%1").arg(tenth),
+            QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "%1% - %2% livres").arg(tenth * 10).arg(tenth == 9 ? 100 : tenth * 10 + 9), tenth};
 }
 }
 

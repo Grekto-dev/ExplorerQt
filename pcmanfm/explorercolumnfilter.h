@@ -61,6 +61,7 @@ public:
     // `corner` is the global point of the arrow's line under the header: the list starts there (to its left in a right-to-left layout). `anchor`
     // is the arrow itself (global): a press on it closes the list and is not passed on, so it does not open again.
     void popupAt(const QPoint& corner, int headerHeight, const QRect& anchor);
+    QRect listRect() const;           // the list itself: the widget is larger by the shadow right of it and under it (with a compositor)
     QRect rowRect(int row) const;     // widget coordinates; empty when scrolled out of the list
     QRect checkRect(int row) const;
     void toggle(int row);       // its check box: the list stays
@@ -85,7 +86,7 @@ private:
     QVector<Row> rows_;
     QScrollBar* bar_ = nullptr;
     QRect anchor_;
-    int current_ = -1, pressed_ = -1, wheelRest_ = 0;
+    int current_ = -1, pressed_ = -1, wheelRest_ = 0, shadow_ = 0;
     bool cancelled_ = false;
 };
 
@@ -104,6 +105,9 @@ public:
     int arrowAt(const QPoint& viewportPos) const;   // the section whose arrow is under the point, -1 = none
     int focusSection() const { return focus_; }     // the column with the frame: the list is open, or was closed with Esc
     void open(int section);
+    // The titles become a Tab stop after the list (measured in a folder window): Left / Right walk the columns, Down opens the filter,
+    // Space and Enter sort.
+    void setKeyboardReach(QWidget* list);
     ExplorerColumnFilterPopup* popup() const { return popup_; }
     bool eventFilter(QObject* watched, QEvent* event) override;
 private:
@@ -111,6 +115,8 @@ private:
     void setFocusSection(int section);
     void clearSelection();
     void watchProxy();
+    bool keyOnTitles(QEvent* event);
+    int lastColumn_ = -1;   // where the keyboard was on the titles
     QTreeView* tree_;
     QHeaderView* header_;
     QPointer<ExplorerColumnFilterPopup> popup_;

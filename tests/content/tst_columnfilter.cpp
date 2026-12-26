@@ -29,6 +29,7 @@
 #include <QLineEdit>
 #include <QMimeData>
 #include <QScrollBar>
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTreeView>
 #include <memory>
@@ -168,6 +169,11 @@ class ColumnFilterTest : public QObject {
         return true;
     }
     static QString typeOf(const QString& name) { return explorerTypeText(name, false); }
+    static int widest(ExplorerColumnFilterPopup* popup) {
+        int w = 0;
+        for(const QString& label : labels(popup)) w = qMax(w, QFontMetrics(popup->font()).horizontalAdvance(label));
+        return w;
+    }
     static int groupCalls() {   // items classified so far (a test hook: the Release build has none)
 #ifdef EXPLORER_TEST_HOOKS
         return explorerColumnGroupCallsForTests();
@@ -187,9 +193,9 @@ private Q_SLOTS:
                 e.uri = u"file:///tmp/fx/"_s + e.id; e.total = total << 30; e.free = free << 30; e.fsType = u"NTFS"_s;
                 c->list << e;
             };
-            drive("a", u"alfa"_s, 300, 30);
-            drive("m", u"mike"_s, 100, 90);
-            drive("t", u"tango"_s, 200, 10);
+            drive("a", u"alfa"_s, 90, 3);
+            drive("m", u"mike"_s, 10, 9);
+            drive("t", u"tango"_s, 50, 1);
             return static_cast<ExplorerComputerSource*>(c);
         });
     }
@@ -253,8 +259,10 @@ private Q_SLOTS:
         const QRect cell = filterOf(tree)->cellRect(kName), arrow = filterOf(tree)->arrowRect(kName);
         QVERIFY(arrow.right() < cell.right() && arrow.left() == cell.right() + 1 - 15);
         const int calls = groupCalls();
+        const QSignalSpy pressedTitles(h, &QHeaderView::sectionPressed);
         press(h->viewport(), arrow.center());
         QTest::qWait(30);
+        QCOMPARE(pressedTitles.size(), 0);   // the header never sees the press: no held-down colour, no sort
         QVERIFY2(!popupOf(tree), "the list opens when the button is let go");
         QCOMPARE(groupCalls(), calls);
         release(h->viewport(), arrow.center());
@@ -264,8 +272,11 @@ private Q_SLOTS:
         QCOMPARE(h->sortIndicatorOrder(), order);
         // measured: the left border of the list is the line of the arrow (end of the column - 15), its top border the pixel under the titles
         QCOMPARE(popup->geometry().topLeft(), h->viewport()->mapToGlobal(QPoint(cell.right() - 15, 25)));
-        QCOMPARE(popup->height(), 2 + 25 * popup->rowCount());
-        QCOMPARE(popup->checkRect(0), QRect(9, 1 + 6, 13, 13));
+        // measured: rows of 21 with 2 above and below inside a 1 px border (21 n + 6), check box 13 x 13 at x 9, 4 into the row
+        QCOMPARE(popup->listRect().height(), 21 * popup->rowCount() + 6);
+        QCOMPARE(popup->rowRect(1), QRect(1, 3 + 21, popup->listRect().width() - 2, 21));
+        QCOMPARE(popup->checkRect(0), QRect(9, 3 + 4, 13, 13));
+        QCOMPARE(popup->listRect().width(), QFontMetrics(popup->font()).horizontalAdvance(u"A – E"_s) > 0 ? widest(popup) + 136 : 0);
         QCOMPARE(labels(popup), QStringList({u"A – E"_s, u"F – L"_s, u"S – Z"_s}));
         closeList(tree);
         QVERIFY(!popupOf(tree));
@@ -494,13 +505,23 @@ private Q_SLOTS:
         QTest::qWait(50);
         QVERIFY(!popupOf(tree));
         QCOMPARE(shown(tree), QStringList({u"zulu.pdf"_s}));
-        // Enter does as the name
+        // Enter with something checked closes and keeps it, wherever the highlight is (measured)
         popup = openList(tree, kName);
         QVERIFY(popup);
         QCOMPARE(popup->rowCount(), 3);   // its own column keeps every group
+        QCOMPARE(popup->currentRow(), 0);
         QTest::keyClick(popup, Qt::Key_Return);
         QTRY_VERIFY(!popupOf(tree));
-        QCOMPARE(shown(tree).size(), 3);
+        QCOMPARE(shown(tree), QStringList({u"zulu.pdf"_s}));
+        // a letter goes to its group; with none checked Enter takes the highlighted one alone
+        popup = openList(tree, kName);
+        QVERIFY(popup && check(popup, u"S – Z"_s));
+        QCOMPARE(shown(tree).size(), 6);
+        QTest::keyClicks(popup, u"f"_s);
+        QCOMPARE(popup->currentRow(), rowOf(popup, u"F – L"_s));
+        QTest::keyClick(popup, Qt::Key_Return);
+        QTRY_VERIFY(!popupOf(tree));
+        QCOMPARE(shown(tree), QStringList({u"kilo.txt"_s, u"lima.pdf"_s}));
         // a press on the arrow that opened the list closes it and opens nothing
         popup = openList(tree, kDate);
         QVERIFY(popup);
@@ -575,7 +596,7 @@ private Q_SLOTS:
         QVERIFY(popup->rowCount() > 60);
         auto* bar = popup->findChild<QScrollBar*>();
         QVERIFY(bar && bar->isVisible());
-        QVERIFY(popup->screen()->availableGeometry().contains(popup->geometry()));
+        QVERIFY(popup->screen()->availableGeometry().contains(popup->listRect().translated(popup->pos())));
         const int last = popup->rowCount() - 1;
         QVERIFY(!popup->rowRect(last).isValid());
         QTest::keyClick(popup, Qt::Key_End);
@@ -594,7 +615,7 @@ private Q_SLOTS:
         const int last = kSize;
         auto* popup = openList(tree, last);
         if(popup) {
-            QVERIFY2(screen.contains(popup->geometry()), qPrintable(u"%1,%2 %3x%4"_s.arg(popup->x()).arg(popup->y()).arg(popup->width()).arg(popup->height())));
+            QVERIFY2(screen.contains(popup->listRect().translated(popup->pos())), qPrintable(u"%1,%2 %3x%4"_s.arg(popup->x()).arg(popup->y()).arg(popup->width()).arg(popup->height())));
             closeList(tree);
         }
         w.reset();
@@ -607,7 +628,7 @@ private Q_SLOTS:
         QVERIFY(arrow.center().x() < cell.center().x() && arrow.left() >= cell.left());
         popup = openList(tree, kName);
         QVERIFY(popup);
-        QCOMPARE(popup->geometry().right() + 1, h->viewport()->mapToGlobal(QPoint(cell.left() + 15, 25)).x());
+        QCOMPARE(popup->x() + popup->listRect().width(), h->viewport()->mapToGlobal(QPoint(cell.left() + 15, 25)).x());
         QVERIFY(popup->checkRect(0).center().x() > popup->width() / 2);
         QVERIFY(check(popup, u"F – L"_s));
         QCOMPARE(shown(tree).size(), 2);
@@ -622,9 +643,9 @@ private Q_SLOTS:
         const QRect screen = w->screen()->availableGeometry();
         popup->popupAt(screen.topRight() + QPoint(-40, 100), 25, QRect());
         QTest::qWait(50);
-        QCOMPARE(popup->width(), 520);
-        QCOMPARE(popup->height(), 2 * 25 + 2);
-        QVERIFY(screen.contains(popup->geometry()));
+        QCOMPARE(popup->listRect().width(), 520);
+        QCOMPARE(popup->listRect().height(), 2 * 21 + 6);
+        QVERIFY(screen.contains(popup->listRect().translated(popup->pos())));
         delete popup;
     }
 
@@ -640,9 +661,131 @@ private Q_SLOTS:
         auto* popup = openList(treeOf(*w), kName);
         QVERIFY(popup);
         QTest::qWait(100);
-        QCOMPARE(popup->height(), popup->rowCount() * 25 + 2);
+        QCOMPARE(popup->listRect().height(), popup->rowCount() * 21 + 6);
         QCOMPARE(popup->windowHandle()->geometry(), popup->geometry());
         QVERIFY(second.contains(popup->geometry()));
+    }
+
+    // Measured: the list does not open upwards at the bottom of the screen: it gets shorter, then moves up over the titles.
+    void atTheBottomOfTheScreen() {
+        for(int i = 0; i < 60; ++i) write(dir() + u"/f.e%1"_s.arg(i, 2, 10, QLatin1Char('0')), 1);
+        auto w = open(dir(), 66);
+        const QRect screen = w->screen()->availableGeometry();
+        QTreeView* tree = treeOf(*w);
+        w->move(screen.left(), screen.bottom() - 330);
+        QTest::qWait(150);
+        auto* popup = openList(tree, kType);
+        QVERIFY(popup);
+        const int titlesBottom = tree->header()->viewport()->mapToGlobal(QPoint(0, 25)).y();
+        const QRect list = popup->listRect().translated(popup->pos());
+        QCOMPARE(list.bottom(), list.top() + list.height() - 1);
+        QVERIFY2(list.bottom() <= screen.bottom(), qPrintable(u"%1 > %2"_s.arg(list.bottom()).arg(screen.bottom())));
+        const int fit = (screen.bottom() + 1 - titlesBottom - 6) / 21;
+        QCOMPARE(list.height(), 21 * qMax(fit, 9) + 6);
+        if(fit >= 9) QCOMPARE(list.top(), titlesBottom);
+        else QCOMPARE(list.bottom(), screen.bottom());
+        closeList(tree);
+        w->move(screen.left(), screen.bottom() - 200);   // no room for 9 rows under the titles
+        QTest::qWait(150);
+        popup = openList(tree, kType);
+        if(popup) {
+            const QRect low = popup->listRect().translated(popup->pos());
+            QCOMPARE(low.height(), 21 * 9 + 6);
+            QCOMPARE(low.bottom(), screen.bottom());
+        }
+    }
+
+    // Measured: Tab from the list reaches the titles, Left / Right walk them around, Down opens the filter, Space and Enter sort.
+    void theKeyboardReachesTheTitles() {
+        auto w = open(dir(), 6);
+        QTreeView* tree = treeOf(*w);
+        QHeaderView* h = tree->header();
+        tree->setFocus();
+        QTest::qWait(50);
+        QTest::keyClick(QApplication::focusWidget(), Qt::Key_Tab);
+        QCOMPARE(QApplication::focusWidget(), static_cast<QWidget*>(h));
+        const int first = filterOf(tree)->focusSection();
+        QVERIFY(first >= 0);
+        QList<int> walk;
+        for(int i = 0; i < h->count() - h->hiddenSectionCount(); ++i) {
+            QTest::keyClick(h, Qt::Key_Right);
+            walk << filterOf(tree)->focusSection();
+        }
+        QCOMPARE(walk.last(), first);
+        QCOMPARE(QSet<int>(walk.cbegin(), walk.cend()).size(), walk.size());
+        QTest::keyClick(h, Qt::Key_Left);
+        const int left = filterOf(tree)->focusSection();
+        QCOMPARE(left, walk.at(walk.size() - 2));
+        QTest::keyClick(h, Qt::Key_Down);
+        QTRY_VERIFY(popupOf(tree));
+        QTest::keyClick(popupOf(tree), Qt::Key_Space);
+        QVERIFY(proxyOf(tree)->hasColumnFilter());
+        QTest::keyClick(popupOf(tree), Qt::Key_Escape);
+        QTRY_VERIFY(!popupOf(tree));
+        QVERIFY(!proxyOf(tree)->hasColumnFilter());
+        QVERIFY(tree->hasFocus());   // to the list, not back to the titles
+        QTest::keyClick(QApplication::focusWidget(), Qt::Key_Tab);
+        QCOMPARE(QApplication::focusWidget(), static_cast<QWidget*>(h));
+        QCOMPARE(filterOf(tree)->focusSection(), left);   // the column used last
+        QTest::keyClick(h, Qt::Key_Space);
+        QCOMPARE(h->sortIndicatorSection(), left);
+        QCOMPARE(h->sortIndicatorOrder(), Qt::AscendingOrder);
+        QVERIFY(tree->hasFocus());
+        QCOMPARE(filterOf(tree)->focusSection(), -1);
+        QTest::keyClick(QApplication::focusWidget(), Qt::Key_Tab);
+        QTest::keyClick(h, Qt::Key_Return);
+        QCOMPARE(h->sortIndicatorOrder(), Qt::DescendingOrder);
+        QCOMPARE(tree->model()->rowCount(), 6);
+        QTest::keyClick(QApplication::focusWidget(), Qt::Key_Tab);
+        QTest::keyClick(h, Qt::Key_Tab, Qt::ShiftModifier);
+        QVERIFY(tree->hasFocus());
+        QCOMPARE(filterOf(tree)->focusSection(), -1);
+    }
+
+    // Measured: a filtered title shows a check mark in the light theme and NOTHING in the dark one (the strip keeps the colour of the titles,
+    // under the pointer too).
+    void theTitleOfAFilteredColumn() {
+        for(const bool dark : {false, true}) {
+            ExplorerTheme::apply(dark ? ThemePreference::Dark : ThemePreference::Light);
+            auto w = open(dir(), 6);
+            QTreeView* tree = treeOf(*w);
+            QVERIFY(toggle(tree, kName, u"A – E"_s));
+            QHeaderView* h = tree->header();
+            auto* filter = filterOf(tree);
+            click(h->viewport(), QPoint(filter->cellRect(kDate).left() + 30, 12));   // the frame goes away
+            QTest::qWait(400);
+            const QRect cell = filter->cellRect(kName);
+            const QColor back = explorerContentTokens(dark).background;
+            const auto inks = [&](bool* allBack) {
+                const QImage image = h->viewport()->grab().toImage();
+                const qreal k = image.devicePixelRatio();
+                int black = 0;
+                *allBack = true;
+                for(int y = 2; y < 23; ++y)
+                    for(int x = cell.right() - 14; x < cell.right() - 1; ++x) {
+                        const QColor c = image.pixelColor(int((x + 0.5) * k), int((y + 0.5) * k));
+                        if(c.red() < 60 && c.green() < 60 && c.blue() < 60) ++black;
+                        if(c != back) *allBack = false;
+                    }
+                return black;
+            };
+            for(const bool over : {false, true}) {
+                const QPoint at(over ? cell.left() + 40 : cell.left() + 40, over ? 12 : 200);
+                QCursor::setPos(h->viewport()->mapToGlobal(at));
+                QTest::mouseMove(w->windowHandle(), w->mapFromGlobal(h->viewport()->mapToGlobal(at)));
+                QTest::qWait(120);
+                bool allBack = false;
+                const int black = inks(&allBack);
+                if(dark) QVERIFY2(allBack, over ? "dark, pointer: the strip of the arrow shows something" : "dark: the strip of the arrow shows something");
+                else QVERIFY2(black >= 8, qPrintable(u"light: no check mark (%1 dark pixels)"_s.arg(black)));
+                if(over) {   // the pointer is really lighting the title
+                    const QImage image = h->viewport()->grab().toImage();
+                    QVERIFY(image.pixelColor(int((cell.left() + 4.5) * image.devicePixelRatio()), int(4.5 * image.devicePixelRatio())) != back);
+                }
+            }
+            closeList(tree);
+        }
+        ExplorerTheme::apply(ThemePreference::System);
     }
 
     void nothingIsClassifiedWithoutAFilter() {
@@ -686,7 +829,13 @@ private Q_SLOTS:
         QVERIFY(filterOf(tree));
         QVERIFY(toggle(tree, kName, u"A – E"_s));
         QCOMPARE(shown(tree).size(), 3);
+        // measured: here (and not in a folder window) the address gets one more piece, the name of the group
+        auto* crumb = parts.findChild<QLabel*>(u"explorerFdFilterCrumb"_s);
+        QVERIFY(crumb);
+        QTRY_VERIFY(crumb->isVisible() && crumb->text().contains(u"A – E"_s));
+        QVERIFY(crumb->parentWidget()->rect().contains(crumb->geometry()));
         parts.setDirectory(other());
+        QTRY_VERIFY(!crumb->isVisible());
         QTRY_COMPARE(tree->model()->rowCount(), 2);
     }
 
@@ -806,6 +955,16 @@ private Q_SLOTS:
         QTest::keyClick(popup(), Qt::Key_Escape);
         QTRY_VERIFY(!popup());
         QCOMPARE(page->itemCount(), 3);
+        click(vp, arrow(2));
+        QTRY_VERIFY(popup());
+        QCOMPARE(labels(popup()), QStringList({u"0 - 16 GB"_s, u"16 GB - 80 GB"_s, u"Mais de 80 GB"_s}));
+        QTest::keyClick(popup(), Qt::Key_Escape);
+        QTRY_VERIFY(!popup());
+        click(vp, arrow(3));
+        QTRY_VERIFY(popup());
+        QCOMPARE(labels(popup()), QStringList({u"0% - 9% livres"_s, u"90% - 100% livres"_s}));
+        QTest::keyClick(popup(), Qt::Key_Escape);
+        QTRY_VERIFY(!popup());
         click(vp, arrow(0));
         QTRY_VERIFY(popup() && check(popup(), u"A – E"_s));
         // leaving This PC forgets it

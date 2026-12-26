@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorercolumnfilter.h"
+#include <QStyleOptionSlider>
+#include <QLinearGradient>
+#include <QFocusEvent>
+#include <QApplication>
+#include "explorercontextmenu.h"
 #include "explorercontent.h"
 
 #include <QCoreApplication>
@@ -103,38 +108,78 @@ ExplorerFilterGroup textGroup(const QString& text, bool label) {
 
 // ---- the list -------------------------------------------------------------------------------------------------------------------------------
 namespace {
-// Measured on the Windows 11 VM at 100 % (p21-notes/vm/shots/hdr/*-menu-*.png), logical px from the outer corner of the list:
-// border 1, rows of 25, check box 13x13 at x 9, plate of the current row from x 33 to width-4 (21 high), picture at x 40, text at x 61;
-// width = widest text + 136.
-constexpr int kRowH = 25, kBorder = 1, kCheckX = 9, kCheck = 13, kPlateX = 33, kPlateRight = 3, kPlateH = 21, kIconX = 40, kIconW = 15, kTextX = 61, kExtraW = 136;
-constexpr int kMaxW = 520, kMaxRows = 16, kBarW = 16;
+// Measured on the Windows 11 VM at 100 % (p21-notes/vm/MEASURE.md 6.8), logical px from the outer corner of the list: border 1, 2 above and below
+// the rows, rows of 21 (21 n + 6 in all), check box 13x13 at x 9, highlight from x 33 to 3 px before the right edge, picture 13x16 at x 41, text at
+// x 61; width = widest text + 136; shadow of 4 px right and below.
+constexpr int kRowH = 21, kBorder = 1, kPad = 2, kEdge = kBorder + kPad, kCheckX = 9, kCheck = 13, kPlateX = 33, kPlateRight = 3, kIconX = 41, kIconW = 13,
+              kIconH = 16, kTextX = 61, kExtraW = 136;
+constexpr int kMaxW = 520, kBarW = 16, kShadow = 4, kFewestRows = 9;
+constexpr int kShadowAlpha[kShadow] = {112, 84, 43, 15};   // 44, 33, 17, 6 %
 
-// The picture of a group: a small stack of cards in the accent colour (our own drawing).
+// The picture of a group: a small stack of cards in cyan (our own drawing), the same for every group.
 void paintGroupPicture(QPainter& p, const QRectF& box) {
     p.save();
     p.setRenderHint(QPainter::Antialiasing, true);
-    p.setPen(Qt::NoPen);
-    p.setBrush(QColor(0x1a, 0x8c, 0xd8));
-    p.drawRoundedRect(QRectF(box.x() + 3, box.y(), 11, 12), 2, 2);
-    p.setBrush(QColor(0xc7, 0xe3, 0xfa));
-    p.drawRoundedRect(QRectF(box.x(), box.y() + 2, 12, 13), 2, 2);
-    p.setBrush(QColor(0x4c, 0xc2, 0xff));
-    p.drawRoundedRect(QRectF(box.x() + 1, box.y() + 3, 10, 11), 1.5, 1.5);
+    p.setPen(QPen(QColor(0xf9, 0xf9, 0xf9), 0.8));
+    QLinearGradient cyan(box.topLeft(), box.bottomRight());
+    cyan.setColorAt(0, QColor(0x50, 0xe6, 0xff));
+    cyan.setColorAt(1, QColor(0x2e, 0xa8, 0xd2));
+    p.setBrush(cyan);
+    p.drawRoundedRect(QRectF(box.x() + 3, box.y(), 10, 12), 1.5, 1.5);
+    p.drawRoundedRect(QRectF(box.x() + 1.5, box.y() + 2, 10, 12), 1.5, 1.5);
+    p.drawRoundedRect(QRectF(box.x(), box.y() + 4, 10, 12), 1.5, 1.5);
     p.restore();
 }
+
+// The bar of a long list (measured): a pale track of 16, a thin grey thumb that widens, with its two arrows, under the pointer.
+class ListScrollBar : public QScrollBar {
+public:
+    explicit ListScrollBar(QWidget* parent) : QScrollBar(Qt::Vertical, parent) {
+        setAttribute(Qt::WA_Hover, true);
+        setStyleSheet(QStringLiteral("QScrollBar:vertical{width:16px;margin:16px 0;border:0}"
+                                     "QScrollBar::sub-line:vertical{height:16px;subcontrol-origin:margin;subcontrol-position:top;border:0}"
+                                     "QScrollBar::add-line:vertical{height:16px;subcontrol-origin:margin;subcontrol-position:bottom;border:0}"
+                                     "QScrollBar::handle:vertical{min-height:18px}"));
+    }
+protected:
+    void paintEvent(QPaintEvent*) override {
+        QStyleOptionSlider option;
+        initStyleOption(&option);
+        QPainter p(this);
+        p.fillRect(rect(), QColor(0xf0, 0xf0, 0xf0));
+        const QRect thumb = style()->subControlRect(QStyle::CC_ScrollBar, &option, QStyle::SC_ScrollBarSlider, this);
+        const bool over = underMouse() || isSliderDown();
+        const int w = over ? 6 : 2;
+        p.fillRect(QRect((width() - w) / 2, thumb.y(), w, thumb.height()), QColor(0x85, 0x85, 0x85));
+        if(!over) return;
+        p.setRenderHint(QPainter::Antialiasing, true);
+        p.setPen(Qt::NoPen);
+        p.setBrush(QColor(0x85, 0x85, 0x85));
+        const qreal x = width() / 2.0;
+        p.drawPolygon(QPolygonF({QPointF(x - 3, 10), QPointF(x + 3, 10), QPointF(x, 6)}));
+        p.drawPolygon(QPolygonF({QPointF(x - 3, height() - 10), QPointF(x + 3, height() - 10), QPointF(x, height() - 6)}));
+    }
+};
 }
 
 ExplorerColumnFilterPopup::ExplorerColumnFilterPopup(QWidget* parent) : QWidget(parent, Qt::Popup | Qt::FramelessWindowHint) {
     setObjectName(QStringLiteral("explorerColumnFilterPopup"));
     setMouseTracking(true);
     setFocusPolicy(Qt::StrongFocus);
-    setAttribute(Qt::WA_OpaquePaintEvent, true);
-    bar_ = new QScrollBar(Qt::Vertical, this);
-    bar_->setStyleSheet(explorerScrollBarStyleSheet(false));
+    if(ExplorerContextMenu::popupCompositingAvailable()) {   // our own shadow needs a see-through window
+        setWindowFlag(Qt::NoDropShadowWindowHint, true);
+        setAttribute(Qt::WA_TranslucentBackground, true);
+        shadow_ = kShadow;
+    } else {
+        setAttribute(Qt::WA_OpaquePaintEvent, true);
+    }
+    bar_ = new ListScrollBar(this);
     bar_->hide();
     connect(bar_, &QScrollBar::valueChanged, this, qOverload<>(&QWidget::update));
     setAccessibleName(QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Filtrar coluna"));
 }
+
+QRect ExplorerColumnFilterPopup::listRect() const { return QRect(0, 0, width() - shadow_, height() - shadow_); }
 
 void ExplorerColumnFilterPopup::setRows(const QVector<Row>& rows) {
     rows_ = rows;
@@ -142,13 +187,13 @@ void ExplorerColumnFilterPopup::setRows(const QVector<Row>& rows) {
     update();
 }
 
-int ExplorerColumnFilterPopup::visibleRows() const { return qMax(1, (height() - 2 * kBorder) / kRowH); }
+int ExplorerColumnFilterPopup::visibleRows() const { return qMax(1, (listRect().height() - 2 * kEdge) / kRowH); }
 
 QRect ExplorerColumnFilterPopup::rowRect(int row) const {
     const int place = row - bar_->value();
     if(row < 0 || row >= rows_.size() || place < 0 || place >= visibleRows()) return QRect();
-    const int w = width() - 2 * kBorder - (bar_->isHidden() ? 0 : kBarW);
-    return QRect(kBorder + (isRightToLeft() && !bar_->isHidden() ? kBarW : 0), kBorder + place * kRowH, w, kRowH);
+    const int bar = bar_->isHidden() ? 0 : kBarW;
+    return QRect(kBorder + (isRightToLeft() ? bar : 0), kEdge + place * kRowH, listRect().width() - 2 * kBorder - bar, kRowH);
 }
 
 QRect ExplorerColumnFilterPopup::checkRect(int row) const {
@@ -157,7 +202,10 @@ QRect ExplorerColumnFilterPopup::checkRect(int row) const {
     return QStyle::visualRect(layoutDirection(), r, QRect(r.x() + kCheckX - kBorder, r.y() + (kRowH - kCheck) / 2, kCheck, kCheck));
 }
 
+// Measured: under the titles, on the line of the arrow; at the right edge of the screen it slides in; at the bottom it does NOT open upwards: it
+// gets shorter (9 rows are the fewest seen) and then moves up over the titles, to the end of the work area.
 void ExplorerColumnFilterPopup::popupAt(const QPoint& corner, int headerHeight, const QRect& anchor) {
+    Q_UNUSED(headerHeight)
     anchor_ = anchor;
     cancelled_ = false;
     pressed_ = -1;
@@ -170,20 +218,19 @@ void ExplorerColumnFilterPopup::popupAt(const QPoint& corner, int headerHeight, 
         text = qMax(text, fm.horizontalAdvance(r.label));
         if(text + kExtraW >= kMaxW) break;
     }
-    const int wanted = qMin<int>(rows_.size(), kMaxRows);
-    int below = (avail.bottom() + 1 - corner.y() - 2 * kBorder) / kRowH;
-    const int above = (corner.y() - headerHeight - avail.top() - 2 * kBorder) / kRowH;
-    const bool up = below < qMin(wanted, 4) && above > below;
-    const int shown = qBound(1, up ? above : below, qMax(1, wanted));
-    const bool scrolls = shown < rows_.size();
+    const int n = int(rows_.size());
+    const int below = (avail.bottom() + 1 - corner.y() - 2 * kEdge) / kRowH;
+    const int most = (avail.height() - 2 * kEdge) / kRowH;
+    const int shown = qMax(1, qMin(qMin(n, qMax(below, kFewestRows)), most));
+    const bool scrolls = shown < n;
     const int w = qMin(qMin(text + kExtraW + (scrolls ? kBarW : 0), kMaxW), avail.width());
-    const int h = shown * kRowH + 2 * kBorder;
+    const int h = shown * kRowH + 2 * kEdge;
     int x = isRightToLeft() ? corner.x() - w : corner.x();
     x = qBound(avail.left(), x, avail.right() + 1 - w);
-    const int y = up ? corner.y() - headerHeight - h : corner.y();
-    setGeometry(x, y, w, h);
+    const int y = qMax(avail.top(), qMin(corner.y(), avail.bottom() + 1 - h));
+    setGeometry(x, y, w + shadow_, h + shadow_);
     bar_->setVisible(scrolls);
-    bar_->setRange(0, qMax<int>(0, rows_.size() - shown));
+    bar_->setRange(0, qMax(0, n - shown));
     bar_->setPageStep(shown);
     bar_->setValue(0);
     bar_->setGeometry(isRightToLeft() ? kBorder : w - kBorder - kBarW, kBorder, kBarW, h - 2 * kBorder);
@@ -213,8 +260,8 @@ void ExplorerColumnFilterPopup::chooseOnly(int row) {
 }
 
 int ExplorerColumnFilterPopup::rowAt(const QPoint& pos) const {
-    if(!rect().contains(pos) || pos.y() < kBorder) return -1;
-    const int row = bar_->value() + (pos.y() - kBorder) / kRowH;
+    if(!listRect().contains(pos) || pos.y() < kEdge) return -1;
+    const int row = bar_->value() + (pos.y() - kEdge) / kRowH;
     return rowRect(row).contains(pos) ? row : -1;
 }
 
@@ -231,8 +278,14 @@ void ExplorerColumnFilterPopup::ensureVisible(int row) {
 
 void ExplorerColumnFilterPopup::paintEvent(QPaintEvent*) {
     QPainter p(this);
-    p.fillRect(rect(), QColor(0x64, 0x64, 0x64));                        // the border
-    p.fillRect(rect().adjusted(1, 1, -1, -1), QColor(0xf9, 0xf9, 0xf9));   // white in the dark theme too
+    const QRect list = listRect();
+    for(int i = 0; i < shadow_; ++i) {   // right and below only
+        const QColor shade(0, 0, 0, kShadowAlpha[i]);
+        p.fillRect(QRect(list.right() + 1 + i, list.top() + shadow_, 1, list.height() - shadow_ + i), shade);
+        p.fillRect(QRect(list.left() + shadow_, list.bottom() + 1 + i, list.width() - shadow_ + i + 1, 1), shade);
+    }
+    p.fillRect(list, QColor(0x64, 0x64, 0x64));                        // the border
+    p.fillRect(list.adjusted(1, 1, -1, -1), QColor(0xf9, 0xf9, 0xf9));   // white in the dark theme too
     p.setRenderHint(QPainter::TextAntialiasing, true);
     const Qt::LayoutDirection dir = layoutDirection();
     const int last = qMin<int>(rows_.size(), bar_->value() + visibleRows());
@@ -240,13 +293,13 @@ void ExplorerColumnFilterPopup::paintEvent(QPaintEvent*) {
         const Row& row = rows_.at(i);
         const QRect r = rowRect(i);
         const int left = r.x() - kBorder;   // positions below are from the outer corner
+        const int outer = r.width() + 2 * kBorder;
         const auto at = [&](int x, int y, int w, int h) { return QStyle::visualRect(dir, r, QRect(left + x, r.y() + y, w, h)); };
-        const int plateW = r.width() + 2 * kBorder - kPlateX - kPlateRight;
         p.setRenderHint(QPainter::Antialiasing, true);
         if(i == current_) {
             p.setPen(QPen(QColor(0x00, 0x78, 0xd4), 1));
             p.setBrush(QColor(0xc7, 0xe3, 0xfa));
-            p.drawRoundedRect(QRectF(at(kPlateX, (kRowH - kPlateH) / 2, plateW, kPlateH)).adjusted(0.5, 0.5, -0.5, -0.5), 2, 2);
+            p.drawRoundedRect(QRectF(at(kPlateX, 0, outer - kPlateX - kPlateRight, kRowH)).adjusted(0.5, 0.5, -0.5, -0.5), 2, 2);
         }
         const QRectF box = QRectF(checkRect(i)).adjusted(0.5, 0.5, -0.5, -0.5);
         p.setPen(QPen(row.checked ? QColor(0x00, 0x5f, 0xb8) : QColor(0x62, 0x62, 0x62), 1));
@@ -256,9 +309,9 @@ void ExplorerColumnFilterPopup::paintEvent(QPaintEvent*) {
             p.setPen(QPen(Qt::white, 1.4, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
             p.drawPolyline(QPolygonF({box.topLeft() + QPointF(2.5, 6), box.topLeft() + QPointF(4.8, 8.3), box.topLeft() + QPointF(9.3, 3.6)}));
         }
-        paintGroupPicture(p, QRectF(at(kIconX, (kRowH - kIconW) / 2, kIconW, kIconW)));
-        p.setPen(QColor(0x10, 0x10, 0x10));
-        const QRect textRect = at(kTextX, 0, qMax(0, r.width() + 2 * kBorder - kTextX - 8), kRowH);
+        paintGroupPicture(p, QRectF(at(kIconX, (kRowH - kIconH) / 2, kIconW, kIconH)));
+        p.setPen(Qt::black);
+        const QRect textRect = at(kTextX, 0, qMax(0, outer - kTextX - 8), kRowH);
         p.drawText(textRect, int(QStyle::visualAlignment(dir, Qt::AlignLeft | Qt::AlignVCenter)) | Qt::TextSingleLine,
                    fontMetrics().elidedText(row.label, Qt::ElideRight, textRect.width()));
     }
@@ -271,7 +324,7 @@ void ExplorerColumnFilterPopup::mouseMoveEvent(QMouseEvent* e) {
 
 void ExplorerColumnFilterPopup::mousePressEvent(QMouseEvent* e) {
     const QPoint pos = e->position().toPoint();
-    if(!rect().contains(pos)) {
+    if(!listRect().contains(pos)) {
         // a press on the arrow that opened the list closes it, and only that
         setAttribute(Qt::WA_NoMouseReplay, anchor_.contains(e->globalPosition().toPoint()));
         hide();
@@ -298,7 +351,7 @@ void ExplorerColumnFilterPopup::wheelEvent(QWheelEvent* e) {
     const int steps = wheelRest_ / 120;
     wheelRest_ -= steps * 120;
     if(steps != 0) {
-        bar_->setValue(bar_->value() - steps * 3);
+        bar_->setValue(bar_->value() - steps * qMax(1, QApplication::wheelScrollLines()));
         setCurrent(rowAt(e->position().toPoint()));
     }
 }
@@ -315,8 +368,21 @@ void ExplorerColumnFilterPopup::keyPressEvent(QKeyEvent* e) {
     case Qt::Key_Home: to = 0; break;
     case Qt::Key_End: to = n - 1; break;
     case Qt::Key_Space: if(!e->isAutoRepeat()) toggle(current_); return;
-    case Qt::Key_Return: case Qt::Key_Enter: if(!e->isAutoRepeat()) chooseOnly(current_); return;   // (NOT measured: as a click on the name)
-    default: return;
+    case Qt::Key_Return: case Qt::Key_Enter:
+        // measured: it closes and keeps the checks; with none checked it takes the highlighted group alone
+        if(e->isAutoRepeat()) return;
+        if(checkedKeys().isEmpty()) chooseOnly(current_);
+        else hide();
+        return;
+    default:
+        // a letter goes to the next group that starts with it
+        if(n == 0 || e->text().isEmpty() || !e->text().at(0).isPrint()) return;
+        for(int step = 1; step <= n; ++step) {
+            to = (current_ + step) % n;
+            if(rows_.at(to).label.startsWith(e->text(), Qt::CaseInsensitive)) break;
+            to = current_;
+        }
+        break;
     }
     if(n == 0) return;
     to = qBound(0, to, n - 1);
@@ -338,6 +404,55 @@ ExplorerColumnFilterHeader::ExplorerColumnFilterHeader(QTreeView* tree) : QObjec
     setObjectName(QString::fromLatin1(kHeaderFilter));
     header_->viewport()->installEventFilter(this);
     watchProxy();
+}
+
+void ExplorerColumnFilterHeader::setKeyboardReach(QWidget* list) {
+    if(header_->focusPolicy() == Qt::TabFocus) return;
+    header_->setFocusPolicy(Qt::TabFocus);
+    header_->installEventFilter(this);
+    QWidget::setTabOrder(list, header_);
+}
+
+bool ExplorerColumnFilterHeader::keyOnTitles(QEvent* event) {
+    if(event->type() == QEvent::FocusIn) {
+        const auto reason = static_cast<QFocusEvent*>(event)->reason();
+        if(reason != Qt::TabFocusReason && reason != Qt::BacktabFocusReason) return false;
+        watchProxy();
+        const bool known = lastColumn_ >= 0 && lastColumn_ < header_->count() && !header_->isSectionHidden(lastColumn_);
+        setFocusSection(known ? lastColumn_ : qMax(0, header_->sortIndicatorSection()));
+        return false;
+    }
+    if(event->type() == QEvent::FocusOut) {
+        if(static_cast<QFocusEvent*>(event)->reason() != Qt::PopupFocusReason) setFocusSection(-1);
+        return false;
+    }
+    if(event->type() != QEvent::KeyPress || focus_ < 0) return false;
+    const auto* key = static_cast<QKeyEvent*>(event);
+    if(key->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) return false;
+    switch(key->key()) {
+    case Qt::Key_Left: case Qt::Key_Right: {   // as seen on the screen, around the ends
+        const int step = (key->key() == Qt::Key_Right) != header_->isRightToLeft() ? 1 : -1;
+        const int n = header_->count();
+        for(int i = 1, visual = header_->visualIndex(focus_); i <= n; ++i) {
+            const int section = header_->logicalIndex(((visual + step * i) % n + n) % n);
+            if(header_->isSectionHidden(section)) continue;
+            lastColumn_ = section;
+            setFocusSection(section);
+            break;
+        }
+        return true;
+    }
+    case Qt::Key_Down: open(focus_); return true;
+    case Qt::Key_Space: case Qt::Key_Return: case Qt::Key_Enter: {   // they sort, and the keyboard goes back to the list (measured)
+        const bool again = header_->sortIndicatorSection() == focus_ && header_->sortIndicatorOrder() == Qt::AscendingOrder;
+        lastColumn_ = focus_;
+        header_->setSortIndicator(focus_, again ? Qt::DescendingOrder : Qt::AscendingOrder);
+        setFocusSection(-1);
+        tree_->setFocus(Qt::OtherFocusReason);
+        return true;
+    }
+    default: return false;
+    }
 }
 
 void ExplorerColumnFilterHeader::install(QTreeView* tree) {
@@ -420,6 +535,7 @@ void ExplorerColumnFilterHeader::open(int section) {
         tree_->setFocus(Qt::PopupFocusReason);
         popup->deleteLater();
     });
+    lastColumn_ = section;
     setFocusSection(section);
     const QRect cell = cellRect(section), arrow = arrowRect(section);
     const bool rtl = header_->isRightToLeft();
@@ -435,6 +551,7 @@ void ExplorerColumnFilterHeader::clearSelection() {
 }
 
 bool ExplorerColumnFilterHeader::eventFilter(QObject* watched, QEvent* event) {
+    if(watched == header_) return keyOnTitles(event);
     if(watched != header_->viewport()) return false;
     switch(event->type()) {
     case QEvent::MouseButtonPress: case QEvent::MouseButtonDblClick: {
@@ -491,6 +608,14 @@ void explorerPaintFilterArrow(QPainter* painter, const QRect& cell, bool rtl, bo
     const int w = ExplorerColumnFilterHeader::kArrowWidth;
     painter->save();
     painter->setRenderHint(QPainter::Antialiasing, false);
+    if(filtered && dark) {
+        // Copied from Windows: in the dark theme a filtered title shows NO mark. The strip of the arrow stays the colour of the titles, under the
+        // pointer too (the plate stops before it); a click there still opens the list.
+        const QRect strip(rtl ? cell.left() + 1 : cell.right() - w, cell.top(), w, cell.height());
+        painter->fillRect(focus ? strip.adjusted(0, 1, 0, -1) : strip, explorerContentTokens(dark).background);
+        painter->restore();
+        return;
+    }
     const int line = rtl ? cell.left() + w - 1 : cell.right() - w;
     const QColor lineColor = sunken ? (dark ? QColor(0x90, 0x90, 0x90) : QColor(0xa9, 0xc6, 0xdb))
                              : hover ? (dark ? QColor(0x56, 0x56, 0x56) : QColor(0xc3, 0xd3, 0xe0))
@@ -498,9 +623,8 @@ void explorerPaintFilterArrow(QPainter* painter, const QRect& cell, bool rtl, bo
                              : explorerContentTokens(dark).headerDivider;
     painter->fillRect(QRect(line, cell.top(), 1, cell.height()), lineColor);
     painter->setRenderHint(QPainter::Antialiasing, true);
-    // Windows draws the check mark black in both themes, so nobody sees it in the dark one: there it is drawn light here.
-    const QColor ink = filtered ? (dark ? QColor(0xde, 0xde, 0xde) : QColor(0x00, 0x00, 0x00)) : (dark ? QColor(0xbb, 0xbb, 0xbb) : QColor(0x4a, 0x50, 0x55));
-    painter->setPen(QPen(ink, filtered ? 1.4 : 1.0, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
+    const QColor ink = filtered ? QColor(0x00, 0x00, 0x00) : (dark ? QColor(0xbb, 0xbb, 0xbb) : QColor(0x4a, 0x50, 0x55));
+    painter->setPen(QPen(ink, filtered ? 1.8 : 1.0, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
     painter->setBrush(Qt::NoBrush);
     const qreal cx = rtl ? cell.left() + w / 2.0 : cell.right() + 1 - w / 2.0, top = cell.top() + 10.5;
     if(filtered) painter->drawPolyline(QPolygonF({QPointF(cx - 4.5, top + 1.5), QPointF(cx - 1.5, top + 4.5), QPointF(cx + 4.5, top - 1.5)}));
