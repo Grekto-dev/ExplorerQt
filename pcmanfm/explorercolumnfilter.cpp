@@ -37,7 +37,7 @@ Calendar Calendar::at(const QDateTime& now, Qt::DayOfWeek firstDayOfWeek) {
     return c;
 }
 
-ExplorerFilterGroup nameGroup(const QString& displayName) {
+ExplorerFilterGroup nameGroup(const QString& displayName, bool label) {
     struct Range { char first, last; const char* key; };
     static constexpr Range ranges[] = {{'0', '9', "n09"}, {'a', 'e', "ae"}, {'f', 'l', "fl"}, {'m', 'r', "mr"}, {'s', 'z', "sz"}};   // measured
     QChar c = displayName.isEmpty() ? QChar() : displayName.at(0);
@@ -56,42 +56,42 @@ ExplorerFilterGroup nameGroup(const QString& displayName) {
     int order = 0;
     for(const Range& r : ranges) {
         if(l >= r.first && l <= r.last)
-            return {QString::fromLatin1(r.key), QString(QLatin1Char(r.first)).toUpper() + QStringLiteral(" \u2013 ") + QString(QLatin1Char(r.last)).toUpper(), order};
+            return {QString::fromLatin1(r.key), !label ? QString() : QString(QLatin1Char(r.first)).toUpper() + QStringLiteral(" \u2013 ") + QString(QLatin1Char(r.last)).toUpper(), order};
         ++order;
     }
-    return {QStringLiteral("other"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Outros"), order};
+    return {QStringLiteral("other"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Outros") : QString(), order};
 }
 
-ExplorerFilterGroup sizeGroup(quint64 bytes) {
+ExplorerFilterGroup sizeGroup(quint64 bytes, bool label) {
     constexpr quint64 KB = 1024, MB = KB * 1024, GB = MB * 1024;
-    if(bytes == 0) return {QStringLiteral("empty"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Vazio (0 KB)"), 0};
-    if(bytes <= 16 * KB) return {QStringLiteral("tiny"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Minúsculo (0 a 16 KB)"), 1};
-    if(bytes <= MB) return {QStringLiteral("small"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Pequeno (16 KB a 1 MB)"), 2};
-    if(bytes <= 128 * MB) return {QStringLiteral("medium"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Médio (1 a 128 MB)"), 3};
-    if(bytes <= GB) return {QStringLiteral("large"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Grande (128 MB a 1 GB)"), 4};
-    if(bytes <= 4 * GB) return {QStringLiteral("huge"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Enorme (1 a 4 GB)"), 5};
-    return {QStringLiteral("giant"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Gigante (superior a 4 GB)"), 6};
+    if(bytes == 0) return {QStringLiteral("empty"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Vazio (0 KB)") : QString(), 0};
+    if(bytes <= 16 * KB) return {QStringLiteral("tiny"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Minúsculo (0 a 16 KB)") : QString(), 1};
+    if(bytes <= MB) return {QStringLiteral("small"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Pequeno (16 KB a 1 MB)") : QString(), 2};
+    if(bytes <= 128 * MB) return {QStringLiteral("medium"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Médio (1 a 128 MB)") : QString(), 3};
+    if(bytes <= GB) return {QStringLiteral("large"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Grande (128 MB a 1 GB)") : QString(), 4};
+    if(bytes <= 4 * GB) return {QStringLiteral("huge"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Enorme (1 a 4 GB)") : QString(), 5};
+    return {QStringLiteral("giant"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Gigante (superior a 4 GB)") : QString(), 6};
 }
 
-ExplorerFilterGroup unspecifiedGroup() { return {QStringLiteral("unspecified"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Não Especificado"), 100}; }
+ExplorerFilterGroup unspecifiedGroup(bool label) { return {QStringLiteral("unspecified"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Não Especificado") : QString(), 100}; }
 
-ExplorerFilterGroup dateGroup(qint64 secs, const Calendar& c) {
-    if(secs <= 0) return unspecifiedGroup();
+ExplorerFilterGroup dateGroup(qint64 secs, const Calendar& c, bool label) {
+    if(secs <= 0) return unspecifiedGroup(label);
     // the names and the order (oldest first) are the list's on the reference; last year and before are all "a long time ago"
-    if(secs >= c.afterTomorrow) return {QStringLiteral("future"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Alguma data futura"), 9};
-    if(secs >= c.tomorrow) return {QStringLiteral("tomorrow"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Amanhã"), 8};
-    if(secs >= c.today) return {QStringLiteral("today"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Hoje"), 7};
-    if(secs >= c.yesterday) return {QStringLiteral("yesterday"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Ontem"), 6};
-    if(secs >= c.week) return {QStringLiteral("week"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Anteriormente nesta semana"), 5};
-    if(secs >= c.lastWeek) return {QStringLiteral("lastweek"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Semana passada"), 4};
-    if(secs >= c.month) return {QStringLiteral("month"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Anteriormente neste mês"), 3};
-    if(secs >= c.lastMonth) return {QStringLiteral("lastmonth"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Último mês"), 2};
-    if(secs >= c.year) return {QStringLiteral("year"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Anteriormente neste ano"), 1};
-    return {QStringLiteral("older"), QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Há muito tempo"), 0};
+    if(secs >= c.afterTomorrow) return {QStringLiteral("future"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Alguma data futura") : QString(), 9};
+    if(secs >= c.tomorrow) return {QStringLiteral("tomorrow"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Amanhã") : QString(), 8};
+    if(secs >= c.today) return {QStringLiteral("today"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Hoje") : QString(), 7};
+    if(secs >= c.yesterday) return {QStringLiteral("yesterday"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Ontem") : QString(), 6};
+    if(secs >= c.week) return {QStringLiteral("week"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Anteriormente nesta semana") : QString(), 5};
+    if(secs >= c.lastWeek) return {QStringLiteral("lastweek"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Semana passada") : QString(), 4};
+    if(secs >= c.month) return {QStringLiteral("month"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Anteriormente neste mês") : QString(), 3};
+    if(secs >= c.lastMonth) return {QStringLiteral("lastmonth"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Último mês") : QString(), 2};
+    if(secs >= c.year) return {QStringLiteral("year"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Anteriormente neste ano") : QString(), 1};
+    return {QStringLiteral("older"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Há muito tempo") : QString(), 0};
 }
 
-ExplorerFilterGroup textGroup(const QString& text) {
-    if(text.isEmpty()) return unspecifiedGroup();
+ExplorerFilterGroup textGroup(const QString& text, bool label) {
+    if(text.isEmpty()) return unspecifiedGroup(label);
     return {text, text, 0};
 }
 
@@ -449,6 +449,10 @@ void ExplorerColumnFilterHeader::restoreSelection() {
     }
     saved_.clear();
     savedCurrent_ = nullptr;
+    // Qt's selection costs the square of its number of pieces (10 000 scattered ones took 36 s to put back in a list of 50 000): past this a
+    // scattered selection is not put back. Nothing hidden is selected either way.
+    constexpr int kMostPieces = 500;
+    if(again.size() > kMostPieces) again.clear();
     if(!current.isValid() && rows > 0) current = model->index(0, 0);
     if(current.isValid()) selection->setCurrentIndex(current, QItemSelectionModel::NoUpdate);
     if(!again.isEmpty()) selection->select(again, QItemSelectionModel::Select | QItemSelectionModel::Rows);

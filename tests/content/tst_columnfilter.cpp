@@ -399,6 +399,36 @@ private Q_SLOTS:
         QTRY_COMPARE(shown(tree), QStringList({u"bravo.txt"_s, u"kilo.txt"_s, u"new.txt"_s}));
     }
 
+    // The new layout reuses the places the rows had: it must give the order a fresh sort gives, also after the folder changed under the filter.
+    void theOrderSurvivesTheFilter() {
+        auto w = open(dir(), 6);
+        QTreeView* tree = treeOf(*w);
+        const auto inOrder = [&] {
+            QStringList names;
+            for(int r = 0; r < tree->model()->rowCount(); ++r) names << tree->model()->index(r, 0).data().toString();
+            return names;
+        };
+        for(const auto& [column, order] : {std::pair(kName, Qt::DescendingOrder), std::pair(kSize, Qt::AscendingOrder), std::pair(kSize, Qt::DescendingOrder)}) {
+            tree->sortByColumn(column, order);
+            QTest::qWait(60);
+            const QStringList before = inOrder();
+            QVERIFY(toggle(tree, kType, typeOf(u"a.txt"_s)));
+            QStringList texts = before;
+            texts.removeIf([](const QString& n) { return !n.endsWith(u".txt"_s); });
+            QCOMPARE(inOrder(), texts);
+            QVERIFY(toggle(tree, kType, typeOf(u"a.txt"_s)));
+            QCOMPARE(inOrder(), before);
+        }
+        tree->sortByColumn(kName, Qt::AscendingOrder);
+        QVERIFY(toggle(tree, kType, typeOf(u"a.txt"_s)));
+        write(dir() + u"/charlie.pdf"_s, 5);
+        write(dir() + u"/charlie.txt"_s, 5);
+        QTRY_VERIFY_WITH_TIMEOUT(inOrder().contains(u"charlie.txt"_s), 8000);
+        QTest::qWait(200);
+        QVERIFY(toggle(tree, kType, typeOf(u"a.txt"_s)));
+        QCOMPARE(inOrder(), QStringList({u"echo folder"_s, u"alfa.txt"_s, u"bravo.txt"_s, u"charlie.pdf"_s, u"charlie.txt"_s, u"kilo.txt"_s, u"lima.pdf"_s, u"zulu.pdf"_s}));
+    }
+
     void anotherFolderDropsTheFilterAndTabsAreApart() {
         auto w = open(dir(), 6);
         TabPage* first = w->currentPage();

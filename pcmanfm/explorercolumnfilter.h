@@ -37,11 +37,12 @@ struct Calendar {
     static Calendar at(const QDateTime& now, Qt::DayOfWeek firstDayOfWeek);
     qint64 afterTomorrow = 0, tomorrow = 0, today = 0, yesterday = 0, week = 0, lastWeek = 0, month = 0, lastMonth = 0, year = 0;
 };
-ExplorerFilterGroup nameGroup(const QString& displayName);
-ExplorerFilterGroup sizeGroup(quint64 bytes);
-ExplorerFilterGroup dateGroup(qint64 secs, const Calendar& calendar);
-ExplorerFilterGroup textGroup(const QString& text);
-ExplorerFilterGroup unspecifiedGroup();   // what has no value in the column (a folder has no size)
+// `label` false: only the key and the place are wanted (the test of one row of a big folder: nothing is translated or built)
+ExplorerFilterGroup nameGroup(const QString& displayName, bool label = true);
+ExplorerFilterGroup sizeGroup(quint64 bytes, bool label = true);
+ExplorerFilterGroup dateGroup(qint64 secs, const Calendar& calendar, bool label = true);
+ExplorerFilterGroup textGroup(const QString& text, bool label = true);
+ExplorerFilterGroup unspecifiedGroup(bool label = true);   // what has no value in the column (a folder has no size)
 }
 
 // The list under the arrow of a title: a check box, a picture and the name of each group. White in both themes, as measured.

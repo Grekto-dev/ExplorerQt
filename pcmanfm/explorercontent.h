@@ -18,6 +18,7 @@
 #include <QVector>
 #include <string>
 #include <unordered_map>
+#include <vector>
 #include <QCollator>
 #include "explorercolumnfilter.h"
 #include "explorerfolderviews.h"
@@ -265,7 +266,14 @@ private:
     bool folderModelSource_ = false;
 private:
     void onOriginsChanged();
-    ExplorerFilterGroup groupOf(int column, int sourceRow) const;
+    ExplorerFilterGroup groupOf(int column, int sourceRow, bool label) const;
+    // A filter only takes rows out and puts them back: the order does not change. The places of the rows are kept while the source does not change,
+    // so the new layout compares integers instead of names (50 000 names: seconds).
+    void takeRanks();
+    void refilter();
+    std::vector<int> ranks_;   // source row -> place in the ascending order; -1 = not known
+    bool byRank_ = false;
+    QList<QMetaObject::Connection> rankWatch_;
     bool passesColumnFilters(int sourceRow, int exceptColumn) const;
     void refilterColumn(int column);   // the groups of its items changed
     QHash<int, QSet<QString>> columnFilters_;
