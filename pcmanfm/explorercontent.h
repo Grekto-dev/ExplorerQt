@@ -4,6 +4,8 @@
 #define EXPLORERCONTENT_H
 
 #include <QColor>
+#include <QHash>
+#include <QSet>
 #include <QLocale>
 #include <QString>
 #include <QStringList>
@@ -16,7 +18,9 @@
 #include <QVector>
 #include <string>
 #include <unordered_map>
+#include <vector>
 #include <QCollator>
+#include "explorercolumnfilter.h"
 #include "explorerfolderviews.h"
 #include <libfm-qt6/folderview.h>
 #include <libfm-qt6/proxyfoldermodel.h>
@@ -52,6 +56,7 @@ QString explorerTypeTextWithApp(const QString& typeText, const QString& appName)
 QString explorerTypeTextOfInfo(const Fm::FileInfo& info);
 #ifdef EXPLORER_TEST_HOOKS
 int explorerTypeTextBuildsForTests();   // type texts the sort cache had to build since the start of the process (once per (type, suffix), never per comparison)
+int explorerColumnGroupCallsForTests();   // items classified for a column filter or its list
 #endif
 // The natural order of the names an infotip lists (digit runs by value, letters case-insensitively): exposed so a test can pit it against a reference.
 bool explorerTipNameLess(const QString& a, const QString& b);
@@ -237,6 +242,21 @@ public:
     bool isSearch() const { return search_ != nullptr; }
     void refreshSearchFilter() { invalidateRowsFilter(); }
     ExplorerTrashOrigins* trashOrigins() const { return origins_; }
+    // p21: the filter of the column titles (explorercolumnfilter.h, docs/fidelity/column-filter.md). An item is shown when it is in a checked group
+    // of EVERY filtered column (and passes what the base class and the name filter ask). Another folder drops the filters.
+    bool isFilterColumn(int column) const;
+    // The groups the list of that column offers: those of the items the OTHER filters let through. A checked group that another column leaves with
+    // no item is not listed (and stays applied until a box of its column is clicked), as on Windows.
+    QVector<ExplorerFilterGroup> columnFilterGroups(int column) const;
+    QHash<int, QSet<QString>> columnFilters() const { return columnFilters_; }
+    void restoreColumnFilters(const QHash<int, QSet<QString>>& filters);   // back to a folder of the history
+    QSet<QString> columnFilter(int column) const { return columnFilters_.value(column); }
+    void setColumnFilter(int column, const QSet<QString>& keys);   // empty = no filter on that column
+    void clearColumnFilters();
+    bool hasColumnFilter() const { return !columnFilters_.isEmpty(); }
+Q_SIGNALS:
+    void columnFilterAboutToChange();   // the rows are about to change: who holds a selection takes it out
+    void columnFilterChanged();
 protected:
     bool lessThan(const QModelIndex& left, const QModelIndex& right) const override;
     bool filterAcceptsRow(int sourceRow, const QModelIndex& sourceParent) const override;
@@ -249,6 +269,18 @@ private:
     bool folderModelSource_ = false;
 private:
     void onOriginsChanged();
+    ExplorerFilterGroup groupOf(int column, int sourceRow, bool label) const;
+    // A filter only takes rows out and puts them back: the order does not change. The places of the rows are kept while the source does not change,
+    // so the new layout compares integers instead of names (50 000 names: seconds).
+    void takeRanks();
+    void refilter();
+    std::vector<int> ranks_;   // source row -> place in the ascending order; -1 = not known
+    bool byRank_ = false;
+    QList<QMetaObject::Connection> rankWatch_;
+    bool passesColumnFilters(int sourceRow, int exceptColumn) const;
+    void refilterColumn(int column);   // the groups of its items changed
+    QHash<int, QSet<QString>> columnFilters_;
+    mutable ExplorerFilterRules::Calendar calendar_;
     ExplorerSearchModel* search_ = nullptr;
     ExplorerTrashOrigins* origins_ = nullptr;
     bool trashRoot_ = false;

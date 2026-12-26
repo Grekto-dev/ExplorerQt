@@ -183,8 +183,12 @@ class HeaderHoverTest : public QObject {
         QStringList wrong;
         for(int i = 0; i < b.cells.size(); ++i) {
             const QRect c = b.cells.at(i).intersected(b.vp->rect());
+            // the line between the title and its arrow (p21, the column filter): drawn on the plate, 15 px before the divider
+            const bool mirrored = b.vp->isRightToLeft() && qobject_cast<QHeaderView*>(b.vp->parentWidget());
+            const int arrow = i != lit ? -10 : mirrored ? b.cells.at(i).left() + 14 : b.cells.at(i).right() - 15;
             for(const int y : {22, 23})
                 for(int x = c.left() + 3; x <= c.right() - 3; x += 7) {
+                    if(qAbs(x - arrow) <= 1) continue;
                     const QString is = hex(pixel(img, x, y)), want = hex(i == lit ? t.headerHover : t.background);
                     if(is != want) { wrong << u"cell %1 at %2,%3: %4, not %5"_s.arg(i).arg(x).arg(y).arg(is, want); x = c.right(); }
                 }
@@ -393,7 +397,7 @@ private Q_SLOTS:
             pointAt(b.vp, b.in(1));
             QImage img = onScreen(b.vp);
             for(const int y : {3, 22}) {
-                for(int x = c.left() + 1; x <= c.right(); ++x) if(qAbs(x - c.center().x()) > 6) QVERIFY2(hex(pixel(img, x, y)) == hex(t.headerHover), qPrintable(u"%1,%2 %3"_s.arg(x).arg(y).arg(hex(pixel(img, x, y)))));
+                for(int x = c.left() + 1; x <= c.right(); ++x) if(qAbs(x - c.center().x()) > 6 && x != c.right() - 15) QVERIFY2(hex(pixel(img, x, y)) == hex(t.headerHover), qPrintable(u"%1,%2 %3"_s.arg(x).arg(y).arg(hex(pixel(img, x, y)))));
                 QCOMPARE(hex(pixel(img, c.right() + 1, y)), hex(t.background));
             }
             if(img.devicePixelRatio() == 1.0)

@@ -11096,4 +11096,107 @@ A copy of the current settings is saved first.</translation>
         <translation>The window corners, the full file names and the dimming of hidden items change completely only when the program is restarted.</translation>
     </message>
 </context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Other</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Empty (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Tiny (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Small (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Medium (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Large (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Huge (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Gigantic (over 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Unspecified</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Sometime in the future</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Next week</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Tomorrow</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Today</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Yesterday</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Earlier this week</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Last week</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Earlier this month</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Last month</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Earlier this year</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>A long time ago</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Filter column</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Over 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% free</translation>
+    </message>
+</context>
 </TS>

@@ -141,6 +141,9 @@ TabPage::TabPage(QWidget* parent):
         }
     });
 
+    // p21: a column filter changes what is shown, not the folder's sort: only the counts follow (the selection is kept by the header's arrows)
+    connect(static_cast<ExplorerFolderProxy*>(proxyModel_), &ExplorerFolderProxy::columnFilterChanged, this, &TabPage::onColumnFilterChanged);
+
     verticalLayout = new QVBoxLayout(this);
     verticalLayout->setContentsMargins(0, 0, 0, 0);
     verticalLayout->setSpacing(0);
@@ -959,6 +962,13 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         // remember the previous folder path that we have browsed.
         lastFolderPath_ = folder_->path();
 
+        // p21: its column filter stays with its entry of the history
+        if(const auto filters = static_cast<ExplorerFolderProxy*>(proxyModel_)->columnFilters(); shownEntry_ >= 0) {
+            if(filters.isEmpty()) historyFilters_.remove(shownEntry_);
+            else historyFilters_.insert(shownEntry_, {folder_->path(), filters});
+        }
+        shownEntry_ = -1;
+
         // C05: remember how to undo this navigation if the new folder fails to load
         if(leavingAFailure) {
             history_ = restoreHistory_;   // restorePath_ / restoreHistory_ are those of the last folder that loaded
@@ -997,7 +1007,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         computerPath_ = newPath;
         title_ = tr("Este Computador");
         if(addHistory) {
-            history_.add(newPath);
+            addToHistory(newPath);
         }
         enterComputer(newPath);
         Q_EMIT titleChanged();
@@ -1018,7 +1028,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
         homePath_ = newPath;
         title_ = tr("Início");
         if(addHistory) {
-            history_.add(newPath);
+            addToHistory(newPath);
         }
         enterHome();
         Q_EMIT titleChanged();
@@ -1045,7 +1055,7 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     }
     if(addHistory) {
         // add current path to browse history
-        history_.add(path());
+        addToHistory(path());
     }
     connect(folder_.get(), &Fm::Folder::startLoading, this, &TabPage::onFolderStartLoading);
     connect(folder_.get(), &Fm::Folder::finishLoading, this, &TabPage::onFolderFinishLoading);
@@ -1100,6 +1110,11 @@ void TabPage::chdir(Fm::FilePath newPath, bool addHistory) {
     proxyModel_->setSortCaseSensitivity(folderSettings_.sortCaseSensitive() ? Qt::CaseSensitive : Qt::CaseInsensitive);
     applyDetailsColumns();   // Wave 26: before the reset that follows, which re-applies the order and makes libfm lay the widths out
     proxyModel_->setSourceModel(folderModel_);
+    shownEntry_ = history_.size() ? history_.currentIndex() : -1;
+    if(!addHistory) {   // Back / Forward
+        const auto kept = historyFilters_.value(shownEntry_);
+        if(kept.first && kept.first == newPath) static_cast<ExplorerFolderProxy*>(proxyModel_)->restoreColumnFilters(kept.second);
+    }
     // set view mode
     {
         const ExplorerViewModeSpec* chosen = nullptr;
@@ -1213,6 +1228,17 @@ void TabPage::onSelChanged() {
     Q_EMIT statusChanged(StatusTextSelectedFiles, msg);
 }
 
+
+void TabPage::addToHistory(const Fm::FilePath& newPath) {
+    // what Fm::BrowseHistory::add does to the entries: those after the current one go away, and the oldest when the history is full
+    const int at = history_.size() ? history_.currentIndex() : -1;
+    const bool full = at > 0 && at + 2 > history_.maxCount();
+    QHash<int, QPair<Fm::FilePath, QHash<int, QSet<QString>>>> kept;
+    for(auto it = historyFilters_.cbegin(); it != historyFilters_.cend(); ++it)
+        if(it.key() <= at && !(full && it.key() == 0)) kept.insert(it.key() - (full ? 1 : 0), it.value());
+    historyFilters_ = kept;
+    history_.add(newPath);
+}
 
 void TabPage::backward() {
     // remember current scroll position
@@ -1764,6 +1790,21 @@ void TabPage::saveFolderSorting() {
             ExplorerFolderViews::instance()->remember(viewKey(path()), QByteArray(), col, ord);
         }
     }
+}
+
+void TabPage::onColumnFilterChanged() {
+    QToolTip::showText(QPoint(), QString());
+    if(searchActive()) updateSearchStatus();
+    else {
+        statusText_[StatusTextNormal] = formatStatusText();
+        Q_EMIT statusChanged(StatusTextNormal, statusText_[StatusTextNormal]);
+    }
+    // after the header has put the selection back (it listens to the same signal, and was connected later)
+    QTimer::singleShot(0, this, [this] {
+        onSelChanged();
+        const QModelIndex current = folderView_->selectionModel()->currentIndex();
+        if(current.isValid()) folderView_->childView()->scrollTo(current, QAbstractItemView::EnsureVisible);
+    });
 }
 
 void TabPage::applyFilter() {

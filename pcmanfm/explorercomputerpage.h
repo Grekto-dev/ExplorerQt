@@ -344,6 +344,18 @@ private:
     void setHoverColumn(int i);                      // repaints the title that goes out and the one that lights up
     void followColumnUnderPointer();                 // the titles moved under a pointer that rests
     int hoverColumn_ = -1;
+    void pressColumn(int i);                         // a title held down: the order changes when it is let go on it
+    int pressedColumn_ = -1;
+    // p21: the filter of the column titles (docs/fidelity/column-filter.md): an item is shown when it is in a checked group of every filtered column
+    QRect arrowRect(int i) const;                    // the arrow of a title, in the viewport
+    void openColumnFilter(int i);
+    void setColumnFilter(int column, const QSet<QString>& keys);
+    void setFilterFocus(int column);
+    bool passesColumnFilters(const ExplorerDriveEntry& entry, int exceptColumn) const;
+    void dropHidden();                               // what the name filter hides is not selected
+    QHash<int, QSet<QString>> columnFilters_;
+    QPointer<class ExplorerColumnFilterPopup> filterPopup_;
+    int filterFocus_ = -1, pressedArrow_ = -1;
     void fitColumn(int i);
     int colW_[4] = {145, 200, 128, 128};          // measured Windows widths: Name [14,159) Type [159,359) Total [359,487) Livre [487,615)
     int colDrag_ = -1, dragStartX_ = 0, dragStartW_ = 0;

@@ -56,6 +56,7 @@
 #include <QTreeView>
 #include <QListView>
 #include <QPaintEvent>
+#include "explorercolumnfilter.h"
 #include "explorercontent.h"
 #include "explorerhoverselect.h"
 #include "explorerscroll.h"
@@ -157,6 +158,7 @@ void View::applyRubberBandStyle() {
         tree->header()->setSectionsClickable(true);
         tree->header()->setHighlightSections(false);
         explorerTrackHeader(tree);   // the title under the pointer lights up
+        if(auto* filter = ExplorerColumnFilterHeader::of(tree->header())) filter->setKeyboardReach(tree);   // Tab from the list reaches the titles
         tree->header()->setMinimumSectionSize(40);
         tree->header()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     }

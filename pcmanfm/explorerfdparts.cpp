@@ -61,6 +61,7 @@
 #include <QPainter>
 #include <QPointer>
 #include <QScrollArea>
+#include "explorercolumnfilter.h"
 #include <QResizeEvent>
 #include <QSignalBlocker>
 #include <QVBoxLayout>
@@ -236,6 +237,18 @@ public:
             break;
         default: break;
         }
+        return false;
+    }
+private:
+    std::function<void()> fn_;
+};
+
+// Runs `fn` when the widget is shown or hidden.
+class VisibilityHook final : public QObject {
+public:
+    VisibilityHook(QWidget* w, std::function<void()> fn): QObject(w), fn_(std::move(fn)) {}
+    bool eventFilter(QObject*, QEvent* e) override {
+        if(e->type() == QEvent::ShowToParent || e->type() == QEvent::HideToParent) fn_();
         return false;
     }
 private:
@@ -721,6 +734,10 @@ public:
     QToolButton *back = nullptr, *forward = nullptr, *recent = nullptr, *up = nullptr;
     QToolButton *barHistory = nullptr, *barRefresh = nullptr;   // inside the address box: the history chevron and Refresh (MEASURED: 68 px right of the crumbs)
     QLabel* barIcon = nullptr;                                  // the folder icon before the crumbs
+    QLabel* filterCrumb = nullptr;   // p21: the checked groups of the column filter, one more piece of the address (measured: this dialog only)
+    QString filterText;
+    void syncFilterCrumb();
+    void layoutAddressBox();
     QAction* searchAction = nullptr;
     QLineEdit* search = nullptr;
     QToolButton *organize = nullptr, *newFolder = nullptr, *viewButton = nullptr;
@@ -939,6 +956,15 @@ void ExplorerFdParts::Private::buildAddressRow() {
     barRefresh->setToolTip(QCoreApplication::translate("ExplorerFileDialog", "Atualizar (F5)"));
     barRefresh->setFocusPolicy(Qt::NoFocus);
     barRefresh->installEventFilter(tips);
+    filterCrumb = new QLabel(bar);
+    filterCrumb->setObjectName(QStringLiteral("explorerFdFilterCrumb"));
+    filterCrumb->setAttribute(Qt::WA_TransparentForMouseEvents, true);
+    filterCrumb->setAttribute(Qt::WA_TranslucentBackground, true);
+    filterCrumb->setTextFormat(Qt::PlainText);
+    filterCrumb->hide();
+    QObject::connect(proxy, &PCManFM::ExplorerFolderProxy::columnFilterChanged, q, [this] { syncFilterCrumb(); });
+    // the crumbs hide while a path is typed in the box, and so does this piece of it
+    if(auto* area = bar->findChild<QScrollArea*>()) area->installEventFilter(new VisibilityHook(area, [this] { QTimer::singleShot(0, q, [this] { layoutAddressBox(); }); }));
     QObject::connect(barRefresh, &QToolButton::clicked, q, [this] { if(folder) folder->reload(); });
     QObject::connect(bar, &Fm::PathBar::chdir, q, [this](const Fm::FilePath& p) {
         // PathBar::onReturnPressed -> setPath -> chdir: while its editor exists (closeEditor hides it explicitly, then deletes it) the path came from the
@@ -973,7 +999,7 @@ void ExplorerFdParts::Private::buildAddressRow() {
         const int barW = qMax(100, w - 4 - 96 - 36 - 1 - 11 - kSearchWidth - 11);
         bar->setGeometry(mirrored(row, 137, barW), 10, barW, kAddressBarHeight);
         // the box's contents: icon 9 px from the edge, crumbs from x = 28 up to 68 px before the other edge (history chevron centred 51 px, Refresh 17 px from it)
-        if(QLayout* inner = bar->layout()) inner->setContentsMargins(row->isRightToLeft() ? 68 : 28, 0, row->isRightToLeft() ? 28 : 68, 0);
+        layoutAddressBox();
         barIcon->move(mirrored(bar, 9, 16), 9);
         barHistory->setGeometry(mirrored(bar, barW - 67, 32), 1, 32, 32);
         barRefresh->setGeometry(mirrored(bar, barW - 33, 32), 1, 32, 32);
@@ -981,6 +1007,51 @@ void ExplorerFdParts::Private::buildAddressRow() {
         // MEASURED: the control is 204x36 (UIA) but the box it draws is 202x34, 1 px inside it (border x 491..692, y 41..74 of the frame)
         search->setGeometry(mirrored(row, w - 11 - kSearchWidth + 1, kSearchWidth - 2), 9 + 1, kSearchWidth - 2, kSearchHeight - 2);
     });
+}
+
+// p21 (measured): filtering a column of Open / Save adds one more piece to the address, the name of the group.
+void ExplorerFdParts::Private::syncFilterCrumb() {
+    QStringList names;
+    const QHash<int, QSet<QString>> filters = proxy->columnFilters();
+    QList<int> columns = filters.keys();
+    std::sort(columns.begin(), columns.end());
+    for(const int column : std::as_const(columns))
+        for(const PCManFM::ExplorerFilterGroup& group : proxy->columnFilterGroups(column))
+            if(filters.value(column).contains(group.key)) names << group.label;   // several at once: NOT measured, listed
+    filterText = names.join(QStringLiteral(", "));
+    layoutAddressBox();
+    if(!filterText.isEmpty()) QTimer::singleShot(0, q, [this] { layoutAddressBox(); });   // the crumbs may not be laid out yet
+}
+
+void ExplorerFdParts::Private::layoutAddressBox() {
+    QLayout* inner = bar->layout();
+    if(!inner) return;
+    const bool rtl = row->isRightToLeft();
+    auto* area = bar->findChild<QScrollArea*>();
+    const bool shown = !filterText.isEmpty() && area && !area->isHidden();
+    int room = 0;
+    if(shown) {
+        const QString text = (rtl ? QStringLiteral("\u2039  ") : QStringLiteral("\u203a  ")) + filterText;
+        room = qBound(0, filterCrumb->fontMetrics().horizontalAdvance(text) + 8, qMax(0, bar->width() / 2 - 68));
+        filterCrumb->setText(filterCrumb->fontMetrics().elidedText(text, Qt::ElideRight, qMax(0, room - 8)));
+    }
+    inner->setContentsMargins(rtl ? 68 + room : 28, 0, rtl ? 28 : 68 + room, 0);
+    filterCrumb->setVisible(shown);
+    if(!shown) return;
+    inner->activate();
+    // right after the last crumb
+    int x = rtl ? 68 : bar->width() - 68 - room;
+    if(QWidget* content = area->widget())
+        if(QLayout* crumbs = content->layout())
+            for(int i = crumbs->count() - 1; i >= 0; --i)
+                if(QWidget* w = crumbs->itemAt(i)->widget(); w && !w->isHidden() && w->objectName() != QLatin1String("explorerPathEnd")) {
+                    const int edge = w->mapTo(bar, QPoint(rtl ? 0 : w->width(), 0)).x();
+                    x = rtl ? qMax(68, edge - room) : qMin(x, edge + 4);
+                    break;
+                }
+    filterCrumb->setGeometry(x, 1, room, kAddressBarHeight - 2);
+    filterCrumb->setAlignment(Qt::AlignVCenter | (rtl ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignAbsolute);
+    filterCrumb->raise();
 }
 
 void ExplorerFdParts::Private::buildCommandBar() {
@@ -1467,6 +1538,7 @@ void ExplorerFdParts::Private::syncChrome() {
     const QByteArray local = current.toLocal8Bit();
     const Fm::FilePath fp = Fm::FilePath::fromLocalPath(local.constData());
     bar->setPath(fp);
+    syncFilterCrumb();   // another folder has no filter
     applyTabOrder();   // the crumbs were just rebuilt: they are new widgets at the end of the focus chain
     side->setCurrentPath(fp);
     search->setPlaceholderText(QCoreApplication::translate("ExplorerFileDialog", "Pesquisar em %1").arg(safe(folderLabel(current))));

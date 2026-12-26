@@ -2291,3 +2291,32 @@ add('PCManFM::ExplorerResetDefaults', [
     ('Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.', 'The copy of the settings could not be saved in the folder %1. Nothing was reset.'),
     ('Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.', 'The settings could not be saved in the folder %1. Nothing was reset.'),
 ])
+add('PCManFM::ExplorerColumnFilter', [
+    ('Filtrar coluna', 'Filter column'),
+    ('Outros', 'Other'),
+    ('Vazio (0 KB)', 'Empty (0 KB)'),
+    ('Minúsculo (0 a 16 KB)', 'Tiny (0 – 16 KB)'),
+    ('Pequeno (16 KB a 1 MB)', 'Small (16 KB – 1 MB)'),
+    ('Médio (1 a 128 MB)', 'Medium (1 – 128 MB)'),
+    ('Grande (128 MB a 1 GB)', 'Large (128 MB – 1 GB)'),
+    ('Enorme (1 a 4 GB)', 'Huge (1 – 4 GB)'),
+    ('Gigante (superior a 4 GB)', 'Gigantic (over 4 GB)'),
+    ('Não Especificado', 'Unspecified'),
+    ('Há muito tempo', 'A long time ago'),
+    ('Anteriormente neste ano', 'Earlier this year'),
+    ('Último mês', 'Last month'),
+    ('Anteriormente neste mês', 'Earlier this month'),
+    ('Semana passada', 'Last week'),
+    ('Anteriormente nesta semana', 'Earlier this week'),
+    ('Ontem', 'Yesterday'),
+    ('Hoje', 'Today'),
+    ('Amanhã', 'Tomorrow'),
+    ('Próxima semana', 'Next week'),
+    ('Alguma data futura', 'Sometime in the future'),
+])
+add('PCManFM::ExplorerColumnFilter', [
+    ('0 - 16 GB', '0 - 16 GB'),
+    ('16 GB - 80 GB', '16 GB - 80 GB'),
+    ('Mais de 80 GB', 'Over 80 GB'),
+    ('%1% - %2% livres', '%1% - %2% free'),
+])

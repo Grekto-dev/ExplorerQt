@@ -137,6 +137,7 @@ set(pcmanfm_CORE_SRCS
     explorerzoom.cpp
     explorerzoom.h
     explorerhomefilter.cpp
+    explorercolumnfilter.cpp
     explorercommandbarmodel.cpp
     explorerimageactions.cpp
     explorerimageactions.h
