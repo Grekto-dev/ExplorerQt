@@ -3,6 +3,7 @@
 // p20: Ctrl + mouse wheel changes the size of the icons, then the view mode (docs/fidelity/ctrl-wheel-zoom.md). Real wheel events through the native window
 // (QTest::wheelEvent), real windows, offscreen. ctrl-wheel-zoom.json holds what was measured on Windows 11; the table of the app is checked against it.
 // The Recycle Bin slot runs inside tests/nav/run-trashlive.sh (a private bin): tst_ctrlwheel theRecycleBin
+#include "explorerhoverselect.h"
 #include "application.h"
 #include "mainwindow.h"
 #include "tabpage.h"
@@ -754,9 +755,7 @@ private Q_SLOTS:
             const QStringList want = selectThree(listOf(*w));
             QCursor::setPos(overItem(listOf(*w), 6));
             QTest::qWait(30);
-            const ExplorerZoom::ListState keep(listOf(*w));
             explorerApplyViewMode(w->currentPage(), id);
-            keep.restore(listOf(*w), false);   // (the menu itself drops the selection)
             QTest::qWait(20);
             sameHover(listOf(*w));
             QTest::qWait(kDwell * 4);
@@ -772,6 +771,128 @@ private Q_SLOTS:
         sameHover(listOf(*w));
         QTest::qWait(kDwell * 4);
         QVERIFY2(selectedIn(listOf(*w)) == want, qPrintable(selectedIn(listOf(*w)).join(u',')));
+    }
+    // two hover events at one place, then the first step of the wheel: the timer of the zoom is not taken for the clock of libfm
+    void theZoomKeepsItsOwnTimer() {
+        const OneClick on;
+        auto w = open(photos(), "m");
+        auto* proxy = qobject_cast<ExplorerFolderProxy*>(listOf(*w)->model());
+        QCursor::setPos(overItem(listOf(*w), 4));
+        sameHover(listOf(*w));
+        sameHover(listOf(*w));
+        QVERIFY(w->currentPage()->zoomBy(3));   // (the items move, no event of the list comes in between)
+        QVERIFY(proxy->holdingThumbnails());
+        QTRY_VERIFY_WITH_TIMEOUT(!proxy->holdingThumbnails(), 3000);
+    }
+    // only the timer that libfm makes for a hover event, with our delay, is its clock
+    void aTimerOfTheViewIsNotTheClock() {
+        const OneClick on;
+        auto w = open(photos(), "m");
+        auto* list = listOf(*w);
+        ExplorerHoverSelect hover(viewOf(*w));   // (a second one: the events reach it only here)
+        hover.setDelay(kDwell);
+        hover.watch(list);
+        const auto at = [&](int row) { QCursor::setPos(overItem(list, row)); };
+        const auto event = [&] { const QPointF p = QCursor::pos(); return QHoverEvent(QEvent::HoverMove, list->viewport()->mapFromGlobal(p), p, p); };
+        at(4);
+        const auto first = event();
+        QVERIFY(hover.viewportEvent(list, &first));
+        QTimer other(viewOf(*w));   // made meanwhile, with another delay
+        other.setSingleShot(true);
+        other.start(kDwell / 2);
+        hover.handled();
+        QTimer later(viewOf(*w));   // our delay, but libfm was done
+        later.start(kDwell);
+        QVERIFY(!hover.viewportEvent(list, &first));   // same place, and no clock
+        QTest::qWait(kDwell);
+        bool rang = false;
+        other.start(kDwell / 2);
+        connect(&other, &QTimer::timeout, this, [&] { rang = true; });
+        QTRY_VERIFY_WITH_TIMEOUT(rang, 2000);
+        later.start(kDwell);
+        rang = false;
+        connect(&later, &QTimer::timeout, this, [&] { rang = true; });
+        QTRY_VERIFY_WITH_TIMEOUT(rang, 2000);
+        // the clock: parking stops it
+        at(5);
+        const auto second = event();
+        QVERIFY(hover.viewportEvent(list, &second));
+        QTimer clock(viewOf(*w));
+        clock.start(kDwell);
+        hover.handled();
+        QVERIFY(!hover.viewportEvent(list, &second));   // it runs already: libfm makes none
+        hover.park();
+        QVERIFY(!clock.isActive());
+        QVERIFY(later.isActive());
+    }
+    // the menu of the right button closed with Esc: what was selected stays, wherever the pointer went meanwhile
+    void aMenuThatClosesDoesNotSelect() {
+        const OneClick on;
+        for(const char* id : {"details", "m", "list"}) {
+            auto w = open(photos(), id);
+            auto* list = listOf(*w);
+            for(const bool walks : {false, true}) for(const int open : {30, kDwell * 3}) {
+                const QByteArray what = QByteArray(id) + (walks ? ", the pointer moves" : ", still") + ", open for " + QByteArray::number(open);
+                QCursor::setPos(overItem(list, 9));
+                QTest::qWait(kDwell * 3);
+                const QStringList want = selectThree(list);
+                QCOMPARE(want.size(), 3);
+                QCursor::setPos(overItem(list, 3));   // one of the three
+                QTest::qWait(20);
+                bool shown = false;
+                QTimer::singleShot(open, this, [&] {
+                    QWidget* menu = QApplication::activePopupWidget();
+                    shown = menu;
+                    if(walks) QCursor::setPos(overItem(list, 7));
+                    if(menu) QTest::keyClick(menu, Qt::Key_Escape);
+                });
+                const QPoint at = list->viewport()->mapFromGlobal(QCursor::pos());
+                QContextMenuEvent ask(QContextMenuEvent::Mouse, at, QCursor::pos());
+                QCoreApplication::sendEvent(list->viewport(), &ask);
+                QTRY_VERIFY2(shown, what.constData());
+                QTRY_VERIFY(!QApplication::activePopupWidget());
+                sameHover(list);
+                QTest::qWait(kDwell * 4);
+                QVERIFY2(selectedIn(list) == want, qPrintable(QString::fromLatin1(what) + u": "_s + selectedIn(list).join(u',')));
+            }
+            // moved for real afterwards: that selects
+            const QString name = list->model()->index(8, 0).data().toString();
+            QCursor::setPos(overItem(list, 8));
+            QTRY_COMPARE(selectedIn(list), QStringList{name});
+        }
+    }
+    // the menu and the shortcuts keep what the wheel keeps, and the list gets the focus as ever
+    void anotherModeOfTheMenuKeepsTheSelection() {
+        auto w = open(photos(), "details");
+        const auto pick = [&](const char* id) {
+            for(QAction* a : w->findChild<QMenu*>(u"menu_View_2"_s)->actions()) if(a->data().toByteArray() == id) { a->trigger(); return true; }
+            return false;
+        };
+        const QStringList want = selectThree(listOf(*w));
+        QCOMPARE(want.size(), 3);
+        const QString current = listOf(*w)->currentIndex().siblingAtColumn(0).data().toString();
+        for(const char* id : {"l", "list", "details", "s", "m", "xl", "details", "list", "list", "l"}) {
+            w->findChild<QLineEdit*>(u"explorerSearch"_s)->setFocus();
+            QVERIFY(pick(id));
+            QCOMPARE(where(*w), QString::fromLatin1(id));
+            QVERIFY2(selectedIn(listOf(*w)) == want, id);
+            QCOMPARE(selectedNames(*w), want);
+            QCOMPARE(listOf(*w)->currentIndex().siblingAtColumn(0).data().toString(), current);
+            QVERIFY(listOf(*w)->hasFocus());
+            QVERIFY(!qobject_cast<ExplorerFolderProxy*>(listOf(*w)->model())->holdingThumbnails());   // the pictures come at once
+            QTest::qWait(60);
+            QCOMPARE(selectedNames(*w), want);
+        }
+        for(const char* id : {"actionDetailedList", "actionIconView", "actionCompactView", "actionThumbnailView", "actionDetailedList"}) {
+            w->findChild<QAction*>(QString::fromLatin1(id))->trigger();
+            QVERIFY2(selectedNames(*w) == want, id);
+            QVERIFY(listOf(*w)->hasFocus());
+        }
+        QVERIFY(pick("l"));
+        // nothing selected stays nothing
+        listOf(*w)->selectionModel()->clearSelection();
+        QVERIFY(pick("details"));
+        QVERIFY(selectedNames(*w).isEmpty());
     }
     void aRestingPointerInTheOpenDialog() {
         const OneClick on;

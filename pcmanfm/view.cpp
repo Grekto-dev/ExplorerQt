@@ -64,6 +64,7 @@
 #include "exploreranimation.h"
 #include "explorertokens.h"
 #include <QMimeData>
+#include <QScopeGuard>
 #include <QTimer>
 #include <libfm-qt6/fileoperation.h>
 #include <libfm-qt6/proxyfoldermodel.h>
@@ -367,21 +368,25 @@ void View::beginZoomStep() {
     model()->blockSignals(true);
 }
 
-void View::endZoomStep(bool sameLayout) {
+void View::settleZoom() {
+    if(zoomSettle_) zoomSettle_->stop();
+    auto* proxy = dynamic_cast<ExplorerFolderProxy*>(model());
+    if(!proxy) return;
+    proxy->releaseThumbnails();
+    if(childView()) childView()->viewport()->update();   // what is painted asks for its picture
+}
+
+void View::endZoomStep(bool sameLayout, bool more) {
     if(!zoomStep_) return;
     const ExplorerZoom::ListState before = *std::exchange(zoomStep_, std::nullopt);
     model()->blockSignals(false);
     if(childView()) before.restore(childView(), sameLayout);
+    if(!more) return settleZoom();
     if(!zoomSettle_) {
         zoomSettle_ = new QTimer(this);
         zoomSettle_->setSingleShot(true);
         zoomSettle_->setInterval(kZoomSettleMs);
-        connect(zoomSettle_, &QTimer::timeout, this, [this] {
-            auto* proxy = dynamic_cast<ExplorerFolderProxy*>(model());
-            if(!proxy) return;
-            proxy->releaseThumbnails();
-            if(childView()) childView()->viewport()->update();   // what is painted asks for its picture
-        });
+        connect(zoomSettle_, &QTimer::timeout, this, &View::settleZoom);
     }
     zoomSettle_->start();
 }
@@ -525,11 +530,13 @@ bool View::routePointer(QAbstractItemView* child, QEvent* event) {
 }
 
 bool View::eventFilter(QObject* watched, QEvent* event) {
+    bool hoverClock = false;
+    const auto handled = qScopeGuard([&] { if(hoverClock) hoverSelect_->handled(); });
     if(auto* child = childView()) {
         if(watched == child->viewport()) {
             // p12: slow click to rename; fed with the event as the user made it (routePointer may re-send it at another point and eat it)
             if(!routing_) ExplorerRename::trackSlowClick(this, child, event);
-            if(hoverSelect_) hoverSelect_->viewportEvent(child, event);
+            if(hoverSelect_) hoverClock = hoverSelect_->viewportEvent(child, event);
             if(routePointer(child, event)) return true;
             switch(event->type()) {
             case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter:

@@ -1334,6 +1334,17 @@ void TabPage::clearExplorerViewMode() {
     }
 }
 
+// A choice of a menu, a shortcut or a button: the selection, the current item and (in the same layout) the place stay, as with the wheel
+void TabPage::chooseViewMode(const std::function<void()>& change) {
+    if(computerActive_) return change();
+    const auto layout = [this] { return ExplorerZoom::layoutOf({nearestExplorerViewModeId(), folderView_->nominalIconSize(folderView_->viewMode()).width()}); };
+    const auto before = layout();
+    folderView_->beginZoomStep();
+    change();
+    folderView_->endZoomStep(before == layout(), false);
+    if(folderView_->isVisible()) folderView_->childView()->setFocus();
+}
+
 static QByteArray sComputerMode = "tiles";   // session-wide choice of the This PC mode (Windows default: Blocos)
 void TabPage::forgetSessionStateForTesting() { sComputerMode = "tiles"; }
 
@@ -1351,12 +1362,12 @@ bool TabPage::setExplorerViewMode(const char* id) {
     if(!spec || !spec->available || !currentPath) {
         return false;
     }
-    if(!explorerViewModeFor(spec->libfmMode)) {
-        clearExplorerViewMode();
-    }
     viewBeforeSearch_.reset();   // a choice of the menu is the folder's, also when it is made in the results
-    explorerViewChoice_ = ExplorerViewChoice{currentPath, spec};
-    setViewMode(spec->libfmMode);
+    chooseViewMode([&] {
+        if(!explorerViewModeFor(spec->libfmMode)) clearExplorerViewMode();
+        explorerViewChoice_ = ExplorerViewChoice{currentPath, spec};
+        setViewMode(spec->libfmMode);
+    });
     rememberViewMode(viewKey(currentPath), id);
     return true;
 }
@@ -1618,8 +1629,10 @@ void TabPage::recordDetailsColumns() {
 void TabPage::setLegacyViewMode(Fm::FolderView::ViewMode mode, bool remember) {
     // Legacy commands opt out even when reselecting the same libfm mode.
     viewBeforeSearch_.reset();
-    clearExplorerViewMode();
-    setViewMode(mode);
+    chooseViewMode([&] {
+        clearExplorerViewMode();
+        setViewMode(mode);
+    });
     if(remember && !computerActive_ && path()) {   // the status bar buttons / legacy actions are choices too (the nearest Explorer id)
         rememberViewMode(viewKey(path()), nearestModeId(mode));
     }

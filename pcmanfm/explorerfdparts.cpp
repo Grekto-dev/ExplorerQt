@@ -64,6 +64,7 @@
 #include <QSignalBlocker>
 #include <QVBoxLayout>
 #include <QProxyStyle>
+#include <QScopeGuard>
 #include <QScrollBar>
 #include <QShortcut>
 #include <QStyleOptionViewItem>
@@ -641,8 +642,10 @@ bool ExplorerFdView::event(QEvent* e) {
 
 bool ExplorerFdView::eventFilter(QObject* watched, QEvent* e) {
     QAbstractItemView* child = childView();
+    bool hoverClock = false;
+    const auto handled = qScopeGuard([&] { if(hoverClock) d->hoverSelect->handled(); });
     if(child && watched == child->viewport()) {
-        d->hoverSelect->viewportEvent(child, e);
+        hoverClock = d->hoverSelect->viewportEvent(child, e);
         switch(e->type()) {
         case QEvent::MouseMove: case QEvent::HoverMove: case QEvent::HoverEnter: {
             const QPoint pos = e->type() == QEvent::MouseMove ? static_cast<QMouseEvent*>(e)->position().toPoint() : static_cast<QHoverEvent*>(e)->position().toPoint();
