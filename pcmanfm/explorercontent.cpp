@@ -962,12 +962,16 @@ void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOptio
             drawControl(CE_HeaderLabel, option, painter, widget);
             return;
         }
+        // Right to left, Qt hands over each title a pixel to the right of the place it repaints: repainting one title erased the divider of the one on its left
+        // and left its own on the plate. Drawn in its place, it needs nothing else.
+        const QRect box = header->isRightToLeft() ? option->rect.translated(-1, 0) : option->rect;
         if(element == CE_HeaderSection) {
-            QRect r = option->rect;
+            QRect r = box;
             r.setHeight(qMin(r.height(), kHeaderDrawHeight));
             painter->save();
-            painter->fillRect(option->rect, t.background);
-            painter->fillRect(QRect(r.right(), r.top(), 1, r.height()), t.headerDivider);
+            painter->fillRect(box, t.background);
+            if(!header->isRightToLeft() || r.right() < header->viewport()->width() - 1)   // (there the first title ends at the edge of the list)
+                painter->fillRect(QRect(r.right(), r.top(), 1, r.height()), t.headerDivider);
             const int margin = r.left() <= 0 ? header->property(kHeaderMargin).toInt() : 0;   // the first title begins at the edge of the list (HeaderTracker)
             if(option->state & (State_MouseOver | State_Sunken))
                 explorerPaintHeaderPlate(painter, r.adjusted(-margin, 0, 0, 0), option->state & State_Sunken, ExplorerAnimation::darkMode());
@@ -987,7 +991,7 @@ void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOptio
         }
         // label
         const bool first = ho->position == QStyleOptionHeader::Beginning || ho->position == QStyleOptionHeader::OnlyOneSection;
-        QRect textRect = option->rect.adjusted(first ? kTextPad + 8 : kTextPad - 1, 0, -kTextPad, 0);
+        QRect textRect = box.adjusted(first ? kTextPad + 8 : kTextPad - 1, 0, -kTextPad, 0);
         textRect.setHeight(qMin(textRect.height(), kHeaderDrawHeight) - kHeaderLabelLift);   // lifts the label: VM ink centre 12.0 below the header top, was 14.0
         if(const int room = explorerFilterTitleRoom(header, ho->section, option->state); room > 0) {   // the title ends where the arrow's line is
             if(header->isRightToLeft()) textRect.setLeft(qMax(textRect.left(), option->rect.left() + room + 2));
@@ -2087,20 +2091,16 @@ private:
     }
     void lit(int section) {
         if(section == lit_) return;
-        const int before = std::exchange(lit_, section);
-        if(header_->isRightToLeft()) { repaint(before); repaint(section); }   // (Qt repaints them too, a pixel short: see repaint())
+        lit_ = section;
         if(margin_) margin_->update();
     }
     void released() {
         if(pressed_ < 0) return;
         repaint(std::exchange(pressed_, -1));
     }
-    // Right to left, Qt draws each title a pixel to the right of the place it repaints: its own divider stayed on the plate, and the one of the title on the
-    // left was erased and not drawn again.
     void repaint(int section) {
         if(section < 0) return;
-        const int more = header_->isRightToLeft() ? 1 : 0;
-        header_->viewport()->update(header_->sectionViewportPosition(section) - more, 0, header_->sectionSize(section) + 2 * more, header_->height());
+        header_->viewport()->update(header_->sectionViewportPosition(section), 0, header_->sectionSize(section), header_->height());
         if(margin_) margin_->update();
     }
     void placeMargin() {

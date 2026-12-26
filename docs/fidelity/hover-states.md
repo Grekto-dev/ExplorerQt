@@ -219,7 +219,8 @@ painted a title with an invented "mouse over" state, so it stayed green.
 `explorerTrackHeader()` (`explorercontent.cpp`) serves folders, search results, the Recycle Bin and the Open / Save dialog; This PC has the same rules in
 `explorercomputerpage.cpp`. Everything in the table and in the list above is followed, but for the button. Also:
 * a title that moves under a pointer that rests (horizontal scrolling, a column that changes its width) is looked up again;
-* right to left, Qt repaints each title one pixel off its place, which left a divider on the plate and erased the next one: both are repainted;
+* right to left, Qt hands over each title one pixel to the right of the place it repaints, so repainting one title (also without the pointer) erased the divider
+  beside it: the titles are drawn in their place;
 * the arrow of the first title is centred as on Windows (it was 4-5 px to the left); in This PC the titles are 25 px tall, as measured (they were 31).
 
 Cost (counted in the tests): moving inside a title repaints nothing; going from one title to the next is one repaint of those two cells; the list is not repainted.
