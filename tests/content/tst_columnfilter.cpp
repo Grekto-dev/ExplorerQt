@@ -616,6 +616,52 @@ private Q_SLOTS:
         QCOMPARE(page->sortKey(), ExplorerComputerPage::Sort::Type);
     }
 
+    void thisPcFiltersItsDrives() {
+        WinPtr w(new MainWindow(Fm::FilePath::fromUri("computer:///")));
+        w->resize(1100, 600);
+        w->show();
+        (void)QTest::qWaitForWindowExposed(w.get());
+        w->activateWindow();
+        ExplorerComputerPage* page = nullptr;
+        QTRY_VERIFY((page = w->findChild<ExplorerComputerPage*>()) && page->itemCount() == 3);
+        QVERIFY(page->setModeId("details"));
+        QTest::qWait(200);
+        QWidget* vp = page->viewport();
+        const auto widths = page->columnWidths();
+        const auto arrow = [&](int i) {   // 15 px before the divider that closes the column
+            int x = 14;
+            for(int k = 0; k <= i; ++k) x += widths.value(k);
+            return QPoint(x - 9, 12);
+        };
+        const auto popup = [&] {
+            auto* p = page->findChild<ExplorerColumnFilterPopup*>();
+            return p && p->isVisible() ? p : nullptr;
+        };
+        const auto key = page->sortKey();
+        const auto order = page->sortOrder();
+        page->selectAll();
+        click(vp, arrow(0));
+        QTRY_VERIFY(popup());
+        QCOMPARE(page->sortKey(), key);
+        QCOMPARE(page->sortOrder(), order);
+        QCOMPARE(labels(popup()), QStringList({u"A – E"_s, u"M – R"_s, u"S – Z"_s}));
+        QVERIFY(check(popup(), u"M – R"_s));
+        QCOMPARE(page->visibleIds(), QStringList({u"m"_s}));
+        QCOMPARE(page->selectedIds(), QStringList({u"m"_s}));
+        QVERIFY(check(popup(), u"M – R"_s));
+        QCOMPARE(page->itemCount(), 3);
+        QCOMPARE(page->selectedIds(), QStringList({u"m"_s}));
+        QVERIFY(check(popup(), u"S – Z"_s));
+        QCOMPARE(page->selectedIds(), QStringList());
+        QTest::keyClick(popup(), Qt::Key_Escape);
+        QTRY_VERIFY(!popup());
+        // leaving This PC forgets it
+        w->currentPage()->chdir(fp(dir()));
+        QTRY_VERIFY(!page->isActive());
+        w->currentPage()->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTRY_COMPARE(page->itemCount(), 3);
+    }
+
     // Release measurement: COLUMNFILTER_BENCH=10000,50000
     void aBigFolder() {
         const QStringList sizes = qEnvironmentVariable("COLUMNFILTER_BENCH").split(u',', Qt::SkipEmptyParts);

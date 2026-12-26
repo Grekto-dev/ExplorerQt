@@ -507,27 +507,32 @@ int explorerFilterTitleRoom(const QHeaderView* header, int section, QStyle::Stat
     return arrowShown(ExplorerColumnFilterHeader::of(header), section, state) ? ExplorerColumnFilterHeader::kArrowWidth : 0;
 }
 
-void explorerPaintFilterTitle(QPainter* painter, const QHeaderView* header, int section, const QRect& cell, QStyle::State state, bool dark) {
-    const ExplorerColumnFilterHeader* filter = ExplorerColumnFilterHeader::of(header);
-    if(!arrowShown(filter, section, state)) return;
-    const bool focus = filter->focusSection() == section, sunken = state & QStyle::State_Sunken, hover = state & QStyle::State_MouseOver;
-    if(focus && !sunken) explorerPaintFilterFocus(painter, cell, dark);
-    const bool rtl = header->isRightToLeft();
+void explorerPaintFilterArrow(QPainter* painter, const QRect& cell, bool rtl, bool hover, bool sunken, bool focus, bool filtered, bool dark) {
     const int w = ExplorerColumnFilterHeader::kArrowWidth;
     painter->save();
     painter->setRenderHint(QPainter::Antialiasing, false);
     const int line = rtl ? cell.left() + w - 1 : cell.right() - w;
     const QColor lineColor = sunken ? (dark ? QColor(0x90, 0x90, 0x90) : QColor(0xa9, 0xc6, 0xdb))
-                             : focus && !hover ? (dark ? QColor(0x42, 0x42, 0x42) : QColor(0xc3, 0xd3, 0xe0))
                              : hover ? (dark ? QColor(0x56, 0x56, 0x56) : QColor(0xc3, 0xd3, 0xe0))
+                             : focus ? (dark ? QColor(0x42, 0x42, 0x42) : QColor(0xc3, 0xd3, 0xe0))
                              : explorerContentTokens(dark).headerDivider;
     painter->fillRect(QRect(line, cell.top(), 1, cell.height()), lineColor);
     painter->setRenderHint(QPainter::Antialiasing, true);
-    painter->setPen(QPen(dark ? QColor(0xbb, 0xbb, 0xbb) : QColor(0x4a, 0x50, 0x55), 1.0, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
+    painter->setPen(QPen(dark ? QColor(0xbb, 0xbb, 0xbb) : QColor(0x4a, 0x50, 0x55), filtered ? 1.4 : 1.0, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
     painter->setBrush(Qt::NoBrush);
-    const qreal cx = rtl ? cell.left() + w / 2.0 : cell.right() + 1 - w / 2.0, top = cell.top() + 10.5;   // a "v" of 7 x 4
-    painter->drawPolyline(QPolygonF({QPointF(cx - 3, top), QPointF(cx, top + 3), QPointF(cx + 3, top)}));
+    const qreal cx = rtl ? cell.left() + w / 2.0 : cell.right() + 1 - w / 2.0, top = cell.top() + 10.5;
+    if(filtered) painter->drawPolyline(QPolygonF({QPointF(cx - 4.5, top + 1.5), QPointF(cx - 1.5, top + 4.5), QPointF(cx + 4.5, top - 1.5)}));
+    else painter->drawPolyline(QPolygonF({QPointF(cx - 3, top), QPointF(cx, top + 3), QPointF(cx + 3, top)}));   // a "v" of 7 x 4
     painter->restore();
+}
+
+void explorerPaintFilterTitle(QPainter* painter, const QHeaderView* header, int section, const QRect& cell, QStyle::State state, bool dark) {
+    const ExplorerColumnFilterHeader* filter = ExplorerColumnFilterHeader::of(header);
+    if(!arrowShown(filter, section, state)) return;
+    const bool focus = filter->focusSection() == section, sunken = state & QStyle::State_Sunken, hover = state & QStyle::State_MouseOver;
+    if(focus && !sunken) explorerPaintFilterFocus(painter, cell, dark);
+    const ExplorerFolderProxy* model = filter->proxy();
+    explorerPaintFilterArrow(painter, cell, header->isRightToLeft(), hover, sunken, focus, model && !model->columnFilter(section).isEmpty(), dark);
 }
 
 } // namespace PCManFM

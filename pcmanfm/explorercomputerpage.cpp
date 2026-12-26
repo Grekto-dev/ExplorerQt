@@ -11,6 +11,7 @@
 #include <QClipboard>
 #include <QKeySequence>
 #include <QMimeData>
+#include "explorercolumnfilter.h"
 #include "explorercontent.h"
 #include "explorericons.h"
 #include "explorerstyle_nav.h"
@@ -225,11 +226,85 @@ void ExplorerComputerPage::refresh() {
     else reload();
 }
 
+namespace {
+// The group of a drive in one column of Details (Name, Type, Total Size, Free space). The groups of This PC were NOT measured: those of a folder.
+ExplorerFilterGroup driveGroup(const ExplorerDriveEntry& e, int column) {
+    switch(column) {
+    case 0: return ExplorerFilterRules::nameGroup(e.name);
+    case 1: return ExplorerFilterRules::textGroup(e.typeText());
+    default: return hasCapacity(e) ? ExplorerFilterRules::sizeGroup(quint64(column == 2 ? e.total : e.free)) : ExplorerFilterRules::unspecifiedGroup();
+    }
+}
+}
+
+bool ExplorerComputerPage::passesColumnFilters(const ExplorerDriveEntry& entry, int exceptColumn) const {
+    for(auto it = columnFilters_.cbegin(), end = columnFilters_.cend(); it != end; ++it)
+        if(it.key() != exceptColumn && !it.value().contains(driveGroup(entry, it.key()).key)) return false;
+    return true;
+}
+
+void ExplorerComputerPage::setColumnFilter(int column, const QSet<QString>& keys) {
+    if(columnFilters_.value(column) == keys) return;
+    if(keys.isEmpty()) columnFilters_.remove(column);
+    else columnFilters_.insert(column, keys);
+    rebuild();
+    dropHidden();
+}
+
+QRect ExplorerComputerPage::arrowRect(int i) const {
+    const QRect cell = columnCell(i);
+    const int grip = 4;   // the last pixels resize the column
+    return QRect(cell.right() + 1 - ExplorerColumnFilterHeader::kArrowWidth, cell.top(), ExplorerColumnFilterHeader::kArrowWidth - grip, cell.height());
+}
+
+void ExplorerComputerPage::setFilterFocus(int column) {
+    if(column == filterFocus_) return;
+    filterFocus_ = column;
+    viewport()->update(0, 0, viewport()->width(), kDetailsHeaderBottom);
+}
+
+void ExplorerComputerPage::openColumnFilter(int column) {
+    QMap<QPair<qint64, QString>, ExplorerFilterGroup> found;   // in the order of the list
+    const QSet<QString> checked = columnFilters_.value(column);
+    for(const ExplorerDriveEntry& e : std::as_const(entries_)) {
+        const ExplorerFilterGroup g = driveGroup(e, column);
+        if(passesColumnFilters(e, column) || checked.contains(g.key)) found.insert({g.order, g.label.toCaseFolded()}, g);
+    }
+    if(found.isEmpty()) return;
+    QVector<ExplorerColumnFilterPopup::Row> rows;
+    for(const ExplorerFilterGroup& g : std::as_const(found)) rows.append({g.key, g.label, checked.contains(g.key)});
+    if(filterPopup_) filterPopup_->deleteLater();
+    auto* popup = new ExplorerColumnFilterPopup(viewport());
+    filterPopup_ = popup;
+    popup->setFont(textFont());
+    popup->setRows(rows);
+    connect(popup, &ExplorerColumnFilterPopup::toggled, this, [this, column](const QString& key, bool on) {
+        QSet<QString> keys = columnFilters_.value(column);
+        if(on) keys.insert(key);
+        else keys.remove(key);
+        setColumnFilter(column, keys);
+    });
+    connect(popup, &ExplorerColumnFilterPopup::closed, this, [this, popup](bool byKeyboard) {
+        if(popup != filterPopup_) return;
+        if(!byKeyboard) setFilterFocus(-1);
+        setFocus(Qt::PopupFocusReason);
+        popup->deleteLater();
+    });
+    setFilterFocus(column);
+    const QRect cell = columnCell(column), arrow = arrowRect(column);
+    popup->popupAt(viewport()->mapToGlobal(QPoint(cell.right() - ExplorerColumnFilterHeader::kArrowWidth, kColumnTitleHeight)), kColumnTitleHeight,
+                   QRect(viewport()->mapToGlobal(arrow.topLeft()), arrow.size()));
+}
+
 void ExplorerComputerPage::setFilter(const QString& text) {
     if(filter_ == text) return;
     filter_ = text;
     rebuild();
-    // a filtered-out tile cannot stay selected
+    dropHidden();
+}
+
+// A filtered-out tile cannot stay selected.
+void ExplorerComputerPage::dropHidden() {
     const QStringList vis = visibleIds();
     for(auto it = selection_.begin(); it != selection_.end();) it = vis.contains(*it) ? ++it : selection_.erase(it);
     if(!vis.contains(currentId_)) currentId_.clear();
@@ -284,6 +359,7 @@ void ExplorerComputerPage::rebuild() {
     for(int i = 0; i < entries_.size(); ++i) {
         const auto& e = entries_.at(i);
         if(!needle.isEmpty() && !fold(e.name + QLatin1Char(' ') + e.label).contains(needle)) continue;
+        if(!columnFilters_.isEmpty() && !passesColumnFilters(e, -1)) continue;
         visible_ << i;
     }
     // sort: the Windows page sorts by drive letter; Linux has none, so the system volume goes first and then the chosen key
@@ -1126,6 +1202,8 @@ void ExplorerComputerPage::mousePressEvent(QMouseEvent* event) {
         return;
     }
     if(event->button() == Qt::LeftButton && columnAt(pos) >= 0) {   // a title of Details
+        if(arrowRect(columnAt(pos)).contains(pos)) { pressedArrow_ = columnAt(pos); event->accept(); return; }   // its arrow: no sort, no held colour
+        setFilterFocus(-1);
         pressColumn(columnAt(pos));
         event->accept();
         return;
@@ -1180,6 +1258,12 @@ void ExplorerComputerPage::mousePressEvent(QMouseEvent* event) {
 
 void ExplorerComputerPage::mouseReleaseEvent(QMouseEvent* event) {
     if(colDrag_ >= 0) { colDrag_ = -1; event->accept(); return; }
+    if(pressedArrow_ >= 0 && event->button() == Qt::LeftButton) {
+        const int i = std::exchange(pressedArrow_, -1);
+        if(columnAt(event->position().toPoint()) == i && arrowRect(i).contains(event->position().toPoint())) openColumnFilter(i);
+        event->accept();
+        return;
+    }
     if(pressedColumn_ >= 0 && event->button() == Qt::LeftButton) {
         const int i = std::exchange(pressedColumn_, -1);
         const QPoint pos = event->position().toPoint();
@@ -1202,7 +1286,12 @@ void ExplorerComputerPage::mouseReleaseEvent(QMouseEvent* event) {
 void ExplorerComputerPage::mouseDoubleClickEvent(QMouseEvent* event) {
     if(event->button() != Qt::LeftButton) { QAbstractScrollArea::mouseDoubleClickEvent(event); return; }
     if(const int d = dividerAt(event->position().toPoint()); d >= 0) { colDrag_ = -1; fitColumn(d); event->accept(); return; }
-    if(const int i = columnAt(event->position().toPoint()); i >= 0) { pressColumn(i); event->accept(); return; }   // the second click of two
+    if(const int i = columnAt(event->position().toPoint()); i >= 0) {   // the second click of two
+        if(arrowRect(i).contains(event->position().toPoint())) pressedArrow_ = i;
+        else pressColumn(i);
+        event->accept();
+        return;
+    }
     QString id;
     int group = -1;
     const HitKind kind = hit(event->position().toPoint(), &id, &group);
@@ -1299,6 +1388,9 @@ void ExplorerComputerPage::setActive(bool active) {
         ++openGeneration_;   // a mount that ends from now on belongs to a page nobody is looking at: it must not navigate nor complain
         viewport()->unsetCursor();
         endBand();
+        if(filterPopup_) filterPopup_->hide();
+        setFilterFocus(-1);
+        if(!columnFilters_.isEmpty()) { columnFilters_.clear(); rebuild(); }   // coming back is another visit: nothing is filtered
     }
     if(source_) source_->setActive(active);
 }
@@ -1507,8 +1599,22 @@ void ExplorerComputerPage::paintColumnHeader(QPainter& p, const QRect& r, const 
         {kLeftMargin, colRight(0), QT_TR_NOOP("Nome")}, {colRight(0), colRight(1), QT_TR_NOOP("Tipo")}, {colRight(1), colRight(2), QT_TR_NOOP("Tamanho Total")}, {colRight(2), colRight(3), QT_TR_NOOP("Espaço livre")}};
     for(const auto& c : cols) p.fillRect(QRect(c.right - hs, r.y(), 1, kColumnTitleHeight), t.divider);
     if(hoverColumn_ >= 0) explorerPaintHeaderPlate(&p, columnCell(hoverColumn_), hoverColumn_ == pressedColumn_, dark());
-    for(const auto& c : cols)   // as high as the titles of a folder (tst_headerhover compares them)
-        p.drawText(QRect(c.left - hs + (c.left == kLeftMargin ? 16 : 7), r.y(), kColumnMax, kColumnTitleHeight), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextSingleLine, tr(c.title));
+    for(int i = 0; i < 4; ++i) {
+        const auto& c = cols[i];
+        const int left = c.left - hs + (c.left == kLeftMargin ? 16 : 7);
+        int room = kColumnMax;
+        const bool filtered = columnFilters_.contains(i), focus = filterFocus_ == i, hover = hoverColumn_ == i;
+        if(hover || focus || filtered) {   // the arrow of the filter
+            const bool held = pressedColumn_ == i;
+            if(focus && !held) explorerPaintFilterFocus(&p, columnCell(i), dark());
+            explorerPaintFilterArrow(&p, columnCell(i), false, hover, held, focus, filtered, dark());
+            room = qMax(0, columnCell(i).right() - ExplorerColumnFilterHeader::kArrowWidth - 2 - left);
+        }
+        p.setFont(f);
+        p.setPen(t.columnText);   // as high as the titles of a folder (tst_headerhover compares them)
+        p.drawText(QRect(left, r.y(), room, kColumnTitleHeight), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextSingleLine,
+                   room == kColumnMax ? tr(c.title) : p.fontMetrics().elidedText(tr(c.title), Qt::ElideRight, room));
+    }
     // sort arrow of the active column, centred at the top edge like the Win32 header (UNMEASURED beyond the Name column)
     const int idx = sort_ == Sort::Name ? 0 : sort_ == Sort::Type ? 1 : sort_ == Sort::TotalSize ? 2 : 3;
     const int cx = ((idx > 0 ? cols[idx].left : kFirstTitleInset) + cols[idx].right) / 2 - hs;

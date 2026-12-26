@@ -122,6 +122,8 @@ private:
 void explorerPaintFilterTitle(QPainter* painter, const QHeaderView* header, int section, const QRect& cell, QStyle::State state, bool dark);
 // The width the title text has to leave free for the arrow (0 while there is none to see).
 int explorerFilterTitleRoom(const QHeaderView* header, int section, QStyle::State state);
+// The line and the glyph of an arrow alone, for a title row that is not a QHeaderView (This PC). The glyph of a filtered column is a check mark.
+void explorerPaintFilterArrow(QPainter* painter, const QRect& cell, bool rightToLeft, bool hover, bool pressed, bool focus, bool filtered, bool dark);
 // The frame alone (the piece of the first title that lies left of the header widget).
 void explorerPaintFilterFocus(QPainter* painter, const QRect& cell, bool dark);
 
