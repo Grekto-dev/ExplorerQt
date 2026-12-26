@@ -1339,6 +1339,9 @@ private Q_SLOTS:
     }
 
     void theDialogReadsThePicturesOnceTheWheelRests() {
+#ifndef EXPLORER_TEST_HOOKS
+        QSKIP("needs the test hooks");
+#else
         ExplorerFd::setThumbnailsProvider([] { return true; });
         const auto off = qScopeGuard([] { ExplorerFd::setThumbnailsProvider({}); });
         ExplorerFdParts parts;
@@ -1367,6 +1370,7 @@ private Q_SLOTS:
         QTRY_COMPARE_WITH_TIMEOUT(view->thumbnails()->edge(), view->childView()->iconSize().width(), 3000);
         QTRY_VERIFY_WITH_TIMEOUT(ExplorerFdThumbs::startedNamesForTests().size() >= 4, 20000);
         QCOMPARE(pictures(), 4);
+#endif
     }
 
     void theRecycleBin() {
