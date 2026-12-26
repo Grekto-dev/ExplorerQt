@@ -1051,7 +1051,7 @@ void decorateModernRows(const Rows& rows, bool one) {
     // Ctrl+Shift+C is the window's "Copy full path", which exists for ONE selected item: with several the key does nothing, so the row does not show it
     const Key copyPath = one ? Key(Qt::CTRL | Qt::SHIFT | Qt::Key_C) : Key();
     const struct { const char* row; const char* icon; Key keys; } looks[] = {
-        {"open", "open", Key(Qt::Key_Enter)}, {"openWithDefault", "open-with", Key(Qt::Key_Enter)}, {"openWith", "open-with", {}}, {"mount", "drive-optical", {}},
+        {"open", "open", Key(Qt::Key_Enter)}, {"openWithDefault", "open-with", Key(Qt::Key_Enter)}, {"openWith", "open-with", {}}, {"mount", "mount-image", {}},
         {"location", "open-file-location", {}}, {"targetLocation", "open-file-location", {}}, {"newTab", "open-in-new-tab", {}}, {"newWindow", "open-in-new-window", {}},
         {"sendTo", "share", {}}, {"extractTo", "extract-all", {}}, {"wallpaper", "set-as-wallpaper", {}}, {"rotateRight", "rotate-right", {}}, {"rotateLeft", "rotate-left", {}},
         {"favorite", "add-to-favorites", {}}, {"copyPath", "copy-as-path", copyPath}, {"properties", "properties", Key(Qt::ALT | Qt::Key_Enter)},

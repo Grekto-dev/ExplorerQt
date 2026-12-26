@@ -119,6 +119,7 @@ Roles: **169**. Source in the Windows theme: **Hayden 47** · **Redraw 111** · 
 | `cut` | Redraw | `icons/clean/svg/cut.svg` |
 | `delete` | Redraw | `icons/clean/svg/delete.svg` |
 | `eject` | Redraw | `icons/clean/svg/eject.svg` |
+| `mount-image` | Redraw | `icons/clean/svg/mount-image.svg` |
 | `extract-all` | Redraw | `icons/clean/svg/extract-all.svg` |
 | `filter` | Fluent | `icons/fluent/svg/ic_fluent_filter_24_regular.svg` |
 | `give-access-to` | Fluent (no SVG: app painter) | — (the app draws it with its own painter) |

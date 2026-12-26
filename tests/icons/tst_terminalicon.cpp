@@ -210,7 +210,7 @@ private Q_SLOTS:
             QVERIFY2(worst <= 1, qPrintable(u"%1 px: not %2 (difference %3)"_s.arg(side).arg(QFileInfo(sourceFile(side)).fileName()).arg(worst)));
         }
     }
-    // Only this role is shared: every other redrawn role still belongs to the Windows theme alone.
+    // The roles shared by both themes are these: Fluent has no glyph for any of them. Every other redrawn role still belongs to the Windows theme alone.
     void fluentTakesNoOtherRedrawnRole() {
         QStringList shared;
         QFile names(u":/icons/redrawn-names.json"_s);
@@ -218,7 +218,9 @@ private Q_SLOTS:
         const QJsonObject all = QJsonDocument::fromJson(names.readAll()).object();
         QVERIFY(all.size() > 200);
         for(auto it = all.begin(); it != all.end(); ++it) if(ExplorerIcons::hasRedrawnArt(it.key())) shared << it.key();
-        QCOMPARE(shared, QStringList{u"terminal"_s});
+        shared.sort();
+        QCOMPARE(shared, (QStringList{u"eject"_s, u"extract-all"_s, u"mount-image"_s, u"recycle-empty"_s, u"recycle-restore-all"_s, u"recycle-restore-selected"_s, u"rotate-left"_s,
+                                      u"rotate-right"_s, u"set-as-wallpaper"_s, u"terminal"_s}));
     }
 
     void everyMenuShowsTheDrawing_data() { themes(); }
