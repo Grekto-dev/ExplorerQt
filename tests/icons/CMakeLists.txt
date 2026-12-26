@@ -84,6 +84,14 @@ if(TARGET pcmanfm-core)
         add_test(NAME terminal-icon COMMAND tst_terminalicon)
         set_tests_properties(terminal-icon PROPERTIES TIMEOUT 240
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+        # The icons of the commands of the selection: the real bar, "···" and the context menu against the SVG, in both icon themes and schemes.
+        add_executable(tst_commandicons tst_commandicons.cpp)
+        target_include_directories(tst_commandicons PRIVATE ${REPO_ROOT}/pcmanfm ${REPO_ROOT}/tests/common)
+        target_link_libraries(tst_commandicons PRIVATE pcmanfm-core Qt6::Test Qt6::Network Qt6::Svg)
+        target_compile_definitions(tst_commandicons PRIVATE CLEAN_SVG_DIR="${REPO_ROOT}/icons/clean/svg")
+        add_test(NAME command-icons COMMAND tst_commandicons)
+        set_tests_properties(command-icons PROPERTIES TIMEOUT 240
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_FONT_DPI=96;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         # The popup at the three device pixel ratios: text fit and contrast measured on the pixels of the real window.
         foreach(_dpr IN ITEMS 1.5 2)
             set(_cfg "${CMAKE_CURRENT_BINARY_DIR}/offscreen-dpr${_dpr}.json")
@@ -100,6 +108,9 @@ if(TARGET pcmanfm-core)
                 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${_cfg};QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
             add_test(NAME terminal-icon-dpr-${_dpr} COMMAND tst_terminalicon everyMenuShowsTheDrawing theDrawingIsLegibleOnBothMenus)
             set_tests_properties(terminal-icon-dpr-${_dpr} PROPERTIES TIMEOUT 240
+                ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${_cfg};QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+            add_test(NAME command-icons-dpr-${_dpr} COMMAND tst_commandicons theBarAndEveryMenuShowTheSameDrawing)
+            set_tests_properties(command-icons-dpr-${_dpr} PROPERTIES TIMEOUT 240
                 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${_cfg};QT_FONT_DPI=96;QT_SCALE_FACTOR=${_dpr};QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         endforeach()
     endif()
