@@ -109,7 +109,7 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 - **86.3 %** of the current application code (75,220 of 87,204 lines) was written after the fork, and 13.7 % of today's lines still come from PCManFM-Qt;
 - **68.3 %** of the original PCManFM-Qt 2.4.1 lines (11,984 of 17,542) are still present. The other 31.7 % are gone: 25.2 % (4,422 lines) were in 10 upstream files that were removed whole (PCManFM-Qt's desktop-manager mode, which ExplorerQt never compiled, and its old About page) and 6.5 % (1,145 lines) were removed or rewritten inside files that remain. Earlier versions of this file said 94.6 %, a measurement taken before that dead code and the desktop mode were removed; [docs/ORIGIN.md](docs/ORIGIN.md) explains the drop file by file. ExplorerQt remains a derivative of PCManFM-Qt and the attribution above is unchanged;
-- 215 test files with 111,645 lines, CTEST_DEBUG CTest entries (CTEST_RELEASE in a Release configuration, which does not compile the test hooks; upstream had no automated tests at the fork point).
+- 215 test files with 111,645 lines, 426 CTest entries (353 in a Release configuration, which does not compile the test hooks; upstream had no automated tests at the fork point).
 
 ## License
 

@@ -1,6 +1,6 @@
 # ExplorerQt 0.6.0 - release notes
 
-Minor release of ExplorerQt, a native Linux file manager with the look and behavior of the Windows 11 File Explorer, forked from PCManFM-Qt 2.4.1 (LXQt) and built on Qt 6 and libfm-qt. Ctrl + mouse wheel now changes the size of the icons, in the steps of Windows 11. It also fixes a selection that could change by itself with single-click opening (first item under [Fixed](#fixed)). The previous release is described in [RELEASE_NOTES_0.5.0.md](RELEASE_NOTES_0.5.0.md); the complete list of changes is the [changelog](../CHANGELOG.md). Released 2026-12-25.
+Minor release of ExplorerQt, a native Linux file manager with the look and behavior of the Windows 11 File Explorer, forked from PCManFM-Qt 2.4.1 (LXQt) and built on Qt 6 and libfm-qt. Ctrl + mouse wheel now changes the size of the icons, in the steps of Windows 11. It also fixes a selection that could change by itself with single-click opening (first item under [Fixed](#fixed)). The previous release is described in [RELEASE_NOTES_0.5.0.md](RELEASE_NOTES_0.5.0.md); the complete list of changes is the [changelog](../CHANGELOG.md). Released 2026-12-26.
 
 ExplorerQt is an independent project. It is not affiliated with, sponsored by or endorsed by Microsoft; "Windows" and "Explorer" are trademarks of Microsoft Corporation.
 
@@ -47,7 +47,7 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 
 ### Tests and origin
 
-- **CTEST_DEBUG CTest entries** (CTEST_RELEASE in a Release configuration, which does not compile the test hooks).
+- **426 CTest entries** (353 in a Release configuration, which does not compile the test hooks).
 - **Origin of the code:** 68.3 % of the original PCManFM-Qt lines are still present and 86.3 % of today's application code (75,220 of 87,204 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
 
 ## What to check

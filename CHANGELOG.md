@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-## [0.6.0] - 2026-12-25
+## [0.6.0] - 2026-12-26
 
 Minor release: Ctrl + mouse wheel changes the size of the icons, as on Windows 11. It also fixes a selection that could change by itself with single-click opening. The [release notes](docs/RELEASE_NOTES_0.6.0.md) say what to expect after updating and what is known not to work.
 
@@ -26,12 +26,15 @@ Minor release: Ctrl + mouse wheel changes the size of the icons, as on Windows 1
   stopped under a pointer you had not moved was selected: in place of your selection, or added to it while Ctrl was held. This happens in 0.5.0, and
   probably in earlier versions, which have the same code. The pointer now has to move before resting it selects anything, also in the Open / Save
   dialog. The default, double-click to open, was not affected.
+- Another view mode picked from the menu, with a shortcut or in the status bar keeps the selected files. Switching to or from Details used to drop
+  them.
+- With "Single-click to open an item" on, closing a menu with Esc could leave only the file under the pointer selected.
 - Folders with many pictures in List and Small icons: each thumbnail that arrived laid out the whole list again, and the pictures of the entire folder
   were loaded. Now only the ones on the screen are.
 - This PC: with Tiles or Content shown, the View menu also marked a second view.
 - The Open / Save dialog that other programs get did not remember its size, position and columns when the profile folder was writable by your own
   private group (mode 775, which Linux Mint and Ubuntu create by default).
-- **Tests and origin statistics:** CTEST_DEBUG CTest entries (CTEST_RELEASE in a Release configuration); 68.3 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+- **Tests and origin statistics:** 426 CTest entries (353 in a Release configuration); 68.3 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
 
 ### Known limitations
 

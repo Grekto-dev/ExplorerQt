@@ -793,7 +793,7 @@ class PublicDocs(unittest.TestCase):
     def test_the_0_6_0_release_documents_have_their_sections_and_the_honest_limits(self):
         changelog = text('CHANGELOG.md')
         entry = changelog[changelog.index('## [0.6.0]'):changelog.index('## [0.5.0]')]
-        self.assertTrue(entry.startswith('## [0.6.0] - 2026-12-25\n\nMinor release: '))
+        self.assertTrue(entry.startswith('## [0.6.0] - 2026-12-26\n\nMinor release: '))
         notes = text('docs/RELEASE_NOTES_0.6.0.md')
         for rel, body in (('changelog', entry), ('notes', notes)):
             for heading in ('### Added', '### Changed', '### Fixed'):
@@ -805,7 +805,7 @@ class PublicDocs(unittest.TestCase):
                 self.assertIn(needle, first, rel)
         for heading in ('## Download', '## After updating', '## What changed', '### Tests and origin', '## What to check', '## Known limitations', '## Licenses and attribution'):
             self.assertIn(heading, notes)
-        self.assertIn('Released 2026-12-25', notes)
+        self.assertIn('Released 2026-12-26', notes)
         self.assertEqual(set(re.findall(r'explorerqt_([\d.]+)_amd64\.deb', notes)), {'0.6.0'})
         self.assertIn('repository tag `v0.6.0`', notes)
         self.assertIn('sha256sum -c SHA256SUMS', notes)
