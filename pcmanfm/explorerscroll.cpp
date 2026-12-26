@@ -38,7 +38,11 @@ void setChoice(const Choice& choice) { g_choice = choice; }
 const Choice& choice() { return g_choice; }
 
 int destination(const Units& u, int value, int extent, int maximum, int notches, const Choice& c) {
-    if(u.count <= 0 || notches == 0 || maximum <= 0) return qBound(0, value, qMax(0, maximum));
+    value += u.covered;   // from here on the screen is what is not covered
+    extent -= u.covered;
+    maximum += u.covered;
+    const auto at = [&u](int found) { return found - u.covered; };
+    if(u.count <= 0 || notches == 0 || maximum <= u.covered) return at(qBound(0, value, qMax(0, maximum)));
     // the first item that starts at `y` or after; `count` when there is none
     const auto from = [&u](int y) {
         int low = 0, high = u.count;
@@ -57,10 +61,10 @@ int destination(const Units& u, int value, int extent, int maximum, int notches,
     const int step = page ? qMax(1, whole) : u.columns ? qAbs(notches) : qMax(1, int(qMin(qint64(linesOf(c)) * qAbs(notches), qint64(whole) - 1)));
 
     if(notches > 0) {
-        if(u.columns) {
+        if(u.columns || (u.atTop && !page)) {
             int to = first;
             for(int n = 0; n < step && to < u.count; ++n) to = rowAfter(to);
-            return qBound(value, to < u.count ? u.start(to) : maximum, maximum);
+            return at(qBound(value, to < u.count ? u.start(to) : maximum, maximum));
         }
         int next = 0, last = u.count;   // the first item that does not end on the screen
         while(next < last) {
@@ -69,14 +73,14 @@ int destination(const Units& u, int value, int extent, int maximum, int notches,
         }
         if(page) {
             if(next < u.count && u.start(next) <= value) next = rowAfter(next);   // (one that is higher than the screen)
-            return qBound(value, next < u.count ? u.start(next) : maximum, maximum);
+            return at(qBound(value, next < u.count ? u.start(next) : maximum, maximum));
         }
         for(int n = 1; n < step && next < u.count; ++n) next = rowAfter(next);
-        return qBound(value, next < u.count ? u.end(next) - extent : maximum, maximum);
+        return at(qBound(value, next < u.count ? u.end(next) - extent : maximum, maximum));
     }
     int to = first;
     for(int n = 0; n < step && to > 0; ++n) to = rowBefore(to);
-    return to <= 0 || u.start(to) <= u.start(0) ? 0 : qBound(0, u.start(to), value);
+    return to <= 0 || u.start(to) <= u.start(0) ? 0 : qBound(0, at(u.start(to)), at(value));
 }
 
 int Notches::feed(int delta) {
@@ -97,32 +101,24 @@ bool fromTouchpad(const QWheelEvent& event) {
     return name.contains(QLatin1String("touchpad"), Qt::CaseInsensitive) || name.contains(QLatin1String("trackpad"), Qt::CaseInsensitive);
 }
 
-int glideMs(const Choice& c) {
-    if(!c.custom || !c.smooth) return 0;
-    return c.speed == Choice::kSlow ? 333 : c.speed == Choice::kFast ? 83 : 167;   // 167: a page on Windows, the one thing the wheel glides there
+// Measured: 167 ms for a screen of a list (the one thing the wheel glides there), about 260 for a notch on a page. Slow and fast are twice and half that.
+int glideMs(const Choice& c, bool page) {
+    if(c.custom ? !c.smooth : !page) return 0;
+    const int normal = page ? 260 : 167;
+    return !c.custom || c.speed == Choice::kNormal ? normal : c.speed == Choice::kSlow ? 2 * normal : normal / 2;
 }
 
 namespace {
 constexpr int kDetailsInset = 2;   // the plate of a row of Details is 24 px of the 28 (explorerstyle_content.cpp): it is what comes to the edge
 
-// Rows of a tree whose rows differ (the navigation pane): the visible ones, top to bottom
+// Details: every row is as high as the others, also among 50 000
 std::optional<Units> unitsOfTree(const QTreeView* tree, int value) {
-    const auto* model = tree->model();
-    if(!model || model->rowCount(tree->rootIndex()) == 0) return std::nullopt;
-    if(tree->uniformRowHeights()) {
-        const QModelIndex any = tree->indexAt(QPoint(0, 0));   // on the screen: found at once, also among 50 000
-        const QRect rect = tree->visualRect(any);
-        if(!any.isValid() || rect.height() <= 2 * kDetailsInset) return std::nullopt;
-        const int pitch = rect.height(), top = value + rect.top() - any.row() * pitch + kDetailsInset;
-        return Units{model->rowCount(tree->rootIndex()), [top, pitch](int i) { return top + i * pitch; },
-                     [top, pitch](int i) { return top + (i + 1) * pitch - 2 * kDetailsInset; }};
-    }
-    auto rows = std::make_shared<QList<QPair<int, int>>>();
-    for(QModelIndex i = model->index(0, 0, tree->rootIndex()); i.isValid(); i = tree->indexBelow(i)) {
-        const QRect rect = tree->visualRect(i);
-        if(rect.height() > 0) rows->append({value + rect.top(), value + rect.top() + rect.height()});
-    }
-    return Units{int(rows->size()), [rows](int i) { return rows->at(i).first; }, [rows](int i) { return rows->at(i).second; }};
+    const QModelIndex any = tree->uniformRowHeights() ? tree->indexAt(QPoint(0, 0)) : QModelIndex();   // on the screen: found at once
+    const QRect rect = tree->visualRect(any);
+    if(!any.isValid() || rect.height() <= 2 * kDetailsInset) return std::nullopt;
+    const int pitch = rect.height(), top = value + rect.top() - any.row() * pitch + kDetailsInset;
+    return Units{tree->model()->rowCount(tree->rootIndex()), [top, pitch](int i) { return top + i * pitch; },
+                 [top, pitch](int i) { return top + (i + 1) * pitch - 2 * kDetailsInset; }};
 }
 
 std::optional<Units> unitsOfList(const QListView* list, Qt::Orientation orientation, int value) {
@@ -163,13 +159,16 @@ Area* Area::watch(QAbstractScrollArea* area, Hooks hooks) {
     return self;
 }
 
-int Area::valueOf(const QScrollBar* bar) const {
-    return bar->orientation() == Qt::Horizontal && area_->isRightToLeft() ? bar->maximum() - bar->value() : bar->value();
+// (the lists of Qt begin at the right in a mirrored window; the pages of the application lay themselves out)
+bool Area::mirrored(const QScrollBar* bar) const {
+    return bar->orientation() == Qt::Horizontal && area_->isRightToLeft() && qobject_cast<const QAbstractItemView*>(area_);
 }
+
+int Area::valueOf(const QScrollBar* bar) const { return mirrored(bar) ? bar->maximum() - bar->value() : bar->value(); }
 
 void Area::setValueOf(QScrollBar* bar, int value) {
     const QScopedValueRollback<bool> own(setting_, true);
-    bar->setValue(bar->orientation() == Qt::Horizontal && area_->isRightToLeft() ? bar->maximum() - value : value);
+    bar->setValue(mirrored(bar) ? bar->maximum() - value : value);
 }
 
 std::optional<Units> Area::unitsFor(Qt::Orientation orientation) const {
@@ -179,25 +178,43 @@ std::optional<Units> Area::unitsFor(Qt::Orientation orientation) const {
     return std::nullopt;
 }
 
+// Whole notches in a list. While it glides they count from where it is going: the same places as with jumps.
 void Area::turn(QScrollBar* bar, int notches) {
-    const bool going = gliding() && bar_ == bar;
-    const int now = going ? qMin(to_, bar->maximum()) : valueOf(bar);
+    const int now = gliding() && bar_ == bar ? qMin(qRound(goal_), bar->maximum()) : valueOf(bar);
     const int extent = bar->orientation() == Qt::Horizontal ? area_->viewport()->width() : area_->viewport()->height();
     const Choice& c = choice();
     const auto units = unitsFor(bar->orientation());
-    const int to = units ? destination(*units, now, extent, bar->maximum(), notches, c)
-                         : qBound(0, now + notches * (pageOf(c) ? extent : linesOf(c) * bar->singleStep()), bar->maximum());
-    const int ms = glideMs(c);
-    if(ms == 0) { stop(); moveTo(bar, to); return; }
-    if(to == valueOf(bar)) { stop(); return; }
-    if(!going) {
+    go(bar, units ? destination(*units, now, extent, bar->maximum(), notches, c) : now + notches * (pageOf(c) ? bar->pageStep() : linesOf(c) * bar->singleStep()));
+}
+
+// A page: any part of a notch, on top of what is still to come; back from where it is
+void Area::push(QScrollBar* bar, int delta) {
+    const int extent = area_->viewport()->height();
+    const Choice& c = choice();
+    const double notch = !c.custom ? kPagePart * extent : c.page ? extent : c.lines * bar->singleStep();
+    const double by = -notch * delta / Notches::kNotch;
+    const bool going = gliding() && bar_ == bar && (by > 0) == (goal_ > valueOf(bar));
+    go(bar, by + (going || (!gliding() && qRound(goal_) == valueOf(bar)) ? goal_ : valueOf(bar)));
+}
+
+void Area::go(QScrollBar* bar, double goal) {
+    goal = qBound(0.0, goal, double(bar->maximum()));
+    const int ms = glideMs(choice(), hooks_.page);
+    if(ms == 0 || qRound(goal) == valueOf(bar)) {
+        stop();
+        goal_ = goal;
+        moveTo(bar, qRound(goal));
+        hoverAgain();
+        return;
+    }
+    if(!gliding() || bar_ != bar) {
         stop();
         if(auto* view = qobject_cast<QAbstractItemView*>(area_); view && view->model())
             reset_ = connect(view->model(), &QAbstractItemModel::modelReset, this, &Area::stop);   // another folder
     }
     bar_ = bar;
     from_ = last_ = valueOf(bar);
-    to_ = to;
+    goal_ = goal;
     duration_ = ms;
     since_.start();
     const QScreen* screen = area_->screen();
@@ -220,10 +237,10 @@ void Area::moveTo(QScrollBar* bar, int value) {
 void Area::timerEvent(QTimerEvent* event) {
     if(event->timerId() != frames_.timerId()) { QObject::timerEvent(event); return; }
     if(!bar_) { stop(); return; }
-    to_ = qMin(to_, bar_->maximum());
+    goal_ = qMin(goal_, double(bar_->maximum()));
     const double part = double(since_.elapsed()) / duration_;
     if(part >= 1) { settle(); return; }
-    last_ = qRound(from_ + (to_ - from_) * part);   // straight, as measured
+    last_ = qRound(from_ + (goal_ - from_) * (hooks_.page ? 1 - (1 - part) * (1 - part) : part));   // the measured shapes
     moveTo(bar_, last_);
 }
 
@@ -231,7 +248,17 @@ void Area::settle() {
     if(!gliding()) return;
     QScrollBar* bar = bar_;
     stop();
-    if(bar) moveTo(bar, qMin(to_, bar->maximum()));
+    if(bar) moveTo(bar, qMin(qRound(goal_), bar->maximum()));
+    hoverAgain();
+}
+
+// Another thing is under a pointer that did not move. (The lists look again whenever they paint.)
+void Area::hoverAgain() {
+    QWidget* on = area_->viewport();
+    if(qobject_cast<QAbstractItemView*>(area_) || !on->underMouse() || QApplication::mouseButtons() != Qt::NoButton) return;
+    const QPoint global = QCursor::pos();
+    QMouseEvent still(QEvent::MouseMove, on->mapFromGlobal(global), on->window()->mapFromGlobal(global), global, Qt::NoButton, Qt::NoButton, QApplication::keyboardModifiers());
+    QApplication::sendEvent(on, &still);
 }
 
 void Area::stop() {
@@ -274,21 +301,23 @@ bool Area::wheel(QWheelEvent* event) {
         const QPoint pixels = turned ? event->pixelDelta().transposed() : event->pixelDelta();
         // (X11 has no unit for it: "driver specific and unreliable". There 120 of the angle are a notch.)
         const bool exact = !pixels.isNull() && QGuiApplication::platformName() != QLatin1String("xcb");
-        const auto go = [&](QScrollBar* bar, int px, int part) { if(bar && moves(bar)) follow(bar, exact ? px : part * notchPx(bar) / Notches::kNotch); };
-        if(main == across && qAbs(angle.x()) > qAbs(angle.y())) go(main, pixels.x(), angle.x());
+        const auto drag = [&](QScrollBar* bar, int px, int part) { if(bar && moves(bar)) follow(bar, exact ? px : part * notchPx(bar) / Notches::kNotch); };
+        if(main == across && qAbs(angle.x()) > qAbs(angle.y())) drag(main, pixels.x(), angle.x());
         else {
-            if(angle.y() != 0 || pixels.y() != 0) go(main, pixels.y(), angle.y());
-            if(main != across && qAbs(angle.x()) > qAbs(angle.y())) go(across, pixels.x(), angle.x());
+            if(angle.y() != 0 || pixels.y() != 0) drag(main, pixels.y(), angle.y());
+            if(main != across && qAbs(angle.x()) > qAbs(angle.y())) drag(across, pixels.x(), angle.x());
         }
         return true;
     }
     if(angle.y() == 0) return main == across;   // tilted: nothing in a list of columns; elsewhere a list wider than the window goes sideways
-    if(main) if(const int notches = notches_.feed(angle.y())) turn(main, -notches);
+    if(main && hooks_.page) push(main, angle.y());
+    else if(main) if(const int notches = notches_.feed(angle.y())) turn(main, -notches);
     return true;
 }
 
 // What a notch is worth here, for a touchpad that only tells parts of it
 double Area::notchPx(const QScrollBar* bar) const {
+    if(hooks_.page) return kPagePart * area_->viewport()->height();
     const auto units = unitsFor(bar->orientation());
     const int lines = qMax(1, QApplication::wheelScrollLines());
     if(units) {

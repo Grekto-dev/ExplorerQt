@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
+#include "explorerscroll.h"
 #include "explorerfdcli.h"
 #include "explorerdragrelease.h"
 #include "explorerlibraries.h"
@@ -1067,6 +1068,7 @@ int runFileDialogCli(int& argc, char** argv) {
     const QString profile = PCManFM::ExplorerLanguage::profileFromArguments(profileArgs);
     const QString conf = PCManFM::Settings::profileDir(profile, true) + QStringLiteral("/settings.conf");
     const bool rememberViews = !QFileInfo(conf).isFile() || QSettings(conf, QSettings::IniFormat).value(QStringLiteral("FolderView/RememberViews"), true).toBool();
+    if(QFileInfo(conf).isFile()) PCManFM::ExplorerScroll::setChoice(PCManFM::Settings::readWheelScroll(QSettings(conf, QSettings::IniFormat)));   // the wheel, as in the app
     installFdEnvironment(p.request.rememberKey.isEmpty() ? QString() : PCManFM::Settings::profileDir(profile, false), rememberViews);
     // The parts of the dialog (Fm::FolderView / PathBar / places) need libfm-qt initialised in THIS process (the main window gets it from
     // PCManFM::Application): its icon theme, MIME data, translator and the GIO glue. Created only when a real window will be shown.

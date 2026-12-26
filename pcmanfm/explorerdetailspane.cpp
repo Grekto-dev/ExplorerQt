@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 // Windows 11 "Painel de detalhes": see explorerdetailspane.h and docs/fidelity/details-pane.md.
 #include "explorerfileicon.h"
+#include "explorerscroll.h"
 #include "explorerlanguage.h"
 #include "explorerappicons.h"
 #include "explorerdetailspane.h"
@@ -656,6 +657,7 @@ ExplorerDetailsPane::ExplorerDetailsPane(QWidget* parent) : QWidget(parent) {
     body_ = new DetailsBody(this);
     scroll_->setWidget(body_);
     scroll_->viewport()->installEventFilter(this);
+    ExplorerScroll::Area::watch(scroll_, {{}, {}, true});
     row->addWidget(scroll_, 1);
     setFixedWidth(paneWidth_);
     hide();

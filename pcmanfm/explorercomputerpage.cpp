@@ -161,6 +161,7 @@ ExplorerComputerPage::ExplorerComputerPage(ExplorerComputerSource* source, QWidg
         horizontalScrollBar()->setValue(horizontalScrollBar()->value() + step.x());
         verticalScrollBar()->setValue(verticalScrollBar()->value() + step.y());
     });
+    ExplorerScroll::Area::watch(this, {[this](Qt::Orientation o) { return scrollUnits(o); }});
     if(source_) {
         connect(source_, &ExplorerComputerSource::changed, this, &ExplorerComputerPage::reload);
         connect(source_, &ExplorerComputerSource::operationFailed, this, &ExplorerComputerPage::operationFailed);
@@ -349,9 +350,21 @@ void ExplorerComputerPage::resizeEvent(QResizeEvent* event) {
     rebuild();
 }
 
+// What the wheel counts: the rows of the tiles, whatever the group; the columns of List
+std::optional<ExplorerScroll::Units> ExplorerComputerPage::scrollUnits(Qt::Orientation orientation) const {
+    const bool columns = mode_ == Mode::List;
+    if(columns != (orientation == Qt::Horizontal)) return std::nullopt;
+    auto rects = std::make_shared<QList<QRect>>();
+    for(const Item& item : items_) if(!item.rect.isNull()) rects->append(item.rect);   // (not those of a collapsed group)
+    if(rects->isEmpty()) return std::nullopt;
+    return ExplorerScroll::Units{int(rects->size()), [rects, columns](int i) { return columns ? rects->at(i).left() : rects->at(i).top(); },
+                                 [rects, columns](int i) { return columns ? rects->at(i).right() + 1 : rects->at(i).bottom() + 1; }, columns, false,
+                                 mode_ == Mode::Details ? kDetailsHeaderBottom : 0};
+}
+
 void ExplorerComputerPage::wheelEvent(QWheelEvent* event) {
     if(!ExplorerZoom::wants(*event)) {
-        zoomWheel_.reset();
+        zoomWheel_.reset();   // (ExplorerScroll::Area took it, unless the wheel was tilted)
         QAbstractScrollArea::wheelEvent(event);
         return;
     }

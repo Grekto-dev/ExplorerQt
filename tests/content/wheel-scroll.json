@@ -3,6 +3,8 @@
  "smooth": false,
  "notch_lines": 3,
  "page_glide_ms": 167,
+ "pages": {"where": "Home, details pane, address suggestions", "part_of_height": 0.15, "glide_ms": 260, "shape": "1-(1-x)^2"},
+ "navigation_pane": {"row": 32, "rows": 3, "margin": 6},
  "modes": {
   "xl": {"margin": 6, "item": 276, "pitch": 277},
   "l": {"margin": 6, "item": 116, "pitch": 117},

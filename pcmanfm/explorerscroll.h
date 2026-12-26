@@ -2,7 +2,8 @@
 // Copyright (C) 2026 Grekto
 // The mouse wheel without Ctrl, everywhere in the application (docs/fidelity/wheel-scroll.md: measured on Windows 11). The ONE place that says how far a
 // turn goes and how it gets there; it hears the wheel before the list and libfm (which has a smooth scrolling of its own).
-// Windows jumps: three rows a notch, in one frame, a whole row at the edge the list moves towards. Only the user's own choice in Preferences glides.
+// The lists of Windows jump: three rows a notch, in one frame, a whole row at the edge the list moves towards. Its newer pages (Home, the details pane, the
+// suggestions of the address bar) glide by a part of their height. The user's own choice in Preferences goes over both.
 #ifndef EXPLORERSCROLL_H
 #define EXPLORERSCROLL_H
 
@@ -33,6 +34,8 @@ struct Units {
     int count = 0;
     std::function<int(int item)> start, end;
     bool columns = false;
+    bool atTop = false;    // going down, too, the row it goes to comes to the top (the navigation pane)
+    int covered = 0;       // px at the top of the screen that something fixed covers
 };
 
 // Where `notches` (> 0: down / right) lead from `value`, with `extent` px on the screen. Never more rows than fit whole, less one; the row it goes to ends up
@@ -55,14 +58,16 @@ private:
 // notch, since libinput reports its wheel in 120ths.)
 bool fromTouchpad(const QWheelEvent& event);
 
-// Length of the glide of a choice, 0 = a jump
-int glideMs(const Choice& choice);
+// Length of the glide of a choice, 0 = a jump. `page`: one of the newer pages.
+int glideMs(const Choice& choice, bool page = false);
+inline constexpr double kPagePart = 0.15;   // of the visible height, for a notch on one of those
 
 class Area final : public QObject {
 public:
     struct Hooks {
         std::function<std::optional<Units>(Qt::Orientation)> units;   // an area that is no item view: its rows; without it a line is the single step of the bar
         std::function<void()> turned;                                 // before anything moves, also when nothing will
+        bool page;                                                    // one of the newer pages: parts of a notch count, and it glides
     };
     // Again for the same area after installing other event filters: the last one is asked first.
     static Area* watch(QAbstractScrollArea* area, Hooks hooks = {});
@@ -77,10 +82,14 @@ private:
     Area(QAbstractScrollArea* area, Hooks hooks);
     bool wheel(QWheelEvent* event);
     void turn(QScrollBar* bar, int notches);
+    void push(QScrollBar* bar, int delta);
+    void go(QScrollBar* bar, double goal);
     void follow(QScrollBar* bar, double px);
+    void hoverAgain();
     void moveTo(QScrollBar* bar, int value);
     void moved(QScrollBar* bar, int value);
     double notchPx(const QScrollBar* bar) const;
+    bool mirrored(const QScrollBar* bar) const;
     int valueOf(const QScrollBar* bar) const;          // from the beginning of the content, also where it is at the right
     void setValueOf(QScrollBar* bar, int value);
     std::optional<Units> unitsFor(Qt::Orientation orientation) const;
@@ -93,7 +102,8 @@ private:
     QPointer<QScrollBar> bar_;
     QBasicTimer frames_;          // only while it lasts
     QElapsedTimer since_;
-    int from_ = 0, to_ = 0, last_ = 0, duration_ = 0;
+    int from_ = 0, last_ = 0, duration_ = 0;
+    double goal_ = 0;             // stays after it: the part of a px that is still to come
     QMetaObject::Connection reset_;
 };
 

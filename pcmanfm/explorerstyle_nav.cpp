@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Phase 5 "nav" front: navigation pane (libfm PlacesView restyled as the Windows 11 tree) and status bar helpers.
 #include "explorerstyle_nav.h"
+#include "explorerscroll.h"
 #include "explorerundo.h"
 #include "application.h"
 #include "explorercontent.h"
@@ -388,6 +389,8 @@ public:
         setFrameShape(QFrame::NoFrame);
         setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         setItemDelegate(new NavDelegate(this, true));
+        setVerticalScrollMode(ScrollPerPixel);
+        ExplorerScroll::Area::watch(this, {[this](Qt::Orientation o) { return o == Qt::Vertical ? scrollUnits() : std::nullopt; }});
         timer_->setSingleShot(true); timer_->setInterval(0);
         connect(timer_, &QTimer::timeout, this, [this] { rebuild(); });
         connect(this, &QTreeView::clicked, this, [this](const QModelIndex& i) { activate(i, 0); });
@@ -403,6 +406,15 @@ public:
             for(const QString& place : added) showPlace(place, false);
             for(const QString& place : removed) showPlace(place, true);
         });
+    }
+
+    // What the wheel counts: the rows on the screen, without the space and the line above a group
+    std::optional<ExplorerScroll::Units> scrollUnits() const {
+        auto rows = std::make_shared<QList<int>>();   // where each one ends
+        for(QModelIndex i = model_->index(0, 0); i.isValid(); i = indexBelow(i))
+            if(const QRect r = visualRect(i); r.height() > 0) rows->append(verticalScrollBar()->value() + r.bottom() + 1);
+        if(rows->isEmpty()) return std::nullopt;
+        return ExplorerScroll::Units{int(rows->size()), [rows](int i) { return rows->at(i) - kExplorerNavItemHeight; }, [rows](int i) { return rows->at(i); }, false, true};
     }
 
     // The six proxy signals (and the selection sync) are connected once per PlacesView: the connections are kept and cut when the

@@ -22,6 +22,7 @@
 #include <libfm-qt6/core/fileinfo.h>
 #include <libfm-qt6/filemenu.h>
 #include <libfm-qt6/utilities.h>
+#include "explorerscroll.h"
 #include <QApplication>
 #include <QPointer>
 #include <QTimer>
@@ -90,6 +91,7 @@ ExplorerHomePage::ExplorerHomePage(ExplorerHomeSource* source, QWidget* parent) 
     setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     verticalScrollBar()->setSingleStep(kRowPitch);
     connect(verticalScrollBar(), &QScrollBar::valueChanged, viewport(), qOverload<>(&QWidget::update));
+    ExplorerScroll::Area::watch(this, {{}, {}, true});
     if(source_) connect(source_, &ExplorerHomeSource::changed, this, &ExplorerHomePage::reload);
     connect(ExplorerLibraries::instance(), &ExplorerLibraries::changed, viewport(), qOverload<>(&QWidget::update));
     reload();

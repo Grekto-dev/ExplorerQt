@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorertransient.h"
+#include "explorerscroll.h"
 #include "explorercontextmenu.h"
 #include "exploreranimation.h"
 #include "explorericons.h"
@@ -214,6 +215,8 @@ public:
         popup_->setMouseTracking(true);
         popup_->setTextElideMode(Qt::ElideMiddle);
         popup_->installEventFilter(this);
+        popup_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+        ExplorerScroll::Area::watch(popup_, {{}, {}, true});
         restyle();
     }
     void place() {

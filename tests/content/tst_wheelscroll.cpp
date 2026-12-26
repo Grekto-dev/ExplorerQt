@@ -5,6 +5,7 @@
 #include "application.h"
 #include "explorercomputerpage.h"
 #include "explorercontent.h"
+#include "explorerdetailspane.h"
 #include "explorerfdparts.h"
 #include "explorerfolderviews.h"
 #include "explorerhomepage.h"
@@ -15,6 +16,7 @@
 #include "settings.h"
 #include "tabpage.h"
 #include "view.h"
+#include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/folderitemdelegate.h>
 #include <libfm-qt6/sidepane.h>
@@ -53,6 +55,7 @@ Choice own(int lines, bool page = false, bool smooth = false, int speed = Choice
 
 class WheelScrollTest : public QObject {
     Q_OBJECT
+    int steps_ = 0, moved_ = 0;
     QTemporaryDir fixture_;
     using WinPtr = std::unique_ptr<MainWindow>;
     static Settings& st() { return static_cast<Application*>(qApp)->settings(); }
@@ -332,7 +335,10 @@ private Q_SLOTS:
     void theGlide_data() {
         QTest::addColumn<int>("speed");
         QTest::addColumn<int>("ms");
-        QTest::newRow("slow") << int(Choice::kSlow) << 333;
+        QTest::newRow("slow") << int(Choice::kSlow) << 334;
+        QCOMPARE(ExplorerScroll::glideMs({}), 0);   // as on Windows: the lists jump, the newer pages glide
+        QCOMPARE(ExplorerScroll::glideMs({}, true), measured().value(u"pages"_s).toObject().value(u"glide_ms"_s).toInt());
+        QCOMPARE(ExplorerScroll::kPagePart, measured().value(u"pages"_s).toObject().value(u"part_of_height"_s).toDouble());
         QTest::newRow("normal") << int(Choice::kNormal) << measured().value(u"page_glide_ms"_s).toInt();
         QTest::newRow("fast") << int(Choice::kFast) << 83;
     }
@@ -540,6 +546,254 @@ private Q_SLOTS:
         for(int i = 0; i < 3; ++i) QTest::wheelEvent(window, at(to), QPoint(0, -120));
         QVERIFY2(selected() > before, qPrintable(u"%1 then %2"_s.arg(before).arg(selected())));
         QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, at(to));
+    }
+
+    // ---- the other areas ----------------------------------------------------------------------------------------------------------------------
+    // Rows of 32 px: 96 a notch, and the 6 px above the first one with the first
+    void theNavigationPane() {
+        bookmarks();
+        auto w = open(many(), "details", 420);
+        QTreeView* tree = explorerNavTree(w->findChild<Fm::SidePane*>());
+        QVERIFY(tree);
+        auto* bar = tree->verticalScrollBar();
+        QTRY_VERIFY(bar->maximum() > 110);
+        const int list = barOf(*w)->value();
+        const QModelIndex fourth = tree->indexBelow(tree->indexBelow(tree->indexBelow(tree->model()->index(0, 0))));
+        wheel(tree->viewport(), -120);
+        QCOMPARE(int(QAbstractEventDispatcher::instance()->registeredTimers(Area::of(tree)).size()), 0);
+        if(bar->value() < bar->maximum()) QCOMPARE(tree->visualRect(fourth).bottom() + 1, 32);   // the fourth row is at the top
+        QVERIFY(bar->value() >= 102);
+        for(int i = 0; i < 9; ++i) wheel(tree->viewport(), -120);
+        QCOMPARE(bar->value(), bar->maximum());
+        for(int i = 0; i < 9; ++i) wheel(tree->viewport(), 120);
+        QCOMPARE(bar->value(), 0);
+        QCOMPARE(barOf(*w)->value(), list);   // only the pane under the pointer
+        wheel(*w, -120);
+        QVERIFY(barOf(*w)->value() > 0);
+        QCOMPARE(bar->value(), 0);
+    }
+    // 15 % of the height a notch, any part of it, gliding; back from where it is
+private:
+    void bookmarks() {   // enough of them for a scroll bar
+        if(Fm::Bookmarks::globalInstance()->items().size() >= 20) return;
+        for(int i = 0; i < 30; ++i) {
+            QVERIFY(QDir(fixture_.path()).mkdir(u"b%1"_s.arg(i)));
+            Fm::Bookmarks::globalInstance()->insert(fp(fixture_.filePath(u"b%1"_s.arg(i))), u"Favorito %1"_s.arg(i), 0);
+        }
+    }
+    void aPage(QAbstractScrollArea* area) {
+        auto* bar = area->verticalScrollBar();
+        const int extent = area->viewport()->height();
+        QVERIFY2(bar->maximum() > extent / 2, qPrintable(QString::number(bar->maximum())));
+        const auto timers = [&] { return int(QAbstractEventDispatcher::instance()->registeredTimers(Area::of(area)).size()); };
+        const auto px = [&](double notches) { return qRound(0.15 * extent * notches); };
+        bar->setValue(0);
+        QElapsedTimer clock;
+        clock.start();
+        wheel(area->viewport(), -120);
+        QCOMPARE(timers(), 1);
+        QTRY_COMPARE(timers(), 0);
+        QVERIFY(clock.elapsed() >= 259);
+        QCOMPARE(bar->value(), px(1));
+        wheel(area->viewport(), -40);
+        QTRY_COMPARE(timers(), 0);
+        QCOMPARE(bar->value(), px(1 + 1 / 3.));
+        for(int i = 0; i < 160; ++i) wheel(area->viewport(), -1);   // a fine wheel loses nothing
+        QTRY_COMPARE(timers(), 0);
+        QVERIFY(qAbs(bar->value() - px(1 + 2 * 2 / 3. + 1 / 3.)) <= 1);
+        bar->setValue(0);
+        for(int i = 0; i < 3; ++i) { wheel(area->viewport(), -120); QTest::qWait(30); }
+        const int here = bar->value();
+        QVERIFY(here > 0);
+        wheel(area->viewport(), 120);   // back
+        QTRY_COMPARE(timers(), 0);
+        QVERIFY2(bar->value() <= here && bar->value() >= qMax(0, here - px(1) - 1), qPrintable(u"%1 from %2"_s.arg(bar->value()).arg(here)));
+        // the user's own numbers
+        use(own(2));
+        bar->setValue(0);
+        wheel(area->viewport(), -120);
+        QCOMPARE(timers(), 0);
+        QCOMPARE(bar->value(), qMin(bar->maximum(), 2 * bar->singleStep()));
+        use(own(2, true));
+        bar->setValue(0);
+        wheel(area->viewport(), -120);
+        QCOMPARE(bar->value(), qMin(bar->maximum(), extent));
+        use({});
+    }
+private Q_SLOTS:
+    void home() {
+        bookmarks();
+        MainWindow w(Fm::FilePath::fromUri("home:///"));
+        w.resize(700, 420);
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        auto* page = w.findChild<ExplorerHomePage*>();
+        QVERIFY(page);
+        QTRY_VERIFY(page->verticalScrollBar()->maximum() > 200);
+        aPage(page);
+    }
+    void theDetailsPane() {
+        auto w = open(many(), "details", 330);
+        st().setDetailsPaneVisible(true);
+        auto* pane = w->findChild<ExplorerDetailsPane*>();
+        QVERIFY(pane);
+        pane->setPaneVisible(true);
+        listOf(*w)->selectionModel()->setCurrentIndex(listOf(*w)->model()->index(1, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        auto* area = pane->findChild<QScrollArea*>(u"explorerDetailsScroll"_s);
+        QTRY_VERIFY(area->verticalScrollBar()->maximum() > 150);
+        aPage(area);
+        pane->setPaneVisible(false);
+    }
+    void theListOfTheOpenDialog() {
+        ExplorerFdParts parts;
+        parts.resize(700, 420);
+        parts.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&parts));
+        parts.setDirectory(many());
+        auto* list = parts.view()->childView();
+        QTRY_VERIFY(list->model() && list->model()->rowCount() == 600);
+        QTest::qWait(100);
+        wheel(list->viewport(), -120);
+        const int at = list->verticalScrollBar()->value();
+        QVERIFY(at > 56 && at <= 84);
+        QCOMPARE(wholeRows(list).last().second, list->viewport()->height());
+        wheel(list->viewport(), -120);
+        QCOMPARE(list->verticalScrollBar()->value(), at + 84);
+        QTest::qWait(400);
+        QCOMPARE(list->verticalScrollBar()->value(), at + 84);
+        QTreeView* tree = explorerNavTree(parts.findChild<Fm::SidePane*>());
+        QVERIFY(tree && Area::of(tree));
+    }
+
+    // ---- Preferences -------------------------------------------------------------------------------------------------------------------------
+private:
+    struct Prefs {
+        PreferencesDialog dialog{u"display"_s};
+        template<class T> T* find(const char* name) const { return dialog.findChild<T*>(QString::fromLatin1(name)); }
+        void press(QDialogButtonBox::StandardButton b) { QTest::mouseClick(dialog.findChild<QDialogButtonBox*>()->button(b), Qt::LeftButton); }
+        Prefs() { dialog.setAttribute(Qt::WA_DeleteOnClose, false); dialog.show(); (void)QTest::qWaitForWindowExposed(&dialog); }
+    };
+    static QString conf() { return st().profileDir(st().profileName()) + u"/settings.conf"_s; }
+    // the line of the file, not through a QSettings: they share what they hold
+    static QString onDisk(const char* key) {
+        QFile f(conf());
+        if(!f.open(QIODevice::ReadOnly)) return u"?"_s;
+        bool group = false;
+        const auto lines = f.readAll().split('\n');
+        for(const QByteArray& line : lines) {
+            if(line.startsWith('[')) group = line == "[FolderView]";
+            else if(group && line.startsWith(QByteArray(QByteArray(key) + '='))) return QString::fromUtf8(line.mid(qstrlen(key) + 1));
+        }
+        return {};
+    }
+private Q_SLOTS:
+    void everyOptionCountsAtOnceInEveryWindow() {
+        auto a = open(many(), "details"), b = open(other(), "details");
+        const auto notch = [&](MainWindow& w) { barOf(w)->setValue(0); wheel(w, -120); QTRY_COMPARE_WITH_TIMEOUT(timersOf(w), 0, 3000); const int at = barOf(w)->value(); wheel(w, -120); steps_ = timersOf(w); QTRY_COMPARE_WITH_TIMEOUT(timersOf(w), 0, 3000); moved_ = barOf(w)->value() - at; };
+        const auto both = [&](int px, bool glides, const char* what) {
+            for(MainWindow* w : {a.get(), b.get()}) {
+                notch(*w);
+                QVERIFY2(moved_ == px && (steps_ == 1) == glides, qPrintable(u"%1: %2 px, %3"_s.arg(QLatin1String(what)).arg(moved_).arg(steps_)));
+            }
+        };
+        Prefs p;
+        auto *windows = p.find<QRadioButton>("wheelWindows"), *custom = p.find<QRadioButton>("wheelCustom");
+        auto *unit = p.find<QComboBox>("wheelUnit"), *speed = p.find<QComboBox>("wheelSpeed");
+        auto* lines = p.find<QSpinBox>("wheelLines");
+        auto* smooth = p.find<QCheckBox>("wheelSmooth");
+        QVERIFY(windows && custom && unit && speed && lines && smooth);
+        QVERIFY(!p.find<QCheckBox>("noScrollPerPixel"));
+        const auto click = [](QAbstractButton* button) { QTest::mouseClick(button, Qt::LeftButton, Qt::NoModifier, QPoint(8, button->height() / 2)); };
+        QVERIFY(windows->isChecked() && windows->isVisible());
+        for(QWidget* one : {static_cast<QWidget*>(unit), static_cast<QWidget*>(lines), static_cast<QWidget*>(smooth), static_cast<QWidget*>(speed)}) QVERIFY(!one->isEnabled());
+        both(84, false, "as on Windows");
+
+        click(custom);
+        QVERIFY(custom->isChecked() && unit->isEnabled() && lines->isEnabled() && smooth->isEnabled() && speed->isEnabled());
+        lines->setValue(5);
+        both(84, false, "not applied yet");
+        p.press(QDialogButtonBox::Apply);
+        both(140, true, "5 lines");
+        QCOMPARE(st().wheelScroll(), own(5, false, true));
+        QCOMPARE(onDisk("WheelScroll"), u"custom"_s);
+        QCOMPARE(onDisk("WheelLines"), u"5"_s);
+
+        speed->setCurrentIndex(speed->findData(int(Choice::kSlow)));
+        p.press(QDialogButtonBox::Apply);
+        QCOMPARE(ExplorerScroll::glideMs(ExplorerScroll::choice()), 334);
+        QCOMPARE(onDisk("WheelSpeed"), u"0"_s);
+
+        click(smooth);
+        QVERIFY(!smooth->isChecked() && !speed->isEnabled());
+        p.press(QDialogButtonBox::Apply);
+        both(140, false, "not smooth");
+        QCOMPARE(onDisk("ScrollPerPixel"), u"false"_s);   // what an older version of the application goes by
+
+        unit->setCurrentIndex(unit->findData(true));
+        QVERIFY(!lines->isEnabled());
+        p.press(QDialogButtonBox::Apply);
+        const int whole = int(wholeRows(listOf(*a)).size());
+        both(whole * 28, false, "a screen");
+
+        click(windows);
+        p.press(QDialogButtonBox::Ok);
+        both(84, false, "as on Windows again");
+        QCOMPARE(onDisk("WheelScroll"), QString());
+        QCOMPARE(onDisk("ScrollPerPixel"), u"true"_s);
+        Prefs again;   // shows what is in force, and remembers the numbers
+        QVERIFY(again.find<QRadioButton>("wheelWindows")->isChecked());
+        QCOMPARE(again.find<QSpinBox>("wheelLines")->value(), 5);
+    }
+    void whoTurnedTheOldOptionOffKeepsIt() {
+        const auto file = [](const QByteArray& body) { QDir().mkpath(st().profileDir(u"old"_s)); QFile f(st().profileDir(u"old"_s) + u"/settings.conf"_s); return f.open(QIODevice::WriteOnly) && f.write("[FolderView]\n" + body) > 0; };
+        const auto read = [] { Settings s; s.load(u"old"_s); return s.wheelScroll(); };
+        QVERIFY(file("ScrollPerPixel=false\n"));
+        QCOMPARE(read(), own(3));
+        QVERIFY(file("ScrollPerPixel=true\n"));
+        QCOMPARE(read(), Choice());
+        QVERIFY(file("RememberViews=true\n"));
+        QCOMPARE(read(), Choice());
+        QVERIFY(file("ScrollPerPixel=false\nWheelScroll=custom\nWheelLines=7\nWheelSmooth=true\n"));
+        QCOMPARE(read(), own(7, false, true));
+        QVERIFY(file("WheelScroll=custom\nWheelLines=999\nWheelSpeed=-4\n"));
+        QCOMPARE(read(), own(Choice::kMaxLines, false, true, Choice::kSlow));
+        QVERIFY(file("WheelScroll=custom\nWheelLines=many\nWheelSpeed=\n"));
+        QCOMPARE(read(), own(3, false, true));
+        // it goes on after a save, also when something else of it is changed, and can be undone
+        QVERIFY(file("ScrollPerPixel=false\n"));
+        { Settings s; s.load(u"old"_s); s.setShowHidden(true); QVERIFY(s.save(u"old"_s)); }
+        QCOMPARE(read(), own(3));
+        { Settings s; s.load(u"old"_s); s.setWheelScroll(own(6)); QVERIFY(s.save(u"old"_s)); }
+        QCOMPARE(read(), own(6));
+        { Settings s; s.load(u"old"_s); s.setWheelScroll({}); QVERIFY(s.save(u"old"_s)); }
+        QCOMPARE(read(), Choice());
+    }
+    // Another process of the profile, with its own copy of the settings: it saves something else and must not undo the choice, whichever way it went
+    void anotherProcessDoesNotUndoIt() {
+        for(const bool migrated : {false, true}) {
+            QDir().mkpath(st().profileDir(u"two"_s));
+            QFile f(st().profileDir(u"two"_s) + u"/settings.conf"_s);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write(migrated ? "[FolderView]\nScrollPerPixel=false\n" : "[FolderView]\nScrollPerPixel=true\n");
+            f.close();
+            Settings mine, theirs;
+            mine.load(u"two"_s);
+            theirs.load(u"two"_s);
+            for(const Choice& c : {own(9, true, true, Choice::kFast), Choice(), own(4)}) {
+                mine.setWheelScroll(c);
+                QVERIFY(mine.save(u"two"_s));
+                theirs.setShowHidden(!theirs.showHidden());
+                QVERIFY(theirs.save(u"two"_s));
+                Settings now;
+                now.load(u"two"_s);
+                QCOMPARE(now.wheelScroll(), c);
+            }
+            (void)theirs.refreshClassicContextMenu();   // as Preferences does when it opens
+            QCOMPARE(theirs.wheelScroll(), own(4));
+            theirs.setWheelScroll(own(2));
+            (void)theirs.refreshClassicContextMenu();   // a choice that is not saved yet stays
+            QCOMPARE(theirs.wheelScroll(), own(2));
+        }
     }
 
     // CPU of a notch, painting included: WHEEL_BENCH=<folder> [WHEEL_BENCH_NOTCHES=30]
