@@ -11,6 +11,7 @@
 #include "explorercomputerpage.h"
 #include "explorercontent.h"
 #include "explorerpopupwindow.h"
+#include "explorerscroll.h"
 #include "explorerfdparts.h"
 #include "explorerfolderviews.h"
 #include "explorermessagebox.h"
@@ -28,6 +29,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QMimeData>
+#include <QScopeGuard>
 #include <QScrollBar>
 #include <QSignalSpy>
 #include <QTemporaryDir>
@@ -594,6 +596,68 @@ private Q_SLOTS:
         QCOMPARE(popup->rowCount(), 2);   // the groups there are; the checked one, with nothing left, is not listed
         QVERIFY(check(popup, typeOf(u"a.txt"_s)));
         QCOMPARE(shown(tree).size(), 3);   // the box redid the filter of the column with what the list shows
+    }
+
+    // The command bar hears of a selection the filter cleared.
+    void theCommandBarFollowsTheClearedSelection() {
+        auto w = open(dir(), 6);
+        QTreeView* tree = treeOf(*w);
+        const auto enabled = [&](const char* name) {
+            auto* b = w->findChild<QAbstractButton*>(QString::fromLatin1(name));
+            return b && b->isEnabled();
+        };
+        QTRY_VERIFY(!enabled("explorerCopy"));
+        selectAllOf(tree);
+        QTRY_VERIFY(enabled("explorerCopy") && enabled("explorerCut") && enabled("explorerDelete"));
+        QVERIFY(toggle(tree, kType, typeOf(u"a.pdf"_s)));
+        QTRY_VERIFY2(!enabled("explorerCopy") && !enabled("explorerCut") && !enabled("explorerDelete"), "the bar still offers the hidden files");
+    }
+
+    // docs/fidelity/wheel-scroll.md meets the filter: the wheel over the list of groups is its own, and a filtered folder scrolls and pages among what is shown.
+    void theWheelAndThePageKeys() {
+        for(int i = 0; i < 90; ++i) write(dir() + u"/f.e%1"_s.arg(i, 2, 10, QLatin1Char('0')), 1);
+        auto w = open(dir(), 96);
+        QTreeView* tree = treeOf(*w);
+        const auto wheel = [](QWidget* over, const QPoint& at) {
+            QWindow* window = over->window()->windowHandle();
+            QTest::wheelEvent(window, window->mapFromGlobal(over->mapToGlobal(at)), QPoint(0, -120));
+            QTest::qWait(60);
+        };
+        auto* popup = openList(tree, kType);
+        QVERIFY(popup);
+        auto* bar = popup->findChild<QScrollBar*>();
+        QVERIFY(bar && bar->isVisible() && bar->maximum() > 20);
+        QVERIFY(tree->verticalScrollBar()->maximum() > 0);
+        const auto restore = qScopeGuard([] { ExplorerScroll::setChoice({}); });
+        wheel(popup, popup->rowRect(2).center());
+        QCOMPARE(bar->value(), qMax(1, QApplication::wheelScrollLines()));
+        QCOMPARE(tree->verticalScrollBar()->value(), 0);
+        ExplorerScroll::Choice own;
+        own.custom = true;
+        own.lines = 7;
+        ExplorerScroll::setChoice(own);
+        bar->setValue(0);
+        wheel(popup, popup->rowRect(2).center());
+        QCOMPARE(bar->value(), 7);
+        QCOMPARE(tree->verticalScrollBar()->value(), 0);
+        ExplorerScroll::setChoice({});
+        closeList(tree);
+
+        QVERIFY(toggle(tree, kName, ExplorerFilterRules::nameGroup(u"kilo"_s).label));   // the 90, kilo and lima
+        QCOMPARE(shown(tree).size(), 92);
+        const int pitch = tree->visualRect(tree->model()->index(1, 0)).top() - tree->visualRect(tree->model()->index(0, 0)).top();
+        QVERIFY(pitch > 0);
+        wheel(tree->viewport(), tree->viewport()->rect().center());
+        const int one = tree->verticalScrollBar()->value();
+        wheel(tree->viewport(), tree->viewport()->rect().center());
+        QCOMPARE(tree->verticalScrollBar()->value() - one, 3 * pitch);
+        tree->verticalScrollBar()->setValue(0);
+        tree->setFocus();
+        tree->setCurrentIndex(tree->model()->index(0, 0));
+        for(int i = 0; i < 12; ++i) { QTest::keyClick(tree, Qt::Key_PageDown); QTest::qWait(260); }
+        QCOMPARE(tree->currentIndex().row(), 91);
+        QTRY_COMPARE(tree->verticalScrollBar()->value(), tree->verticalScrollBar()->maximum());
+        QCOMPARE(selected(w->currentPage()), QStringList({tree->model()->index(91, 0).data().toString()}));
     }
 
     void manyGroupsScroll() {

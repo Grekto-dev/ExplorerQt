@@ -5,6 +5,7 @@
 //   RESET_SHOTS=<dir>  writes the footer, the question and the notice (dark and light, Portuguese).
 // The same program with --child is another process of the profile, with a window, driven through its standard input.
 #include "application.h"
+#include "explorercomputerpage.h"
 #include "explorerdialogchrome.h"
 #include "explorerdialogskin.h"
 #include "explorerfolderviews.h"
@@ -751,6 +752,39 @@ private Q_SLOTS:
         confirm();
         closeNotice();
         QTRY_VERIFY(sorted(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder));
+    }
+
+    // This PC is ordered by a click on a title too: the same rule.
+    void theSortOfThisPcGoesBack() {
+        using Page = ExplorerComputerPage;
+        loadProfile(fresh_);
+        window_ = std::make_unique<MainWindow>(Fm::FilePath::fromLocalPath(QFile::encodeName(work_ + u"/a"_s).constData()));
+        window_->resize(1000, 600);
+        window_->show();
+        QVERIFY(QTest::qWaitForWindowExposed(window_.get()));
+        window_->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTest::qWait(300);
+        Page* page = window_->currentPage()->computerPage();
+        QVERIFY(page && page->isVisible());
+        QVERIFY(page->setModeId("details"));
+        QTest::qWait(150);
+        const int x = 14 + page->columnWidths().value(0) + page->columnWidths().value(1) / 2;   // the second title (Type)
+        QTest::mouseClick(window_->windowHandle(), Qt::LeftButton, {}, page->viewport()->mapTo(window_.get(), QPoint(x, 12)));
+        QTest::qWait(100);
+        QCOMPARE(int(page->sortKey()), int(Page::Sort::Type));
+        openPreferences();
+        ask();
+        confirm();
+        closeNotice();
+        QTest::qWait(150);
+        QCOMPARE(int(page->sortKey()), int(Page::Sort::Type));
+        ask();
+        tick(question()->findChild<QCheckBox*>(u"resetFolderViews"_s));
+        confirm();
+        closeNotice();
+        QTRY_COMPARE(int(page->sortKey()), int(Page::Sort::Name));
+        QCOMPARE(page->sortOrder(), Qt::AscendingOrder);
+        QVERIFY(page->grouped());
     }
 
     void theControlsShowTheDefaultsAndPendingChangesAreGone() {

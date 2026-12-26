@@ -7,6 +7,7 @@
 #include <QApplication>
 #include "explorercontextmenu.h"
 #include "explorercontent.h"
+#include "explorerscroll.h"
 
 #include <QCoreApplication>
 #include <QGuiApplication>
@@ -366,7 +367,9 @@ void ExplorerColumnFilterPopup::wheelEvent(QWheelEvent* e) {
     const int steps = wheelRest_ / 120;
     wheelRest_ -= steps * 120;
     if(steps != 0) {
-        bar_->setValue(bar_->value() - steps * qMax(1, QApplication::wheelScrollLines()));
+        const ExplorerScroll::Choice& own = ExplorerScroll::choice();   // the numbers of Preferences go over the system's here too
+        const int lines = !own.custom ? QApplication::wheelScrollLines() : own.page ? visibleRows() : own.lines;
+        bar_->setValue(bar_->value() - steps * qMax(1, lines));
         setCurrent(rowAt(e->position().toPoint()));
     }
 }

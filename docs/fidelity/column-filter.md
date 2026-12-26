@@ -30,7 +30,7 @@ Folders, search results, the Recycle Bin, the Open / Save dialog and This PC: ev
   keeps the checks, or takes the highlighted group alone when none is checked.
 * Keyboard to the titles (folder windows): Tab from the list reaches them, at the column used last; Left / Right walk them around; Down opens the list;
   Space and Enter sort and give the keyboard back to the list.
-* A long list reaches the end of the work area and scrolls (the wheel moves by the system's lines per notch; a pale 16 px track with a 2 px thumb, 6 px with
+* A long list reaches the end of the work area and scrolls (the wheel moves by the system's lines per notch, or by the numbers of Preferences when the user chose their own; a pale 16 px track with a 2 px thumb, 6 px with
   arrows under the pointer). At the bottom of the screen it does not open upwards: it gets shorter (9 rows at least), then moves up over the titles. At the
   right edge it slides in.
 

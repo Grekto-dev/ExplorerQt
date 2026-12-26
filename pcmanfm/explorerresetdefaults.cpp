@@ -181,7 +181,11 @@ void setChecked(MainWindow* window, const char* action, bool on, const char* slo
 void resetPageColumns(TabPage* page, bool foldersForgotten) {
     auto* views = ExplorerFolderViews::instance();
     if(auto* computer = page->computerPage()) {
-        if(foldersForgotten) computer->setModeId("tiles");
+        if(foldersForgotten) {   // (the order and the groups of This PC are its view too: a click on a title changes them)
+            computer->setModeId("tiles");
+            computer->setSort(ExplorerComputerPage::Sort::Name, Qt::AscendingOrder);
+            computer->setGrouped(true);
+        }
         if(!views->columnsFor(QStringLiteral("computer:///"))) computer->setColumnWidths(ExplorerComputerPage(nullptr).columnWidths());
     }
     if(auto* home = page->homePage(); home && !views->columnsFor(QStringLiteral("home:///"))) {
