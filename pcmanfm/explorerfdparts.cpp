@@ -531,7 +531,7 @@ void ExplorerFdView::dress() {
     PCManFM::explorerPaintPicturesOnly(child);
     child->viewport()->installEventFilter(this);
     child->installEventFilter(this);
-    PCManFM::ExplorerScroll::Area::watch(child, {{}, [this] { d->hoverSelect->park(); }});   // before this filter and libfm's
+    PCManFM::ExplorerScroll::Area::watch(child, {{}, [this] { d->hoverSelect->park(); }, false, true});   // before this filter and libfm's
     PCManFM::ExplorerZoom::WheelArea::watch(child, [this](int steps) {
         d->hoverSelect->park();
         if(steps != 0) Q_EMIT zoomWheel(steps);

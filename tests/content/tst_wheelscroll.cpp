@@ -250,7 +250,13 @@ private Q_SLOTS:
         const int across = listOf(*w)->horizontalScrollBar()->value();
         QTest::wheelEvent(w->windowHandle(), listOf(*w)->viewport()->mapTo(w.get(), QPoint(100, 100)), QPoint(-120, 0));
         QCOMPARE(bar->value(), at);
-        QVERIFY(listOf(*w)->horizontalScrollBar()->maximum() > 0 || listOf(*w)->horizontalScrollBar()->value() == across);
+        QCOMPARE(listOf(*w)->horizontalScrollBar()->value(), across);
+        w->resize(620, 640);   // the columns are wider than the list now
+        QTRY_VERIFY(listOf(*w)->horizontalScrollBar()->maximum() > 20);
+        QTest::wheelEvent(w->windowHandle(), listOf(*w)->viewport()->mapTo(w.get(), QPoint(100, 100)), QPoint(-120, 0));
+        QVERIFY(listOf(*w)->horizontalScrollBar()->value() > 0);
+        QCOMPARE(bar->value(), at);
+        w->resize(1000, 640);
         explorerApplyViewMode(w->currentPage(), "list");
         QTest::qWait(100);
         wheel(*w, -120);
@@ -434,6 +440,10 @@ private Q_SLOTS:
         // the keyboard starts from the end of it
         listOf(*w)->setFocus();
         QVERIFY(going());
+        QTest::keyClick(listOf(*w), Qt::Key_Shift);
+        QCOMPARE(timersOf(*w), 0);
+        QCOMPARE(wholeRows(listOf(*w)).last().second, listOf(*w)->viewport()->height());
+        QVERIFY(going());
         QTest::keyClick(listOf(*w), Qt::Key_End);
         QVERIFY(bar->value() >= bar->maximum() - 1);   // (Qt shows the last row, a px short of the end)
         QTest::keyClick(listOf(*w), Qt::Key_Home);
@@ -451,6 +461,7 @@ private Q_SLOTS:
     }
     void anotherFolderDuringTheGlide() {
         use(own(8, false, true, Choice::kSlow));
+        auto shown = open(other(), "details");   // loaded already: its rows are there at once
         auto w = open(many(), "details");
         wheel(*w, -120);
         QTest::qWait(60);
@@ -496,6 +507,21 @@ private Q_SLOTS:
         QTRY_COMPARE(listOf(*w)->model()->rowCount(), 25);
         QTRY_COMPARE(timersOf(*w), 0);
         QVERIFY(bar->value() <= bar->maximum());
+    }
+    void theEndComesNearerWhileItGlidesBack() {
+        use(own(8, false, true, Choice::kSlow));
+        auto w = open(many(), "details");
+        auto* bar = barOf(*w);
+        bar->setValue(bar->maximum());
+        wheel(*w, 120);
+        QTest::qWait(30);
+        const int far = bar->maximum();
+        w->resize(w->width(), w->height() + 80);
+        QCoreApplication::sendPostedEvents();
+        QCOMPARE(bar->maximum(), far - 80);
+        QTRY_COMPARE(timersOf(*w), 0);
+        QCOMPARE(wholeRows(listOf(*w)).first().first, 0);
+        QVERIFY(bar->value() < far - 180);
     }
     void ctrlDuringTheGlideCountsFromItsEnd() {
         const auto zoomed = [&](const Choice& c) {
@@ -546,6 +572,215 @@ private Q_SLOTS:
         for(int i = 0; i < 3; ++i) QTest::wheelEvent(window, at(to), QPoint(0, -120));
         QVERIFY2(selected() > before, qPrintable(u"%1 then %2"_s.arg(before).arg(selected())));
         QTest::mouseRelease(window, Qt::LeftButton, Qt::NoModifier, at(to));
+    }
+
+    // ---- a page: PageDown, PageUp, the track of the scroll bar -------------------------------------------------------------------------------
+private:
+    static int selectedRows(QAbstractItemView* v) { QSet<int> rows; for(const auto& i : v->selectionModel()->selectedIndexes()) rows.insert(i.row()); return int(rows.size()); }
+    static void focusRow(QAbstractItemView* v, int row) { v->window()->activateWindow(); (void)QTest::qWaitForWindowActive(v->window()); v->setFocus(); v->selectionModel()->setCurrentIndex(v->model()->index(row, 0), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows); }
+    // through the window system: Qt asks it whether Shift is held
+    static void press(QAbstractItemView* v, Qt::Key key, Qt::KeyboardModifiers mods = {}) { QTest::keyClick(v->window()->windowHandle(), key, mods); }
+    static QPoint inTheTrack(const QScrollBar* bar, bool after) {
+        const bool across = bar->orientation() == Qt::Horizontal;
+        const int length = across ? bar->width() : bar->height(), at = after ? length - 40 : 40;
+        return across ? QPoint(at, bar->height() / 2) : QPoint(bar->width() / 2, at);
+    }
+private Q_SLOTS:
+    void aPageKeyInDetails() {
+        auto w = open(many(), "details");
+        auto* list = listOf(*w);
+        auto* bar = barOf(*w);
+        const int whole = int(wholeRows(list).size());
+        const auto row = [&] { return list->currentIndex().row(); };
+        focusRow(list, 0);
+        press(list, Qt::Key_PageDown);   // only the focus, to the last whole row
+        QCOMPARE(row(), whole - 1);
+        QCOMPARE(selectedRows(list), 1);
+        QTest::qWait(250);
+        QCOMPARE(bar->value(), 0);
+        QElapsedTimer clock;
+        clock.start();
+        press(list, Qt::Key_PageDown);
+        QCOMPARE(row(), 2 * (whole - 1));          // at once
+        QCOMPARE(selectedRows(list), 1);
+        QVERIFY(list->selectionModel()->isRowSelected(row(), {}));
+        QCOMPARE(timersOf(*w), 1);
+        QCOMPARE(bar->value(), 0);                 // the list comes after it
+        QTRY_COMPARE(timersOf(*w), 0);
+        QVERIFY(clock.elapsed() >= 166);
+        QCOMPARE(list->visualRect(list->currentIndex()).bottom(), wholeRows(list).last().second + 1);
+        QCOMPARE(wholeRows(list).last().second, list->viewport()->height());
+        const int one = bar->value();
+        for(int i = 0; i < 3; ++i) { press(list, Qt::Key_PageDown); QTest::qWait(60); }   // they add up
+        QCOMPARE(row(), 5 * (whole - 1));
+        QTRY_COMPARE(timersOf(*w), 0);
+        QCOMPARE(bar->value(), one + 3 * (whole - 1) * 28);
+        const int four = bar->value();
+        press(list, Qt::Key_PageDown);   // the wheel on the way: to another place, from the end of the page
+        QTest::qWait(30);
+        wheel(*w, -120);
+        QCOMPARE(timersOf(*w), 1);
+        QTRY_COMPARE(timersOf(*w), 0);
+        QCOMPARE(bar->value(), four + (whole - 1 + 3) * 28);
+        press(list, Qt::Key_PageUp);     // up: the first whole row, then a page
+        QTest::qWait(250);
+        QCOMPARE(bar->value(), four + (whole + 2) * 28);
+        QCOMPARE(list->visualRect(list->currentIndex()).top() + 2, wholeRows(list).first().first);
+        const int top = row();
+        press(list, Qt::Key_PageUp);
+        QCOMPARE(row(), top - (whole - 1));
+        QTRY_COMPARE(timersOf(*w), 0);
+        QCOMPARE(wholeRows(list).first().first, 0);
+        QCOMPARE(list->visualRect(list->currentIndex()).top(), -2);
+        for(const auto key : {Qt::Key_End, Qt::Key_Home, Qt::Key_Down}) {   // these jump
+            press(list, key);
+            QCOMPARE(timersOf(*w), 0);
+        }
+        for(int i = 0; i < 60; ++i) press(list, Qt::Key_PageDown);
+        QCOMPARE(row(), 599);
+        QTRY_COMPARE(timersOf(*w), 0);
+        QCOMPARE(bar->value(), bar->maximum());
+        for(int i = 0; i < 60; ++i) press(list, Qt::Key_PageUp);
+        QCOMPARE(row(), 0);
+        QTRY_COMPARE(timersOf(*w), 0);
+        QCOMPARE(bar->value(), 0);
+    }
+    void aPageKeyAndTheSelection_data() {
+        QTest::addColumn<QByteArray>("mode");
+        for(const char* m : {"details", "l", "m", "tiles", "content", "s", "list"}) QTest::newRow(m) << QByteArray(m);
+    }
+    void aPageKeyAndTheSelection() {
+        QFETCH(QByteArray, mode);
+        auto w = open(many(), mode.constData());
+        auto* list = listOf(*w);
+        auto* bar = barOf(*w);
+        const auto row = [&] { return list->currentIndex().row(); };
+        focusRow(list, 1);
+        press(list, Qt::Key_PageDown, Qt::ShiftModifier);
+        const int first = row();
+        QVERIFY(first > 1);
+        QCOMPARE(bar->value(), 0);
+        QCOMPARE(selectedRows(list), first);           // 1 ... first
+        press(list, Qt::Key_PageDown, Qt::ShiftModifier);
+        const int second = row();
+        QVERIFY(second > first);
+        QCOMPARE(selectedRows(list), second);          // before the list has moved
+        QCOMPARE(timersOf(*w), 1);
+        QCOMPARE(bar->value(), 0);
+        QCoreApplication::processEvents();             // libfm scrolls to the current item here, in List and small icons
+        QCOMPARE(timersOf(*w), 1);
+        QTRY_COMPARE(timersOf(*w), 0);
+        const int there = bar->value();
+        QVERIFY(there > 0);
+        QVERIFY(list->viewport()->rect().contains(list->visualRect(list->currentIndex()).center()));
+        QTest::qWait(100);
+        QCOMPARE(bar->value(), there);
+        QVERIFY(!bar->signalsBlocked());
+        press(list, Qt::Key_PageUp, Qt::ShiftModifier);
+        press(list, Qt::Key_PageUp, Qt::ShiftModifier);
+        QCOMPARE(selectedRows(list), qAbs(row() - 1) + 1);
+        QTRY_COMPARE(timersOf(*w), 0);
+        press(list, Qt::Key_Down, Qt::ShiftModifier);  // Qt goes on from the same place
+        QVERIFY(list->selectionModel()->isSelected(list->model()->index(1, 0)));
+        QCOMPARE(selectedRows(list), qAbs(row() - 1) + 1);
+        press(list, Qt::Key_PageDown);       // without Shift: one
+        QCOMPARE(selectedRows(list), 1);
+        QVERIFY(list->selectionModel()->isSelected(list->currentIndex()));
+    }
+    // Ctrl moves the current item alone. (In the main window Ctrl+PageDown is the next tab.)
+    void aPageKeyInTheOpenDialog() {
+        ExplorerFdParts parts;
+        parts.resize(700, 420);
+        parts.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&parts));
+        parts.setDirectory(many());
+        auto* list = parts.view()->childView();
+        QTRY_VERIFY(list->model() && list->model()->rowCount() == 600);
+        QTest::qWait(100);
+        focusRow(list, 0);
+        press(list, Qt::Key_PageDown, Qt::ControlModifier);   // one file only is to be opened
+        QCOMPARE(selectedRows(list), 1);
+        QVERIFY(list->selectionModel()->isSelected(list->currentIndex()));
+        list->setSelectionMode(QAbstractItemView::ExtendedSelection);
+        focusRow(list, 0);
+        const auto timers = [&] { return int(QAbstractEventDispatcher::instance()->registeredTimers(Area::of(list)).size()); };
+        const int whole = int(wholeRows(list).size());
+        for(int i = 1; i <= 2; ++i) {
+            press(list, Qt::Key_PageDown, Qt::ControlModifier);
+            QCOMPARE(list->currentIndex().row(), i * (whole - 1));
+            QVERIFY(list->selectionModel()->isRowSelected(0, {}));
+            QCOMPARE(selectedRows(list), 1);
+        }
+        QCOMPARE(timers(), 1);
+        QTRY_COMPARE(timers(), 0);
+        QCOMPARE(wholeRows(list).last().second, list->viewport()->height());
+    }
+    void theTrackOfTheScrollBar() {
+        auto w = open(many(), "details");
+        auto* list = listOf(*w);
+        auto* bar = barOf(*w);
+        const int whole = int(wholeRows(list).size());
+        QElapsedTimer clock;
+        clock.start();
+        QTest::mouseClick(bar, Qt::LeftButton, Qt::NoModifier, inTheTrack(bar, true));
+        QCOMPARE(timersOf(*w), 1);
+        QCOMPARE(bar->value(), 0);
+        QTRY_COMPARE(timersOf(*w), 0);
+        QVERIFY(clock.elapsed() >= 166);
+        QCOMPARE(wholeRows(list).first().first, 0);              // the next row at the top
+        const int one = bar->value();
+        QVERIFY(qAbs(one - whole * 28) <= 8);                    // (with the margin above the first row)
+        for(int i = 0; i < 2; ++i) QTest::mouseClick(bar, Qt::LeftButton, Qt::NoModifier, inTheTrack(bar, true));
+        QTRY_COMPARE(timersOf(*w), 0);
+        QCOMPARE(bar->value(), one + 2 * whole * 28);
+        // held: the second page after 440 ms, then one after the other
+        const auto repeats = [&] { QList<int> ms; for(const auto& t : QAbstractEventDispatcher::instance()->registeredTimers(bar)) ms << int(t.interval); return ms; };
+        const int from = bar->value();
+        QTest::mousePress(bar, Qt::LeftButton, Qt::NoModifier, inTheTrack(bar, true));
+        QVERIFY(repeats().contains(440));
+        QTRY_COMPARE(timersOf(*w), 0);
+        QCOMPARE(bar->value(), from + whole * 28);
+        QTRY_VERIFY(bar->value() > from + 3 * whole * 28);
+        QTest::mouseRelease(bar, Qt::LeftButton, Qt::NoModifier, inTheTrack(bar, true));
+        QTRY_COMPARE(timersOf(*w), 0);
+        QCOMPARE(wholeRows(list).first().first, 0);
+        QCOMPARE((bar->value() - one) % (whole * 28), 0);
+        const int before = bar->value();
+        QTest::mouseClick(bar, Qt::LeftButton, Qt::NoModifier, QPoint(bar->width() / 2, 20));
+        QTRY_COMPARE(timersOf(*w), 0);
+        QCOMPARE(bar->value(), before - whole * 28);
+        // columns
+        explorerApplyViewMode(w->currentPage(), "list");
+        QTest::qWait(100);
+        auto* across = barOf(*w);
+        QCOMPARE(across->orientation(), Qt::Horizontal);
+        across->setValue(0);
+        QTest::mouseClick(across, Qt::LeftButton, Qt::NoModifier, inTheTrack(across, true));
+        QCOMPARE(timersOf(*w), 1);
+        QTRY_COMPARE(timersOf(*w), 0);
+        QVERIFY(across->value() > listOf(*w)->viewport()->width() / 3 && across->value() <= listOf(*w)->viewport()->width());
+    }
+    void aPageFollowsTheChoice() {
+        auto w = open(many(), "details");
+        auto* list = listOf(*w);
+        auto* bar = barOf(*w);
+        const int whole = int(wholeRows(list).size());
+        use(own(3));                               // not smooth
+        focusRow(list, whole - 1);
+        press(list, Qt::Key_PageDown);
+        QCOMPARE(timersOf(*w), 0);
+        const int at = bar->value();
+        QVERIFY(at > 0);
+        QTest::mouseClick(bar, Qt::LeftButton, Qt::NoModifier, inTheTrack(bar, true));
+        QCOMPARE(timersOf(*w), 0);
+        QVERIFY(bar->value() > at);
+        use(own(3, false, true, Choice::kSlow));
+        QElapsedTimer clock;
+        clock.start();
+        QTest::mouseClick(bar, Qt::LeftButton, Qt::NoModifier, inTheTrack(bar, true));
+        QCOMPARE(timersOf(*w), 1);
+        QTRY_COMPARE(timersOf(*w), 0);
+        QVERIFY(clock.elapsed() >= 333);
     }
 
     // ---- the other areas ----------------------------------------------------------------------------------------------------------------------
@@ -791,6 +1026,8 @@ private Q_SLOTS:
             (void)theirs.refreshClassicContextMenu();   // as Preferences does when it opens
             QCOMPARE(theirs.wheelScroll(), own(4));
             theirs.setWheelScroll(own(2));
+            mine.setWheelScroll(own(7));
+            QVERIFY(mine.save(u"two"_s));
             (void)theirs.refreshClassicContextMenu();   // a choice that is not saved yet stays
             QCOMPARE(theirs.wheelScroll(), own(2));
         }

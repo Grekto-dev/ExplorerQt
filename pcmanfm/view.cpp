@@ -103,6 +103,12 @@ View::View(Fm::FolderView::ViewMode _mode, QWidget* parent):
 
 View::~View() = default;
 
+static void showKeyboardFocus(QAbstractItemView* child) {
+    if(child->property("explorerKeyboardFocus").toBool()) return;
+    child->setProperty("explorerKeyboardFocus", true);
+    child->viewport()->update();
+}
+
 void View::applyRubberBandStyle() {
     auto* child = childView();
     if(!child) {
@@ -128,7 +134,7 @@ void View::applyRubberBandStyle() {
     }
     child->viewport()->installEventFilter(this);
     child->installEventFilter(this);
-    ExplorerScroll::Area::watch(child, {{}, [this] { hoverSelect_->park(); }});   // before this filter and libfm's
+    ExplorerScroll::Area::watch(child, {{}, [this] { hoverSelect_->park(); }, false, true, [child] { showKeyboardFocus(child); }});   // before this filter and libfm's
     ExplorerZoom::WheelArea::watch(child, [this](int steps) {
         hoverSelect_->park();
         if(steps != 0) Q_EMIT zoomWheel(steps);
@@ -596,10 +602,7 @@ bool View::eventFilter(QObject* watched, QEvent* event) {
             }
         }
         else if(watched == child && event->type() == QEvent::KeyPress) {
-            if(!child->property("explorerKeyboardFocus").toBool()) {
-                child->setProperty("explorerKeyboardFocus", true);
-                child->viewport()->update();
-            }
+            showKeyboardFocus(child);
         }
     }
     // Wave 26: drag and drop as Explorer does it (docs/fidelity/drag-drop.md). A QDrag created by the child view is dressed by the session

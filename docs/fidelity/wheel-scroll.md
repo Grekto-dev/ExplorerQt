@@ -1,0 +1,63 @@
+# The mouse wheel
+
+How far a turn of the wheel goes and how it gets there, without Ctrl (with it: `ctrl-wheel-zoom.md`). Measured on Windows 11 (build 26300.9711, 100 % scale): positions read from UI Automation before and after every notch, frames recorded with Desktop Duplication. Code: `pcmanfm/explorerscroll.*`, one filter for all areas, asked before the list and libfm. Tests: `tests/content/tst_wheelscroll.cpp` against the numbers in `tests/content/wheel-scroll.json`, `tests/computer`, `tests/transient`.
+
+## Lists of files and the navigation pane: a jump
+
+Windows does not scroll its lists smoothly: 64 of 64 notches, in eight view modes, were at their final place in the first frame that changed.
+
+- A notch is **three rows** (`SPI_GETWHEELSCROLLLINES`; here `QApplication::wheelScrollLines()`, 3 unless the desktop says otherwise): three lines in Details, three rows of the grid with icons.
+- Never more than **the rows that are whole on the screen, less one**, and at least one. Extra large icons go one row, large ones three, two or one with the height of the window.
+- **A whole row at the edge the list moves towards**: down, the row it goes to ends at the bottom; up, it begins at the top. So the first notch of each direction is a little shorter. Up to the first row shows the margin above it as well.
+- **List**: one column a notch whatever the number of lines, the column at the left, in both directions.
+- Parts of a notch add up to 120, and what is beyond a whole notch is thrown away (150 is one notch, 240 are two). The other direction starts again. Waiting does not.
+- Fast notches add up; the limit is per event. At the end the list stops, without an effect.
+- Shift and Alt change nothing. Tilting the wheel does nothing.
+- The pointer decides, not the focus: the items, the empty area, the header and its empty part, the scroll bar.
+- The row under a pointer that rests is lit in the same frame.
+- The navigation pane: three rows of 32 px, the row it goes to at the top both ways, so 102 px for the first notch with the margin of 6.
+
+519 measured steps (eight modes, six heights, 0 to 10 lines and a screen a notch) are reproduced within 2 px.
+
+## Home, details pane, suggestions of the address bar: a glide
+
+The newer pages of Windows go by **15 % of their height** a notch, whatever the lines, and any part of a notch counts (a delta of 40 is a third). They glide, slowing down: `1 - (1 - t)^2` in 260 ms (+-40). Notches on the way add up; the other direction starts from where the page is. The 15 % were worked out from three areas (50 px of 330 twice, 56 of 372).
+
+## Preferences > Display > Mouse wheel scrolling
+
+*Same as Windows (default)* is the above. *Custom* has the lines per notch (1 to 20) or one screen, smooth scrolling and its speed. It counts for every area and window at once, and for the Open/Save dialog that opens next.
+
+- The lines follow the same rule, with its limit and its edges. List stays at one column a notch. On the newer pages a line is a row of Home, 20 px in the details pane, a suggestion.
+- One screen: all the whole rows, the next one at the top. Windows glides there, in a straight line in 167 ms; so do the lists here with smooth scrolling at normal speed. Slow takes twice the time, fast half.
+- The glide goes by the clock: a slow machine shows fewer places on the way and arrives in time, at the exact place. The timer runs only during it.
+- Meanwhile: a key or Ctrl + wheel counts from its end; a click, a drag of the scroll bar, another folder or another mode ends it where it is; a list that gets shorter brings the end nearer.
+- The settings are `WheelScroll`, `WheelLines`, `WheelPage`, `WheelSmooth` and `WheelSpeed` of `[FolderView]`, in the file only while they differ from the default, and written together, so another process of the profile that saves something else does not undo a part of them. The group took the place of the check box that turned the smooth scrolling off. Who had it off has *Custom*, 3 lines, not smooth; `ScrollPerPixel` is still written for 0.6.0.
+- The animations setting of the desktop changes nothing here: neither does the one of Windows.
+
+## Mice and touchpads
+
+A finger on a touchpad moves the content with it, pixel by pixel, without steps or glide. A `pixelDelta` alone does not say it is one: on X11 with libinput a plain wheel has a `pixelDelta` of 120 a notch. The scroll phase, the type or the name of the device say it. X11 gives no usable pixels, so there 120 of the angle are worth a notch, in as many parts as they come. (Touchpads were not measured on Windows and not tried on a real one here.)
+
+## Before
+
+0.6.0 used the smooth scrolling of libfm: 15 frames of 20 ms in a straight line, 300 ms, later when the machine was busy.
+
+| a notch, window of 1120 x 650 | Windows | 0.6.0 | now |
+|---|---|---|---|
+| Details | 3 rows (84 px), at once | 81 px in 310 ms | 84 px, at once |
+| Extra large icons | 1 row | 157 px, half a row, in 440 ms | 1 row, at once |
+| Large icons | 1 to 3 rows, as fit | 164 px in 440 ms | 1 row at this height, 164 px, at once |
+| Medium icons | 3 rows | 318 px in 400 ms | 3 rows, 318 px, at once |
+| List | 1 column | 3 columns (441 px), at once | 1 column (about 155 px), at once |
+
+(Times of 0.6.0 on a busy machine; the timer alone makes 300 ms.)
+
+## Different from Windows
+
+- Small icons flow in columns in this application (`A09_VIEW_MODES_WIRING.md`): a column a notch, as in List. On Windows they flow in rows, three a notch.
+- The rows are as high as they are here (large icons 164 px, not 117), so the px differ where the rows do.
+- Tilting the wheel over Details with a horizontal scroll bar moves it sideways. Windows was measured without that bar.
+- PageDown, PageUp and a click in the track of the scroll bar glide on Windows (167 ms); here they jump.
+- While a name is being edited the list stays where it is; not measured on Windows.
+
+Not measured on Windows: the drop-down of the address bar (it goes one row a notch here, as before), Save As, long menus, scale factors other than 100 %, dialogs with lists of their own (these keep the wheel of Qt).

@@ -13,11 +13,14 @@
 #include <QElapsedTimer>
 #include <QMetaObject>
 #include <QObject>
+#include <QItemSelectionModel>
+#include <QPersistentModelIndex>
 #include <QPointer>
 #include <functional>
 #include <optional>
 
 class QAbstractScrollArea;
+class QKeyEvent;
 class QScrollBar;
 class QWheelEvent;
 
@@ -43,6 +46,11 @@ struct Units {
 // above it as well.
 int destination(const Units& units, int value, int extent, int maximum, int notches, const Choice& choice);
 
+// PageDown / PageUp from `item`: with the item before the last whole row (going up: after the first one) only the item changes, to the same place in that
+// row; else both go by the whole rows less one, and the row of the item is at the edge.
+struct Page { int item = 0, value = 0; };
+Page pageFrom(const Units& units, int item, int value, int extent, int maximum, bool down);
+
 // Angle deltas into whole notches, as Windows does: they add up to 120, and what is beyond a whole notch is thrown away; another direction starts again; time
 // does not matter.
 class Notches {
@@ -60,6 +68,7 @@ bool fromTouchpad(const QWheelEvent& event);
 
 // Length of the glide of a choice, 0 = a jump. `page`: one of the newer pages.
 int glideMs(const Choice& choice, bool page = false);
+inline constexpr int kListPageMs = 167;      // a screen of a list
 inline constexpr double kPagePart = 0.15;   // of the visible height, for a notch on one of those
 
 class Area final : public QObject {
@@ -68,6 +77,8 @@ public:
         std::function<std::optional<Units>(Qt::Orientation)> units;   // an area that is no item view: its rows; without it a line is the single step of the bar
         std::function<void()> turned;                                 // before anything moves, also when nothing will
         bool page;                                                    // one of the newer pages: parts of a notch count, and it glides
+        bool paging;                                                  // a list of files: PageDown, PageUp and the track of the scroll bar glide, too
+        std::function<void()> keyed;                                  // one of those keys was used: no other filter sees it
     };
     // Again for the same area after installing other event filters: the last one is asked first.
     static Area* watch(QAbstractScrollArea* area, Hooks hooks = {});
@@ -83,7 +94,14 @@ private:
     bool wheel(QWheelEvent* event);
     void turn(QScrollBar* bar, int notches);
     void push(QScrollBar* bar, int delta);
-    void go(QScrollBar* bar, double goal);
+    void go(QScrollBar* bar, double goal, int ms);
+    bool pageKey(QKeyEvent* key);
+    void track(QScrollBar* bar, int action);
+    void watchAnchor();
+    void holdStill();
+    void letGo();
+    int headedFor(const QScrollBar* bar) const;        // the end of the glide, or where it is
+    int extentOf(const QScrollBar* bar) const;
     void follow(QScrollBar* bar, double px);
     void hoverAgain();
     void moveTo(QScrollBar* bar, int value);
@@ -98,6 +116,13 @@ private:
     Notches notches_;
     double finger_ = 0;           // the part of a px the finger went further
     bool setting_ = false, banding_ = false;
+    bool paging_ = false;         // what glides is a page
+    bool pressed_ = false;        // a button went down and no page followed yet
+    static constexpr int kHoldMs = 440, kRepeatMs = 50;   // of a held button: measured; Qt's
+    QPointer<QItemSelectionModel> selection_;
+    QPersistentModelIndex anchor_;
+    QPointer<QScrollBar> held_;   // see holdStill()
+    int heldValue_ = 0, holds_ = 0;
     // the glide
     QPointer<QScrollBar> bar_;
     QBasicTimer frames_;          // only while it lasts

@@ -15,6 +15,8 @@
 #include <QScopedValueRollback>
 #include <QScreen>
 #include <QScrollBar>
+#include <QTimer>
+#include <QToolTip>
 #include <QTreeView>
 #include <QWheelEvent>
 #include <algorithm>
@@ -37,50 +39,94 @@ bool pageOf(const Choice& c) { return c.custom && c.page; }
 void setChoice(const Choice& choice) { g_choice = choice; }
 const Choice& choice() { return g_choice; }
 
-int destination(const Units& u, int value, int extent, int maximum, int notches, const Choice& c) {
-    value += u.covered;   // from here on the screen is what is not covered
-    extent -= u.covered;
-    maximum += u.covered;
-    const auto at = [&u](int found) { return found - u.covered; };
-    if(u.count <= 0 || notches == 0 || maximum <= u.covered) return at(qBound(0, value, qMax(0, maximum)));
-    // the first item that starts at `y` or after; `count` when there is none
-    const auto from = [&u](int y) {
+namespace {
+// The rows (or columns) of an area. A row is named by its first item.
+struct Rows {
+    const Units& u;
+    int from(int y) const {   // the first item that starts at `y` or after; `count` when there is none
         int low = 0, high = u.count;
         while(low < high) {
             const int mid = (low + high) / 2;
             if(u.start(mid) < y) low = mid + 1; else high = mid;
         }
         return low;
-    };
-    const auto rowAfter = [&](int item) { return from(u.start(item) + 1); };
-    const auto rowBefore = [&](int item) { return item <= 0 ? -1 : from(u.start(item - 1)); };
-    const int first = from(value);   // the first one that is whole on the screen
-    int whole = 0;                   // how many rows are
-    for(int i = first; i < u.count && u.end(i) <= u.start(first) + extent; i = rowAfter(i)) ++whole;
+    }
+    int beyond(int y) const {   // the first item that ends after `y`
+        int low = 0, high = u.count;
+        while(low < high) {
+            const int mid = (low + high) / 2;
+            if(u.end(mid) <= y) low = mid + 1; else high = mid;
+        }
+        return low;
+    }
+    int of(int item) const { return from(u.start(item)); }
+    int after(int row) const { return from(u.start(row) + 1); }
+    int before(int row) const { return row <= 0 ? -1 : of(row - 1); }
+    int whole(int first, int extent) const {   // how many fit from `first` on
+        int n = 0;
+        for(int i = first; i < u.count && u.end(i) <= u.start(first) + extent; i = after(i)) ++n;
+        return n;
+    }
+};
+}   // namespace
+
+int destination(const Units& u, int value, int extent, int maximum, int notches, const Choice& c) {
+    value += u.covered;   // from here on the screen is what is not covered
+    extent -= u.covered;
+    maximum += u.covered;
+    const auto at = [&u](int found) { return found - u.covered; };
+    if(u.count <= 0 || notches == 0 || maximum <= u.covered) return at(qBound(0, value, qMax(0, maximum)));
+    const Rows rows{u};
+    const int first = rows.from(value), whole = rows.whole(first, extent);
     const bool page = pageOf(c);
     const int step = page ? qMax(1, whole) : u.columns ? qAbs(notches) : qMax(1, int(qMin(qint64(linesOf(c)) * qAbs(notches), qint64(whole) - 1)));
 
     if(notches > 0) {
         if(u.columns || (u.atTop && !page)) {
             int to = first;
-            for(int n = 0; n < step && to < u.count; ++n) to = rowAfter(to);
+            for(int n = 0; n < step && to < u.count; ++n) to = rows.after(to);
             return at(qBound(value, to < u.count ? u.start(to) : maximum, maximum));
         }
-        int next = 0, last = u.count;   // the first item that does not end on the screen
-        while(next < last) {
-            const int mid = (next + last) / 2;
-            if(u.end(mid) <= value + extent) next = mid + 1; else last = mid;
-        }
+        int next = rows.beyond(value + extent);
         if(page) {
-            if(next < u.count && u.start(next) <= value) next = rowAfter(next);   // (one that is higher than the screen)
+            if(next < u.count && u.start(next) <= value) next = rows.after(next);   // (one that is higher than the screen)
             return at(qBound(value, next < u.count ? u.start(next) : maximum, maximum));
         }
-        for(int n = 1; n < step && next < u.count; ++n) next = rowAfter(next);
+        for(int n = 1; n < step && next < u.count; ++n) next = rows.after(next);
         return at(qBound(value, next < u.count ? u.end(next) - extent : maximum, maximum));
     }
     int to = first;
-    for(int n = 0; n < step && to > 0; ++n) to = rowBefore(to);
+    for(int n = 0; n < step && to > 0; ++n) to = rows.before(to);
     return to <= 0 || u.start(to) <= u.start(0) ? 0 : qBound(0, at(u.start(to)), at(value));
+}
+
+Page pageFrom(const Units& u, int item, int value, int extent, int maximum, bool down) {
+    const Rows rows{u};
+    const int row = rows.of(item), first = qMin(rows.from(value), rows.of(u.count - 1));
+    const int step = qMax(1, rows.whole(first, extent) - 1);
+    int to = row, goal = value;
+    if(down) {
+        const int next = rows.beyond(value + extent), last = next > 0 ? rows.of(next - 1) : -1;   // the last whole one
+        if(row < last) to = last;
+        else {
+            for(int n = 0; n < step && rows.after(to) < u.count; ++n) to = rows.after(to);
+            if(rows.after(to) >= u.count) goal = maximum;
+            else if(!u.columns) goal = u.end(to) - extent;
+            else {   // the first column that lets `to` be whole
+                int left = to;
+                for(int i = rows.before(to); i >= 0 && u.end(to) - u.start(i) <= extent; i = rows.before(i)) left = i;
+                goal = u.start(left);
+            }
+            goal = qBound(value, goal, maximum);
+        }
+    }
+    else if(row > first) to = first;
+    else {
+        for(int n = 0; n < step && to > 0; ++n) to = rows.before(to);
+        goal = to <= 0 ? 0 : qBound(0, u.start(to), value);
+    }
+    const auto in = [&](int r) { return qMin(r + item - row, rows.after(r) - 1); };   // the same place in the row
+    return {in(to), goal};
 }
 
 int Notches::feed(int delta) {
@@ -104,11 +150,14 @@ bool fromTouchpad(const QWheelEvent& event) {
 // Measured: 167 ms for a screen of a list (the one thing the wheel glides there), about 260 for a notch on a page. Slow and fast are twice and half that.
 int glideMs(const Choice& c, bool page) {
     if(c.custom ? !c.smooth : !page) return 0;
-    const int normal = page ? 260 : 167;
+    const int normal = page ? 260 : kListPageMs;
     return !c.custom || c.speed == Choice::kNormal ? normal : c.speed == Choice::kSlow ? 2 * normal : normal / 2;
 }
 
 namespace {
+// a screen of a list, by a key or the track of the scroll bar: Windows glides there, also with its animations off
+int pageMs(const Choice& c) { return c.custom ? glideMs(c) : kListPageMs; }
+
 constexpr int kDetailsInset = 2;   // the plate of a row of Details is 24 px of the 28 (explorerstyle_content.cpp): it is what comes to the edge
 
 // Details: every row is as high as the others, also among 50 000
@@ -149,8 +198,11 @@ Area* Area::watch(QAbstractScrollArea* area, Hooks hooks) {
     Area* self = of(area);
     if(!self) {
         self = new Area(area, std::move(hooks));
-        for(QScrollBar* bar : {area->verticalScrollBar(), area->horizontalScrollBar()})
+        for(QScrollBar* bar : {area->verticalScrollBar(), area->horizontalScrollBar()}) {
             connect(bar, &QScrollBar::valueChanged, self, [self, bar](int value) { self->moved(bar, value); });
+            connect(bar, &QScrollBar::sliderPressed, self, &Area::stop);
+            if(self->hooks_.paging) connect(bar, &QScrollBar::actionTriggered, self, [self, bar](int action) { self->track(bar, action); });
+        }
     }
     QList<QObject*> over{area, area->viewport(), area->verticalScrollBar(), area->horizontalScrollBar()};
     if(qobject_cast<Fm::FolderView*>(area->parentWidget())) over << area->parentWidget();   // the margin beside the list
@@ -180,11 +232,86 @@ std::optional<Units> Area::unitsFor(Qt::Orientation orientation) const {
 
 // Whole notches in a list. While it glides they count from where it is going: the same places as with jumps.
 void Area::turn(QScrollBar* bar, int notches) {
-    const int now = gliding() && bar_ == bar ? qMin(qRound(goal_), bar->maximum()) : valueOf(bar);
-    const int extent = bar->orientation() == Qt::Horizontal ? area_->viewport()->width() : area_->viewport()->height();
+    const int now = headedFor(bar);
     const Choice& c = choice();
     const auto units = unitsFor(bar->orientation());
-    go(bar, units ? destination(*units, now, extent, bar->maximum(), notches, c) : now + notches * (pageOf(c) ? bar->pageStep() : linesOf(c) * bar->singleStep()));
+    const int ms = paging_ && gliding() && bar_ == bar ? pageMs(c) : glideMs(c);   // a notch during a page goes on gliding, to another place
+    go(bar, units ? destination(*units, now, extentOf(bar), bar->maximum(), notches, c) : now + notches * (pageOf(c) ? bar->pageStep() : linesOf(c) * bar->singleStep()), ms);
+}
+
+int Area::headedFor(const QScrollBar* bar) const { return gliding() && bar_ == bar ? qMin(qRound(goal_), bar->maximum()) : valueOf(bar); }
+int Area::extentOf(const QScrollBar* bar) const { return bar->orientation() == Qt::Horizontal ? area_->viewport()->width() : area_->viewport()->height(); }
+
+// PageDown and PageUp in a list of files. The current item and the selection are where they belong at once; the list comes after them.
+bool Area::pageKey(QKeyEvent* key) {
+    auto* view = qobject_cast<QAbstractItemView*>(area_);
+    const QModelIndex current = view ? view->currentIndex() : QModelIndex();
+    if(!current.isValid() || (key->modifiers() & (Qt::AltModifier | Qt::MetaModifier))) return false;
+    const auto* list = qobject_cast<const QListView*>(view);
+    const bool columns = list && list->flow() == QListView::TopToBottom && list->isWrapping();
+    QScrollBar* const bar = columns ? view->horizontalScrollBar() : view->verticalScrollBar();
+    const auto units = unitsFor(bar->orientation());
+    if(!units) return false;
+    const bool down = key->key() == Qt::Key_PageDown;
+    const Page page = pageFrom(*units, current.row(), headedFor(bar), extentOf(bar), bar->maximum(), down);
+    if(page.item != current.row()) {
+        const QModelIndex to = current.sibling(page.item, current.column());
+        const auto mode = view->selectionMode();
+        const auto rows = view->selectionBehavior() == QAbstractItemView::SelectRows ? QItemSelectionModel::Rows : QItemSelectionModel::NoUpdate;
+        const bool several = mode == QAbstractItemView::ExtendedSelection;
+        const bool shift = several && key->modifiers().testFlag(Qt::ShiftModifier), alone = several && !shift && key->modifiers().testFlag(Qt::ControlModifier);
+        const QModelIndex anchor = anchor_.isValid() ? QModelIndex(anchor_).siblingAtColumn(current.column()) : current;
+        const bool scrolls = view->hasAutoScroll();
+        view->setAutoScroll(false);
+        view->selectionModel()->setCurrentIndex(to, shift || alone || mode == QAbstractItemView::NoSelection ? QItemSelectionModel::NoUpdate : QItemSelectionModel::ClearAndSelect | rows);
+        if(shift) {
+            view->selectionModel()->select(anchor.row() < to.row() ? QItemSelection(anchor, to) : QItemSelection(to, anchor), QItemSelectionModel::SelectCurrent | rows);
+            anchor_ = anchor;
+        }
+        view->setAutoScroll(scrolls);
+        QToolTip::hideText();
+    }
+    if(hooks_.keyed) hooks_.keyed();
+    if(page.value != headedFor(bar)) go(bar, page.value, pageMs(choice()));
+    paging_ = gliding();
+    if(gliding() && list && list->viewMode() == QListView::ListMode) holdStill();
+    return true;
+}
+
+// In List and small icons libfm scrolls to a new current item one turn of the event loop later. The list is on its way there: until then the bar tells
+// nobody that it moved, and is put back.
+void Area::holdStill() {
+    if(!held_) {
+        held_ = bar_;
+        heldValue_ = held_->value();
+        held_->blockSignals(true);
+    }
+    ++holds_;
+    QTimer::singleShot(0, this, [this] { if(--holds_ == 0) letGo(); });   // after libfm's, which began before it
+}
+
+void Area::letGo() {
+    if(!held_) return;
+    held_->setValue(heldValue_);
+    held_->blockSignals(false);
+    held_ = nullptr;
+}
+
+// The track of the scroll bar: all the whole rows, the next one at the edge. Qt repeats it while the button is held.
+void Area::track(QScrollBar* bar, int action) {
+    if(action != QAbstractSlider::SliderPageStepAdd && action != QAbstractSlider::SliderPageStepSub) return;
+    const auto units = unitsFor(bar->orientation());
+    if(!units) return;
+    bar->setSliderPosition(bar->value());   // (what Qt documents for changing an action: the bar has not moved yet)
+    const bool again = !std::exchange(pressed_, false);
+    if(!again) {   // the second page of a held button; Qt would wait 500 ms
+        struct Repeat : QAbstractSlider { using QAbstractSlider::setRepeatAction; };
+        (bar->*(&Repeat::setRepeatAction))(QAbstractSlider::SliderAction(action), kHoldMs, kRepeatMs);
+    }
+    if(again && gliding() && bar_ == bar && duration_ - since_.elapsed() > kRepeatMs) return;   // held: one page joins the end of the other
+    const bool forward = (action == QAbstractSlider::SliderPageStepAdd) != mirrored(bar);
+    go(bar, destination(*units, headedFor(bar), extentOf(bar), bar->maximum(), forward ? 1 : -1, {true, 1, true}), pageMs(choice()));
+    paging_ = gliding();
 }
 
 // A page: any part of a notch, on top of what is still to come; back from where it is
@@ -194,12 +321,11 @@ void Area::push(QScrollBar* bar, int delta) {
     const double notch = !c.custom ? kPagePart * extent : c.page ? extent : c.lines * bar->singleStep();
     const double by = -notch * delta / Notches::kNotch;
     const bool going = gliding() && bar_ == bar && (by > 0) == (goal_ > valueOf(bar));
-    go(bar, by + (going || (!gliding() && qRound(goal_) == valueOf(bar)) ? goal_ : valueOf(bar)));
+    go(bar, by + (going || (!gliding() && qRound(goal_) == valueOf(bar)) ? goal_ : valueOf(bar)), glideMs(c, true));
 }
 
-void Area::go(QScrollBar* bar, double goal) {
+void Area::go(QScrollBar* bar, double goal, int ms) {
     goal = qBound(0.0, goal, double(bar->maximum()));
-    const int ms = glideMs(choice(), hooks_.page);
     if(ms == 0 || qRound(goal) == valueOf(bar)) {
         stop();
         goal_ = goal;
@@ -222,6 +348,7 @@ void Area::go(QScrollBar* bar, double goal) {
 }
 
 void Area::moveTo(QScrollBar* bar, int value) {
+    letGo();
     if(value == valueOf(bar)) return;
     setValueOf(bar, value);
     // a selection rectangle being drawn goes on under the pointer, which did not move
@@ -237,6 +364,7 @@ void Area::moveTo(QScrollBar* bar, int value) {
 void Area::timerEvent(QTimerEvent* event) {
     if(event->timerId() != frames_.timerId()) { QObject::timerEvent(event); return; }
     if(!bar_) { stop(); return; }
+    if(held_) return;
     goal_ = qMin(goal_, double(bar_->maximum()));
     const double part = double(since_.elapsed()) / duration_;
     if(part >= 1) { settle(); return; }
@@ -262,6 +390,8 @@ void Area::hoverAgain() {
 }
 
 void Area::stop() {
+    letGo();
+    paging_ = false;
     frames_.stop();
     bar_ = nullptr;
     disconnect(reset_);
@@ -327,12 +457,36 @@ double Area::notchPx(const QScrollBar* bar) const {
     return double(bar->singleStep()) * lines;
 }
 
+// Where a selection with Shift begins: the last item that became the current one without it. Qt has the same, and tells nobody.
+void Area::watchAnchor() {
+    auto* view = qobject_cast<QAbstractItemView*>(area_);
+    if(!view || view->selectionModel() == selection_) return;
+    if(selection_) disconnect(selection_, nullptr, this, nullptr);
+    selection_ = view->selectionModel();
+    anchor_ = view->currentIndex();
+    if(selection_) connect(selection_, &QItemSelectionModel::currentChanged, this, [this](const QModelIndex& current) {
+        if(!QGuiApplication::keyboardModifiers().testFlag(Qt::ShiftModifier)) anchor_ = current;
+    });
+}
+
 bool Area::eventFilter(QObject* watched, QEvent* event) {
+    if(hooks_.paging) watchAnchor();
     switch(event->type()) {
     case QEvent::Wheel: return watched != area_ && wheel(static_cast<QWheelEvent*>(event));
     case QEvent::Hide: if(watched == area_) settle(); break;
-    case QEvent::KeyPress: if(watched == area_) settle(); break;     // it starts from where the wheel leads
+    case QEvent::KeyPress: {
+        auto* key = static_cast<QKeyEvent*>(event);
+        if(watched != area_) break;
+        if(hooks_.paging && (key->key() == Qt::Key_PageDown || key->key() == Qt::Key_PageUp) && pageKey(key)) {
+            key->accept();
+            return true;
+        }
+        settle();                                                    // it starts from where the wheel leads
+        break;
+    }
     case QEvent::MouseButtonPress:
+        pressed_ = true;
+        if(qobject_cast<QScrollBar*>(watched)) break;                // (the slider and the arrows stop it by themselves; pages add up)
         stop();                                                      // what is under the pointer now is what is meant
         if(watched == area_->viewport()) {
             auto* view = qobject_cast<QAbstractItemView*>(area_);
