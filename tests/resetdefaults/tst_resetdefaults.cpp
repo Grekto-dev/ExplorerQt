@@ -23,17 +23,21 @@
 #include "textfit.h"
 
 #include <libfm-qt6/core/folderconfig.h>
+#include <libfm-qt6/foldermodel.h>
 #include <libfm-qt6/sidepane.h>
 
+#include <QAbstractItemView>
 #include <QCheckBox>
 #include <QDialogButtonBox>
 #include <QDirIterator>
+#include <QHeaderView>
 #include <QListWidget>
 #include <QPainter>
 #include <QPointer>
 #include <QProcess>
 #include <QPushButton>
 #include <QRadioButton>
+#include <QScrollBar>
 #include <QSettings>
 #include <QSocketNotifier>
 #include <QSpinBox>
@@ -42,6 +46,7 @@
 #include <QStyleHints>
 #include <QTemporaryDir>
 #include <QTranslator>
+#include <QTreeView>
 #include <QTreeWidget>
 #include <QtTest>
 
@@ -146,7 +151,8 @@ QByteArray changedText(const QByteArray& fresh) {
         if(line.startsWith('[')) {
             group = QString::fromUtf8(line.mid(1, line.size() - 2));
             out += line + '\n';
-            if(group == u"FolderView"_s) out += "DefaultView=l\nDefaultIconSize=112\nDefaultSortColumn=size\nDefaultSortOrder=descending\n";
+            if(group == u"FolderView"_s) out += "DefaultView=l\nDefaultIconSize=112\nDefaultSortColumn=size\nDefaultSortOrder=descending\n"
+                                             "WheelScroll=custom\nWheelLines=7\nWheelPage=true\nWheelSmooth=false\nWheelSpeed=2\n";   // (in the file only while not the factory ones)
             if(group == u"Desktop"_s) out += "HideItems-DP-1=true\n";
             continue;
         }
@@ -649,6 +655,102 @@ private Q_SLOTS:
         tick(question()->findChild<QCheckBox*>(u"resetFolderViews"_s));
         confirm();
         QVERIFY(!window_->currentPage()->hasCustomizedView());
+    }
+
+    // The wheel is the same for every list of the process: what a notch does, before and after, in two windows.
+    void theWheelGoesBackInEveryWindow() {
+        QDir().mkpath(work_ + u"/many"_s);
+        for(int i = 0; i < 300; ++i) put(work_ + u"/many/file %1"_s.arg(i, 3, 10, QChar(u'0')), "x");
+        loadProfile(fresh_);
+        const auto open = [&] {
+            auto w = std::make_unique<MainWindow>(Fm::FilePath::fromLocalPath(QFile::encodeName(work_ + u"/many"_s).constData()));
+            w->resize(1000, 640);
+            w->show();
+            (void)QTest::qWaitForWindowExposed(w.get());
+            return w;
+        };
+        const auto list = [](MainWindow* w) { return w->currentPage()->folderView()->childView(); };
+        // px of one notch, from a place that is already on a row
+        const auto notch = [&](MainWindow* w) {
+            auto* view = list(w);
+            QScrollBar* bar = view->verticalScrollBar();
+            const auto turn = [&] {
+                QTest::wheelEvent(w->windowHandle(), view->viewport()->mapTo(w, view->viewport()->rect().center()), QPoint(0, -120));
+                QTest::qWait(400);   // (also a glide is over)
+            };
+            bar->setValue(0);
+            turn();
+            const int from = bar->value();
+            turn();
+            return bar->value() - from;
+        };
+        window_ = open();
+        const auto other = open();
+        const QList<MainWindow*> both{window_.get(), other.get()};
+        for(MainWindow* w : both) QTRY_VERIFY(list(w)->model() && list(w)->model()->rowCount() >= 300 && list(w)->verticalScrollBar()->maximum() > 0);
+        QVERIFY(window_->currentPage()->setExplorerViewMode("details") && other->currentPage()->setExplorerViewMode("details"));
+        QTest::qWait(150);
+        const int pitch = list(window_.get())->visualRect(list(window_.get())->model()->index(1, 0)).top() - list(window_.get())->visualRect(list(window_.get())->model()->index(0, 0)).top();
+        QVERIFY(pitch > 0);
+        for(MainWindow* w : both) QCOMPARE(notch(w), 3 * pitch);
+        ExplorerScroll::Choice own;
+        own.custom = true;
+        own.lines = 7;
+        own.smooth = false;
+        app()->settings().setWheelScroll(own);
+        app()->settings().save();
+        app()->updateFromSettings();
+        openPreferences();
+        for(MainWindow* w : both) QCOMPARE(notch(w), 7 * pitch);
+        ask();
+        confirm();
+        closeNotice();
+        for(MainWindow* w : both) QCOMPARE(notch(w), 3 * pitch);
+        QVERIFY(app()->settings().wheelScroll() == ExplorerScroll::Choice());
+        QVERIFY(control<QRadioButton>("wheelWindows")->isChecked());
+        // the same numbers chosen again in the window that stayed open are a change again, and are written
+        control<QRadioButton>("wheelCustom")->setChecked(true);
+        control<QSpinBox>("wheelLines")->setValue(7);
+        control<QCheckBox>("wheelSmooth")->setChecked(false);
+        click(preferences_->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Apply));
+        QTest::qWait(100);
+        for(MainWindow* w : both) QCOMPARE(notch(w), 7 * pitch);
+        QCOMPARE(keysOf(read(conf())).value(u"FolderView/WheelLines"_s), QByteArray("7"));
+    }
+
+    // The sort a click on a title chose is the view of that folder: it stays with the rest of it, and goes back with "forget the view of each folder".
+    void theSortOfTheTitlesGoesBack() {
+        loadProfile(fresh_);
+        window_ = std::make_unique<MainWindow>(Fm::FilePath::fromLocalPath(QFile::encodeName(work_ + u"/a"_s).constData()));
+        window_->resize(1000, 600);
+        window_->show();
+        QVERIFY(QTest::qWaitForWindowExposed(window_.get()));
+        const auto tree = [&] { return qobject_cast<QTreeView*>(window_->currentPage()->folderView()->childView()); };
+        QTRY_VERIFY(tree() && tree()->model() && tree()->model()->rowCount() > 0 && tree()->header()->sectionSize(Fm::FolderModel::ColumnFileSize) > 0);
+        QTest::qWait(150);
+        const auto sorted = [&](int column, Qt::SortOrder order) {
+            return tree()->header()->sortIndicatorSection() == column && tree()->header()->sortIndicatorOrder() == order
+                && int(window_->currentPage()->sortColumn()) == column && window_->currentPage()->sortOrder() == order;
+        };
+        QVERIFY(sorted(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder));
+        QHeaderView* header = tree()->header();
+        const QPoint title(header->sectionViewportPosition(Fm::FolderModel::ColumnFileSize) + header->sectionSize(Fm::FolderModel::ColumnFileSize) / 2, 12);
+        QTest::mouseClick(window_->windowHandle(), Qt::LeftButton, {}, header->viewport()->mapTo(window_.get(), title));
+        QTest::qWait(150);
+        const int column = tree()->header()->sortIndicatorSection();
+        const Qt::SortOrder order = tree()->header()->sortIndicatorOrder();
+        QCOMPARE(column, int(Fm::FolderModel::ColumnFileSize));
+        openPreferences();
+        ask();
+        confirm();
+        closeNotice();
+        QTest::qWait(150);
+        QVERIFY(sorted(column, order));
+        ask();
+        tick(question()->findChild<QCheckBox*>(u"resetFolderViews"_s));
+        confirm();
+        closeNotice();
+        QTRY_VERIFY(sorted(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder));
     }
 
     void theControlsShowTheDefaultsAndPendingChangesAreGone() {

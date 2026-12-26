@@ -29,6 +29,7 @@
 #include <QLineEdit>
 #include <QMenu>
 #include <QPainter>
+#include <QScopeGuard>
 #include <QScreen>
 #include <QScrollBar>
 #include <QTemporaryDir>
@@ -51,6 +52,8 @@ public:
     void eject(const QString&) override {}
     void setActive(bool) override {}
 };
+
+int g_drives = 2;   // of the next This PC that is made
 
 // The row of titles of one place: the widget that shows it and the title cells, from left to right, in its coordinates.
 struct Bar {
@@ -269,8 +272,9 @@ private Q_SLOTS:
             for(int i = 0; i < 12; ++i) { QFile f(dir + u"/item %1.txt"_s.arg(i, 2, 10, QLatin1Char('0'))); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
         explorerSetComputerSourceFactory([](QObject* parent) {
             auto* c = new FakeComputer(parent);
-            for(const char* n : {"c", "d"}) {
-                ExplorerDriveEntry e; e.id = QString::fromLatin1(n); e.name = u"Windows (%1:)"_s.arg(QString::fromLatin1(n).toUpper()); e.kind = ExplorerDriveEntry::Fixed; e.mounted = true;
+            for(int i = 0; i < g_drives; ++i) {
+                const QChar n(u'c' + i);
+                ExplorerDriveEntry e; e.id = n; e.name = u"Windows (%1:)"_s.arg(n.toUpper()); e.kind = ExplorerDriveEntry::Fixed; e.mounted = true;
                 e.uri = u"file:///tmp/fx/"_s + e.id; e.total = 64LL << 30; e.free = 10LL << 30; e.fsType = u"NTFS"_s;
                 c->list << e;
             }
@@ -646,6 +650,80 @@ private Q_SLOTS:
                 QVERIFY2(seen(bar(), -1).isEmpty(), qPrintable(u"resized %1: "_s.arg(column) + seen(bar(), -1)));
             }
         }
+    }
+
+    // ---- with the wheel (docs/fidelity/wheel-scroll.md) ---------------------------------------------------------------------------------------
+    // The pointer rests on a title and the wheel turns: a notch down moves the rows from anywhere over the titles, the tilted wheel moves the titles,
+    // and the light goes to the one that ends up under the pointer.
+    static void turnWheel(const Bar& b, const QPoint& at, const QPoint& angle) {
+        QWidget* top = b.vp->window();
+        QTest::wheelEvent(top->windowHandle(), b.vp->mapTo(top, at), angle);
+        QTest::qWait(60);
+    }
+    static void theWheelOverTheTitlesOf(const std::function<Bar()>& bar, QScrollBar* down, QScrollBar* across, const QString& place) {
+        QVERIFY2(down->maximum() > 0, qPrintable(place + u": nothing to scroll down"_s));
+        QVERIFY2(across->maximum() > 150, qPrintable(place + u": the titles fit, %1"_s.arg(across->maximum())));
+        const QPoint at(200, 12);
+        pointOutside(bar().vp);
+        pointAt(bar().vp, at);
+        QVERIFY2(seen(bar(), lit(bar())).isEmpty(), qPrintable(place + u": "_s + seen(bar(), lit(bar()))));
+        turnWheel(bar(), at, QPoint(0, -120));
+        QVERIFY2(down->value() > 0, qPrintable(place + u": the notch over a title moved nothing"_s));
+        QCOMPARE(across->value(), 0);
+        QVERIFY2(seen(bar(), lit(bar())).isEmpty(), qPrintable(place + u", after a notch down: "_s + seen(bar(), lit(bar()))));
+        QSet<int> met{lit(bar())};
+        for(int i = 0; i < 40 && across->value() < across->maximum(); ++i) {
+            turnWheel(bar(), at, QPoint(-120, 0));
+            met << lit(bar());
+            QVERIFY2(seen(bar(), lit(bar())).isEmpty(), qPrintable(place + u", titles at %1: "_s.arg(across->value()) + seen(bar(), lit(bar()))));
+        }
+        QVERIFY2(across->value() > 150, qPrintable(place + u": the tilted wheel left the titles at %1"_s.arg(across->value())));
+        QVERIFY(met.size() >= 2);
+    }
+    void theWheelOverTheTitles() {
+        if(qGuiApp->devicePixelRatio() != 1.0) QSKIP("the wheel and the light are the same at every scale; the sweeps above cover the scales");
+        const QString many = fixture_.filePath(u"many"_s);
+        QVERIFY(QDir().mkpath(many));
+        for(int i = 0; i < 200; ++i) { QFile f(many + u"/item %1.txt"_s.arg(i, 3, 10, QLatin1Char('0'))); QVERIFY(f.open(QIODevice::WriteOnly)); }
+        {
+            auto w = open(many, 560);
+            QTreeView* tree = treeOf(*w);
+            tree->header()->resizeSection(Fm::FolderModel::ColumnFileType, 500);
+            QTest::qWait(150);
+            theWheelOverTheTitlesOf([&] { return barOf(tree); }, tree->verticalScrollBar(), tree->horizontalScrollBar(), u"folder"_s);
+            if(QTest::currentTestFailed()) return;
+            // the piece of the first title left of the header widget turns the list too
+            auto* margin = w->currentPage()->folderView()->findChild<QWidget*>(u"explorerHeaderMargin"_s);
+            QVERIFY(margin);
+            tree->horizontalScrollBar()->setValue(0);
+            tree->verticalScrollBar()->setValue(0);
+            QTest::wheelEvent(w->windowHandle(), margin->mapTo(w.get(), margin->rect().center()), QPoint(0, -120));
+            QTRY_VERIFY(tree->verticalScrollBar()->value() > 0);
+        }
+        {
+            ExplorerFdParts parts;
+            parts.resize(560, 400);
+            parts.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&parts));
+            parts.setDirectory(many);
+            const auto list = [&] { return qobject_cast<QTreeView*>(parts.view()->childView()); };
+            QTRY_VERIFY(list() && list()->model() && list()->model()->rowCount() == 200);
+            parts.view()->setUserColumnWidths({250, 400, 120, 80});
+            QTest::qWait(200);
+            theWheelOverTheTitlesOf([&] { return barOf(list()); }, list()->verticalScrollBar(), list()->horizontalScrollBar(), u"dialog"_s);
+            if(QTest::currentTestFailed()) return;
+        }
+        g_drives = 24;   // enough to scroll down
+        const auto two = qScopeGuard([] { g_drives = 2; });
+        auto w = open(few(), 560);
+        w->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTest::qWait(300);
+        auto* page = w->findChild<ExplorerComputerPage*>();
+        QVERIFY(page && page->isVisible());
+        page->setModeId("details");
+        page->setColumnWidths({{0, 400}, {1, 300}});   // the titles do not fit: something to scroll across
+        QTest::qWait(150);
+        theWheelOverTheTitlesOf([&] { return barOf(page); }, page->verticalScrollBar(), page->horizontalScrollBar(), u"This PC"_s);
     }
 
     // ---- the cost --------------------------------------------------------------------------------------------------------------------------

@@ -963,6 +963,7 @@ void PreferencesDialog::reloadControls() {
     each(static_cast<QLineEdit*>(nullptr), [](QLineEdit* to, const QLineEdit* from) { if(!to->isReadOnly()) to->setText(from->text()); });
     shownStatusInfo_ = fresh.shownStatusInfo_;
     shownClassicMenu_ = fresh.shownClassicMenu_;
+    shownWheel_ = fresh.shownWheel_;
     shownDefault_ = {};
     syncFoldersPage();
     warningCounter_ = 0;   // what is on the screen is what the settings say
