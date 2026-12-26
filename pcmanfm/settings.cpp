@@ -23,6 +23,8 @@
 #include <memory>
 #include "explorercontent.h"
 #include "explorerlanguage.h"
+#include "explorerquickaccess.h"
+#include "explorerresetdefaults.h"
 #include <QDir>
 #include <QFile>
 #include <QStringBuilder>
@@ -36,6 +38,9 @@
 #include "explorerzoom.h"
 #include <QFileInfo>
 #include <QProcess>
+#include <QSaveFile>
+#include <QTemporaryFile>
+#include <QDateTime>
 #include <QStandardPaths>
 #include <QRegularExpression>
 #include <QMutex>
@@ -419,6 +424,7 @@ const QString kDefaultViewKey = QStringLiteral("FolderView/DefaultView");
 const QString kDefaultIconSizeKey = QStringLiteral("FolderView/DefaultIconSize");
 const QString kDefaultSortColumnKey = QStringLiteral("FolderView/DefaultSortColumn");
 const QString kDefaultSortOrderKey = QStringLiteral("FolderView/DefaultSortOrder");
+const QString kResetMarkKey = QStringLiteral("Reset/Last");   // written by a reset only, "<ms since epoch>[-folders]"
 }  // namespace
 
 Settings::DiskStamp Settings::stampOf(const QString& path) {
@@ -489,7 +495,80 @@ bool Settings::load(QString profile) {
     QString fileName = profileDir(profile, true) + QStringLiteral("/settings.conf");
     bool ret = loadFile(fileName);
     loadRecentFiles();
+    ExplorerResetDefaults::follow(this);
     return ret;
+}
+
+// ---- "Reset everything" (docs/fidelity/reset-defaults.md) ---------------------------------------------------------------------------------
+bool Settings::staysOnReset(const QString& key) {
+    static const QSet<QString> stays{
+        QStringLiteral("UI/Language"),
+        QStringLiteral("Places/HiddenPlaces"),   // what was unpinned from the pane (the libraries come back through ExplorerLibraries)
+        // where the user was, not how the application behaves
+        QStringLiteral("Window/LastWindowWidth"), QStringLiteral("Window/LastWindowHeight"), QStringLiteral("Window/LastWindowMaximized"),
+        QStringLiteral("Window/TabPaths"), QStringLiteral("Window/SplitViewTabsNum"),
+        // recent searches
+        QStringLiteral("Search/NamePatterns"), QStringLiteral("Search/ContentPatterns"),
+        kResetMarkKey,
+    };
+    return stays.contains(key);
+}
+
+// What load() would read if this profile did not exist: the file an administrator may have put in a system folder, else none.
+static QString fileOfANewProfile(const QString& own) {
+    const QStringList places = QStandardPaths::standardLocations(QStandardPaths::ConfigLocation);
+    for(const QString& place : places) {
+        const QString dir = place + QStringLiteral("/explorerqt/") + QFileInfo(own).fileName();
+        if(dir != own && QDir(dir).exists()) return dir + QStringLiteral("/settings.conf");
+    }
+    return QStringLiteral("/dev/null/settings.conf");   // there can be no such file
+}
+
+bool Settings::resetToDefaults(bool foldersForgotten) {
+    const QString folder = profileDir(profileName_), file = folder + QStringLiteral("/settings.conf");
+    ExplorerAsyncSave::waitIdle();
+    if(!saveFile(file)) return false;   // what stays must be in the file as it is now
+    bool written = false;
+    {
+        const ExplorerFolderLock lock(folder);
+        QTemporaryFile work(file + QStringLiteral(".XXXXXX"));   // put together apart: settings.conf is replaced whole or not at all
+        QFile now(file);
+        if(now.open(QIODevice::ReadOnly) && work.open() && work.write(now.readAll()) == now.size() && work.flush()) {
+            work.close();
+            QSettings next(work.fileName(), QSettings::IniFormat);
+            QMap<QString, QVariant> kept;
+            const QStringList keys = next.allKeys();
+            for(const QString& key : keys) if(staysOnReset(key)) kept.insert(key, next.value(key));
+            next.clear();   // (also what older versions left)
+            Settings fresh;
+            fresh.loadFile(fileOfANewProfile(folder));
+            ChangedKeysWriter writer(&next, nullptr);
+            fresh.writeValues(writer);
+            const QStringList known = writer.current().keys();
+            for(const QString& key : known) if(staysOnReset(key)) next.remove(key);
+            for(auto it = kept.cbegin(); it != kept.cend(); ++it) next.setValue(it.key(), it.value());
+            next.setValue(kResetMarkKey, QStringLiteral("%1%2").arg(QDateTime::currentMSecsSinceEpoch()).arg(foldersForgotten ? QStringLiteral("-folders") : QString()));
+            next.sync();
+            QFile done(work.fileName());
+            QSaveFile out(file);   // (through a link, with the permissions the file has)
+            if(next.status() == QSettings::NoError && done.open(QIODevice::ReadOnly) && out.open(QIODevice::WriteOnly)) {
+                const QByteArray text = done.readAll();
+                written = !text.isEmpty() && out.write(text) == text.size() && out.commit();
+            }
+        }
+    }
+    loadFile(file);   // also when it was not written: loading `fresh` set the process-wide values of libfm
+    return written;
+}
+
+bool Settings::adoptReset(bool* foldersForgotten) {
+    if(persistedFile_.isEmpty()) return false;
+    const auto onDisk = valuesOnDisk(persistedFile_, {kResetMarkKey});
+    if(!onDisk) return false;
+    const QString mark = onDisk->value(kResetMarkKey);
+    if(mark.isEmpty() || mark == resetMark_) return false;
+    if(foldersForgotten) *foldersForgotten = mark.endsWith(QLatin1String("-folders"));
+    return loadFile(persistedFile_);
 }
 
 bool Settings::save(QString profile) {
@@ -738,6 +817,8 @@ bool Settings::loadFile(QString filePath) {
     contentPatterns_.removeDuplicates();
     settings.endGroup();
 
+    resetMark_ = settings.value(kResetMarkKey).toString();
+
     ChangedKeysWriter loaded;
     writeValues(loaded);
     persisted_ = loaded.current();
@@ -827,7 +908,7 @@ void Settings::writeValues(Writer& settings) {
     settings.setValue(QStringLiteral("HideItems"), desktopHideItems_);
     // Wayland
     for(const auto& screenName : std::as_const(screenNames_)) {
-        settings.setValue(QStringLiteral("HideItems-%1").arg(screenName), desktopHideItemsOnScreens_.value(screenName, false));
+        settings.setChoice(QStringLiteral("HideItems-%1").arg(screenName), desktopHideItemsOnScreens_.value(screenName, false), false);   // (missing = shown: not put back after a reset)
     }
 
     settings.setValue(QStringLiteral("SortOrder"), QString::fromUtf8(sortOrderToString(desktopSortOrder_)));
@@ -974,13 +1055,19 @@ bool Settings::saveFile(QString filePath, bool deferSync) {
 }
 
 void Settings::setRecentFilesNumber(int n) {
-    recentFilesNumber_ = std::clamp(n, 0, 50);
+    n = std::clamp(n, 0, 50);
+    if(n == recentFilesNumber_) return;   // (OK in Preferences after a reset, which leaves the list alone, is not the choice of 0)
+    recentFilesNumber_ = n;
     if(recentFilesNumber_ == 0) {
         clearRecentFiles();
+    }
+    else if(!recentFilesKnown_) {
+        loadRecentFiles();
     }
 }
 
 void Settings::clearRecentFiles() {
+    recentFilesKnown_ = true;
     recentFiles_.clear();
     saveRecentFiles();
 }
@@ -995,6 +1082,7 @@ void Settings::addRecentFile(const QString& file) {
 }
 
 void Settings::loadRecentFiles() {
+    recentFilesKnown_ = recentFilesNumber_ > 0;
     if(recentFilesNumber_ == 0) {
         return;
     }
@@ -1014,6 +1102,7 @@ void Settings::loadRecentFiles() {
 }
 
 void Settings::saveRecentFiles(bool deferSync) {
+    if(!recentFilesKnown_) return;   // the option is 0 and the list, if there is one, was not read
     QString fileName = profileDir(profileName_) + QStringLiteral("/recent-files.conf");
     if(deferSync) {
         auto* settings = new QSettings(fileName, QSettings::IniFormat);
@@ -1036,6 +1125,7 @@ void Settings::clearSearchHistory() {
 }
 
 void Settings::setMaxSearchHistory(int max) {
+    if(max == maxSearchHistory_) return;   // (as in setRecentFilesNumber)
     maxSearchHistory_ = std::max(max, 0);
     if(maxSearchHistory_ == 0) {
         namePatterns_.clear();

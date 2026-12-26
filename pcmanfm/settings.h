@@ -171,6 +171,15 @@ public:
 
     bool load(QString profile = QStringLiteral("default"));
     bool save(QString profile = QString());
+    // Preferences > "Reset everything…" (explorerresetdefaults.h): writes settings.conf with the values of a new profile, all but the keys that
+    // staysOnReset(), and takes them into use. The values come from a Settings built and loaded for it, so a key added later goes back without being
+    // named anywhere. False, with the file and this object as they were, when it cannot be written. `foldersForgotten` is told to the other processes.
+    bool resetToDefaults(bool foldersForgotten);
+    // "Group/Key" is something the application remembers (or the language), not an option: a reset leaves it alone.
+    static bool staysOnReset(const QString& key);
+    // Another process of the profile reset it since this one read the file: takes the file into use (true).
+    bool adoptReset(bool* foldersForgotten);
+
     bool saveDeferred();   // w28 B6: like save() for the running app, but the file write happens on the settings writer thread (see explorerasyncsave.h)
 
     static QString xdgUserConfigDir();
@@ -1032,6 +1041,8 @@ private:
         bool operator==(const DiskStamp& other) const = default;
     };
     DiskStamp diskStamp_;
+    QString resetMark_;            // [Reset] Last of the file when it was read: which reset this process knows of
+    bool recentFilesKnown_ = false;   // recentFiles_ is the list of the file (it is not read while the option is 0): only then may it be written
     static DiskStamp stampOf(const QString& path);   // {} when the file cannot be stat'ed
     void refreshSharedChoices();   // the choices a running process follows when another one saves them
 
