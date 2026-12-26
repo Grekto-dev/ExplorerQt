@@ -69,7 +69,7 @@ struct ExplorerContentTokens {
     // The folder under a drag (wave 26, measured): the look of a selected non-current row: dark #626262 + #60cdff, light #cce8ff + #0078d4.
     QColor dropFill, dropBorder;
     QColor editorBorder;    // in-line rename editor border (MEASURED, M-C: #000 light / #fff dark)
-    QColor headerDivider, headerHover, headerArrow;
+    QColor headerDivider, headerText, headerHover, headerPressed, headerArrow;
     QColor scrollTrack, scrollThumb, scrollThumbHover;
 };
 ExplorerContentTokens explorerContentTokens(bool dark);
@@ -190,6 +190,11 @@ bool explorerIsTrashRoot(const Fm::FilePath& path);
 // time and the group stay hidden. Used as the base of the Recycle Bin's columns (the user's choices per folder / in the "trash" default set override it).
 ExplorerFolderViews::Columns explorerTrashColumns();
 void explorerKeepDetailsOrder(QTreeView* tree);
+
+// p21: the title under the pointer (docs/fidelity/hover-states.md, "Column titles"). explorerTrackHeader() makes the header of a Details tree follow
+// the pointer (the main window's list and the one of the Open / Save dialog); explorerPaintHeaderPlate() is the plate of one cell, over its divider.
+void explorerTrackHeader(QTreeView* tree);
+void explorerPaintHeaderPlate(QPainter* painter, const QRect& cell, bool pressed, bool dark);
 
 // Sets the palette/stylesheet/properties of a folder child view (tree or list) for the current theme.
 void explorerApplyContentTheme(QAbstractItemView* view, bool dark);

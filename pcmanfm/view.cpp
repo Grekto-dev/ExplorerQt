@@ -148,9 +148,7 @@ void View::applyRubberBandStyle() {
         tree->header()->setStyle(localStyle);   // header paints through the same local style (never the app style)
         tree->header()->setSectionsClickable(true);
         tree->header()->setHighlightSections(false);
-        tree->header()->setMouseTracking(true);
-        tree->header()->viewport()->setMouseTracking(true);
-        tree->header()->viewport()->setAttribute(Qt::WA_Hover, true);   // hover fill on header sections
+        explorerTrackHeader(tree);   // the title under the pointer lights up
         tree->header()->setMinimumSectionSize(40);
         tree->header()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     }

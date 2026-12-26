@@ -338,6 +338,11 @@ private:
     void layoutDetails(int top, int width);
     int colRight(int i) const;                    // content x of the right edge of Details column i
     int dividerAt(const QPoint& viewportPos) const;
+    int columnAt(const QPoint& viewportPos) const;   // the title cell of Details under a point, its divider included; -1 = none
+    QRect columnCell(int i) const;                   // that cell, in the viewport
+    void setHoverColumn(int i);                      // repaints the title that goes out and the one that lights up
+    void followColumnUnderPointer();                 // the titles moved under a pointer that rests
+    int hoverColumn_ = -1;
     void fitColumn(int i);
     int colW_[4] = {145, 200, 128, 128};          // measured Windows widths: Name [14,159) Type [159,359) Total [359,487) Livre [487,615)
     int colDrag_ = -1, dragStartX_ = 0, dragStartW_ = 0;

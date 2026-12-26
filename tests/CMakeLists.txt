@@ -77,6 +77,16 @@ target_link_libraries(tst_ctrlwheel PRIVATE pcmanfm-core Qt6::Test ${CMAKE_DL_LI
 target_link_options(tst_ctrlwheel PRIVATE -rdynamic)   # the test counts the layouts of the lists: libfm finds the function of the test
 add_test(NAME explorer-ctrl-wheel COMMAND tst_ctrlwheel)
 set_tests_properties(explorer-ctrl-wheel PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 600)
+# p21: the title of the column under the pointer lights up, with a real pointer and the pixels of the window (docs/fidelity/hover-states.md, "Column titles").
+add_executable(tst_headerhover content/tst_headerhover.cpp)
+target_compile_options(tst_headerhover PRIVATE -fexceptions)
+target_compile_definitions(tst_headerhover PRIVATE HEADER_HOVER_JSON="${CMAKE_CURRENT_SOURCE_DIR}/content/header-hover.json")
+target_include_directories(tst_headerhover PRIVATE "${Qt6Gui_PRIVATE_INCLUDE_DIRS}")   # the pixels of the window (qpa/qplatformbackingstore.h)
+target_link_libraries(tst_headerhover PRIVATE pcmanfm-core Qt6::Test)
+foreach(_dpr 1 1.5 2)
+    add_test(NAME explorer-header-hover-dpr-${_dpr} COMMAND tst_headerhover)
+    set_tests_properties(explorer-header-hover-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
+endforeach()
 # Debugging 4: deleting the open folder from outside does not close the window; the tab goes to the nearest existing ancestor (docs/fidelity/folder-removed.md).
 add_executable(tst_folderremoved content/tst_folderremoved.cpp)
 target_compile_options(tst_folderremoved PRIVATE -fexceptions)
@@ -167,6 +177,9 @@ if(EXPLORER_TEST_HOOKS)
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         add_test(NAME explorer-ctrl-wheel-trash COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_ctrlwheel> theRecycleBin deleteTakesWhatWasSelected)
         set_tests_properties(explorer-ctrl-wheel-trash PROPERTIES TIMEOUT 120
+            ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
+        add_test(NAME explorer-header-hover-trash COMMAND ${TRASHLIVE_BASH} ${PROJECT_SOURCE_DIR}/tests/nav/run-trashlive.sh $<TARGET_FILE:tst_headerhover> theRecycleBin)
+        set_tests_properties(explorer-header-hover-trash PROPERTIES TIMEOUT 120
             ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
         # w45: the Recycle Bin's own columns (Original Location, Date Deleted), same private-bin wrapper
         add_executable(tst_trashcols nav/tst_trashcols.cpp)

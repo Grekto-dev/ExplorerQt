@@ -117,6 +117,9 @@ bool writeFile(const QString& path, qint64 bytes) {
 }
 }
 
+// p21, measured: the arrow of the first title is centred on what follows its indent, 24 px from the edge of the list, which is 15 px left of the header
+constexpr int kArrowInset = 24 - 15;
+
 class ContentTest : public QObject {
     Q_OBJECT
     QTranslator translator_;
@@ -1989,8 +1992,7 @@ private Q_SLOTS:
         const int nameRight = h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + h->sectionSize(Fm::FolderModel::ColumnFileName) - 1;
         QCOMPARE(hex(img.pixelColor(nameRight, 10)), QStringLiteral("#e5e5e5"));    // column divider
         QCOMPARE(hex(img.pixelColor(nameRight - 40, 10)), QStringLiteral("#ffffff")); // no fill
-        // hover: light blue section (A08-hover-*). Drawn through the header's real style with MouseOver set
-        // (offscreen QTest::mouseMove does not reproduce QHeaderView's internal hover tracking).
+        // hover: the painting alone, with an invented state. That a title does light up in a window is tst_headerhover's.
         {
             QStyleOptionHeader opt;
             opt.initFrom(h);
@@ -2004,7 +2006,7 @@ private Q_SLOTS:
             h->style()->drawControl(QStyle::CE_HeaderSection, &opt, &p, h);
             p.end();
             QCOMPARE(hex(canvas.pixelColor(50, 10)), QStringLiteral("#d9ebf9"));
-            QCOMPARE(hex(canvas.pixelColor(119, 10)), QStringLiteral("#e5e5e5"));
+            QCOMPARE(hex(canvas.pixelColor(119, 10)), QStringLiteral("#d9ebf9"));   // p21, measured: over its own divider
         }
     }
 
@@ -2084,7 +2086,7 @@ private Q_SLOTS:
         h->setSortIndicator(Fm::FolderModel::ColumnFileName, Qt::AscendingOrder);
         const QImage img = grabSettled(h->viewport()).toImage();
         const int left = h->sectionViewportPosition(Fm::FolderModel::ColumnFileName);
-        const int cx = left + h->sectionSize(Fm::FolderModel::ColumnFileName) / 2;
+        const int cx = left + (kArrowInset + h->sectionSize(Fm::FolderModel::ColumnFileName)) / 2;
         int minX = 10000, maxX = -1, minY = 10000, maxY = -1;
         for(int x = cx - 30; x < cx + 30; ++x)
             for(int y = 0; y < 9; ++y)
@@ -2126,10 +2128,10 @@ private Q_SLOTS:
         const qreal dpr = img.devicePixelRatio();
         QCOMPARE(dpr, qEnvironmentVariable("QT_SCALE_FACTOR", QStringLiteral("1")).toDouble());
         const auto phys = [dpr](qreal logical) { return int(std::lround(logical * dpr)); };
-        const QColor bg(img.pixel(phys(h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + h->sectionSize(Fm::FolderModel::ColumnFileName) / 2 + 25), 1));
+        const QColor bg(img.pixel(phys(h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + (kArrowInset + h->sectionSize(Fm::FolderModel::ColumnFileName)) / 2 + 25), 1));
         QCOMPARE(hex(bg), hex(explorerContentTokens(dark).background));
-        const QRect area(phys(h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + h->sectionSize(Fm::FolderModel::ColumnFileName) / 2 - 12), 0, phys(25), phys(9));
-        const double cxPhys = dpr * (h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + h->sectionSize(Fm::FolderModel::ColumnFileName) / 2.0);
+        const QRect area(phys(h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + (kArrowInset + h->sectionSize(Fm::FolderModel::ColumnFileName)) / 2 - 12), 0, phys(25), phys(9));
+        const double cxPhys = dpr * (h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + (kArrowInset + h->sectionSize(Fm::FolderModel::ColumnFileName)) / 2.0);
         // expected art
         const auto raster = [&](const char* name) { return ExplorerIcons::icon(QLatin1String(name)).pixmap(QSize(16, 16), dpr, QIcon::Normal, QIcon::Off).toImage().convertToFormat(QImage::Format_ARGB32); };
         const auto alphaBox = [](const QImage& im, int minAlpha) {
@@ -2150,13 +2152,13 @@ private Q_SLOTS:
             QCOMPARE(artFringe.size(), ascending ? QSize(8, 5) : QSize(8, 4));
             QCOMPARE(artInk.size(), ascending ? QSize(8, 4) : QSize(8, 3));
         }
-        // placement (A08: apex on the header's first row): the visible ascending ink touches row 0 and is centred on the section; both
+        // placement (A08: apex on the header's first row): the visible ascending ink touches row 0 and is centred on the section (after its indent); both
         // arrows share that canvas offset, so the descending one keeps the artist's position relative to it
         // horizontal: the ink is centred on QRect(section).center().x() - 0.5 (the placement the header always had: the 10 px slot's centre
         // + 0.5, A08; i.e. 1 to 1.5 logical px left of the section midpoint, the divider takes the last px). The device grid offers two offsets around it (rounded down / up): the
         // arrow must equal the composite at one of them. NOT verified against the Windows reference (no new capture): recorded, not "fixed".
         const double inkCentre = ascInk.x() + ascInk.width() / 2.0;
-        const QRect section(h->sectionViewportPosition(Fm::FolderModel::ColumnFileName), 0, h->sectionSize(Fm::FolderModel::ColumnFileName), 1);
+        const QRect section(h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + kArrowInset, 0, h->sectionSize(Fm::FolderModel::ColumnFileName) - kArrowInset, 1);
         const double wantCentre = (section.center().x() - 0.5) * dpr;
         const int oxLow = int(std::floor(wantCentre - inkCentre)), oy = -ascInk.y();
         int worst = 0, wrong = 0, ox = oxLow;
@@ -2223,7 +2225,7 @@ private Q_SLOTS:
         h->setSortIndicator(Fm::FolderModel::ColumnFileName, ascending ? Qt::AscendingOrder : Qt::DescendingOrder);
         const QImage img = grabSettled(h->viewport()).toImage().convertToFormat(QImage::Format_RGB32);
         const qreal dpr = img.devicePixelRatio();
-        const int cx = int(std::lround(dpr * (h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + h->sectionSize(Fm::FolderModel::ColumnFileName) / 2)));
+        const int cx = int(std::lround(dpr * (h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + (kArrowInset + h->sectionSize(Fm::FolderModel::ColumnFileName)) / 2)));
         const QColor bg(img.pixel(cx + int(std::lround(25 * dpr)), 1));
         const int rad = int(std::lround(12 * dpr)), rows = int(std::lround(9 * dpr));
         QVector<QPoint> ink, strong;
@@ -2299,7 +2301,7 @@ private Q_SLOTS:
         QTRY_COMPARE(w.view->model()->rowCount(), 7);
         auto* h = w.tree->header();
         h->setSortIndicatorShown(true);
-        const int cx = h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + h->sectionSize(Fm::FolderModel::ColumnFileName) / 2;
+        const int cx = h->sectionViewportPosition(Fm::FolderModel::ColumnFileName) + (kArrowInset + h->sectionSize(Fm::FolderModel::ColumnFileName)) / 2;
         const auto arrow = [&](Qt::SortOrder order) {
             h->setSortIndicator(Fm::FolderModel::ColumnFileName, order);
             return grabSettled(h->viewport()).toImage().convertToFormat(QImage::Format_RGB32).copy(cx - 12, 0, 25, 9);

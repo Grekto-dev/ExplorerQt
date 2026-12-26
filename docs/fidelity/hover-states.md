@@ -70,7 +70,7 @@ Code changes (`pcmanfm/explorercontent.cpp|h`, minimal hook in `view.cpp`, `expl
 * **Hover animation/fade:** the plate is already in its final colour in the first frame (< 0.2–0.3 s after the pointer); `virsh screenshot` (~3 frames/s) does not resolve a short fade. The app paints without a fade. I did not record with the guest recorder (it would require the Windows-MCP strip).
 * **DPR 150%/200%:** the VM only has 100%; the tests compare the same colours in logical px and read the device pixel (DPR 1, 1.5 and 2, see below).
 * Tip in Tiles/Content (non-existent modes); tip delay: Windows shows it between 0.80 and 1.05 s, Qt uses 700 ms (**not changed**: the delay is decided by the viewport's `style()`, outside the content's local style).
-* **Hover over a column header** was already measured (`#d9ebf9`) and did not change.
+* **Hover over a column title**: this line used to say it was measured and "did not change". The painting existed, but no title ever lit up in a window: see "Column titles" at the end.
 * **Focus rectangle** on an unselected item after a click/Ctrl+click: Windows shows it, the app only after using the keyboard (previous decision A07, not changed).
 * **Small icons** flow top to bottom in libfm (Windows: left to right); the plate has libfm's column width, not Windows' 207 px.
 * **Neighbouring plates** in the icon modes touch (libfm's grid does not have Windows' 37 px gap). Since the 0.3.2 cycle the plate is also the item's hit area (see "The plate is the hit area" below): a click on the plate beside the icon selects the item.
@@ -188,3 +188,50 @@ Capture of the installed app (`light-pt-16-toolbar-estado-pos-opcoes.png`): afte
 2. `commandButtonHoverIsClearedAfterAModalDialogOpenedFromItsMenu`: the same, with a popup item opening a **modal** dialog under the pointer, the pointer leaving while the dialog is open (the blocked window does not receive Leave) and the dialog closing. It also clears in the 4 cases.
 (A first version of the test moved the pointer with `QTest::mouseMove(menu, …)`: it does not move `QCursor::pos()` in the popup, the button legitimately stayed "under the mouse"; discarded.)
 **Conclusion:** it does not reproduce without a real X server; the most likely cause is the XTest artefact of the capture (the injected pointer leaves through the edge without the popup's ungrab `LeaveNotify` that a physical mouse generates). **No fix made** (clearing the hover on the menu's `hide`/`WindowDeactivate` would be a patch without a proven cause). The two tests stay as a non-regression guard. If the user reproduces it with a physical mouse, the path is an event filter on the button's `QMenu` that resends `Leave` to the button on `hide` when the pointer is not over it.
+
+## Column titles (0.6.0 -> next)
+Request: *"on Windows, moving the mouse over the title of the columns [...] highlights the cell"*. Measured again on the Windows 11 VM (pt-BR, 100 %, light and dark);
+the numbers the tests read are in `tests/content/header-hover.json`.
+
+### What Windows does
+| | Light | Dark |
+|---|---|---|
+| At rest / divider | `#ffffff` / `#e5e5e5` | `#191919` / `#636363` |
+| Text (the same with the pointer over it and held down) | `#4c607a` | `#dedede` |
+| **Pointer over the title** | **`#d9ebf9`** | **`#434343`** (an older reading, `#333d4a`, was not reproduced) |
+| **Held down** | `#bcdcf4` | `#838383` |
+| Corners | all four soft (radius 2) | square |
+
+* Only Details has titles; folders, the Recycle Bin, This PC and the Open dialog look the same. Home and the other modes have none.
+* The plate is the whole cell, 25 px tall, over its own divider; the divider of the previous column stays. The first one begins at the edge of the list, 14-15 px to
+  the left of the rows. Nothing happens over the empty room beside the last column.
+* No fade in or out.
+* Where a divider can be dragged, the title that lights up is the one that gets resized (the one on the left), also during the drag.
+* With the pointer over it a title also shows a button on the right (15 px, a line and a small "v"). It opens a list with check boxes that filters the folder by
+  that column ("A - E", "Today", "Text Document"...).
+
+### What was wrong
+`QHeaderView` finds the title under the pointer in `event()`, from the hover events of the header itself. `Qt::WA_Hover` was set on its viewport, whose events never
+get there. The main window and the Open / Save dialog had the same line and the same fault; This PC, which paints its own titles, had no such state. The old test
+painted a title with an invented "mouse over" state, so it stayed green.
+
+### What the app does now
+`explorerTrackHeader()` (`explorercontent.cpp`) serves folders, search results, the Recycle Bin and the Open / Save dialog; This PC has the same rules in
+`explorercomputerpage.cpp`. Everything in the table and in the list above is followed, but for the button. Also:
+* a title that moves under a pointer that rests (horizontal scrolling, a column that changes its width) is looked up again;
+* right to left, Qt hands over each title one pixel to the right of the place it repaints, so repainting one title (also without the pointer) erased the divider
+  beside it: the titles are drawn in their place;
+* the arrow of the first title is centred as on Windows (it was 4-5 px to the left); in This PC the titles are 25 px tall, as measured (they were 31).
+
+Cost (counted in the tests): moving inside a title repaints nothing; going from one title to the next is one repaint of those two cells; the list is not repainted.
+There is no timer.
+
+### Differences and what was not measured
+* **The filter button is not drawn**: the app has no filter by column, and a button that does nothing would be worse than none.
+* The resize zone is Qt's, 4 px on each side of the divider; on Windows it goes from the divider to 9 px on its right.
+* A column that is dragged: Windows moves it with the pointer and the others make room at once; Qt shows a translucent copy and moves it on release.
+* In This PC a click on a title does not sort (it did not before either), so there is no held-down colour there.
+* Not measured on Windows: search results in Details, the Save dialog, a window without the focus, the menu of the titles, right to left, 150 % and 200 %.
+
+Tests: `tests/content/tst_headerhover.cpp` (CTest `explorer-header-hover-dpr-{1,1.5,2}`, `explorer-header-hover-trash`): the pointer of the platform and the pixels
+of the window, not of a grab, so that a missing repaint shows.

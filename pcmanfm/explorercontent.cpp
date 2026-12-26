@@ -20,6 +20,8 @@
 #include <libfm-qt6/core/fileinfo.h>
 #include <QAbstractItemView>
 #include <QCoreApplication>
+#include <QCursor>
+#include <QHoverEvent>
 #include <QDateTime>
 #include <QFileInfo>
 #include <QCache>
@@ -86,6 +88,8 @@ constexpr int kTextOriginLeft = 24; // B00: text ink starts at +25 (368-343); gl
 constexpr int kTextPad = 8;         // measured: 14/11/2026 starts 8 px after the divider
 constexpr int kHeaderHeight = 29;   // 25 px of header (136..160) + 4 px gap before the first row (165)
 constexpr int kHeaderDrawHeight = 25;
+constexpr int kFirstTitleInset = 24;
+constexpr char kHeaderMargin[] = "explorerHeaderMargin";   // px of the first title that lie left of the header widget
 constexpr int kHeaderLabelLift = 4;       // text rect shortened at the bottom: the centred label rises 2 px (bars-alignment.md)
 
 // ---- clean set: header sort arrows ------------------------------------------------------------------------------------
@@ -213,7 +217,7 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
         t.selectedBorderInactive = QColor(0x94, 0x94, 0x94);
         t.editorBorder = QColor(0x00, 0x00, 0x00);   // L3, measured (M-C): the rename editor's border is black on light
         t.headerDivider = QColor(0xe5, 0xe5, 0xe5);
-        t.headerHover = QColor(0xd9, 0xeb, 0xf9);
+        t.headerText = QColor(0x4c, 0x60, 0x7a); t.headerHover = QColor(0xd9, 0xeb, 0xf9); t.headerPressed = QColor(0xbc, 0xdc, 0xf4);   // p21: tests/content/header-hover.json
         t.headerArrow = QColor(0x7f, 0x7f, 0x7f);
         t.scrollTrack = QColor(0xf0, 0xf0, 0xf0);
         t.scrollThumb = QColor(0x85, 0x85, 0x85);
@@ -238,7 +242,7 @@ ExplorerContentTokens explorerContentTokens(bool dark) {
         t.selectedBorderInactive = QColor(0x2a, 0x2a, 0x2a);
         t.editorBorder = QColor(0xff, 0xff, 0xff);   // L3, measured (M-C): white on dark
         t.headerDivider = QColor(0x63, 0x63, 0x63);
-        t.headerHover = QColor(0x33, 0x3d, 0x4a);
+        t.headerText = QColor(0xde, 0xde, 0xde); t.headerHover = QColor(0x43, 0x43, 0x43); t.headerPressed = QColor(0x83, 0x83, 0x83);
         t.headerArrow = QColor(0xa0, 0xa0, 0xa0);
         t.scrollTrack = QColor(0x17, 0x17, 0x17); // measured in the overflowing nav pane; reused for content
         t.scrollThumb = QColor(0x9a, 0x9a, 0x9a);
@@ -821,6 +825,21 @@ void explorerPaintRubberBand(QPainter* painter, const QRect& rect) {
     painter->restore();
 }
 
+void explorerPaintHeaderPlate(QPainter* painter, const QRect& cell, bool pressed, bool dark) {
+    const ExplorerContentTokens t = explorerContentTokens(dark);
+    painter->save();
+    painter->fillRect(QRect(cell.right(), cell.top(), 1, cell.height()), t.background);   // the divider of the cell is under the plate, not beside it
+    const QColor fill = pressed ? t.headerPressed : t.headerHover;
+    if(dark) painter->fillRect(cell, fill);   // measured: soft corners in the light theme only
+    else {
+        painter->setRenderHint(QPainter::Antialiasing, true);
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(fill);
+        painter->drawRoundedRect(QRectF(cell), kHoverRadius, kHoverRadius);
+    }
+    painter->restore();
+}
+
 void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOption* option, QPainter* painter,
                                        const QWidget* widget) const {
     if(element == CE_RubberBand && option) {
@@ -837,17 +856,26 @@ void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOptio
             drawControl(CE_HeaderLabel, option, painter, widget);
             return;
         }
+        // Right to left, Qt hands over each title a pixel to the right of the place it repaints: repainting one title erased the divider of the one on its left
+        // and left its own on the plate. Drawn in its place, it needs nothing else.
+        const QRect box = header->isRightToLeft() ? option->rect.translated(-1, 0) : option->rect;
         if(element == CE_HeaderSection) {
-            QRect r = option->rect;
+            QRect r = box;
             r.setHeight(qMin(r.height(), kHeaderDrawHeight));
             painter->save();
-            painter->fillRect(option->rect, t.background);
-            if(option->state & (State_MouseOver | State_Sunken)) painter->fillRect(r, t.headerHover);
-            painter->fillRect(QRect(r.right(), r.top(), 1, r.height()), t.headerDivider);
+            painter->fillRect(box, t.background);
+            if(!header->isRightToLeft() || r.right() < header->viewport()->width() - 1)   // (there the first title ends at the edge of the list)
+                painter->fillRect(QRect(r.right(), r.top(), 1, r.height()), t.headerDivider);
+            const int margin = r.left() <= 0 ? header->property(kHeaderMargin).toInt() : 0;   // the first title begins at the edge of the list (HeaderTracker)
+            if(option->state & (State_MouseOver | State_Sunken))
+                explorerPaintHeaderPlate(painter, r.adjusted(-margin, 0, 0, 0), option->state & State_Sunken, ExplorerAnimation::darkMode());
             painter->restore();
             if(ho->sortIndicator != QStyleOptionHeader::None) {
                 QStyleOptionHeader arrow = *ho;
-                arrow.rect = QRect(r.center().x() - 5, r.top(), 10, 6);
+                // measured: the first title is centred on what follows its indent (24 px from the edge of the list)
+                const bool first = !header->isRightToLeft() && (ho->position == QStyleOptionHeader::Beginning || ho->position == QStyleOptionHeader::OnlyOneSection);
+                const int left = first ? r.left() + kFirstTitleInset - header->property(kHeaderMargin).toInt() : r.left();
+                arrow.rect = QRect((left + r.right()) / 2 - 5, r.top(), 10, 6);
                 drawingOwnHeaderArrow_ = true;
                 drawPrimitive(PE_IndicatorHeaderArrow, &arrow, painter, widget);
                 drawingOwnHeaderArrow_ = false;
@@ -856,10 +884,10 @@ void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOptio
         }
         // label
         const bool first = ho->position == QStyleOptionHeader::Beginning || ho->position == QStyleOptionHeader::OnlyOneSection;
-        QRect textRect = option->rect.adjusted(first ? kTextPad + 8 : kTextPad - 1, 0, -kTextPad, 0);
+        QRect textRect = box.adjusted(first ? kTextPad + 8 : kTextPad - 1, 0, -kTextPad, 0);
         textRect.setHeight(qMin(textRect.height(), kHeaderDrawHeight) - kHeaderLabelLift);   // lifts the label: VM ink centre 12.0 below the header top, was 14.0
         painter->save();
-        painter->setPen(t.secondaryText);
+        painter->setPen(t.headerText);
         painter->setFont(ho->fontMetrics.height() > 0 ? painter->font() : painter->font());
         painter->drawText(textRect, Qt::AlignLeft | Qt::AlignVCenter,
                           ho->fontMetrics.elidedText(ho->text, Qt::ElideRight, textRect.width()));
@@ -1837,6 +1865,166 @@ void explorerApplyDetailsOrder(QTreeView* tree) {
     // libfm keeps the widths per VISUAL column: a layout that ran before the move put them on the wrong columns (a fresh tab, where the
     // folder's rows may arrive before and after the move). layoutColumns() is libfm's private slot; this is its own idempotent relayout.
     if(moved) QMetaObject::invokeMethod(tree, "layoutColumns", Qt::QueuedConnection);
+}
+
+namespace {
+// The title under the pointer. QHeaderView finds it by itself, in event(), that is from the hover events of the HEADER. The ones of its viewport (the
+// widget the pointer is really on) never get there, so asking for them on the viewport alone, as was done here, lights nothing.
+// What Windows does and Qt does not (measured, tests/content/header-hover.json):
+// - where a divider can be dragged, the title that lights up is the one it resizes;
+// - while a title or a divider is held down the pointer lights nothing else;
+// - the first title begins at the edge of the list, to the left of the header widget (kListIndent): Margin is that piece of it.
+// And Qt looks only when the pointer moves: a title that moves under a pointer that rests (scrolling, a column that changes) is looked up again here.
+class HeaderTracker final : public QObject {
+public:
+    explicit HeaderTracker(QTreeView* tree) : QObject(tree->header()), tree_(tree), header_(tree->header()) {
+        setObjectName(QStringLiteral("explorerHeaderTracker"));
+        connect(tree->horizontalScrollBar(), &QScrollBar::valueChanged, this, [this] { look(); if(margin_) margin_->update(); });
+        connect(header_, &QHeaderView::sectionResized, this, &HeaderTracker::lookLater);
+        connect(header_, &QHeaderView::sectionMoved, this, &HeaderTracker::lookLater);
+        connect(header_, &QHeaderView::sectionPressed, this, [this](int section) {   // Qt repaints a title held down only when the columns cannot be moved
+            pressed_ = section;
+            repaint(section);
+        });
+        header_->installEventFilter(this);
+        header_->viewport()->installEventFilter(this);
+        tree->installEventFilter(this);
+        placeMargin();
+    }
+    ~HeaderTracker() override { delete margin_; }
+
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        const auto type = event->type();
+        if(watched == tree_) {
+            if(type == QEvent::Move || type == QEvent::Resize || type == QEvent::Show || type == QEvent::LayoutDirectionChange) placeMargin();
+        }
+        else if(watched == header_) {
+            if(type == QEvent::HoverEnter || type == QEvent::HoverMove) {
+                if(resending_) return false;
+                if(type == QEvent::HoverMove && (QGuiApplication::mouseButtons() & Qt::LeftButton)) return true;
+                const auto* hover = static_cast<QHoverEvent*>(event);
+                const int x = hover->position().toPoint().x(), title = titleAt(x);
+                lit(title);
+                if(title == header_->logicalIndexAt(x)) return false;
+                const QPointF inside(header_->sectionViewportPosition(title) + header_->sectionSize(title) / 2, hover->position().y());
+                QHoverEvent moved(type, inside, hover->globalPosition(), hover->oldPosF(), hover->modifiers());
+                resending_ = true;
+                QCoreApplication::sendEvent(header_, &moved);
+                resending_ = false;
+                return true;
+            }
+            if(type == QEvent::HoverLeave || type == QEvent::Leave) lit(-1);
+        }
+        else if(type == QEvent::MouseButtonRelease) { released(); lookLater(); }
+        return false;
+    }
+
+private:
+    class Margin final : public QWidget {
+    public:
+        explicit Margin(HeaderTracker* tracker, QWidget* list) : QWidget(list), tracker_(tracker) {
+            setObjectName(QStringLiteral("explorerHeaderMargin"));
+            setMouseTracking(true);
+        }
+    protected:
+        void paintEvent(QPaintEvent*) override {
+            const QHeaderView* header = tracker_->header_;
+            const int first = header->logicalIndexAt(0);
+            const bool pressed = first >= 0 && first == tracker_->pressed_;
+            if(first < 0 || (!pressed && first != tracker_->lit_)) return;
+            QPainter p(this);
+            explorerPaintHeaderPlate(&p, QRect(0, 0, width() + header->sectionSize(first), kHeaderDrawHeight), pressed, ExplorerAnimation::darkMode());
+        }
+        bool event(QEvent* event) override {   // it belongs to the title: so does what the pointer does here
+            QWidget* titles = tracker_->header_->viewport();
+            const auto there = [&](const QPoint& at) { const QPoint p = titles->mapFrom(parentWidget(), mapToParent(at)); return QPoint(qMax(p.x(), kInside), p.y()); };
+            switch(event->type()) {
+            case QEvent::Enter: case QEvent::Leave:
+                tracker_->hover(event->type() == QEvent::Enter ? QEvent::HoverEnter : QEvent::HoverLeave, QPoint(kInside, 1));
+                break;
+            case QEvent::MouseButtonPress: case QEvent::MouseMove: case QEvent::MouseButtonRelease: {
+                auto* mouse = static_cast<QMouseEvent*>(event);
+                QMouseEvent same(mouse->type(), QPointF(there(mouse->position().toPoint())), mouse->scenePosition(), mouse->globalPosition(), mouse->button(), mouse->buttons(),
+                                 mouse->modifiers(), mouse->pointingDevice());
+                QCoreApplication::sendEvent(titles, &same);
+                return true;
+            }
+            case QEvent::ContextMenu: {
+                auto* menu = static_cast<QContextMenuEvent*>(event);
+                QContextMenuEvent same(menu->reason(), there(menu->pos()), menu->globalPos(), menu->modifiers());
+                QCoreApplication::sendEvent(titles, &same);
+                return true;
+            }
+            default: break;
+            }
+            return QWidget::event(event);
+        }
+    private:
+        static constexpr int kInside = 6;   // (past the place where a divider is held)
+        HeaderTracker* tracker_;
+    };
+
+    int titleAt(int x) const {   // the title at x, or its neighbour when the divider between them would be the one that moves (QHeaderView's own rule)
+        const int section = header_->logicalIndexAt(x);
+        if(section < 0) return section;
+        const int grip = header_->style()->pixelMetric(QStyle::PM_HeaderGripMargin, nullptr, header_), from = x - header_->sectionViewportPosition(section);
+        const bool before = header_->isRightToLeft() ? from > header_->sectionSize(section) - grip : from < grip;
+        if(!before) return section;
+        for(int visual = header_->visualIndex(section) - 1; visual >= 0; --visual)
+            if(const int other = header_->logicalIndex(visual); !header_->isSectionHidden(other)) return other;
+        return section;
+    }
+    void lit(int section) {
+        if(section == lit_) return;
+        lit_ = section;
+        if(margin_) margin_->update();
+    }
+    void released() {
+        if(pressed_ < 0) return;
+        repaint(std::exchange(pressed_, -1));
+    }
+    void repaint(int section) {
+        if(section < 0) return;
+        header_->viewport()->update(header_->sectionViewportPosition(section), 0, header_->sectionSize(section), header_->height());
+        if(margin_) margin_->update();
+    }
+    void placeMargin() {
+        QWidget* list = tree_->parentWidget();
+        const int width = list && !tree_->isRightToLeft() ? tree_->x() : 0;
+        if(width > 0 && !margin_) { margin_ = new Margin(this, list); margin_->show(); }
+        if(margin_) margin_->setGeometry(0, tree_->y() + header_->y(), width, kHeaderDrawHeight);
+        header_->setProperty(kHeaderMargin, width);
+    }
+    void hover(QEvent::Type type, const QPoint& at) {
+        const QPointF p(at);
+        QHoverEvent event(type, p, QPointF(header_->viewport()->mapToGlobal(at)), p);
+        QCoreApplication::sendEvent(header_, &event);
+    }
+    void look() {
+        if(margin_ && margin_->underMouse()) hover(QEvent::HoverMove, QPoint(6, 1));
+        else if(header_->viewport()->underMouse()) hover(QEvent::HoverMove, header_->viewport()->mapFromGlobal(QCursor::pos()));
+    }
+    void lookLater() {   // (a layout resizes every column: once, when it is over)
+        if(queued_ || !(header_->viewport()->underMouse() || (margin_ && margin_->underMouse()))) return;
+        queued_ = true;
+        QTimer::singleShot(0, this, [this] { queued_ = false; look(); });
+    }
+
+    QTreeView* tree_;
+    QHeaderView* header_;
+    QPointer<Margin> margin_;
+    int lit_ = -1, pressed_ = -1;
+    bool queued_ = false, resending_ = false;
+};
+}
+
+void explorerTrackHeader(QTreeView* tree) {
+    if(!tree) return;
+    QHeaderView* header = tree->header();
+    header->setMouseTracking(true);
+    header->viewport()->setMouseTracking(true);
+    header->setAttribute(Qt::WA_Hover, true);
+    if(!header->findChild<QObject*>(QStringLiteral("explorerHeaderTracker"), Qt::FindDirectChildrenOnly)) new HeaderTracker(tree);
 }
 
 void explorerKeepDetailsOrder(QTreeView* tree) {

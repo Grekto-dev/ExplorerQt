@@ -1199,6 +1199,7 @@ private Q_SLOTS:
         const int dividerX = h->sectionViewportPosition(0) + h->sectionSize(0) - 1;
         const QPoint from = h->viewport()->mapTo(&parts, QPoint(dividerX, 10));
         mouseDrag(&parts, from, -230);   // Name stops at the minimum section size (40)
+        QTest::mouseMove(parts.windowHandle(), QPoint(parts.width() / 2, parts.height() / 2));   // (the title under the pointer has another colour)
         QTest::qWait(100);
         const int end = h->length() - h->offset();
         QVERIFY2(end + 20 < h->viewport()->width(), qPrintable(u"the drag left no band (sections end at %1 of %2): the slot proves nothing"_s.arg(end).arg(h->viewport()->width())));
