@@ -343,6 +343,8 @@ private:
     void setHoverColumn(int i);                      // repaints the title that goes out and the one that lights up
     void followColumnUnderPointer();                 // the titles moved under a pointer that rests
     int hoverColumn_ = -1;
+    void pressColumn(int i);                         // a title held down: the order changes when it is let go on it
+    int pressedColumn_ = -1;
     void fitColumn(int i);
     int colW_[4] = {145, 200, 128, 128};          // measured Windows widths: Name [14,159) Type [159,359) Total [359,487) Livre [487,615)
     int colDrag_ = -1, dragStartX_ = 0, dragStartW_ = 0;

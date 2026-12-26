@@ -603,6 +603,12 @@ void ExplorerComputerPage::setHoverColumn(int i) {
     for(const int cell : {std::exchange(hoverColumn_, i), i}) if(cell >= 0) viewport()->update(columnCell(cell));
 }
 
+void ExplorerComputerPage::pressColumn(int i) {
+    pressedColumn_ = i;
+    setHoverColumn(i);
+    viewport()->update(columnCell(i));
+}
+
 void ExplorerComputerPage::followColumnUnderPointer() {
     setHoverColumn(mode_ == Mode::Details && viewport()->underMouse() ? columnAt(viewport()->mapFromGlobal(QCursor::pos())) : -1);
 }
@@ -1119,6 +1125,11 @@ void ExplorerComputerPage::mousePressEvent(QMouseEvent* event) {
         event->accept();
         return;
     }
+    if(event->button() == Qt::LeftButton && columnAt(pos) >= 0) {   // a title of Details
+        pressColumn(columnAt(pos));
+        event->accept();
+        return;
+    }
     QString id;
     int group = -1;
     const HitKind kind = hit(pos, &id, &group);
@@ -1169,6 +1180,16 @@ void ExplorerComputerPage::mousePressEvent(QMouseEvent* event) {
 
 void ExplorerComputerPage::mouseReleaseEvent(QMouseEvent* event) {
     if(colDrag_ >= 0) { colDrag_ = -1; event->accept(); return; }
+    if(pressedColumn_ >= 0 && event->button() == Qt::LeftButton) {
+        const int i = std::exchange(pressedColumn_, -1);
+        const QPoint pos = event->position().toPoint();
+        setHoverColumn(columnAt(pos));
+        viewport()->update(columnCell(i));
+        // the same title again turns the order around; another one starts ascending, as the titles of a folder do
+        if(columnAt(pos) == i) setSort(Sort(i), sort_ == Sort(i) && order_ == Qt::AscendingOrder ? Qt::DescendingOrder : Qt::AscendingOrder);
+        event->accept();
+        return;
+    }
     if(event->button() == Qt::LeftButton) {
         if(band_.active) { moveBand(event->position().toPoint()); endBand(); event->accept(); return; }
         band_.armed = false;
@@ -1181,6 +1202,7 @@ void ExplorerComputerPage::mouseReleaseEvent(QMouseEvent* event) {
 void ExplorerComputerPage::mouseDoubleClickEvent(QMouseEvent* event) {
     if(event->button() != Qt::LeftButton) { QAbstractScrollArea::mouseDoubleClickEvent(event); return; }
     if(const int d = dividerAt(event->position().toPoint()); d >= 0) { colDrag_ = -1; fitColumn(d); event->accept(); return; }
+    if(const int i = columnAt(event->position().toPoint()); i >= 0) { pressColumn(i); event->accept(); return; }   // the second click of two
     QString id;
     int group = -1;
     const HitKind kind = hit(event->position().toPoint(), &id, &group);
@@ -1205,6 +1227,8 @@ void ExplorerComputerPage::mouseMoveEvent(QMouseEvent* event) {
         if(event->buttons() & Qt::LeftButton) moveBand(event->position().toPoint());
         else endBand();   // the release was lost (grab taken by another window)
     }
+    if(pressedColumn_ >= 0 && (event->buttons() & Qt::LeftButton)) { event->accept(); return; }   // while a title is held the pointer lights nothing else
+    pressedColumn_ = -1;   // (the release was lost)
     setHoverColumn(band_.active ? -1 : columnAt(event->position().toPoint()));
     viewport()->setCursor(!band_.active && dividerAt(event->position().toPoint()) >= 0 ? Qt::SplitHCursor : Qt::ArrowCursor);
     QString id;
@@ -1482,7 +1506,7 @@ void ExplorerComputerPage::paintColumnHeader(QPainter& p, const QRect& r, const 
     const struct { int left; int right; const char* title; } cols[] = {
         {kLeftMargin, colRight(0), QT_TR_NOOP("Nome")}, {colRight(0), colRight(1), QT_TR_NOOP("Tipo")}, {colRight(1), colRight(2), QT_TR_NOOP("Tamanho Total")}, {colRight(2), colRight(3), QT_TR_NOOP("Espaço livre")}};
     for(const auto& c : cols) p.fillRect(QRect(c.right - hs, r.y(), 1, kColumnTitleHeight), t.divider);
-    if(hoverColumn_ >= 0) explorerPaintHeaderPlate(&p, columnCell(hoverColumn_), false, dark());
+    if(hoverColumn_ >= 0) explorerPaintHeaderPlate(&p, columnCell(hoverColumn_), hoverColumn_ == pressedColumn_, dark());
     for(const auto& c : cols)   // as high as the titles of a folder (tst_headerhover compares them)
         p.drawText(QRect(c.left - hs + (c.left == kLeftMargin ? 16 : 7), r.y(), kColumnMax, kColumnTitleHeight), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextSingleLine, tr(c.title));
     // sort arrow of the active column, centred at the top edge like the Win32 header (UNMEASURED beyond the Name column)

@@ -8,6 +8,7 @@
 #include "tabpage.h"
 #include "view.h"
 #include "explorercolumnfilter.h"
+#include "explorercomputerpage.h"
 #include "explorercontent.h"
 #include "explorerfdparts.h"
 #include "explorerfolderviews.h"
@@ -32,6 +33,21 @@
 
 using namespace PCManFM;
 using namespace Qt::StringLiterals;
+
+namespace {
+// This PC with made-up drives: the volumes of the machine are never read.
+class FakeComputer : public ExplorerComputerSource {
+public:
+    using ExplorerComputerSource::ExplorerComputerSource;
+    QList<ExplorerDriveEntry> list;
+    QStringList ejected_;
+    QList<ExplorerDriveEntry> entries() const override { return list; }
+    void refresh() override { Q_EMIT changed(); }
+    void open(const QString&, std::function<void(const QString&, const QString&)> done) override { done(QString(), QString()); }
+    void eject(const QString& id) override { ejected_ << id; }
+    void setActive(bool) override {}
+};
+}
 
 class ColumnFilterTest : public QObject {
     Q_OBJECT
@@ -150,6 +166,19 @@ class ColumnFilterTest : public QObject {
 private Q_SLOTS:
     void initTestCase() {
         QVERIFY(QDir::home().mkpath(u"cf"_s));
+        explorerSetComputerSourceFactory([](QObject* parent) {
+            auto* c = new FakeComputer(parent);
+            const auto drive = [c](const char* id, const QString& name, qint64 total, qint64 free) {
+                ExplorerDriveEntry e;
+                e.id = QString::fromLatin1(id); e.name = name; e.kind = ExplorerDriveEntry::Fixed; e.mounted = true;
+                e.uri = u"file:///tmp/fx/"_s + e.id; e.total = total << 30; e.free = free << 30; e.fsType = u"NTFS"_s;
+                c->list << e;
+            };
+            drive("a", u"alfa"_s, 300, 30);
+            drive("m", u"mike"_s, 100, 90);
+            drive("t", u"tango"_s, 200, 10);
+            return static_cast<ExplorerComputerSource*>(c);
+        });
     }
     void init() {
         ExplorerFolderViews::instance()->clear();
@@ -541,6 +570,50 @@ private Q_SLOTS:
         QCOMPARE(labels(popup), QStringList({u"Há muito tempo"_s, u"Hoje"_s}));   // oldest first, as measured
         QVERIFY(check(popup, u"Hoje"_s));
         QCOMPARE(shown(tree), QStringList({u"a.txt"_s}));
+    }
+
+    void thisPcSortsByItsTitles() {
+        WinPtr w(new MainWindow(Fm::FilePath::fromUri("computer:///")));
+        w->resize(1100, 600);
+        w->show();
+        (void)QTest::qWaitForWindowExposed(w.get());
+        w->activateWindow();
+        ExplorerComputerPage* page = nullptr;
+        QTRY_VERIFY((page = w->findChild<ExplorerComputerPage*>()) && page->itemCount() == 3);
+        QVERIFY(page->setModeId("details"));
+        QTest::qWait(200);
+        QWidget* vp = page->viewport();
+        const auto widths = page->columnWidths();
+        const auto title = [&](int i) {
+            int x = 14;
+            for(int k = 0; k < i; ++k) x += widths.value(k);
+            return QPoint(x + 30, 12);
+        };
+        const auto ids = [&] { return page->visibleIds().join(u' '); };
+        QCOMPARE(ids(), u"a m t"_s);
+        press(vp, title(2));
+        QCOMPARE(page->sortKey(), ExplorerComputerPage::Sort::Name);   // not before it is let go
+        release(vp, title(2));
+        QTest::qWait(30);
+        QCOMPARE(page->sortKey(), ExplorerComputerPage::Sort::TotalSize);
+        QCOMPARE(page->sortOrder(), Qt::AscendingOrder);
+        QCOMPARE(ids(), u"m t a"_s);
+        QTest::qWait(QApplication::doubleClickInterval() + 50);
+        click(vp, title(2));
+        QCOMPARE(page->sortOrder(), Qt::DescendingOrder);
+        QCOMPARE(ids(), u"a t m"_s);
+        click(vp, title(3));
+        QCOMPARE(page->sortKey(), ExplorerComputerPage::Sort::FreeSpace);
+        QCOMPARE(ids(), u"t a m"_s);
+        click(vp, title(0));
+        QCOMPARE(page->sortKey(), ExplorerComputerPage::Sort::Name);
+        QCOMPARE(page->sortOrder(), Qt::AscendingOrder);
+        click(vp, title(1));
+        QCOMPARE(page->sortKey(), ExplorerComputerPage::Sort::Type);
+        // let go somewhere else: nothing changes
+        press(vp, title(0));
+        release(vp, QPoint(title(0).x(), 200));
+        QCOMPARE(page->sortKey(), ExplorerComputerPage::Sort::Type);
     }
 
     // Release measurement: COLUMNFILTER_BENCH=10000,50000

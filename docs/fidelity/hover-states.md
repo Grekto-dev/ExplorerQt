@@ -230,7 +230,8 @@ There is no timer.
 ### Differences and what was not measured
 * The resize zone is Qt's, 4 px on each side of the divider; on Windows it goes from the divider to 9 px on its right.
 * A column that is dragged: Windows moves it with the pointer and the others make room at once; Qt shows a translucent copy and moves it on release.
-* In This PC a click on a title does not sort (it did not before either), so there is no held-down colour there.
+* In This PC a click on a title sorts by it, within each group; a second click turns the order around. The first order of a newly clicked column is ascending,
+  like the titles of a folder (Windows: not measured there).
 * Not measured on Windows: search results in Details, the Save dialog, a window without the focus, the menu of the titles, right to left, 150 % and 200 %.
 
 Tests: `tests/content/tst_headerhover.cpp` (CTest `explorer-header-hover-dpr-{1,1.5,2}`, `explorer-header-hover-trash`): the pointer of the platform and the pixels
