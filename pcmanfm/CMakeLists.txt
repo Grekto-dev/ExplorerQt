@@ -129,6 +129,9 @@ set(pcmanfm_CORE_SRCS
     explorerfolderviews.cpp
     explorerhoverselect.cpp
     explorerhoverselect.h
+    explorerscroll.cpp
+    explorerscroll.h
+    explorerscrollchoice.h
     explorerzoom.cpp
     explorerzoom.h
     explorerhomefilter.cpp

@@ -18,6 +18,7 @@
 #include "explorerproperties.h"
 #include "explorerrenameprompts.h"
 #include "explorersafetext.h"
+#include "explorerscroll.h"
 #include "explorerstyle_nav.h"
 #include "explorertokens.h"
 #include "explorerzoom.h"
@@ -530,6 +531,7 @@ void ExplorerFdView::dress() {
     PCManFM::explorerPaintPicturesOnly(child);
     child->viewport()->installEventFilter(this);
     child->installEventFilter(this);
+    PCManFM::ExplorerScroll::Area::watch(child, {{}, [this] { d->hoverSelect->park(); }});   // before this filter and libfm's
     PCManFM::ExplorerZoom::WheelArea::watch(child, [this](int steps) {
         d->hoverSelect->park();
         if(steps != 0) Q_EMIT zoomWheel(steps);

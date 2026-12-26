@@ -22,6 +22,7 @@
 #define PCMANFM_SETTINGS_H
 
 #include <QByteArray>
+#include "explorerscrollchoice.h"
 #include "explorertheme.h"
 #include <QMap>
 #include <QObject>
@@ -35,6 +36,8 @@
 #include <libfm-qt6/core/thumbnailjob.h>
 #include <libfm-qt6/core/archiver.h>
 #include <libfm-qt6/core/legacy/fm-config.h>
+
+class QSettings;
 
 namespace PCManFM {
 
@@ -791,6 +794,16 @@ public:
         scrollPerPixel_ = perPixel;
     }
 
+    // What a turn of the mouse wheel does: as on Windows, or the user's own numbers. [FolderView] WheelScroll / WheelLines / WheelPage / WheelSmooth /
+    // WheelSpeed, in the file only while they are not the factory ones. The option it replaces, ScrollPerPixel (0.6.0 and older), is still written, and a
+    // profile where it was turned off by hand and that has none of the new keys keeps what it chose: its own numbers, 3 lines, not smooth.
+    const ExplorerScroll::Choice& wheelScroll() const {
+        return wheelScroll_;
+    }
+    void setWheelScroll(const ExplorerScroll::Choice& choice);
+    // the same for a process that only reads the file (Open / Save): `settings` is at the root of the file
+    static ExplorerScroll::Choice readWheelScroll(const QSettings& settings);
+
     bool onlyUserTemplates() const {
         return onlyUserTemplates_;
     }
@@ -1138,6 +1151,7 @@ private:
     bool shadowHidden_;
     bool noItemTooltip_;
     bool scrollPerPixel_;
+    ExplorerScroll::Choice wheelScroll_;
 
     QSet<QString> hiddenPlaces_;
 

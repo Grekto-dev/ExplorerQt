@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Grekto
 #include "explorerzoom.h"
 #include "explorercontent.h"
+#include "explorerscroll.h"
 
 #include <QAbstractItemView>
 #include <QApplication>
@@ -203,6 +204,7 @@ bool WheelArea::eventFilter(QObject* watched, QEvent* event) {
         return false;
     }
     turned->accept();   // the list does not scroll
+    if(auto* scrolling = ExplorerScroll::Area::of(list_)) scrolling->settle();   // the place is counted from where the wheel led
     const int steps = wheel_.feed(*turned);
     if(!wheel_.partial()) release_.reset();
     else if(!release_) {
