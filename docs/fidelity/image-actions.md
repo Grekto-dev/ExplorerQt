@@ -1,10 +1,22 @@
 # Set as background and Rotate left / right (wave 37)
 
-The buttons “Definir como fundo de tela” (Set as background) and “Girar para a esquerda” (Rotate left) of the contextual bar (image selected) and “Girar para a direita” (Rotate right) (“···” menu)
+The buttons “Definir como fundo de tela” (Set as background), “Girar para a esquerda” (Rotate left) and “Girar para a direita” (Rotate right) of the contextual bar (image selected)
 were dimmed (“not available in this version”). They are now real actions. The bar's position, order and matrix **did not change**
 (`tests/commandbar/commandbar-by-folder.json`): the model still decides what appears; the app only decides **whether it is enabled**
 (`MainWindow::syncExplorerImageActions`, `pcmanfm/explorerimageactions.cpp`) and wires the actions to the same implementation point.
-The app has no “Rotate”/“Set as desktop background” in the context menus (right click): nothing to wire there.
+The same commands are in the context menu of an image.
+
+Since p21 “Rotate right” is a button of the bar, after “Rotate left”, as measured in a wide window (`commandbar-by-folder.md`); it goes to the “···” only when it does not fit.
+A GIF or a WebP shows only “Set as background”; an SVG or an ICO shows neither (their Set as background, where supported, stays in the context menu).
+
+## Icons (p21)
+
+One drawing of our own per command, the same on the bar, in “···” and in the context menus, in both icon themes: `icons/clean/svg/` `set-as-wallpaper`, `rotate-left`, `rotate-right`, `extract-all`,
+`mount-image`, `recycle-empty`, `recycle-restore-all`, `recycle-restore-selected`, `eject`. The bar used to show an image file, a refresh arrow, an archive and a delete glyph instead.
+
+* Drawn by hand from captures at 100, 200 and 300 % in both schemes (files and hashes in `icons/clean/provenance.json`; no capture is in the repository). Rotate right is the typed mirror of Rotate left.
+* On the bar the drawing is 16 px in the 20 px box (`kCommandContextGlyphScale` 0.8): one unit of the drawing is one logical pixel, so 1 px lines stay sharp at 100 %.
+* The stroke is 1.01, not 1: at exactly 1 px QtSvg takes its thin-line painter, which bends diagonals and curves at 16 px (mean difference of Rotate right against the capture, dark, 100 %: 7.2 with 1, 1.9 with 1.01, on a scale of 255).
 
 ## Rotate (`pcmanfm/explorerimagerotate.*`)
 
@@ -77,5 +89,6 @@ show); the app sets ONE image and leaves the button dimmed with “(selecione um
   file swapped during the operation, mode/owner/xattr/mtime.
 * `imageactions-wallpaper`: **fake** programs (a script that records the argv) per environment, hostile names (quotes, space, `#`, `%`, line break, `--`, `-`, unicode, `;`, `$()`, backtick),
   refusals, failure, time limit, UI alive during the slow step, and the **real** `gsettings` with `GSETTINGS_BACKEND=keyfile` in a private HOME (never the user's dconf).
-* `imageactions-window`: the real window — buttons enabled/dimmed and hints, the click, the error box, thumbnail, “Rotate right” in “···”, single execution, live UI.
+* `imageactions-window`: the real window — buttons enabled/dimmed and hints, the click, the error box, thumbnail, single execution, live UI; a real click on Rotate left, Rotate right and Set as background at 1440, 1100 and 760 px, on the bar or in the opened “···”.
+* `command-icons`, `-dpr-1.5`, `-dpr-2`: the pixels on the bar, in “···” and in the context menu against the SVG file, both icon themes, light and dark.
 * `commandbar-*`: still read the measured matrix; the image row now expects the buttons enabled.

@@ -487,6 +487,11 @@ private Q_SLOTS:
         QStringList problems;
         for(const QStringList& s : {QStringList(), QStringList{u"foto.png"_s}, QStringList{u"arq.zip"_s}}) {
             if(!s.isEmpty()) select(*w, s);
+            if(language != u"ar"_s) for(auto* b : visibleButtons(*w)) {   // no translated label holds more room than it needs ("···" has a fixed width)
+                const auto* tool = qobject_cast<QToolButton*>(b);
+                if(!tool || tool->toolButtonStyle() == Qt::ToolButtonIconOnly || b->objectName() == u"explorerMore"_s) continue;
+                if(b->width() > b->sizeHint().width()) problems << b->text() + u" is %1 px wide and needs %2"_s.arg(b->width()).arg(b->sizeHint().width());
+            }
             if(s.value(0) == u"foto.png"_s) QVERIFY2(btn(*w, "explorerRotateRight")->text() != u"Girar para a direita"_s, "the catalogue is not in use");
             const QString p = sweep(*w);
             if(!p.isEmpty()) problems << s.value(0) + u": "_s + p;
