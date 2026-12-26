@@ -2,7 +2,8 @@
 
 A set of SVGs of our own, drawn by hand in the style of Windows 11 File Explorer, **clean room** (screenshots only as a reference, no automatic
 tracing, no Windows file; rules in `docs/fidelity/icon-cleanroom-process.md`). `audio`, `video`, `image` and `file-ps1` are the exception: neutral drawings of our own, made with no
-reference at all (same document, last section). Work of the project, GPL-2.0-or-later like the rest.
+reference at all. `recycle-bin-empty`, `recycle-bin-full`, `trash`, `user-home`, `drive-network` and `file-lnk-overlay` were drawn from written
+descriptions that carried sizes and colours measured on screen captures, without seeing any picture (same document, last sections). Work of the project, GPL-2.0-or-later like the rest.
 **Legal risk and the owner's decision: `docs/fidelity/icons-clean.md` (end) and `docs/fidelity/icon-themes.md`.**
 
 - `svg/` artwork (`name[@16|@32|@48][.dark].svg`), `mapping.json` (names, aliases, `file`, `colored`, `sizes`), `palette.json`, `provenance.json`.

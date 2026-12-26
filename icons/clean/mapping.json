@@ -517,15 +517,29 @@
    "family": "F1",
    "category": "place",
    "context": "places",
-   "aliases": [
-    "user-home"
-   ],
+   "aliases": [],
    "file": "home.svg",
    "colored": true,
    "sizes": [
     16
    ],
    "fluent_fallback": false
+  },
+  {
+   "name": "user-home",
+   "family": "F1",
+   "category": "folder",
+   "context": "places",
+   "aliases": [],
+   "file": "user-home.svg",
+   "colored": true,
+   "sizes": [
+    16,
+    24,
+    32,
+    48
+   ],
+   "fluent_fallback": true
   },
   {
    "name": "desktop",
@@ -708,7 +722,8 @@
    "file": "trash.svg",
    "colored": true,
    "sizes": [
-    16
+    16,
+    32
    ],
    "fluent_fallback": false
   },
@@ -1225,8 +1240,14 @@
    "file": "file-lnk-overlay.svg",
    "colored": true,
    "sizes": [
+    8,
+    12,
     16,
-    32
+    24,
+    32,
+    36,
+    48,
+    53
    ],
    "fluent_fallback": false
   },
@@ -1249,7 +1270,8 @@
    "file": "drive-network.svg",
    "colored": true,
    "sizes": [
-    16
+    16,
+    32
    ],
    "fluent_fallback": false
   },
@@ -1275,7 +1297,8 @@
    "file": "recycle-bin-empty.svg",
    "colored": true,
    "sizes": [
-    16
+    16,
+    32
    ],
    "fluent_fallback": false
   },
@@ -1290,7 +1313,8 @@
    "file": "recycle-bin-full.svg",
    "colored": true,
    "sizes": [
-    16
+    16,
+    32
    ],
    "fluent_fallback": false
   },

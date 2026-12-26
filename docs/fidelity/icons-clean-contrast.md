@@ -15,6 +15,9 @@ The product minimum is **3:1**, not a measurement of Windows Explorer. The measu
 - **Revised on 2026-11-23 (yellow folders):** the rules that recolored the folder tab/front in both schemes (brown `#714A13…`, front `#FFF0A1`) were removed: they were the cause of “the folders got the wrong colors”. Only the **bottom lip** (≈ 2 % of the height) is still darkened (light: `#986514`; scalable dark: `#B8801C`, because of the always-light Options panel; hidden: opacity 0.75). Per-region numbers and before/after in `icons-clean-d1.md` (not published). The `folder` rows of the tables below describe the state of `6685be6`.
 - In documents, the existing outline gained a dark blue-gray ink and thickness in the scalable output; the light sheet remains distinguishable in dark and the outline in light. The strokes of the 16/32 px text variants also darken. The 27 px scalable illustration proves the outline; the fold is visible in the crops, but distinguishing the 23 lines of the 256 px drawing at that size is not required. Icons of hidden items remain attenuated, but are generated with opacity 0.75 where 0.50 made the shape illegible; they are not disabled actions.
 
+The recolouring of the recycle bin greys was dropped on 2026-12-26 together with the drawing it was written for: the bins drawn from written
+descriptions keep their greys in the light theme (their blue arrows carry the 3:1).
+
 ## Before/after measurements
 
 Ratio reached by the component/stroke in the Qt raster (not a single-pixel peak), rounded to three decimals. The preserved RED also measures 2.673:1 for the `pin-nav` ink on white; the rasterized value below is the threshold-search approximation.
