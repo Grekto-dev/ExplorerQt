@@ -288,6 +288,7 @@ void ExplorerComputerPage::openColumnFilter(int column) {
     filterPopup_ = popup;
     popup->setFont(textFont());
     popup->setRows(rows);
+    popup->passClicksTo({viewport()});
     connect(popup, &ExplorerColumnFilterPopup::changed, this, [this, column](const QSet<QString>& keys) { setColumnFilter(column, keys); });
     connect(popup, &ExplorerColumnFilterPopup::closed, this, [this, popup, column, checked](bool cancelled) {
         if(popup != filterPopup_) return;

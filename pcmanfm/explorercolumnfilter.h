@@ -61,6 +61,9 @@ public:
     // `corner` is the global point of the arrow's line under the header: the list starts there (to its left in a right-to-left layout). `anchor`
     // is the arrow itself (global): a press on it closes the list and is not passed on, so it does not open again.
     void popupAt(const QPoint& corner, int headerHeight, const QRect& anchor);
+    // Measured: a click outside closes the list AND does its work where it landed. Done for these widgets only (the files and the titles), so a
+    // click that was meant to close the list never presses a command.
+    void passClicksTo(const QList<QWidget*>& widgets) { through_.clear(); for(QWidget* w : widgets) through_.append(w); }
     QRect listRect() const;           // the list itself: the widget is larger by the shadow right of it and under it (with a compositor)
     QRect rowRect(int row) const;     // widget coordinates; empty when scrolled out of the list
     QRect checkRect(int row) const;
@@ -85,6 +88,7 @@ private:
     void ensureVisible(int row);
     QVector<Row> rows_;
     QScrollBar* bar_ = nullptr;
+    QList<QPointer<QWidget>> through_;
     QRect anchor_;
     int current_ = -1, pressed_ = -1, wheelRest_ = 0, shadow_ = 0;
     bool cancelled_ = false;

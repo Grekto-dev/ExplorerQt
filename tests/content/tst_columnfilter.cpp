@@ -522,6 +522,15 @@ private Q_SLOTS:
         QTest::keyClick(popup, Qt::Key_Return);
         QTRY_VERIFY(!popupOf(tree));
         QCOMPARE(shown(tree), QStringList({u"kilo.txt"_s, u"lima.pdf"_s}));
+        // measured: a click outside also does its work: on a row it selects it
+        popup = openList(tree, kName);
+        QVERIFY(popup);
+        const QRect row = tree->visualRect(tree->model()->index(1, 0));
+        press(popup, popup->mapFromGlobal(tree->viewport()->mapToGlobal(row.center())));
+        QTRY_VERIFY(!popupOf(tree));
+        QTRY_COMPARE(tree->selectionModel()->selectedRows().size(), 1);
+        QCOMPARE(tree->selectionModel()->selectedRows().first().row(), 1);
+        tree->clearSelection();
         // a press on the arrow that opened the list closes it and opens nothing
         popup = openList(tree, kDate);
         QVERIFY(popup);

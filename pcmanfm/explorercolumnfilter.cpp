@@ -17,6 +17,7 @@
 #include <QPainter>
 #include <QScreen>
 #include <QScrollBar>
+#include <QTimer>
 #include <QTreeView>
 #include <QWheelEvent>
 
@@ -325,9 +326,23 @@ void ExplorerColumnFilterPopup::mouseMoveEvent(QMouseEvent* e) {
 void ExplorerColumnFilterPopup::mousePressEvent(QMouseEvent* e) {
     const QPoint pos = e->position().toPoint();
     if(!listRect().contains(pos)) {
-        // a press on the arrow that opened the list closes it, and only that
-        setAttribute(Qt::WA_NoMouseReplay, anchor_.contains(e->globalPosition().toPoint()));
+        const QPoint global = e->globalPosition().toPoint();
+        const bool onArrow = anchor_.contains(global);   // the arrow that opened the list closes it, and only that
+        setAttribute(Qt::WA_NoMouseReplay, true);        // (where Qt would repeat the press itself, the click below is the only one)
         hide();
+        if(onArrow || e->button() != Qt::LeftButton) return;
+        for(const QPointer<QWidget>& target : std::as_const(through_)) {
+            if(!target || !target->isVisible() || !target->rect().contains(target->mapFromGlobal(global))) continue;
+            const Qt::KeyboardModifiers keys = e->modifiers();
+            QTimer::singleShot(0, target.data(), [target = target.data(), global, keys] {
+                const QPointF local = target->mapFromGlobal(global);
+                QMouseEvent press(QEvent::MouseButtonPress, local, global, Qt::LeftButton, Qt::LeftButton, keys);
+                QApplication::sendEvent(target, &press);
+                QMouseEvent release(QEvent::MouseButtonRelease, local, global, Qt::LeftButton, Qt::NoButton, keys);
+                QApplication::sendEvent(target, &release);
+            });
+            return;
+        }
         return;
     }
     pressed_ = e->button() == Qt::LeftButton ? rowAt(pos) : -1;
@@ -525,6 +540,7 @@ void ExplorerColumnFilterHeader::open(int section) {
     popup->setLayoutDirection(header_->layoutDirection());
     popup->setFont(header_->font());
     popup->setRows(rows);
+    popup->passClicksTo({tree_->viewport(), header_->viewport()});
     connect(popup, &ExplorerColumnFilterPopup::changed, this, [this, section](const QSet<QString>& keys) {
         if(ExplorerFolderProxy* m = proxy()) m->setColumnFilter(section, keys);
     });
