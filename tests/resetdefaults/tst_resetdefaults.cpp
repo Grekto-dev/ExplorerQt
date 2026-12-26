@@ -47,6 +47,7 @@
 
 #include <iostream>
 #include <memory>
+#include <sys/inotify.h>
 #include <unistd.h>
 
 using namespace PCManFM;
@@ -312,7 +313,8 @@ class ResetDefaultsTest : public QObject {
     // settings.conf against that of a new profile, all but what stays
     QStringList notDefault(const QByteArray& text) const {
         QMap<QString, QByteArray> now = keysOf(text), then = keysOf(fresh_);
-        for(auto* map : {&now, &then}) for(const QString& key : map->keys()) if(Settings::staysOnReset(key)) map->remove(key);
+        static const QSet<QString> stays = documented("reset-stays");
+        for(auto* map : {&now, &then}) for(const QString& key : map->keys()) if(stays.contains(key)) map->remove(key);
         then[u"Desktop/Font"_s] = '"' + QApplication::font().toString().toUtf8() + '"';   // the font of the program at that moment, whatever it is
         return differences(now, then);
     }
@@ -338,7 +340,11 @@ private Q_SLOTS:
         QVERIFY(back.size() > 100 && stays.size() >= 8);
         QVERIFY2(!back.intersects(stays), "a key is in both lists");
         QStringList unknown;
+#ifdef EXPLORER_TEST_HOOKS
+        const QStringList written = keysOf(changedText(fresh_)).keys() + app()->settings().keysForTests();
+#else
         const QStringList written = keysOf(changedText(fresh_)).keys();
+#endif
         for(const QString& key : written) if(!inList(back, key) && !inList(stays, key)) unknown << key;
         QVERIFY2(unknown.isEmpty(), qPrintable(u"not in docs/fidelity/reset-defaults.md (does a reset change it?): "_s + unknown.join(u' ')));
         for(const QString& key : stays) QVERIFY2(Settings::staysOnReset(key), qPrintable(key));
@@ -351,7 +357,11 @@ private Q_SLOTS:
         const auto now = keysOf(read(Settings::profileDir(u"copy"_s) + u"/settings.conf"_s)), then = keysOf(fresh_);
         QDir(Settings::profileDir(u"copy"_s)).removeRecursively();
         QStringList same;
-        for(auto it = then.cbegin(); it != then.cend(); ++it) if(now.value(it.key()) == it.value()) same << it.key();
+        QStringList all = then.keys();
+#ifdef EXPLORER_TEST_HOOKS
+        all = app()->settings().keysForTests();
+#endif
+        for(const QString& key : std::as_const(all)) if(now.contains(key) == then.contains(key) && now.value(key) == then.value(key)) same << key;
         same.sort();
         // the version of the format, and the options this program does not have
         QCOMPARE(same, QStringList({u"FolderView/ExplorerDefaultsVersion"_s, u"Volume/AutoRun"_s, u"Volume/MountOnStartup"_s, u"Volume/MountRemovable"_s, u"Window/SplitViewTabsNum"_s}));
@@ -669,7 +679,8 @@ private Q_SLOTS:
         control<QComboBox>("defaultViewMode")->setCurrentIndex(0);
         control<QLineEdit>("suCommand")->setText(u"pending"_s);
         auto* list = control<QTreeWidget>("librariesList");
-        list->topLevelItem(0)->setCheckState(0, Qt::Unchecked);
+        QCOMPARE(list->topLevelItem(1)->checkState(0), Qt::Checked);
+        list->topLevelItem(1)->setCheckState(0, Qt::Unchecked);
         ask();
         confirm();
         closeNotice();
@@ -707,6 +718,8 @@ private Q_SLOTS:
     }
     void anotherProcessDoesNotUndoIt() {
         QFETCH(bool, deaf);
+        if(const int fd = inotify_init1(IN_CLOEXEC); fd >= 0) ::close(fd);
+        else if(!deaf) QSKIP("no inotify instance is left on this machine: no process hears of another one's changes");
         loadProfile(changedText(fresh_));
         changeTheOtherStores();
         QProcess child;

@@ -23,6 +23,7 @@
 #include <memory>
 #include "explorercontent.h"
 #include "explorerlanguage.h"
+#include "explorerlibraries.h"
 #include "explorerquickaccess.h"
 #include "explorerresetdefaults.h"
 #include <QDir>
@@ -424,6 +425,7 @@ const QString kDefaultViewKey = QStringLiteral("FolderView/DefaultView");
 const QString kDefaultIconSizeKey = QStringLiteral("FolderView/DefaultIconSize");
 const QString kDefaultSortColumnKey = QStringLiteral("FolderView/DefaultSortColumn");
 const QString kDefaultSortOrderKey = QStringLiteral("FolderView/DefaultSortOrder");
+const QString kHiddenPlacesKey = QStringLiteral("Places/HiddenPlaces");
 const QString kResetMarkKey = QStringLiteral("Reset/Last");   // written by a reset only, "<ms since epoch>[-folders]"
 }  // namespace
 
@@ -503,7 +505,7 @@ bool Settings::load(QString profile) {
 bool Settings::staysOnReset(const QString& key) {
     static const QSet<QString> stays{
         QStringLiteral("UI/Language"),
-        QStringLiteral("Places/HiddenPlaces"),   // what was unpinned from the pane (the libraries come back through ExplorerLibraries)
+        kHiddenPlacesKey,   // what was unpinned from the pane (all but the libraries: resetToDefaults())
         // where the user was, not how the application behaves
         QStringLiteral("Window/LastWindowWidth"), QStringLiteral("Window/LastWindowHeight"), QStringLiteral("Window/LastWindowMaximized"),
         QStringLiteral("Window/TabPaths"), QStringLiteral("Window/SplitViewTabsNum"),
@@ -539,6 +541,9 @@ bool Settings::resetToDefaults(bool foldersForgotten) {
             QMap<QString, QVariant> kept;
             const QStringList keys = next.allKeys();
             for(const QString& key : keys) if(staysOnReset(key)) kept.insert(key, next.value(key));
+            QStringList unpinned = kept.take(kHiddenPlacesKey).toStringList();
+            for(int i = 0; i < ExplorerLibraries::kCount; ++i) unpinned.removeAll(ExplorerLibraries::placeOf(ExplorerLibraries::defaultPath(ExplorerLibraries::Id(i))));
+            if(!unpinned.isEmpty()) kept.insert(kHiddenPlacesKey, unpinned);
             next.clear();   // (also what older versions left)
             Settings fresh;
             fresh.loadFile(fileOfANewProfile(folder));
@@ -560,6 +565,14 @@ bool Settings::resetToDefaults(bool foldersForgotten) {
     loadFile(file);   // also when it was not written: loading `fresh` set the process-wide values of libfm
     return written;
 }
+
+#ifdef EXPLORER_TEST_HOOKS
+QStringList Settings::keysForTests() {
+    ChangedKeysWriter all;
+    writeValues(all);
+    return all.current().keys();
+}
+#endif
 
 bool Settings::adoptReset(bool* foldersForgotten) {
     if(persistedFile_.isEmpty()) return false;

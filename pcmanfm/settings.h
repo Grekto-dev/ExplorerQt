@@ -177,6 +177,9 @@ public:
     bool resetToDefaults(bool foldersForgotten);
     // "Group/Key" is something the application remembers (or the language), not an option: a reset leaves it alone.
     static bool staysOnReset(const QString& key);
+#ifdef EXPLORER_TEST_HOOKS
+    QStringList keysForTests();   // every key a save looks at, also the ones the file has only while they are not the factory value
+#endif
     // Another process of the profile reset it since this one read the file: takes the file into use (true).
     bool adoptReset(bool* foldersForgotten);
 

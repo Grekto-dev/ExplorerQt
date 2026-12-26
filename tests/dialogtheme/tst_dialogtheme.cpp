@@ -363,7 +363,9 @@ private Q_SLOTS:
                 QWidget* d = c.make(&window);
                 QVERIFY(d && showAndWait(d));
                 const QString order = buttonOrder(d);
-                const QStringList parts = order.split(QLatin1Char('/'));
+                QStringList parts = order.split(QLatin1Char('/'));
+                if(d->findChild<QPushButton*>(QStringLiteral("resetEverything")))   // at the other end of the footer, not one of the group
+                    QCOMPARE(parts.takeFirst(), QStringLiteral("Redefinir tudo…"));
                 QVERIFY2(parts.size() >= 2 && parts.first() == QStringLiteral("OK") && parts.at(1) == QStringLiteral("Cancelar") &&
                          (parts.size() < 3 || parts.at(2) == QStringLiteral("Aplicar") || parts.at(2) == QStringLiteral("Help")), qPrintable(name + QStringLiteral(": ") + order));
                 dispose(d);
