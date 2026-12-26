@@ -10,6 +10,7 @@
 #include "explorercolumnfilter.h"
 #include "explorercomputerpage.h"
 #include "explorercontent.h"
+#include "explorerpopupwindow.h"
 #include "explorerfdparts.h"
 #include "explorerfolderviews.h"
 #include "explorermessagebox.h"
@@ -612,6 +613,38 @@ private Q_SLOTS:
         QCOMPARE(shown(tree).size(), 2);
     }
 
+    void longNamesAreCutAtTheLargestWidth() {
+        auto w = open(dir(), 6);
+        const QString russian = u"Приложение для просмотра переносимых документов с очень длинным названием "_s.repeated(3);
+        const QString german = u"Zusammengesetztes Dokumentbetrachtungsprogrammdateiformat "_s.repeated(3);
+        auto* popup = new ExplorerColumnFilterPopup(w.get());
+        popup->setRows({{u"ru"_s, russian, false}, {u"de"_s, german, false}});
+        const QRect screen = w->screen()->availableGeometry();
+        popup->popupAt(screen.topRight() + QPoint(-40, 100), 25, QRect());
+        QTest::qWait(50);
+        QCOMPARE(popup->width(), 520);
+        QCOMPARE(popup->height(), 2 * 25 + 2);
+        QVERIFY(screen.contains(popup->geometry()));
+        delete popup;
+    }
+
+    // CTest explorer-column-filter-second-monitor gives two screens: a popup on the second one must not come up as a 30 px strip.
+    void onTheSecondMonitor() {
+        if(QGuiApplication::screens().size() < 2) QSKIP("needs two screens: CTest entry explorer-column-filter-second-monitor");
+        ExplorerPopupWindow::install();   // as Application does
+        const QRect second = QGuiApplication::screens().at(1)->availableGeometry();
+        auto w = open(dir(), 6);
+        w->move(second.left() + 40, second.top() + 40);
+        QTest::qWait(200);
+        QCOMPARE(w->screen(), QGuiApplication::screens().at(1));
+        auto* popup = openList(treeOf(*w), kName);
+        QVERIFY(popup);
+        QTest::qWait(100);
+        QCOMPARE(popup->height(), popup->rowCount() * 25 + 2);
+        QCOMPARE(popup->windowHandle()->geometry(), popup->geometry());
+        QVERIFY(second.contains(popup->geometry()));
+    }
+
     void nothingIsClassifiedWithoutAFilter() {
         const int before = groupCalls();
         auto w = open(dir(), 6);
@@ -676,7 +709,7 @@ private Q_SLOTS:
         (void)QTest::qWaitForWindowExposed(w.get());
         QTest::qWait(300);
         QVERIFY(explorerApplyViewMode(w->currentPage(), "details"));
-        QTRY_VERIFY(treeOf(*w) && treeOf(*w)->model()->rowCount() == 2);
+        QTRY_VERIFY_WITH_TIMEOUT(treeOf(*w) && treeOf(*w)->model()->rowCount() == 2, 30000);   // gvfs takes its time on a loaded machine
         QTest::qWait(500);
         QTreeView* tree = treeOf(*w);
         QVERIFY(toggle(tree, Fm::FolderModel::ColumnFileOwner, u"/home/u/two"_s));

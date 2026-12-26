@@ -95,6 +95,11 @@ foreach(_dpr 1 1.5 2)
     add_test(NAME explorer-column-filter-dpr-${_dpr} COMMAND tst_columnfilter)
     set_tests_properties(explorer-column-filter-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_BINARY_DIR}/tests/textfit/offscreen-dpr${_dpr}.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 300)
 endforeach()
+# The list of a column filter on a second monitor (explorerpopupwindow.h): two offscreen screens side by side, as on the owner's desk.
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/offscreen-two-screens.json
+    "{\"screens\":[{\"name\":\"first\",\"x\":0,\"y\":0,\"width\":1280,\"height\":1024,\"logicalDpi\":96,\"logicalBaseDpi\":96,\"dpr\":1},{\"name\":\"second\",\"x\":1280,\"y\":0,\"width\":1280,\"height\":1024,\"logicalDpi\":96,\"logicalBaseDpi\":96,\"dpr\":1}]}")
+add_test(NAME explorer-column-filter-second-monitor COMMAND tst_columnfilter onTheSecondMonitor)
+set_tests_properties(explorer-column-filter-second-monitor PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_CURRENT_BINARY_DIR}/offscreen-two-screens.json;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 120)
 # Debugging 4: deleting the open folder from outside does not close the window; the tab goes to the nearest existing ancestor (docs/fidelity/folder-removed.md).
 add_executable(tst_folderremoved content/tst_folderremoved.cpp)
 target_compile_options(tst_folderremoved PRIVATE -fexceptions)
