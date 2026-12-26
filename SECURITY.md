@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release receives fixes. ExplorerQt 0.5.0 is the latest release.
+Only the latest release receives fixes. ExplorerQt 0.6.0 is the latest release.
 
 ## Reporting a vulnerability
 
