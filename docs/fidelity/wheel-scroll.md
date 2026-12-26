@@ -19,6 +19,19 @@ Windows does not scroll its lists smoothly: 64 of 64 notches, in eight view mode
 
 519 measured steps (eight modes, six heights, 0 to 10 lines and a screen a notch) are reproduced within 2 px.
 
+## A page in the lists of files: a glide
+
+PageDown, PageUp and the track of the scroll bar, in the main window and the Open/Save dialog. In a straight line in 167 ms (+-15), also with the animations of the desktop off.
+
+- **PageDown** with the current item before the last whole row goes to that row and scrolls nothing. The next one goes by the whole rows less one, with the row of the new item at the bottom. PageUp is the same towards the top. (In List, columns.)
+- **The track**: all the whole rows, the next one at the top. Held, the second page comes 440 ms after the first and the others one after the other.
+- Pages add up: three PageDown 60 ms apart end three pages further. A notch of the wheel on the way leads to its new place, still gliding.
+- The current item and the selection are right when the key is pressed, not when the list arrives. Shift selects from where Qt would begin.
+- Home, End, the arrow keys and the arrows of the scroll bar jump.
+- *Custom* in Preferences: glides or not, and how fast, with the smooth scrolling chosen there.
+
+libfm scrolls List and small icons to a new current item one turn of the event loop later; the scroll bar is held still for that turn (`Area::holdStill`), no patch of libfm.
+
 ## Home, details pane, suggestions of the address bar: a glide
 
 The newer pages of Windows go by **15 % of their height** a notch, whatever the lines, and any part of a notch counts (a delta of 40 is a third). They glide, slowing down: `1 - (1 - t)^2` in 260 ms (+-40). Notches on the way add up; the other direction starts from where the page is. The 15 % were worked out from three areas (50 px of 330 twice, 56 of 372).
@@ -49,6 +62,7 @@ A finger on a touchpad moves the content with it, pixel by pixel, without steps 
 | Large icons | 1 to 3 rows, as fit | 164 px in 440 ms | 1 row at this height, 164 px, at once |
 | Medium icons | 3 rows | 318 px in 400 ms | 3 rows, 318 px, at once |
 | List | 1 column | 3 columns (441 px), at once | 1 column (about 155 px), at once |
+| PageDown, PageUp, the track | a page in 167 ms | a page, at once | a page in 167 ms |
 
 (Times of 0.6.0 on a busy machine; the timer alone makes 300 ms.)
 
@@ -57,7 +71,8 @@ A finger on a touchpad moves the content with it, pixel by pixel, without steps 
 - Small icons flow in columns in this application (`A09_VIEW_MODES_WIRING.md`): a column a notch, as in List. On Windows they flow in rows, three a notch.
 - The rows are as high as they are here (large icons 164 px, not 117), so the px differ where the rows do.
 - Tilting the wheel over Details with a horizontal scroll bar moves it sideways. Windows was measured without that bar.
-- PageDown, PageUp and a click in the track of the scroll bar glide on Windows (167 ms); here they jump.
+- A page glides in the lists of files only: the navigation pane and the newer pages were not measured for it, and jump as before.
+- Ctrl+PageDown and Ctrl+PageUp change tabs in the main window, as they did; in the Open/Save dialog they move the current item alone.
 - While a name is being edited the list stays where it is; not measured on Windows.
 
 Not measured on Windows: the drop-down of the address bar (it goes one row a notch here, as before), Save As, long menus, scale factors other than 100 %, dialogs with lists of their own (these keep the wheel of Qt).

@@ -37,6 +37,7 @@
 #include <QScrollBar>
 #include <QSpinBox>
 #include <QTemporaryDir>
+#include <QStringListModel>
 #include <QTreeView>
 #include <QWindow>
 #include <QtTest>
@@ -471,6 +472,24 @@ private Q_SLOTS:
         QTest::qWait(500);
         QCOMPARE(barOf(*w)->value(), 0);
         QCOMPARE(timersOf(*w), 0);
+    }
+    void otherContentOfTheSameLengthDuringTheGlide() {   // nothing moves the bar then
+        use(own(8, false, true, Choice::kSlow));
+        QStringList names;
+        for(int i = 0; i < 600; ++i) names << QString::number(i);
+        QStringListModel model(names);
+        QListView list;
+        list.setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+        list.setModel(&model);
+        list.resize(300, 400);
+        Area::watch(&list);
+        list.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&list));
+        wheel(list.viewport(), -120);
+        QTest::qWait(60);
+        QVERIFY(Area::of(&list)->gliding());
+        model.setStringList(names);
+        QVERIFY(!Area::of(&list)->gliding());
     }
     void anotherModeTabOrWindowDuringTheGlide() {
         use(own(8, false, true, Choice::kSlow));
