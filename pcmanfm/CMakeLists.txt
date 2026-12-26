@@ -115,6 +115,8 @@ set(pcmanfm_CORE_SRCS
     tabbar.cpp
     statusbar.cpp
     view.cpp
+    explorerbadges.cpp
+    explorerbadges.h
     explorercontent.cpp
     explorerfoldersize.cpp
     explorerfoldersize.h

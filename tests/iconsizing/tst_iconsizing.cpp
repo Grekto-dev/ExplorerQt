@@ -377,6 +377,44 @@ private Q_SLOTS:
         QVERIFY(qAbs(qMax(folder.box.width(), folder.box.height()) - IconFrame::frameFraction(IconFrame::Category::Folder, 96) * 96) <= 1.5);
     }
 
+    // Recycle Bin, network drive and user folder: the pixel drawings are what the app paints at their sizes (moved by whole pixels to be centred).
+    void theRedrawnRolesShowTheirPixelDrawings_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void theRedrawnRolesShowTheirPixelDrawings() {
+        QFETCH(bool, dark);
+        ShapedSet fixture;
+        QVERIFY(fixture.ok());
+        const QStringList roles{QStringLiteral("recycle-bin-empty"), QStringLiteral("recycle-bin-full"), QStringLiteral("trash"),
+                                QStringLiteral("drive-network"), QStringLiteral("user-home")};
+        WindowsIcons::Manifest m = WindowsIcons::manifest();
+        for(const QString& role : roles) {
+            const QString file = m.fileFor(role);
+            for(auto it = m.roles.begin(); it != m.roles.end();) it = it.value() == file ? m.roles.erase(it) : std::next(it);
+        }
+        WindowsIcons::setManifestForTest(m);
+        QVERIFY(WindowsIcons::load(nullptr, false));
+        QApplication::setPalette(palette(dark));
+        ExplorerIcons::setWindowsSetPreferred(true);
+        ExplorerIcons::installTheme();
+        const QString theme = dark ? QStringLiteral("win11-redrawn-dark") : QStringLiteral("win11-redrawn");
+        const auto trimmed = [](const QImage& image) { return image.copy(IconFrame::inkRect(image)); };
+        for(const QString& role : roles) {
+            QVERIFY2(ExplorerIcons::hasRedrawnArt(role) && !ExplorerIcons::hasWindowsArt(role), qPrintable(role));
+            QList<int> boxes{16, 32};
+            if(role == QLatin1String("user-home")) boxes << 24 << 48;   // below 96 px the folder has no figure
+            for(const int box : std::as_const(boxes)) {
+                const QString variant = QStringLiteral(":/icons/%1/%2x%2/places/%3.svg").arg(theme).arg(box).arg(role);
+                QVERIFY2(QFile::exists(variant), qPrintable(variant));
+                const QImage want = QIcon(variant).pixmap(QSize(box, box), 1.0).toImage().convertToFormat(QImage::Format_ARGB32);
+                const QImage got = measure(ExplorerIcons::icon(role), box, 1.0).image.convertToFormat(QImage::Format_ARGB32);
+                QVERIFY2(trimmed(got) == trimmed(want), qPrintable(QStringLiteral("%1 at %2 px is not its %2 px drawing").arg(role).arg(box)));
+            }
+        }
+    }
+
     // The sheets of audio, video, picture and PowerShell script have hand-drawn 16 and 32 px variants. The frame step redraws the large art
     // whenever a variant's ink is not the frame of that size, so the painted icon is compared with the variant itself, pixel for pixel.
     void theHandDrawnSmallVariantsReachTheScreen_data() {

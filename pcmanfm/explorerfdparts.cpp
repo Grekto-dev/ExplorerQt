@@ -3,6 +3,7 @@
 // File dialog, upper and middle part (FD-2b). Measured x chosen: docs/fidelity/file-dialog-parts.md.
 #include "explorerfdparts.h"
 
+#include "explorerbadges.h"
 #include "explorerbreadcrumb.h"
 #include "explorerchrome.h"
 #include "exploreranimation.h"
@@ -542,6 +543,7 @@ void ExplorerFdView::dress() {
         child->setStyle(local);
     }
     PCManFM::explorerPaintPicturesOnly(child);
+    PCManFM::explorerPlaceLinkBadge(child);
     child->viewport()->installEventFilter(this);
     child->installEventFilter(this);
     PCManFM::ExplorerScroll::Area::watch(child, {{}, [this] { d->hoverSelect->park(); }, false, true});   // before this filter and libfm's
