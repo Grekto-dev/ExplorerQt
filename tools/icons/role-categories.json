@@ -106,6 +106,7 @@
   "recycle-restore-all": "barra-de-comandos",
   "recycle-restore-selected": "barra-de-comandos",
   "eject": "barra-de-comandos",
+  "mount-image": "barra-de-comandos",
   "recycle-empty": "barra-de-comandos",
   "terminal": "barra-de-comandos",
   "minimize": "janela-e-dialogos",

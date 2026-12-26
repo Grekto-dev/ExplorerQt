@@ -1,0 +1,2824 @@
+{
+ "fonte": "VM 26300.9711, 2560x1080, 100%, escuro, leitura UIA da barra real",
+ "nota_largura": "largura VISIVEL da janela (sem as bordas invisiveis)",
+ "fixos": [
+  {
+   "nome": "Novo",
+   "x": 14,
+   "largura": 91
+  },
+  {
+   "nome": "Recortar",
+   "x": 116,
+   "largura": 40
+  },
+  {
+   "nome": "Copiar",
+   "x": 164,
+   "largura": 40
+  },
+  {
+   "nome": "Colar",
+   "x": 212,
+   "largura": 40
+  },
+  {
+   "nome": "Renomear",
+   "x": 260,
+   "largura": 40
+  },
+  {
+   "nome": "Compartilhar",
+   "x": 308,
+   "largura": 40
+  },
+  {
+   "nome": "Excluir",
+   "x": 356,
+   "largura": 40
+  }
+ ],
+ "direita": {
+  "nome": "Detalhes",
+  "x_a_partir_da_direita": 98,
+  "largura": 96,
+  "encolhe": false
+ },
+ "largura_minima_para_aparecer": {
+  "txt": {
+   "Excluir": 554,
+   "Classificar": 679,
+   "Visualizar": 795
+  },
+  "jpg": {
+   "Classificar": 679,
+   "Visualizar": 795,
+   "Definir como fundo de tela": 1003,
+   "Girar para a esquerda": 1175,
+   "Girar para a direita": 1333
+  },
+  "zip": {
+   "Extrair tudo": 919
+  },
+  "iso": {
+   "Montar": 897,
+   "Gravar": 989
+  },
+  "vhdx": {
+   "Montar": 897
+  },
+  "lixeira com item selecionado": {
+   "Esvaziar Lixeira": 938,
+   "Restaurar todos os itens": 1125,
+   "Restaurar os itens selecionados": 1350
+  }
+ },
+ "regra": "some primeiro o ultimo da direita, um a um, e vai para o TOPO do menu ... na mesma ordem; volta na ordem inversa",
+ "casos": [
+  {
+   "caso": "jpg",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "png",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "bmp",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "gif",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "webp",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "svg",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "tif",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "ico",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "heic",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "zip",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Extrair tudo",
+     "x": 650,
+     "largura": 111,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "7z",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Extrair tudo",
+     "x": 650,
+     "largura": 111,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "rar",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Extrair tudo",
+     "x": 650,
+     "largura": 111,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "tar.gz",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Extrair tudo",
+     "x": 650,
+     "largura": 111,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "iso",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Montar",
+     "x": 650,
+     "largura": 88,
+     "ligado": true
+    },
+    {
+     "nome": "Gravar",
+     "x": 746,
+     "largura": 84,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "vhdx",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Montar",
+     "x": 650,
+     "largura": 88,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "exe",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "msi",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "bat",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "ps1",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "url",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "ttf",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "txt",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "pdf",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "docx",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "mp3",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "mp4",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "wav",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "avi",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "xlsx",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "lnk",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "pasta",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Fixar no Acesso rápido",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "2 pastas",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Fixar no Acesso rápido",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "3 jpg",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "jpg+png",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "jpg+txt",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "jpg+pasta",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Fixar no Acesso rápido",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "2 txt",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "zip+txt",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "2 zip",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Extrair tudo",
+     "x": 650,
+     "largura": 111,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "nada",
+   "fixos_ligados": [
+    "Novo"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Fixar no Acesso rápido",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Imagens / nada",
+   "fixos_ligados": [
+    "Novo"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": []
+  },
+  {
+   "caso": "Imagens / jpg",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Imagens / mp3",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Musicas / nada",
+   "fixos_ligados": [
+    "Novo"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Fixar no Acesso rápido",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Musicas / jpg",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Musicas / mp3",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Videos / nada",
+   "fixos_ligados": [
+    "Novo"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Fixar no Acesso rápido",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Videos / jpg",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Videos / mp3",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Documentos / nada",
+   "fixos_ligados": [
+    "Novo"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Fixar no Acesso rápido",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Documentos / jpg",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Documentos / mp3",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Downloads / nada",
+   "fixos_ligados": [
+    "Novo"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Fixar no Acesso rápido",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Downloads / jpg",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Downloads / mp3",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Desktop / nada",
+   "fixos_ligados": [
+    "Novo"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Fixar no Acesso rápido",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Desktop / jpg",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Definir como fundo de tela",
+     "x": 650,
+     "largura": 194,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a esquerda",
+     "x": 852,
+     "largura": 165,
+     "ligado": true
+    },
+    {
+     "nome": "Girar para a direita",
+     "x": 1025,
+     "largura": 149,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Desktop / mp3",
+   "fixos_ligados": [
+    "Novo",
+    "Recortar",
+    "Copiar",
+    "Renomear",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Adicionar a favoritos",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Este Computador / nada",
+   "fixos_ligados": [],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Conectar a um servidor de mídia",
+    "Adicionar um local de rede",
+    "Mapear unidade de rede",
+    "Desconectar unidade de rede",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "unidade C:",
+   "fixos_ligados": [
+    "Copiar",
+    "Renomear"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Limpeza",
+    "Otimizar",
+    "Formatar",
+    "---",
+    "Conectar a um servidor de mídia",
+    "Adicionar um local de rede",
+    "Mapear unidade de rede",
+    "Desconectar unidade de rede",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "unidade CD D:",
+   "fixos_ligados": [
+    "Copiar"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Ejetar",
+     "x": 650,
+     "largura": 79,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Conectar a um servidor de mídia",
+    "Adicionar um local de rede",
+    "Mapear unidade de rede",
+    "Desconectar unidade de rede",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "unidade de rede desconectada Z:",
+   "fixos_ligados": [
+    "Copiar",
+    "Renomear"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Otimizar",
+    "---",
+    "Conectar a um servidor de mídia",
+    "Adicionar um local de rede",
+    "Mapear unidade de rede",
+    "Desconectar unidade de rede",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Lixeira / nada",
+   "fixos_ligados": [],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Esvaziar Lixeira",
+     "x": 650,
+     "largura": 129,
+     "ligado": true
+    },
+    {
+     "nome": "Restaurar todos os itens",
+     "x": 787,
+     "largura": 179,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Lixeira / item",
+   "fixos_ligados": [
+    "Recortar",
+    "Compartilhar",
+    "Excluir"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Esvaziar Lixeira",
+     "x": 650,
+     "largura": 129,
+     "ligado": true
+    },
+    {
+     "nome": "Restaurar todos os itens",
+     "x": 787,
+     "largura": 179,
+     "ligado": true
+    },
+    {
+     "nome": "Restaurar os itens selecionados",
+     "x": 974,
+     "largura": 217,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Inicio / nada",
+   "fixos_ligados": [],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": false
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Filtro",
+     "x": 643,
+     "largura": 89,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades(off)",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Inicio / pasta fixada",
+   "fixos_ligados": [
+    "Copiar"
+   ],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": false
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Filtro",
+     "x": 643,
+     "largura": 89,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Compactar para arquivo ZIP",
+    "Fixar no Acesso rápido",
+    "Copiar caminho",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Galeria / nada",
+   "fixos_ligados": [],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": false
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    },
+    {
+     "nome": "Coleção",
+     "x": 643,
+     "largura": 105,
+     "ligado": true
+    },
+    {
+     "nome": "Adicionar fotos do telefone",
+     "x": 752,
+     "largura": 197,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades(off)",
+    "Opções"
+   ]
+  },
+  {
+   "caso": "Rede / nada",
+   "fixos_ligados": [],
+   "barra": [
+    {
+     "nome": "Classificar",
+     "x": 407,
+     "largura": 115,
+     "ligado": true
+    },
+    {
+     "nome": "Visualizar",
+     "x": 526,
+     "largura": 113,
+     "ligado": true
+    }
+   ],
+   "reticencias": [
+    "Fixar no Acesso rápido",
+    "---",
+    "Selecionar tudo",
+    "Limpar seleção",
+    "Inverter seleção",
+    "---",
+    "Propriedades",
+    "Opções"
+   ]
+  }
+ ]
+}

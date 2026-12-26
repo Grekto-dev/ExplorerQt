@@ -227,7 +227,7 @@
  },
  "product_paint": [
   {
-   "names": ["cut", "pin-to-quick-access", "recycle-restore-selected"],
+   "names": ["cut", "pin-to-quick-access"],
    "light": {
     "#0078D4": "#00528F"
    }

@@ -32,7 +32,7 @@ There is no `.dark.svg`: the reference does not change with the scheme.
 
 ## Where it is drawn
 
-`ExplorerIcons::hasRedrawnArt("terminal")` is true in **both** icon themes. It is the only redrawn role shared with the Fluent theme, which has no glyph for it: until
+`ExplorerIcons::hasRedrawnArt("terminal")` is true in **both** icon themes. It was the first redrawn role shared with the Fluent theme, which has no glyph for it (the commands of the selection followed, [image-actions.md](image-actions.md)): until
 0.4.1 the classic menus of files and folders, the navigation pane menu and the This PC menu showed no icon on this row in Fluent.
 
 | Place | Path |

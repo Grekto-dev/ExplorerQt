@@ -132,6 +132,7 @@ inline constexpr int kTabMenuLeft = 8;       // strip left edge -> plate (the st
 // ONE constant for every layer of the Windows theme (Hayden / redrawn) and Fluent: the scale is applied above the layer decision (explorerchrome.cpp,
 // ScaledGlyphIcon). The menus (their icons come from the same actions) are not touched: the scale is on the command-bar BUTTONS only.
 inline constexpr double kCommandGlyphScale = 0.85;
+inline constexpr double kCommandContextGlyphScale = 0.8;   // the buttons of the selection: the 16 px glyph of the VM in the 20 px box, one drawing unit = one pixel
 
 // Wave 21: in the "Ícones grandes" view the ICONS (file-type and folder glyphs, their emblems) are this much bigger than before (user: +10 %); the
 // THUMBNAILS (image/video previews) keep the size they always had. The only place of the factor: View::iconEdgeFor() applies it to the libfm icon

@@ -69,7 +69,7 @@ static void report(QWidget* parent, const QString& title, const QString& text) {
 void MainWindow::syncExplorerImageActions(const CB::Layout& lay, const CB::Context& ctx) {
     QAction* background = explorerCommandActions_.value(int(CB::Id::SetAsBackground));
     QAction* left = explorerCommandActions_.value(int(CB::Id::RotateLeft));
-    QAction* right = explorerRotateRight_;
+    QAction* right = explorerCommandActions_.value(int(CB::Id::RotateRight));
     if(!background || !left || !right) return;
     const auto modelAllows = [&](CB::Id id) {
         for(const CB::Button& b : lay.bar) if(b.id == id) return b.enabled;
@@ -105,7 +105,7 @@ void MainWindow::syncExplorerImageActions(const CB::Layout& lay, const CB::Conte
         }
     }
     const auto apply = [&](CB::Id id, QAction* a, bool enabled, const QString& tip) {
-        if(a->isEnabled() != enabled) a->setEnabled(enabled);
+        setExplorerCommandCan(int(id), enabled);
         if(a->toolTip() != tip) a->setToolTip(tip);
         if(QAbstractButton* b = explorerCommandButtons_.value(int(id)); b && b->toolTip() != tip) b->setToolTip(tip);
     };

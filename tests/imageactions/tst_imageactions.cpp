@@ -142,7 +142,7 @@ private Q_SLOTS:
             auto w = open(dark);
             select(*w, {u"foto.png"_s});
             QVERIFY(shown(*w, "explorerSetBackground") && shown(*w, "explorerRotateLeft"));
-            for(const char* n : {"explorerSetBackground", "explorerRotateLeft"}) {
+            for(const char* n : {"explorerSetBackground", "explorerRotateLeft", "explorerRotateRight"}) {
                 QVERIFY2(btn(*w, n)->isEnabled(), n);
                 QVERIFY2(!btn(*w, n)->toolTip().contains(u"indisponível"_s) && !btn(*w, n)->toolTip().contains(u"não suportado"_s), qPrintable(btn(*w, n)->toolTip()));
             }
@@ -162,8 +162,7 @@ private Q_SLOTS:
         QVERIFY(!btn(*w, "explorerSetBackground")->isEnabled() && btn(*w, "explorerRotateLeft")->isEnabled());
         select(*w, {u"anim.gif"_s});
         QVERIFY(btn(*w, "explorerSetBackground")->isEnabled());                        // a still type the desktops take
-        QVERIFY(!btn(*w, "explorerRotateLeft")->isEnabled());                          // nothing to rotate: honest tip
-        QVERIFY(btn(*w, "explorerRotateLeft")->toolTip().contains(u"não suportado para este tipo de arquivo"_s));
+        QVERIFY(!shown(*w, "explorerRotateLeft") && !shown(*w, "explorerRotateRight"));   // nothing to rotate: no button, as measured for gif and webp
         select(*w, {u"anim.gif"_s, u"foto.png"_s});
         QVERIFY(btn(*w, "explorerRotateLeft")->isEnabled());                           // at least one can be turned: the other is reported at the end
         W::seams().environment = {u"Enlightenment"_s, QString()};                      // no way to set it on this desktop
@@ -248,11 +247,7 @@ private Q_SLOTS:
         select(*w, {name});
         int runs = 0; IR::setBeforeReplaceHookForTesting([&](const QString&) { ++runs; });
         if(left) btn(*w, "explorerRotateLeft")->click();
-        else {
-            auto* more = btn(*w, "explorerMore");
-            Q_EMIT more->menu()->aboutToShow();
-            for(QAction* a : more->menu()->actions()) if(a->text() == u"Girar para a direita"_s) a->trigger();
-        }
+        else btn(*w, "explorerRotateRight")->click();
         QTRY_VERIFY2_WITH_TIMEOUT(thumbOf().height() > thumbOf().width(), qPrintable(u"thumbnail still %1x%2"_s.arg(thumbOf().width()).arg(thumbOf().height())), 15000);   // portrait now
         // and the right way round: the left edge of the landscape picture (red-ish..) is the top (left turn) / the bottom (right turn) of the portrait one
         QCOMPARE(runs, 1);   // ONE rotation however many entries the view hands out for the selected row (a file named twice would be turned twice = not at all)
@@ -262,17 +257,67 @@ private Q_SLOTS:
         if(left) QVERIFY2(topRed > bottomRed, qPrintable(u"top %1 bottom %2"_s.arg(topRed).arg(bottomRed)));   // red grows with x: the right edge of the old picture goes to the TOP
         else QVERIFY2(topRed < bottomRed, qPrintable(u"top %1 bottom %2"_s.arg(topRed).arg(bottomRed)));
     }
+    // A real click at each width: on the button while it is on the bar, on the row of the opened "···" when it is not. The file turns, the program runs.
+    void aClickWorksOnTheBarAndInTheMoreMenu_data() {
+        QTest::addColumn<int>("width"); QTest::addColumn<QString>("text"); QTest::addColumn<QString>("button");
+        for(int width : {1440, 1100, 760})
+            for(const auto& [text, button] : {std::pair{u"Girar para a esquerda"_s, u"explorerRotateLeft"_s}, {u"Girar para a direita"_s, u"explorerRotateRight"_s},
+                                              {u"Definir como fundo de tela"_s, u"explorerSetBackground"_s}})
+                QTest::addRow("%s-%d", qPrintable(button), width) << width << text << button;
+    }
+    void aClickWorksOnTheBarAndInTheMoreMenu() {
+        QFETCH(int, width); QFETCH(QString, text); QFETCH(QString, button);
+        auto w = open(false, width);
+        select(*w, {u"foto.png"_s});
+        const QImage before(p(u"foto.png"_s));
+        auto* b = w->findChild<QToolButton*>(button);
+        QVERIFY(b);
+        if(width == 1440) QVERIFY(b->isVisibleTo(w.get()));
+        if(width == 760) QVERIFY(!b->isVisibleTo(w.get()));
+        if(b->isVisibleTo(w.get())) QTest::mouseClick(w->windowHandle(), Qt::LeftButton, {}, b->mapTo(w.get(), b->rect().center()));
+        else {
+            auto* more = btn(*w, "explorerMore");
+            QMenu* menu = more->menu();
+            QString problem = u"the menu did not open"_s;
+            QTimer poll;   // the menu of a tool button runs a loop of its own: the row is clicked from inside it
+            poll.setInterval(20);
+            connect(&poll, &QTimer::timeout, &poll, [&] {
+                if(!menu->isVisible()) return;
+                poll.stop();
+                QAction* row = nullptr;
+                for(QAction* a : menu->actions()) if(a->isVisible() && a->text() == text) row = a;
+                problem = !row ? u"no row"_s : !row->isEnabled() ? u"the row is dimmed"_s : QString();
+                if(problem.isEmpty()) QTest::mouseClick(menu, Qt::LeftButton, {}, menu->actionGeometry(row).center());
+                if(menu->isVisible()) menu->close();
+            });
+            poll.start();
+            QTimer::singleShot(8000, menu, &QMenu::close);
+            QTest::mouseClick(w->windowHandle(), Qt::LeftButton, {}, more->mapTo(w.get(), more->rect().center()));
+            QTRY_VERIFY(!menu->isVisible());
+            QVERIFY2(problem.isEmpty(), qPrintable(text + u": "_s + problem));
+        }
+        if(button == u"explorerSetBackground"_s) {
+            QTRY_VERIFY_WITH_TIMEOUT(!wallpaperCalls().isEmpty() && wallpaperCalls().last().value(3) == u"picture-uri"_s, 10000);
+            QVERIFY(wallpaperCalls().last().value(4).endsWith(u"foto.png'"_s));
+        }
+        else {
+            const QImage expected = before.transformed(QTransform().rotate(button == u"explorerRotateLeft"_s ? -90 : 90));
+            QTRY_VERIFY_WITH_TIMEOUT(QImage(p(u"foto.png"_s)) == expected, 10000);
+        }
+        QTest::qWait(200);
+        QVERIFY(reports_.isEmpty());
+    }
     void rotatingSeveralTurnsAllAndTheMenuHasGirarParaADireita() {
-        auto w = open();
+        auto w = open(false, 760);
         select(*w, {u"foto.png"_s, u"foto2.png"_s, u"foto.jpg"_s});
-        // "Girar para a direita" is only in "···": the entry the menu builds on opening
+        // in a narrow window "Girar para a direita" is in "···": the entry the menu builds on opening
         auto* more = btn(*w, "explorerMore");
         QVERIFY(more && more->menu());
         Q_EMIT more->menu()->aboutToShow();
         QAction* right = nullptr;
         for(QAction* a : more->menu()->actions()) if(a->text() == u"Girar para a direita"_s) right = a;
         QVERIFY(right);
-        QVERIFY2(right->isEnabled(), qPrintable(right->toolTip() + u" left="_s + QString::number(btn(*w, "explorerRotateLeft")->isEnabled()) + btn(*w, "explorerRotateLeft")->toolTip()));
+        QVERIFY2(right->isEnabled(), qPrintable(right->toolTip()));
         QVERIFY2(!right->toolTip().contains(u"indisponível"_s), qPrintable(right->toolTip()));
         right->trigger();
         QTRY_VERIFY_WITH_TIMEOUT(QImage(p(u"foto2.png"_s)).size() == QSize(20, 40) && QImage(p(u"foto.png"_s)).size() == QSize(20, 40), 10000);

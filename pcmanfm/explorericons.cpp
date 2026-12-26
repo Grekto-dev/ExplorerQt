@@ -12,6 +12,7 @@
 #include <QPixmap>
 #include <QResource>
 #include <QRgb>
+#include <QSet>
 #include <QStringList>
 #include "exploreranimation.h"
 #include "explorericonframe.h"
@@ -76,9 +77,15 @@ bool windowsSetInUse() {
     return g_preferWindows;
 }
 
-// The redrawn roles that belong to BOTH icon themes. "Open in Terminal" is the one coloured picture of the Windows menus; Fluent has no glyph for it and the
-// rows were left without an icon (the classic, navigation pane and This PC menus) or found one by another way (the modern menu).
-bool redrawnInEveryTheme(const QString& name) { return name == QLatin1String("terminal"); }
+// The redrawn roles that belong to BOTH icon themes: Fluent has no glyph for them. "Open in Terminal" is the one coloured picture of the Windows menus; the others
+// are the commands of the selection on the command bar, which showed a generic picture there (an image file, a refresh arrow, an archive) and this drawing in the menus.
+bool redrawnInEveryTheme(const QString& name) {
+    static const QSet<QString> roles = {
+        QStringLiteral("terminal"), QStringLiteral("set-as-wallpaper"), QStringLiteral("rotate-left"), QStringLiteral("rotate-right"), QStringLiteral("extract-all"),
+        QStringLiteral("recycle-empty"), QStringLiteral("recycle-restore-all"), QStringLiteral("recycle-restore-selected"), QStringLiteral("eject"), QStringLiteral("mount-image"),
+    };
+    return roles.contains(name);
+}
 
 // A role only the Windows set names (drive-system, recycle-bin-full...): the Fluent role that stands in for it when the Windows set is off.
 QString fluentStandIn(const QString& name) {

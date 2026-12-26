@@ -13,6 +13,7 @@ set_tests_properties(commandbar-model PROPERTIES TIMEOUT 120
 add_executable(tst_commandbar tst_commandbar.cpp)
 target_compile_options(tst_commandbar PRIVATE -fexceptions)
 target_include_directories(tst_commandbar PRIVATE ${PROJECT_SOURCE_DIR}/pcmanfm)
+target_compile_definitions(tst_commandbar PRIVATE COMMANDBAR_QM_DIR="${PROJECT_BINARY_DIR}/pcmanfm")
 target_link_libraries(tst_commandbar PRIVATE pcmanfm-core Qt6::Test)
 set(_cb_env "QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;QT_FONT_DPI=96;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}")
 add_test(NAME commandbar-window COMMAND tst_commandbar)
@@ -20,7 +21,8 @@ set_tests_properties(commandbar-window PROPERTIES TIMEOUT 300 ENVIRONMENT "EXPLO
 # geometry (no overlap, everything inside the bar) at a fractional and a double device pixel ratio
 foreach(_dpr 1.5 2)
     string(REPLACE "." "" _tag "${_dpr}")
-    add_test(NAME commandbar-window-dpr${_tag} COMMAND tst_commandbar noOverlapAndEverythingInsideTheBar anImageGetsDefinirComoFundoAndGirar)
+    add_test(NAME commandbar-window-dpr${_tag} COMMAND tst_commandbar noOverlapAndEverythingInsideTheBar anImageGetsDefinirComoFundoAndGirar
+        aCommandIsInTheMoreMenuOnlyWhenItDoesNotFit theBarFollowsTheLengthOfTheLabels)
     set_tests_properties(commandbar-window-dpr${_tag} PROPERTIES TIMEOUT 300 ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};${_cb_env}")
 endforeach()
 
