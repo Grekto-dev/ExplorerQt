@@ -245,8 +245,11 @@ public:
     // p21: the filter of the column titles (explorercolumnfilter.h, docs/fidelity/column-filter.md). An item is shown when it is in a checked group
     // of EVERY filtered column (and passes what the base class and the name filter ask). Another folder drops the filters.
     bool isFilterColumn(int column) const;
-    // The groups the list of that column offers: those of the items the OTHER filters let through, plus the checked ones.
+    // The groups the list of that column offers: those of the items the OTHER filters let through. A checked group that another column leaves with
+    // no item is not listed (and stays applied until a box of its column is clicked), as on Windows.
     QVector<ExplorerFilterGroup> columnFilterGroups(int column) const;
+    QHash<int, QSet<QString>> columnFilters() const { return columnFilters_; }
+    void restoreColumnFilters(const QHash<int, QSet<QString>>& filters);   // back to a folder of the history
     QSet<QString> columnFilter(int column) const { return columnFilters_.value(column); }
     void setColumnFilter(int column, const QSet<QString>& keys);   // empty = no filter on that column
     void clearColumnFilters();
@@ -277,7 +280,6 @@ private:
     bool passesColumnFilters(int sourceRow, int exceptColumn) const;
     void refilterColumn(int column);   // the groups of its items changed
     QHash<int, QSet<QString>> columnFilters_;
-    mutable QHash<int, QHash<QString, ExplorerFilterGroup>> knownGroups_;   // what the lists showed (a checked group stays listed with no item left)
     mutable ExplorerFilterRules::Calendar calendar_;
     ExplorerSearchModel* search_ = nullptr;
     ExplorerTrashOrigins* origins_ = nullptr;

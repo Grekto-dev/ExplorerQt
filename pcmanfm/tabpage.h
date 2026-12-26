@@ -454,6 +454,10 @@ private:
     QString title_;
     QString statusText_[StatusTextNum];
     Fm::BrowseHistory history_; // browsing history
+    // p21: the column filter of an entry of the history: Back and Forward bring it back, a new navigation to the same folder does not (measured)
+    void addToHistory(const Fm::FilePath& path);
+    QHash<int, QPair<Fm::FilePath, QHash<int, QSet<QString>>>> historyFilters_;
+    int shownEntry_ = -1;   // the history entry whose folder is shown
     Fm::FilePath lastFolderPath_; // last browsed folder
     // C05: state before a history-adding chdir, to undo it if the new folder cannot be loaded
     Fm::BrowseHistory restoreHistory_;

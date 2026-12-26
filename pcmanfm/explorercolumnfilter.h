@@ -35,7 +35,7 @@ namespace ExplorerFilterRules {
 // The day boundaries of one list / filter, taken once: every row is classified against the same "today".
 struct Calendar {
     static Calendar at(const QDateTime& now, Qt::DayOfWeek firstDayOfWeek);
-    qint64 afterTomorrow = 0, tomorrow = 0, today = 0, yesterday = 0, week = 0, lastWeek = 0, month = 0, lastMonth = 0, year = 0;
+    qint64 afterNextWeek = 0, nextWeek = 0, afterTomorrow = 0, tomorrow = 0, today = 0, yesterday = 0, week = 0, lastWeek = 0, month = 0, lastMonth = 0, year = 0;
 };
 // `label` false: only the key and the place are wanted (the test of one row of a big folder: nothing is translated or built)
 ExplorerFilterGroup nameGroup(const QString& displayName, bool label = true);
@@ -63,10 +63,12 @@ public:
     void popupAt(const QPoint& corner, int headerHeight, const QRect& anchor);
     QRect rowRect(int row) const;     // widget coordinates; empty when scrolled out of the list
     QRect checkRect(int row) const;
-    void toggle(int row);
+    void toggle(int row);       // its check box: the list stays
+    void chooseOnly(int row);   // its name: this group alone, and the list is closed
+    QSet<QString> checkedKeys() const;
 Q_SIGNALS:
-    void toggled(const QString& key, bool checked);
-    void closed(bool byKeyboard);
+    void changed(const QSet<QString>& keys);   // every checked row of the list
+    void closed(bool cancelled);               // cancelled = Esc: what was checked since it opened is undone
 protected:
     void paintEvent(QPaintEvent*) override;
     void mouseMoveEvent(QMouseEvent*) override;
@@ -84,10 +86,11 @@ private:
     QScrollBar* bar_ = nullptr;
     QRect anchor_;
     int current_ = -1, pressed_ = -1, wheelRest_ = 0;
-    bool byKeyboard_ = false;
+    bool cancelled_ = false;
 };
 
-// The arrows of one header. It follows the header's model when that is the folder proxy; a header of anything else has no arrows.
+// The arrows of one header. It follows the header's model when that is the folder proxy; a header of anything else has no arrows. A change of
+// filter clears the selection (as on Windows), so nothing hidden is ever selected.
 class ExplorerColumnFilterHeader : public QObject {
     Q_OBJECT
 public:
@@ -99,22 +102,19 @@ public:
     QRect cellRect(int section) const;       // the title, in the header viewport
     QRect arrowRect(int section) const;      // its arrow zone there
     int arrowAt(const QPoint& viewportPos) const;   // the section whose arrow is under the point, -1 = none
-    int focusSection() const { return focus_; }     // the column with the frame: the list is open, or was closed with the keyboard
+    int focusSection() const { return focus_; }     // the column with the frame: the list is open, or was closed with Esc
     void open(int section);
     ExplorerColumnFilterPopup* popup() const { return popup_; }
     bool eventFilter(QObject* watched, QEvent* event) override;
 private:
     explicit ExplorerColumnFilterHeader(QTreeView* tree);
     void setFocusSection(int section);
-    void saveSelection();
-    void restoreSelection();
+    void clearSelection();
     void watchProxy();
     QTreeView* tree_;
     QHeaderView* header_;
     QPointer<ExplorerColumnFilterPopup> popup_;
     QPointer<ExplorerFolderProxy> watched_;
-    QSet<const void*> saved_;          // the items selected before a filter changed (by FileInfo)
-    const void* savedCurrent_ = nullptr;
     int pressedArrow_ = -1, focus_ = -1;
 };
 

@@ -247,6 +247,7 @@ void ExplorerComputerPage::setColumnFilter(int column, const QSet<QString>& keys
     if(columnFilters_.value(column) == keys) return;
     if(keys.isEmpty()) columnFilters_.remove(column);
     else columnFilters_.insert(column, keys);
+    clearSelection();   // as in a folder (measured there)
     rebuild();
     dropHidden();
 }
@@ -268,7 +269,7 @@ void ExplorerComputerPage::openColumnFilter(int column) {
     const QSet<QString> checked = columnFilters_.value(column);
     for(const ExplorerDriveEntry& e : std::as_const(entries_)) {
         const ExplorerFilterGroup g = driveGroup(e, column);
-        if(passesColumnFilters(e, column) || checked.contains(g.key)) found.insert({g.order, g.label.toCaseFolded()}, g);
+        if(passesColumnFilters(e, column)) found.insert({g.order, g.label.toCaseFolded()}, g);
     }
     if(found.isEmpty()) return;
     QVector<ExplorerColumnFilterPopup::Row> rows;
@@ -278,15 +279,11 @@ void ExplorerComputerPage::openColumnFilter(int column) {
     filterPopup_ = popup;
     popup->setFont(textFont());
     popup->setRows(rows);
-    connect(popup, &ExplorerColumnFilterPopup::toggled, this, [this, column](const QString& key, bool on) {
-        QSet<QString> keys = columnFilters_.value(column);
-        if(on) keys.insert(key);
-        else keys.remove(key);
-        setColumnFilter(column, keys);
-    });
-    connect(popup, &ExplorerColumnFilterPopup::closed, this, [this, popup](bool byKeyboard) {
+    connect(popup, &ExplorerColumnFilterPopup::changed, this, [this, column](const QSet<QString>& keys) { setColumnFilter(column, keys); });
+    connect(popup, &ExplorerColumnFilterPopup::closed, this, [this, popup, column, checked](bool cancelled) {
         if(popup != filterPopup_) return;
-        if(!byKeyboard) setFilterFocus(-1);
+        if(!cancelled) setFilterFocus(-1);
+        else setColumnFilter(column, checked);   // Esc: as it was
         setFocus(Qt::PopupFocusReason);
         popup->deleteLater();
     });

@@ -524,10 +524,6 @@ QVector<ExplorerFilterGroup> ExplorerFolderProxy::columnFilterGroups(int column)
         const ExplorerFilterGroup group = groupOf(column, row, true);
         if(!group.label.isEmpty() && !found.contains(group.key)) found.insert(group.key, group);
     }
-    auto& known = knownGroups_[column];
-    for(const QString& key : columnFilters_.value(column))
-        if(!found.contains(key) && known.contains(key)) found.insert(key, known.value(key));
-    known = found;
     QVector<ExplorerFilterGroup> groups(found.cbegin(), found.cend());
     QCollator collator;
     collator.setNumericMode(true);
@@ -545,6 +541,16 @@ void ExplorerFolderProxy::setColumnFilter(int column, const QSet<QString>& keys)
     Q_EMIT columnFilterAboutToChange();
     if(keys.isEmpty()) columnFilters_.remove(column);
     else columnFilters_.insert(column, keys);
+    refilter();
+    Q_EMIT columnFilterChanged();
+}
+
+void ExplorerFolderProxy::restoreColumnFilters(const QHash<int, QSet<QString>>& filters) {
+    if(columnFilters_ == filters) return;
+    calendar_ = ExplorerFilterRules::Calendar::at(QDateTime::currentDateTime(), QLocale().firstDayOfWeek());
+    takeRanks();
+    Q_EMIT columnFilterAboutToChange();
+    columnFilters_ = filters;
     refilter();
     Q_EMIT columnFilterChanged();
 }
@@ -646,7 +652,6 @@ Qt::ItemFlags ExplorerFolderProxy::flags(const QModelIndex& index) const {
 void ExplorerFolderProxy::setSourceModel(QAbstractItemModel* model) {
     if(model != sourceModel()) {   // another folder: what was checked for the last one is not about this one
         columnFilters_.clear();
-        knownGroups_.clear();
     }
     folderModelSource_ = qobject_cast<Fm::FolderModel*>(model) != nullptr;
     kept_.clear();   // the pictures of another folder

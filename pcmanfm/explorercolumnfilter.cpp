@@ -29,6 +29,8 @@ Calendar Calendar::at(const QDateTime& now, Qt::DayOfWeek firstDayOfWeek) {
     c.yesterday = start(d.addDays(-1));
     const QDate week = d.addDays(-((d.dayOfWeek() - int(firstDayOfWeek) + 7) % 7));
     c.week = start(week);
+    c.nextWeek = start(week.addDays(7));
+    c.afterNextWeek = start(week.addDays(14));
     c.lastWeek = start(week.addDays(-7));
     const QDate month(d.year(), d.month(), 1);
     c.month = start(month);
@@ -65,7 +67,7 @@ ExplorerFilterGroup nameGroup(const QString& displayName, bool label) {
 ExplorerFilterGroup sizeGroup(quint64 bytes, bool label) {
     constexpr quint64 KB = 1024, MB = KB * 1024, GB = MB * 1024;
     if(bytes == 0) return {QStringLiteral("empty"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Vazio (0 KB)") : QString(), 0};
-    if(bytes <= 16 * KB) return {QStringLiteral("tiny"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Minúsculo (0 a 16 KB)") : QString(), 1};
+    if(bytes <= 16 * KB - 2) return {QStringLiteral("tiny"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Minúsculo (0 a 16 KB)") : QString(), 1};
     if(bytes <= MB) return {QStringLiteral("small"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Pequeno (16 KB a 1 MB)") : QString(), 2};
     if(bytes <= 128 * MB) return {QStringLiteral("medium"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Médio (1 a 128 MB)") : QString(), 3};
     if(bytes <= GB) return {QStringLiteral("large"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Grande (128 MB a 1 GB)") : QString(), 4};
@@ -77,8 +79,10 @@ ExplorerFilterGroup unspecifiedGroup(bool label) { return {QStringLiteral("unspe
 
 ExplorerFilterGroup dateGroup(qint64 secs, const Calendar& c, bool label) {
     if(secs <= 0) return unspecifiedGroup(label);
-    // the names and the order (oldest first) are the list's on the reference; last year and before are all "a long time ago"
-    if(secs >= c.afterTomorrow) return {QStringLiteral("future"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Alguma data futura") : QString(), 9};
+    // names, order (oldest first) and limits measured; last year and before are all "a long time ago". NOT measured: the days of this week after
+    // tomorrow (the reference's today was a Saturday) go to "some future date".
+    if(secs >= c.afterNextWeek || (secs >= c.afterTomorrow && secs < c.nextWeek)) return {QStringLiteral("future"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Alguma data futura") : QString(), 10};
+    if(secs >= c.afterTomorrow) return {QStringLiteral("nextweek"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Próxima semana") : QString(), 9};
     if(secs >= c.tomorrow) return {QStringLiteral("tomorrow"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Amanhã") : QString(), 8};
     if(secs >= c.today) return {QStringLiteral("today"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Hoje") : QString(), 7};
     if(secs >= c.yesterday) return {QStringLiteral("yesterday"), label ? QCoreApplication::translate("PCManFM::ExplorerColumnFilter", "Ontem") : QString(), 6};
@@ -155,7 +159,7 @@ QRect ExplorerColumnFilterPopup::checkRect(int row) const {
 
 void ExplorerColumnFilterPopup::popupAt(const QPoint& corner, int headerHeight, const QRect& anchor) {
     anchor_ = anchor;
-    byKeyboard_ = false;
+    cancelled_ = false;
     pressed_ = -1;
     const QScreen* screen = QGuiApplication::screenAt(corner);
     if(!screen) screen = this->screen();
@@ -187,12 +191,25 @@ void ExplorerColumnFilterPopup::popupAt(const QPoint& corner, int headerHeight, 
     setFocus(Qt::PopupFocusReason);
 }
 
+QSet<QString> ExplorerColumnFilterPopup::checkedKeys() const {
+    QSet<QString> keys;
+    for(const Row& r : rows_) if(r.checked) keys.insert(r.key);
+    return keys;
+}
+
 void ExplorerColumnFilterPopup::toggle(int row) {
     if(row < 0 || row >= rows_.size()) return;
     rows_[row].checked = !rows_[row].checked;
     update();
-    const Row r = rows_.at(row);
-    Q_EMIT toggled(r.key, r.checked);
+    Q_EMIT changed(checkedKeys());
+}
+
+void ExplorerColumnFilterPopup::chooseOnly(int row) {
+    if(row < 0 || row >= rows_.size()) return;
+    const QSet<QString> only{rows_.at(row).key};
+    for(int i = 0; i < rows_.size(); ++i) rows_[i].checked = i == row;
+    Q_EMIT changed(only);
+    hide();
 }
 
 int ExplorerColumnFilterPopup::rowAt(const QPoint& pos) const {
@@ -264,9 +281,14 @@ void ExplorerColumnFilterPopup::mousePressEvent(QMouseEvent* e) {
 }
 
 void ExplorerColumnFilterPopup::mouseReleaseEvent(QMouseEvent* e) {
-    const int row = e->button() == Qt::LeftButton ? rowAt(e->position().toPoint()) : -1;
-    if(row >= 0 && row == pressed_) toggle(row);
-    pressed_ = -1;
+    const QPoint pos = e->position().toPoint();
+    const int row = e->button() == Qt::LeftButton ? rowAt(pos) : -1;
+    const int pressed = std::exchange(pressed_, -1);
+    if(row < 0 || row != pressed) return;
+    // the side of the check box toggles it; the picture and the name pick that group alone
+    const int fromStart = isRightToLeft() ? rowRect(row).right() - pos.x() : pos.x() - rowRect(row).left();
+    if(fromStart + kBorder < kPlateX) toggle(row);
+    else chooseOnly(row);
 }
 
 void ExplorerColumnFilterPopup::wheelEvent(QWheelEvent* e) {
@@ -285,16 +307,15 @@ void ExplorerColumnFilterPopup::keyPressEvent(QKeyEvent* e) {
     const int n = int(rows_.size());
     int to = current_;
     switch(e->key()) {
-    case Qt::Key_Escape: byKeyboard_ = true; hide(); return;
+    case Qt::Key_Escape: cancelled_ = true; hide(); return;
     case Qt::Key_Down: to = current_ + 1; break;
     case Qt::Key_Up: to = current_ - 1; break;
     case Qt::Key_PageDown: to = current_ + visibleRows(); break;
     case Qt::Key_PageUp: to = current_ - visibleRows(); break;
     case Qt::Key_Home: to = 0; break;
     case Qt::Key_End: to = n - 1; break;
-    case Qt::Key_Space: case Qt::Key_Return: case Qt::Key_Enter:
-        if(!e->isAutoRepeat()) toggle(current_);
-        return;
+    case Qt::Key_Space: if(!e->isAutoRepeat()) toggle(current_); return;
+    case Qt::Key_Return: case Qt::Key_Enter: if(!e->isAutoRepeat()) chooseOnly(current_); return;   // (NOT measured: as a click on the name)
     default: return;
     }
     if(n == 0) return;
@@ -305,7 +326,7 @@ void ExplorerColumnFilterPopup::keyPressEvent(QKeyEvent* e) {
 
 void ExplorerColumnFilterPopup::hideEvent(QHideEvent* e) {
     QWidget::hideEvent(e);
-    Q_EMIT closed(byKeyboard_);
+    Q_EMIT closed(cancelled_);
 }
 
 // ---- the arrows of a header -----------------------------------------------------------------------------------------------------------------
@@ -336,8 +357,7 @@ void ExplorerColumnFilterHeader::watchProxy() {
     if(watched_) watched_->disconnect(this);
     watched_ = now;
     if(!now) return;
-    connect(now, &ExplorerFolderProxy::columnFilterAboutToChange, this, &ExplorerColumnFilterHeader::saveSelection);
-    connect(now, &ExplorerFolderProxy::columnFilterChanged, this, &ExplorerColumnFilterHeader::restoreSelection);
+    connect(now, &ExplorerFolderProxy::columnFilterAboutToChange, this, &ExplorerColumnFilterHeader::clearSelection);
     connect(now, &QAbstractItemModel::modelAboutToBeReset, this, [this] {   // another folder
         if(popup_) popup_->hide();
         setFocusSection(-1);
@@ -390,17 +410,13 @@ void ExplorerColumnFilterHeader::open(int section) {
     popup->setLayoutDirection(header_->layoutDirection());
     popup->setFont(header_->font());
     popup->setRows(rows);
-    connect(popup, &ExplorerColumnFilterPopup::toggled, this, [this, section](const QString& key, bool on) {
-        if(ExplorerFolderProxy* m = proxy()) {
-            QSet<QString> keys = m->columnFilter(section);
-            if(on) keys.insert(key);
-            else keys.remove(key);
-            m->setColumnFilter(section, keys);
-        }
+    connect(popup, &ExplorerColumnFilterPopup::changed, this, [this, section](const QSet<QString>& keys) {
+        if(ExplorerFolderProxy* m = proxy()) m->setColumnFilter(section, keys);
     });
-    connect(popup, &ExplorerColumnFilterPopup::closed, this, [this, popup](bool byKeyboard) {
+    connect(popup, &ExplorerColumnFilterPopup::closed, this, [this, popup, section, checked](bool cancelled) {
         if(popup != popup_) return;
-        if(!byKeyboard) setFocusSection(-1);
+        if(!cancelled) setFocusSection(-1);
+        else if(ExplorerFolderProxy* m = proxy()) m->setColumnFilter(section, checked);   // Esc: as it was
         tree_->setFocus(Qt::PopupFocusReason);
         popup->deleteLater();
     });
@@ -412,50 +428,10 @@ void ExplorerColumnFilterHeader::open(int section) {
     popup->popupAt(corner, height, QRect(header_->viewport()->mapToGlobal(arrow.topLeft()), arrow.size()));
 }
 
-// A filter changes which rows exist. The selection is taken out before and only what is still there is selected again: a selection that covers the
-// whole list would otherwise grow to cover the rows that come back (QItemSelectionModel keeps "everything selected" across a new layout).
-void ExplorerColumnFilterHeader::saveSelection() {
-    saved_.clear();
-    savedCurrent_ = nullptr;
-    ExplorerFolderProxy* model = proxy();
-    QItemSelectionModel* selection = tree_->selectionModel();
-    if(!model || !selection) return;
-    savedCurrent_ = model->fileInfoFromIndex(selection->currentIndex()).get();
-    const QItemSelection ranges = selection->selection();
-    for(const QItemSelectionRange& range : ranges) {
-        for(int row = range.top(); row <= range.bottom(); ++row)
-            if(const auto info = model->fileInfoFromIndex(model->index(row, 0))) saved_.insert(info.get());
-    }
-    if(!saved_.isEmpty()) selection->clearSelection();
-}
-
-void ExplorerColumnFilterHeader::restoreSelection() {
-    ExplorerFolderProxy* model = proxy();
-    QItemSelectionModel* selection = tree_->selectionModel();
-    if(!model || !selection || (saved_.isEmpty() && !savedCurrent_)) return;
-    QItemSelection again;
-    QModelIndex current;
-    const int rows = model->rowCount();
-    int from = -1;
-    for(int row = 0; row <= rows; ++row) {
-        const void* info = row < rows ? static_cast<const void*>(model->fileInfoFromIndex(model->index(row, 0)).get()) : nullptr;
-        if(info && info == savedCurrent_) current = model->index(row, 0);
-        const bool wanted = info && saved_.contains(info);
-        if(wanted && from < 0) from = row;
-        else if(!wanted && from >= 0) {
-            again.append(QItemSelectionRange(model->index(from, 0), model->index(row - 1, 0)));
-            from = -1;
-        }
-    }
-    saved_.clear();
-    savedCurrent_ = nullptr;
-    // Qt's selection costs the square of its number of pieces (10 000 scattered ones took 36 s to put back in a list of 50 000): past this a
-    // scattered selection is not put back. Nothing hidden is selected either way.
-    constexpr int kMostPieces = 500;
-    if(again.size() > kMostPieces) again.clear();
-    if(!current.isValid() && rows > 0) current = model->index(0, 0);
-    if(current.isValid()) selection->setCurrentIndex(current, QItemSelectionModel::NoUpdate);
-    if(!again.isEmpty()) selection->select(again, QItemSelectionModel::Select | QItemSelectionModel::Rows);
+// Measured: applying or changing a filter clears the selection, also of what stays in sight, and taking it off does not bring it back. Cleared
+// BEFORE the rows change, so a selection of everything cannot grow over the rows that come back.
+void ExplorerColumnFilterHeader::clearSelection() {
+    if(QItemSelectionModel* selection = tree_->selectionModel()) selection->clearSelection();
 }
 
 bool ExplorerColumnFilterHeader::eventFilter(QObject* watched, QEvent* event) {
@@ -522,7 +498,9 @@ void explorerPaintFilterArrow(QPainter* painter, const QRect& cell, bool rtl, bo
                              : explorerContentTokens(dark).headerDivider;
     painter->fillRect(QRect(line, cell.top(), 1, cell.height()), lineColor);
     painter->setRenderHint(QPainter::Antialiasing, true);
-    painter->setPen(QPen(dark ? QColor(0xbb, 0xbb, 0xbb) : QColor(0x4a, 0x50, 0x55), filtered ? 1.4 : 1.0, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
+    // Windows draws the check mark black in both themes, so nobody sees it in the dark one: there it is drawn light here.
+    const QColor ink = filtered ? (dark ? QColor(0xde, 0xde, 0xde) : QColor(0x00, 0x00, 0x00)) : (dark ? QColor(0xbb, 0xbb, 0xbb) : QColor(0x4a, 0x50, 0x55));
+    painter->setPen(QPen(ink, filtered ? 1.4 : 1.0, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
     painter->setBrush(Qt::NoBrush);
     const qreal cx = rtl ? cell.left() + w / 2.0 : cell.right() + 1 - w / 2.0, top = cell.top() + 10.5;
     if(filtered) painter->drawPolyline(QPolygonF({QPointF(cx - 4.5, top + 1.5), QPointF(cx - 1.5, top + 4.5), QPointF(cx + 4.5, top - 1.5)}));

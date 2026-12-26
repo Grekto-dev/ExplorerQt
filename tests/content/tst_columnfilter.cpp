@@ -24,6 +24,7 @@
 #include <QClipboard>
 #include <QCursor>
 #include <QHeaderView>
+#include <QLabel>
 #include <QLineEdit>
 #include <QMimeData>
 #include <QScrollBar>
@@ -138,9 +139,20 @@ class ColumnFilterTest : public QObject {
         click(popup, popup->checkRect(row).center());
         return true;
     }
-    static void closeList(QTreeView* tree) {
-        if(auto* popup = popupOf(tree)) QTest::keyClick(popup, Qt::Key_Escape);
+    static void closeList(QTreeView* tree) {   // as a click outside: what is checked stays (Esc would undo it)
+        if(auto* popup = popupOf(tree)) popup->hide();
         QTest::qWait(30);
+    }
+    static bool clickName(ExplorerColumnFilterPopup* popup, const QString& label) {
+        const int row = rowOf(popup, label);
+        if(row < 0) return false;
+        click(popup, popup->rowRect(row).topLeft() + QPoint(70, 12));
+        return true;
+    }
+    static void selectAllOf(QTreeView* tree) {
+        tree->setFocus();
+        QTest::keyClick(tree, Qt::Key_A, Qt::ControlModifier);
+        QTest::qWait(260);
     }
     // the list is opened, `label` is checked (or unchecked) and the list closed
     static bool toggle(QTreeView* tree, int column, const QString& label) {
@@ -208,11 +220,15 @@ private Q_SLOTS:
         QCOMPARE(nameGroup(u"alfa"_s).key, nameGroup(u"Eco"_s).key);
         QCOMPARE(nameGroup(u"Água"_s).key, nameGroup(u"alfa"_s).key);
         QVERIFY(nameGroup(u"alfa"_s).key != nameGroup(u"kilo"_s).key);
-        QCOMPARE(sizeGroup(100).key, sizeGroup(16 * 1024).key);
-        QVERIFY(sizeGroup(16 * 1024 + 1).key != sizeGroup(100).key);
+        const qint64 KB = 1024, MB = KB * KB, GB = MB * KB;   // the limits measured on the reference, to the byte
+        for(const auto& [bytes, key] : {std::pair<qint64, QString>(0, u"empty"_s), {1, u"tiny"_s}, {16382, u"tiny"_s}, {16383, u"small"_s}, {MB, u"small"_s}, {MB + 1, u"medium"_s},
+                                        {128 * MB, u"medium"_s}, {128 * MB + 1, u"large"_s}, {GB, u"large"_s}, {GB + 1, u"huge"_s}, {4 * GB, u"huge"_s}, {4 * GB + 1, u"giant"_s}})
+            QCOMPARE(sizeGroup(quint64(bytes)).key, key);
         const Calendar c = Calendar::at(QDateTime(QDate(2026, 12, 23), QTime(12, 0)), Qt::Sunday);
         const auto at = [&](int y, int m, int d, int h = 12) { return dateGroup(QDateTime(QDate(y, m, d), QTime(h, 0)).toSecsSinceEpoch(), c).key; };
-        QCOMPARE(at(2027, 1, 2), u"future"_s);
+        QCOMPARE(at(2027, 1, 3, 0), u"future"_s);
+        QCOMPARE(at(2027, 1, 2, 23), u"nextweek"_s);
+        QCOMPARE(at(2026, 12, 28, 0), u"nextweek"_s);
         QCOMPARE(at(2026, 12, 24, 0), u"tomorrow"_s);
         QCOMPARE(at(2026, 12, 23, 0), u"today"_s);
         QCOMPARE(at(2026, 12, 22, 23), u"yesterday"_s);
@@ -311,38 +327,30 @@ private Q_SLOTS:
         QCOMPARE(shown(tree).size(), 2);
     }
 
+    // Measured: a change of filter clears the selection, and taking the filter off does not bring it back.
     void whatIsHiddenIsNeverSelected() {
         auto w = open(dir(), 6);
         TabPage* page = w->currentPage();
         QTreeView* tree = treeOf(*w);
-        tree->setFocus();
-        QTest::keyClick(tree, Qt::Key_A, Qt::ControlModifier);
-        QTRY_COMPARE(selected(page).size(), 6);
-        QTest::qWait(260);
+        selectAllOf(tree);
+        QCOMPARE(selected(page).size(), 6);
         QVERIFY(toggle(tree, kType, typeOf(u"a.pdf"_s)));
+        QCOMPARE(selected(page), QStringList());
+        QVERIFY2(!page->statusText(TabPage::StatusTextSelectedFiles).contains(u"6 "_s), qPrintable(page->statusText(TabPage::StatusTextSelectedFiles)));
+        selectAllOf(tree);
         QCOMPARE(selected(page), QStringList({u"lima.pdf"_s, u"zulu.pdf"_s}));
-        QVERIFY2(page->statusText(TabPage::StatusTextSelectedFiles).startsWith(u"2 "_s), qPrintable(page->statusText(TabPage::StatusTextSelectedFiles)));
-        // taking the filter off must not spread the selection over what comes back
         QVERIFY(toggle(tree, kType, typeOf(u"a.pdf"_s)));
         QCOMPARE(shown(tree).size(), 6);
-        QCOMPARE(selected(page), QStringList({u"lima.pdf"_s, u"zulu.pdf"_s}));
-        // Ctrl+A while filtered takes what is shown
-        QVERIFY(toggle(tree, kType, typeOf(u"a.txt"_s)));
         QCOMPARE(selected(page), QStringList());
-        tree->setFocus();
-        QTest::keyClick(tree, Qt::Key_A, Qt::ControlModifier);
-        QTRY_COMPARE(selected(page), QStringList({u"alfa.txt"_s, u"bravo.txt"_s, u"kilo.txt"_s}));
     }
 
     void cutDragAndDeleteReachOnlyWhatIsShown() {
         auto w = open(dir(), 6);
         TabPage* page = w->currentPage();
         QTreeView* tree = treeOf(*w);
-        tree->setFocus();
-        QTest::keyClick(tree, Qt::Key_A, Qt::ControlModifier);
-        QTest::qWait(260);
+        selectAllOf(tree);
         QVERIFY(toggle(tree, kType, typeOf(u"a.pdf"_s)));
-        tree->setFocus();
+        selectAllOf(tree);
         // Cut
         QTest::keyClick(tree, Qt::Key_X, Qt::ControlModifier);
         const auto pasted = [] {
@@ -456,17 +464,42 @@ private Q_SLOTS:
         QTest::keyClick(popup, Qt::Key_Down);
         QTest::keyClick(popup, Qt::Key_Space);
         QCOMPARE(shown(tree), QStringList({u"kilo.txt"_s, u"lima.pdf"_s}));
-        QTest::keyClick(popup, Qt::Key_Return);
-        QCOMPARE(shown(tree).size(), 6);
         QTest::keyClick(popup, Qt::Key_End);
         QCOMPARE(popup->currentRow(), popup->rowCount() - 1);
         QTest::keyClick(popup, Qt::Key_Escape);
         QTRY_VERIFY(!popupOf(tree));
-        QCOMPARE(filterOf(tree)->focusSection(), kName);   // measured: after Esc the column keeps the frame
+        QCOMPARE(shown(tree).size(), 6);   // measured: Esc undoes what was checked since the list opened
+        QCOMPARE(filterOf(tree)->focusSection(), kName);   // and the column keeps the frame
         // another column takes it away
         const QRect date = filterOf(tree)->cellRect(kDate);
         click(tree->header()->viewport(), QPoint(date.left() + 30, date.center().y()));
         QCOMPARE(filterOf(tree)->focusSection(), -1);
+        // a click outside keeps what was checked
+        popup = openList(tree, kName);
+        QVERIFY(popup && check(popup, u"A – E"_s));
+        press(popup, QPoint(-30, 200));
+        QTest::qWait(50);
+        QVERIFY(!popupOf(tree));
+        QCOMPARE(shown(tree).size(), 3);
+        // Esc undoes back to what there was when it opened, not to nothing
+        popup = openList(tree, kName);
+        QVERIFY(popup && check(popup, u"F – L"_s));
+        QCOMPARE(shown(tree).size(), 5);
+        QTest::keyClick(popup, Qt::Key_Escape);
+        QCOMPARE(shown(tree).size(), 3);
+        // the name of a group picks it alone and closes the list
+        popup = openList(tree, kName);
+        QVERIFY(popup && clickName(popup, u"S – Z"_s));
+        QTest::qWait(50);
+        QVERIFY(!popupOf(tree));
+        QCOMPARE(shown(tree), QStringList({u"zulu.pdf"_s}));
+        // Enter does as the name
+        popup = openList(tree, kName);
+        QVERIFY(popup);
+        QCOMPARE(popup->rowCount(), 3);   // its own column keeps every group
+        QTest::keyClick(popup, Qt::Key_Return);
+        QTRY_VERIFY(!popupOf(tree));
+        QCOMPARE(shown(tree).size(), 3);
         // a press on the arrow that opened the list closes it and opens nothing
         popup = openList(tree, kDate);
         QVERIFY(popup);
@@ -476,6 +509,60 @@ private Q_SLOTS:
         release(titles, arrow);
         QTest::qWait(100);
         QVERIFY(!popupOf(tree));
+    }
+
+    // Measured: Back and Forward bring the filter of that entry back; Up or going to the folder again do not.
+    void theHistoryBringsTheFilterBack() {
+        const QString inner = dir() + u"/echo folder"_s;
+        write(inner + u"/in.txt"_s, 3);
+        auto w = open(dir(), 6);
+        TabPage* page = w->currentPage();
+        QVERIFY(toggle(treeOf(*w), kType, typeOf(u"a.pdf"_s)));
+        page->chdir(fp(inner));
+        QTRY_COMPARE(treeOf(*w)->model()->rowCount(), 1);
+        QVERIFY(!proxyOf(treeOf(*w))->hasColumnFilter());
+        page->backward();
+        QTRY_COMPARE(treeOf(*w)->model()->rowCount(), 2);
+        QVERIFY(proxyOf(treeOf(*w))->hasColumnFilter());
+        page->forward();
+        QTRY_COMPARE(treeOf(*w)->model()->rowCount(), 1);
+        page->up();
+        QTRY_COMPARE(treeOf(*w)->model()->rowCount(), 6);
+        QVERIFY(!proxyOf(treeOf(*w))->hasColumnFilter());
+        // a long walk: the history drops its oldest entries and the filters stay with theirs
+        QVERIFY(toggle(treeOf(*w), kType, typeOf(u"a.pdf"_s)));
+        for(int i = 0; i < 12; ++i) { page->chdir(fp(i % 2 ? dir() : other())); QTest::qWait(40); }
+        page->chdir(fp(inner));
+        QTRY_COMPARE(treeOf(*w)->model()->rowCount(), 1);
+        for(int i = 0; i < 9; ++i) { page->backward(); QTest::qWait(60); QVERIFY2(!proxyOf(treeOf(*w))->hasColumnFilter(), qPrintable(QString::number(i))); }
+    }
+
+    void theViewModesKeepTheFilter() {
+        auto w = open(dir(), 6);
+        QVERIFY(toggle(treeOf(*w), kType, typeOf(u"a.pdf"_s)));
+        QVERIFY(explorerApplyViewMode(w->currentPage(), "l"));
+        QTest::qWait(300);
+        QCOMPARE(w->currentPage()->folderView()->childView()->model()->rowCount(), 2);
+        QVERIFY(explorerApplyViewMode(w->currentPage(), "details"));
+        QTest::qWait(300);
+        QCOMPARE(treeOf(*w)->model()->rowCount(), 2);
+    }
+
+    // The files a filter asked for can leave the folder: the list is then empty, with the folder's own words, and only the filtered column opens.
+    void anEmptyResult() {
+        auto w = open(dir(), 6);
+        QTreeView* tree = treeOf(*w);
+        QVERIFY(toggle(tree, kType, typeOf(u"a.pdf"_s)));
+        QVERIFY(QFile::remove(dir() + u"/lima.pdf"_s) && QFile::remove(dir() + u"/zulu.pdf"_s));
+        QTRY_COMPARE_WITH_TIMEOUT(tree->model()->rowCount(), 0, 8000);
+        auto* label = w->findChild<QLabel*>(u"explorerEmptyLabel"_s);
+        QTRY_VERIFY(label && label->isVisible());
+        QVERIFY(!openList(tree, kName));
+        auto* popup = openList(tree, kType);
+        QVERIFY(popup);
+        QCOMPARE(popup->rowCount(), 2);   // the groups there are; the checked one, with nothing left, is not listed
+        QVERIFY(check(popup, typeOf(u"a.txt"_s)));
+        QCOMPARE(shown(tree).size(), 3);   // the box redid the filter of the column with what the list shows
     }
 
     void manyGroupsScroll() {
@@ -595,6 +682,7 @@ private Q_SLOTS:
         QVERIFY(toggle(tree, Fm::FolderModel::ColumnFileOwner, u"/home/u/two"_s));
         QCOMPARE(shown(tree), QStringList({u"b.txt"_s}));
         QVERIFY(toggle(tree, Fm::FolderModel::ColumnFileOwner, u"/home/u/two"_s));
+        QCOMPARE(shown(tree).size(), 2);
         auto* popup = openList(tree, Fm::FolderModel::ColumnFileDTime);
         QVERIFY(popup);
         QCOMPARE(labels(popup), QStringList({u"Há muito tempo"_s, u"Hoje"_s}));   // oldest first, as measured
@@ -677,14 +765,16 @@ private Q_SLOTS:
         QCOMPARE(labels(popup()), QStringList({u"A – E"_s, u"M – R"_s, u"S – Z"_s}));
         QVERIFY(check(popup(), u"M – R"_s));
         QCOMPARE(page->visibleIds(), QStringList({u"m"_s}));
-        QCOMPARE(page->selectedIds(), QStringList({u"m"_s}));
+        QCOMPARE(page->selectedIds(), QStringList());
         QVERIFY(check(popup(), u"M – R"_s));
         QCOMPARE(page->itemCount(), 3);
-        QCOMPARE(page->selectedIds(), QStringList({u"m"_s}));
         QVERIFY(check(popup(), u"S – Z"_s));
-        QCOMPARE(page->selectedIds(), QStringList());
+        QCOMPARE(page->itemCount(), 1);
         QTest::keyClick(popup(), Qt::Key_Escape);
         QTRY_VERIFY(!popup());
+        QCOMPARE(page->itemCount(), 3);
+        click(vp, arrow(0));
+        QTRY_VERIFY(popup() && check(popup(), u"A – E"_s));
         // leaving This PC forgets it
         w->currentPage()->chdir(fp(dir()));
         QTRY_VERIFY(!page->isActive());

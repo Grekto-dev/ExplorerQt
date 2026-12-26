@@ -244,9 +244,7 @@ void View::updateEmptyLabel() {
         QPalette p = emptyLabel_->palette();
         p.setColor(QPalette::WindowText, c);
         emptyLabel_->setPalette(p);
-        const auto* proxy = qobject_cast<const ExplorerFolderProxy*>(model());
-        emptyLabel_->setText(proxy && proxy->hasColumnFilter() ? QCoreApplication::translate("ExplorerContent", "Nenhum item corresponde ao filtro.")
-                                                               : QCoreApplication::translate("ExplorerContent", "This folder is empty."));
+        emptyLabel_->setText(QCoreApplication::translate("ExplorerContent", "This folder is empty."));
         emptyLabel_->adjustSize();
         emptyLabel_->move((child->viewport()->width() - emptyLabel_->width()) / 2, 10);
         emptyLabel_->raise();

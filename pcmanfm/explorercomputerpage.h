@@ -351,7 +351,7 @@ private:
     void setColumnFilter(int column, const QSet<QString>& keys);
     void setFilterFocus(int column);
     bool passesColumnFilters(const ExplorerDriveEntry& entry, int exceptColumn) const;
-    void dropHidden();                               // what a filter hides is not selected
+    void dropHidden();                               // what the name filter hides is not selected
     QHash<int, QSet<QString>> columnFilters_;
     QPointer<class ExplorerColumnFilterPopup> filterPopup_;
     int filterFocus_ = -1, pressedArrow_ = -1;
