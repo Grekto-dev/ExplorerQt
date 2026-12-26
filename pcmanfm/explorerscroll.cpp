@@ -57,15 +57,19 @@ int destination(const Units& u, int value, int extent, int maximum, int notches,
     const int step = page ? qMax(1, whole) : u.columns ? qAbs(notches) : qMax(1, int(qMin(qint64(linesOf(c)) * qAbs(notches), qint64(whole) - 1)));
 
     if(notches > 0) {
-        if(page || u.columns) {
+        if(u.columns) {
             int to = first;
             for(int n = 0; n < step && to < u.count; ++n) to = rowAfter(to);
             return qBound(value, to < u.count ? u.start(to) : maximum, maximum);
         }
-        int next = 0, last = u.count;   // the first item that does not end on the screen (a px more or less is the rounding of a size)
+        int next = 0, last = u.count;   // the first item that does not end on the screen
         while(next < last) {
             const int mid = (next + last) / 2;
-            if(u.end(mid) <= value + extent + 1) next = mid + 1; else last = mid;
+            if(u.end(mid) <= value + extent) next = mid + 1; else last = mid;
+        }
+        if(page) {
+            if(next < u.count && u.start(next) <= value) next = rowAfter(next);   // (one that is higher than the screen)
+            return qBound(value, next < u.count ? u.start(next) : maximum, maximum);
         }
         for(int n = 1; n < step && next < u.count; ++n) next = rowAfter(next);
         return qBound(value, next < u.count ? u.end(next) - extent : maximum, maximum);

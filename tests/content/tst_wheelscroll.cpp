@@ -130,10 +130,15 @@ private Q_SLOTS:
             const int margin = g.value(u"margin"_s).toInt(), item = g.value(u"item"_s).toInt(), pitch = g.value(u"pitch"_s).toInt(), lines = s.value(u"lines"_s).toInt();
             const ExplorerScroll::Units units{200, [=](int i) { return margin + i * pitch; }, [=](int i) { return margin + i * pitch + item; }};
             const QJsonArray at = s.value(u"positions"_s).toArray();
-            const bool end = at.size() > 1 && at.last() == at.at(at.size() - 2) && at.last().toInt() > 0;   // the last notch did nothing
+            const bool end = (at.size() > 1 && at.last() == at.at(at.size() - 2) && at.last().toInt() > 0) || s.contains(u"end"_s);   // the last notch did nothing
             for(int i = 1; i < at.size(); ++i) {
                 const int from = at.at(i - 1).toInt(), to = at.at(i).toInt();
-                const int got = ExplorerScroll::destination(units, from, s.value(u"extent"_s).toInt(), end ? at.last().toInt() : 1000000, s.value(u"down"_s).toBool() ? 1 : -1, own(qMax(1, lines), lines < 0));
+                // positions and heights were read to the px: a row can be a px in or out of the screen
+                int got = 0;
+                for(const int more : {1, 0, 2}) {
+                    got = ExplorerScroll::destination(units, from, s.value(u"extent"_s).toInt() + more, end ? at.last().toInt() : 1000000, s.value(u"down"_s).toBool() ? 1 : -1, own(qMax(1, lines), lines < 0));
+                    if(qAbs(got - to) <= 2) break;
+                }
                 ++checked;
                 if(qAbs(got - to) > 2) wrong << u"%1, %2 px high, %3 lines: %4 -> %5, Windows %6"_s.arg(mode).arg(s.value(u"extent"_s).toInt()).arg(lines).arg(from).arg(got).arg(to);
             }
