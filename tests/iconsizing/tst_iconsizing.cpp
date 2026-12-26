@@ -377,6 +377,49 @@ private Q_SLOTS:
         QVERIFY(qAbs(qMax(folder.box.width(), folder.box.height()) - IconFrame::frameFraction(IconFrame::Category::Folder, 96) * 96) <= 1.5);
     }
 
+    // The sheets of audio, video, picture and PowerShell script have hand-drawn 16 and 32 px variants. The frame step redraws the large art
+    // whenever a variant's ink is not the frame of that size, so the painted icon is compared with the variant itself, pixel for pixel.
+    void theHandDrawnSmallVariantsReachTheScreen_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void theHandDrawnSmallVariantsReachTheScreen() {
+        QFETCH(bool, dark);
+        ShapedSet fixture;
+        QVERIFY(fixture.ok());
+        // A downloaded icon wins over the redraw: without these three in the set it is the redraw that is on screen.
+        WindowsIcons::Manifest m = WindowsIcons::manifest();
+        for(const char* role : {"audio", "video", "image"}) {
+            const QString file = m.fileFor(QLatin1String(role));
+            for(auto it = m.roles.begin(); it != m.roles.end();) it = it.value() == file ? m.roles.erase(it) : std::next(it);
+        }
+        WindowsIcons::setManifestForTest(m);
+        QVERIFY(WindowsIcons::load(nullptr, false));
+        QApplication::setPalette(palette(dark));
+        ExplorerIcons::setWindowsSetPreferred(true);
+        ExplorerIcons::installTheme();
+        const QString theme = dark ? QStringLiteral("win11-redrawn-dark") : QStringLiteral("win11-redrawn");
+        QHash<QString, QImage> at16;
+        for(const QString& role : {QStringLiteral("audio"), QStringLiteral("video"), QStringLiteral("image"), QStringLiteral("file-ps1")}) {
+            QVERIFY2(ExplorerIcons::hasRedrawnArt(role) && !ExplorerIcons::hasWindowsArt(role), qPrintable(role));
+            for(const auto& [side, dpr] : {std::pair{16, 1}, std::pair{32, 1}, std::pair{16, 2}}) {
+                const int box = side * dpr;
+                const QString variant = QStringLiteral(":/icons/%1/%2x%2/mimetypes/%3.svg").arg(theme).arg(box).arg(role);
+                QVERIFY2(QFile::exists(variant), qPrintable(variant));
+                const QImage want = QIcon(variant).pixmap(QSize(box, box), 1.0).toImage().convertToFormat(QImage::Format_ARGB32);
+                const QImage got = measure(ExplorerIcons::icon(role), side, dpr).image;
+                QVERIFY2(got == want, qPrintable(QStringLiteral("%1 at %2 px x%3 is not its %4 px drawing").arg(role).arg(side).arg(dpr).arg(box)));
+                if(box == 16) at16.insert(role, got);
+            }
+        }
+        // audio and video were one and the same drawing: at 16 px they must tell each other apart at a glance (a quarter of the box)
+        int differing = 0;
+        for(int y = 0; y < 16; ++y)
+            for(int x = 0; x < 16; ++x) differing += at16.value(QStringLiteral("audio")).pixel(x, y) != at16.value(QStringLiteral("video")).pixel(x, y);
+        QVERIFY2(differing >= 64, qPrintable(QStringLiteral("audio and video differ in %1 pixels of 256").arg(differing)));
+    }
+
     void aThemeChangeReframesWhatWasCached() {
         ShapedSet fixture;
         QVERIFY(fixture.ok());

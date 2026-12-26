@@ -17,6 +17,11 @@ render time, downstream of the three layers of the Windows theme (downloaded Hay
    `spreadsheet`, `presentation`, `code`, `csv`…) from 1/3 to 12 units of 256 (4.7 %), with navy ink: in the 106 px box, a ~5 px stroke
    against the ~1 px stroke of the `.ico` files. Now 4 units (≈1.7 px at 106 px; 0.75 px at 48 px; Hayden's `.ico` has 3 units, in gray ink; the navy color stays the same and the 3:1 contrast against the light sheet is kept).
 
+**A hand-drawn `@16` / `@32` variant reaches the screen only when its ink already is the frame of that size** (16 px at 16, 28 px at 32, half a
+pixel of tolerance). Otherwise the large art is redrawn to fit and the variant is never seen. The sheets of `audio`, `video`, `image` and
+`file-ps1` are drawn to these numbers (`theHandDrawnSmallVariantsReachTheScreen`, `tst_iconsizing`). Measured at 1x in the app, the `@32` of 19
+other sheet roles is still not used (30 to 32 px of ink), nor is the `@16` of `file-config` and `pdf`.
+
 ## Windows rule (measured on the VM, 2026-11-29)
 
 `IShellItemImageFactory` (`SIIGBF_ICONONLY`, no thumbnail) for 44 items of a fixtures folder at sizes 16/24/32/48/96/106/256, plus Explorer screenshots
