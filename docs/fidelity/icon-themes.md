@@ -105,7 +105,7 @@ Roles: **170**. Source in the Windows theme: **Hayden 47** · **Redraw 112** · 
 | `trash` | Hayden | `Icons/objects/recyclebinempty.ico` (also redrawn; Hayden wins) |
 | `tree-expand` | Redraw | `icons/clean/svg/tree-expand.svg` |
 | `usb` | Fluent | `icons/fluent/svg/ic_fluent_usb_stick_24_filled.svg` |
-| `user-home` | Hayden | `Icons/folders/user.ico` |
+| `user-home` | Hayden | `Icons/folders/user.ico` (also redrawn; Hayden wins) |
 | `videos` | Hayden | `Icons/folders/videos.ico` (also redrawn; Hayden wins) |
 
 #### Command bar: 57 roles (Hayden 0, Redraw 49, Fluent 8)
