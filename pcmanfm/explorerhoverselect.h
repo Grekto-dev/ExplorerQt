@@ -7,6 +7,7 @@
 #ifndef EXPLORERHOVERSELECT_H
 #define EXPLORERHOVERSELECT_H
 
+#include <QList>
 #include <QObject>
 #include <QPersistentModelIndex>
 #include <QPoint>
@@ -27,8 +28,10 @@ public:
     explicit ExplorerHoverSelect(Fm::FolderView* view);
     void setDelay(int ms);                    // instead of FolderView::setAutoSelectionDelay(); 0 = resting selects nothing
     void watch(QAbstractItemView* list);      // the list of the view, whenever libfm made another one
-    void viewportEvent(QAbstractItemView* list, const QEvent* event);   // before libfm sees it
-    void park();                              // the items moved, or the wheel turned: the pointer has to move first
+    // An event of the viewport, before libfm sees it. True: libfm makes its clock with this event; call handled() when it is done with it.
+    bool viewportEvent(QAbstractItemView* list, const QEvent* event);
+    void handled();
+    void park();                              // the items moved, the wheel turned or a menu closed: the pointer has to move first
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
 private:
@@ -36,10 +39,13 @@ private:
     Fm::FolderView* view_;
     QPointer<QAbstractItemView> list_;
     int delay_;
-    // libfm's clock, caught when libfm makes it. It is stopped, never taken away (setAutoSelectionDelay(0) deletes it): the selection it makes may scroll the
-    // list, which comes back here while libfm is still using the clock.
+    // libfm's clock: a timer that the view got while libfm handled a hover event, running with our delay. (The view has timers of its own.)
+    // Parking stops it and does not take it away (setAutoSelectionDelay(0) deletes it): the selection it makes may scroll the list, which comes back here
+    // while libfm is still using the clock.
     QPointer<QObject> clock_;
     bool expectClock_ = false;
+    QList<QPointer<QObject>> made_;           // what the view got meanwhile
+    QObject* popups_ = nullptr;               // hears of menus that close; only while resting selects
     bool parked_ = true;
     QPoint seen_;                             // where the pointer was
     QPersistentModelIndex under_;             // the item there

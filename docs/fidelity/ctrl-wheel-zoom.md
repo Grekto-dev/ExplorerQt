@@ -53,4 +53,10 @@ Not measured: scale factors other than 100 %, a network place with items, Save A
 
 With "one click opens", libfm selects the item on which the pointer rests. It also counted from the hover events Qt sends when the items move under a still pointer, so a turn of the wheel (with Ctrl, and without it in 0.5.0 too) put one more file in the selection, and Delete took it. `ExplorerHoverSelect` lets libfm's clock run only after the pointer moved to another place of the screen since the last turn of the wheel, scroll, change of size, mode or layout. The item and its place are looked at again when the clock ends. The same in Open and Save.
 
+A menu that closes counts as such a change too: with the pointer left on one of three selected files, Esc used to leave only that one selected (0.5.0 as well). libfm keeps its clock to itself, so it is recognised as the active timer with our delay that the view gets while libfm handles a hover event. The view has other timers, and one of them (the end of a turn of the wheel, which lets the pictures load) was once taken for it.
+
 A size is taken from a file only when its mode has it (`ExplorerZoom::sizeIn`: 77 px are medium icons). 0.5.0 changes `DefaultView` and leaves a `DefaultIconSize` it does not know; that size counts for nothing and the next save takes it out.
+
+## The menu and the shortcuts
+
+View, its shortcuts and the buttons of the status bar take the way of the wheel (`TabPage::chooseViewMode`): the selection, the current item and, in the same layout, the place in the list stay. 0.5.0 dropped the selection between Details and the other modes. Unlike after the wheel, the list gets the focus and the pictures load at once.

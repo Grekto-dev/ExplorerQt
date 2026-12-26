@@ -71,7 +71,8 @@ public:
     // p20 (Ctrl + wheel): what changes between the two calls (mode, size) keeps the selection, the current item and the focus, places the list as Windows
     // does and loads no picture. The pictures of the final size are loaded when the wheel rests.
     void beginZoomStep();
-    void endZoomStep(bool sameLayout);   // only the size changed (Small icons and List are two layouts, for libfm the same one)
+    // `sameLayout`: only the size changed (Small icons and List are two layouts, for libfm the same one). `more`: other steps may follow, the pictures wait
+    void endZoomStep(bool sameLayout, bool more = true);
     bool zooming() const { return zoomStep_.has_value(); }
     static constexpr int kZoomSettleMs = 200;
 
@@ -131,6 +132,7 @@ private:
     void syncThumbnailSize();
     std::optional<ExplorerZoom::ListState> zoomStep_;
     ExplorerHoverSelect* hoverSelect_ = nullptr;
+    void settleZoom();
     QTimer* zoomSettle_ = nullptr;   // single shot, armed by a step only
     bool leftGesture_ = false;
     ExplorerDnd::AutoScroller* autoScroll_ = nullptr;

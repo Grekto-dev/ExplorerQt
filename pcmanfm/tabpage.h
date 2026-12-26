@@ -21,6 +21,7 @@
 #ifndef FM_TABPAGE_H
 #define FM_TABPAGE_H
 
+#include <functional>
 #include <QWidget>
 #include <QVBoxLayout>
 #include <QLineEdit>
@@ -381,6 +382,7 @@ protected Q_SLOTS:
 private:
     void freeFolder();
     void clearExplorerViewMode();
+    void chooseViewMode(const std::function<void()>& change);
     void rememberViewMode(const QString& key, const char* id);
     void onZoomWheel(int steps);
     static Settings::FolderViewDefault folderViewDefaultFor(const Fm::FilePath& p);
