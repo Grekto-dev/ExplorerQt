@@ -57,7 +57,7 @@
   "width": 15,
   "line_light": "#c3d3e0",
   "line_dark": "#565656",
-  "drawn_by_the_app": false,
-  "why": "it opens the filter of the column, which the application does not have"
+  "drawn_by_the_app": true,
+  "why": "it opens the filter of the column (docs/fidelity/column-filter.md, tst_columnfilter)"
  }
 }

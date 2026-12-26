@@ -994,8 +994,8 @@ void ExplorerContentStyle::drawControl(ControlElement element, const QStyleOptio
         QRect textRect = box.adjusted(first ? kTextPad + 8 : kTextPad - 1, 0, -kTextPad, 0);
         textRect.setHeight(qMin(textRect.height(), kHeaderDrawHeight) - kHeaderLabelLift);   // lifts the label: VM ink centre 12.0 below the header top, was 14.0
         if(const int room = explorerFilterTitleRoom(header, ho->section, option->state); room > 0) {   // the title ends where the arrow's line is
-            if(header->isRightToLeft()) textRect.setLeft(qMax(textRect.left(), option->rect.left() + room + 2));
-            else textRect.setRight(qMin(textRect.right(), option->rect.right() - room - 2));
+            if(header->isRightToLeft()) textRect.setLeft(qMax(textRect.left(), box.left() + room + 2));
+            else textRect.setRight(qMin(textRect.right(), box.right() - room - 2));
         }
         painter->save();
         painter->setPen(t.headerText);
