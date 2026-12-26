@@ -816,6 +816,17 @@ public:
     // the same for a process that only reads the file (Open / Save): `settings` is at the root of the file
     static ExplorerScroll::Choice readWheelScroll(const QSettings& settings);
 
+    // The check mark on a filtered column title in the dark theme ([FolderView] DarkFilterMark, in the file only while on). Off as on Windows;
+    // the light theme always has it (docs/fidelity/column-filter.md).
+    bool darkFilterMark() const {
+        return darkFilterMark_;
+    }
+    bool refreshDarkFilterMark();   // what the file says now, also when another process saved it
+    void setDarkFilterMark(bool value) {
+        darkFilterMark_ = value;
+    }
+    static bool readDarkFilterMark(const QSettings& settings);
+
     bool onlyUserTemplates() const {
         return onlyUserTemplates_;
     }
@@ -1166,6 +1177,7 @@ private:
     bool noItemTooltip_;
     bool scrollPerPixel_;
     ExplorerScroll::Choice wheelScroll_;
+    bool darkFilterMark_ = false;
 
     QSet<QString> hiddenPlaces_;
 

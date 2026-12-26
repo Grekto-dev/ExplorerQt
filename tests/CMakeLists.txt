@@ -98,6 +98,7 @@ endforeach()
 # p21: the filter of the column titles, with a real pointer; nothing hidden is selected or reached by an action (docs/fidelity/column-filter.md).
 add_executable(tst_columnfilter content/tst_columnfilter.cpp)
 target_compile_options(tst_columnfilter PRIVATE -fexceptions)
+target_include_directories(tst_columnfilter PRIVATE "${Qt6Gui_PRIVATE_INCLUDE_DIRS}")   # the pixels of the window (qpa/qplatformbackingstore.h)
 target_link_libraries(tst_columnfilter PRIVATE pcmanfm-core Qt6::Test)
 foreach(_dpr 1 1.5 2)
     add_test(NAME explorer-column-filter-dpr-${_dpr} COMMAND tst_columnfilter)

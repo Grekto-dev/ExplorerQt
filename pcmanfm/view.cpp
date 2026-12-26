@@ -59,6 +59,7 @@
 #include "explorercolumnfilter.h"
 #include "explorercontent.h"
 #include "explorerhoverselect.h"
+#include "explorercolumnfilter.h"
 #include "explorerscroll.h"
 #include "explorerdragdrop.h"
 #include <QChildEvent>
@@ -1076,6 +1077,7 @@ void View::updateFromSettings(Settings& settings) {
 
     setScrollPerPixel(true);   // the wheel is ExplorerScroll's, which counts px in every mode
     ExplorerScroll::setChoice(settings.wheelScroll());
+    explorerSetDarkFilterMark(settings.darkFilterMark());
 
     Fm::ProxyFolderModel* proxyModel = model();
     if(proxyModel) {

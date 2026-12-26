@@ -442,6 +442,7 @@ ExplorerScroll::Choice wheelFrom(const std::function<QVariant(const QString& key
 }
 
 const QString kClassicMenuKey = QStringLiteral("Behavior/ClassicContextMenu");
+const QString kDarkFilterMarkKey = QStringLiteral("FolderView/DarkFilterMark");
 const QString kDefaultViewKey = QStringLiteral("FolderView/DefaultView");
 const QString kDefaultIconSizeKey = QStringLiteral("FolderView/DefaultIconSize");
 const QString kDefaultSortColumnKey = QStringLiteral("FolderView/DefaultSortColumn");
@@ -461,7 +462,7 @@ void Settings::refreshSharedChoices() {
     const DiskStamp now = stampOf(persistedFile_);
     if(now == DiskStamp{} || now == diskStamp_) return;   // no such file, or the one this process already knows
     diskStamp_ = now;   // taken before reading: a file replaced while it is read has another stamp at the next call
-    const auto onDisk = valuesOnDisk(persistedFile_, QStringList{kClassicMenuKey, kDefaultViewKey, kDefaultIconSizeKey, kDefaultSortColumnKey, kDefaultSortOrderKey} + kWheelKeys);
+    const auto onDisk = valuesOnDisk(persistedFile_, QStringList{kClassicMenuKey, kDarkFilterMarkKey, kDefaultViewKey, kDefaultIconSizeKey, kDefaultSortColumnKey, kDefaultSortOrderKey} + kWheelKeys);
     if(!onDisk) {
         diskStamp_ = {};
         return;
@@ -476,6 +477,8 @@ void Settings::refreshSharedChoices() {
     };
     const bool classic = QVariant(onDisk->value(kClassicMenuKey)).toBool();   // false when the key is absent
     if(adopt(kClassicMenuKey, classicContextMenu_, classic)) classicContextMenu_ = classic;
+    const bool mark = QVariant(onDisk->value(kDarkFilterMarkKey)).toBool();
+    if(adopt(kDarkFilterMarkKey, darkFilterMark_, mark)) darkFilterMark_ = mark;
 
     const FolderViewDefault factory = factoryFolderViewDefault();   // a missing key is the factory value
     const QByteArray mode = folderModeOr(onDisk->value(kDefaultViewKey).toLatin1(), factory.mode);
@@ -513,6 +516,15 @@ void Settings::setWheelScroll(const ExplorerScroll::Choice& choice) {
     wheelScroll_ = choice;
     scrollPerPixel_ = !choice.custom || choice.smooth;
     for(const QString& key : kWheelKeys) persisted_.remove(key);
+}
+
+bool Settings::readDarkFilterMark(const QSettings& settings) {
+    return settings.value(kDarkFilterMarkKey, false).toBool();
+}
+
+bool Settings::refreshDarkFilterMark() {
+    refreshSharedChoices();
+    return darkFilterMark_;
 }
 
 bool Settings::refreshClassicContextMenu() {
@@ -789,6 +801,7 @@ bool Settings::loadFile(QString filePath) {
     noItemTooltip_ = settings.value(QStringLiteral("NoItemTooltip"), false).toBool();
     scrollPerPixel_ = settings.value(QStringLiteral("ScrollPerPixel"), true).toBool();
     wheelScroll_ = readWheelScroll(QSettings(filePath, QSettings::IniFormat));
+    darkFilterMark_ = readDarkFilterMark(QSettings(filePath, QSettings::IniFormat));
 
     // override config in libfm's FmConfig
     bigIconSize_ = toIconSize(settings.value(QStringLiteral("BigIconSize"), 48).toInt(), Big);
@@ -1024,6 +1037,7 @@ void Settings::writeValues(Writer& settings) {
     settings.setChoice(QStringLiteral("WheelPage"), wheelScroll_.page, wheel.page);
     settings.setChoice(QStringLiteral("WheelSmooth"), wheelScroll_.smooth, wheel.smooth);
     settings.setChoice(QStringLiteral("WheelSpeed"), wheelScroll_.speed, wheel.speed);
+    settings.setChoice(QStringLiteral("DarkFilterMark"), darkFilterMark_, false);
 
     // override config in libfm's FmConfig
     settings.setValue(QStringLiteral("BigIconSize"), bigIconSize_);

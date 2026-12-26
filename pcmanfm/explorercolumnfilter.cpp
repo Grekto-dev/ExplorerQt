@@ -599,6 +599,18 @@ bool ExplorerColumnFilterHeader::eventFilter(QObject* watched, QEvent* event) {
 }
 
 // ---- painting -------------------------------------------------------------------------------------------------------------------------------
+namespace {
+bool darkFilterMark = false;
+}
+
+void explorerSetDarkFilterMark(bool on) {
+    if(darkFilterMark == on) return;
+    darkFilterMark = on;
+    // every widget: an opaque child (the titles) is not repainted with its window
+    const auto all = QApplication::allWidgets();
+    for(QWidget* w : all) w->update();
+}
+
 void explorerPaintFilterFocus(QPainter* painter, const QRect& cell, bool dark) {
     painter->save();
     painter->setRenderHint(QPainter::Antialiasing, false);
@@ -627,8 +639,8 @@ void explorerPaintFilterArrow(QPainter* painter, const QRect& cell, bool rtl, bo
     const int w = ExplorerColumnFilterHeader::kArrowWidth;
     painter->save();
     painter->setRenderHint(QPainter::Antialiasing, false);
-    if(filtered && dark) {
-        // Copied from Windows: in the dark theme a filtered title shows NO mark. The strip of the arrow stays the colour of the titles, under the
+    if(filtered && dark && !darkFilterMark) {
+        // Copied from Windows (unless the option says otherwise): in the dark theme a filtered title shows NO mark. The strip of the arrow stays the colour of the titles, under the
         // pointer too (the plate stops before it); a click there still opens the list.
         const QRect strip(rtl ? cell.left() + 1 : cell.right() - w, cell.top(), w, cell.height());
         painter->fillRect(focus ? strip.adjusted(0, 1, 0, -1) : strip, explorerContentTokens(dark).background);
@@ -642,7 +654,7 @@ void explorerPaintFilterArrow(QPainter* painter, const QRect& cell, bool rtl, bo
                              : explorerContentTokens(dark).headerDivider;
     painter->fillRect(QRect(line, cell.top(), 1, cell.height()), lineColor);
     painter->setRenderHint(QPainter::Antialiasing, true);
-    const QColor ink = filtered ? QColor(0x00, 0x00, 0x00) : (dark ? QColor(0xbb, 0xbb, 0xbb) : QColor(0x4a, 0x50, 0x55));
+    const QColor ink = filtered ? (dark ? QColor(0xff, 0xff, 0xff) : QColor(0x00, 0x00, 0x00)) : (dark ? QColor(0xbb, 0xbb, 0xbb) : QColor(0x4a, 0x50, 0x55));
     painter->setPen(QPen(ink, filtered ? 1.8 : 1.0, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
     painter->setBrush(Qt::NoBrush);
     const qreal cx = rtl ? cell.left() + w / 2.0 : cell.right() + 1 - w / 2.0, top = cell.top() + 10.5;

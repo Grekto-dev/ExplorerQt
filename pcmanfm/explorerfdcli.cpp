@@ -13,6 +13,7 @@
 #include "exploreranimation.h"
 #include "explorerbreadcrumb.h"
 #include "explorerchrome.h"
+#include "explorercolumnfilter.h"
 #include "explorerappicon.h"
 #include "explorerdialogchrome.h"
 #include "explorerdialogskin.h"
@@ -573,10 +574,17 @@ void installFdThumbnails(const QStringList& profileArgs) {
 }
 
 // Light / dark and the icon theme changed in the app while the dialog is open: the same steps as in the app, nothing is saved.
+// [FolderView] DarkFilterMark of the profile (off when there is no file).
+void applyFdDarkFilterMark(const QStringList& profileArgs) {
+    const QString file = PCManFM::Settings::profileDir(PCManFM::ExplorerLanguage::profileFromArguments(profileArgs), true) + QStringLiteral("/settings.conf");
+    PCManFM::explorerSetDarkFilterMark(QFileInfo(file).isFile() && PCManFM::Settings::readDarkFilterMark(QSettings(file, QSettings::IniFormat)));
+}
+
 void followLook(const QStringList& profileArgs) {
     using namespace PCManFM;
     QObject::connect(ExplorerQuickAccess::instance(), &ExplorerQuickAccess::settingsFileChanged, qApp,
                      [profileArgs, theme = ExplorerTheme::savedForDialog(profileArgs), windows = ExplorerIconTheme::savedWindowsChoice(profileArgs)]() mutable {
+        applyFdDarkFilterMark(profileArgs);
         if(const ThemePreference now = ExplorerTheme::savedForDialog(profileArgs); now != theme) {
             theme = now;
             ExplorerTheme::apply(theme);
@@ -1063,6 +1071,7 @@ int runFileDialogCli(int& argc, char** argv) {
         Q_UNUSED(windowsIcons);
     }
     followLook(profileArgs);
+    applyFdDarkFilterMark(profileArgs);
     // The window memory of --remember-key lives in the folder of the profile the dialog already reads (`--profile NAME`, default `default`). The path is only
     // NAMED here: nothing is created (ExplorerFdMemory writes only into a folder that exists and is safe).
     const QString profile = PCManFM::ExplorerLanguage::profileFromArguments(profileArgs);

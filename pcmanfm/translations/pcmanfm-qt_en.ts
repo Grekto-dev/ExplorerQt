@@ -8229,6 +8229,14 @@ They might be useful if those folders are created again.</source>
         <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
         <translation>Puts all options of every page back to default. Asks for confirmation first.</translation>
     </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Mark the filtered column in the dark theme</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>By default a filtered column has no mark in the dark theme. Check to show the check mark (✓) there too.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::StatusBar</name>

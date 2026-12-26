@@ -128,6 +128,10 @@ private:
     int pressedArrow_ = -1, focus_ = -1;
 };
 
+// The option of Preferences for the dark theme: a filtered title has the check mark there too. Off as on Windows. One for the whole process;
+// a change repaints every window.
+void explorerSetDarkFilterMark(bool on);
+
 // Called by ExplorerContentStyle for one title, after the plate of the pointer: the frame of the focused column, the line and the arrow.
 // `cell` ends on the pixel of the column's divider.
 void explorerPaintFilterTitle(QPainter* painter, const QHeaderView* header, int section, const QRect& cell, QStyle::State state, bool dark);

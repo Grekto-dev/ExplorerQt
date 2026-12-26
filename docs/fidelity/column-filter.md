@@ -12,9 +12,15 @@ Folders, search results, the Recycle Bin, the Open / Save dialog and This PC: ev
 * With the pointer over a title, a 1 px line 15 px before the divider and a small "v". Holding the arrow shows no held-down colour; the list opens when the
   button is let go, and the column is not sorted.
 * While the list is open, and after Esc, the column has a 1 px frame, until another title is clicked.
-* A filtered column, light theme: a black check mark in place of the arrow, always. **Dark theme: no mark at all** (as on Windows): the 15 px of the arrow
+* A filtered column, light theme: a black check mark in place of the arrow, always. **Dark theme: no mark at all** (as on Windows; see the option below): the 15 px of the arrow
   stay the colour of the titles, under the pointer too, and a click there still opens the list. The status bar then gives only the filtered count, so nothing
   on screen says that items are hidden until the list is opened.
+
+## An option beyond Windows: the mark in the dark theme
+Preferences > Display > "Mark the filtered column in the dark theme" (`[FolderView] DarkFilterMark`, off by default, in the file only while on). On, a filtered
+column of the dark theme has a white check mark in place of the arrow, always, with the line and the plate of the pointer as in the light theme. The light
+theme is not changed. It takes effect on OK / Apply in every open window, in This PC and in the Open / Save dialog; an Open / Save dialog of another process
+follows the settings file. Reset everything turns it off.
 
 ## The list
 * Under the titles, its left border on the line of the arrow. White in the dark theme too. 1 px border, 2 px above and below the rows, rows of 21 px: a check

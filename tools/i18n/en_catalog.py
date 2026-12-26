@@ -2252,6 +2252,12 @@ add('PCManFM::ExplorerFileActions', [
     ('Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.', "Couldn't install %1: the font file was not found or can't be read."),
     ('%1 já está instalada.', '%1 is already installed.'),
 ])
+# Preferences > Display: the mark of a filtered column in the dark theme
+add('PCManFM::PreferencesDialog', [
+    ('Marcar no tema escuro a coluna filtrada', 'Mark the filtered column in the dark theme'),
+    ('Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.',
+     'By default a filtered column has no mark in the dark theme. Check to show the check mark (✓) there too.'),
+])
 # Preferences > Display: the mouse wheel
 add('PCManFM::PreferencesDialog', [
     ('Rolagem com a roda do mouse', 'Mouse wheel scrolling'),

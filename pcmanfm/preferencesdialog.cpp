@@ -45,6 +45,7 @@
 #include <QSpinBox>
 #include <QGroupBox>
 #include <QFormLayout>
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QPushButton>
 #include <QRadioButton>
@@ -458,6 +459,12 @@ void PreferencesDialog::initDisplayPage(Settings& settings) {
     ui.showFullNames->setChecked(settings.showFullNames());
     ui.shadowHidden->setChecked(settings.shadowHidden());
     ui.noItemTooltip->setChecked(settings.noItemTooltip());
+    // one more option of how files are shown, in the free row of that group
+    darkFilterMark_ = new QCheckBox(tr("Marcar no tema escuro a coluna filtrada"), ui.groupBox_9);
+    darkFilterMark_->setObjectName(QStringLiteral("darkFilterMark"));
+    darkFilterMark_->setToolTip(tr("Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele."));
+    darkFilterMark_->setChecked(shownDarkFilterMark_ = settings.refreshDarkFilterMark());
+    qobject_cast<QGridLayout*>(ui.groupBox_9->layout())->addWidget(darkFilterMark_, 5, 0, 1, 6);
     initWheelGroup(settings);
 
     // app restart warning
@@ -778,6 +785,8 @@ void PreferencesDialog::applyDisplayPage(Settings& settings) {
     settings.setNoItemTooltip(ui.noItemTooltip->isChecked());
     if(const auto wheel = chosenWheel(); wheel != shownWheel_) settings.setWheelScroll(shownWheel_ = wheel);
     settings.setFolderViewCellMargins(QSize(ui.hMargin->value(), ui.vMargin->value()));
+    // only a change made here is written: another process of the profile is not undone
+    if(darkFilterMark_->isChecked() != shownDarkFilterMark_) settings.setDarkFilterMark(shownDarkFilterMark_ = darkFilterMark_->isChecked());
 }
 
 void PreferencesDialog::applyUiPage(Settings& settings) {
@@ -964,6 +973,7 @@ void PreferencesDialog::reloadControls() {
     shownStatusInfo_ = fresh.shownStatusInfo_;
     shownClassicMenu_ = fresh.shownClassicMenu_;
     shownWheel_ = fresh.shownWheel_;
+    shownDarkFilterMark_ = fresh.shownDarkFilterMark_;
     shownDefault_ = {};
     syncFoldersPage();
     warningCounter_ = 0;   // what is on the screen is what the settings say

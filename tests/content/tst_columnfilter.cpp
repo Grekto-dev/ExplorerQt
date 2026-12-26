@@ -11,6 +11,8 @@
 #include "explorercomputerpage.h"
 #include "explorercontent.h"
 #include "explorerpopupwindow.h"
+#include "explorerresetdefaults.h"
+#include "preferencesdialog.h"
 #include "explorerscroll.h"
 #include "explorerfdparts.h"
 #include "explorerfolderviews.h"
@@ -21,10 +23,15 @@
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/foldermodel.h>
 #include <QtTest>
+#include <QBackingStore>
+#include <qpa/qplatformbackingstore.h>
 #include <QAbstractButton>
 #include <QMessageBox>
+#include <QPushButton>
 #include <QClipboard>
+#include <QCheckBox>
 #include <QCursor>
+#include <QDialogButtonBox>
 #include <QHeaderView>
 #include <QLabel>
 #include <QLineEdit>
@@ -859,6 +866,174 @@ private Q_SLOTS:
             closeList(tree);
         }
         ExplorerTheme::apply(ThemePreference::System);
+    }
+
+    // Preferences > Display: the check mark of a filtered column in the dark theme (off as on Windows). A real click on the box and on Apply; the pixels
+    // are the ones already on the screen (nothing is grabbed again), in a folder window, This PC and the Open dialog.
+    void theMarkOfTheDarkThemeIsAnOption() {
+        auto* app = static_cast<Application*>(qApp);
+        const auto system = qScopeGuard([] { ExplorerTheme::apply(ThemePreference::System); });
+        const auto onScreen = [](QWidget* w) {
+            QWidget* top = w->window();
+            const QImage all = top->backingStore()->handle()->toImage();
+            const qreal dpr = top->devicePixelRatioF();
+            const QPointF at = w->mapTo(top, QPointF(0, 0)) * dpr;
+            QImage part = all.copy(QRect(at.toPoint(), (QSizeF(w->size()) * dpr).toSize()));
+            part.setDevicePixelRatio(dpr);
+            return part;
+        };
+        // pixels of the arrow's strip (the 13 px before the divider) that `is` takes; `other` counts what is not `back`
+        const auto count = [&](QWidget* vp, int right, const std::function<bool(const QColor&)>& is) {
+            const QImage image = onScreen(vp);
+            const qreal k = image.devicePixelRatio();
+            int n = 0;
+            for(int y = 3; y < 22; ++y)
+                for(int x = right - 13; x < right - 1; ++x)
+                    if(is(image.pixelColor(int((x + 0.5) * k), int((y + 0.5) * k)))) ++n;
+            return n;
+        };
+        const auto white = [](const QColor& c) { return c.red() > 190 && c.green() > 190 && c.blue() > 190; };
+        const auto black = [](const QColor& c) { return c.red() < 60 && c.green() < 60 && c.blue() < 60; };
+        const auto conf = [&] {
+            QFile f(app->settings().profileDir(app->settings().profileName()) + u"/settings.conf"_s);
+            return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+        };
+        QVERIFY(!app->settings().darkFilterMark());
+
+        ExplorerTheme::apply(ThemePreference::Dark);
+        auto folder = open(dir(), 6);
+        QTreeView* tree = treeOf(*folder);
+        QVERIFY(toggle(tree, kName, u"A – E"_s));
+        click(tree->header()->viewport(), QPoint(filterOf(tree)->cellRect(kDate).left() + 30, 12));   // the frame goes away
+        WinPtr pc(new MainWindow(Fm::FilePath::fromUri("computer:///")));
+        pc->resize(1100, 600);
+        pc->show();
+        (void)QTest::qWaitForWindowExposed(pc.get());
+        ExplorerComputerPage* page = nullptr;
+        QTRY_VERIFY((page = pc->findChild<ExplorerComputerPage*>()) && page->itemCount() == 3);
+        QVERIFY(page->setModeId("details"));
+        QTest::qWait(200);
+        const int pcRight = 14 + page->columnWidths().value(0);
+        click(page->viewport(), QPoint(pcRight - 9, 12));
+        const auto pcList = [&] {
+            auto* p = page->findChild<ExplorerColumnFilterPopup*>();
+            return p && p->isVisible() ? p : nullptr;
+        };
+        QTRY_VERIFY(pcList());
+        QVERIFY(check(pcList(), u"A – E"_s));   // (not inside QTRY_VERIFY: it evaluates twice, and the box would be unchecked again)
+        QCOMPARE(page->itemCount(), 1);
+        pcList()->hide();
+        ExplorerFdParts parts;
+        parts.resize(800, 500);
+        parts.show();
+        (void)QTest::qWaitForWindowExposed(&parts);
+        parts.setDirectory(dir());
+        QTreeView* dialog = nullptr;
+        QTRY_VERIFY((dialog = parts.view()->findChild<QTreeView*>()) && dialog->model()->rowCount() == 6);
+        QTest::qWait(200);
+        QVERIFY(toggle(dialog, kName, u"A – E"_s));
+        click(dialog->header()->viewport(), QPoint(filterOf(dialog)->cellRect(kName).right() + 40, 12));
+        QCursor::setPos(0, 0);
+        QTest::qWait(300);
+
+        const auto titles = [&] {
+            return QList<QPair<QWidget*, int>>{{tree->header()->viewport(), filterOf(tree)->cellRect(kName).right()},
+                                               {page->viewport(), pcRight},
+                                               {dialog->header()->viewport(), filterOf(dialog)->cellRect(kName).right()}};
+        };
+        const auto marked = [&](bool on, const std::function<bool(const QColor&)>& ink) {
+            const auto all = titles();
+            for(int i = 0; i < all.size(); ++i) {
+                const int n = count(all[i].first, all[i].second, ink);
+                if(on ? n < 8 : n != 0) return QString(u"title %1: %2 pixels of the mark"_s.arg(i).arg(n));
+            }
+            return QString();
+        };
+        QCOMPARE(marked(false, white), QString());
+
+        app->preferences(u"display"_s);
+        PreferencesDialog* preferences = nullptr;
+        QTRY_VERIFY([&] {
+            const auto tops = QApplication::topLevelWidgets();
+            for(QWidget* top : tops) if(auto* p = qobject_cast<PreferencesDialog*>(top); p && p->isVisible()) preferences = p;
+            return preferences != nullptr;
+        }());
+        const QPointer<PreferencesDialog> guard = preferences;
+        const auto closeDialog = qScopeGuard([&] { if(guard) delete guard.data(); });
+        auto* box = preferences->findChild<QCheckBox*>(u"darkFilterMark"_s);
+        QVERIFY(box && box->isVisible() && !box->isChecked());
+        const auto apply = [&] {
+            auto* b = preferences->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Apply);
+            click(b, b->rect().center());
+            QTest::qWait(300);
+        };
+        click(box, QPoint(8, box->height() / 2));
+        QVERIFY(box->isChecked());
+        QCOMPARE(marked(false, white), QString());   // waits for Apply, like the rest of the page
+        apply();
+        QVERIFY(app->settings().darkFilterMark() && conf().contains("DarkFilterMark=true"));
+        QCOMPARE(marked(true, white), QString());
+
+        // under the pointer the title is lit (the plate) and the mark stays
+        {
+            const QRect cell = filterOf(tree)->cellRect(kName);
+            const QPoint at(cell.left() + 40, 12);
+            folder->activateWindow();
+            QCursor::setPos(tree->header()->viewport()->mapToGlobal(at));
+            QTest::mouseMove(folder->windowHandle(), folder->mapFromGlobal(tree->header()->viewport()->mapToGlobal(at)));
+            QTest::qWait(150);
+            const QImage image = onScreen(tree->header()->viewport());
+            QVERIFY(image.pixelColor(int((cell.left() + 4.5) * image.devicePixelRatio()), int(4.5 * image.devicePixelRatio())) != explorerContentTokens(true).background);
+            QVERIFY(count(tree->header()->viewport(), cell.right(), white) >= 8);
+            QCursor::setPos(0, 0);
+        }
+
+        // another process of the profile that saves does not undo it
+        {
+            Settings other;
+            other.load(app->settings().profileName());
+            QVERIFY(other.darkFilterMark());
+            other.setDarkFilterMark(false);
+            QVERIFY(other.save());
+            QVERIFY(!conf().contains("DarkFilterMark"));
+            other.setDarkFilterMark(true);
+            QVERIFY(other.save());
+            Settings stale;
+            stale.load(app->settings().profileName());
+            other.setDarkFilterMark(false);
+            QVERIFY(other.save());
+            QVERIFY(stale.save());
+            QVERIFY2(!conf().contains("DarkFilterMark"), "a process that changed nothing wrote its old value back");
+        }
+        apply();   // nothing was changed in this window: the other process's "off" stays
+        QVERIFY(!conf().contains("DarkFilterMark"));
+
+        // light: the mark is there with the option on and off
+        for(const bool on : {false, true}) {
+            box->setChecked(!on);
+            apply();
+            box->setChecked(on);
+            apply();
+            ExplorerTheme::apply(ThemePreference::Light);
+            QTest::qWait(300);
+            QCOMPARE(marked(true, black), QString());
+        }
+        ExplorerTheme::apply(ThemePreference::Dark);
+        QTest::qWait(300);
+        QCOMPARE(marked(true, white), QString());
+        click(box, QPoint(8, box->height() / 2));
+        apply();
+        QCOMPARE(marked(false, white), QString());
+
+        // Reset everything turns it off, in every window at once
+        click(box, QPoint(8, box->height() / 2));
+        apply();
+        QCOMPARE(marked(true, white), QString());
+        QVERIFY(ExplorerResetDefaults::run({}).done);
+        QVERIFY(!app->settings().darkFilterMark() && !box->isChecked() && !conf().contains("DarkFilterMark"));
+        ExplorerTheme::apply(ThemePreference::Dark);
+        QTest::qWait(300);
+        QCOMPARE(marked(false, white), QString());
     }
 
     void nothingIsClassifiedWithoutAFilter() {
