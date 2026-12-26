@@ -185,7 +185,7 @@ class HeaderHoverTest : public QObject {
                     const QString is = hex(pixel(img, x, y)), want = hex(i == lit ? t.headerHover : t.background);
                     if(is != want) { wrong << u"cell %1 at %2,%3: %4, not %5"_s.arg(i).arg(x).arg(y).arg(is, want); x = c.right(); }
                 }
-            const int line = b.cells.at(i).right() + (b.vp->isRightToLeft() && qobject_cast<QHeaderView*>(b.vp->parentWidget()) ? 1 : 0);   // (Qt draws the sections a pixel further there)
+            const int line = b.cells.at(i).right();
             if(line < 1 || line > b.vp->width() - 2) continue;
             bool drawn = false;
             for(int x = int((line - 0.5) * d); x <= int((line + 1) * d); ++x) drawn = drawn || near(img.pixelColor(x, int(22 * d)), t.headerDivider);
@@ -633,8 +633,18 @@ private Q_SLOTS:
         QVERIFY(treeOf(*w)->header()->isRightToLeft());
         for(const bool dark : {false, true}) {
             theme(dark);
-            sweep([&] { return barOf(treeOf(*w)); }, u"right to left"_s);
+            const auto bar = [&] { return barOf(treeOf(*w)); };
+            sweep(bar, u"right to left"_s);
             if(QTest::currentTestFailed()) return;
+            // sorting and resizing leave every divider there
+            for(const int column : {Fm::FolderModel::ColumnFileSize, Fm::FolderModel::ColumnFileType, Fm::FolderModel::ColumnFileName}) {
+                treeOf(*w)->sortByColumn(column, Qt::AscendingOrder);
+                QTest::qWait(50);
+                QVERIFY2(seen(bar(), -1).isEmpty(), qPrintable(u"sorted by %1: "_s.arg(column) + seen(bar(), -1)));
+                treeOf(*w)->header()->resizeSection(column, treeOf(*w)->header()->sectionSize(column) + 13);
+                QTest::qWait(50);
+                QVERIFY2(seen(bar(), -1).isEmpty(), qPrintable(u"resized %1: "_s.arg(column) + seen(bar(), -1)));
+            }
         }
     }
 
