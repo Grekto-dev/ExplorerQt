@@ -66,6 +66,7 @@ class CommandBarTest : public QObject {
         auto* view = page->folderView()->childView();
         view->selectionModel()->clearSelection();
         for(const QString& n : names) {
+            (void)QTest::qWaitFor([&] { return fileIndex(view, n).isValid(); }, 5000);
             const QModelIndex i = fileIndex(view, n);
             QVERIFY2(i.isValid(), qPrintable(n));
             view->selectionModel()->select(i, QItemSelectionModel::Select | QItemSelectionModel::Rows);
@@ -73,6 +74,17 @@ class CommandBarTest : public QObject {
         // FolderView announces a selection change through a short timer: wait for the page's status text, then for the bar
         QTest::qWait(450);
         if(qEnvironmentVariableIsSet("COMMANDBAR_DEBUG")) for(const auto& f : page->selectedFiles()) qWarning("sel %s mime=%s", f->name().c_str(), f->mimeType() ? f->mimeType()->name() : "?");
+    }
+    // A folder with one file of each kind (the type is told by the name).
+    QString kinds() {
+        const QString dir = fx_.path() + u"-kinds"_s;
+        if(QDir(dir).exists()) return dir;
+        QDir().mkpath(dir + u"/pasta"_s);
+        for(const char* n : {"arq.zip", "arq.7z", "arq.tar.gz", "arq.rar", "disco.iso", "prog.exe", "fonte.ttf", "doc.pdf", "doc.docx", "nota.txt", "som.mp3", "filme.mp4", "vetor.svg", "anim.gif",
+                             "icone.ico", "foto.webp"}) { QFile x(dir + u'/' + QString::fromLatin1(n)); if(x.open(QIODevice::WriteOnly)) x.write("x"); }
+        QImage im(8, 8, QImage::Format_RGB32); im.fill(Qt::red);
+        for(const char* n : {"foto.png", "foto.jpg", "foto.bmp"}) (void)im.save(dir + u'/' + QString::fromLatin1(n));
+        return dir;
     }
     void shot(MainWindow& w, const QString& name) {
         if(shots_.isEmpty()) return;
@@ -155,6 +167,11 @@ private Q_SLOTS:
         auto& seams = ExplorerWallpaper::seams();
         seams.programDirectory = tools_.path(); seams.environmentSet = true; seams.environment = {u"X-Cinnamon"_s, u"cinnamon"_s};
         seams.schemasSet = true; seams.schemas = {{u"org.cinnamon.desktop.background"_s, {u"picture-uri"_s, u"picture-options"_s}}};
+        qputenv("PATH", QByteArray(tools_.path().toUtf8() + ':' + qgetenv("PATH")));
+        for(const char* n : {"gnome-disk-image-mounter", "file-roller"}) {   // whatever the machine has
+            QFile f(tools_.filePath(QString::fromLatin1(n))); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("#!/bin/sh\n");
+            f.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+        }
         QDir().mkdir(fx_.filePath(u"pasta"_s));
         QFile t(fx_.filePath(u"nota.txt"_s)); QVERIFY(t.open(QIODevice::WriteOnly)); t.write("hello"); t.close();
         QImage im(8, 8, QImage::Format_RGB32); im.fill(Qt::red);
@@ -163,6 +180,7 @@ private Q_SLOTS:
         QFile z(fx_.filePath(u"arq.zip"_s)); QVERIFY(z.open(QIODevice::WriteOnly));
         z.write(QByteArray("PK\x05\x06", 4) + QByteArray(18, '\0')); z.close();   // an empty zip archive: the end-of-central-directory record
     }
+    void cleanupTestCase() { QDir(fx_.path() + u"-kinds"_s).removeRecursively(); }
     void cleanup() { QApplication::setPalette(paletteFor(false)); }
 
     void aPlainFolderHasTheStandardBarAndNothingExtra() {
@@ -358,6 +376,62 @@ private Q_SLOTS:
         if(btn(*w, "explorerDetails")->isChecked()) btn(*w, "explorerDetails")->click();   // the setting is shared by the windows of the process
         QVERIFY2(problem.isEmpty(), qPrintable(problem));
     }
+    // One row per kind of file, as measured (commandbar-wide.json), in the real window with room for everything: nothing of it in "···".
+    void everyKindOfFileHasItsCommandsOnTheBar_data() {
+        QTest::addColumn<QStringList>("selection"); QTest::addColumn<QStringList>("commands");
+        const QString bg = u"Definir como fundo de tela"_s, left = u"Girar para a esquerda"_s, right = u"Girar para a direita"_s, all = u"Extrair tudo"_s, mount = u"Montar"_s;
+        const auto row = [](const QStringList& s, const QStringList& c) { QTest::newRow(qPrintable(s.join(u'+'))) << s << c; };
+        for(const char* n : {"foto.png", "foto.jpg", "foto.bmp"}) row({QString::fromLatin1(n)}, {bg, left, right});
+        row({u"foto.png"_s, u"foto.jpg"_s}, {bg, left, right});
+        row({u"foto.png"_s, u"anim.gif"_s}, {bg, left, right});
+        for(const char* n : {"anim.gif", "foto.webp"}) row({QString::fromLatin1(n)}, {bg});
+        for(const char* n : {"vetor.svg", "icone.ico", "prog.exe", "fonte.ttf", "doc.pdf", "nota.txt", "som.mp3", "filme.mp4", "pasta"}) row({QString::fromLatin1(n)}, {});
+        for(const char* n : {"arq.zip", "arq.7z", "arq.rar", "arq.tar.gz"}) row({QString::fromLatin1(n)}, {all});
+        row({u"arq.zip"_s, u"arq.7z"_s}, {all});
+        row({u"arq.zip"_s, u"nota.txt"_s}, {});
+        row({u"foto.png"_s, u"nota.txt"_s}, {});
+        row({u"disco.iso"_s}, {mount});
+        row({u"disco.iso"_s, u"nota.txt"_s}, {});
+    }
+    void everyKindOfFileHasItsCommandsOnTheBar() {
+        QFETCH(QStringList, selection); QFETCH(QStringList, commands);
+        auto w = open(kinds(), false, 1920);
+        select(*w, selection);
+        QStringList got;
+        bool after = false;
+        for(auto* b : visibleButtons(*w)) {
+            if(b->objectName() == u"explorerMore"_s) break;
+            if(after) got << b->text();
+            if(b->objectName() == u"explorerView"_s) after = true;
+        }
+        QCOMPARE(got, commands);
+        const QStringList menu = menuTexts(*w);
+        for(const QString& c : commands) QVERIFY2(!menu.contains(c), qPrintable(c));
+    }
+    // A real click with fake programs: Montar hands the image to the mounter, Extrair tudo each archive to the archiver, into a new folder named after it.
+    void montarAndExtrairTudoRunTheirPrograms() {
+        const QString log = tools_.filePath(u"calls.log"_s);
+        for(const char* n : {"gnome-disk-image-mounter", "file-roller"}) {
+            QFile f(tools_.filePath(QString::fromLatin1(n)));
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write(u"#!/bin/sh\necho \"%1 $*\" >> '%2'\n"_s.arg(QString::fromLatin1(n), log).toUtf8());
+            f.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+        }
+        const auto calls = [&] { QFile f(log); return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()).split(u'\n', Qt::SkipEmptyParts) : QStringList(); };
+        const auto click = [&](MainWindow& w, const char* name) { auto* b = btn(w, name); QTest::mouseClick(w.windowHandle(), Qt::LeftButton, {}, b->mapTo(&w, b->rect().center())); };
+        auto w = open(kinds(), false, 1920);
+        select(*w, {u"disco.iso"_s});
+        QVERIFY(btn(*w, "explorerMount")->isEnabled());
+        click(*w, "explorerMount");
+        QTRY_COMPARE_WITH_TIMEOUT(calls(), QStringList{u"gnome-disk-image-mounter "_s + kinds() + u"/disco.iso"_s}, 5000);
+        select(*w, {u"arq.zip"_s, u"arq.tar.gz"_s});
+        QVERIFY2(btn(*w, "explorerExtractAll")->isEnabled(), qPrintable(btn(*w, "explorerExtractAll")->toolTip()));
+        click(*w, "explorerExtractAll");
+        QTRY_COMPARE_WITH_TIMEOUT(calls().size(), 3, 5000);
+        const QString all = calls().join(u'\n');
+        QVERIFY2(all.contains(u"/arq.zip"_s) && all.contains(u"/arq.tar.gz"_s), qPrintable(all));
+        QVERIFY(QFileInfo(kinds() + u"/arq"_s).isDir() && QFileInfo(kinds() + u"/arq (1)"_s).isDir() && !QFileInfo::exists(kinds() + u"/arq.tar"_s));
+    }
     // The table of docs/fidelity/commandbar-by-folder.md, read from the real window (COMMANDBAR_AUDIT=<file>): per kind of selection and place, what the bar shows
     // after View, what a narrower bar moved to "···" and the px left before Details.
     void auditOfTheRealBar() {
@@ -365,18 +439,12 @@ private Q_SLOTS:
         if(out.isEmpty()) QSKIP("only on request: COMMANDBAR_AUDIT=<file>");
         QFile f(out);
         QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
-        QTemporaryDir many(QDir::tempPath() + u"/au-XXXXXX"_s);
-        const auto put = [&](const char* name, const QByteArray& bytes) { QFile x(many.filePath(QString::fromLatin1(name))); if(x.open(QIODevice::WriteOnly)) x.write(bytes); };
-        for(const char* n : {"arq.zip", "arq.7z", "arq.tar.gz", "arq.rar", "disco.iso", "prog.exe", "fonte.ttf", "doc.pdf", "doc.docx", "nota.txt", "som.mp3", "filme.mp4", "vetor.svg", "anim.gif"}) put(n, "x");
-        QImage im(8, 8, QImage::Format_RGB32); im.fill(Qt::red);
-        QVERIFY(im.save(many.filePath(u"foto.png"_s)) && im.save(many.filePath(u"foto.jpg"_s)));
-        QDir(many.path()).mkdir(u"pasta"_s);
         struct Row { QString place, uri; QStringList names; };
         QList<Row> rows;
-        for(const QStringList& s : {QStringList{}, {u"foto.png"_s}, {u"foto.png"_s, u"foto.jpg"_s}, {u"foto.png"_s, u"nota.txt"_s}, {u"anim.gif"_s}, {u"vetor.svg"_s}, {u"arq.zip"_s}, {u"arq.7z"_s},
+        for(const QStringList& s : {QStringList{}, {u"foto.png"_s}, {u"foto.png"_s, u"foto.jpg"_s}, {u"foto.png"_s, u"nota.txt"_s}, {u"anim.gif"_s}, {u"vetor.svg"_s}, {u"icone.ico"_s}, {u"arq.zip"_s}, {u"arq.zip"_s, u"arq.7z"_s}, {u"arq.7z"_s},
                                     {u"arq.tar.gz"_s}, {u"arq.rar"_s}, {u"disco.iso"_s}, {u"prog.exe"_s}, {u"fonte.ttf"_s}, {u"doc.pdf"_s}, {u"doc.docx"_s}, {u"som.mp3"_s}, {u"filme.mp4"_s}, {u"pasta"_s},
-                                    {u"doc.pdf"_s, u"som.mp3"_s, u"pasta"_s}}) rows << Row{u"folder"_s, many.path(), s};
-        rows << Row{u"This PC"_s, u"computer:///"_s, {}} << Row{u"Home"_s, u"home:///"_s, {}} << Row{u"search"_s, many.path(), {u"foto.png"_s}};
+                                    {u"doc.pdf"_s, u"som.mp3"_s, u"pasta"_s}}) rows << Row{u"folder"_s, kinds(), s};
+        rows << Row{u"This PC"_s, u"computer:///"_s, {}} << Row{u"Home"_s, u"home:///"_s, {}} << Row{u"search"_s, kinds(), {u"foto.png"_s}};
         for(const Row& r : std::as_const(rows)) {
             auto w = open(r.uri, false, 1920);
             QToolBar* bar = w->findChild<QToolBar*>(u"explorerCommands"_s);

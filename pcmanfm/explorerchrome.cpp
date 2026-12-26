@@ -2208,10 +2208,9 @@ namespace {
 namespace CB = ExplorerCommandBarModel;
 QByteArray mimeOf(const Fm::FileInfo& file) { const auto type = file.mimeType(); return type ? QByteArray(type->name()) : QByteArray(); }
 bool oneOf(const QByteArray& mime, std::initializer_list<const char*> list) { return std::any_of(list.begin(), list.end(), [&](const char* m) { return mime == m; }); }
-// Measured by type on the VM (tests/commandbar/commandbar-wide.json). An .ico has neither command there, an .svg neither: this app can set a drawing as the
-// background, so that button stays (docs/fidelity/commandbar-by-folder.md).
-bool isBackgroundPicture(const QByteArray& mime) { return mime.startsWith("image/") && !oneOf(mime, {"image/vnd.microsoft.icon", "image/x-icon", "image/x-ico"}); }
-bool isTurnedPicture(const QByteArray& mime) { return isBackgroundPicture(mime) && !mime.startsWith("image/svg") && !oneOf(mime, {"image/gif", "image/webp"}); }
+// Measured by type on the VM (tests/commandbar/commandbar-wide.json): an .ico and an .svg have no command of their own, a .gif and a .webp are not turned.
+bool isBackgroundPicture(const QByteArray& mime) { return mime.startsWith("image/") && !mime.startsWith("image/svg") && !oneOf(mime, {"image/vnd.microsoft.icon", "image/x-icon", "image/x-ico"}); }
+bool isTurnedPicture(const QByteArray& mime) { return isBackgroundPicture(mime) && !oneOf(mime, {"image/gif", "image/webp"}); }
 bool isArchive(const QByteArray& mime) {
     return oneOf(mime, {"application/zip", "application/x-zip-compressed", "application/x-zip", "application/x-7z-compressed", "application/vnd.rar", "application/x-rar",
                         "application/x-rar-compressed", "application/x-tar", "application/x-compressed-tar", "application/x-bzip-compressed-tar", "application/x-bzip2-compressed-tar",
@@ -2453,6 +2452,7 @@ void MainWindow::extractSelectedArchive() {
         seen.insert(zip.filePath());
         const QDir parent = zip.dir();
         QString name = zip.completeBaseName().isEmpty() ? zip.fileName() : zip.completeBaseName();
+        if(name.size() > 4 && name.endsWith(QLatin1String(".tar"), Qt::CaseInsensitive)) name.chop(4);   // "x.tar.gz" -> "x"
         QString dest = name;
         for(int n = 1; QFileInfo::exists(parent.filePath(dest)) && n < 1000; ++n) dest = QStringLiteral("%1 (%2)").arg(name).arg(n);
         if(QFileInfo::exists(parent.filePath(dest)) || !parent.mkdir(dest)) return;

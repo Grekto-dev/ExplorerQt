@@ -52,7 +52,7 @@ struct Context {
     bool trashEmpty = false;        // Place::Trash only: nothing in the bin
     int selected = 0;               // number of selected items
     bool hasFolder = false;         // the selection holds at least one folder (or, in This PC, a drive that is not a file)
-    bool allImages = false;         // selected > 0 and every selected item is a picture that can be the background (not an .ico)
+    bool allImages = false;         // selected > 0 and every selected item is a picture that can be the background (not an .ico, not an .svg)
     bool rotatable = false;         // ... and one of them is of a type that is turned (measured: jpg, png, bmp, tif, heic; not gif, webp)
     bool allArchives = false;       // selected > 0 and every selected item is an archive (measured: zip, 7z, rar, tar.gz, alone or together)
     bool diskImage = false;         // exactly one selected item, a disk image this system can mount
