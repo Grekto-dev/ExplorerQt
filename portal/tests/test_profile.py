@@ -117,7 +117,8 @@ class ProfileIconsTests(Base):
         n = self.hayden(img)
         self.assertTrue(all(v < 30 for v in n.values()), 'synthetic Hayden pixels in a dialog that must be Fluent %s: %s' % (msg, n))
 
-    WINDOWS = '[Appearance]\nIconTheme=windows\nTheme=system\n\n[UI]\nLanguage=pt_BR\n'
+    # "Prefer downloaded icons": the synthetic colours of the downloaded files are what tells on screen whose theme the dialog has
+    WINDOWS = '[Appearance]\nIconTheme=windows\nPreferDownloadedIcons=true\nTheme=system\n\n[UI]\nLanguage=pt_BR\n'
     PLAIN = '[UI]\nLanguage=en\n'   # the default profile of this user has no IconTheme
 
     def test_with_the_profile_in_the_record_the_dialog_of_the_other_app_has_the_hayden_icons(self):
@@ -151,7 +152,7 @@ class ProfileIconsTests(Base):
 
     def test_dark_theme_of_the_profile_comes_along_with_the_icons(self):
         from PIL import ImageStat
-        self.setup_case(self.PLAIN, '[Appearance]\nIconTheme=windows\nTheme=dark\n', record_profile='visual-preview')
+        self.setup_case(self.PLAIN, '[Appearance]\nIconTheme=windows\nPreferDownloadedIcons=true\nTheme=dark\n', record_profile='visual-preview')
         img = self.picture('record-dark')
         self.assertHayden(img, '(dark)')
         self.assertLess(ImageStat.Stat(img.convert('L')).mean[0], 115, 'the dialog is not dark')
