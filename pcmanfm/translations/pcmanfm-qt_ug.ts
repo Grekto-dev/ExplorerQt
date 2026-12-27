@@ -1910,6 +1910,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>كۆڭۈلدىكىگە قايتىدۇ: ھالەت بالدىقى، مەزمۇن تىزىملىكلىرى ۋە يېڭى بەتكۈچلەردە ئېچىلىدىغان ئورۇن. «OK» ياكى «ئىشلەت» نى باسقاندا كۈچكە ئىگە بولىدۇ.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>چاشقىنەك چاقى بىلەن دومىلىتىش</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Windows دىكىدەك (كۆڭۈلدىكى)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>ئىختىيارى</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>چاقنىڭ ھەر بىر قەدىمى دومىلىتىدۇ:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>قۇر</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>بىر ئېكران</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>ھەر قەدەمدىكى قۇر سانى</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>سىلىق دومىلىتىش</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>تېزلىك:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>ئاستا</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>نورمال</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>تېز</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>ھەممىنى ئەسلىگە قايتۇر…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>بارلىق بەتلەردىكى بارلىق تاللانمىلارنى كۆڭۈلدىكىگە قايتۇرىدۇ. ئاۋۋال جەزملەشنى سورايدۇ.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>قاراڭغۇ ئۇسلۇبتا سۈزۈلگەن ستونغا بەلگە قوي</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>كۆڭۈلدىكى ھالەتتە، قاراڭغۇ ئۇسلۇبتا سۈزۈلگەن ستوندا بەلگە بولمايدۇ. ئۇنىڭدىمۇ تاللاش بەلگىسى (✓) كۆرسىتىش ئۈچۈن تاللاڭ.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2463,11 +2527,6 @@ and can be any group of custom options.</source>
     <message>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5225,6 +5284,14 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>چۈشۈرۈلگەن سىنبەلگىلەرنى ئالدىن ئىشلەت</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Windows ئۇسلۇبىدا ExplorerQt رەسىملىرىنىڭ ئورنىغا چۈشۈرۈلگەن سىنبەلگىلەر ئىشلىتىلىدۇ. تاللانمىسا، چۈشۈرۈلگەنلىرى پەقەت ئۆزىمىزنىڭ رەسىمى يوق جايلاردىلا كۆرۈنىدۇ.</translation>
     </message>
 </context>
 <context>
@@ -9918,6 +9985,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>«تېز زىيارەت» تىكى ئۆزگەرتىشنى ساقلىغىلى بولمىدى. %1 ھۆججىتىنىڭ ئىجازىتىنى تەكشۈرۈڭ.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>ھەر بىر قىسقۇچنىڭ كۆرۈنۈشىنىمۇ ئۇنتۇ</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>تىل مۇھىتى تىزىملىكىنىڭ ئىختىيارى تەڭشەكلىرىنىمۇ ئۆچۈر</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>تەڭشەكنىڭ كۆپەيتىلمىسىنى %1 قىسقۇچقا ساقلىغىلى بولمىدى. ھېچنېمە ئەسلىگە قايتۇرۇلمىدى.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>تەڭشەكنى %1 قىسقۇچقا ساقلىغىلى بولمىدى. ھېچنېمە ئەسلىگە قايتۇرۇلمىدى.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>ھەممىنى ئەسلىگە قايتۇر</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>بارلىق تاللانمىلارنى كۆڭۈلدىكىگە قايتۇرامسىز؟</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>كۆڭۈلدىكىگە قايتىدىغانلىرى: تەڭشەكلەر ۋە قىسقۇچ تاللانمىلىرىدىكى ھەممە نەرسە، مەسىلەن ئۇسلۇب، سىنبەلگىلەر، كۆزنەكچىلەر ۋە ئامبارلارنىڭ كۆرۈنۈشى.
+
+ئۆزگەرمەيدىغانلىرى: تىل، ھۆججەتلىرىڭىز، ياقتۇرىدىغانلار ۋە مىخلانغان قىسقۇچلار، يېقىنقى تۈرلەر، چۈشۈرۈلۈپ بولغان سىنبەلگىلەر، كۆڭۈلدىكى ھۆججەت باشقۇرغۇچ ۋە باشقا ئەپلەر بىلەن بىرلەشتۈرۈش.
+
+ئاۋۋال نۆۋەتتىكى تەڭشەكنىڭ بىر كۆپەيتىلمىسى ساقلىنىدۇ.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>ئەسلىگە قايتۇر</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>بىكار قىل</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>بارلىق تاللانمىلار كۆڭۈلدىكىگە قايتتى.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>ئىلگىرىكى تەڭشەكنىڭ كۆپەيتىلمىسى بۇ يەردە:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>كۆزنەك بۇلۇڭلىرى، تولۇق ھۆججەت ئاتلىرى ۋە يوشۇرۇن تۈرلەرنىڭ سۇسلىشىشى پىروگرامما قايتا قوزغىتىلغاندىلا تولۇق ئۆزگىرىدۇ.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>باشقا</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>بوش (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>ئىنتايىن كىچىك (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>كىچىك (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>ئوتتۇرا (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>چوڭ (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>ناھايىتى چوڭ (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>غايەت زور (4 GB دىن چوڭ)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>بەلگىلەنمىگەن</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>كەلگۈسىدە مەلۇم ۋاقىت</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>كېلەر ھەپتە</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>ئەتە</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>بۈگۈن</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>تۈنۈگۈن</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>مۇشۇ ھەپتىنىڭ بېشىدا</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>ئۆتكەن ھەپتە</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>مۇشۇ ئاينىڭ بېشىدا</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>ئۆتكەن ئاي</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>مۇشۇ يىلنىڭ بېشىدا</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>ئۇزۇن ۋاقىت بۇرۇن</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>ستون سۈزۈش</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>80 GB دىن چوڭ</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% بوش</translation>
     </message>
 </context>
 </TS>

@@ -1937,6 +1937,70 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Vraća na zadano: traku stanja, kontekstne izbornike i ono što otvaraju nove kartice. Stupa na snagu klikom na OK ili Primijeni.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Pomicanje kotačićem miša</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Kao u sustavu Windows (zadano)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Prilagođeno</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Svaki korak kotačića pomiče:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Retke</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Jedan zaslon</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Redaka po koraku</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Glatko pomicanje</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Brzina:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Sporo</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normalno</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Brzo</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Vrati sve na zadano…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Vraća sve mogućnosti na svim stranicama na zadano. Prije toga traži potvrdu.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Označi filtrirani stupac u tamnoj temi</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Prema zadanome filtrirani stupac nema oznaku u tamnoj temi. Označite da se kvačica (✓) prikaže i u njoj.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2509,11 +2573,6 @@ i može biti bilo koja grupa prilagođenih opcija.</translation>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Ne prikazuj savjete u oblačiću</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Deaktiviraj klizanje</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5271,6 +5330,14 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Daj prednost preuzetim ikonama</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>U temi Windows koristi preuzete ikone umjesto crteža programa ExplorerQt. Kad nije označeno, preuzete se prikazuju samo ondje gdje nema vlastitog crteža.</translation>
     </message>
 </context>
 <context>
@@ -9964,6 +10031,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Promjenu za Brzi pristup nije bilo moguće spremiti. Provjerite dopuštenja datoteke %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Zaboravi i prikaz svake mape</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Izbriši i prilagodbe kontekstnog izbornika</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Kopiju postavki nije moguće spremiti u mapu %1. Ništa nije vraćeno na zadano.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Postavke nije moguće spremiti u mapu %1. Ništa nije vraćeno na zadano.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Vrati sve na zadano</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Vratiti sve mogućnosti na zadane vrijednosti?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Na zadano se vraća: sve u Postavkama i Mogućnostima mapa, npr. tema, ikone, okna i izgled biblioteka.
+
+Ne mijenja se: jezik, vaše datoteke, favoriti i prikvačene mape, nedavne stavke, već preuzete ikone, zadani upravitelj datoteka i integracija s drugim aplikacijama.
+
+Prije toga sprema se kopija trenutnih postavki.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Vrati na zadano</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Odustani</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Sve su mogućnosti vraćene na zadano.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Kopija prethodnih postavki nalazi se u:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Kutovi prozora, puni nazivi datoteka i zatamnjenje skrivenih stavki potpuno se mijenjaju tek nakon ponovnog pokretanja programa.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Ostalo</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Prazno (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Sićušno (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Malo (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Srednje (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Veliko (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Ogromno (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Divovsko (više od 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Neodređeno</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Jednom u budućnosti</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Sljedeći tjedan</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Sutra</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Danas</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Jučer</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Ranije ovaj tjedan</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Prošli tjedan</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Ranije ovaj mjesec</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Prošli mjesec</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Ranije ove godine</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Davno</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Filtriraj stupac</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Više od 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% slobodno</translation>
     </message>
 </context>
 </TS>

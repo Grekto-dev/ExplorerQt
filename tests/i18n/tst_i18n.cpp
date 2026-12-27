@@ -535,7 +535,8 @@ private Q_SLOTS:
         {   // de: "Smooth Scrolling deaktivieren" stayed English words in the Preferences
             Installed de(QStringLiteral("pcmanfm-qt"), QStringLiteral("de"), appQm());
             QVERIFY(de.ok());
-            QCOMPARE(T("PreferencesDialog", "Disable smooth scrolling"), QStringLiteral("Sanftes Scrollen deaktivieren"));
+            // (the box of 0.7.0 that replaced "Disable smooth scrolling")
+            QCOMPARE(T("PCManFM::PreferencesDialog", "Rolagem suave"), QStringLiteral("Sanftes Scrollen"));
         }
         {   // ja: the Downloads row of the navigation pane stayed "Downloads" (no message in its context)
             Installed ja(QStringLiteral("pcmanfm-qt"), QStringLiteral("ja"), appQm());

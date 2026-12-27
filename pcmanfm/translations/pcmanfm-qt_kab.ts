@@ -1671,6 +1671,50 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
         <source>Visualização padrão das pastas</source>
         <translation>Askan amezwer n ikaramen</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Adrurem s umumed n umuɣ</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Am deg Windows (amezwer)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Udmawan</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Izirigen</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Yiwen ugdil</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Adrurem alwaɣ</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Azzla:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Aẓayan</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Amagnu</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Arurad</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Wennez akk…</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2217,11 +2261,6 @@ yezmer ad yili d agraw n tnefrunin yugnen.</translation>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Ur skan ara afecku n telɣut n ufaylu</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Sens adrurem alwaɣ</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -4062,6 +4101,14 @@ lxsudo dbus-run-session -- %s</translation>
         <source>&amp;Baixar e usar</source>
         <translation>&amp;Sali sakkin seqdec</translation>
     </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Smenyef tignitin yettwaslin</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Deg usentel Windows, seqdac tignitin yettwaslin deg umḍiq n wunuɣen n ExplorerQt. Ma ur yettwacreḍ ara, tignitin yettwaslin ttbanent-d anagar anda ur yelli unuɣ-nneɣ.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuConfig</name>
@@ -5548,6 +5595,80 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Não foi possível instalar %1: o arquivo da fonte não foi encontrado ou não pode ser lido.</source>
         <translation>Ur izmir ara ad yettwasebded %1: afaylu n tsefsit ur yettwaf ara neɣ ur izmir ara ad yettwaɣer.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Wennez akk</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Wennez</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sefsex</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Wiyaḍ</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Ilem (0 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Amecṭuḥ (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Alemmas (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Ameqqran (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Ddurt i d-iteddun</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Azekka</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Ass-a</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Iḍelli</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Ddurt yezrin</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Aggur yezrin</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Sizdeg tagejdit</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Ugar n 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% d ilelli</translation>
     </message>
 </context>
 </TS>

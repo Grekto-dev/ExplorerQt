@@ -1784,6 +1784,66 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Retorna al standard: li barre de statu, li menús contextual e to quo nov tabs aperte. It prende efecte con OK o Applicar.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Rulament con li rote de mus</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Quam in Windows (predefinit)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Personalisat</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Chascun passu del rote rula:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Lineas</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Un ecran</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Lineas per passu</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Glatt rulament</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Velocitá:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Lent</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Rapid</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Reinicialisar omnicos…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Restitue omni optiones de omni págines al predefinit. Demanda un confirmation in ante.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Marcar li filtrat columne in li obscur tema</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Predefinitmen un filtrat columne ne have un marca in li obscur tema. Marca por monstrar li marca (✓) anc ta.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2334,11 +2394,6 @@ and can be any group of custom options.</source>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Desactivar glittat rulament</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -4787,6 +4842,14 @@ Esque vu vole deleter it permanentmen?</translation>
     <message>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>Li descargat icones ne passat li verification e esset deletet (%1).</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Preferer descargat icones</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>In li tema Windows, usa li descargat icones vice li designes de ExplorerQt. Si ne marcat, li descargates apari solmen u manca un propri design.</translation>
     </message>
 </context>
 <context>
@@ -7793,6 +7856,162 @@ Contenta vu remplazzar it?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>On ne posset salvar li change in Accesse rapid. Verificar li permission del file %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Anc obliviar li vise de chascun folder</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Anc deleter li personalisationes del contextual menú</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ne successat gardar li copie del parametres in li folder %1. Necós esset reinicialisat.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ne successat gardar li parametres in li folder %1. Necós esset reinicialisat.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Reinicialisar omnicos</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Restituer omni optiones al predefinit?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Retorna al predefinit: omnicos in Preferenties e in Optiones de folder, quam li tema, li icones, li panelles e li aspecte del bibliotecas.
+
+Ne cambia: li lingue, vor files, li favorites e li fixat folderes, li recent elementes, li ja descargat icones, li predefinit gerente de files e li integration con altri applicationes.
+
+In ante un copie del actual parametres es gardat.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Reinicialisar</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anullar</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Omni optiones ha retornat al predefinit.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Li copie del anteyan parametres es in:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Li angules del fenestres, li complet nómines de files e li atenuation del celat elementes cambia completmen solmen pos reinicialisar li programma.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Altri</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Vacui (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Minúscul (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Micri (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Medial (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Grand (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Enorm (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Gigantesc (plu quam 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Ne specificat</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Alquande in li future</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Proxim semane</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Deman</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Hodie</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Yer</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Plu temporanmen ti semane</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Passat semane</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Plu temporanmen ti mensu</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Passat mensu</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Plu temporanmen ti annu</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Antey long témpor</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Filtrar columne</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Plu quam 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% líber</translation>
     </message>
 </context>
 </TS>

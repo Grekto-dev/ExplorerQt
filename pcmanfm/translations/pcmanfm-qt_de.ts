@@ -1939,6 +1939,70 @@ Sie könnten nützlich sein, wenn diese Ordner erneut erstellt werden.</translat
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Stellt den Standard wieder her: die Statusleiste, die Kontextmenüs und was neue Registerkarten öffnen. Wird mit OK oder Übernehmen wirksam.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Scrollen mit dem Mausrad</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Wie in Windows (Standard)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Jede Raststufe scrollt:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Zeilen</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Eine Bildschirmseite</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Zeilen pro Raststufe</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Sanftes Scrollen</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Geschwindigkeit:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Langsam</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Schnell</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Alles zurücksetzen…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Setzt alle Optionen aller Seiten auf den Standard zurück. Vorher wird nachgefragt.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Gefilterte Spalte im dunklen Design markieren</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Standardmäßig wird eine gefilterte Spalte im dunklen Design nicht markiert. Aktivieren, um das Häkchen (✓) auch dort anzuzeigen.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2464,11 +2528,6 @@ Wert -1 bedeutet ohne Größenbegrenzung (als Standard).</translation>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Keine Kurzinfo zu Dateien anzeigen</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Sanftes Scrollen deaktivieren</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5271,6 +5330,14 @@ Möchten Sie sie dauerhaft löschen?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Heruntergeladene Symbole bevorzugen</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Verwendet im Design „Windows“ die heruntergeladenen Symbole statt der Zeichnungen von ExplorerQt. Ist die Option deaktiviert, erscheinen die heruntergeladenen nur dort, wo es keine eigene Zeichnung gibt.</translation>
     </message>
 </context>
 <context>
@@ -9964,6 +10031,170 @@ Möchten Sie die Datei ersetzen?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Die Änderung am Schnellzugriff konnte nicht gespeichert werden. Überprüfen Sie die Berechtigung der Datei %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Auch die Ansicht jedes Ordners vergessen</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Auch die Anpassungen des Kontextmenüs löschen</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Die Kopie der Einstellungen konnte nicht im Ordner %1 gespeichert werden. Nichts wurde zurückgesetzt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Die Einstellungen konnten nicht im Ordner %1 gespeichert werden. Nichts wurde zurückgesetzt.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Alles zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Alle Optionen auf den Standard zurücksetzen?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Auf den Standard zurückgesetzt wird: alles unter Einstellungen und Ordneroptionen, z. B. das Design, die Symbole, die Bereiche und die Darstellung der Bibliotheken.
+
+Nicht geändert werden: die Sprache, Ihre Dateien, Favoriten und angeheftete Ordner, zuletzt verwendete Elemente, bereits heruntergeladene Symbole, der Standard-Dateimanager und die Integration mit anderen Anwendungen.
+
+Vorher wird eine Kopie der aktuellen Einstellungen gespeichert.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Alle Optionen wurden auf den Standard zurückgesetzt.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Die Kopie der bisherigen Einstellungen befindet sich in:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Die Fensterecken, die vollständigen Dateinamen und das Abblenden ausgeblendeter Elemente ändern sich erst nach einem Neustart des Programms vollständig.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Andere</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Leer (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Winzig (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Klein (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Mittel (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Groß (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Riesig (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Gigantisch (über 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Nicht angegeben</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Irgendwann in der Zukunft</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Nächste Woche</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Morgen</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Heute</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Gestern</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Früher in dieser Woche</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Letzte Woche</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Früher in diesem Monat</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Letzten Monat</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Früher in diesem Jahr</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Vor langer Zeit</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Spalte filtern</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Über 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% frei</translation>
     </message>
 </context>
 </TS>

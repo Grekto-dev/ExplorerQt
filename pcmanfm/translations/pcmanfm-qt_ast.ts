@@ -1910,6 +1910,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Vuelve a los valores predeterminaos: la barra d'estáu, los menús contestuales y lo qu'abren les llingüetes nueves. Aplícase con Aceptar o Aplicar.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Desplazamientu cola rueda del mur</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Como en Windows (predetermináu)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Personalizáu</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Cada pasu de la rueda desplaza:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Llinies</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Una pantalla</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Llinies per pasu</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Desplazamientu suave</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Velocidá:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Lento</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Rápido</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Reaniciar too…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Devuelve toles opciones de toles páxines a los valores predeterminaos. Primero pide confirmación.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Marcar nel tema escuro la columna peñerada</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>De mou predetermináu, una columna peñerada nun tien marca nel tema escuro. Márcalo p'amosar el visto (✓) tamién nel.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2463,11 +2527,6 @@ and can be any group of custom options.</source>
     <message>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5225,6 +5284,14 @@ Quies desanicialu permanentemente?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Preferir los iconos descargaos</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Nel tema Windows, usa los iconos descargaos en llugar de los dibuxos d'ExplorerQt. Ensin marcar, los descargaos namás apaecen onde nun hai un dibuxu propiu.</translation>
     </message>
 </context>
 <context>
@@ -9918,6 +9985,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Nun se pudo guardar el cambéu n'Accesu rápidu. Comprueba'l permisu del ficheru %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Escaecer tamién la vista de cada carpeta</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Desaniciar tamién les personalizaciones del menú contestual</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Nun se pudo guardar la copia de los axustes na carpeta %1. Nun se reanició nada.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Nun se pudieron guardar los axustes na carpeta %1. Nun se reanició nada.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Reaniciar too</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>¿Restaurar toles opciones a los valores predeterminaos?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Vuelve a los valores predeterminaos: too lo de Preferencies y Opciones de la carpeta, como'l tema, los iconos, los paneles y l'aspeutu de les biblioteques.
+
+Nun camuda: la llingua, los tos ficheros, los favoritos y les carpetes fixaes, los elementos recientes, los iconos yá descargaos, el xestor de ficheros predetermináu nin la integración con otres aplicaciones.
+
+Primero guárdase una copia de los axustes actuales.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Reaniciar</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Encaboxar</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Toles opciones volvieron a los valores predeterminaos.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>La copia de los axustes anteriores ta en:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Les esquines de les ventanes, los nomes completos de los ficheros y l'atenuación de los elementos anubríos namás camuden del too al reaniciar el programa.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Otros</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Baleru (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Mínimu (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Pequeñu (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Medianu (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Grande (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Enorme (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Xigantescu (más de 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Ensin especificar</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>En dalgún momentu del futuru</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>La selmana que vien</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Mañana</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Güei</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Ayeri</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>A primeros d'esta selmana</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>La selmana pasada</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>A primeros d'esti mes</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>El mes pasáu</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>A primeros d'esti añu</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Hai munchu tiempu</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Peñerar la columna</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Más de 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% llibre</translation>
     </message>
 </context>
 </TS>

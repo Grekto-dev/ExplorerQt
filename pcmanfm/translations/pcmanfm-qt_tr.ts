@@ -1938,6 +1938,70 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Varsayılana döner: durum çubuğu, bağlam menüleri ve yeni sekmelerin ne açacağı. Tamam veya Uygula ile geçerli olur.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Fare tekerleğiyle kaydırma</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Windows'taki gibi (varsayılan)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Özel</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Tekerleğin her adımı kaydırır:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Satır</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Bir ekran</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Adım başına satır</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Düzgün kaydırma</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Hız:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Yavaş</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Hızlı</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Tümünü sıfırla…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Tüm sayfalardaki tüm seçenekleri varsayılana döndürür. Önce onay ister.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Koyu temada süzülen sütunu işaretle</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Varsayılan olarak süzülen sütun koyu temada işaretlenmez. Onay işaretini (✓) orada da göstermek için seçin.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2502,11 +2566,6 @@ ve herhangi bir özel seçenek grubu olabilir.</translation>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Dosya araç ipuçlarını gösterme</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Yumuşak kaydırmayı iptal et</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5264,6 +5323,14 @@ Kalıcı olarak silmek istiyor musunuz?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>İndirilen simgeleri tercih et</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Windows temasında ExplorerQt çizimleri yerine indirilen simgeleri kullanır. İşaretli değilse indirilenler yalnızca kendi çizimimiz olmayan yerlerde görünür.</translation>
     </message>
 </context>
 <context>
@@ -9957,6 +10024,170 @@ Diğer uygulamalardaki “Klasörde göster”, istek varsayılan dosya yönetic
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Hızlı erişim bölümündeki değişiklik kaydedilemedi. %1 dosyasının iznini denetleyin.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Her klasörün görünümünü de unut</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Bağlam menüsü özelleştirmelerini de sil</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ayarların kopyası %1 klasörüne kaydedilemedi. Hiçbir şey sıfırlanmadı.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ayarlar %1 klasörüne kaydedilemedi. Hiçbir şey sıfırlanmadı.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Tümünü sıfırla</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Tüm seçenekler varsayılana sıfırlansın mı?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Varsayılana dönenler: tema, simgeler, bölmeler ve kitaplıkların görünümü gibi Tercihler ile Klasör Seçenekleri'ndeki her şey.
+
+Değişmeyenler: dil, dosyalarınız, sık kullanılanlar ve sabitlenen klasörler, son öğeler, indirilmiş simgeler, varsayılan dosya yöneticisi ve diğer uygulamalarla bütünleşme.
+
+Önce geçerli ayarların bir kopyası kaydedilir.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Sıfırla</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Tüm seçenekler varsayılana döndü.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Önceki ayarların kopyası burada:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Pencere köşeleri, tam dosya adları ve gizli öğelerin soluklaştırılması ancak program yeniden başlatılınca tamamen değişir.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Diğer</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Boş (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Çok küçük (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Küçük (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Orta (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Büyük (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Çok büyük (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Devasa (4 GB üzeri)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Belirtilmemiş</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Gelecekte bir zaman</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Gelecek hafta</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Yarın</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Bugün</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Dün</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Bu haftanın başlarında</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Geçen hafta</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Bu ayın başlarında</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Geçen ay</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Bu yılın başlarında</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Uzun zaman önce</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Sütunu süz</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>80 GB üzeri</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%%1 - %%2 boş</translation>
     </message>
 </context>
 </TS>

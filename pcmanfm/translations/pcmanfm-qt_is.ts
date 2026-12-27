@@ -1920,6 +1920,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Fer aftur í sjálfgildin: stöðustikuna, samhengisvalmyndirnar og það sem nýir flipar opna. Tekur gildi með Í lagi eða Nota.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Flett með músarhjólinu</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Eins og í Windows (sjálfgefið)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Sérsniðið</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Hvert þrep flettir:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Línur</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Einn skjár</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Línur á þrep</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Mjúk skrunun</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Hraði:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Hægt</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Venjulegt</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Hratt</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Endurstilla allt…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Færir alla valkosti á öllum síðum aftur í sjálfgildi. Biður fyrst um staðfestingu.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Merkja síaða dálkinn í dökku þema</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Sjálfgefið er síaður dálkur ómerktur í dökku þema. Hakaðu við til að sýna gátmerkið (✓) þar líka.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2477,11 +2541,6 @@ and can be any group of custom options.</source>
     <message>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5239,6 +5298,14 @@ Viltu eyða henni varanlega?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Taka sóttu táknin fram yfir</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Í Windows-þemanu eru sóttu táknin notuð í stað teikninga ExplorerQt. Ef ekki er hakað við birtast þau sóttu aðeins þar sem engin eigin teikning er til.</translation>
     </message>
 </context>
 <context>
@@ -9932,6 +9999,170 @@ Viltu skipta því út?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Ekki tókst að vista breytinguna í hlutanum Skjótaðgangur. Athugaðu heimildir skrárinnar %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Gleyma líka yfirliti hverrar möppu</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Eyða líka sérstillingum flýtivalmyndarinnar</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ekki tókst að vista afrit af stillingunum í möppunni %1. Ekkert var endurstillt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ekki tókst að vista stillingarnar í möppunni %1. Ekkert var endurstillt.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Endurstilla allt</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Endurstilla alla valkosti í sjálfgildi?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Fer aftur í sjálfgildi: allt í Stillingum og Möppuvalkostum, svo sem þemað, táknin, rúðurnar og útlit safnanna.
+
+Breytist ekki: tungumálið, skrárnar þínar, eftirlæti og festar möppur, nýleg atriði, tákn sem þegar hafa verið sótt, sjálfgefni skráastjórinn og samþættingin við önnur forrit.
+
+Fyrst er vistað afrit af núverandi stillingum.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Endurstilla</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Hætta við</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Allir valkostir eru komnir aftur í sjálfgildi.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Afrit af fyrri stillingum er í:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Horn glugga, full skráaheiti og dofnun falinna atriða breytast ekki að fullu fyrr en forritið er endurræst.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Annað</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Tómt (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Örlítið (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Lítið (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Miðlungs (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Stórt (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Mjög stórt (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Risastórt (yfir 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Ótilgreint</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Einhvern tíma í framtíðinni</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Í næstu viku</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Á morgun</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Í dag</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Í gær</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Fyrr í vikunni</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Í síðustu viku</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Fyrr í mánuðinum</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Í síðasta mánuði</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Fyrr á árinu</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Fyrir löngu</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Sía dálk</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Yfir 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% laust</translation>
     </message>
 </context>
 </TS>

@@ -1928,6 +1928,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Atjauno noklusējumu: statusa joslu, konteksta izvēlnes un to, ko atver jaunas cilnes. Stājas spēkā, nospiežot Labi vai Lietot.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Ritināšana ar peles ritenīti</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Kā sistēmā Windows (noklusējums)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Pielāgota</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Viens ritenīša solis ritina:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Rindas</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Vienu ekrānu</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Rindas vienā solī</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Vienmērīga ritināšana</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Ātrums:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Lēni</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Parasti</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Ātri</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Atiestatīt visu…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Atjauno visu lapu visu opciju noklusējumus. Vispirms prasa apstiprinājumu.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Atzīmēt filtrēto kolonnu tumšajā motīvā</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Pēc noklusējuma filtrētai kolonnai tumšajā motīvā nav atzīmes. Atzīmējiet, lai ķeksītis (✓) tiktu rādīts arī tajā.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2490,11 +2554,6 @@ and can be any group of custom options.</source>
     <message>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5252,6 +5311,14 @@ Vai vēlaties to neatgriezeniski izdzēst?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Dot priekšroku lejupielādētajām ikonām</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Windows motīvā ExplorerQt zīmējumu vietā tiek lietotas lejupielādētās ikonas. Ja nav atzīmēts, lejupielādētās parādās tikai tur, kur nav sava zīmējuma.</translation>
     </message>
 </context>
 <context>
@@ -9945,6 +10012,170 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Neizdevās saglabāt izmaiņas sadaļā Ātrā piekļuve. Pārbaudiet faila %1 atļauju.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Aizmirst arī katras mapes skatu</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Dzēst arī konteksta izvēlnes pielāgojumus</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Iestatījumu kopiju nevarēja saglabāt mapē %1. Nekas netika atiestatīts.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Iestatījumus nevarēja saglabāt mapē %1. Nekas netika atiestatīts.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Atiestatīt visu</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Vai atjaunot visu opciju noklusējumus?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Noklusējumā atgriežas viss, kas ir sadaļā Preferences un Mapes opcijās, piemēram, motīvs, ikonas, rūtis un bibliotēku izskats.
+
+Nemainās: valoda, jūsu faili, izlase un piespraustās mapes, nesenie vienumi, jau lejupielādētās ikonas, noklusējuma failu pārvaldnieks un integrācija ar citām lietotnēm.
+
+Vispirms tiek saglabāta pašreizējo iestatījumu kopija.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Atiestatīt</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Visām opcijām atjaunoti noklusējumi.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Iepriekšējo iestatījumu kopija atrodas šeit:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Logu stūri, pilnie failu nosaukumi un paslēpto vienumu aptumšošana pilnībā mainās tikai pēc programmas restartēšanas.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Citi</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Tukšs (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Niecīgs (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Mazs (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Vidējs (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Liels (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Milzīgs (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Gigantisks (virs 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Nenorādīts</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Kādreiz nākotnē</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Nākamnedēļ</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Rīt</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Šodien</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Vakar</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Iepriekš šonedēļ</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Pagājušajā nedēļā</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Iepriekš šomēnes</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Pagājušajā mēnesī</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Iepriekš šogad</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Sen</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Filtrēt kolonnu</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Virs 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>Brīvi %1% - %2%</translation>
     </message>
 </context>
 </TS>

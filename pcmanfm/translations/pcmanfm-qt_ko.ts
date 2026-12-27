@@ -1935,6 +1935,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>상태 표시줄, 상황에 맞는 메뉴, 새 탭에서 열리는 항목을 기본값으로 되돌립니다. 확인 또는 적용을 누르면 적용됩니다.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>마우스 휠 스크롤</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Windows와 동일(기본값)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>휠 한 칸의 스크롤 양:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>줄</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>한 화면</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>휠 한 칸당 줄 수</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>부드러운 스크롤</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>속도:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>느림</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>보통</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>빠름</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>모두 초기화…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>모든 페이지의 모든 옵션을 기본값으로 되돌립니다. 먼저 확인을 요청합니다.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>어두운 테마에서 필터링한 열 표시</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>기본적으로 어두운 테마에서는 필터링한 열에 표시가 없습니다. 선택하면 어두운 테마에서도 확인 표시(✓)를 보여 줍니다.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2499,11 +2563,6 @@ and can be any group of custom options.</source>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>파일 툴팁 표시 안함</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>부드러운 스크롤 비활성화</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5261,6 +5320,14 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>다운로드한 아이콘 우선 사용</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Windows 테마에서 ExplorerQt 그림 대신 다운로드한 아이콘을 사용합니다. 선택을 해제하면 자체 그림이 없는 곳에만 다운로드한 아이콘이 표시됩니다.</translation>
     </message>
 </context>
 <context>
@@ -9954,6 +10021,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>빠른 실행의 변경 내용을 저장할 수 없습니다. %1 파일의 권한을 확인하세요.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>각 폴더의 보기 설정도 지우기</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>상황에 맞는 메뉴의 사용자 지정도 삭제</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>설정 사본을 %1 폴더에 저장할 수 없습니다. 아무것도 초기화하지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>설정을 %1 폴더에 저장할 수 없습니다. 아무것도 초기화하지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>모두 초기화</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>모든 옵션을 기본값으로 되돌리시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>기본값으로 돌아가는 항목: 테마, 아이콘, 창, 라이브러리 모양 등 환경설정과 폴더 옵션의 모든 항목.
+
+바뀌지 않는 항목: 언어, 내 파일, 즐겨찾기와 고정한 폴더, 최근 항목, 이미 다운로드한 아이콘, 기본 파일 관리자, 다른 앱과의 통합.
+
+먼저 현재 설정의 사본을 저장합니다.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>초기화</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>모든 옵션이 기본값으로 돌아갔습니다.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>이전 설정의 사본 위치:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>창 모서리, 전체 파일 이름, 숨김 항목의 흐림 표시는 프로그램을 다시 시작해야 완전히 바뀝니다.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>기타</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>비어 있음(0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>아주 작음(0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>작음(16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>중간(1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>큼(128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>매우 큼(1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>굉장히 큼(4 GB 초과)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>지정되지 않음</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>나중</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>다음 주</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>내일</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>오늘</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>어제</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>이번 주 초</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>지난 주</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>이번 달 초</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>지난달</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>올해 초</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>오래전</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>열 필터</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>80 GB 초과</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% 사용 가능</translation>
     </message>
 </context>
 </TS>

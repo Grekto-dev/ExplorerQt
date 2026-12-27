@@ -1931,6 +1931,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>තත්ව තීරුව, සන්දර්භ මෙනු සහ නව ටැබ විවෘත කරන දේ පෙරනිමියට ආපසු හරවයි. OK හෝ යොදන්න ක්ලික් කළ විට බලාත්මක වේ.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>මූසික රෝදයෙන් අනුචලනය</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Windows හි මෙන් (පෙරනිමි)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>අභිරුචි</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>රෝදයේ සෑම පියවරක්ම අනුචලනය කරන්නේ:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>පේළි</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>එක් තිරයක්</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>පියවරකට පේළි</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>සුමට අනුචලනය</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>වේගය:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>මන්දගාමී</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>සාමාන්‍ය</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>වේගවත්</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>සියල්ල යළි සකසන්න…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>සියලු පිටුවල සියලු විකල්ප පෙරනිමියට හරවයි. පළමුව තහවුරු කිරීමක් අසයි.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>අඳුරු තේමාවේ පෙරූ තීරුව සලකුණු කරන්න</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>පෙරනිමියෙන්, අඳුරු තේමාවේ පෙරූ තීරුවකට සලකුණක් නැත. එහිද හරි ලකුණ (✓) පෙන්වීමට සලකුණු කරන්න.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2489,11 +2553,6 @@ and can be any group of custom options.</source>
     <message>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5251,6 +5310,14 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>බාගත කළ නිරූපකවලට ප්‍රමුඛතාව දෙන්න</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Windows තේමාවේ ExplorerQt චිත්‍ර වෙනුවට බාගත කළ නිරූපක භාවිත කරයි. සලකුණු නොකළ විට, අපගේම චිත්‍රයක් නැති තැන්වල පමණක් බාගත කළ ඒවා පෙනේ.</translation>
     </message>
 </context>
 <context>
@@ -9944,6 +10011,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>ඉක්මන් ප්‍රවේශය සඳහා වූ වෙනස සුරැකිය නොහැකි විය. %1 ගොනුවේ අවසර පරීක්ෂා කරන්න.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>සෑම ෆෝල්ඩරයකම දසුනද අමතක කරන්න</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>සන්දර්භ මෙනුවේ අභිරුචිකරණද මකන්න</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>සැකසුම්වල පිටපත %1 ෆෝල්ඩරයේ සුරැකිය නොහැකි විය. කිසිවක් යළි සකසා නැත.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>සැකසුම් %1 ෆෝල්ඩරයේ සුරැකිය නොහැකි විය. කිසිවක් යළි සකසා නැත.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>සියල්ල යළි සැකසීම</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>සියලු විකල්ප පෙරනිමියට යළි සකසන්නද?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>පෙරනිමියට හැරෙන්නේ: තේමාව, නිරූපක, කවුළු සහ පුස්තකාලවල පෙනුම වැනි අභිරුචි සැකසුම් සහ ෆෝල්ඩර විකල්පවල ඇති සියල්ල.
+
+වෙනස් නොවන්නේ: භාෂාව, ඔබේ ගොනු, ප්‍රියතම සහ අමුණන ලද ෆෝල්ඩර, මෑත අයිතම, දැනටමත් බාගත කළ නිරූපක, පෙරනිමි ගොනු කළමනාකරු සහ වෙනත් යෙදුම් සමඟ ඒකාබද්ධ වීම.
+
+පළමුව වත්මන් සැකසුම්වල පිටපතක් සුරැකේ.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>යළි සකසන්න</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>අවලංගු කරන්න</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>සියලු විකල්ප පෙරනිමියට හැරුණි.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>පෙර සැකසුම්වල පිටපත ඇත්තේ:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>කවුළු කොන්, සම්පූර්ණ ගොනු නම් සහ සැඟවූ අයිතම මැලවීම සම්පූර්ණයෙන් වෙනස් වන්නේ වැඩසටහන යළි ඇරඹූ විට පමණි.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>වෙනත්</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>හිස් (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>ඉතා කුඩා (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>කුඩා (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>මධ්‍යම (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>විශාල (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>අති විශාල (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>දැවැන්ත (4 GB ට වැඩි)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>නොදක්වන ලද</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>අනාගතයේ කවදා හෝ</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>ඊළඟ සතිය</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>හෙට</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>අද</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>ඊයේ</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>මේ සතියේ මුල</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>පසුගිය සතිය</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>මේ මාසයේ මුල</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>පසුගිය මාසය</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>මේ වසරේ මුල</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>බොහෝ කලකට පෙර</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>තීරුව පෙරන්න</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>80 GB ට වැඩි</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% නිදහස්</translation>
     </message>
 </context>
 </TS>

@@ -22,6 +22,7 @@
 #include "settings.h"
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/foldermodel.h>
+#include <QTranslator>
 #include <QtTest>
 #include <QBackingStore>
 #include <qpa/qplatformbackingstore.h>
@@ -727,6 +728,40 @@ private Q_SLOTS:
         QCOMPARE(popup->listRect().height(), 2 * 21 + 6);
         QVERIFY(screen.contains(popup->listRect().translated(popup->pos())));
         delete popup;
+    }
+
+    // The list is as wide as its widest name (up to 520): no name of a group is cut in any of the languages of the build.
+    void theGroupNamesFitInEveryLanguage() {
+        const char* sources[] = {"Outros", "Vazio (0 KB)", "Minúsculo (0 a 16 KB)", "Pequeno (16 KB a 1 MB)", "Médio (1 a 128 MB)", "Grande (128 MB a 1 GB)",
+            "Enorme (1 a 4 GB)", "Gigante (superior a 4 GB)", "Não Especificado", "Alguma data futura", "Próxima semana", "Amanhã", "Hoje", "Ontem",
+            "Anteriormente nesta semana", "Semana passada", "Anteriormente neste mês", "Último mês", "Anteriormente neste ano", "Há muito tempo",
+            "0 - 16 GB", "16 GB - 80 GB", "Mais de 80 GB", "%1% - %2% livres"};
+        const QStringList files = QDir(QStringLiteral(APP_QM_DIR)).entryList({u"pcmanfm-qt_*.qm"_s}, QDir::Files);
+        QVERIFY2(files.size() >= 50, qPrintable(QString::number(files.size())));
+        auto w = open(dir(), 6);
+        const QScreen* screen = w->screen();
+        QStringList cut;
+        for(const QString& file : files) {
+            QTranslator translator;
+            QVERIFY2(translator.load(QStringLiteral(APP_QM_DIR) + u'/' + file), qPrintable(file));
+            QCoreApplication::installTranslator(&translator);
+            const auto remove = qScopeGuard([&] { QCoreApplication::removeTranslator(&translator); });
+            QVector<ExplorerColumnFilterPopup::Row> rows;
+            for(const char* source : sources) {
+                QString label = QCoreApplication::translate("PCManFM::ExplorerColumnFilter", source);
+                if(label.contains(u"%2"_s)) label = label.arg(90).arg(100);
+                rows.push_back({label, label, false});
+            }
+            auto* popup = new ExplorerColumnFilterPopup(w.get());
+            popup->setRows(rows);
+            popup->popupAt(screen->availableGeometry().topLeft() + QPoint(10, 10), 25, QRect());
+            const QFontMetrics metrics(popup->font());
+            const int room = popup->listRect().width() - 61 - 8 - (rows.size() > (popup->listRect().height() - 6) / 21 ? 16 : 0);   // as painted
+            for(const auto& row : std::as_const(rows))
+                if(metrics.horizontalAdvance(row.label) > room) cut << u"%1: %2 (%3 > %4)"_s.arg(file, row.label).arg(metrics.horizontalAdvance(row.label)).arg(room);
+            delete popup;
+        }
+        QVERIFY2(cut.isEmpty(), qPrintable(cut.join(u'\n')));
     }
 
     // CTest explorer-column-filter-second-monitor gives two screens: a popup on the second one must not come up as a 30 px strip.

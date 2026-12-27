@@ -2063,11 +2063,6 @@ lxsudo dbus-run-session -- %s</translation>
         <translation>Sempre exibir os nomes reais dos arquivos</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Desabilitar rolagem suave</translation>
-    </message>
-    <message>
         <location filename="../preferences.ui" line="754"/>
         <source>Auto Mount</source>
         <translation>Montar automaticamente</translation>

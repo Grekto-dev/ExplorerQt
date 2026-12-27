@@ -1920,6 +1920,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Filleann sé ar an réamhshocrú: an barra stádais, na roghchláir chomhthéacs agus an rud a osclaíonn cluaisíní nua. Tagann sé i bhfeidhm le OK nó Cuir i bhfeidhm.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Scrollú le roth na luiche</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Mar atá in Windows (réamhshocrú)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Saincheaptha</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Scrollaíonn gach céim den roth:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Línte</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Scáileán amháin</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Línte in aghaidh na céime</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Scrollú mín</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Luas:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Mall</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Gnáth</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Tapa</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Athshocraigh gach rud…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Cuireann sé gach rogha ar gach leathanach ar ais chuig an réamhshocrú. Iarrann sé deimhniú ar dtús.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Marcáil an colún scagtha sa téama dorcha</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>De réir réamhshocraithe, ní bhíonn marc ar cholún scagtha sa téama dorcha. Cuir tic leis chun an marc (✓) a thaispeáint ann freisin.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2481,11 +2545,6 @@ and can be any group of custom options.</source>
     <message>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5243,6 +5302,14 @@ Ar mhaith leat é a scriosadh go buan?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Tús áite do na deilbhíní íoslódáilte</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Sa téama Windows, úsáidtear na deilbhíní íoslódáilte in ionad líníochtaí ExplorerQt. Gan tic, ní thaispeántar na cinn íoslódáilte ach amháin nuair nach bhfuil líníocht dár gcuid féin ann.</translation>
     </message>
 </context>
 <context>
@@ -9936,6 +10003,170 @@ Osclaíonn “Taispeáin san fhillteán” in aipeanna eile ExplorerQt agus an c
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Níorbh fhéidir an t-athrú ar Rochtain thapa a shábháil. Seiceáil cead an chomhaid %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Déan dearmad ar amharc gach fillteáin freisin</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Scrios saincheapadh an roghchláir chomhthéacs freisin</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Níorbh fhéidir cóip na socruithe a shábháil san fhillteán %1. Níor athshocraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Níorbh fhéidir na socruithe a shábháil san fhillteán %1. Níor athshocraíodh aon rud.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Athshocraigh gach rud</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Athshocraigh gach rogha chuig an réamhshocrú?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Fillfidh ar an réamhshocrú: gach rud i Sainroghanna agus i Roghanna Fillteáin, amhail an téama, na deilbhíní, na pánaí agus cuma na leabharlann.
+
+Ní athróidh: an teanga, do chuid comhad, ceanáin agus fillteáin ghreamaithe, míreanna le déanaí, deilbhíní a íoslódáladh cheana, an bainisteoir réamhshocraithe comhad agus an comhtháthú le feidhmchláir eile.
+
+Sábháiltear cóip de na socruithe reatha ar dtús.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Athshocraigh</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Cealaigh</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Tá gach rogha ar ais chuig an réamhshocrú.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Tá cóip na socruithe roimhe seo anseo:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Ní athraíonn coirnéil na bhfuinneog, ainmneacha iomlána na gcomhad ná maolú na míreanna folaithe go hiomlán go dtí go n-atosófar an clár.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Eile</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Folamh (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Bídeach (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Beag (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Meánach (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Mór (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Ollmhór (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Fíorollmhór (os cionn 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Gan sonrú</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Am éigin amach anseo</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>An tseachtain seo chugainn</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Amárach</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Inniu</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Inné</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Níos luaithe an tseachtain seo</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>An tseachtain seo caite</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Níos luaithe an mhí seo</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>An mhí seo caite</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Níos luaithe i mbliana</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>I bhfad ó shin</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Scag an colún</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Os cionn 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% saor</translation>
     </message>
 </context>
 </TS>

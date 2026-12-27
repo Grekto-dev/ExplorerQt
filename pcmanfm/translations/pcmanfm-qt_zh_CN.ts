@@ -1933,6 +1933,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>恢复为默认设置：状态栏、右键菜单以及新选项卡打开的内容。单击“OK”或“应用”后生效。</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>鼠标滚轮滚动</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>与 Windows 相同(默认)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>滚轮每格滚动:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>一屏</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>每格行数</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>平滑滚动</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>速度:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>慢</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>快</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>全部重置…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>将所有页面的所有选项恢复为默认值。执行前会要求确认。</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>在深色主题中标记已筛选的列</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>默认情况下，深色主题中已筛选的列没有标记。选中后在深色主题中也显示对勾(✓)。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2496,11 +2560,6 @@ and can be any group of custom options.</source>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>不要显示文件信息提示</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>禁用平滑滚动</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5258,6 +5317,14 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>优先使用已下载的图标</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>在 Windows 主题中，使用已下载的图标代替 ExplorerQt 自绘的图标。取消选中时，仅在没有自绘图标的地方显示已下载的图标。</translation>
     </message>
 </context>
 <context>
@@ -9951,6 +10018,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>无法保存对“快速访问”的更改。请检查文件 %1 的权限。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>同时忘记每个文件夹的视图</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>同时删除上下文菜单的自定义设置</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>无法将设置副本保存到文件夹 %1。未重置任何内容。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>无法将设置保存到文件夹 %1。未重置任何内容。</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>全部重置</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>要将所有选项恢复为默认值吗?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>恢复默认值:“首选项”和“文件夹选项”中的所有内容，例如主题、图标、窗格和库的外观。
+
+保持不变: 语言、你的文件、收藏夹和固定的文件夹、最近使用的项目、已下载的图标、默认文件管理器以及与其他应用的集成。
+
+操作前会先保存当前设置的副本。</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>重置</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>所有选项已恢复为默认值。</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>以前设置的副本位于:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>窗口圆角、完整文件名和隐藏项目的淡化效果要在重新启动程序后才会完全生效。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>空(0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>极小(0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>小(16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>中(1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>大(128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>特大(1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>巨大(大于 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>未指定</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>将来的某个时间</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>下周</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>明天</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>今天</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>昨天</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>本周早些时候</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>上周</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>本月早些时候</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>上个月</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>今年早些时候</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>很久以前</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>筛选列</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>大于 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>可用 %1% - %2%</translation>
     </message>
 </context>
 </TS>

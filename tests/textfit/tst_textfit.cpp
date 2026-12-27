@@ -57,13 +57,14 @@ struct Condition {
     QLocale::Country country;
     const char* qm;   // suffix of pcmanfm-qt_<qm>.qm / qtbase_<qm>.qm
 };
-// The 7 languages the shipped translations cover that matter for width: Portuguese (source), English, Spanish, French,
-// German (long words), Russian (Cyrillic, wide) and Japanese (CJK, tall).
+// The 8 languages the shipped translations cover that matter for width: Portuguese (source), English, Spanish, French,
+// German (long words), Russian (Cyrillic, wide), Japanese (CJK, tall) and Arabic (right to left).
 const Condition kConditions[] = {
     {"pt_BR", QLocale::Portuguese, QLocale::Brazil, "pt_BR"}, {"en_US", QLocale::English, QLocale::UnitedStates, "en"},
     {"es_ES", QLocale::Spanish, QLocale::Spain, "es"},        {"fr_FR", QLocale::French, QLocale::France, "fr"},
     {"de_DE", QLocale::German, QLocale::Germany, "de"},       {"ru_RU", QLocale::Russian, QLocale::Russia, "ru"},
     {"ja_JP", QLocale::Japanese, QLocale::Japan, "ja"},
+    {"ar_EG", QLocale::Arabic, QLocale::Egypt, "ar"},   // right to left (qtbase_ar mirrors the windows)
 };
 
 std::shared_ptr<const Fm::FileInfo> infoFor(const QString& path) {
