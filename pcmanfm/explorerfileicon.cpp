@@ -51,5 +51,16 @@ QIcon fromInfo(const std::shared_ptr<const Fm::IconInfo>& info) {
     return icon;
 }
 
+QIcon fromContentType(const QString& mime) {
+    static QHash<QString, std::shared_ptr<const Fm::IconInfo>> types;
+    auto it = types.constFind(mime);
+    if(it == types.cend()) {
+        GIcon* icon = g_content_type_get_icon(mime.toUtf8().constData());
+        it = types.insert(mime, Fm::IconInfo::fromGIcon(icon));
+        g_object_unref(icon);
+    }
+    return fromInfo(*it);
+}
+
 }   // namespace ExplorerFileIcon
 }   // namespace PCManFM

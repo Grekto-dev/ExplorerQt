@@ -6,6 +6,11 @@
 #include "application.h"
 #include "exploreraddressicon.h"
 #include "explorericontheme.h"
+#include "explorerappicons.h"
+#include "explorerfileprompts.h"
+#include "explorerrenameprompts.h"
+#include "explorerhomepage.h"
+#include "explorerhomesource.h"
 #include "explorericonframe.h"
 #include "explorericons.h"
 #include "exploreranimation.h"
@@ -30,6 +35,8 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QLabel>
+#include <QMimeDatabase>
+#include <QPainter>
 #include <QPalette>
 #include <QPointer>
 #include <QPushButton>
@@ -88,8 +95,12 @@ QImage redrawnReference(const QString& role, bool dark, int side, bool framed = 
     if(file.isEmpty()) return {};
     const QString theme = QStringLiteral(":/icons/") + (dark ? QStringLiteral("win11-redrawn-dark") : QStringLiteral("win11-redrawn")) + QLatin1Char('/');
     const QString sized = theme + QString::number(side) + QLatin1Char('x') + QString::number(side) + QLatin1Char('/') + file + QStringLiteral(".svg");
+    // A small page is framed from the drawing made by hand for 32 px (the text document up to 48 px, and from its 16 px one below 24).
+    const bool textPage = file == QLatin1String("mimetypes/text-document");
+    const bool handDrawn = framed && IconFrame::categoryOf(role) == IconFrame::Category::Sheet && side > 16 && side <= (textPage ? 48 : 32);
     return IconFrame::normalize([&](int px) {   // the engine frames the file / folder / drive roles (docs/fidelity/icon-sizing.md): so does the reference (unless `framed` is false: a plain Qt theme lookup)
-        const QString sizedPx = theme + QString::number(px) + QLatin1Char('x') + QString::number(px) + QLatin1Char('/') + file + QStringLiteral(".svg");
+        const int art = handDrawn ? (textPage && side < 24 ? 16 : 32) : px;
+        const QString sizedPx = theme + QString::number(art) + QLatin1Char('x') + QString::number(art) + QLatin1Char('/') + file + QStringLiteral(".svg");
         return QIcon(QFile::exists(sizedPx) ? sizedPx : theme + QStringLiteral("scalable/") + file + QStringLiteral(".svg")).pixmap(px, px).toImage();
     }, framed ? IconFrame::categoryOf(role) : IconFrame::Category::None, side);
 }
@@ -104,6 +115,26 @@ bool hasInk(const QImage& image) {
     for(int y = 0; y < image.height(); ++y) for(int x = 0; x < image.width(); ++x) if(qAlpha(image.pixel(x, y)) > 128) return true;
     return false;
 }
+// The ruled lines of a page: how many times the middle column of the drawing goes from paper to a clearly darker line and back.
+int textLines(const QImage& picture) {
+    const QImage image = picture.convertToFormat(QImage::Format_ARGB32);
+    const QRect ink = IconFrame::inkRect(image, 128);
+    int lines = 0;
+    bool dark = false;
+    for(int y = ink.top() + 2; y <= ink.bottom() - 2; ++y) {   // inside the outline
+        const int grey = qGray(image.pixel(ink.center().x() - 1, y));
+        if(!dark && grey < 200) { dark = true; ++lines; }
+        else if(dark && grey > 215) dark = false;
+    }
+    return lines;
+}
+class OneListHome : public ExplorerHomeSource {
+public:
+    using ExplorerHomeSource::ExplorerHomeSource;
+    ExplorerHomeSnapshot snap;
+    ExplorerHomeSnapshot snapshot() const override { return snap; }
+    void refresh() override { Q_EMIT changed(); }
+};
 // Roles by the layer the Windows theme must answer them from (docs/fidelity/icon-themes.md, table "papel -> fonte").
 const QStringList kHaydenRoles = {QStringLiteral("folder"), QStringLiteral("trash"), QStringLiteral("drive"), QStringLiteral("pictures"), QStringLiteral("computer"), QStringLiteral("archive"), QStringLiteral("image"), QStringLiteral("recycle-bin-full")};
 // Not in the Hayden table but redrawn: command bar, navigation, tree, file types, window and dialogs.
@@ -740,6 +771,90 @@ private Q_SLOTS:
         QVERIFY(!g_app->settings().preferDownloadedIcons() && !ExplorerIcons::downloadedIconsPreferred());
         QTRY_VERIFY(!box->isChecked());
         QVERIFY(!saved());
+    }
+    // A text file is a page with lines, at every size and in every place that shows it. The pages of 20 to 48 px were drawn from the large art, whose
+    // hairlines disappear there: with the project's drawings before the downloaded icons, Home showed a text file as a blank sheet.
+    void aTextFileKeepsItsLinesOnEverySurface_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void aTextFileKeepsItsLinesOnEverySurface() {
+        QFETCH(bool, dark);
+        QApplication::setPalette(palette(dark));
+        QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
+        QStringList blank, other;
+        for(const QString& name : {QStringLiteral("text-plain"), QStringLiteral("text-markdown"), QStringLiteral("text-x-log")})
+            for(const int side : {16, 20, 24, 32, 40, 48}) {
+                const QImage got = drawn(name, side);
+                if(textLines(got) < 3) blank << QStringLiteral("%1 at %2: %3 lines").arg(name).arg(side).arg(textLines(got));
+                if(got != redrawnReference(name, dark, side)) other << QStringLiteral("%1 at %2").arg(name).arg(side);
+            }
+        QVERIFY2(blank.isEmpty(), qPrintable(blank.join(QStringLiteral("; "))));
+        QVERIFY2(other.isEmpty(), qPrintable(other.join(QStringLiteral("; "))));
+
+        QTemporaryDir root; QVERIFY(root.isValid());
+        const QStringList files = {QStringLiteral("a.txt"), QStringLiteral("b.md"), QStringLiteral("c.log"), QStringLiteral("d.pdf"), QStringLiteral("e.zip"), QStringLiteral("f.jpg"),
+                                   QStringLiteral("g.mp3"), QStringLiteral("h.mp4"), QStringLiteral("noextension"), QStringLiteral("i.sh")};
+        ExplorerHomeFile row;
+        OneListHome source;
+        const QMimeDatabase db;
+        for(const QString& name : files) {
+            QFile file(root.filePath(name));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            // (the list reads the start of a file without an extension, Home goes by the name alone: binary bytes are "unknown" both ways)
+            QCOMPARE(file.write(QByteArray("\x00\x01\x02\x03", 4)), 4);
+            file.close();
+            row.name = name;
+            row.uri = QUrl::fromLocalFile(file.fileName()).toString();
+            row.location = QStringLiteral("x");
+            row.mime = db.mimeTypeForFile(name, QMimeDatabase::MatchExtension).name();
+            row.accessed = QDateTime::currentDateTime();
+            source.snap.recent << row;
+        }
+        ExplorerAppIcons::setEnabledForTests(false);   // the list may show the default application of a type: this machine's programs
+        const auto appIcons = qScopeGuard([] { ExplorerAppIcons::setEnabledForTests(true); });
+        for(const QString& mode : {QStringLiteral("ours"), QStringLiteral("downloaded"), QStringLiteral("fluent")}) {
+            g_app->setPreferDownloadedIcons(mode == QLatin1String("downloaded"));
+            if(mode == QLatin1String("fluent")) g_app->setWindowsIconTheme(false);
+            // the list: what the view's model hands to the delegate
+            MainWindow window(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData()));
+            window.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&window));
+            auto* view = window.currentPage()->folderView();
+            QTRY_COMPARE(view->model()->rowCount(), int(files.size()));
+            QHash<QString, QIcon> listed;
+            for(int i = 0; i < view->model()->rowCount(); ++i) {
+                const QModelIndex index = view->model()->index(i, 0);
+                const auto info = view->model()->fileInfoFromIndex(index);
+                listed.insert(QString::fromStdString(info->name()), qvariant_cast<QIcon>(index.data(Qt::DecorationRole)));
+            }
+            // Home: the real page, its own way from the MIME type to the picture, pixel by pixel against the list's icon on the same ground
+            ExplorerHomePage home(&source);
+            home.setDark(dark);
+            home.resize(1200, 800);
+            home.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&home));
+            QTRY_COMPARE(home.rowCount(), int(files.size()));
+            const QImage screen = home.viewport()->grab().toImage().convertToFormat(QImage::Format_RGB32);
+            QStringList different;
+            for(int i = 0; i < files.size(); ++i) {
+                using namespace ExplorerHomeMetrics;
+                const QRect hit = home.rowHitRect(i);
+                const QRect box(hit.x() + kRowIconX - kRowX, hit.y() + kRowIconY, kRowIcon, kRowIcon);
+                QVERIFY(screen.rect().contains(box));
+                QImage want(box.size(), QImage::Format_RGB32);
+                want.fill(screen.pixel(box.x() - 2, box.y() + kRowIcon / 2));
+                QPainter painter(&want);
+                painter.drawPixmap(0, 0, listed.value(files.at(i)).pixmap(kRowIcon, kRowIcon));
+                painter.end();
+                if(screen.copy(box) != want) different << files.at(i);
+                // the delete box and the replace box ask for the icon of the file on their own
+                const auto facts = ExplorerFilePrompts::factsOf(Fm::FilePath::fromLocalPath(root.filePath(files.at(i)).toUtf8().constData()), 5000);
+                const auto replace = ExplorerRename::factsOf(Fm::FilePath::fromLocalPath(root.filePath(files.at(i)).toUtf8().constData()));
+                if(replace.icon.toImage() != listed.value(files.at(i)).pixmap(60, 60).toImage()) different << files.at(i) + QStringLiteral(" (replace box)");
+                for(const int side : {16, 32, 48})
+                    if(facts.icon.pixmap(side, side).toImage() != listed.value(files.at(i)).pixmap(side, side).toImage()) different << files.at(i) + QStringLiteral(" (box %1)").arg(side);
+            }
+            QVERIFY2(different.isEmpty(), qPrintable(QStringLiteral("%1: %2").arg(mode).arg(different.join(QStringLiteral(", ")))));
+            if(mode == QLatin1String("ours")) QVERIFY2(textLines(listed.value(QStringLiteral("a.txt")).pixmap(32, 32).toImage()) >= 3, "the list at 32 px");
+        }
     }
     void aRoleWithoutADownloadedIconUsesTheRedrawnArtNotFluentInTheSameWindow() {
         const QImage fluentPdf = drawn(QStringLiteral("pdf"), 24);

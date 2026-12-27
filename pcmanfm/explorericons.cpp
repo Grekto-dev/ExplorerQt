@@ -176,12 +176,19 @@ private:
         const QString stand = fluentStandIn(name_);
         const QString& fluentName = ExplorerIcons::resourcePath(name_, false).isEmpty() && !stand.isEmpty() ? stand : name_;
         const bool useRedrawn = redrawn || redrawnFallback;
+        const IconFrame::Category category = IconFrame::categoryOf(name_);
+        // A small page keeps the drawing made by hand for 32 px, also where the frame below redraws it a little smaller (32) or where there is none
+        // for the exact size (20, 24): the large art has hairlines, and a page of text lines came out blank. The text document is nothing but
+        // its lines, so it keeps that drawing up to the 48 px of Medium icons and Tiles, and takes the 16 px one, with fewer lines, at 20.
+        const bool textPage = useRedrawn && redrawnRegistry().value(name_) == QLatin1String("mimetypes/text-document");
+        const int handDrawn = useRedrawn && category == IconFrame::Category::Sheet && pixels > 16 && pixels <= (textPage ? 48 : 32) ? (textPage && pixels < 24 ? 16 : 32) : 0;
         // One layer's picture of this role at a device-pixel `side` (normal mode; Disabled is applied once at the end).
         const auto layerImage = [&](int side) -> QImage {
             if(useHayden) return side == pixels ? hayden : WindowsIcons::bestFrame(name_, side);
             // redrawn: the hand-hinted variant for exactly this device-pixel size when there is one (<name>@16 ...), else the scalable art
-            const QString darkPath = useRedrawn ? ExplorerIcons::resourcePath(name_, true, side) : ExplorerIcons::resourcePath(fluentName, true);
-            const QString lightPath = useRedrawn ? ExplorerIcons::resourcePath(name_, false, side) : ExplorerIcons::resourcePath(fluentName, false);
+            const int art = handDrawn ? handDrawn : side;
+            const QString darkPath = useRedrawn ? ExplorerIcons::resourcePath(name_, true, art) : ExplorerIcons::resourcePath(fluentName, true);
+            const QString lightPath = useRedrawn ? ExplorerIcons::resourcePath(name_, false, art) : ExplorerIcons::resourcePath(fluentName, false);
             const bool darkArt = dark && !darkPath.isEmpty() && QFile::exists(darkPath);
             const QString path = dark ? darkPath : lightPath;
             const bool recolor = dark && !darkArt && !lightPath.isEmpty();
@@ -194,7 +201,6 @@ private:
         };
         // THE seam of the icon sizes (docs/fidelity/icon-sizing.md): whichever layer answered, a file / folder / drive role is fitted to the
         // standard frame of its category here, after the layers and before anything is painted; the sources are never modified.
-        const IconFrame::Category category = IconFrame::categoryOf(name_);
         QImage image;
         if(category != IconFrame::Category::None && IconFrame::enabled()) {
             // Process-wide, because ExplorerIcons::icon() makes a new engine at every call: the framed picture of a role at a size is made once per theme epoch.

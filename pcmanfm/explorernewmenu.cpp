@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 #include "explorernewmenu.h"
+#include "explorerfileicon.h"
 #include "explorercontextmenu.h"
 #include "explorerfiledialog.h"
 #include "explorermessagebox.h"
@@ -136,7 +137,7 @@ private:
             const QString fileName = QString::fromStdString(item->name());
             Row r;
             r.label = QStringLiteral("%1 (%2)").arg(item->displayName(), mime ? QString::fromUtf8(mime->desc()) : QString());
-            r.icon = item->icon() ? item->icon()->qicon() : QIcon();
+            r.icon = ExplorerFileIcon::fromInfo(item->icon());   // as the file list draws it
             r.ext = R::extensionOf(fileName);
             QString shown = item->displayName();   // "Nota.txt": the extension goes once, at the end ("Novo(a) Nota.txt", not "... Nota.txt.txt")
             if(!r.ext.isEmpty() && shown.endsWith(r.ext, Qt::CaseInsensitive) && shown.size() > r.ext.size()) shown.chop(r.ext.size());

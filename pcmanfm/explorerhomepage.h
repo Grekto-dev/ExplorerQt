@@ -239,7 +239,6 @@ private:
     int cols_ = 1, quickRows_ = 0, listTop_ = 0, contentHeight_ = 0, dateX_ = 0, activityX_ = 0;
     std::function<void(QMenu*, const QPoint&)> menuExec_;
     QString pressedKey_;
-    mutable QHash<QString, QIcon> iconCache_;
 };
 
 }  // namespace PCManFM

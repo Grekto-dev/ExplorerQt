@@ -4,6 +4,7 @@
 #include "explorerundo.h"
 #include "explorerlanguage.h"
 #include "explorerdatetime.h"
+#include "explorerfileicon.h"
 
 #include "explorermessagebox.h"
 #include "explorersafetext.h"
@@ -385,7 +386,7 @@ FileFacts factsOf(const Fm::FilePath& path) {
     QIcon icon;
     if(const auto local = path.localPath()) {
         const QMimeType mime = QMimeDatabase().mimeTypeForFile(QString::fromLocal8Bit(local.get()), QMimeDatabase::MatchDefault);
-        icon = QIcon::fromTheme(f.isDir ? QStringLiteral("folder") : mime.iconName(), QIcon::fromTheme(f.isDir ? QStringLiteral("folder") : QStringLiteral("text-x-generic")));
+        icon = PCManFM::ExplorerFileIcon::fromContentType(f.isDir ? QStringLiteral("inode/directory") : mime.name());   // as the file list draws it
     }
     if(!icon.isNull()) f.icon = icon.pixmap(QSize(60, 60));
     return f;

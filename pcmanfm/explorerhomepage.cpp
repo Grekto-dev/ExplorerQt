@@ -12,6 +12,7 @@
 #include "view.h"
 #include "explorercleanicon.h"
 #include "explorerdatetime.h"
+#include "explorerfileicon.h"
 #include "explorericons.h"
 #include "explorerlibraries.h"
 #include "explorersafetext.h"
@@ -144,7 +145,6 @@ void ExplorerHomePage::reload() {
     for(auto* list : {&snap_.recent, &snap_.favorites, &snap_.shared}) {
         for(auto& f : *list) { f.name = explorerSafeText(f.name); f.location = explorerSafeText(f.location); }
     }
-    iconCache_.clear();
     const QString needle = matchText(filter_.trimmed());
     tiles_.clear();
     rows_.clear();
@@ -920,25 +920,12 @@ void ExplorerHomePage::showMenuFor(const QString& key, const QPoint& globalPos, 
 
 // ------------------------------------------------------------------------------------------------------------------ painting
 
+// The picture the file lists show for this type (explorerfileicon.h), not a lookup of its own.
 QIcon ExplorerHomePage::iconForRow(const ExplorerHomeFile& f) const {
-    QString name;
-    QString generic;
-    if(f.isDir) { name = QStringLiteral("folder"); }
-    else {
-        static const QMimeDatabase db;
-        const QMimeType type = f.mime.isEmpty() ? db.mimeTypeForFile(f.name, QMimeDatabase::MatchExtension) : db.mimeTypeForName(f.mime);
-        name = type.isValid() ? type.iconName() : QStringLiteral("text-x-generic");
-        generic = type.isValid() ? type.genericIconName() : QStringLiteral("text-x-generic");
-    }
-    const QString cacheKey = name + QLatin1Char('|') + generic;
-    auto it = iconCache_.constFind(cacheKey);
-    if(it != iconCache_.constEnd()) return *it;
-    QIcon icon = ExplorerIcons::icon(name);
-    if(icon.isNull()) icon = QIcon::fromTheme(name);
-    if(icon.isNull() && !generic.isEmpty()) { icon = ExplorerIcons::icon(generic); if(icon.isNull()) icon = QIcon::fromTheme(generic); }
-    if(icon.isNull()) icon = ExplorerIcons::icon(QStringLiteral("file"));
-    iconCache_.insert(cacheKey, icon);
-    return icon;
+    if(f.isDir) return ExplorerIcons::icon(QStringLiteral("folder"));
+    static const QMimeDatabase db;
+    const QIcon icon = ExplorerFileIcon::fromContentType(f.mime.isEmpty() ? db.mimeTypeForFile(f.name, QMimeDatabase::MatchExtension).name() : f.mime);
+    return icon.isNull() ? ExplorerIcons::icon(QStringLiteral("file")) : icon;
 }
 
 static void drawIconIn(QPainter& p, const QIcon& icon, const QRect& box, qreal dpr) {

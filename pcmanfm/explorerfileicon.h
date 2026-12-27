@@ -6,6 +6,7 @@
 // the generated freedesktop theme, which bypassed that seam: the file list, the details pane, the property sheet and the prompts drew the
 // raw pictures, each layer with its own margins.
 #include <QIcon>
+#include <QString>
 #include <memory>
 
 namespace Fm { class IconInfo; }
@@ -15,5 +16,7 @@ namespace ExplorerFileIcon {
 // The first name of the icon that the icon set knows, as an ExplorerIcons icon (it follows the scheme and the theme at every paint). When
 // no name is known, or the icon is not a themed one (a file icon of its own: AppImage, a thumbnail), libfm's QIcon unchanged.
 QIcon fromInfo(const std::shared_ptr<const Fm::IconInfo>& info);
+// The same picture for a place that has only the MIME type (Home, the rename boxes): the names libfm gives a file of that type, in its order.
+QIcon fromContentType(const QString& mime);
 }
 }
