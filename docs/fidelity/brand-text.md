@@ -58,6 +58,7 @@ Effects beyond the text: the Home page filter (`explorerhomefilter.cpp`) now als
 | `PCManFM::ExplorerIconTheme` | Os ícones do Windows serão baixados | consent box of the theme named Windows |
 | `PCManFM::ExplorerIconTheme` | • Os ícones são propriedade da Microsoft | the disclaimer: the icons are Microsoft's property, from a third-party repository (must stay) |
 | `PCManFM::ExplorerIconTheme` | Os ícones do Windows são baixados após | tooltip of the theme named Windows |
+| `PCManFM::ExplorerIconTheme` | No tema Windows, usa os ícones baixados | tooltip of 'Preferir os ícones baixados': says which theme the box is about (the theme named Windows) |
 | `PCManFM::ExplorerIconTheme` | Windows | label of the icon theme combo: the name of the theme (owner's decision, see docs/fidelity/brand-text.md) |
 | `ExplorerFolderOptions` | Volta ao tema Fluent e apaga os ícones do Windows | tooltip of 'Remover ícones baixados' (the theme named Windows) |
 | `PCManFM::PreferencesDialog` | Como no Windows (padrão) | choice of the mouse wheel (`wheel-scroll.md`): the scrolling measured on Windows, against the user's own numbers (owner's wording) |
