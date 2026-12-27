@@ -23,6 +23,8 @@ struct Entry {
 static QString translated(const QString& name) {
     if(name == QLatin1String("application-x-ms-shortcut")) return QStringLiteral("shortcut");
     if(name == QLatin1String("application-x-powershell")) return QStringLiteral("file-ps1");
+    // a broken link: the list paints the arrow over the picture, and in the Windows theme the art of this name has an arrow of its own (two, on top of each other)
+    if(name == QLatin1String("inode-symlink") && ExplorerIcons::windowsSetActive()) return QStringLiteral("unknown");
     return name;
 }
 

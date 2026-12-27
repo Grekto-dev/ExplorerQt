@@ -7,11 +7,14 @@
 #include "application.h"
 #include "explorercontent.h"
 #include "explorerfdparts.h"
+#include "explorerfileicon.h"
 #include "explorericons.h"
 #include "explorerwindowsicons.h"
 #include "mainwindow.h"
 #include "settings.h"
+#ifdef EXPLORER_TEST_HOOKS   // the synthetic set needs the hooks
 #include "synthetic_windows_set.h"
+#endif
 #include "tabpage.h"
 #include "view.h"
 #include <libfm-qt6/cachedfoldermodel.h>
@@ -210,6 +213,28 @@ private Q_SLOTS:
     void theFluentMarkSitsInTheBottomLeftQuadrant() { checkMarkByDifference(false); }
     void ourDrawnMarkSitsInTheBottomLeftQuadrant_data() { modes(); }
     void ourDrawnMarkSitsInTheBottomLeftQuadrant() { checkMarkByDifference(true); }
+
+    // A broken link: one arrow, the mark. Its picture in the list is the blank page, not the shortcut art (which has an arrow of its own).
+    void aBrokenLinkHasOneArrow() {
+        static_cast<Application*>(qApp)->setWindowsIconTheme(true);
+        static_cast<Application*>(qApp)->setPreferDownloadedIcons(false);
+        QApplication::setPalette(palette(false));
+        ExplorerIcons::installTheme();
+        MainWindow w(Fm::FilePath::fromLocalPath((fixture_.path() + u"/links"_s).toUtf8().constData()));
+        w.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&w));
+        View* view = w.currentPage()->folderView();
+        QTRY_COMPARE(view->model()->rowCount(), 3);
+        QImage broken;
+        for(int row = 0; row < 3; ++row) {
+            const QModelIndex idx = view->model()->index(row, 0);
+            const auto file = idx.data(Fm::FolderModel::FileInfoRole).value<std::shared_ptr<const Fm::FileInfo>>();
+            if(idx.data(Qt::DisplayRole).toString() == u"c.txt"_s) broken = ExplorerFileIcon::fromInfo(file->icon()).pixmap(96, 96).toImage();
+        }
+        QVERIFY(!broken.isNull());
+        QVERIFY2(broken != ExplorerIcons::icon(u"shortcut"_s).pixmap(96, 96).toImage(), "the picture of a broken link has an arrow under the mark");
+        QCOMPARE(broken, ExplorerIcons::icon(u"unknown"_s).pixmap(96, 96).toImage());
+    }
 
 private:
     void checkMarkByDifference(bool windowsTheme) {
