@@ -52,7 +52,7 @@ Minor release: the Details view filters by column, the mouse wheel scrolls as on
   [hover-states.md](docs/fidelity/hover-states.md).
 - Right to left, repainting a column title no longer erases the line next to it.
 - Opening Preferences and pressing OK no longer empties a list of recent files or searches that is kept while its option is 0.
-- **Tests and origin statistics:** 445 CTest entries (364 in a Release configuration); ORIGIN_SURVIVING % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+- **Tests and origin statistics:** 445 CTest entries (364 in a Release configuration); 68.3 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
 
 ### Known limitations
 

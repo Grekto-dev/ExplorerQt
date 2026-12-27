@@ -69,7 +69,7 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 ### Tests and origin
 
 - **445 CTest entries** (364 in a Release configuration, which does not compile the test hooks).
-- **Origin of the code:** ORIGIN_SURVIVING % of the original PCManFM-Qt lines are still present and ORIGIN_NEW % of today's application code (ORIGIN_NEWLINES of ORIGIN_HEADLINES lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
+- **Origin of the code:** 68.3 % of the original PCManFM-Qt lines are still present and 86.9 % of today's application code (79,697 of 91,670 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
 
 ## What to check
 
