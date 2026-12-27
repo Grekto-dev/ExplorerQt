@@ -20,8 +20,8 @@ libfm already did the work of knowing: `PlacesModel` watches `trash:///` (GFileM
 
 | Theme | Empty | Full |
 |---|---|---|
-| Windows, layer 1 (Hayden, the user's cache) | `Icons/objects/recyclebinempty.ico` | `Icons/objects/recyclebinfull.ico` |
-| Windows, layer 2 (our redraw, `icons/clean`) | `recycle-bin-empty.svg` | `recycle-bin-full.svg` (already existed, light and dark) |
+| Windows, downloaded icons preferred (Hayden, the user's cache) | `Icons/objects/recyclebinempty.ico` | `Icons/objects/recyclebinfull.ico` |
+| Windows (our redraw, `icons/clean`) | `recycle-bin-empty.svg` | `recycle-bin-full.svg` (already existed, light and dark) |
 | Fluent | `Delete` outline (`ic_fluent_delete_24_regular`) | `Delete` filled (`ic_fluent_delete_24_filled`) |
 
 **Fluent: the closest glyph.** The vendored Fluent set (`icons/fluent`, tag 1.1.346, only the files in `mapping.json`) has only `Delete` (outline and

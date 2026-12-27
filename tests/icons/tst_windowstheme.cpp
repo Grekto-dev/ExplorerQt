@@ -14,11 +14,13 @@
 #include "mainwindow.h"
 #include "preferencesdialog.h"
 #include "settings.h"
+#include "explorerresetdefaults.h"
 #include "synthetic_windows_set.h"
 #include "tabpage.h"
 #include "view.h"
 #include <libfm-qt6/core/folderconfig.h>
 #include <QApplication>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QDir>
 #include <QJsonArray>
@@ -155,6 +157,7 @@ class WindowsThemeTest : public QObject {
     static void clickDownload(ExplorerMessageBox* box) { QTest::mouseClick(box->button(ExplorerIconTheme::kBoxDownload), Qt::LeftButton); }
 
     void resetToFluent() {
+        g_app->setPreferDownloadedIcons(false);
         g_app->setWindowsIconTheme(false);
         WindowsIcons::removeCache();
         QApplication::setPalette(palette(false));
@@ -169,6 +172,7 @@ private Q_SLOTS:
         QFile::remove(g_app->settings().profileDir(QStringLiteral("w15-ui")) + QStringLiteral("/settings.conf"));
         g_app->settings().load(QStringLiteral("w15-ui"));
         g_app->setWindowsIconTheme(false);
+        g_app->setPreferDownloadedIcons(false);
     }
     void cleanup() {
         resetToFluent();
@@ -331,6 +335,7 @@ private Q_SLOTS:
         };
         QCOMPARE(folders(one), 0);
         QCOMPARE(folders(two), 0);
+        g_app->setPreferDownloadedIcons(true);   // the colour of the downloaded folder is what tells the switch on screen
         QVERIFY(request(&one, {clickDownload, {}, {}}, new Seen));
         QTRY_VERIFY2(folders(one) > 40, "the open window did not redraw its folders with the Windows icon");
         QTRY_VERIFY(folders(two) > 40);
@@ -611,29 +616,34 @@ private Q_SLOTS:
     }
 
 
-    // ---- w16: Hayden > redrawn > Fluent, role by role --------------------------------------------------------------------------------------
+    // ---- redrawn > downloaded > Fluent, role by role ("Prefer downloaded icons" swaps the first two) ------------------------------------------
     void eachRoleComesFromItsLayer_data() {
         QTest::addColumn<bool>("dark");
-        QTest::newRow("light") << false;
-        QTest::newRow("dark") << true;
+        QTest::addColumn<bool>("prefer");
+        for(const bool dark : {false, true})
+            for(const bool prefer : {false, true})
+                QTest::addRow("%s%s", dark ? "dark" : "light", prefer ? " prefer-downloaded" : "") << dark << prefer;
     }
     void eachRoleComesFromItsLayer() {
         QFETCH(bool, dark);
+        QFETCH(bool, prefer);
         QApplication::setPalette(palette(dark));
         QHash<QString, QImage> fluent;   // the pure Fluent pixels, taken while Fluent is the theme
         for(const QStringList* list : {&kHaydenRoles, &kRedrawnRoles, &kFluentRoles})
             for(const QString& role : *list) fluent.insert(role, drawn(role));
         QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
         QVERIFY(ExplorerIcons::windowsSetActive());
-        for(const QString& role : kHaydenRoles) {      // layer 1: the downloaded .ico, whatever the redrawn set has
+        g_app->setPreferDownloadedIcons(prefer);
+        for(const QString& role : kHaydenRoles) {      // downloaded AND redrawn: ours, unless the user prefers the downloaded ones
             const QImage got = drawn(role);
-            const QColor expected = SyntheticWindows::colorFor(WindowsIcons::manifest().fileFor(role));
-            QVERIFY2(ExplorerIcons::hasWindowsArt(role), qPrintable(role));
-            QVERIFY2(countNear(got, expected) > 40, qPrintable(role + QStringLiteral(": not the Hayden icon")));
+            const QColor downloaded = SyntheticWindows::colorFor(WindowsIcons::manifest().fileFor(role));
+            QVERIFY2(ExplorerIcons::hasRedrawnArt(role), qPrintable(role));
+            QCOMPARE(ExplorerIcons::hasWindowsArt(role), prefer);
+            if(prefer) QVERIFY2(countNear(got, downloaded) > 40, qPrintable(role + QStringLiteral(": not the downloaded icon")));
+            else QVERIFY2(got == redrawnReference(role, dark, 32), qPrintable(role + QStringLiteral(": not the redrawn SVG")));
             QVERIFY2(got != fluent.value(role), qPrintable(role));
         }
-        QVERIFY(ExplorerIcons::hasRedrawnArt(QStringLiteral("folder")));   // folder IS redrawn too: Hayden still wins (above)
-        for(const QString& role : kRedrawnRoles) {     // layer 2: OUR redraw, not Fluent
+        for(const QString& role : kRedrawnRoles) {     // no downloaded icon: OUR redraw either way, not Fluent
             QVERIFY2(!ExplorerIcons::hasWindowsArt(role), qPrintable(role));
             QVERIFY2(ExplorerIcons::hasRedrawnArt(role), qPrintable(role));
             const QImage got = drawn(role);
@@ -644,14 +654,94 @@ private Q_SLOTS:
             if(role == QLatin1String("terminal")) QVERIFY2(got == fluent.value(role), "terminal: not the same drawing in both themes");
             else if(!fluent.value(role).isNull()) QVERIFY2(got != fluent.value(role), qPrintable(role + QStringLiteral(": still Fluent")));
         }
-        for(const QString& role : kFluentRoles) {      // layer 3: nothing above has the role
+        for(const QString& role : kFluentRoles) {      // nothing above has the role
             QVERIFY2(!ExplorerIcons::hasWindowsArt(role) && !ExplorerIcons::hasRedrawnArt(role), qPrintable(role));
             QVERIFY2(hasInk(drawn(role)), qPrintable(role));
             QVERIFY2(drawn(role) == fluent.value(role), qPrintable(role + QStringLiteral(": not Fluent")));
             QVERIFY2(drawn(role) == fluentReference(role, dark, 32), qPrintable(role));
         }
     }
-    void aRoleWithoutAHaydenIconUsesTheRedrawnArtNotFluentInTheSameWindow() {   // replaces the w15 "...StaysFluent" test: its premise (fallback = Fluent) is gone
+    // EVERY name of the downloaded table (roles and their freedesktop aliases), through both ways the app asks for an icon (the role engine and a plain
+    // theme lookup, which is what libfm does): our drawing where we have one, the downloaded file only where we have none; the box swaps them.
+    void ourDrawingsGoBeforeTheDownloadedFiles_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
+    void ourDrawingsGoBeforeTheDownloadedFiles() {
+        QFETCH(bool, dark);
+        QApplication::setPalette(palette(dark));
+        QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
+        const QStringList names = WindowsIcons::manifest().roles.keys();
+        QVERIFY(names.size() > 60);
+        QStringList withoutDrawing;
+        for(const bool prefer : {false, true, false}) {
+            g_app->setPreferDownloadedIcons(prefer);
+            QStringList bad;
+            for(const QString& name : names) {
+                const QColor downloaded = SyntheticWindows::colorFor(WindowsIcons::manifest().fileFor(name));
+                const bool ours = ExplorerIcons::hasRedrawnArt(name);
+                if(!ours && !withoutDrawing.contains(name)) withoutDrawing << name;
+                const QImage engine = drawn(name);
+                const QImage lookup = QIcon::fromTheme(name).pixmap(32, 32).toImage();
+                if(prefer || !ours) {
+                    if(countNear(engine, downloaded) <= 40) bad << name + QStringLiteral(": the engine does not draw the downloaded icon");
+                    if(countNear(lookup, downloaded) <= 40) bad << name + QStringLiteral(": the theme lookup does not find the downloaded icon");
+                } else {
+                    if(engine != redrawnReference(name, dark, 32)) bad << name + QStringLiteral(": the engine does not draw ours");
+                    if(lookup != redrawnReference(name, dark, 32, false)) bad << name + QStringLiteral(": the theme lookup does not find ours");
+                }
+            }
+            QVERIFY2(bad.isEmpty(), qPrintable(QStringLiteral("prefer=%1: %2").arg(prefer).arg(bad.join(QStringLiteral("; ")))));
+        }
+        withoutDrawing.sort();
+        qInfo("names without a drawing of ours: %s", qPrintable(withoutDrawing.join(QLatin1Char(' '))));
+        QCOMPARE(withoutDrawing, (QStringList{QStringLiteral("cloud"), QStringLiteral("onedrive")}));   // the one role the project has not drawn (and its alias)
+        QCOMPARE(WindowsIcons::cacheState(), WindowsIcons::CacheState::Valid);   // the files stay on disk
+    }
+    // Preferences > "Prefer downloaded icons": off by default, enabled only with downloaded files, applied at once in every open window, saved, not undone
+    // by another process of the profile, and off again after "Reset everything".
+    void thePreferDownloadedBoxAppliesAtOnceInEveryWindow() {
+        QTemporaryDir root; QVERIFY(root.isValid());
+        QVERIFY(QDir(root.path()).mkdir(QStringLiteral("a folder")));
+        PreferencesDialog prefs(QStringLiteral("display"));
+        prefs.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&prefs));
+        auto* box = prefs.findChild<QCheckBox*>(QStringLiteral("iconThemePreferDownloaded"));
+        QVERIFY(box && !box->isEnabled() && !box->isChecked());   // nothing downloaded yet
+        QCOMPARE(box->text(), QStringLiteral("Preferir os ícones baixados"));
+        QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
+        QTRY_VERIFY(box->isEnabled());
+        QVERIFY(!box->isChecked() && !g_app->settings().preferDownloadedIcons());
+
+        MainWindow first(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData())), second(Fm::FilePath::fromLocalPath(root.path().toUtf8().constData()));
+        first.show(); second.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&first) && QTest::qWaitForWindowExposed(&second));
+        const QColor folder = windowsFolderColour();
+        const auto shows = [&](MainWindow& window) { return countNear(window.currentPage()->folderView()->childView()->viewport()->grab().toImage(), folder); };
+        QTest::qWait(1200);
+        QVERIFY2(shows(first) == 0 && shows(second) == 0, "box off: the downloaded folder is on screen");
+
+        const QString conf = g_app->settings().profileDir(QStringLiteral("w15-ui")) + QStringLiteral("/settings.conf");
+        const auto saved = [&conf] { return QSettings(conf, QSettings::IniFormat).value(QStringLiteral("Appearance/PreferDownloadedIcons")).toBool(); };
+        Settings other;   // another process of the same profile, started before the box was ticked
+        other.load(QStringLiteral("w15-ui"));
+        box->click();
+        QVERIFY(box->isChecked());
+        QTRY_VERIFY(shows(first) > 100);
+        QTRY_VERIFY(shows(second) > 100);
+        QVERIFY(saved());
+        QVERIFY(other.save(QStringLiteral("w15-ui")));
+        QVERIFY2(saved(), "the other process put its old choice back");
+        box->click();
+        QTRY_COMPARE(shows(first), 0);
+        QTRY_COMPARE(shows(second), 0);
+        QVERIFY(!saved());
+
+        box->click();
+        QTRY_VERIFY(shows(first) > 100);
+        QVERIFY(ExplorerResetDefaults::run({}).done);
+        QVERIFY(!g_app->settings().preferDownloadedIcons() && !ExplorerIcons::downloadedIconsPreferred());
+        QTRY_VERIFY(!box->isChecked());
+        QVERIFY(!saved());
+    }
+    void aRoleWithoutADownloadedIconUsesTheRedrawnArtNotFluentInTheSameWindow() {
         const QImage fluentPdf = drawn(QStringLiteral("pdf"), 24);
         const QImage fluentChevron = drawn(QStringLiteral("chevron-right"), 24);
         const QImage fluentUsb = drawn(QStringLiteral("usb"), 24);
@@ -659,14 +749,20 @@ private Q_SLOTS:
         QVERIFY(drawn(QStringLiteral("pdf"), 24) != fluentPdf);
         QVERIFY(drawn(QStringLiteral("chevron-right"), 24) != fluentChevron);
         QVERIFY(drawn(QStringLiteral("pdf"), 24).pixelColor(12, 12).isValid());
-        QCOMPARE(drawn(QStringLiteral("usb"), 24), fluentUsb);                // no Hayden icon and no redraw: Fluent
+        QCOMPARE(drawn(QStringLiteral("usb"), 24), fluentUsb);                // neither downloaded nor redrawn: Fluent
         QVERIFY(!ExplorerIcons::hasWindowsArt(QStringLiteral("pdf")));
+        QVERIFY(!ExplorerIcons::hasWindowsArt(QStringLiteral("folder")));
+        // the freedesktop names the file views resolve go through the same order: redrawn theme -> downloaded theme -> Fluent
+        QVERIFY(QIcon::themeName().startsWith(QLatin1String("win11-redrawn")));
+        QVERIFY(QIcon::fallbackThemeName().startsWith(QLatin1String("win11-fluent")));
+        QCOMPARE(QIcon::fromTheme(QStringLiteral("text-x-python")).pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("code"), false, 32, false));   // an alias of the redrawn `code`
+        QCOMPARE(QIcon::fromTheme(QStringLiteral("inode-directory")).pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("folder"), false, 32, false));
+        g_app->setPreferDownloadedIcons(true);   // downloaded theme -> redrawn theme -> Fluent
         QVERIFY(ExplorerIcons::hasWindowsArt(QStringLiteral("folder")));
-        // the freedesktop names the file views resolve go through the same order: Hayden theme -> redrawn theme -> Fluent
         QCOMPARE(QIcon::themeName(), WindowsIcons::themeName());
         QVERIFY(QIcon::fallbackThemeName().startsWith(QLatin1String("win11-redrawn")));
-        QCOMPARE(QIcon::fromTheme(QStringLiteral("text-x-python")).pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("code"), false, 32, false));   // an alias of the redrawn `code`
-        QVERIFY(countNear(QIcon::fromTheme(QStringLiteral("inode-directory")).pixmap(32, 32).toImage(), windowsFolderColour()) > 40);                // Hayden before the redrawn `folder`
+        QCOMPARE(QIcon::fromTheme(QStringLiteral("text-x-python")).pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("code"), false, 32, false));
+        QVERIFY(countNear(QIcon::fromTheme(QStringLiteral("inode-directory")).pixmap(32, 32).toImage(), windowsFolderColour()) > 40);
     }
     void theFluentThemeNeverUsesTheRedrawnArt_data() { QTest::addColumn<bool>("dark"); QTest::newRow("light") << false; QTest::newRow("dark") << true; }
     void theFluentThemeNeverUsesTheRedrawnArt() {
@@ -712,7 +808,11 @@ private Q_SLOTS:
         QVERIFY(request(nullptr, {clickDownload, {}, {}}, new Seen));
         QCOMPARE(cut.pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("cut"), false, 32));
         QCOMPARE(pdf.pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("pdf"), false, 32));
+        QCOMPARE(folder.pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("folder"), false, 32));
+        g_app->setPreferDownloadedIcons(true);
         QVERIFY(countNear(folder.pixmap(32, 32).toImage(), windowsFolderColour()) > 40);
+        g_app->setPreferDownloadedIcons(false);
+        QCOMPARE(folder.pixmap(32, 32).toImage(), redrawnReference(QStringLiteral("folder"), false, 32));
         ExplorerIconTheme::useFluent();
         QCOMPARE(cut.pixmap(32, 32).toImage(), cutF);
         QCOMPARE(pdf.pixmap(32, 32).toImage(), pdfF);

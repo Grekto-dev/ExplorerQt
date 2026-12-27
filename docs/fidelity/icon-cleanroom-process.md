@@ -44,8 +44,8 @@ in `notes` what was drawn and what was left out.
 | `image` | sheet with a framed picture, one sun and one hill of a single colour | coloured tile, banded or graded hill |
 | `file-ps1` | sheet with a neutral dark terminal window and `>_` | slanted blue parallelogram, product colours and logo |
 
-These four no longer follow the similarity comparison of rule 4. In the Windows theme a downloaded icon still wins over `audio`, `video` and
-`image` (see `icon-themes.md`).
+These four no longer follow the similarity comparison of rule 4. In the Windows theme a downloaded icon wins over `audio`, `video` and
+`image` only with "Prefer downloaded icons" (see `icon-themes.md`).
 
 ### Five roles redrawn from written descriptions (2026-12-26)
 

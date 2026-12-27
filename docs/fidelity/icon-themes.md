@@ -1,20 +1,20 @@
-# Icon themes: Fluent (default) | Windows (Hayden → our redraw → Fluent)
+# Icon themes: Fluent (default) | Windows (our redraw → Hayden → Fluent)
 
-Wave 16 (user request: "where there is an equivalent, use the Hayden package; where there is no equivalent, use our redraw"). The app has two themes, chosen at run time:
+The project's owner decided, on 2026-12-26: "yes, use our drawings instead of the downloaded ones". This replaces the order of wave 16 (downloaded first). The app has two themes, chosen at run time:
 
 | Theme | What it is | Where the files are |
 |---|---|---|
 | **Fluent** (default) | **Only** Fluent UI System Icons, MIT, © Microsoft Corporation, recolored by `scripts/build_fluent_theme.py`. It uses nothing from Hayden and, from the redraw, only `terminal` ([terminal-icon.md](terminal-icon.md)) and the commands of the selection ([image-actions.md](image-actions.md)): Fluent has no glyph for them. | embedded in the executable (Qt resource `fluent_icons`); attribution in `icons/fluent/LICENSE`, `icons/fluent/NOTICE`, `packaging/THIRD_PARTY_NOTICES.md` (`LICENSE.Fluent-MIT` in the packages) |
-| **Windows** (optional, after the notice and the validated download) | **three layers per role**, in this order: **(1) Hayden**: the `.ico` from the third-party repository [HaydenReeve/WindowsIcons](https://github.com/HaydenReeve/WindowsIcons), if the role is in the manifest; **(2) Redraw**: the project's hand-drawn SVG (`icons/clean`, the art of the former "clean" theme), if the role was redrawn; **(3) Fluent**: only if the role has neither 1 nor 2 | (1) **only** on the user's computer, in `<AppDataLocation>/icons-windows` (mode 0700); (2) embedded in the executable (Qt resource `redrawn_icons`, always compiled, **only consulted with the Windows theme**); (3) as in Fluent. **No Windows icon is in the git repository, in the executable's resources or in any package.** |
+| **Windows** (optional, after the notice and the validated download) | **three layers per role**, in this order: **(1) Redraw**: the project's hand-drawn SVG (`icons/clean`), if the role was drawn; **(2) Hayden**: the `.ico` from the third-party repository [HaydenReeve/WindowsIcons](https://github.com/HaydenReeve/WindowsIcons), only for a role the project has not drawn (today `onedrive`); **(3) Fluent**: only if the role has neither 1 nor 2. **Prefer downloaded icons** (below) puts 2 before 1 | (1) embedded in the executable (Qt resource `redrawn_icons`, always compiled, **only consulted with the Windows theme**); (2) **only** on the user's computer, in `<AppDataLocation>/icons-windows` (mode 0700); (3) as in Fluent. **No Windows icon is in the git repository, in the executable's resources or in any package.** |
 
 ## The three layers
 
 * **Without a validated cache, the app stays entirely in Fluent** (product decision, kept): the Windows theme is only activated after the validated download (40 sha256) and the cache is revalidated at every start; failure, offline with no cache, invalid hash or a missing file = pure Fluent, **including without the redraw** (the redraw does not show up by itself). With the Windows theme active and a good cache, with no network, the cascade works normally.
-* **Which layer answers a role**: `ExplorerIcons::icon(role)` (engine `ThemedSvgEngine`, decides at every paint, so a live switch also applies to icons already created): `hasWindowsArt` (Hayden, picks the best frame of the `.ico` by size/DPR) → `hasRedrawnArt` (SVG `win11-redrawn[-dark]`, variant `@16/@32/@48` exactly matching the size in device pixels when it exists) → Fluent. A role that exists in the first two layers (for example `folder`, `trash`, `computer`) uses **Hayden**; the system drive (`drive-system`) only exists in the second: it is the owner's drawing (section below).
-* **Lookup by theme name (file views, libfm)**: theme `win11-windows` (generated from the verified `.ico` files) → `win11-redrawn[-dark]` (`Inherits=win11-fluent[-dark]`) → Fluent; Qt's theme and the fallback theme are switched by `ExplorerIcons::installTheme()`.
+* **Which layer answers a role**: `ExplorerIcons::icon(role)` (engine `ThemedSvgEngine`, decides at every paint, so a live switch also applies to icons already created): `hasRedrawnArt` (SVG `win11-redrawn[-dark]`, variant `@16/@32/@48` exactly matching the size in device pixels when it exists) → `hasWindowsArt` (Hayden, picks the best frame of the `.ico` by size/DPR) → Fluent. A role that exists in the first two layers (for example `folder`, `trash`, `computer`) uses **the redraw**, unless the user prefers the downloaded icons: then `hasWindowsArt` answers first. The system drive (`drive-system`) has no downloaded file: it is the owner's drawing (section below).
+* **Lookup by theme name (file views, libfm)**: theme `win11-redrawn[-dark]` (`Inherits=win11-windows,win11-fluent[-dark]`; `win11-windows` is generated from the verified `.ico` files) → Fluent; with the downloaded icons preferred, `win11-windows` → `win11-redrawn[-dark]` → Fluent. Qt's theme and the fallback theme are switched by `ExplorerIcons::installTheme()`.
 * **Interface points that keep their own painter** (window buttons, header sort indicator, checkboxes, address bar silhouette, menu chevron, `search-clear`, view modes…) swap the painter for the redrawn SVG **only when** `ExplorerIcons::hasRedrawnArt(name)` is true, that is, only with the Windows theme active; in Fluent nothing changes (the exceptions are `terminal` and the commands of the selection, true in both themes).
 * **Colors**: the redraw follows the app's scheme. The monochrome ones (category `action`) are generated by `tools/icons/build_clean_theme.py` with the palette's ink (`icons/clean/palette.json`: light #424242/#202020, dark #EBEBEB) and the generator **refuses** contrast below 3:1 against #FFFFFF / #202020; the colored ones have a `.dark.svg` twin where the color changes. The test `redrawnCommandGlyphsKeepContrastOfThreeToOneInBothSchemes` measures contrast on the **pixels** the engine draws (16/24/32 px, light and dark): threshold 3:1, never lowered. Hayden's icons are colored and the same in both schemes.
-* **Nature of the redraw**: the project's own work (hand-drawn from Explorer screenshots, with no automatic tracing and no Windows file; process in [icon-cleanroom-process.md](icon-cleanroom-process.md), provenance in `icons/clean/provenance.json`, validated by `tools/icons/cleanroom_check.py`), under the project's license (GPL-2.0-or-later). **The legal risk described in [icons-clean.md](icons-clean.md) still applies** (an independent drawing does not prevent something very similar to Microsoft's art from being considered derived): the project owner decided, on 2026-11-27, to use the redraw as layer 2 of the Windows theme and assumed that risk, the same decision taken for Hayden's `.ico` files.
+* **Nature of the redraw**: the project's own work (hand-drawn from Explorer screenshots, with no automatic tracing and no Windows file; process in [icon-cleanroom-process.md](icon-cleanroom-process.md), provenance in `icons/clean/provenance.json`, validated by `tools/icons/cleanroom_check.py`), under the project's license (GPL-2.0-or-later). **The legal risk described in [icons-clean.md](icons-clean.md) still applies** (an independent drawing does not prevent something very similar to Microsoft's art from being considered derived): the project owner decided, on 2026-11-27, to use the redraw as a layer of the Windows theme and assumed that risk, the same decision taken for Hayden's `.ico` files.
 
 Facts about the source repository (measured on 2026-11-27): archived, it is a fork, **no license**, 521 `.ico` files (83 MB) in `Icons/{applications,devices,emblems,files,folders,objects}`, and the README admits that the icons come from Windows' `imageres.dll`, `shell32.dll` etc. The icons are Microsoft's property. The project owner decided to offer the theme as the user's choice, **assuming the risk**; that is why the project does not distribute them and the program warns the user before downloading.
 
@@ -26,6 +26,7 @@ The mark is the theme icon `emblem-symbolic-link`. In the redraw it is the role 
 
 ## Interface
 
+* **Prefer downloaded icons** (Preferences > View, "Preferir os ícones baixados", `[Appearance] PreferDownloadedIcons`, off by default): the old order, downloaded `.ico` before our drawing. The box is enabled only while there are downloaded files, applies **immediately** in every open window, is saved at once (another process of the profile that did not change it does not write it back) and "Reset everything" clears it. The downloaded files stay on disk either way. Without it the download still serves the roles the project has not drawn.
 * **Preferences > Display** (also in Folder Options until 0.4.1): "Tema de ícones: Fluent (padrão) | Windows" (Icon theme: Fluent (default) | Windows), the note "Os ícones do Windows são baixados após sua confirmação." (The Windows icons are downloaded after your confirmation.) and the button **Remover ícones baixados** (Remove downloaded icons) (enabled only if there are downloaded files). The page follows the state (`ExplorerIconTheme::changed`) and the switch takes effect **immediately**, in every open window, without restarting: `Application::setWindowsIconTheme` swaps the freedesktop theme generated from the verified set, reinstalls the app's theme and sends `ThemeChange` to the windows. The choice does not wait for OK/Apply (downloading cannot be postponed), and "Restaurar Padrões" (Restore Defaults) does not change it.
 * Key: `[Appearance] IconTheme=fluent|windows` in `settings.conf`; missing or unknown = **Fluent**. The old key `IconSet` (clean theme) is ignored and erased on the next save: it **never** triggers a download. The variable `EXPLORER_ICON_SET=fluent|windows` (tests and screenshots) overrides the configuration and also **never** downloads anything.
 * **Popup "Usar ícones do Windows"** (Use Windows icons) (`ExplorerMessageBox`, Confirm profile), **whenever** the user selects Windows coming from Fluent, even with the files already on disk. Content: (a) Microsoft's property, not part of the software nor distributed by it; (b) they will be downloaded now from the internet from a third-party repository (name, URL and commit), with no declared license and no relation to the project or to Microsoft; (c) at your own account and risk, personal use, check Microsoft's terms and your country's law; (d) nothing about the user is sent; (e) you can go back to Fluent and delete the files whenever you want. Buttons "Baixar e usar" (Download and use) / **Cancelar (default)** (Cancel); Esc, the X and Alt+F4 = Cancel; 400 ms input shield (Enter/Space at the start are discarded, Esc is not). Texts in `tr()` (pt-BR, en and en_GB via `tools/i18n`). Contrast ≥ 4.5:1 measured on the pixels of the real window, light and dark.
@@ -51,7 +52,7 @@ The mark is the theme icon `emblem-symbolic-link`. In the redraw it is the role 
 * `tests/icons/tst_windowsicons.cpp` (`windows-icons`): manifest, policy, cache, downloader against the local server: success, hash mismatch (including on the last file), host off the list, redirect to another host/scheme, redirect on the same host, file above the limit, infinite response, lying `Content-Length`, total, invalid ICO, vanished file (404), server error, offline, stalled, total timeout, cancellation, live event loop, corrupted cache, symbolic link, cache writable by others, removal, theme drawing, DPR, disabled mode, dark.
 * `tests/icons/tst_windowstheme.cpp` (`windows-theme`): popup (pt/en texts, Cancel default, Esc, X, Enter/Space on the shield, Enter after the shield, always asks even with a cache), flow (cancel, download, apply live in two windows, a role without an equivalent stays Fluent, failure, offline, cancel the progress, remove), `settings.conf` key, startup (no cache, valid cache offline, corrupted cache), the two pages synchronized, measured page size, contrast and `textfit` light/dark.
 * `tests/icons/test_windows_icons.py` (`windows-icons-contract`): no Windows `.ico` or derivative tracked (by extension, path and manifest sha256), `.gitignore`, manifest policy, Fluent's MIT attribution preserved and the "not included" note in `THIRD_PARTY_NOTICES.md`, `icons/fluent/NOTICE` and the README ("Windows icons" section).
-* `tests/icons/tst_windowstheme.cpp` (w16), the three layers: `eachRoleComesFromItsLayer` (Hayden: pixels of the `.ico`'s synthetic color; redraw: **equal** to the resource's SVG and different from Fluent; Fluent: equal to Fluent), `aRoleWithoutAHaydenIconUsesTheRedrawnArtNotFluentInTheSameWindow` (also libfm's theme lookup), `theFluentThemeNeverUsesTheRedrawnArt`, `anIconCreatedBeforeTheSwitchFollowsItBothWays`, `theRealWindowDrawsItsChromeFromTheRedrawnLayerAndBackToFluent`, `redrawnCommandGlyphsKeepContrastOfThreeToOneInBothSchemes`, `withoutAVerifiedCacheTheRedrawnArtIsNotUsedEither`; `windows-icons-contract` (`RedrawnLayer`) checks that the art is ours (`cleanroom_check.py`, `build_clean_theme.py --check`, only `hand-drawn`), that it is always compiled, that no old selector came back and that the table above is the generated one.
+* `tests/icons/tst_windowstheme.cpp` (w16), the three layers: `eachRoleComesFromItsLayer` (redraw: **equal** to the resource's SVG and different from Fluent; with the box, Hayden: pixels of the `.ico`'s synthetic color; Fluent: equal to Fluent), `ourDrawingsGoBeforeTheDownloadedFiles` (every name of the manifest, role engine and theme lookup, box off / on / off), `thePreferDownloadedBoxAppliesAtOnceInEveryWindow`, `aRoleWithoutADownloadedIconUsesTheRedrawnArtNotFluentInTheSameWindow` (also libfm's theme lookup), `theFluentThemeNeverUsesTheRedrawnArt`, `anIconCreatedBeforeTheSwitchFollowsItBothWays`, `theRealWindowDrawsItsChromeFromTheRedrawnLayerAndBackToFluent`, `redrawnCommandGlyphsKeepContrastOfThreeToOneInBothSchemes`, `withoutAVerifiedCacheTheRedrawnArtIsNotUsedEither`; `windows-icons-contract` (`RedrawnLayer`) checks that the art is ours (`cleanroom_check.py`, `build_clean_theme.py --check`, only `hand-drawn`), that it is always compiled, that no old selector came back and that the table above is the generated one.
 * `tests/icons/tst_fluentapp.cpp`: the combo has 2 items and Fluent is the default; no `QDialogButtonBox`/`QPushButton` of the app has an icon.
 
 ## Dialog buttons without an icon
@@ -60,59 +61,59 @@ Windows' OK, Cancel, Apply, Close, Help… buttons are text only. With a GNOME/C
 
 ## Role → source mapping
 
-Generated by `tools/icons/role_sources.py` (verified by `windows-icons-contract`; the local table with the images stays in `.state/p8/final-shots-w16/`, outside git). The names between backticks are the app's roles (names from the Fluent/redraw mapping; the freedesktop synonyms of each role are in `tools/icons/windows-icon-roles.json` and in `icons/clean/mapping.json`). Hayden files are relative to `Icons/` of the pinned commit. **Fluent** only appears where the role has neither Hayden nor a redraw: `filter`, `link`, `new-folder`, `open` and `usb` (with a Fluent SVG) and `give-access-to`, `history`, `send-to`, `stop`, `unpin` (not even Fluent has an SVG: the app draws them with its own painter).
+Generated by `tools/icons/role_sources.py` (verified by `windows-icons-contract`; the local table with the images stays in `.state/p8/final-shots-w16/`, outside git). The names between backticks are the app's roles (names from the Fluent/redraw mapping; the freedesktop synonyms of each role are in `tools/icons/windows-icon-roles.json` and in `icons/clean/mapping.json`). Hayden files are relative to `Icons/` of the pinned commit. **Fluent** only appears where the role has neither a redraw nor a Hayden file: `filter`, `link`, `new-folder`, `open` and `usb` (with a Fluent SVG) and `give-access-to`, `history`, `send-to`, `stop`, `unpin` (not even Fluent has an SVG: the app draws them with its own painter).
 
 <!-- BEGIN role-sources (generated by tools/icons/role_sources.py) -->
 
-Roles: **170**. Source in the Windows theme: **Hayden 47** · **Redraw 112** · **Fluent 11** (7 with a Fluent SVG, 4 without an SVG: the app uses its own painter).
+Roles: **170**. Source in the Windows theme: **Hayden 1** · **Redraw 158** · **Fluent 11** (7 with a Fluent SVG, 4 without an SVG: the app uses its own painter).
 
-#### Tree and places (This PC, Network, Trash, drives): 43 roles (Hayden 32, Redraw 10, Fluent 1)
+#### Tree and places (This PC, Network, Trash, drives): 43 roles (Hayden 1, Redraw 41, Fluent 1)
 
 | Role (app name) | Source | File |
 |---|---|---|
 | `add-to-favorites` | Redraw | `icons/clean/svg/add-to-favorites.svg` |
 | `collapse` | Redraw | `icons/clean/svg/collapse.svg` |
-| `computer` | Hayden | `Icons/devices/monitors/monitor.ico` (also redrawn; Hayden wins) |
-| `desktop` | Hayden | `Icons/folders/desktop.ico` (also redrawn; Hayden wins) |
-| `documents` | Hayden | `Icons/folders/documents.ico` (also redrawn; Hayden wins) |
-| `downloads` | Hayden | `Icons/folders/downloads.ico` (also redrawn; Hayden wins) |
-| `drive` | Hayden | `Icons/devices/drives/drive.ico` (also redrawn; Hayden wins) |
-| `drive-network` | Hayden | `Icons/devices/drives/network.ico` (also redrawn; Hayden wins) |
-| `drive-network-disconnected` | Hayden | `Icons/devices/drives/networkdelete.ico` (also redrawn; Hayden wins) |
+| `computer` | Redraw | `icons/clean/svg/computer.svg` (downloaded `Icons/devices/monitors/monitor.ico` only if preferred) |
+| `desktop` | Redraw | `icons/clean/svg/desktop.svg` (downloaded `Icons/folders/desktop.ico` only if preferred) |
+| `documents` | Redraw | `icons/clean/svg/documents.svg` (downloaded `Icons/folders/documents.ico` only if preferred) |
+| `downloads` | Redraw | `icons/clean/svg/downloads.svg` (downloaded `Icons/folders/downloads.ico` only if preferred) |
+| `drive` | Redraw | `icons/clean/svg/drive.svg` (downloaded `Icons/devices/drives/drive.ico` only if preferred) |
+| `drive-network` | Redraw | `icons/clean/svg/drive-network.svg` (downloaded `Icons/devices/drives/network.ico` only if preferred) |
+| `drive-network-disconnected` | Redraw | `icons/clean/svg/drive-network-disconnected.svg` (downloaded `Icons/devices/drives/networkdelete.ico` only if preferred) |
 | `drive-system` | Redraw | `icons/clean/svg/drive-system.svg` — **supplied by the user** (`icons/clean/source/tux-drive-owner.svg`, the two blur filters became shapes: `tools/icons/derive_tux_drive.py`) |
 | `expand` | Redraw | `icons/clean/svg/expand.svg` |
-| `favorites` | Hayden | `Icons/folders/favorites.ico` (also redrawn; Hayden wins) |
-| `folder` | Hayden | `Icons/folders/folder.ico` (also redrawn; Hayden wins) |
-| `folder-contacts` | Hayden | `Icons/folders/contacts.ico` (also redrawn; Hayden wins) |
-| `folder-empty` | Hayden | `Icons/folders/folder.ico` (also redrawn; Hayden wins) |
+| `favorites` | Redraw | `icons/clean/svg/favorites.svg` (downloaded `Icons/folders/favorites.ico` only if preferred) |
+| `folder` | Redraw | `icons/clean/svg/folder.svg` (downloaded `Icons/folders/folder.ico` only if preferred) |
+| `folder-contacts` | Redraw | `icons/clean/svg/folder-contacts.svg` (downloaded `Icons/folders/contacts.ico` only if preferred) |
+| `folder-empty` | Redraw | `icons/clean/svg/folder-empty.svg` (downloaded `Icons/folders/folder.ico` only if preferred) |
 | `folder-hidden` | Redraw | `icons/clean/svg/folder-hidden.svg` |
-| `folder-links` | Hayden | `Icons/folders/links.ico` (also redrawn; Hayden wins) |
-| `folder-open` | Hayden | `Icons/folders/folder.ico` (also redrawn; Hayden wins) |
-| `folder-saved-games` | Hayden | `Icons/folders/games.ico` (also redrawn; Hayden wins) |
-| `folder-searches` | Hayden | `Icons/folders/search.ico` (also redrawn; Hayden wins) |
-| `folder-with-items` | Hayden | `Icons/folders/filled.ico` (also redrawn; Hayden wins) |
-| `folder-zip` | Hayden | `Icons/folders/zip.ico` (also redrawn; Hayden wins) |
+| `folder-links` | Redraw | `icons/clean/svg/folder-links.svg` (downloaded `Icons/folders/links.ico` only if preferred) |
+| `folder-open` | Redraw | `icons/clean/svg/folder-open.svg` (downloaded `Icons/folders/folder.ico` only if preferred) |
+| `folder-saved-games` | Redraw | `icons/clean/svg/folder-saved-games.svg` (downloaded `Icons/folders/games.ico` only if preferred) |
+| `folder-searches` | Redraw | `icons/clean/svg/folder-searches.svg` (downloaded `Icons/folders/search.ico` only if preferred) |
+| `folder-with-items` | Redraw | `icons/clean/svg/folder-with-items.svg` (downloaded `Icons/folders/filled.ico` only if preferred) |
+| `folder-zip` | Redraw | `icons/clean/svg/folder-zip.svg` (downloaded `Icons/folders/zip.ico` only if preferred) |
 | `home` | Redraw | `icons/clean/svg/home.svg` |
-| `library-documents` | Hayden | `Icons/objects/libraries/documents.ico` (also redrawn; Hayden wins) |
-| `library-music` | Hayden | `Icons/objects/libraries/music.ico` (also redrawn; Hayden wins) |
-| `library-pictures` | Hayden | `Icons/objects/libraries/pictures.ico` (also redrawn; Hayden wins) |
-| `library-videos` | Hayden | `Icons/objects/libraries/videos.ico` (also redrawn; Hayden wins) |
-| `music` | Hayden | `Icons/folders/music.ico` (also redrawn; Hayden wins) |
-| `network` | Hayden | `Icons/folders/network.ico` (also redrawn; Hayden wins) |
+| `library-documents` | Redraw | `icons/clean/svg/library-documents.svg` (downloaded `Icons/objects/libraries/documents.ico` only if preferred) |
+| `library-music` | Redraw | `icons/clean/svg/library-music.svg` (downloaded `Icons/objects/libraries/music.ico` only if preferred) |
+| `library-pictures` | Redraw | `icons/clean/svg/library-pictures.svg` (downloaded `Icons/objects/libraries/pictures.ico` only if preferred) |
+| `library-videos` | Redraw | `icons/clean/svg/library-videos.svg` (downloaded `Icons/objects/libraries/videos.ico` only if preferred) |
+| `music` | Redraw | `icons/clean/svg/music.svg` (downloaded `Icons/folders/music.ico` only if preferred) |
+| `network` | Redraw | `icons/clean/svg/network.svg` (downloaded `Icons/folders/network.ico` only if preferred) |
 | `onedrive` | Hayden | `Icons/folders/onedrive.ico` |
-| `optical-drive` | Hayden | `Icons/devices/drives/disc.ico` (also redrawn; Hayden wins) |
-| `pictures` | Hayden | `Icons/folders/pictures.ico` (also redrawn; Hayden wins) |
+| `optical-drive` | Redraw | `icons/clean/svg/optical-drive.svg` (downloaded `Icons/devices/drives/disc.ico` only if preferred) |
+| `pictures` | Redraw | `icons/clean/svg/pictures.svg` (downloaded `Icons/folders/pictures.ico` only if preferred) |
 | `pin` | Redraw | `icons/clean/svg/pin.svg` |
 | `pin-nav` | Redraw | `icons/clean/svg/pin-nav.svg` |
 | `pin-to-quick-access` | Redraw | `icons/clean/svg/pin-to-quick-access.svg` |
-| `recycle-bin-empty` | Hayden | `Icons/objects/recyclebinempty.ico` (also redrawn; Hayden wins) |
-| `recycle-bin-full` | Hayden | `Icons/objects/recyclebinfull.ico` (also redrawn; Hayden wins) |
-| `shared-folder` | Hayden | `Icons/folders/share.ico` (also redrawn; Hayden wins) |
-| `trash` | Hayden | `Icons/objects/recyclebinempty.ico` (also redrawn; Hayden wins) |
+| `recycle-bin-empty` | Redraw | `icons/clean/svg/recycle-bin-empty.svg` (downloaded `Icons/objects/recyclebinempty.ico` only if preferred) |
+| `recycle-bin-full` | Redraw | `icons/clean/svg/recycle-bin-full.svg` (downloaded `Icons/objects/recyclebinfull.ico` only if preferred) |
+| `shared-folder` | Redraw | `icons/clean/svg/shared-folder.svg` (downloaded `Icons/folders/share.ico` only if preferred) |
+| `trash` | Redraw | `icons/clean/svg/trash.svg` (downloaded `Icons/objects/recyclebinempty.ico` only if preferred) |
 | `tree-expand` | Redraw | `icons/clean/svg/tree-expand.svg` |
 | `usb` | Fluent | `icons/fluent/svg/ic_fluent_usb_stick_24_filled.svg` |
-| `user-home` | Hayden | `Icons/folders/user.ico` (also redrawn; Hayden wins) |
-| `videos` | Hayden | `Icons/folders/videos.ico` (also redrawn; Hayden wins) |
+| `user-home` | Redraw | `icons/clean/svg/user-home.svg` (downloaded `Icons/folders/user.ico` only if preferred) |
+| `videos` | Redraw | `icons/clean/svg/videos.svg` (downloaded `Icons/folders/videos.ico` only if preferred) |
 
 #### Command bar: 57 roles (Hayden 0, Redraw 49, Fluent 8)
 
@@ -176,7 +177,7 @@ Roles: **170**. Source in the Windows theme: **Hayden 47** · **Redraw 112** · 
 | `view-small-icons` | Redraw | `icons/clean/svg/view-small-icons.svg` |
 | `view-tiles` | Redraw | `icons/clean/svg/view-tiles.svg` |
 
-#### Window and dialogs: 14 roles (Hayden 2, Redraw 12, Fluent 0)
+#### Window and dialogs: 14 roles (Hayden 0, Redraw 14, Fluent 0)
 
 | Role (app name) | Source | File |
 |---|---|---|
@@ -184,8 +185,8 @@ Roles: **170**. Source in the Windows theme: **Hayden 47** · **Redraw 112** · 
 | `checkbox-checked` | Redraw | `icons/clean/svg/checkbox-checked.svg` |
 | `checkbox-unchecked` | Redraw | `icons/clean/svg/checkbox-unchecked.svg` |
 | `close` | Redraw | `icons/clean/svg/close.svg` |
-| `dialog-file-delete` | Hayden | `Icons/files/delete.ico` (also redrawn; Hayden wins) |
-| `dialog-warning` | Hayden | `Icons/emblems/alert.ico` (also redrawn; Hayden wins) |
+| `dialog-file-delete` | Redraw | `icons/clean/svg/dialog-file-delete.svg` (downloaded `Icons/files/delete.ico` only if preferred) |
+| `dialog-warning` | Redraw | `icons/clean/svg/dialog-warning.svg` (downloaded `Icons/emblems/alert.ico` only if preferred) |
 | `maximize` | Redraw | `icons/clean/svg/maximize.svg` |
 | `menu-check` | Redraw | `icons/clean/svg/menu-check.svg` |
 | `minimize` | Redraw | `icons/clean/svg/minimize.svg` |
@@ -224,40 +225,40 @@ Roles: **170**. Source in the Windows theme: **Hayden 47** · **Redraw 112** · 
 | `tab-new` | Redraw | `icons/clean/svg/tab-new.svg` |
 | `up` | Redraw | `icons/clean/svg/up.svg` |
 
-#### File types: 30 roles (Hayden 13, Redraw 17, Fluent 0)
+#### File types: 30 roles (Hayden 0, Redraw 30, Fluent 0)
 
 | Role (app name) | Source | File |
 |---|---|---|
-| `archive` | Hayden | `Icons/folders/zip.ico` (also redrawn; Hayden wins) |
-| `audio` | Hayden | `Icons/files/audio.ico` (also redrawn; Hayden wins) |
+| `archive` | Redraw | `icons/clean/svg/archive.svg` (downloaded `Icons/folders/zip.ico` only if preferred) |
+| `audio` | Redraw | `icons/clean/svg/audio.svg` (downloaded `Icons/files/audio.ico` only if preferred) |
 | `code` | Redraw | `icons/clean/svg/code.svg` |
 | `csv` | Redraw | `icons/clean/svg/csv.svg` |
 | `database` | Redraw | `icons/clean/svg/database.svg` |
 | `disk-image` | Redraw | `icons/clean/svg/disk-image.svg` |
-| `document-generic` | Hayden | `Icons/files/generic.ico` (also redrawn; Hayden wins) |
+| `document-generic` | Redraw | `icons/clean/svg/document-generic.svg` (downloaded `Icons/files/generic.ico` only if preferred) |
 | `document-word` | Redraw | `icons/clean/svg/document-word.svg` |
-| `executable` | Hayden | `Icons/files/windowprogram.ico` (also redrawn; Hayden wins) |
+| `executable` | Redraw | `icons/clean/svg/executable.svg` (downloaded `Icons/files/windowprogram.ico` only if preferred) |
 | `file-bat` | Redraw | `icons/clean/svg/file-bat.svg` |
-| `file-config` | Hayden | `Icons/files/configuration.ico` (also redrawn; Hayden wins) |
+| `file-config` | Redraw | `icons/clean/svg/file-config.svg` (downloaded `Icons/files/configuration.ico` only if preferred) |
 | `file-css` | Redraw | `icons/clean/svg/file-css.svg` |
 | `file-dll` | Redraw | `icons/clean/svg/file-dll.svg` |
 | `file-hidden` | Redraw | `icons/clean/svg/file-hidden.svg` |
-| `file-lnk-overlay` | Hayden | `Icons/emblems/shortcutsmall.ico` (also redrawn; Hayden wins) |
+| `file-lnk-overlay` | Redraw | `icons/clean/svg/file-lnk-overlay.svg` (downloaded `Icons/emblems/shortcutsmall.ico` only if preferred) |
 | `file-msi` | Redraw | `icons/clean/svg/file-msi.svg` |
 | `file-ps1` | Redraw | `icons/clean/svg/file-ps1.svg` |
-| `file-unknown` | Hayden | `Icons/files/generic.ico` (also redrawn; Hayden wins) |
+| `file-unknown` | Redraw | `icons/clean/svg/file-unknown.svg` (downloaded `Icons/files/generic.ico` only if preferred) |
 | `file-url` | Redraw | `icons/clean/svg/file-url.svg` |
 | `file-web` | Redraw | `icons/clean/svg/file-web.svg` |
-| `file-zero` | Hayden | `Icons/files/generic.ico` (also redrawn; Hayden wins) |
-| `font` | Hayden | `Icons/files/font.ico` (also redrawn; Hayden wins) |
-| `image` | Hayden | `Icons/files/image.ico` (also redrawn; Hayden wins) |
+| `file-zero` | Redraw | `icons/clean/svg/file-zero.svg` (downloaded `Icons/files/generic.ico` only if preferred) |
+| `font` | Redraw | `icons/clean/svg/font.svg` (downloaded `Icons/files/font.ico` only if preferred) |
+| `image` | Redraw | `icons/clean/svg/image.svg` (downloaded `Icons/files/image.ico` only if preferred) |
 | `pdf` | Redraw | `icons/clean/svg/pdf.svg` |
 | `presentation` | Redraw | `icons/clean/svg/presentation.svg` |
 | `shortcut` | Redraw | `icons/clean/svg/shortcut.svg` |
 | `spreadsheet` | Redraw | `icons/clean/svg/spreadsheet.svg` |
-| `text-document` | Hayden | `Icons/files/text.ico` (also redrawn; Hayden wins) |
-| `unknown` | Hayden | `Icons/files/generic.ico` (also redrawn; Hayden wins) |
-| `video` | Hayden | `Icons/files/video.ico` (also redrawn; Hayden wins) |
+| `text-document` | Redraw | `icons/clean/svg/text-document.svg` (downloaded `Icons/files/text.ico` only if preferred) |
+| `unknown` | Redraw | `icons/clean/svg/unknown.svg` (downloaded `Icons/files/generic.ico` only if preferred) |
+| `video` | Redraw | `icons/clean/svg/video.svg` (downloaded `Icons/files/video.ico` only if preferred) |
 
 <!-- END role-sources -->
 
@@ -279,12 +280,11 @@ Windows logo (`Icons/devices/drives/windows.ico`, role `drive-system`, the "Wind
   (`kRetiredFiles`/`retiredFiles()` in `explorerwindowsicons.cpp`): the logo is never downloaded.
 * **Cache of those who already downloaded (41 files):** verification looks only at the manifest's files, so the old cache stays **valid** (nothing is downloaded again, no warning) and costs **one**
   full verification at the first start (the stamp was tied to the old manifest); `load()` deletes the leftover `windows.ico`, the generated `win11-windows` theme is rebuilt
-  without `drive-system.png`, and the role never comes from the `.ico` again (the new layer wins because the `.ico` is no longer anyone's role). `loadReadOnly` (the `--file-dialog` of other programs) deletes
+  without `drive-system.png`, and the role never comes from the `.ico` again (the `.ico` is no longer anyone's role). `loadReadOnly` (the `--file-dialog` of other programs) deletes
   nothing: if the generated theme is still the old one, it stays in Fluent until the app starts once (a rule that already applied to any manifest change).
 * **Where it shows:** only the **This PC** page (and its details pane) asks for `drive-system` (`ExplorerComputerPage::iconForEntry`, volume `Sistema de arquivos` (File system),
   all views and sizes, going through the "Equipamento" (equipment) frame of `explorericonframe.cpp`). Navigation pane, Open/Save dialog, address bar and properties use the roles
-  `drive`/`usb`/`computer` (never `drive-system`): they did not show the logo and do not change. Lookup by theme name (`QIcon::fromTheme("drive-system")`): `win11-windows` (without the role) →
-  `win11-redrawn[-dark]` → the Tux.
+  `drive`/`usb`/`computer` (never `drive-system`): they did not show the logo and do not change. Lookup by theme name (`QIcon::fromTheme("drive-system")`): `win11-redrawn[-dark]` → the Tux (the downloaded theme does not have the role).
 * **Rendering in Qt (measured):** QtSvg 6.8.3 **renders** `feGaussianBlur` (the assumption that it would draw hard blocks does not hold for the bundled Qt: the original with filters is
   0.3 to 2.2 mean difference per channel from rsvg, 16 to 256 px, light and dark). What changed in the copy delivered to the app is **only** what the project's rules need, not this Qt:
   the clean-room verifier does not accept `<filter>` and the project requires Qt >= 6.6 (QtSvg < 6.7 ignores the filter: hard black shadow and flat green halo). The two blurs became shapes
@@ -338,6 +338,6 @@ Rule: the common dialog (`ExplorerFileDialog`) **always** uses the icon theme (a
 * **`explorerqt --file-dialog open|save|folder [--profile NAME]`** (the process that the portal backend starts for OTHER applications): until 0.2.0 it **ignored** the profile and always stayed in light Fluent. Now, after the parse and the `QApplication` (like the language, `ExplorerLanguage::effectiveForDialog`), `ExplorerTheme::savedForDialog` + `ExplorerIconTheme::applyForDialog` read `[Appearance] Theme` and `IconTheme` from the `settings.conf` of the default profile or of `--profile NAME` (**read-only**: no `Settings`, nothing created or written; a missing file or one that is not regular = nothing saved = Fluent / system; an unsafe profile name = default profile). `EXPLORER_ICON_SET` applies as in the app.
   **Who passes `--profile`:** the portal backend (`explorerqt-portal --backend`) passes the profile saved in the opt-in registry, which the Preferences page writes on "Ativar" (Enable) or on "Usar o perfil atual (NAME)" (Use the current profile (NAME)) (`file-dialog-portal.md` §11); with no registry / invalid name the CLI reads the default profile, as before. It was the cause of the Fluent icons in the Chrome Flatpak's dialog for someone using `--profile visual-preview`.
 * **Validated cache**: `WindowsIcons::loadReadOnly` checks the 40 hashes (and the ICO header) like the app, **without** deleting the invalid cache, **without** renewing the stamp (`~/.cache/explorerqt/windows-icons.verified` belongs to the app), **without** regenerating the theme by name and **without network**: a missing, invalid cache or one with an outdated generated theme (the app regenerates it on the next start) = entirely Fluent, the same rule as the app. The CLI never downloads anything nor opens a popup.
-* **Who decides each icon**: navigation pane, address bar, command bar and footer ask for the icon by **role** (`ExplorerIcons::icon`, decides at every paint: Hayden > redraw > Fluent); the file list (folders, types) asks by **theme name** (win11-windows → win11-redrawn[-dark] → Fluent), installed by `ExplorerIcons::installTheme()`, which the CLI now calls.
+* **Who decides each icon**: navigation pane, address bar, command bar and footer ask for the icon by **role** (`ExplorerIcons::icon`, decides at every paint: redraw > Hayden > Fluent); the file list (folders, types) asks by **theme name** (win11-redrawn[-dark] → win11-windows → Fluent), installed by `ExplorerIcons::installTheme()`, which the CLI now calls.
 * Test: `tests/filedialog/tst_fdicons.cpp` (`fd-icons`): SYNTHETIC icons (a solid color per `.ico`), pixels of the real dialog, in the app (Open/Save, light/dark, live switch) and in the `explorerqt --file-dialog` process with private HOME and `settings.conf` (hooks `EXPLORERQT_FD_TEST_ICONMANIFEST`, `EXPLORERQT_FD_TEST_GRAB`; only with `EXPLORER_TEST_HOOKS`). For screenshots, `EXPLORERQT_TEST_OPEN_FILE_DIALOG=open|save|folder` opens the app's dialog over the first window.
 * Out of scope: the dialog's position/size, the language (see `file-dialog-core.md`) and the sidebar divider do not change.

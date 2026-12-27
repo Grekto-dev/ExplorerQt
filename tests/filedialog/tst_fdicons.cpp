@@ -177,6 +177,7 @@ private Q_SLOTS:
         for(const char* n : {"Relatorio.txt", "Notas.md"}) { QFile f(fixture_ + u'/' + QString::fromLatin1(n)); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("x"); }
         g_app->setWindowsIconTheme(false);
     }
+    void init() { g_app->setPreferDownloadedIcons(true); }   // the synthetic colours are what tells the downloaded layer on screen
     void cleanup() { g_app->setWindowsIconTheme(false); }
 
     // ---- inside the app (the theme is the app's own, live) -------------------------------------------------------------------------------
@@ -217,6 +218,35 @@ private Q_SLOTS:
         QVERIFY2(hasNoSyntheticColour(back), qPrintable(u"after the switch back: "_s + report(back)));
     }
 
+    // The default order: our drawings go before the downloaded files, in the dialog of the app (live, both ways) and in the command line one.
+    void withoutTheBoxTheDialogsDrawOurDrawings() {
+        g_app->setPreferDownloadedIcons(false);
+        QApplication::setPalette(ExplorerDialogSkin::paletteFor(false));
+        ExplorerFileDialog dlg(nullptr);
+        dlg.setDirectory(fixture_);
+        dlg.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dlg));
+        QTest::qWait(1200);
+        const QImage fluent = dlg.grab().toImage();
+        g_app->setWindowsIconTheme(true);
+        QTest::qWait(600);
+        const QImage ours = dlg.grab().toImage();
+        QVERIFY2(hasNoSyntheticColour(ours), qPrintable(u"downloaded pixels with the box off: "_s + report(ours)));
+        QVERIFY2(ours != fluent, "the Windows theme changed nothing in the dialog");
+        g_app->setPreferDownloadedIcons(true);
+        QTest::qWait(600);
+        const QImage downloaded = dlg.grab().toImage();
+        QVERIFY2(hasEveryHaydenRole(downloaded), qPrintable(u"box on: "_s + report(downloaded)));
+        g_app->setPreferDownloadedIcons(false);
+        QTest::qWait(600);
+        QVERIFY(hasNoSyntheticColour(dlg.grab().toImage()));
+
+        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\n"_s);
+        const Child c = cli(u"open"_s, QString());
+        QVERIFY2(!c.shot.isNull() && hasNoSyntheticColour(c.shot), qPrintable(c.err + report(c.shot)));
+        QCOMPARE(c.state.value(u"windowsActive"_s).toBool(), true);
+    }
+
     // ---- `explorerqt --file-dialog` (the real process, private HOME, private settings.conf) --------------------------------------------------
     void theCommandLineDialogDrawsTheWindowsThemeWhenTheProfileChoseIt_data() {
         QTest::addColumn<QString>("mode");
@@ -224,7 +254,7 @@ private Q_SLOTS:
     }
     void theCommandLineDialogDrawsTheWindowsThemeWhenTheProfileChoseIt() {
         QFETCH(QString, mode);
-        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\n"_s);
+        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\nPreferDownloadedIcons=true\n"_s);
         const Child c = cli(mode, QString());
         QCOMPARE(c.code, 1);   // cancelled by the hook
         QVERIFY2(!c.shot.isNull(), qPrintable(c.err));
@@ -252,8 +282,8 @@ private Q_SLOTS:
     void anOpenCommandLineDialogFollowsTheIconTheme() {
         const QString file = g_home + u"/.config/explorerqt/default/settings.conf"_s;
         for(const bool toWindows : {true, false}) {
-            writeSettings(u"default"_s, toWindows ? u"[Appearance]\nIconTheme=fluent\n"_s : u"[Appearance]\nIconTheme=windows\n"_s);
-            writeSettings(u"next"_s, toWindows ? u"[Appearance]\nIconTheme=windows\n"_s : u"[Appearance]\nIconTheme=fluent\n"_s);
+            writeSettings(u"default"_s, toWindows ? u"[Appearance]\nIconTheme=fluent\n"_s : u"[Appearance]\nIconTheme=windows\nPreferDownloadedIcons=true\n"_s);
+            writeSettings(u"next"_s, toWindows ? u"[Appearance]\nIconTheme=windows\nPreferDownloadedIcons=true\n"_s : u"[Appearance]\nIconTheme=fluent\n"_s);
             bool switched = false;
             QTimer::singleShot(2500, this, [&] { switched = ::rename(QFile::encodeName(g_home + u"/.config/explorerqt/next/settings.conf"_s).constData(), QFile::encodeName(file).constData()) == 0; });
             QEventLoop loop;   // cli() waits without an event loop: it runs in a thread
@@ -270,7 +300,7 @@ private Q_SLOTS:
     }
     void theProfileOfTheCommandLineIsTheOneRead() {
         writeSettings(u"default"_s, u"[Appearance]\nIconTheme=fluent\n"_s);
-        writeSettings(u"visual-preview"_s, u"[Appearance]\nIconTheme=windows\n"_s);
+        writeSettings(u"visual-preview"_s, u"[Appearance]\nIconTheme=windows\nPreferDownloadedIcons=true\n"_s);
         const Child named = cli(u"open"_s, u"visual-preview"_s);
         QVERIFY2(!named.shot.isNull() && hasEveryHaydenRole(named.shot), qPrintable(named.err + report(named.shot)));
         const Child def = cli(u"open"_s, QString());   // no --profile: the default profile, which says Fluent
@@ -286,7 +316,7 @@ private Q_SLOTS:
             return sum / n;
         };
         for(const QString& theme : {u"dark"_s, u"light"_s, u"system"_s}) {
-            writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\nTheme="_s + theme + u"\n"_s);
+            writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\nPreferDownloadedIcons=true\nTheme="_s + theme + u"\n"_s);
             const Child c = cli(u"open"_s, QString());
             QVERIFY2(!c.shot.isNull() && hasEveryHaydenRole(c.shot), qPrintable(theme + u": "_s + c.err + report(c.shot)));
             QCOMPARE(c.state.value(u"dark"_s).toBool(), theme == u"dark"_s);
@@ -319,16 +349,16 @@ private Q_SLOTS:
         }
     }
     void theEnvironmentVariableBeatsTheSavedChoiceLikeInTheApp() {
-        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\n"_s);
+        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\nPreferDownloadedIcons=true\n"_s);
         const Child fluent = cli(u"open"_s, QString(), {{u"EXPLORER_ICON_SET"_s, u"fluent"_s}});
         QVERIFY2(!fluent.shot.isNull() && hasNoSyntheticColour(fluent.shot), qPrintable(fluent.err));
         QCOMPARE(fluent.state.value(u"windowsActive"_s).toBool(), false);
-        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=fluent\n"_s);
+        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=fluent\nPreferDownloadedIcons=true\n"_s);
         const Child windows = cli(u"open"_s, QString(), {{u"EXPLORER_ICON_SET"_s, u"windows"_s}});
         QVERIFY2(!windows.shot.isNull() && hasEveryHaydenRole(windows.shot), qPrintable(windows.err + report(windows.shot)));
     }
     void anInvalidOrAbsentOrStaleCacheIsFluentAndTheCommandLineNeverTouchesIt() {
-        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\n"_s);
+        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\nPreferDownloadedIcons=true\n"_s);
         const QString source = g_home + u"/.local/share/explorerqt/icons-windows"_s;
         struct Case { const char* name; std::function<void(const QString&)> damage; };
         const QList<Case> cases = {
@@ -355,7 +385,7 @@ private Q_SLOTS:
         }
     }
     void aGoodCacheIsOnlyReadByTheCommandLine() {
-        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\n"_s);
+        writeSettings(u"default"_s, u"[Appearance]\nIconTheme=windows\nPreferDownloadedIcons=true\n"_s);
         const QString data = g_home + u"/.local/share"_s, cache = g_home + u"/.cache"_s, config = g_home + u"/.config"_s;
         const QString d0 = digest(data), c0 = digest(cache), g0 = digest(config);
         const Child c = cli(u"open"_s, QString());

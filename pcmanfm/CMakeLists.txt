@@ -278,8 +278,8 @@ qt6_add_resources(pcmanfm-core fluent_icons
     FILES ${EXPLORER_FLUENT_FILES})
 # The project's own redrawn icons (icons/clean, hand-drawn, clean room; layer 2 of the Windows theme): themes win11-redrawn[-dark] generated at
 # configure time by tools/icons/build_clean_theme.py, ALWAYS compiled in as `redrawn_icons` (:/icons/win11-redrawn[-dark]/...,
-# :/icons/redrawn-names.json, :/icons/redrawn-aliases.json). They inherit win11-fluent[-dark]. Nothing in them is used while the Fluent theme is
-# selected; with the Windows theme a role gets the downloaded icon first, then this art, then Fluent (docs/fidelity/icon-themes.md).
+# :/icons/redrawn-names.json, :/icons/redrawn-aliases.json). They inherit win11-windows (downloaded) and win11-fluent[-dark]. Nothing in them is used
+# while the Fluent theme is selected; with the Windows theme a role gets this art first, then the downloaded icon, then Fluent (icon-themes.md).
 include("${PROJECT_SOURCE_DIR}/icons/clean/CleanTheme.cmake")
 explorer_generate_clean_theme("${CMAKE_BINARY_DIR}/redrawn-theme" EXPLORER_REDRAWN_FILES)
 qt6_add_resources(pcmanfm-core redrawn_icons

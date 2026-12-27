@@ -11,7 +11,7 @@ Output: <out>/<theme>/index.theme
                                   alias through the Fluent glyph of its canonical name)
 
 Only names whose mapping `file` is set are generated; every other name falls through to the Fluent theme because
-the generated index.theme says Inherits=win11-fluent (light) / win11-fluent-dark.
+the generated index.theme says Inherits=win11-windows (the icons the user may have downloaded),win11-fluent (light) / win11-fluent-dark.
 
 Colours: `currentColor` / {{ink}} take a product override, the measured fill_light/fill_dark or the palette
 category/ink. A <name>.dark.svg, when present, supplies the dark artwork. The named product_paint rules can
@@ -36,6 +36,7 @@ import cleanroom_check  # noqa: E402
 
 REPO = HERE.parents[1]
 DEFAULT_ROOT = REPO / 'icons' / 'clean'
+WINDOWS_THEME = 'win11-windows'   # pcmanfm/explorerwindowsicons.cpp themeName()
 THEMES = {'light': ('win11-redrawn', 'win11-fluent'), 'dark': ('win11-redrawn-dark', 'win11-fluent-dark')}
 CONTEXTS = {'actions': 'Actions', 'places': 'Places', 'mimetypes': 'MimeTypes', 'status': 'Status'}
 MARKER = 'X-ExplorerQt-Generated=true'
@@ -203,7 +204,8 @@ def index_theme(scheme, theme, parent, dirs):
         '[Icon Theme]',
         f'Name={theme}',
         f'Comment=Hand-drawn clean-room icons for the {scheme} scheme; names not redrawn fall back to {parent}',
-        f'Inherits={parent}',
+        # the downloaded set (generated on the user's computer, absent = skipped) before Fluent: it only answers for names not drawn here
+        f'Inherits={WINDOWS_THEME},{parent}',
         'Directories=' + ','.join(d[0] for d in dirs),
         MARKER,
         '',

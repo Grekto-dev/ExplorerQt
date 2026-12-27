@@ -187,6 +187,8 @@ public:
     // cache, loaded here; if it cannot be loaded the theme stays Fluent), false = Fluent. Saves the setting, reinstalls the icon
     // theme, drops the libfm icon caches and sends QEvent::ThemeChange to every top-level window, so running windows redraw at once.
     void setWindowsIconTheme(bool windows);
+    // "Prefer downloaded icons" (Appearance/PreferDownloadedIcons): saved and applied at once in every window.
+    void setPreferDownloadedIcons(bool preferred);
     // Start-up: applies Appearance/IconTheme from the verified cache only (see the .cpp); init() runs it after the settings are loaded.
     void applyIconThemeAtStartup();
     // Set at startup when Windows was chosen but the cache did not verify (deleted, back to Fluent); shown once by a message box.
@@ -233,6 +235,7 @@ private Q_SLOTS:
     void onPropJobFinished();
 
 private:
+    void showIconTheme();
     void initWatch();
     void installSigtermHandler();
     void installLanguage(const QString& choice);

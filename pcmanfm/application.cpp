@@ -1426,6 +1426,7 @@ void Application::applyIconThemeAtStartup() {
         }
     }
     ExplorerIcons::setWindowsSetPreferred(settings_.windowsIconTheme());
+    ExplorerIcons::setDownloadedIconsPreferred(settings_.preferDownloadedIcons());
     ExplorerIcons::installTheme();
 #ifdef EXPLORER_TEST_HOOKS
     // Test builds only: EXPLORERQT_TEST_OPEN_FILE_DIALOG=open|save|folder opens the app's own file dialog (the one "Abrir com", the menu editor and the
@@ -1459,6 +1460,17 @@ void Application::setWindowsIconTheme(bool windows) {
     settings_.setWindowsIconTheme(windows);
     ExplorerIcons::setWindowsSetPreferred(windows);
     if(!windows) WindowsIcons::unload();
+    showIconTheme();
+}
+
+void Application::setPreferDownloadedIcons(bool preferred) {
+    settings_.setPreferDownloadedIcons(preferred);
+    ExplorerIcons::setDownloadedIconsPreferred(preferred);
+    showIconTheme();
+}
+
+// The icon theme or the order of its layers changed: every open window follows, and the choice is saved.
+void Application::showIconTheme() {
     ExplorerIcons::installTheme();
     settings_.save();
     Fm::IconInfo::updateQIcons();   // libfm keeps QIcons made from theme names: forget them so they resolve through the new theme

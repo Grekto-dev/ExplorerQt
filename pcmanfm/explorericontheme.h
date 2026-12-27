@@ -54,6 +54,8 @@ public:
     static QString disclaimerDetails();
     static QString windowsNote();             // "Os ícones do Windows são baixados após sua confirmação"
     static QString removeButtonText();        // "Remover ícones baixados"
+    static QString preferDownloadedText();    // "Preferir os ícones baixados" (enabled only while there are downloaded files)
+    static QString preferDownloadedNote();    // its tool tip
     static QString comboFluentText();
     static QString comboWindowsText();
 

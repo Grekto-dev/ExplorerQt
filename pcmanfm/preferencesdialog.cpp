@@ -374,15 +374,21 @@ void PreferencesDialog::initIconThemes(Settings& settings) {
     remove->setObjectName(QStringLiteral("iconThemeRemove"));
     remove->setAutoDefault(false);
     remove->setToolTip(QCoreApplication::translate("ExplorerFolderOptions", "Volta ao tema Fluent e apaga os ícones do Windows baixados."));
+    auto* prefer = new QCheckBox(ExplorerIconTheme::preferDownloadedText(), note);
+    prefer->setObjectName(QStringLiteral("iconThemePreferDownloaded"));
+    prefer->setToolTip(ExplorerIconTheme::preferDownloadedNote());
     noteLayout->addWidget(noteLabel);
+    noteLayout->addWidget(prefer);
     noteLayout->addWidget(remove, 0, Qt::AlignLeft);
     ui.formLayout_2->insertRow(2, QString(), note);   // below the icon theme combo (row 1; row 0 is Tema)
     const QPointer<QComboBox> combo = ui.iconTheme;
-    const auto sync = [combo, remove] {
+    const auto sync = [combo, remove, prefer] {
         if(!combo) return;
         const QSignalBlocker block(combo);
         combo->setCurrentIndex(ExplorerIconTheme::windowsActive() ? 1 : 0);
         remove->setEnabled(ExplorerIconTheme::hasDownloaded());
+        prefer->setEnabled(ExplorerIconTheme::hasDownloaded());
+        prefer->setChecked(static_cast<Application*>(qApp)->settings().preferDownloadedIcons());
     };
     sync();
     connect(ui.iconTheme, &QComboBox::activated, this, [this, combo, sync](int index) {
@@ -391,6 +397,10 @@ void PreferencesDialog::initIconThemes(Settings& settings) {
         sync();
     });
     connect(remove, &QPushButton::clicked, this, [sync] { ExplorerIconTheme::removeDownloaded(); sync(); });
+    connect(prefer, &QCheckBox::clicked, this, [](bool on) {   // at once, like the theme: not part of OK / Cancel
+        static_cast<Application*>(qApp)->setPreferDownloadedIcons(on);
+        Q_EMIT ExplorerIconTheme::instance()->changed();   // another Preferences window follows
+    });
     connect(ExplorerIconTheme::instance(), &ExplorerIconTheme::changed, this, sync);
 
     ui.hMargin->setValue(settings.folderViewCellMargins().width());

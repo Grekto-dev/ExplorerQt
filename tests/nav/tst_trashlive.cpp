@@ -244,8 +244,8 @@ private Q_SLOTS:
         SyntheticWindows::Set set;
         QVERIFY(set.ok());
         QVERIFY(WindowsIcons::load(nullptr, false));
-        ExplorerIcons::setWindowsSetPreferred(true); ExplorerIcons::installTheme();
-        const auto back = qScopeGuard([] { ExplorerIcons::setWindowsSetPreferred(false); WindowsIcons::unload(); ExplorerIcons::installTheme(); });
+        ExplorerIcons::setWindowsSetPreferred(true); ExplorerIcons::setDownloadedIconsPreferred(true); ExplorerIcons::installTheme();
+        const auto back = qScopeGuard([] { ExplorerIcons::setWindowsSetPreferred(false); ExplorerIcons::setDownloadedIconsPreferred(false); WindowsIcons::unload(); ExplorerIcons::installTheme(); });
         QVERIFY(ExplorerIcons::windowsSetActive());
         QVERIFY(ExplorerIcons::hasWindowsArt(u"recycle-bin-full"_s) && ExplorerIcons::hasWindowsArt(u"recycle-bin-empty"_s));
         // layer 1 really is the Hayden file of each state: the synthetic colour of recyclebinfull.ico vs recyclebinempty.ico

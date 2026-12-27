@@ -176,6 +176,7 @@ private Q_SLOTS:
     void theDownloadedMarkSitsInTheBottomLeftQuadrant() {
         QFETCH(QString, mode); QFETCH(bool, dark);
         static_cast<Application*>(qApp)->setWindowsIconTheme(true);
+        static_cast<Application*>(qApp)->setPreferDownloadedIcons(true);
         QVERIFY(ExplorerIcons::windowsSetActive());
         const QColor mark = SyntheticWindows::colorFor(WindowsIcons::manifest().fileFor(u"emblem-symbolic-link"_s));
         const Shot plain = shot(u"plain"_s, mode, dark, u"win-"_s + mode + u"-plain"_s + (dark ? u"-dark"_s : QString()));
@@ -206,12 +207,18 @@ private Q_SLOTS:
     }
 
     void theFluentMarkSitsInTheBottomLeftQuadrant_data() { modes(); }
-    void theFluentMarkSitsInTheBottomLeftQuadrant() {
+    void theFluentMarkSitsInTheBottomLeftQuadrant() { checkMarkByDifference(false); }
+    void ourDrawnMarkSitsInTheBottomLeftQuadrant_data() { modes(); }
+    void ourDrawnMarkSitsInTheBottomLeftQuadrant() { checkMarkByDifference(true); }
+
+private:
+    void checkMarkByDifference(bool windowsTheme) {
         QFETCH(QString, mode); QFETCH(bool, dark);
-        static_cast<Application*>(qApp)->setWindowsIconTheme(false);
-        QVERIFY(!ExplorerIcons::windowsSetActive());
-        const Shot plain = shot(u"plain"_s, mode, dark, u"fluent-"_s + mode + u"-plain"_s + (dark ? u"-dark"_s : QString()));
-        const Shot links = shot(u"links"_s, mode, dark, u"fluent-"_s + mode + u"-links"_s + (dark ? u"-dark"_s : QString()));
+        static_cast<Application*>(qApp)->setWindowsIconTheme(windowsTheme);
+        static_cast<Application*>(qApp)->setPreferDownloadedIcons(false);
+        QCOMPARE(ExplorerIcons::windowsSetActive(), windowsTheme);
+        const Shot plain = shot(u"plain"_s, mode, dark, (windowsTheme ? u"ours-"_s : u"fluent-"_s) + mode + u"-plain"_s + (dark ? u"-dark"_s : QString()));
+        const Shot links = shot(u"links"_s, mode, dark, (windowsTheme ? u"ours-"_s : u"fluent-"_s) + mode + u"-links"_s + (dark ? u"-dark"_s : QString()));
         QVERIFY(plain.cells.size() == 3 && links.cells.size() == 3);
         const QRect a = plain.cells.value(u"a.txt"_s), b = links.cells.value(u"a.txt"_s);
         QCOMPARE(a, b);

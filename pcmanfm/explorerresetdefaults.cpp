@@ -11,6 +11,7 @@
 #include "explorerfolderviews.h"
 #include "explorerhomepage.h"
 #include "explorerhomestore.h"
+#include "explorericons.h"
 #include "explorericontheme.h"
 #include "explorerlibraries.h"
 #include "explorermenustore.h"
@@ -252,6 +253,7 @@ void showEverywhere(Application* app, bool foldersForgotten) {
     for(const auto& top : std::as_const(tops)) if(auto* window = qobject_cast<MainWindow*>(top.data())) updateSwitches(window, settings);
     ExplorerTheme::apply(settings.themePreference());
     if(ExplorerIconTheme::windowsActive() != settings.windowsIconTheme()) app->setWindowsIconTheme(settings.windowsIconTheme());
+    if(ExplorerIcons::downloadedIconsPreferred() != settings.preferDownloadedIcons()) app->setPreferDownloadedIcons(settings.preferDownloadedIcons());
     auto* home = ExplorerHomeStore::instance();
     home->setShowRecent(true);
     home->setShowFrequent(true);

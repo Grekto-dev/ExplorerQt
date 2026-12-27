@@ -3908,6 +3908,14 @@ Do you want to permanently delete it?</translation>
         <source>Os ícones baixados não passaram na verificação e foram apagados (%1).</source>
         <translation>The downloaded icons failed verification and were deleted (%1).</translation>
     </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Prefer the downloaded icons</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>In the Windows theme, uses the downloaded icons instead of the ExplorerQt drawings. When unticked, the downloaded ones only appear where there is no drawing of our own.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerMenuConfig</name>

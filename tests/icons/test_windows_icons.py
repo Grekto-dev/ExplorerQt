@@ -207,11 +207,15 @@ class RedrawnLayer(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout[-500:])
         table = json.loads(subprocess.run([sys.executable, str(REPO / 'tools' / 'icons' / 'role_sources.py'), '--json'], capture_output=True, text=True, cwd=REPO).stdout)
         c = table['counts']
-        self.assertEqual(c['hayden'], len(ROLES['roles']))                  # every Hayden role is a role of the table
         self.assertEqual(sum(c.values()), len(table['roles']))
-        # a role named by the manifest never loses to the redraw; a role without a Hayden file never claims one
+        # our drawing goes first: a downloaded file answers only a role the project has not drawn; every role of the manifest is in the table as one of the two
+        drawn = {e['name'] for e in json.loads((REPO / 'icons' / 'clean' / 'mapping.json').read_text(encoding='utf-8'))['icons'] if e.get('file')}
+        downloadable = {x['name'] for x in ROLES['roles']}
         for row in table['roles']:
-            self.assertEqual(row['source'] == 'hayden', row['role'] in {x['name'] for x in ROLES['roles']}, row['role'])
+            self.assertEqual(row['source'] == 'redrawn', row['role'] in drawn, row['role'])
+            self.assertEqual(row['source'] == 'hayden', row['role'] in downloadable - drawn, row['role'])
+            self.assertEqual(bool(row['also_downloaded']), row['role'] in downloadable & drawn, row['role'])
+        self.assertEqual(c['hayden'] + sum(1 for row in table['roles'] if row['also_downloaded']), len(downloadable))
 
     def test_the_notices_call_it_own_work_and_keep_fluent_mit(self):
         notices = (REPO / 'packaging' / 'THIRD_PARTY_NOTICES.md').read_text(encoding='utf-8')
