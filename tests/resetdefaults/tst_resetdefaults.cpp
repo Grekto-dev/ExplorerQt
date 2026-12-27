@@ -10,6 +10,8 @@
 #include "explorerdialogskin.h"
 #include "explorerfolderviews.h"
 #include "explorerhomestore.h"
+#include "explorericons.h"
+#include "explorericontheme.h"
 #include "explorerlibraries.h"
 #include "explorermenustore.h"
 #include "explorermessagebox.h"
@@ -785,6 +787,52 @@ private Q_SLOTS:
         QTRY_COMPARE(int(page->sortKey()), int(Page::Sort::Name));
         QCOMPARE(page->sortOrder(), Qt::AscendingOrder);
         QVERIFY(page->grouped());
+    }
+
+    // Two options beyond Windows, one of the icons and one of the filtered columns: each is turned on and off alone, an older process that saves keeps
+    // both, and Reset everything turns both off.
+    void theTwoNewBoxesAreIndependentAndGoBack() {
+        loadProfile(fresh_);
+        openWindow();
+        openPreferences();
+        const auto on = [&](const char* key) { return keysOf(read(conf())).value(QString::fromLatin1(key)) == "true"; };
+        const auto state = [&] {
+            const bool icons = on("Appearance/PreferDownloadedIcons"), mark = on("FolderView/DarkFilterMark");
+            return (app()->settings().preferDownloadedIcons() == icons && app()->settings().darkFilterMark() == mark)
+                ? u"icons %1, mark %2"_s.arg(int(icons)).arg(int(mark)) : u"the file and the program differ"_s;
+        };
+        const auto mark = [&](bool checked) {
+            control<QCheckBox>("darkFilterMark")->setChecked(checked);
+            click(preferences_->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Apply));
+            QTest::qWait(60);
+        };
+        QCOMPARE(state(), u"icons 0, mark 0"_s);
+        QVERIFY(!control<QCheckBox>("darkFilterMark")->isChecked() && !control<QCheckBox>("iconThemePreferDownloaded")->isChecked());
+        Settings older;
+        older.load(kProfile);
+        app()->setPreferDownloadedIcons(true);   // what the box does (it is enabled only with downloaded files: tests/icons/tst_windowstheme.cpp)
+        Q_EMIT ExplorerIconTheme::instance()->changed();
+        QCOMPARE(state(), u"icons 1, mark 0"_s);
+        mark(true);
+        QCOMPARE(state(), u"icons 1, mark 1"_s);
+        QVERIFY(control<QCheckBox>("iconThemePreferDownloaded")->isChecked());
+        mark(false);
+        QCOMPARE(state(), u"icons 1, mark 0"_s);
+        mark(true);
+        app()->setPreferDownloadedIcons(false);
+        QCOMPARE(state(), u"icons 0, mark 1"_s);
+        app()->setPreferDownloadedIcons(true);
+        Q_EMIT ExplorerIconTheme::instance()->changed();
+        QVERIFY(older.save());
+        app()->settings().load(kProfile);
+        QCOMPARE(state(), u"icons 1, mark 1"_s);
+        QVERIFY(control<QCheckBox>("iconThemePreferDownloaded")->isChecked() && control<QCheckBox>("darkFilterMark")->isChecked());
+        ask();
+        confirm();
+        closeNotice();
+        QCOMPARE(state(), u"icons 0, mark 0"_s);
+        QVERIFY(!ExplorerIcons::downloadedIconsPreferred());
+        QVERIFY(!control<QCheckBox>("darkFilterMark")->isChecked() && !control<QCheckBox>("iconThemePreferDownloaded")->isChecked());
     }
 
     void theControlsShowTheDefaultsAndPendingChangesAreGone() {
