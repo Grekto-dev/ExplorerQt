@@ -32,10 +32,11 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
   the dark theme too, in every window, in This PC and in the Open / Save dialog.
 - In This PC, a click on a column title of the Details view sorts by it (Name, Type, Total Size, Free space).
 - **Preferences > Reset everything…** puts every option back to its default, in all open windows at once: Preferences, Folder Options and how the
-  libraries appear. It asks first, with the focus on Cancel. Two boxes, not ticked, also forget the view of each folder and delete the customizations
-  of the context menu. The language, your files, favorites, pinned folders, recent items and downloaded icons stay, and so do the default file manager
-  and the integration with other applications. The settings as they were are copied to a `backup-…` folder of the profile first (the last three are
-  kept). Details: [reset-defaults.md](fidelity/reset-defaults.md).
+  libraries appear. It asks first, with the focus on Cancel. Rounded window corners, full file names and the dimming of hidden items change completely
+  only after a restart. Two boxes, not ticked, also forget the view of each folder and delete the customizations of the context menu. The language, your
+  files, favorites, pinned folders, recent items and downloaded icons stay, and so do the default file manager and the integration with other
+  applications. The settings as they were are copied to a `backup-…` folder of the profile first (the last three are kept). Details:
+  [reset-defaults.md](fidelity/reset-defaults.md).
 - **Rotate right is a button of the command bar**, right after Rotate left, and a disk image (.iso) has a **Mount** button.
 - The 55 new messages are translated into the other languages by machine, unreviewed; the partial ones (Interlingue, Kabyle, Luganda) can still show English
   for some of them.
@@ -75,7 +76,7 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 
 - In Details, rest the pointer on a column title: it lights up and shows a small arrow. Open it and tick a group: only those items stay, and the selection is cleared. Press Esc to undo.
 - Turn the wheel over a folder with many files: the list moves by whole rows.
-- Select one picture: Rotate left and Rotate right are both on the command bar when the window is wide enough.
+- Select one JPEG or PNG picture: Rotate left and Rotate right are both on the command bar when the window is wide enough.
 - Open **Preferences > Reset everything…** and cancel: nothing changes.
 
 ## Known limitations
@@ -88,7 +89,7 @@ Please read these before filing a bug. The limitations of [0.6.0](RELEASE_NOTES_
 - **Touchpads and high resolution wheels were tested only with simulated events**, not with real hardware, and touchpads were not measured on Windows. Small icons scroll a column a notch, because they flow in columns here. [wheel-scroll.md](fidelity/wheel-scroll.md).
 - **The command bar has no Burn button** for disk images and cannot mount `.vhdx` files; Set as background takes one picture at a time.
 - **An Open / Save dialog already open in another program** does not follow a change of **Prefer the downloaded icons**; the next one does.
-- **Windows was measured at a scale of 100 % only**, on one reference machine.
+- **The column titles and the wheel were measured on Windows at a scale of 100 % only**, on one reference machine.
 
 Still true from 0.6.0, among others:
 

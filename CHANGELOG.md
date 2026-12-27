@@ -19,10 +19,11 @@ Minor release: the Details view filters by column, the mouse wheel scrolls as on
   the dark theme too, in every window, in This PC and in the Open / Save dialog.
 - In This PC, a click on a column title of the Details view sorts by it (Name, Type, Total Size, Free space).
 - **Preferences > Reset everything…** puts every option back to its default, in all open windows at once: Preferences, Folder Options and how the
-  libraries appear. It asks first, with the focus on Cancel. Two boxes, not ticked, also forget the view of each folder and delete the customizations
-  of the context menu. The language, your files, favorites, pinned folders, recent items and downloaded icons stay, and so do the default file manager
-  and the integration with other applications. The settings as they were are copied to a `backup-…` folder of the profile first (the last three are
-  kept). Details: [reset-defaults.md](docs/fidelity/reset-defaults.md).
+  libraries appear. It asks first, with the focus on Cancel. Rounded window corners, full file names and the dimming of hidden items change completely
+  only after a restart. Two boxes, not ticked, also forget the view of each folder and delete the customizations of the context menu. The language, your
+  files, favorites, pinned folders, recent items and downloaded icons stay, and so do the default file manager and the integration with other
+  applications. The settings as they were are copied to a `backup-…` folder of the profile first (the last three are kept). Details:
+  [reset-defaults.md](docs/fidelity/reset-defaults.md).
 - **Rotate right is a button of the command bar**, right after Rotate left, and a disk image (.iso) has a **Mount** button.
 - The 55 new messages are translated into the other languages by machine, unreviewed; the partial ones (Interlingue, Kabyle, Luganda) can still show English
   for some of them.
