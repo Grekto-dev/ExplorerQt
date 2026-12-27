@@ -1,7 +1,7 @@
 # Clean-room icons (phase 7): own artwork, today layer 2 of the Windows theme
 
 **Current state (wave 16).** The artwork (`icons/clean/svg/`, 306 files with size variants and `.dark`; 155 redrawn names, 129 aliases) is
-**the first layer of the Windows icon theme**: this redesign > Hayden (downloaded) > Fluent ("Prefer downloaded icons" swaps the first two). It is **always** compiled (Qt resource `redrawn_icons`, generated
+**the first layer of the Windows icon theme**: this redesign > Hayden (downloaded) > Fluent ("Prefer the downloaded icons" swaps the first two). It is **always** compiled (Qt resource `redrawn_icons`, generated
 at configuration time by `tools/icons/build_clean_theme.py`: themes `win11-redrawn` and `win11-redrawn-dark`, `Inherits=win11-fluent[-dark]`) and is only
 consulted when the Windows theme is active; the Fluent theme is pure Fluent. **There is no longer a «clean» selector**: no `EXPLORER_ICON_THEME`, no
 `Appearance/IconSet`, no «redesenhados» (redrawn) checkbox and no `EXPLORER_ICON_SET=clean`; the user's choice is only `IconTheme=fluent|windows`

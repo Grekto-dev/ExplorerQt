@@ -6,7 +6,7 @@
 
 > **Independent project.** ExplorerQt is not affiliated with, sponsored by or endorsed by Microsoft. "Windows" and "Explorer" are trademarks of Microsoft Corporation, used here only to say which look the program imitates. No asset taken from Windows is distributed with it (see [Windows icons](#windows-icons)); the bundled Fluent icons and Selawik font are Microsoft's open-source releases under the MIT and SIL OFL licenses.
 
-**Status:** version **0.6.0**, the eighteenth tagged release (0.5.0, 0.4.1, 0.4.0, 0.3.6, 0.3.5, 0.3.4, 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it). It works on X11 desktops, but it is a young project with rough edges: read [Known limitations](#known-limitations) before relying on it. Project page: <https://github.com/Grekto-dev/ExplorerQt>
+**Status:** version **0.7.0**, the nineteenth tagged release (0.6.0, 0.5.0, 0.4.1, 0.4.0, 0.3.6, 0.3.5, 0.3.4, 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.2.0 and 0.1.0 came before it). It works on X11 desktops, but it is a young project with rough edges: read [Known limitations](#known-limitations) before relying on it. Project page: <https://github.com/Grekto-dev/ExplorerQt>
 
 ![ExplorerQt, light theme](docs/images/explorerqt-light.png)
 
@@ -20,6 +20,9 @@
 - Light and dark themes that follow the desktop setting live, or can be pinned in Preferences.
 - Details, list, tiles and icon views with persistent column widths, inline rename, a details pane and a status bar.
 - Ctrl + mouse wheel changes the size of the icons, in the steps of Windows 11, and each folder remembers its own ([how it works](docs/fidelity/ctrl-wheel-zoom.md)).
+- Column titles that light up under the pointer and filter the Details view by groups, as on Windows 11 ([how it works](docs/fidelity/column-filter.md)).
+- The mouse wheel scrolls in the rows of Windows 11, or with your own numbers from Preferences ([how it works](docs/fidelity/wheel-scroll.md)).
+- **Reset everything…** in Preferences puts every option back to its default, after asking and after saving a copy of the settings ([details](docs/fidelity/reset-defaults.md)).
 - Home page (Quick access, Recent, Favorites, Shared) and a This PC page with drives.
 - Folders update by themselves when another program creates, renames or deletes files (inotify through GIO; no polling on local folders).
 - Files get the icon, and the Type column the name, of the application that opens them by default, as the Windows File Explorer does; thumbnails are kept.
@@ -38,7 +41,7 @@ Binary builds are published on the [Releases](https://github.com/Grekto-dev/Expl
 **`.deb` package** (Ubuntu 24.04 / Linux Mint 22, amd64):
 
 ```bash
-sudo apt install ./explorerqt_0.6.0_amd64.deb
+sudo apt install ./explorerqt_0.7.0_amd64.deb
 explorerqt
 ```
 
@@ -77,7 +80,7 @@ Contributing and the test suite: [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/VE
 The app has two icon themes, chosen in **Preferences > Display** (applied live in every window; stored as `[Appearance] IconTheme=fluent|windows` in `settings.conf`):
 
 - **Fluent** (default): the [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) by Microsoft, **MIT** licensed and built into the program (notices in `icons/fluent/LICENSE`, `icons/fluent/NOTICE` and [packaging/THIRD_PARTY_NOTICES.md](packaging/THIRD_PARTY_NOTICES.md)).
-- **Windows** (optional, three layers per role): **the project's own redrawn icons** (`icons/clean`, hand-drawn SVGs, built into the program and used only by this theme) where they exist; otherwise an icon from the downloaded Hayden package; otherwise Fluent. **Prefer downloaded icons** in Preferences puts the downloaded ones first. The system drive of this theme is a Tux drawing supplied by the project owner, not the Windows logo.
+- **Windows** (optional, three layers per role): **the project's own redrawn icons** (`icons/clean`, hand-drawn SVGs, built into the program and used only by this theme) where they exist; otherwise an icon from the downloaded Hayden package; otherwise Fluent. **Prefer the downloaded icons** in Preferences puts the downloaded ones first. The system drive of this theme is a Tux drawing supplied by the project owner, not the Windows logo.
 
 The Windows icons are property of Microsoft. They are **not part of this software, are not in this repository and are not redistributed in any package.** Only if you choose the Windows theme and accept the notice, the program downloads a small subset (40 `.ico` files) onto your own computer from a third-party repository that declares no license ([HaydenReeve/WindowsIcons](https://github.com/HaydenReeve/WindowsIcons), pinned commit `9442e3e`), over HTTPS, checking the sha256 of every file against a table built into the program. Using them is at your own risk and for personal use. If anything fails, or the validated cache is missing, the whole app stays on Fluent. **Remove downloaded icons** deletes everything. Details, the role-to-file mapping and the known gaps: [docs/fidelity/icon-themes.md](docs/fidelity/icon-themes.md).
 
@@ -87,7 +90,7 @@ English is the default language: the app opens in English whatever the system lo
 
 ## Known limitations
 
-The full list, with the reasons, is in the [0.6.0 release notes](docs/RELEASE_NOTES_0.6.0.md#known-limitations). The ones that matter most:
+The full list, with the reasons, is in the [0.7.0 release notes](docs/RELEASE_NOTES_0.7.0.md#known-limitations). The ones that matter most:
 
 - X11 only; Wayland is untested.
 - Dropping files onto other programs was tested with Google Chrome 159 (Flatpak) and a test target in a nested X server, not with a real mouse in a real desktop session nor with other programs; a drag let go over another program that does not accept it is cancelled after up to 0.5 s (2 s if the program does not answer).
@@ -97,6 +100,7 @@ The full list, with the reasons, is in the [0.6.0 release notes](docs/RELEASE_NO
 - The look was measured against one Windows 11 reference machine (100 % scale); other desktops' themes and fonts can differ.
 - The context menus have the rows of Windows 11 for each place and kind of item, but leave out or adapt the ones that have no working equivalent on Linux (Microsoft Defender, Copilot, Print...). A share of a remote server, the computers of the Network view and the submenus outside a common folder were not measured on Windows. The lists are in [context-menu-matrix.md](docs/fidelity/context-menu-matrix.md).
 - Ctrl + mouse wheel was not tried with a real touchpad or high resolution wheel, only with simulated events.
+- In the dark theme a filtered column has no mark, as on Windows, unless you turn it on in Preferences.
 - Mounting a disk image from its menu needs `gnome-disk-image-mounter`.
 - A pinned folder on a mount that does not answer keeps the Open / Save dialog from opening and the application from starting.
 - Opening a folder of 50,000 files in Details view costs about 2.9 s of CPU on one core (Release build, files on tmpfs; the measurements are in the [0.2.0 release notes](docs/RELEASE_NOTES_0.2.0.md)).
@@ -118,4 +122,4 @@ How much of the original code is left was **measured** with `git blame -w -M -C`
 
 ## More documentation
 
-[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.6.0](docs/RELEASE_NOTES_0.6.0.md) ([0.5.0](docs/RELEASE_NOTES_0.5.0.md), [0.4.1](docs/RELEASE_NOTES_0.4.1.md), [0.4.0](docs/RELEASE_NOTES_0.4.0.md), [0.3.6](docs/RELEASE_NOTES_0.3.6.md), [0.3.5](docs/RELEASE_NOTES_0.3.5.md), [0.3.4](docs/RELEASE_NOTES_0.3.4.md), [0.3.3](docs/RELEASE_NOTES_0.3.3.md), [0.3.2](docs/RELEASE_NOTES_0.3.2.md), [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.5](docs/RELEASE_NOTES_0.2.5.md), [0.2.4](docs/RELEASE_NOTES_0.2.4.md), [0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).
+[Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Verification](docs/VERIFICATION.md) · [Release notes 0.7.0](docs/RELEASE_NOTES_0.7.0.md) ([0.6.0](docs/RELEASE_NOTES_0.6.0.md), [0.5.0](docs/RELEASE_NOTES_0.5.0.md), [0.4.1](docs/RELEASE_NOTES_0.4.1.md), [0.4.0](docs/RELEASE_NOTES_0.4.0.md), [0.3.6](docs/RELEASE_NOTES_0.3.6.md), [0.3.5](docs/RELEASE_NOTES_0.3.5.md), [0.3.4](docs/RELEASE_NOTES_0.3.4.md), [0.3.3](docs/RELEASE_NOTES_0.3.3.md), [0.3.2](docs/RELEASE_NOTES_0.3.2.md), [0.3.1](docs/RELEASE_NOTES_0.3.1.md), [0.3.0](docs/RELEASE_NOTES_0.3.0.md), [0.2.5](docs/RELEASE_NOTES_0.2.5.md), [0.2.4](docs/RELEASE_NOTES_0.2.4.md), [0.2.3](docs/RELEASE_NOTES_0.2.3.md), [0.2.2](docs/RELEASE_NOTES_0.2.2.md), [0.2.1](docs/RELEASE_NOTES_0.2.1.md), [0.2.0](docs/RELEASE_NOTES_0.2.0.md), [0.1.0](docs/RELEASE_NOTES_0.1.0.md)) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md). The notes under `docs/fidelity/` and `docs/perf/` are the project's engineering log (measurements and design decisions).

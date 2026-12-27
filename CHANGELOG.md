@@ -6,6 +6,58 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-27
+
+Minor release: the Details view filters by column, the mouse wheel scrolls as on Windows 11, and one button puts every option back to default. The [release notes](docs/RELEASE_NOTES_0.7.0.md) say what to expect after updating and what is known not to work.
+
+### Added
+- **Filter by column in the Details view**, as on Windows 11: the arrow on a column title opens a list of groups with check boxes (name ranges, dates, types,
+  sizes), in folders, search results, the Recycle Bin, This PC and the Open / Save dialog. What the filter hides is never selected, so Delete, Cut and drag
+  cannot reach it. As on Windows, in the dark theme a filtered column carries no mark. In folder windows, Tab from the list reaches the column titles (arrows
+  walk them, Down opens the filter, Space sorts). Details: [column-filter.md](docs/fidelity/column-filter.md).
+- **Preferences > Display > "Mark the filtered column in the dark theme"**, off by default: beyond Windows, it puts the check mark of a filtered column in
+  the dark theme too, in every window, in This PC and in the Open / Save dialog.
+- In This PC, a click on a column title of the Details view sorts by it (Name, Type, Total Size, Free space).
+- **Preferences > Reset everything…** puts every option back to its default, in all open windows at once: Preferences, Folder Options and how the
+  libraries appear. It asks first, with the focus on Cancel. Two boxes, not ticked, also forget the view of each folder and delete the customizations
+  of the context menu. The language, your files, favorites, pinned folders, recent items and downloaded icons stay, and so do the default file manager
+  and the integration with other applications. The settings as they were are copied to a `backup-…` folder of the profile first (the last three are
+  kept). Details: [reset-defaults.md](docs/fidelity/reset-defaults.md).
+- **Rotate right is a button of the command bar**, right after Rotate left, and a disk image (.iso) has a **Mount** button.
+- The 55 new messages are translated into the other languages by machine, unreviewed; the partial ones (Interlingue, Kabyle, Luganda) can still show English
+  for some of them.
+
+### Changed
+- **The mouse wheel scrolls as on Windows 11** in the lists of files: three rows a notch (one column in List), at once, with a whole row at the edge. The
+  navigation pane, This PC and the Open / Save dialog follow the same rules; Home, the details pane and the suggestions of the address bar glide by 15 % of
+  their height. The smooth scrolling of 0.6.0 took 0.3 s a notch, longer on a busy machine. Details: [wheel-scroll.md](docs/fidelity/wheel-scroll.md).
+- PageDown, PageUp and the track of the scroll bar glide by a page in the lists of files, as on Windows.
+- Preferences > Display > "Mouse wheel scrolling" has your own numbers: lines per notch or one screen, smooth or not, and the speed. It replaces "Disable
+  smooth scrolling"; if you had that on, the list still scrolls without animation.
+- The buttons of the command bar follow the kind of file as measured on Windows (GIF and WebP only offer Set as background, SVG and ICO neither that nor
+  Rotate, one or several archives offer Extract all), and in a narrow window one button at a time goes to "···", only when it does not fit.
+- The icons of the commands of the selection (set as background, rotate, extract, mount, Recycle Bin, eject) were redrawn, the same drawing on the bar,
+  in "···" and in the context menus, in both icon themes.
+- **In the Windows icon theme the project's own drawings now come before the downloaded icons.** A new box in Preferences, "Prefer the downloaded icons"
+  (off; enabled once icons were downloaded), brings the old order back.
+- The Recycle Bin (empty and full), the user folder, the network drive, Network and the shortcut mark were redrawn from written descriptions.
+- The arrow of a symbolic link sits in the bottom left corner of the icon, as on Windows, in every view and in the Open / Save dialog. In the Windows icon
+  theme a broken link shows that arrow only.
+- New neutral drawings, made from scratch, for the audio, video, picture and PowerShell script icons of the project's own icon set; audio and video are no
+  longer the same drawing, and their 16 and 32 px variants are the ones painted at those sizes.
+
+### Fixed
+- **The title of a column lights up under the pointer, as on Windows 11**, in folders, search results, the Recycle Bin, This PC and the Open / Save dialog.
+  The colors (at rest, under the pointer and held down), the size of the highlight and the text were measured again. Details:
+  [hover-states.md](docs/fidelity/hover-states.md).
+- Right to left, repainting a column title no longer erases the line next to it.
+- Opening Preferences and pressing OK no longer empties a list of recent files or searches that is kept while its option is 0.
+- **Tests and origin statistics:** 445 CTest entries (364 in a Release configuration); ORIGIN_SURVIVING % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.7.0.md](docs/RELEASE_NOTES_0.7.0.md#known-limitations).
+
 ## [0.6.0] - 2026-12-26
 
 Minor release: Ctrl + mouse wheel changes the size of the icons, as on Windows 11. It also fixes a selection that could change by itself with single-click opening. The [release notes](docs/RELEASE_NOTES_0.6.0.md) say what to expect after updating and what is known not to work.
