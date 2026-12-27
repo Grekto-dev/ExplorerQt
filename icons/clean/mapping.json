@@ -707,7 +707,9 @@
    "file": "network.svg",
    "colored": true,
    "sizes": [
-    16
+    16,
+    32,
+    48
    ],
    "fluent_fallback": false
   },

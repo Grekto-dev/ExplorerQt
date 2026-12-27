@@ -3836,28 +3836,50 @@
   {
    "id": "network",
    "family": "F3",
-   "ref_sha256": "c2b278853f16d55f66d4737a3d930973370d5a6f5b4f7dcaefe8871d7e728d48",
-   "refs": [
-    "chrome/navpane-strip"
-   ],
+   "ref_sha256": "94dd7ee72b364e907ccade60d9e095de5a776253b2cd6672d5a1dcdae796d29c",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"geometry\": \"globe r12 at (12,12) over a 42-unit monitor at (6,10) in the 3x reference; scalable art extrapolated from the 16 logical px navigation-pane art at 300% (nominal 48 physical px); no reference art above 16 logical px (UNMEASURED); only the dark 300% navpane strip was usable\", \"measured_colours\": {\"globe_land\": \"#C6E5EB..#D6ECF1\", \"globe_ocean\": \"#4D9DC5 -> #2E667F\", \"screen\": \"as computer\"}}"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; the monitor is the one of our own computer drawing, the globe and its simplified continents were typed for this one"
   },
   {
    "id": "network@16",
    "family": "F3",
-   "ref_sha256": "b9cb526688811329f1d7d42408205f6e1be2c7f68e3b43e43eafc64f2e71a75a",
-   "refs": [
-    "full/thispc-dark-100-v7-p0.png",
-    "full/p2-S3-d1-thispc-exp.png",
-    "full/p2-S3-l1-base.png"
-   ],
+   "ref_sha256": "53a6d98488150e6b8d0e721012f9ee552d85cca95d104c85a5965ed8ac58f14e",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"geometry\": \"globe r4.2 at (4.2,4.2), screen 14x10, neck, base\", \"reference\": \"navigation-pane icon on the first full capture (driver crop [40,692,60,712]); the other two are pass-2 dark/light comparisons\", \"measured_colours\": {\"screen\": \"#28B3D6 -> #085386\"}}"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; the monitor is the one of our own computer drawing, the globe and its simplified continents were typed for this one; hand-made 16 px variant"
+  },
+  {
+   "id": "network@32",
+   "family": "F3",
+   "ref_sha256": "05df5835069c465ac7b54871b756f430c349dda15fb76c8c9f775421690e0ff3",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; the monitor is the one of our own computer drawing, the globe and its simplified continents were typed for this one; hand-made 32 px variant"
+  },
+  {
+   "id": "network@48",
+   "family": "F3",
+   "ref_sha256": "41bc4376b1c448dfbdbfbc6a3da1942c778c8578b31217ca0f8d413303fba069",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; the monitor is the one of our own computer drawing, the globe and its simplified continents were typed for this one; hand-made 48 px variant"
   },
   {
    "id": "new",

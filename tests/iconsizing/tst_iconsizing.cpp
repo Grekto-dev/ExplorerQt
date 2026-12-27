@@ -396,7 +396,7 @@ private Q_SLOTS:
         ShapedSet fixture;
         QVERIFY(fixture.ok());
         const QStringList roles{QStringLiteral("recycle-bin-empty"), QStringLiteral("recycle-bin-full"), QStringLiteral("trash"),
-                                QStringLiteral("drive-network"), QStringLiteral("user-home")};
+                                QStringLiteral("drive-network"), QStringLiteral("user-home"), QStringLiteral("network")};
         QApplication::setPalette(palette(dark));
         ExplorerIcons::setWindowsSetPreferred(true);
         ExplorerIcons::installTheme();
@@ -406,6 +406,7 @@ private Q_SLOTS:
             QVERIFY2(ExplorerIcons::hasRedrawnArt(role) && !ExplorerIcons::hasWindowsArt(role), qPrintable(role));
             QList<int> boxes{16, 32};
             if(role == QLatin1String("user-home")) boxes << 24 << 48;   // below 96 px the folder has no figure
+            if(role == QLatin1String("network")) boxes << 48;
             for(const int box : std::as_const(boxes)) {
                 const QString variant = QStringLiteral(":/icons/%1/%2x%2/places/%3.svg").arg(theme).arg(box).arg(role);
                 QVERIFY2(QFile::exists(variant), qPrintable(variant));
