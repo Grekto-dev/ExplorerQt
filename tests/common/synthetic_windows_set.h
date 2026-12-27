@@ -41,10 +41,13 @@ inline QByteArray makeIco(const QColor& color, const QList<int>& sizes) {
     return out;
 }
 
-// A vivid colour that is a function of the file path (so two different roles differ, and `folder` is never a Fluent colour by accident).
+// A vivid colour per file of the manifest, its own hue: two files never look alike (and `folder` is never a Fluent colour by accident). Not a hash of
+// the path: qHash differs from one process to another, and now and then gave two roles the same colour.
 inline QColor colorFor(const QString& path) {
-    const quint32 h = qHash(path, 0x9e37u);
-    return QColor::fromHsv(int(h % 360), 230, 215);
+    const auto& files = PCManFM::WindowsIcons::manifest().files;
+    int at = 0;
+    while(at < files.size() && files.at(at).path != path) ++at;
+    return QColor::fromHsv(at * 360 / (files.size() + 1), 230, 215);
 }
 
 class Set {
