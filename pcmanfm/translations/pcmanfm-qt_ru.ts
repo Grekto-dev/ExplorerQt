@@ -1939,6 +1939,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Возвращает значения по умолчанию: строку состояния, контекстные меню и то, что открывают новые вкладки. Вступает в силу после нажатия кнопки «OK» или «Применить».</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Прокрутка колесом мыши</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Как в Windows (по умолчанию)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Настраиваемая</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>За один щелчок колеса:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Строки</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Один экран</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Строк за щелчок колеса</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Плавная прокрутка</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Скорость:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Медленно</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Обычная</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Быстро</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Сбросить всё…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Возвращает все параметры на всех страницах к значениям по умолчанию. Сначала запрашивается подтверждение.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Отмечать столбец с фильтром в тёмной теме</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>По умолчанию в тёмной теме столбец с фильтром не отмечается. Установите флажок, чтобы показывать значок (✓) и в ней.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2468,11 +2532,6 @@ A value of -1 means that there is no limit for the file size (the default).</sou
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Не показывать всплывающие подсказки для файлов</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Отключить плавную прокрутку</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5273,6 +5332,14 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Предпочитать загруженные значки</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>В теме «Windows» используются загруженные значки вместо рисунков ExplorerQt. Если флажок снят, загруженные показываются только там, где нет собственного рисунка.</translation>
     </message>
 </context>
 <context>
@@ -9966,6 +10033,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Не удалось сохранить изменение в разделе «Быстрый доступ». Проверьте разрешения для файла %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Также забыть вид каждой папки</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Также удалить настройки контекстного меню</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Не удалось сохранить копию настроек в папке %1. Ничего не сброшено.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Не удалось сохранить настройки в папке %1. Ничего не сброшено.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Сброс всех параметров</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Сбросить все параметры до значений по умолчанию?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Будет восстановлено по умолчанию: всё в «Настройках» и «Параметрах Проводника», например тема, значки, области и вид библиотек.
+
+Не изменится: язык, ваши файлы, избранное и закреплённые папки, недавние элементы, уже загруженные значки, файловый менеджер по умолчанию и интеграция с другими приложениями.
+
+Сначала сохраняется копия текущих настроек.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Сбросить</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Все параметры сброшены до значений по умолчанию.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Копия прежних настроек находится здесь:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Углы окон, полные имена файлов и затемнение скрытых элементов полностью изменятся только после перезапуска программы.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Другое</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Пустые (0 КБ)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Крошечные (0 – 16 КБ)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Маленькие (16 КБ – 1 МБ)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Средние (1 – 128 МБ)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Большие (128 МБ – 1 ГБ)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Огромные (1 – 4 ГБ)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Гигантские (более 4 ГБ)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Не указано</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Когда-то в будущем</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>На следующей неделе</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Завтра</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Сегодня</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Вчера</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Ранее на этой неделе</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>На прошлой неделе</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Ранее в этом месяце</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>В прошлом месяце</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Ранее в этом году</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Давно</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Фильтр по столбцу</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 ГБ</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 ГБ - 80 ГБ</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Более 80 ГБ</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% свободно</translation>
     </message>
 </context>
 </TS>

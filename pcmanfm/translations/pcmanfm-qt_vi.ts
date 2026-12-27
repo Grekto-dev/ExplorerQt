@@ -1937,6 +1937,70 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Quay lại mặc định: thanh trạng thái, menu ngữ cảnh và nội dung mà thẻ mới mở ra. Có hiệu lực khi bấm OK hoặc Áp dụng.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Cuộn bằng con lăn chuột</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Giống Windows (mặc định)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Mỗi nấc con lăn cuộn:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Dòng</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Một màn hình</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Số dòng mỗi nấc</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Cuộn mượt</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Tốc độ:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Chậm</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Bình thường</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Nhanh</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Đặt lại tất cả…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Đưa mọi tùy chọn của mọi trang về mặc định. Hỏi xác nhận trước.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Đánh dấu cột đang lọc trong giao diện tối</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Mặc định, cột đang lọc không có dấu trong giao diện tối. Chọn để hiện cả dấu kiểm (✓) ở đó.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2501,11 +2565,6 @@ và có thể là bất kỳ nhóm của các tùy chọn được tùy chỉnh.
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Không hiển thị chú giải cho tập tin</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Tắt chế độ cuộn trơn tru</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5263,6 +5322,14 @@ Bạn có muốn xóa vĩnh viễn nó không?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Ưu tiên biểu tượng đã tải xuống</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Trong chủ đề Windows, dùng biểu tượng đã tải xuống thay cho hình vẽ của ExplorerQt. Khi bỏ chọn, biểu tượng tải xuống chỉ hiện ở nơi không có hình vẽ riêng.</translation>
     </message>
 </context>
 <context>
@@ -9956,6 +10023,170 @@ Bạn có muốn thay thế nó không?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Không thể lưu thay đổi trong Truy nhập nhanh. Hãy kiểm tra quyền của tệp %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Quên luôn chế độ xem của từng thư mục</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Xóa luôn các tùy chỉnh của menu ngữ cảnh</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Không thể lưu bản sao cài đặt vào thư mục %1. Chưa đặt lại gì.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Không thể lưu cài đặt vào thư mục %1. Chưa đặt lại gì.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Đặt lại tất cả</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Đặt lại mọi tùy chọn về mặc định?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Trở về mặc định: mọi thứ trong Tham chiếu và Tùy chọn Thư mục, như chủ đề, biểu tượng, các ngăn và giao diện thư viện.
+
+Không thay đổi: ngôn ngữ, tệp của bạn, mục yêu thích và thư mục đã ghim, mục gần đây, biểu tượng đã tải xuống, trình quản lý tệp mặc định và việc tích hợp với ứng dụng khác.
+
+Một bản sao cài đặt hiện tại được lưu trước.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Đặt lại</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Mọi tùy chọn đã trở về mặc định.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Bản sao cài đặt trước đó nằm ở:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Góc cửa sổ, tên tệp đầy đủ và độ mờ của mục ẩn chỉ thay đổi hoàn toàn sau khi khởi động lại chương trình.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Khác</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Trống (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Rất nhỏ (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Nhỏ (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Trung bình (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Lớn (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Rất lớn (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Khổng lồ (trên 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Không xác định</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Lúc nào đó trong tương lai</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Tuần tới</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Ngày mai</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Hôm nay</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Hôm qua</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Đầu tuần này</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Tuần trước</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Đầu tháng này</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Tháng trước</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Đầu năm nay</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Đã lâu</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Lọc cột</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Trên 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% trống</translation>
     </message>
 </context>
 </TS>

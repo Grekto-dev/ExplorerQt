@@ -1910,6 +1910,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Mae'n mynd yn ôl i'r rhagosodiad: y bar statws, y dewislenni cyd-destun a'r hyn y mae tabiau newydd yn ei agor. Daw i rym gyda OK neu Gweithredu.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Sgrolio ag olwyn y llygoden</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Fel yn Windows (rhagosodedig)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Addasedig</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Mae pob cam o'r olwyn yn sgrolio:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Llinellau</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Un sgrin</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Llinellau fesul cam</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Sgrolio llyfn</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Cyflymder:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Araf</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Arferol</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Cyflym</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Ailosod popeth…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Yn adfer pob dewis ar bob tudalen i'r rhagosodiad. Yn gofyn am gadarnhad yn gyntaf.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Marcio'r golofn a hidlwyd yn y thema dywyll</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Yn ddiofyn, nid oes marc ar golofn a hidlwyd yn y thema dywyll. Ticiwch i ddangos y tic (✓) yno hefyd.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2479,11 +2543,6 @@ and can be any group of custom options.</source>
     <message>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5241,6 +5300,14 @@ Ydych chi eisiau ei dileu'n barhaol?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Ffafrio'r eiconau a lwythwyd i lawr</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Yn thema Windows, defnyddir yr eiconau a lwythwyd i lawr yn lle lluniau ExplorerQt. Heb dic, dim ond lle nad oes llun ein hunain y mae'r rhai a lwythwyd i lawr yn ymddangos.</translation>
     </message>
 </context>
 <context>
@@ -9934,6 +10001,170 @@ Mae “Dangos yn y ffolder” mewn cymwysiadau eraill yn agor ExplorerQt gyda'r 
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Doedd dim modd cadw'r newid i Fynediad cyflym. Gwiriwch ganiatâd y ffeil %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Anghofio golwg pob ffolder hefyd</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Dileu addasiadau'r ddewislen cyd-destun hefyd</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ni ellid cadw'r copi o'r gosodiadau yn y ffolder %1. Ni ailosodwyd dim.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ni ellid cadw'r gosodiadau yn y ffolder %1. Ni ailosodwyd dim.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Ailosod popeth</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Ailosod pob dewis i'w ragosodiad?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Yn mynd yn ôl i'r rhagosodiad: popeth yn Dewisiadau ac yn Dewisiadau Ffolder, fel y thema, yr eiconau, y cwareli a golwg y llyfrgelloedd.
+
+Nid yw'n newid: yr iaith, eich ffeiliau, ffefrynnau a ffolderi wedi'u pinio, eitemau diweddar, eiconau a lwythwyd i lawr eisoes, y rheolwr ffeiliau rhagosodedig a'r integreiddio â rhaglenni eraill.
+
+Cedwir copi o'r gosodiadau presennol yn gyntaf.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Ailosod</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Diddymu</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Mae pob dewis yn ôl i'w ragosodiad.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Mae'r copi o'r gosodiadau blaenorol yn:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Dim ond ar ôl ailgychwyn y rhaglen y bydd corneli'r ffenestri, enwau llawn y ffeiliau a phylu eitemau cudd yn newid yn llwyr.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Arall</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Gwag (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Pitw (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Bach (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Canolig (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Mawr (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Enfawr (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Aruthrol (dros 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Amhenodol</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Rywbryd yn y dyfodol</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Wythnos nesaf</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Yfory</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Heddiw</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Ddoe</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Yn gynharach yr wythnos hon</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Wythnos diwethaf</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Yn gynharach y mis hwn</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Mis diwethaf</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Yn gynharach eleni</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Amser maith yn ôl</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Hidlo colofn</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Dros 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% yn rhydd</translation>
     </message>
 </context>
 </TS>

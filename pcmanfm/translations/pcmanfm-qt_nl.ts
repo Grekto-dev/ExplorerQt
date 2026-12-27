@@ -1936,6 +1936,70 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Herstelt de standaardinstelling van de statusbalk, de contextmenu's en wat nieuwe tabbladen openen. Wordt van kracht met OK of Toepassen.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Schuiven met het muiswiel</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Zoals in Windows (standaard)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Aangepast</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Elke wielklik schuift:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Regels</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Eén scherm</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Regels per wielklik</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Vloeiend schuiven</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Snelheid:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Langzaam</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normaal</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Snel</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Alles opnieuw instellen…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Zet alle opties van alle pagina's terug naar standaard. Vraagt eerst om bevestiging.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Gefilterde kolom markeren in het donkere thema</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Standaard heeft een gefilterde kolom geen markering in het donkere thema. Schakel in om ook daar het vinkje (✓) te tonen.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2504,11 +2568,6 @@ Iedere reeks acties is toegestaan.</translation>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Geen hulpballonnen van bestanden tonen</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Vloeiend schuiven uitschakelen</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5266,6 +5325,14 @@ Wilt u het bestand definitief verwijderen?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Voorkeur geven aan gedownloade pictogrammen</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Gebruikt in het thema Windows de gedownloade pictogrammen in plaats van de tekeningen van ExplorerQt. Uitgeschakeld verschijnen de gedownloade alleen waar geen eigen tekening is.</translation>
     </message>
 </context>
 <context>
@@ -9959,6 +10026,170 @@ Wilt u het vervangen?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>De wijziging in Snelle toegang kan niet worden opgeslagen. Controleer de machtigingen van het bestand %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Ook de weergave van elke map vergeten</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Ook de aanpassingen van het contextmenu verwijderen</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>De kopie van de instellingen kan niet in de map %1 worden opgeslagen. Er is niets opnieuw ingesteld.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>De instellingen kunnen niet in de map %1 worden opgeslagen. Er is niets opnieuw ingesteld.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Alles opnieuw instellen</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Alle opties terugzetten naar de standaardwaarden?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Gaat terug naar standaard: alles in Instellingen en in Mapopties, zoals het thema, de pictogrammen, de deelvensters en de weergave van de bibliotheken.
+
+Verandert niet: de taal, uw bestanden, favorieten en vastgemaakte mappen, recente items, al gedownloade pictogrammen, het standaardbestandsbeheer en de integratie met andere toepassingen.
+
+Eerst wordt een kopie van de huidige instellingen opgeslagen.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Opnieuw instellen</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Alle opties staan weer op de standaardwaarden.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>De kopie van de vorige instellingen staat in:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>De vensterhoeken, de volledige bestandsnamen en het dimmen van verborgen items veranderen pas volledig nadat het programma opnieuw is gestart.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Overig</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Leeg (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Heel klein (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Klein (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Normaal (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Groot (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Zeer groot (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Gigantisch (meer dan 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Niet opgegeven</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Ergens in de toekomst</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Volgende week</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Morgen</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Vandaag</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Gisteren</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Eerder deze week</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Vorige week</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Eerder deze maand</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Vorige maand</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Eerder dit jaar</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Lang geleden</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Kolom filteren</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Meer dan 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% vrij</translation>
     </message>
 </context>
 </TS>

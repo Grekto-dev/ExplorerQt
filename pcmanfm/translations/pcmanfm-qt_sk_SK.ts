@@ -1938,6 +1938,70 @@ Ak ich odstránite, nebudú sa dať použiť pri znovuvytvorení priečinkov.</t
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Obnoví predvolené nastavenie: stavový riadok, kontextové ponuky a to, čo otvárajú nové karty. Prejaví sa po potvrdení tlačidlom OK alebo Použiť.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Posúvanie kolieskom myši</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Ako vo Windows (predvolené)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Vlastné</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Jeden krok kolieska posunie:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Riadky</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Jednu obrazovku</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Riadkov na krok</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Plynulé posúvanie</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Rýchlosť:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Pomalá</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normálna</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Rýchla</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Obnoviť všetko…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Vráti všetky možnosti na všetkých stranách na predvolené. Najprv požiada o potvrdenie.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Označiť filtrovaný stĺpec v tmavej téme</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Predvolene nemá filtrovaný stĺpec v tmavej téme žiadnu značku. Začiarknutím zobrazíte znak začiarknutia (✓) aj v nej.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2509,11 +2573,6 @@ a môže to byť akákoľvek skupina vlastných prepínačov.</translation>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Nezobrazovať podrobnosti pri presunutí myši na súbor</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Zakázať plynulé posúvanie</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5271,6 +5330,14 @@ Chcete ho natrvalo odstrániť?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Uprednostňovať stiahnuté ikony</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>V téme Windows použije stiahnuté ikony namiesto kresieb ExplorerQt. Ak nie je začiarknuté, stiahnuté sa zobrazia len tam, kde chýba vlastná kresba.</translation>
     </message>
 </context>
 <context>
@@ -9964,6 +10031,170 @@ Chcete ho nahradiť?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Zmenu v časti Rýchly prístup sa nepodarilo uložiť. Skontrolujte povolenie súboru %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Zabudnúť aj zobrazenie každého priečinka</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Odstrániť aj úpravy kontextovej ponuky</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Kópiu nastavení sa nepodarilo uložiť do priečinka %1. Nič sa neobnovilo.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Nastavenia sa nepodarilo uložiť do priečinka %1. Nič sa neobnovilo.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Obnoviť všetko</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Obnoviť všetky možnosti na predvolené?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Na predvolené sa vráti: všetko v Nastaveniach a v Možnostiach Prieskumníka, napríklad téma, ikony, tably a vzhľad knižníc.
+
+Nezmení sa: jazyk, vaše súbory, obľúbené a pripnuté priečinky, nedávne položky, už stiahnuté ikony, predvolený správca súborov a integrácia s inými aplikáciami.
+
+Najprv sa uloží kópia aktuálnych nastavení.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Obnoviť</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Zrušiť</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Všetky možnosti majú opäť predvolené hodnoty.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Kópia predchádzajúcich nastavení je v:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Rohy okien, celé názvy súborov a stlmenie skrytých položiek sa úplne zmenia až po reštartovaní programu.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Iné</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Prázdne (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Nepatrné (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Malé (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Stredné (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Veľké (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Obrovské (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Gigantické (nad 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Neurčené</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Niekedy v budúcnosti</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Budúci týždeň</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Zajtra</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Dnes</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Včera</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Skôr tento týždeň</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Minulý týždeň</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Skôr tento mesiac</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Minulý mesiac</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Skôr tento rok</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Veľmi dávno</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Filtrovať stĺpec</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Viac ako 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>Voľné %1% - %2%</translation>
     </message>
 </context>
 </TS>

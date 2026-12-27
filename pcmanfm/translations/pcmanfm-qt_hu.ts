@@ -1929,6 +1929,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Visszaállítja az alapértelmezést: az állapotsort, a helyi menüket és azt, hogy mit nyitnak meg az új lapok. Az OK vagy az Alkalmaz gombbal lép érvénybe.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Görgetés az egérgörgővel</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Mint a Windowsban (alapértelmezett)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Egyéni</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Egy görgőfokozat ennyit görget:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Sorok</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Egy képernyő</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Sor fokozatonként</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Finom görgetés</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Sebesség:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Lassú</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normál</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Gyors</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Minden visszaállítása…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Minden oldal összes beállítását alaphelyzetbe állítja. Előtte megerősítést kér.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>A szűrt oszlop jelölése sötét témában</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Alapértelmezés szerint a szűrt oszlopnak sötét témában nincs jelölése. Jelölje be, hogy ott is megjelenjen a pipa (✓).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2484,11 +2548,6 @@ and can be any group of custom options.</source>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Ne mutassa a fájlok elemleírását</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5245,6 +5304,14 @@ Szeretné véglegesen törölni?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>A letöltött ikonok előnyben részesítése</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>A Windows témában a letöltött ikonokat használja az ExplorerQt rajzai helyett. Ha nincs bejelölve, a letöltöttek csak ott jelennek meg, ahol nincs saját rajz.</translation>
     </message>
 </context>
 <context>
@@ -9938,6 +10005,170 @@ A „Megjelenítés a mappában” más alkalmazásokban kijelölt fájllal nyit
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>A Gyorselérés módosítását nem sikerült menteni. Ellenőrizze a(z) %1 fájl engedélyét.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>A mappák nézetének elfelejtése is</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>A helyi menü testreszabásainak törlése is</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>A beállítások másolatát nem sikerült a(z) %1 mappába menteni. Semmi sem lett visszaállítva.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>A beállításokat nem sikerült a(z) %1 mappába menteni. Semmi sem lett visszaállítva.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Minden visszaállítása</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Visszaállítja az összes beállítás alapértékét?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Alapértékre áll vissza: minden, ami a Beállításokban és a Mappabeállításokban van, például a téma, az ikonok, a panelek és a könyvtárak megjelenése.
+
+Nem változik: a nyelv, a fájlok, a kedvencek és a rögzített mappák, a legutóbbi elemek, a már letöltött ikonok, az alapértelmezett fájlkezelő és az együttműködés más alkalmazásokkal.
+
+Előbb másolat készül a jelenlegi beállításokról.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Visszaállítás</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Minden beállítás visszaállt az alapértékre.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>A korábbi beállítások másolata itt található:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Az ablaksarkok, a teljes fájlnevek és a rejtett elemek halványítása csak a program újraindítása után változik meg teljesen.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Egyéb</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Üres (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Apró (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Kicsi (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Közepes (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Nagy (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Óriási (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Gigantikus (4 GB felett)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Meghatározatlan</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Valamikor a jövőben</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>A következő héten</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Holnap</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Ma</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Tegnap</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>A hét korábbi részében</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Múlt héten</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>A hónap korábbi részében</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Múlt hónapban</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Az év korábbi részében</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Régen</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Oszlop szűrése</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>80 GB felett</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% szabad</translation>
     </message>
 </context>
 </TS>

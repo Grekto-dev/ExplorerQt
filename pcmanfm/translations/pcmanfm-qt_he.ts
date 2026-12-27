@@ -1937,6 +1937,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>חוזר לברירת המחדל: שורת המצב, תפריטי ההקשר ומה שנפתח בלשוניות חדשות. ייכנס לתוקף בלחיצה על אישור או על החל.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>גלילה באמצעות גלגלת העכבר</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>כמו ב-Windows (ברירת מחדל)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>מותאם אישית</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>כל צעד בגלגלת גולל:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>שורות</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>מסך אחד</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>שורות לכל צעד</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>גלילה חלקה</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>מהירות:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>איטית</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>רגילה</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>מהירה</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>אפס הכל…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>מחזיר את כל האפשרויות בכל הדפים לברירת המחדל. מבקש אישור תחילה.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>סמן את העמודה המסוננת בערכת הנושא הכהה</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>כברירת מחדל, עמודה מסוננת אינה מסומנת בערכת הנושא הכהה. סמן כדי להציג את סימן הביקורת (✓) גם בה.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2507,11 +2571,6 @@ and can be any group of custom options.</source>
         <translatorcomment>התרגום למחרוזת הזה לא טוב ב־100%, לדעתי הוא דורש שיפור.
 The translation of this string isn&apos;t 100% well.</translatorcomment>
         <translation>לא להציג תיבות צצות בקבצים</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>השבתת גלילה חלקה</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5269,6 +5328,14 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>העדף את הסמלים שהורדו</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>בערכת הנושא Windows נעשה שימוש בסמלים שהורדו במקום בציורים של ExplorerQt. כשהתיבה לא מסומנת, הסמלים שהורדו מופיעים רק היכן שאין ציור משלנו.</translation>
     </message>
 </context>
 <context>
@@ -9962,6 +10029,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>לא ניתן היה לשמור את השינוי באזור גישה מהירה. בדוק את ההרשאה של הקובץ %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>שכח גם את התצוגה של כל תיקיה</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>מחק גם את ההתאמות האישיות של תפריט ההקשר</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>לא ניתן היה לשמור את עותק ההגדרות בתיקיה %1. דבר לא אופס.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>לא ניתן היה לשמור את ההגדרות בתיקיה %1. דבר לא אופס.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>איפוס הכל</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>להחזיר את כל האפשרויות לברירת המחדל?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>חוזר לברירת המחדל: כל מה שבהעדפות ובאפשרויות סייר הקבצים, כגון ערכת הנושא, הסמלים, החלוניות ומראה הספריות.
+
+לא משתנה: השפה, הקבצים שלך, המועדפים והתיקיות המוצמדות, הפריטים האחרונים, הסמלים שכבר הורדו, מנהל הקבצים המוגדר כברירת מחדל והשילוב עם יישומים אחרים.
+
+תחילה נשמר עותק של ההגדרות הנוכחיות.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>אפס</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>ביטול</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>כל האפשרויות חזרו לברירת המחדל.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>העותק של ההגדרות הקודמות נמצא ב:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>פינות החלונות, שמות הקבצים המלאים ועמעום הפריטים המוסתרים משתנים לגמרי רק לאחר הפעלה מחדש של התוכנית.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>אחר</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>ריק (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>זעיר (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>קטן (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>בינוני (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>גדול (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>עצום (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>ענק (מעל 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>לא צוין</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>מתישהו בעתיד</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>בשבוע הבא</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>מחר</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>היום</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>אתמול</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>מוקדם יותר השבוע</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>בשבוע שעבר</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>מוקדם יותר החודש</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>בחודש שעבר</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>מוקדם יותר השנה</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>לפני זמן רב</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>סנן עמודה</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>מעל 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% פנוי</translation>
     </message>
 </context>
 </TS>

@@ -1937,6 +1937,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Күй жолағын, контексттік мәзірлерді және жаңа қойындылар ашатын орынды әдепкі күйге қайтарады. OK немесе Қолдану түймесін басқанда күшіне енеді.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Тінтуір дөңгелегімен айналдыру</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Windows-тағыдай (әдепкі)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Реттелетін</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Дөңгелектің бір қадамы айналдырады:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Жолдар</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Бір экран</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Бір қадамдағы жолдар</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Тегіс айналдыру</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Жылдамдық:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Баяу</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Қалыпты</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Жылдам</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Барлығын ысыру…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Барлық беттегі барлық параметрді әдепкіге қайтарады. Алдымен растауды сұрайды.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Қараңғы тақырыпта сүзілген бағанды белгілеу</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Әдепкіде қараңғы тақырыпта сүзілген баған белгіленбейді. Онда да құсбелгіні (✓) көрсету үшін белгілеңіз.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2505,11 +2569,6 @@ and can be any group of custom options.</source>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Файлдардың қалқымалы нұсқауларын көрсетпеу</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Тегіс айналдыруды сөндіру</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5267,6 +5326,14 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Жүктелген таңбашаларды таңдау</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Windows тақырыбында ExplorerQt суреттерінің орнына жүктелген таңбашалар қолданылады. Белгі алынса, жүктелгендері тек өз суреті жоқ жерде көрінеді.</translation>
     </message>
 </context>
 <context>
@@ -9960,6 +10027,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>«Жылдам қатынас» өзгерісін сақтау мүмкін болмады. %1 файлының рұқсатын тексеріңіз.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Әр қалтаның көрінісін де ұмыту</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Контекстік мәзірдің теңшеулерін де жою</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Параметрлердің көшірмесін %1 қалтасына сақтау мүмкін болмады. Ештеңе ысырылмады.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Параметрлерді %1 қалтасына сақтау мүмкін болмады. Ештеңе ысырылмады.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Барлығын ысыру</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Барлық параметрді әдепкіге қайтару керек пе?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Әдепкіге қайтады: Баптаулар мен Қалта параметрлеріндегінің бәрі, мысалы тақырып, таңбашалар, тақталар және кітапханалардың көрінісі.
+
+Өзгермейді: тіл, файлдарыңыз, таңдаулылар мен бекітілген қалталар, соңғы элементтер, жүктеліп қойған таңбашалар, әдепкі файл басқарушысы және басқа қолданбалармен біріктіру.
+
+Алдымен ағымдағы параметрлердің көшірмесі сақталады.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Ысыру</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Бас тарту</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Барлық параметр әдепкіге қайтарылды.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Бұрынғы параметрлердің көшірмесі мұнда:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Терезе бұрыштары, файлдардың толық атаулары және жасырын элементтердің көмескіленуі бағдарлама қайта іске қосылғанда ғана толық өзгереді.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Басқа</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Бос (0 КБ)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Өте кішкентай (0 – 16 КБ)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Кішкентай (16 КБ – 1 МБ)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Орташа (1 – 128 МБ)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Үлкен (128 МБ – 1 ГБ)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Орасан (1 – 4 ГБ)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Алып (4 ГБ-тан астам)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Көрсетілмеген</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Болашақта бір кезде</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Келесі аптада</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Ертең</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Бүгін</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Кеше</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Осы аптаның басында</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Өткен аптада</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Осы айдың басында</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Өткен айда</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Осы жылдың басында</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Баяғыда</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Бағанды сүзу</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 ГБ</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 ГБ - 80 ГБ</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>80 ГБ-тан астам</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% бос</translation>
     </message>
 </context>
 </TS>

@@ -1937,6 +1937,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>აღადგენს ნაგულისხმევს: სტატუსის ზოლს, კონტექსტურ მენიუებსა და იმას, თუ რას ხსნის ახალი ჩანართები. ძალაში შედის ღილაკით OK ან „გამოყენება“.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>გადახვევა თაგუნას ბორბლით</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>როგორც Windows-ში (ნაგულისხმევი)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>მორგებული</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>ბორბლის ყოველი ბიჯი გადაახვევს:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>ხაზები</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>ერთი ეკრანი</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>ხაზები ბიჯზე</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>გლუვი გადახვევა</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>სიჩქარე:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>ნელი</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>ჩვეულებრივი</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>სწრაფი</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>ყველაფრის ჩამოყრა…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>ყველა გვერდის ყველა პარამეტრს ნაგულისხმევზე აბრუნებს. ჯერ დასტურს ითხოვს.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>გაფილტრული სვეტის მონიშვნა მუქ თემაში</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>ნაგულისხმევად მუქ თემაში გაფილტრულ სვეტს ნიშანი არ აქვს. მონიშნეთ, რომ ალამი (✓) მასშიც გამოჩნდეს.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2505,11 +2569,6 @@ and can be any group of custom options.</source>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>ფაილის მინიშნებების არ-ჩვენება</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>გლუვი გადახვევის გამორთვა</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5267,6 +5326,14 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>ჩამოტვირთული ხატულებისთვის უპირატესობის მინიჭება</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Windows თემაში ExplorerQt-ის ნახატების ნაცვლად გამოიყენება ჩამოტვირთული ხატულები. მონიშვნის გარეშე ჩამოტვირთულები მხოლოდ იქ ჩანს, სადაც საკუთარი ნახატი არ არის.</translation>
     </message>
 </context>
 <context>
@@ -9960,6 +10027,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>ცვლილების შენახვა განყოფილებაში „სწრაფი წვდომა“ ვერ მოხერხდა. შეამოწმეთ ფაილის ნებართვა: %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>თითოეული საქაღალდის ხედის დავიწყებაც</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>კონტექსტური მენიუს მორგებების წაშლაც</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>პარამეტრების ასლის საქაღალდეში %1 შენახვა ვერ მოხერხდა. არაფერი ჩამოყრილა.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>პარამეტრების საქაღალდეში %1 შენახვა ვერ მოხერხდა. არაფერი ჩამოყრილა.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>ყველაფრის ჩამოყრა</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>დაბრუნდეს ყველა პარამეტრი ნაგულისხმევზე?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>ნაგულისხმევზე ბრუნდება: ყველაფერი „მორგებასა“ და „საქაღალდის პარამეტრებში“, მაგალითად თემა, ხატულები, პანელები და ბიბლიოთეკების იერსახე.
+
+არ იცვლება: ენა, თქვენი ფაილები, რჩეულები და მიმაგრებული საქაღალდეები, ბოლო ელემენტები, უკვე ჩამოტვირთული ხატულები, ნაგულისხმევი ფაილების მმართველი და ინტეგრაცია სხვა აპებთან.
+
+ჯერ ინახება მიმდინარე პარამეტრების ასლი.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>ჩამოყრა</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>გაუქმება</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>ყველა პარამეტრი ნაგულისხმევზე დაბრუნდა.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>წინა პარამეტრების ასლი აქაა:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>ფანჯრის კუთხეები, ფაილების სრული სახელები და დამალული ელემენტების გამკრთალება სრულად მხოლოდ პროგრამის ხელახლა გაშვების შემდეგ იცვლება.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>სხვა</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>ცარიელი (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>უმცირესი (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>პატარა (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>საშუალო (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>დიდი (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>უზარმაზარი (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>გიგანტური (4 GB-ზე მეტი)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>მიუთითებელი</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>ოდესმე მომავალში</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>მომავალ კვირას</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>ხვალ</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>დღეს</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>გუშინ</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>ამ კვირაში ადრე</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>გასულ კვირას</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>ამ თვეში ადრე</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>გასულ თვეს</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>წელს ადრე</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>დიდი ხნის წინ</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>სვეტის გაფილტვრა</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>80 GB-ზე მეტი</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% თავისუფალი</translation>
     </message>
 </context>
 </TS>

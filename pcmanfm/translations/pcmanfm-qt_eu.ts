@@ -1917,6 +1917,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Lehenespenera itzultzen da: egoera-barra, testuinguru-menuak eta fitxa berriek irekitzen dutena. Ados edo Aplikatu sakatzean hartzen du eragina.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Korritzea saguaren gurpilarekin</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Windows-en bezala (lehenetsia)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Pertsonalizatua</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Gurpilaren urrats bakoitzak korritzen du:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Lerroak</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Pantaila bat</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Lerroak urratseko</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Korritze leuna</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Abiadura:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Motela</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normala</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Azkarra</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Berrezarri dena…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Orri guztietako aukera guztiak lehenetsietara itzultzen ditu. Aurretik berrespena eskatzen du.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Markatu iragazitako zutabea gai ilunean</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Lehenespenez, iragazitako zutabeak ez du markarik gai ilunean. Markatu hautamarka (✓) bertan ere erakusteko.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2477,11 +2541,6 @@ and can be any group of custom options.</source>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Ez erakutsi fitxategien argibideak</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Desgaitu korritze leuna</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5238,6 +5297,14 @@ Betiko ezabatu nahi duzu?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Lehenetsi deskargatutako ikonoak</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Windows gaian, deskargatutako ikonoak erabiltzen dira ExplorerQt-ren marrazkien ordez. Markatu gabe, deskargatutakoak marrazki propiorik ez dagoen lekuetan soilik agertzen dira.</translation>
     </message>
 </context>
 <context>
@@ -9931,6 +9998,170 @@ Beste aplikazioetako «Erakutsi karpetan» aukerak ExplorerQt irekitzen du fitxa
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Ezin izan da gorde Sarbide bizkorra ataleko aldaketa. Egiaztatu %1 fitxategiaren baimena.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Ahaztu karpeta bakoitzaren ikuspegia ere</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Ezabatu laster-menuaren pertsonalizazioak ere</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ezin izan da ezarpenen kopia %1 karpetan gorde. Ez da ezer berrezarri.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ezin izan dira ezarpenak %1 karpetan gorde. Ez da ezer berrezarri.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Berrezarri dena</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Aukera guztiak lehenetsietara berrezarri?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Lehenetsira itzultzen da: Hobespenak eta Karpeta-aukerak ataletako guztia, hala nola gaia, ikonoak, panelak eta liburutegien itxura.
+
+Ez da aldatzen: hizkuntza, zure fitxategiak, gogokoak eta ainguratutako karpetak, azken elementuak, jada deskargatutako ikonoak, fitxategi-kudeatzaile lehenetsia eta beste aplikazio batzuekiko integrazioa.
+
+Aurretik uneko ezarpenen kopia bat gordetzen da.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Berrezarri</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Utzi</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Aukera guztiak lehenetsietara itzuli dira.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Aurreko ezarpenen kopia hemen dago:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Leihoen izkinak, fitxategi-izen osoak eta ezkutuko elementuen lausotzea programa berrabiarazten denean soilik aldatzen dira erabat.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Bestelakoak</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Hutsik (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Ñimiñoa (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Txikia (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Ertaina (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Handia (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Itzela (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Erraldoia (4 GB baino gehiago)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Zehaztu gabea</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Etorkizunean noizbait</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Datorren astean</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Bihar</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Gaur</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Atzo</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Aste honetan lehenago</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Joan den astean</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Hilabete honetan lehenago</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Joan den hilabetean</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Aurten lehenago</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Aspaldi</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Iragazi zutabea</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>80 GB baino gehiago</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% libre</translation>
     </message>
 </context>
 </TS>

@@ -1647,6 +1647,18 @@ Biyinza kuyamba ssinga amaterekero ago gaba gakomezedwawo.</translation>
         <source>Visualização padrão das pastas</source>
         <translation>Endabika ya ffoolodo eya bulijjo</translation>
     </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Sipiidi:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Mpola</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Mangu</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2226,11 +2238,6 @@ elibikkulira mu kifo eky&apos;okuleetawo ddirisa ppya</translation>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Tompanga magezi ku bya fayiro</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Ebiseesebwa ku lutimbe bitambulenga nga bwe biraba</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -4081,6 +4088,44 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
     <message>
         <source>Acesso rápido</source>
         <translation>Okuyingira amangu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Cancelar</source>
+        <translation>Sazaamu</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Ebirala</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Wiiki ejja</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Enkya</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Leero</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Jjo</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Wiiki ewedde</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Omwezi oguwedde</translation>
     </message>
 </context>
 </TS>

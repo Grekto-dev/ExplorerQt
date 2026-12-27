@@ -1928,6 +1928,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Ibinabalik sa default ang status bar, ang mga context menu at kung ano ang binubuksan ng mga bagong tab. Magkakabisa kapag pinindot ang OK o Ilapat.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Pag-scroll gamit ang gulong ng mouse</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Gaya ng sa Windows (default)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Custom</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Bawat pihit ng gulong ay nag-i-scroll ng:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Mga linya</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Isang screen</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Mga linya bawat pihit</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Makinis na pag-scroll</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Bilis:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Mabagal</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Mabilis</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>I-reset ang lahat…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Ibinabalik sa default ang lahat ng opsyon sa lahat ng page. Humihingi muna ng kumpirmasyon.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Markahan ang na-filter na column sa madilim na tema</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Bilang default, walang marka ang na-filter na column sa madilim na tema. I-tsek para ipakita rin doon ang tsek (✓).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2486,11 +2550,6 @@ and can be any group of custom options.</source>
     <message>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5248,6 +5307,14 @@ Gusto mo ba itong permanenteng tanggalin?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Unahin ang mga na-download na icon</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Sa temang Windows, ginagamit ang mga na-download na icon sa halip na mga guhit ng ExplorerQt. Kapag hindi naka-tsek, lumalabas lang ang mga na-download kung walang sariling guhit.</translation>
     </message>
 </context>
 <context>
@@ -9941,6 +10008,170 @@ Ang “Ipakita sa folder” sa ibang app ay nagbubukas ng ExplorerQt na nakapili
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Hindi mai-save ang pagbabago sa Mabilis na access. Tingnan ang pahintulot ng file na %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Kalimutan din ang view ng bawat folder</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Burahin din ang mga pag-customize ng context menu</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Hindi mai-save ang kopya ng mga setting sa folder na %1. Walang na-reset.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Hindi mai-save ang mga setting sa folder na %1. Walang na-reset.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>I-reset ang lahat</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>I-reset ang lahat ng opsyon sa default?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Babalik sa default: lahat ng nasa Mga Kagustuhan at Mga Opsyon sa Folder, gaya ng tema, mga icon, mga pane at hitsura ng mga library.
+
+Hindi magbabago: ang wika, ang iyong mga file, mga paborito at naka-pin na folder, mga kamakailang item, mga na-download nang icon, ang default na file manager at ang integrasyon sa ibang app.
+
+Ise-save muna ang kopya ng kasalukuyang mga setting.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>I-reset</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Kanselahin</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Naibalik na sa default ang lahat ng opsyon.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Ang kopya ng dating mga setting ay nasa:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Ang mga sulok ng window, buong pangalan ng file at pagpapalabo ng mga nakatagong item ay lubos na magbabago lang kapag ni-restart ang program.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Iba pa</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Walang laman (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Napakaliit (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Maliit (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Katamtaman (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Malaki (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Napakalaki (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Dambuhala (higit sa 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Hindi tinukoy</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Sa hinaharap</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Sa susunod na linggo</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Bukas</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Ngayong araw</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Kahapon</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Mas maaga sa linggong ito</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Noong nakaraang linggo</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Mas maaga sa buwang ito</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Noong nakaraang buwan</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Mas maaga sa taong ito</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Matagal nang panahon</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>I-filter ang column</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Higit sa 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% libre</translation>
     </message>
 </context>
 </TS>

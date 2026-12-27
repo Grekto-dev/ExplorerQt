@@ -1937,6 +1937,70 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Taastab vaikeseaded: olekuriba, kontekstimenüüd ja selle, mida uued vahekaardid avavad. Jõustub nupuga OK või Rakenda.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Kerimine hiirerattaga</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Nagu Windowsis (vaikimisi)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Kohandatud</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Üks rattaaste kerib:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Ridu</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Ühe ekraanitäie</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Ridu astme kohta</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Sujuv kerimine</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Kiirus:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Aeglane</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Tavaline</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Kiire</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Lähtesta kõik…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Taastab kõigi lehtede kõigi suvandite vaikeväärtused. Enne küsitakse kinnitust.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Märgi filtreeritud veerg tumedas teemas</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Vaikimisi ei märgita filtreeritud veergu tumedas teemas. Märkige, et linnuke (✓) kuvataks ka seal.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2504,11 +2568,6 @@ ja siin võib olla erisuguseid sinu soovitud tingimusi.</translation>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Ära näita failide teabemulle</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Lülita sujuv kerimine välja</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5266,6 +5325,14 @@ Kas soovite selle jäädavalt kustutada?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Eelista alla laaditud ikoone</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Windowsi teemas kasutatakse ExplorerQt joonistuste asemel alla laaditud ikoone. Kui märge puudub, ilmuvad allalaaditud ainult seal, kus oma joonistust pole.</translation>
     </message>
 </context>
 <context>
@@ -9959,6 +10026,170 @@ Teistes rakendustes „Kuva kaustas“ avab ExplorerQt valitud failiga, kui pär
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Kiirpääsu muudatust ei saanud salvestada. Kontrollige faili %1 õigusi.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Unusta ka iga kausta vaade</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Kustuta ka kontekstimenüü kohandused</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Sätete koopiat ei saanud kausta %1 salvestada. Midagi ei lähtestatud.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Sätteid ei saanud kausta %1 salvestada. Midagi ei lähtestatud.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Lähtesta kõik</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Kas taastada kõigi suvandite vaikeväärtused?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Vaikeväärtusele naaseb kõik, mis on eelistustes ja kaustasuvandites, näiteks teema, ikoonid, paanid ja teekide ilme.
+
+Ei muutu: keel, teie failid, lemmikud ja kinnitatud kaustad, hiljutised üksused, juba alla laaditud ikoonid, vaikefailihaldur ja lõimimine teiste rakendustega.
+
+Enne salvestatakse praeguste sätete koopia.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Lähtesta</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Kõigil suvanditel on taas vaikeväärtused.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Varasemate sätete koopia asub siin:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Akende nurgad, täielikud failinimed ja peidetud üksuste tuhmistamine muutuvad täielikult alles pärast programmi taaskäivitamist.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Muu</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Tühi (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Imepisike (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Väike (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Keskmine (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Suur (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Tohutu (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Hiiglaslik (üle 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Määramata</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Kunagi tulevikus</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Järgmisel nädalal</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Homme</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Täna</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Eile</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Varem sel nädalal</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Eelmisel nädalal</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Varem sel kuul</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Eelmisel kuul</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Varem sel aastal</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Ammu aega tagasi</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Filtreeri veergu</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Üle 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% vaba</translation>
     </message>
 </context>
 </TS>

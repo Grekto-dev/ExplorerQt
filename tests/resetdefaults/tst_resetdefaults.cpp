@@ -966,44 +966,20 @@ private Q_SLOTS:
     // ---- the texts -------------------------------------------------------------------------------------------------------------------------
     void theTextsFit_data() {
         QTest::addColumn<QString>("lang");
-        for(const char* l : {"pt_BR", "en", "de", "ru"}) QTest::newRow(l) << QString::fromLatin1(l);
+        for(const char* l : {"pt_BR", "en", "de", "ru", "ar", "he"}) QTest::newRow(l) << QString::fromLatin1(l);
     }
     void theTextsFit() {
         QFETCH(QString, lang);
-        // The catalogues of German and Russian get these texts with the next batch of translations: until then their length is tried with these.
-        class Stub : public QTranslator {
-        public:
-            QHash<QString, QString> texts;
-            bool isEmpty() const override { return false; }
-            QString translate(const char* context, const char* source, const char*, int) const override {
-                return QByteArray(context) == "PCManFM::ExplorerResetDefaults" || QByteArray(context) == "PCManFM::PreferencesDialog" ? texts.value(QString::fromUtf8(source).left(24)) : QString();
-            }
-        } stub;
-        if(lang == u"de"_s) stub.texts = {
-            {u"Redefinir tudo…"_s, u"Alles zurücksetzen…"_s}, {u"Redefinir tudo"_s, u"Alles zurücksetzen"_s}, {u"Redefinir"_s, u"Zurücksetzen"_s}, {u"Cancelar"_s, u"Abbrechen"_s},
-            {u"Voltar todas as opções ao padrão?"_s.left(24), u"Alle Optionen auf die Standardwerte zurücksetzen?"_s},
-            {u"Volta ao padrão: tudo o que está"_s.left(24), u"Zurückgesetzt wird alles in den Einstellungen und in den Ordneroptionen, etwa Design, Symbole, Bereiche und die Darstellung der Bibliotheken.\n\nUnverändert bleiben: Sprache, Ihre Dateien, Favoriten und angeheftete Ordner, zuletzt verwendete Elemente, bereits heruntergeladene Symbole, der Standard-Dateimanager und die Integration in andere Anwendungen.\n\nZuvor wird eine Kopie der aktuellen Einstellungen gespeichert."_s},
-            {u"Também esquecer a exibição de cada pasta"_s.left(24), u"Auch die Ansichtseinstellungen der einzelnen Ordner vergessen"_s},
-            {u"Também apagar as personalizações"_s.left(24), u"Auch die benutzerdefinierten Anpassungen des Kontextmenüs löschen"_s},
-            {u"Todas as opções voltaram"_s.left(24), u"Alle Optionen wurden auf die Standardwerte zurückgesetzt."_s},
-            {u"A cópia das configurações"_s.left(24), u"Die Kopie der vorherigen Einstellungen befindet sich in:\n%1"_s},
-            {u"Os cantos da janela, os nomes"_s.left(24), u"Die Fensterecken, die vollständigen Dateinamen und die Abblendung ausgeblendeter Elemente ändern sich erst nach einem Neustart des Programms vollständig."_s}};
-        if(lang == u"ru"_s) stub.texts = {
-            {u"Redefinir tudo…"_s, u"Сбросить все настройки…"_s}, {u"Redefinir tudo"_s, u"Сброс всех настроек"_s}, {u"Redefinir"_s, u"Сбросить"_s}, {u"Cancelar"_s, u"Отмена"_s},
-            {u"Voltar todas as opções ao padrão?"_s.left(24), u"Вернуть всем параметрам значения по умолчанию?"_s},
-            {u"Volta ao padrão: tudo o que está"_s.left(24), u"Будет сброшено всё, что находится в настройках и параметрах папок: тема, значки, панели и отображение библиотек.\n\nНе изменятся: язык, ваши файлы, избранное и закреплённые папки, недавние элементы, уже загруженные значки, файловый менеджер по умолчанию и интеграция с другими приложениями.\n\nПеред сбросом сохраняется копия текущих настроек."_s},
-            {u"Também esquecer a exibição de cada pasta"_s.left(24), u"Также забыть параметры отображения каждой папки"_s},
-            {u"Também apagar as personalizações"_s.left(24), u"Также удалить пользовательские настройки контекстного меню"_s},
-            {u"Todas as opções voltaram"_s.left(24), u"Всем параметрам возвращены значения по умолчанию."_s},
-            {u"A cópia das configurações"_s.left(24), u"Копия прежних настроек находится здесь:\n%1"_s},
-            {u"Os cantos da janela, os nomes"_s.left(24), u"Углы окна, полные имена файлов и затенение скрытых элементов полностью изменятся только после перезапуска программы."_s}};
+        // the real catalogues of the build; Arabic and Hebrew mirror the windows, as the application does for them
         QTranslator translator;
-        const auto restore = qScopeGuard([&] { QCoreApplication::removeTranslator(&stub); QCoreApplication::removeTranslator(&translator); });
-        {
-            QVERIFY(translator.load(QStringLiteral(APP_QM_DIR "/pcmanfm-qt_") + lang + u".qm"_s));
-            QCoreApplication::installTranslator(&translator);
-            if(!stub.texts.isEmpty()) QCoreApplication::installTranslator(&stub);
-        }
+        const Qt::LayoutDirection direction = QApplication::layoutDirection();
+        const auto restore = qScopeGuard([&] { QCoreApplication::removeTranslator(&translator); QApplication::setLayoutDirection(direction); });
+        QVERIFY(translator.load(QStringLiteral(APP_QM_DIR "/pcmanfm-qt_") + lang + u".qm"_s));
+        QCoreApplication::installTranslator(&translator);
+        if(lang == u"ar"_s || lang == u"he"_s) QApplication::setLayoutDirection(Qt::RightToLeft);
+        if(lang != u"pt_BR"_s)
+            for(const char* source : {"Também esquecer a exibição de cada pasta", "Também apagar as personalizações do menu de contexto", "Redefinir"})
+                QVERIFY2(QCoreApplication::translate("PCManFM::ExplorerResetDefaults", source) != QString::fromUtf8(source), source);
         const QFont font = QApplication::font();
         const auto back = qScopeGuard([&] { QApplication::setFont(font); });
         customizeMenu();
@@ -1026,6 +1002,15 @@ private Q_SLOTS:
             };
             if(lang != u"pt_BR"_s) QVERIFY(!resetButton()->text().contains(u"Redefinir"_s));
             audit(preferences_, u"preferences"_s);
+            auto* pages = preferences_->findChild<QListWidget*>(u"listWidget"_s);
+            QVERIFY(pages);
+            const int shownPage = pages->currentRow();
+            for(int page = 0; page < pages->count(); ++page) {   // every page: the wheel group, the mark of the filter, the box of the icons
+                pages->setCurrentRow(page);
+                QTest::qWait(10);
+                audit(preferences_, u"preferences"_s);
+            }
+            pages->setCurrentRow(shownPage);
             ask();
             audit(question(), u"question"_s);
             // the boxes are whole, between the text and the buttons, and do not touch each other

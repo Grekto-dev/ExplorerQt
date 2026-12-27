@@ -1937,6 +1937,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>ステータス バー、コンテキスト メニュー、新しいタブで開く場所を既定値に戻します。[OK] または [適用] をクリックすると有効になります。</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>マウス ホイールのスクロール</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Windows と同じ (既定)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>ホイール 1 目盛りのスクロール量:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>行数</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>1 画面</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>1 目盛りあたりの行数</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>スムーズ スクロール</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>速度:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>遅い</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>標準</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>速い</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>すべてリセット…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>すべてのページのすべてのオプションを既定に戻します。先に確認します。</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>ダーク テーマでフィルター中の列に印を付ける</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>既定では、ダーク テーマでフィルター中の列に印は付きません。オンにすると、ダーク テーマでもチェック マーク (✓) を表示します。</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2548,11 +2612,6 @@ lxsudo dbus-run-session -- %s</translation>
         <location filename="../preferences.ui" line="412"/>
         <source>Always show real file names</source>
         <translation>常に実際のファイル名を表示する</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>スムーズスクロールを無効にする</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="754"/>
@@ -5263,6 +5322,14 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>ダウンロードしたアイコンを優先する</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Windows テーマで、ExplorerQt の図柄の代わりにダウンロードしたアイコンを使います。オフの場合、ダウンロードしたアイコンは独自の図柄がない場所にだけ表示されます。</translation>
     </message>
 </context>
 <context>
@@ -9956,6 +10023,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>クイック アクセスへの変更を保存できませんでした。ファイル %1 のアクセス許可を確認してください。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>各フォルダーの表示設定も消去する</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>コンテキスト メニューのカスタマイズも削除する</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>設定のコピーをフォルダー %1 に保存できませんでした。何もリセットされていません。</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>設定をフォルダー %1 に保存できませんでした。何もリセットされていません。</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>すべてリセット</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>すべてのオプションを既定に戻しますか?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>既定に戻るもの: テーマ、アイコン、ウィンドウ領域、ライブラリの表示など、[設定] と [フォルダー オプション] のすべて。
+
+変わらないもの: 言語、ファイル、お気に入りとピン留めしたフォルダー、最近使った項目、ダウンロード済みのアイコン、既定のファイル マネージャー、他のアプリとの連携。
+
+先に現在の設定のコピーを保存します。</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>リセット</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>すべてのオプションが既定に戻りました。</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>以前の設定のコピーは次の場所にあります:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>ウィンドウの角、完全なファイル名、隠し項目の薄い表示は、プログラムを再起動するまで完全には反映されません。</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>その他</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>空 (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>極小 (0 - 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>小 (16 KB - 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>中 (1 - 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>大 (128 MB - 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>特大 (1 - 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>巨大 (4 GB より大きい)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>指定なし</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>今後</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>来週</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>明日</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>今日</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>昨日</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>今週はじめ</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>先週</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>今月はじめ</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>先月</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>今年はじめ</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>かなり前</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>列のフィルター</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>80 GB より大きい</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>空き %1% - %2%</translation>
     </message>
 </context>
 </TS>

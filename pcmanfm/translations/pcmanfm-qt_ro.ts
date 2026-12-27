@@ -1937,6 +1937,70 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Revine la valorile implicite: bara de stare, meniurile contextuale și ce deschid filele noi. Se aplică la apăsarea pe OK sau Aplicare.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Derulare cu rotița mouse-ului</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Ca în Windows (implicit)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Particularizat</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Fiecare crestătură a rotiței derulează:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Linii</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Un ecran</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Linii per crestătură</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Derulare lină</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Viteză:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Lentă</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normală</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Rapidă</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Resetare totală…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Readuce toate opțiunile de pe toate paginile la valorile implicite. Cere mai întâi confirmare.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Marchează coloana filtrată în tema întunecată</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>În mod implicit, o coloană filtrată nu are marcaj în tema întunecată. Bifați pentru a afișa și acolo bifa (✓).</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2499,11 +2563,6 @@ and can be any group of custom options.</source>
     <message>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5261,6 +5320,14 @@ Doriți să îl ștergeți definitiv?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Preferă pictogramele descărcate</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>În tema Windows, folosește pictogramele descărcate în locul desenelor ExplorerQt. Dacă este debifat, cele descărcate apar doar unde nu există un desen propriu.</translation>
     </message>
 </context>
 <context>
@@ -9954,6 +10021,170 @@ Doriți să-l înlocuiți?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Modificarea din Acces rapid nu a putut fi salvată. Verificați permisiunea fișierului %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Uită și vizualizarea fiecărui folder</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Șterge și particularizările meniului contextual</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Copia setărilor nu a putut fi salvată în folderul %1. Nu s-a resetat nimic.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Setările nu au putut fi salvate în folderul %1. Nu s-a resetat nimic.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Resetare totală</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Resetați toate opțiunile la valorile implicite?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Revine la implicit: tot ce se află în Preferințe și în Opțiuni folder, cum ar fi tema, pictogramele, panourile și aspectul bibliotecilor.
+
+Nu se schimbă: limba, fișierele dvs., preferatele și folderele fixate, elementele recente, pictogramele deja descărcate, managerul de fișiere implicit și integrarea cu alte aplicații.
+
+Mai întâi se salvează o copie a setărilor curente.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Resetare</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Anulare</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Toate opțiunile au revenit la valorile implicite.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Copia setărilor anterioare se află în:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Colțurile ferestrelor, numele complete ale fișierelor și estomparea elementelor ascunse se schimbă complet doar la repornirea programului.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Altele</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Gol (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Foarte mic (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Mic (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Mediu (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Mare (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Foarte mare (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Uriaș (peste 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Nespecificat</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Cândva în viitor</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Săptămâna viitoare</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Mâine</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Astăzi</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Ieri</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Mai devreme săptămâna aceasta</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Săptămâna trecută</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Mai devreme luna aceasta</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Luna trecută</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Mai devreme anul acesta</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Cu mult timp în urmă</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Filtrare coloană</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Peste 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% liber</translation>
     </message>
 </context>
 </TS>

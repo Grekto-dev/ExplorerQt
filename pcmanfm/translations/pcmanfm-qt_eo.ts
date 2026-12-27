@@ -1912,6 +1912,70 @@ They might be useful if those folders are created again.</source>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Revenas al la implicita agordo: la statusbreto, la kuntekstmenuoj kaj tio, kion novaj langetoj malfermas. Efektiviĝas per Bone aŭ Apliki.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Rulumado per la musrado</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Kiel en Windows (implicite)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Propra</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Ĉiu paŝo de la rado rulumas:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Linioj</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Unu ekrano</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Linioj po paŝo</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Glata rulumado</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Rapideco:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Malrapida</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normala</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Rapida</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Restarigi ĉion…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Remetas ĉiujn opciojn de ĉiuj paĝoj al la implicitaj. Unue petas konfirmon.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Marki la filtritan kolumnon en la malhela etoso</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Implicite filtrita kolumno ne havas markon en la malhela etoso. Marku por montri la kontrolmarkon (✓) ankaŭ tie.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2469,11 +2533,6 @@ and can be any group of custom options.</source>
     <message>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5231,6 +5290,14 @@ Deseja excluí-lo permanentemente?</source>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Preferi la elŝutitajn piktogramojn</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>En la etoso Windows, uzas la elŝutitajn piktogramojn anstataŭ la desegnaĵoj de ExplorerQt. Se ne markita, la elŝutitaj aperas nur kie ne ekzistas propra desegnaĵo.</translation>
     </message>
 </context>
 <context>
@@ -9924,6 +9991,170 @@ Deseja substituí-lo?</source>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Ne eblis konservi la ŝanĝon en Rapida aliro. Kontrolu la permeson de la dosiero %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Forgesi ankaŭ la vidon de ĉiu dosierujo</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Forigi ankaŭ la personecigojn de la kunteksta menuo</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ne eblis konservi la kopion de la agordoj en la dosierujo %1. Nenio estis restarigita.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Ne eblis konservi la agordojn en la dosierujo %1. Nenio estis restarigita.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Restarigi ĉion</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Ĉu restarigi ĉiujn opciojn al la implicitaj?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Revenas al la implicitaj: ĉio en Agordoj kaj en Dosierujaj opcioj, kiel la etoso, la piktogramoj, la paneloj kaj la aspekto de la bibliotekoj.
+
+Ne ŝanĝiĝas: la lingvo, viaj dosieroj, la plej ŝatataj kaj la alpinglitaj dosierujoj, la lastatempaj eroj, la jam elŝutitaj piktogramoj, la implicita dosieradministrilo kaj la integriĝo kun aliaj aplikaĵoj.
+
+Unue konserviĝas kopio de la nunaj agordoj.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Restarigi</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Nuligi</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Ĉiuj opcioj revenis al la implicitaj.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>La kopio de la antaŭaj agordoj estas en:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>La fenestraj anguloj, la plenaj dosiernomoj kaj la paligo de kaŝitaj eroj tute ŝanĝiĝas nur post relanĉo de la programo.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Aliaj</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Malplena (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Eta (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Malgranda (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Meza (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Granda (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Grandega (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Giganta (pli ol 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Nespecifita</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Iam estontece</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Venontsemajne</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Morgaŭ</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Hodiaŭ</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Hieraŭ</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Pli frue ĉi-semajne</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Pasintsemajne</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Pli frue ĉi-monate</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Pasintmonate</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Pli frue ĉi-jare</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Antaŭ longa tempo</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Filtri kolumnon</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Pli ol 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% liberaj</translation>
     </message>
 </context>
 </TS>

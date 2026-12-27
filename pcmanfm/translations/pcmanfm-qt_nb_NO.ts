@@ -1937,6 +1937,70 @@ De kan være nyttige hvis disse mappene opprettes igjen.</translation>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Går tilbake til standarden: statuslinjen, hurtigmenyene og hva nye faner åpner. Trer i kraft med OK eller Bruk.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Rulling med musehjulet</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Som i Windows (standard)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Egendefinert</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Hvert hakk ruller:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Linjer</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Ett skjermbilde</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Linjer per hakk</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Jevn rulling</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Hastighet:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Sakte</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Rask</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Tilbakestill alt…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Setter alle valg på alle sider tilbake til standard. Ber om bekreftelse først.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Merk den filtrerte kolonnen i mørkt tema</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Som standard har en filtrert kolonne ikke noe merke i mørkt tema. Slå på for å vise haken (✓) der også.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2501,11 +2565,6 @@ and can be any group of custom options.</source>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Ikke vis fil-verktøytips</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Slå av jevn rulling</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5262,6 +5321,14 @@ Vil du slette den permanent?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Foretrekk nedlastede ikoner</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>I temaet Windows brukes de nedlastede ikonene i stedet for tegningene i ExplorerQt. Når den er av, vises de nedlastede bare der det ikke finnes en egen tegning.</translation>
     </message>
 </context>
 <context>
@@ -9955,6 +10022,170 @@ Vil du erstatte den?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Endringen i Hurtigtilgang kunne ikke lagres. Kontroller tillatelsen for filen %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Glem også visningen av hver mappe</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Slett også tilpasningene av hurtigmenyen</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Kopien av innstillingene kunne ikke lagres i mappen %1. Ingenting ble tilbakestilt.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Innstillingene kunne ikke lagres i mappen %1. Ingenting ble tilbakestilt.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Tilbakestill alt</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Vil du tilbakestille alle valg til standard?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Settes tilbake til standard: alt i Innstillinger og Mappealternativer, som temaet, ikonene, rutene og utseendet til bibliotekene.
+
+Endres ikke: språket, filene dine, favoritter og festede mapper, nylige elementer, ikoner som allerede er lastet ned, standard filbehandler og integrasjonen med andre programmer.
+
+En kopi av gjeldende innstillinger lagres først.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Tilbakestill</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Alle valg er satt tilbake til standard.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Kopien av de forrige innstillingene ligger i:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Vindushjørnene, de fullstendige filnavnene og nedtoningen av skjulte elementer endres helt først når programmet startes på nytt.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Annet</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Tom (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Ørliten (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Liten (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Middels (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Stor (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Veldig stor (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Gigantisk (over 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Uspesifisert</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>En gang i fremtiden</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Neste uke</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>I morgen</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>I dag</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>I går</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Tidligere denne uken</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Forrige uke</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Tidligere denne måneden</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Forrige måned</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Tidligere i år</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>For lenge siden</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Filtrer kolonne</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Over 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% ledig</translation>
     </message>
 </context>
 </TS>

@@ -1938,6 +1938,70 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Kembali ke bawaan: bilah status, menu konteks, dan apa yang dibuka tab baru. Berlaku setelah memilih OK atau Terapkan.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Pengguliran dengan roda tetikus</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Sama seperti Windows (bawaan)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Kustom</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Setiap takik roda menggulir:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Baris</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Satu layar</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Baris per takik</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Pengguliran halus</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Kecepatan:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Lambat</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Cepat</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Atur ulang semua…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Mengembalikan semua opsi di semua halaman ke bawaan. Meminta konfirmasi lebih dahulu.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Tandai kolom yang difilter pada tema gelap</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Secara bawaan, kolom yang difilter tidak diberi tanda pada tema gelap. Centang agar tanda centang (✓) juga tampil di sana.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2502,11 +2566,6 @@ dan dapat berupa kelompok opsi kustom apa pun.</translation>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Jangan tampilkan tooltip berkas</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Nonaktifkan pengguliran halus</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5264,6 +5323,14 @@ Apakah Anda ingin menghapusnya secara permanen?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Utamakan ikon yang diunduh</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>Di tema Windows, memakai ikon yang diunduh sebagai pengganti gambar ExplorerQt. Jika tidak dicentang, ikon unduhan hanya muncul di tempat yang tidak punya gambar sendiri.</translation>
     </message>
 </context>
 <context>
@@ -9957,6 +10024,170 @@ Apakah Anda ingin menggantinya?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Perubahan pada Akses cepat tidak dapat disimpan. Periksa izin berkas %1.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Lupakan juga tampilan setiap folder</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Hapus juga kustomisasi menu konteks</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Salinan pengaturan tidak dapat disimpan di folder %1. Tidak ada yang diatur ulang.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Pengaturan tidak dapat disimpan di folder %1. Tidak ada yang diatur ulang.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Atur ulang semua</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Atur ulang semua opsi ke bawaan?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Kembali ke bawaan: semua yang ada di Preferensi dan Opsi Folder, seperti tema, ikon, panel, dan tampilan pustaka.
+
+Tidak berubah: bahasa, berkas Anda, favorit dan folder yang disematkan, item terbaru, ikon yang sudah diunduh, pengelola berkas bawaan, dan integrasi dengan aplikasi lain.
+
+Salinan pengaturan saat ini disimpan lebih dahulu.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Atur ulang</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Semua opsi sudah kembali ke bawaan.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Salinan pengaturan sebelumnya ada di:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Sudut jendela, nama berkas lengkap, dan peredupan item tersembunyi baru berubah sepenuhnya setelah program dimulai ulang.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Lainnya</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Kosong (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Mungil (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Kecil (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Sedang (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Besar (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Sangat besar (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Raksasa (lebih dari 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Tidak ditentukan</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Suatu saat nanti</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Minggu depan</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Besok</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Hari ini</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Kemarin</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Awal minggu ini</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Minggu lalu</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Awal bulan ini</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Bulan lalu</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Awal tahun ini</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Sudah lama sekali</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Filter kolom</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Lebih dari 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>%1% - %2% kosong</translation>
     </message>
 </context>
 </TS>

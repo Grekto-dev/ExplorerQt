@@ -1937,6 +1937,70 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <source>Volta ao padrão: a barra de status, os menus de contexto e o que as novas abas abrem. Vale ao confirmar com OK ou Aplicar.</source>
         <translation>Atkuria numatytąsias nuostatas: būsenos juostą, kontekstinius meniu ir tai, ką atidaro nauji skirtukai. Įsigalioja paspaudus Gerai arba Taikyti.</translation>
     </message>
+    <message>
+        <source>Rolagem com a roda do mouse</source>
+        <translation>Slinkimas pelės ratuku</translation>
+    </message>
+    <message>
+        <source>Como no Windows (padrão)</source>
+        <translation>Kaip „Windows“ (numatytasis)</translation>
+    </message>
+    <message>
+        <source>Personalizada</source>
+        <translation>Pasirinktinis</translation>
+    </message>
+    <message>
+        <source>Cada giro rola:</source>
+        <translation>Vienas ratuko žingsnis slenka:</translation>
+    </message>
+    <message>
+        <source>Linhas</source>
+        <translation>Eilutes</translation>
+    </message>
+    <message>
+        <source>Uma tela</source>
+        <translation>Vieną ekraną</translation>
+    </message>
+    <message>
+        <source>Linhas por giro</source>
+        <translation>Eilučių per žingsnį</translation>
+    </message>
+    <message>
+        <source>Rolagem suave</source>
+        <translation>Glotnus slinkimas</translation>
+    </message>
+    <message>
+        <source>Velocidade:</source>
+        <translation>Sparta:</translation>
+    </message>
+    <message>
+        <source>Lenta</source>
+        <translation>Lėta</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Įprasta</translation>
+    </message>
+    <message>
+        <source>Rápida</source>
+        <translation>Greita</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo…</source>
+        <translation>Nustatyti viską iš naujo…</translation>
+    </message>
+    <message>
+        <source>Volta todas as opções ao padrão, em todas as páginas. Pede confirmação antes.</source>
+        <translation>Grąžina visų puslapių visas parinktis į numatytąsias. Pirmiausia paprašo patvirtinti.</translation>
+    </message>
+    <message>
+        <source>Marcar no tema escuro a coluna filtrada</source>
+        <translation>Žymėti filtruotą stulpelį tamsioje temoje</translation>
+    </message>
+    <message>
+        <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
+        <translation>Pagal numatytuosius nustatymus tamsioje temoje filtruotas stulpelis nežymimas. Pažymėkite, kad varnelė (✓) būtų rodoma ir joje.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
@@ -2510,11 +2574,6 @@ ir gali būti bet kokia tinkintų parinkčių grupė.</translation>
         <location filename="../preferences.ui" line="429"/>
         <source>Do not show file tooltips</source>
         <translation>Nerodyti failų paaiškinimų</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="436"/>
-        <source>Disable smooth scrolling</source>
-        <translation>Išjungti glotnų slinkimą</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="648"/>
@@ -5272,6 +5331,14 @@ Ar norite jį ištrinti visam laikui?</translation>
     <message>
         <source>Windows</source>
         <translation>Windows</translation>
+    </message>
+    <message>
+        <source>Preferir os ícones baixados</source>
+        <translation>Teikti pirmenybę atsisiųstoms piktogramoms</translation>
+    </message>
+    <message>
+        <source>No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio.</source>
+        <translation>„Windows“ temoje vietoj ExplorerQt piešinių naudojamos atsisiųstos piktogramos. Nepažymėjus atsisiųstosios rodomos tik ten, kur nėra savo piešinio.</translation>
     </message>
 </context>
 <context>
@@ -9965,6 +10032,170 @@ Ar norite jį pakeisti?</translation>
     <message>
         <source>Não foi possível gravar a alteração em Acesso rápido. Verifique a permissão do arquivo %1.</source>
         <translation>Nepavyko įrašyti srities „Sparčioji prieiga“ pakeitimo. Patikrinkite failo %1 leidimus.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerResetDefaults</name>
+    <message>
+        <source>Também esquecer a exibição de cada pasta</source>
+        <translation>Taip pat pamiršti kiekvieno aplanko rodinį</translation>
+    </message>
+    <message>
+        <source>Também apagar as personalizações do menu de contexto</source>
+        <translation>Taip pat panaikinti kontekstinio meniu tinkinimus</translation>
+    </message>
+    <message>
+        <source>Não foi possível guardar a cópia das configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Nepavyko įrašyti parametrų kopijos aplanke %1. Niekas nebuvo atstatyta.</translation>
+    </message>
+    <message>
+        <source>Não foi possível gravar as configurações na pasta %1. Nada foi redefinido.</source>
+        <translation>Nepavyko įrašyti parametrų aplanke %1. Niekas nebuvo atstatyta.</translation>
+    </message>
+    <message>
+        <source>Redefinir tudo</source>
+        <translation>Nustatyti viską iš naujo</translation>
+    </message>
+    <message>
+        <source>Voltar todas as opções ao padrão?</source>
+        <translation>Grąžinti visas parinktis į numatytąsias?</translation>
+    </message>
+    <message>
+        <source>Volta ao padrão: tudo o que está em Preferências e em Opções de Pasta, como o tema, os ícones, os painéis e a aparência das bibliotecas.
+
+Não muda: o idioma, seus arquivos, os favoritos e as pastas fixadas, os itens recentes, os ícones já baixados, o gerenciador de arquivos padrão e a integração com outros aplicativos.
+
+Uma cópia das configurações atuais é guardada antes.</source>
+        <translation>Grįžta į numatytąją būseną: viskas, kas yra Nuostatose ir Aplanko parinktyse, pvz., tema, piktogramos, sritys ir bibliotekų išvaizda.
+
+Nesikeičia: kalba, jūsų failai, mėgstamiausi ir prisegti aplankai, naujausi elementai, jau atsisiųstos piktogramos, numatytoji failų tvarkyklė ir integracija su kitomis programomis.
+
+Pirmiausia įrašoma dabartinių parametrų kopija.</translation>
+    </message>
+    <message>
+        <source>Redefinir</source>
+        <translation>Atstatyti</translation>
+    </message>
+    <message>
+        <source>Cancelar</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Todas as opções voltaram ao padrão.</source>
+        <translation>Visos parinktys grąžintos į numatytąsias.</translation>
+    </message>
+    <message>
+        <source>A cópia das configurações anteriores está em:
+%1</source>
+        <translation>Ankstesnių parametrų kopija yra čia:
+%1</translation>
+    </message>
+    <message>
+        <source>Os cantos da janela, os nomes completos dos arquivos e o esmaecimento dos itens ocultos só mudam por completo ao reiniciar o programa.</source>
+        <translation>Langų kampai, visi failų vardai ir paslėptų elementų blankinimas visiškai pasikeičia tik paleidus programą iš naujo.</translation>
+    </message>
+</context>
+<context>
+    <name>PCManFM::ExplorerColumnFilter</name>
+    <message>
+        <source>Outros</source>
+        <translation>Kita</translation>
+    </message>
+    <message>
+        <source>Vazio (0 KB)</source>
+        <translation>Tuščias (0 KB)</translation>
+    </message>
+    <message>
+        <source>Minúsculo (0 a 16 KB)</source>
+        <translation>Mažytis (0 – 16 KB)</translation>
+    </message>
+    <message>
+        <source>Pequeno (16 KB a 1 MB)</source>
+        <translation>Mažas (16 KB – 1 MB)</translation>
+    </message>
+    <message>
+        <source>Médio (1 a 128 MB)</source>
+        <translation>Vidutinis (1 – 128 MB)</translation>
+    </message>
+    <message>
+        <source>Grande (128 MB a 1 GB)</source>
+        <translation>Didelis (128 MB – 1 GB)</translation>
+    </message>
+    <message>
+        <source>Enorme (1 a 4 GB)</source>
+        <translation>Milžiniškas (1 – 4 GB)</translation>
+    </message>
+    <message>
+        <source>Gigante (superior a 4 GB)</source>
+        <translation>Gigantiškas (daugiau kaip 4 GB)</translation>
+    </message>
+    <message>
+        <source>Não Especificado</source>
+        <translation>Nenurodyta</translation>
+    </message>
+    <message>
+        <source>Alguma data futura</source>
+        <translation>Kada nors ateityje</translation>
+    </message>
+    <message>
+        <source>Próxima semana</source>
+        <translation>Kitą savaitę</translation>
+    </message>
+    <message>
+        <source>Amanhã</source>
+        <translation>Rytoj</translation>
+    </message>
+    <message>
+        <source>Hoje</source>
+        <translation>Šiandien</translation>
+    </message>
+    <message>
+        <source>Ontem</source>
+        <translation>Vakar</translation>
+    </message>
+    <message>
+        <source>Anteriormente nesta semana</source>
+        <translation>Anksčiau šią savaitę</translation>
+    </message>
+    <message>
+        <source>Semana passada</source>
+        <translation>Praėjusią savaitę</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste mês</source>
+        <translation>Anksčiau šį mėnesį</translation>
+    </message>
+    <message>
+        <source>Último mês</source>
+        <translation>Praėjusį mėnesį</translation>
+    </message>
+    <message>
+        <source>Anteriormente neste ano</source>
+        <translation>Anksčiau šiais metais</translation>
+    </message>
+    <message>
+        <source>Há muito tempo</source>
+        <translation>Labai seniai</translation>
+    </message>
+    <message>
+        <source>Filtrar coluna</source>
+        <translation>Filtruoti stulpelį</translation>
+    </message>
+    <message>
+        <source>0 - 16 GB</source>
+        <translation>0 - 16 GB</translation>
+    </message>
+    <message>
+        <source>16 GB - 80 GB</source>
+        <translation>16 GB - 80 GB</translation>
+    </message>
+    <message>
+        <source>Mais de 80 GB</source>
+        <translation>Daugiau kaip 80 GB</translation>
+    </message>
+    <message>
+        <source>%1% - %2% livres</source>
+        <translation>Laisva %1% - %2%</translation>
     </message>
 </context>
 </TS>
