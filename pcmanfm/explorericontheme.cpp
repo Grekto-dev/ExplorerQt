@@ -124,6 +124,8 @@ QString ExplorerIconTheme::disclaimerDetails() {
 }
 QString ExplorerIconTheme::windowsNote() { return tr("Os ícones do Windows são baixados após sua confirmação."); }
 QString ExplorerIconTheme::removeButtonText() { return tr("Remover ícones baixados"); }
+QString ExplorerIconTheme::preferDownloadedText() { return tr("Preferir os ícones baixados"); }
+QString ExplorerIconTheme::preferDownloadedNote() { return tr("No tema Windows, usa os ícones baixados no lugar dos desenhos do ExplorerQt. Desmarcado, os baixados só aparecem onde não há desenho próprio."); }
 QString ExplorerIconTheme::comboFluentText() { return tr("Fluent (padrão)"); }
 QString ExplorerIconTheme::comboWindowsText() { return tr("Windows"); }
 
@@ -147,12 +149,19 @@ ExplorerMessageBox* ExplorerIconTheme::createDisclaimer(QWidget* parent) {
 
 bool ExplorerIconTheme::windowsActive() { return ExplorerIcons::windowsSetActive(); }
 
-bool ExplorerIconTheme::savedWindowsChoice(const QStringList& arguments) {
+namespace {
+// One value of [Appearance] of the profile's settings.conf, read only; invalid when nothing is saved.
+QVariant savedAppearance(const QStringList& arguments, const QString& key) {
     const QString file = Settings::profileDir(ExplorerLanguage::profileFromArguments(arguments), true) + QStringLiteral("/settings.conf");
-    if(!QFileInfo(file).isFile()) return false;   // nothing saved (a fifo must never be opened, a folder cannot be read)
+    if(!QFileInfo(file).isFile()) return {};   // nothing saved (a fifo must never be opened, a folder cannot be read)
     QSettings settings(file, QSettings::IniFormat);
     settings.beginGroup(QStringLiteral("Appearance"));
-    return settings.value(QStringLiteral("IconTheme")).toString().trimmed().compare(QStringLiteral("windows"), Qt::CaseInsensitive) == 0;
+    return settings.value(key);
+}
+}   // namespace
+
+bool ExplorerIconTheme::savedWindowsChoice(const QStringList& arguments) {
+    return savedAppearance(arguments, QStringLiteral("IconTheme")).toString().trimmed().compare(QStringLiteral("windows"), Qt::CaseInsensitive) == 0;
 }
 
 bool ExplorerIconTheme::applyForDialog(const QStringList& arguments, QString* why) {
@@ -163,6 +172,7 @@ bool ExplorerIconTheme::applyForDialog(const QStringList& arguments, QString* wh
         windows = WindowsIcons::loadReadOnly(why);   // false: Fluent
     }
     ExplorerIcons::setWindowsSetPreferred(saved && windows);
+    ExplorerIcons::setDownloadedIconsPreferred(savedAppearance(arguments, QStringLiteral("PreferDownloadedIcons")).toBool());
     ExplorerIcons::installTheme();
     if(auto* hints = QGuiApplication::styleHints()) {
         QObject::connect(hints, &QStyleHints::colorSchemeChanged, qApp, [] { ExplorerIcons::installTheme(); });   // as Application::init does

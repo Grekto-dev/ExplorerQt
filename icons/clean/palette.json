@@ -258,24 +258,10 @@
    }
   },
   {
-   "names": ["trash", "recycle-bin-empty", "recycle-bin-full"],
-   "light": {
-    "#9CA1A6": "#596873",
-    "#A5ABB0": "#61717C",
-    "#B3BAC0": "#687985",
-    "#BBCBD5": "#697F8E",
-    "#C4CFD8": "#75848E",
-    "#ADB2B6": "#607481",
-    "#C0C8CD": "#647986",
-    "#CBD3D8": "#677A87",
-    "#7E8184": "#4D6371"
-   }
-  },
-  {
    "names": [
    "folder", "folder-open", "folder-empty", "folder-with-items", "folder-zip", "folder-hidden",
    "folder-contacts", "folder-saved-games", "folder-links", "folder-searches", "favorites",
-   "shared-folder"
+   "shared-folder", "user-home"
   ],
    "light": {
     "#FCBD18": "#926E0E",

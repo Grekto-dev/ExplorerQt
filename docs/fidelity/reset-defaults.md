@@ -46,7 +46,7 @@ Back to default:
 
 ```reset-back
 [System] FallbackIconThemeName SuCommand Terminal Archiver SIUnit OnlyUserTemplates TemplateTypeOnce TemplateRunApp
-[Appearance] IconTheme Theme
+[Appearance] IconTheme PreferDownloadedIcons Theme
 [Behavior] ClassicContextMenu CenteredStatusInfo NewTabOpensHome SingleWindowMode BookmarkOpenMethod UseTrash OpenActivatedFoldersInNewWindow SingleClick AutoSelectionDelay CtrlRightClick ConfirmDelete NoUsbTrash ConfirmTrash ConfirmDeleteYesDefault QuickExec SelectNewFiles RecentFilesNumber
 [Desktop] ScreenNames WallpaperMode Wallpaper WallpaperDialogSize WallpaperDialogSplitterPos LastSlide WallpaperDirectory SlideShowInterval WallpaperRandomize TransformWallpaper PerScreenWallpaper BgColor FgColor ShadowColor Font DesktopIconSize DesktopShortcuts ShowHidden HideItems HideItems-%1 SortOrder SortColumn SortFolderFirst SortHiddenLast NoItemTooltip DesktopCellMargins WorkAreaMargins OpenWithDefaultFileManager AllSticky
 [Volume] MountOnStartup MountRemovable AutoRun CloseOnUnmount

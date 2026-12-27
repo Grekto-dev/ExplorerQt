@@ -196,7 +196,7 @@ private:
         // the same size inside one category: the longest ink side varies by at most 3 % of the box (1 px at small sizes)
         for(auto it = heights.cbegin(); it != heights.cend(); ++it) {
             const int side = it.key() % 1000, box = qRound(side * dpr);
-            if((it->second - it->first) * box > qMax(2.0, 0.03 * box)) bad << QStringLiteral("%1/%2/dpr%3 category %4 @%5: ink sizes spread %6 px").arg(theme, dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(dpr).arg(it.key() / 1000).arg(side).arg((it->second - it->first) * box, 0, 'f', 1);
+            if((it->second - it->first) * box > qMax(2.0, 0.03 * box) + 1e-6) bad << QStringLiteral("%1/%2/dpr%3 category %4 @%5: ink sizes spread %6 px").arg(theme, dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(dpr).arg(it.key() / 1000).arg(side).arg((it->second - it->first) * box, 0, 'f', 1);
         }
         return bad;
     }
@@ -234,12 +234,16 @@ private Q_SLOTS:
     void theWindowsThemeFitsEveryFileRoleToItsFrame_data() {
         QTest::addColumn<bool>("dark");
         QTest::addColumn<double>("dpr");
-        for(const bool dark : {false, true}) for(const double dpr : {1.0, 1.5, 2.0})
-            QTest::newRow(qPrintable(QStringLiteral("%1 dpr %2").arg(dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(dpr))) << dark << dpr;
+        QTest::addColumn<bool>("prefer");   // "Prefer downloaded icons": the .ico before our drawings
+        for(const bool prefer : {false, true}) for(const bool dark : {false, true}) for(const double dpr : {1.0, 1.5, 2.0})
+            QTest::newRow(qPrintable(QStringLiteral("%1 dpr %2%3").arg(dark ? QStringLiteral("dark") : QStringLiteral("light")).arg(dpr).arg(prefer ? QStringLiteral(" prefer-downloaded") : QString()))) << dark << dpr << prefer;
     }
     void theWindowsThemeFitsEveryFileRoleToItsFrame() {
         QFETCH(bool, dark);
         QFETCH(double, dpr);
+        QFETCH(bool, prefer);
+        ExplorerIcons::setDownloadedIconsPreferred(prefer);
+        const auto order = qScopeGuard([] { ExplorerIcons::setDownloadedIconsPreferred(false); });
         std::unique_ptr<ShapedSet> fixture;
         const QString real = qEnvironmentVariable("W25_REAL_ICONS");
         if(real.isEmpty()) { fixture = std::make_unique<ShapedSet>(); QVERIFY(fixture->ok()); }
@@ -303,6 +307,8 @@ private Q_SLOTS:
 
     // Proportions are kept: the ink aspect ratio after framing is the one of the picture the layer draws (the frame only scales and moves).
     void theProportionsOfThePictureAreKept() {
+        ExplorerIcons::setDownloadedIconsPreferred(true);
+        const auto order = qScopeGuard([] { ExplorerIcons::setDownloadedIconsPreferred(false); });
         ShapedSet fixture;
         QVERIFY(fixture.ok());
         QApplication::setPalette(palette(false));
@@ -324,6 +330,8 @@ private Q_SLOTS:
 
     // The files of the downloaded set are read, never written: the hash of the whole cache tree is the same after everything was drawn.
     void noIcoFileIsEverWritten() {
+        ExplorerIcons::setDownloadedIconsPreferred(true);
+        const auto order = qScopeGuard([] { ExplorerIcons::setDownloadedIconsPreferred(false); });
         ShapedSet fixture;
         QVERIFY(fixture.ok());
         const QString root = WindowsIcons::cacheRoot();
@@ -375,6 +383,37 @@ private Q_SLOTS:
         g_object_unref(g2);
         const Ink folder = measure(ExplorerFileIcon::fromInfo(finfo), 96, 1.0);
         QVERIFY(qAbs(qMax(folder.box.width(), folder.box.height()) - IconFrame::frameFraction(IconFrame::Category::Folder, 96) * 96) <= 1.5);
+    }
+
+    // Recycle Bin, network drive and user folder: the pixel drawings are what the app paints at their sizes (moved by whole pixels to be centred).
+    void theRedrawnRolesShowTheirPixelDrawings_data() {
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("light") << false;
+        QTest::newRow("dark") << true;
+    }
+    void theRedrawnRolesShowTheirPixelDrawings() {
+        QFETCH(bool, dark);
+        ShapedSet fixture;
+        QVERIFY(fixture.ok());
+        const QStringList roles{QStringLiteral("recycle-bin-empty"), QStringLiteral("recycle-bin-full"), QStringLiteral("trash"),
+                                QStringLiteral("drive-network"), QStringLiteral("user-home")};
+        QApplication::setPalette(palette(dark));
+        ExplorerIcons::setWindowsSetPreferred(true);
+        ExplorerIcons::installTheme();
+        const QString theme = dark ? QStringLiteral("win11-redrawn-dark") : QStringLiteral("win11-redrawn");
+        const auto trimmed = [](const QImage& image) { return image.copy(IconFrame::inkRect(image)); };
+        for(const QString& role : roles) {
+            QVERIFY2(ExplorerIcons::hasRedrawnArt(role) && !ExplorerIcons::hasWindowsArt(role), qPrintable(role));
+            QList<int> boxes{16, 32};
+            if(role == QLatin1String("user-home")) boxes << 24 << 48;   // below 96 px the folder has no figure
+            for(const int box : std::as_const(boxes)) {
+                const QString variant = QStringLiteral(":/icons/%1/%2x%2/places/%3.svg").arg(theme).arg(box).arg(role);
+                QVERIFY2(QFile::exists(variant), qPrintable(variant));
+                const QImage want = QIcon(variant).pixmap(QSize(box, box), 1.0).toImage().convertToFormat(QImage::Format_ARGB32);
+                const QImage got = measure(ExplorerIcons::icon(role), box, 1.0).image.convertToFormat(QImage::Format_ARGB32);
+                QVERIFY2(trimmed(got) == trimmed(want), qPrintable(QStringLiteral("%1 at %2 px is not its %2 px drawing").arg(role).arg(box)));
+            }
+        }
     }
 
     // The sheets of audio, video, picture and PowerShell script have hand-drawn 16 and 32 px variants. The frame step redraws the large art

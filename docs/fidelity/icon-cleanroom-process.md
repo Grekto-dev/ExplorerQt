@@ -44,5 +44,20 @@ in `notes` what was drawn and what was left out.
 | `image` | sheet with a framed picture, one sun and one hill of a single colour | coloured tile, banded or graded hill |
 | `file-ps1` | sheet with a neutral dark terminal window and `>_` | slanted blue parallelogram, product colours and logo |
 
-These four no longer follow the similarity comparison of rule 4. In the Windows theme a downloaded icon still wins over `audio`, `video` and
-`image` (see `icon-themes.md`).
+These four no longer follow the similarity comparison of rule 4. In the Windows theme a downloaded icon wins over `audio`, `video` and
+`image` only with "Prefer downloaded icons" (see `icon-themes.md`).
+
+### Five roles redrawn from written descriptions (2026-12-26)
+
+| Name (with its pixel variants) | Drawing | Left out |
+|---|---|---|
+| `recycle-bin-empty`, `trash` | translucent bin with straight sides and three separate folded arrows of our own construction | the fold of the arrows seen on screen |
+| `recycle-bin-full` | the same bin filled with crumpled paper | nothing |
+| `user-home` | our folder with a head-and-bust figure; the sizes without the figure are the plain folder of this set | nothing |
+| `drive-network` | our disk on a horizontal pipe with a green sleeve | nothing |
+| `file-lnk-overlay` | white rounded square with a straight blue arrow in the lower left corner of the badge box | nothing |
+
+Whoever drew them had only the written descriptions: no capture, no vendor file and not the previous drawings of these roles. To be exact about what
+that covers: the descriptions were written by looking at screen captures and carried **sizes, layout and colour values measured on them**, so the
+drawings are independent of the captured pixels but not of those measurements. They were not scored against a capture. The provenance entries have
+empty `refs`/`references`, the SHA-256 of the drawing itself as `ref_sha256` and say the same in `notes`.

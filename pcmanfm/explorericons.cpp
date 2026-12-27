@@ -66,6 +66,7 @@ const QHash<QString, QString>& redrawnFallbackAliases() { static const QHash<QSt
 QString redrawnThemeName(bool dark) { return dark ? QStringLiteral("win11-redrawn-dark") : QStringLiteral("win11-redrawn"); }
 
 bool g_preferWindows = false;   // Settings Appearance/IconTheme (default fluent); EXPLORER_ICON_SET overrides it
+bool g_preferDownloaded = false;   // Settings Appearance/PreferDownloadedIcons: the downloaded .ico before the project's drawing
 
 // EXPLORER_ICON_SET=fluent|windows wins over the preference (tests, screenshots); anything else is ignored. `windows` still needs a loaded,
 // verified cache: nothing here can make the app download.
@@ -259,6 +260,8 @@ private:
 bool ExplorerIcons::windowsSetActive() { return windowsSetInUse(); }
 void ExplorerIcons::setWindowsSetPreferred(bool windows) { g_preferWindows = windows; }
 bool ExplorerIcons::windowsSetPreferred() { return g_preferWindows; }
+void ExplorerIcons::setDownloadedIconsPreferred(bool preferred) { g_preferDownloaded = preferred; }
+bool ExplorerIcons::downloadedIconsPreferred() { return g_preferDownloaded; }
 bool ExplorerIcons::hasRedrawnArt(const QString& name) {
     if(name.isEmpty() || !(windowsSetInUse() || redrawnInEveryTheme(name))) return false;
     const auto redrawn = redrawnRegistry().constFind(name);
@@ -273,11 +276,13 @@ QString ExplorerIcons::redrawnArtPath(const QString& name, bool dark) {
     const QString path = QStringLiteral(":/icons/") + redrawnThemeName(dark) + QStringLiteral("/scalable/") + redrawn.value() + QStringLiteral(".svg");
     return QFile::exists(path) ? path : QString();
 }
-bool ExplorerIcons::hasWindowsArt(const QString& name) { return !name.isEmpty() && windowsSetInUse() && WindowsIcons::hasRole(name); }
+bool ExplorerIcons::hasWindowsArt(const QString& name) {
+    return !name.isEmpty() && windowsSetInUse() && WindowsIcons::hasRole(name) && (g_preferDownloaded || !hasRedrawnArt(name));
+}
 QString ExplorerIcons::iconSetName() { return windowsSetInUse() ? QStringLiteral("windows") : QStringLiteral("fluent"); }
 
 QString ExplorerIcons::themeName(bool dark) {
-    if(windowsSetInUse()) return WindowsIcons::themeName();
+    if(windowsSetInUse()) return g_preferDownloaded ? WindowsIcons::themeName() : redrawnThemeName(dark);
     return dark ? QStringLiteral("win11-fluent-dark") : QStringLiteral("win11-fluent");
 }
 
@@ -340,8 +345,9 @@ void ExplorerIcons::installTheme() {
         QIcon::setThemeSearchPaths(paths);   // always set: a re-downloaded theme has the same name, Qt must look again
     }
     if(QIcon::themeName() != theme) QIcon::setThemeName(theme);
-    // Windows: win11-windows (downloaded icons) -> the redrawn theme (Inherits win11-fluent[-dark]) -> Fluent. Fluent mode: Fluent only.
-    const QString fallback = windowsSetInUse() ? redrawnThemeName(dark) : fluent;
+    // Windows: win11-redrawn[-dark] (Inherits win11-windows, the downloaded icons, then win11-fluent[-dark]). With "prefer downloaded icons":
+    // win11-windows -> the redrawn theme -> Fluent. Fluent mode: Fluent only.
+    const QString fallback = !windowsSetInUse() || !g_preferDownloaded ? fluent : redrawnThemeName(dark);
     if(QIcon::fallbackThemeName() != fallback) QIcon::setFallbackThemeName(fallback);
 }
 

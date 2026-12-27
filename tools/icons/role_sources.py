@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Which layer of the Windows icon theme answers each role (docs/fidelity/icon-themes.md).
 
-Per role, in this order: (1) Hayden = a file of HaydenReeve/WindowsIcons is named for it in tools/icons/windows-icon-roles.json (downloaded by the
-user, never stored here); (2) Redraw = the project's own hand-drawn SVG (icons/clean/mapping.json has a `file`); (3) Fluent = the role has
+Per role, in this order: (1) Redraw = the project's own hand-drawn SVG (icons/clean/mapping.json has a `file`); (2) Hayden = no drawing, and a file
+of HaydenReeve/WindowsIcons is named for the role in tools/icons/windows-icon-roles.json (downloaded by the user, never stored here; a role that has
+both shows the downloaded file only with "Prefer downloaded icons"); (3) Fluent = the role has
 neither and keeps its Fluent SVG, or, when Fluent has none either, the app's own painter ("legacy painter").
 The 167 roles are the union of the names of icons/clean/mapping.json, icons/fluent/mapping.json and windows-icon-roles.json.
 
@@ -39,17 +40,17 @@ def table():
     supplied = {e['id']: e['refs'][0] for e in load('icons/clean/provenance.json')['icons'] if e.get('method') == 'user-supplied'}
     rows = []
     for name in sorted(set(clean) | set(fluent) | set(hay)):
-        if name in hay:
-            src, detail = 'hayden', hay[name]['file']
-        elif clean.get(name, {}).get('file'):
+        if clean.get(name, {}).get('file'):
             src, detail = 'redrawn', 'icons/clean/svg/' + clean[name]['file']
+        elif name in hay:
+            src, detail = 'hayden', hay[name]['file']
         elif name in fluent:
             src, detail = 'fluent', 'icons/fluent/svg/' + fluent[name]['file']
         else:
             src, detail = 'painter', ''
         aliases = sorted(set((clean.get(name) or {}).get('aliases', [])) | set((fluent.get(name) or {}).get('aliases', [])) | set((hay.get(name) or {}).get('aliases', [])))
         rows.append({'role': name, 'category': cats['roles'].get(name, '?'), 'source': src, 'file': detail, 'aliases': aliases,
-                     'also_redrawn': src == 'hayden' and bool(clean.get(name, {}).get('file')), 'also_fluent': name in fluent, 'user_supplied': supplied.get(name, '')})
+                     'also_downloaded': hay[name]['file'] if src == 'redrawn' and name in hay else '', 'also_fluent': name in fluent, 'user_supplied': supplied.get(name, '')})
     return rows, cats['categories']
 
 
@@ -69,7 +70,7 @@ def markdown():
         out += [f'#### {CAT_TITLE.get(cat, cat)}: {len(sub)} roles (Hayden {n["hayden"]}, Redraw {n["redrawn"]}, Fluent {n["fluent"] + n["painter"]})', '',
                 '| Role (app name) | Source | File |', '|---|---|---|']
         for r in sub:
-            extra = ' (also redrawn; Hayden wins)' if r['also_redrawn'] else ''
+            extra = f' (downloaded `{r["also_downloaded"]}` only if preferred)' if r['also_downloaded'] else ''
             if r['user_supplied'] and r['source'] == 'redrawn':
                 how = SUPPLIED_NOTE.get(r['user_supplied'], '')
                 extra += f' — **supplied by the user** (`{r["user_supplied"]}`' + (f', {how}' if how else '') + ')'

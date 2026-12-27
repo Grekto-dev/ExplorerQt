@@ -57,6 +57,17 @@ foreach(_dpr IN ITEMS 1.5 2)
     add_test(NAME explorer-large-icons-dpr-${_dpr} COMMAND tst_largeicons)
     set_tests_properties(explorer-large-icons-dpr-${_dpr} PROPERTIES ENVIRONMENT "EXPLORER_ICON_SET=fluent;QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 200)
 endforeach()
+# The mark of a symbolic link in the bottom left quadrant of the icon, in every view mode (main window and dialog list), both icon themes.
+if(EXPLORER_TEST_HOOKS)   # the synthetic Windows set needs the hooks
+    add_executable(tst_linkbadge content/tst_linkbadge.cpp)
+    target_compile_options(tst_linkbadge PRIVATE -fexceptions)
+    target_include_directories(tst_linkbadge PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/common)
+    target_link_libraries(tst_linkbadge PRIVATE pcmanfm-core Qt6::Test Qt6::Network)
+    foreach(_dpr IN ITEMS 1 1.5 2)
+        add_test(NAME link-badge-dpr-${_dpr} COMMAND tst_linkbadge)
+        set_tests_properties(link-badge-dpr-${_dpr} PROPERTIES ENVIRONMENT "QT_SCALE_FACTOR=${_dpr};QT_QPA_PLATFORM=offscreen;QT_LOGGING_RULES=qt.qpa.*=false;LD_LIBRARY_PATH=${_private_fm_prefix}/lib:$ENV{LD_LIBRARY_PATH}" TIMEOUT 500)
+    endforeach()
+endif()
 # Wave 22: the view mode / sort of each folder persists (per folder, default = last choice, atomic file written at once).
 add_executable(tst_viewpersist content/tst_viewpersist.cpp)
 target_compile_options(tst_viewpersist PRIVATE -fexceptions)

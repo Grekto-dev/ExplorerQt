@@ -1,7 +1,7 @@
 # Clean-room icons (phase 7): own artwork, today layer 2 of the Windows theme
 
 **Current state (wave 16).** The artwork (`icons/clean/svg/`, 306 files with size variants and `.dark`; 155 redrawn names, 129 aliases) is
-**layer 2 of the Windows icon theme**: Hayden (downloaded) > this redesign > Fluent. It is **always** compiled (Qt resource `redrawn_icons`, generated
+**the first layer of the Windows icon theme**: this redesign > Hayden (downloaded) > Fluent ("Prefer downloaded icons" swaps the first two). It is **always** compiled (Qt resource `redrawn_icons`, generated
 at configuration time by `tools/icons/build_clean_theme.py`: themes `win11-redrawn` and `win11-redrawn-dark`, `Inherits=win11-fluent[-dark]`) and is only
 consulted when the Windows theme is active; the Fluent theme is pure Fluent. **There is no longer a «clean» selector**: no `EXPLORER_ICON_THEME`, no
 `Appearance/IconSet`, no «redesenhados» (redrawn) checkbox and no `EXPLORER_ICON_SET=clean`; the user's choice is only `IconTheme=fluent|windows`
@@ -15,7 +15,7 @@ The process rules (source = only the VM screen, no automatic tracing, captures o
 |---|---|
 | Compilation | `pcmanfm/CMakeLists.txt`: `explorer_generate_clean_theme` → `redrawn_icons` (`:/icons/win11-redrawn[-dark]/…`, `:/icons/redrawn-names.json`, `:/icons/redrawn-aliases.json`) and `address_glyphs` (`:/address-glyphs/addressbar-*.svg`). Always, in every build. |
 | When it applies | `ExplorerIcons::hasRedrawnArt(name)`: Windows theme in use (validated cache loaded) **and** the name has artwork in both schemes. Without a validated cache: false for everything (pure Fluent), except the roles shared by both themes: `terminal` ([terminal-icon.md](terminal-icon.md)) and the commands of the selection ([image-actions.md](image-actions.md)). |
-| Live switch | `Application::setWindowsIconTheme(bool)`: `ExplorerIcons::installTheme()` (Qt theme = `win11-windows`, fallback = `win11-redrawn[-dark]`, which inherits Fluent), `Fm::IconInfo::updateQIcons()`, `QEvent::ThemeChange` on every window. The interface points with their own painter decide again on every paint. |
+| Live switch | `Application::setWindowsIconTheme(bool)`: `ExplorerIcons::installTheme()` (Qt theme = `win11-redrawn[-dark]`, which inherits `win11-windows` and Fluent; with downloaded icons preferred, theme = `win11-windows`, fallback = `win11-redrawn[-dark]`), `Fm::IconInfo::updateQIcons()`, `QEvent::ThemeChange` on every window. The interface points with their own painter decide again on every paint. |
 | Size variants | `ThemedSvgEngine` keeps only the **name** and resolves the file when painting: size in **device pixels**; if `<name>@N.svg` exists with an exact N it uses it (`NxN/<context>/`), otherwise the `scalable` one (16 → `@16`, 32 → `@32`, 48 → `@48` where they exist; with DPR 2, 16 logical use `@32`; fractional DPR: see `icons-clean-dpr.md` (not published), a file that was not restored). |
 | Light/dark | Colored without `.dark.svg`: the same file in both schemes. Monochrome: `currentColor`/`{{ink}}` become the palette color (`palette.json`) in each generated theme, with a minimum contrast of 3:1 guaranteed by the generator and measured on the pixels by the test. |
 | States | Disabled = Normal at 0.36 opacity. |
@@ -212,7 +212,7 @@ runs `cleanroom_check` beforehand and refuses to delete a theme directory that d
 ## Build option `EXPLORER_ICON_THEME` (OBSOLETE)
 
 This build option ceased to exist in wave 15/16: the redesign's qrc (`redrawn_icons`) is **always** compiled and is only consulted when the
-user chooses the «Windows» theme at run time (Hayden → redesign → Fluent cascade; see `icon-themes.md`). The Fluent theme (default) never uses
+user chooses the «Windows» theme at run time (redesign → Hayden → Fluent cascade; see `icon-themes.md`). The Fluent theme (default) never uses
 the redesign. The old sentence «before going to `main`/release the default must go back to `fluent`» (antes de ir para `main`/release o padrão deve voltar a `fluent`) is **fulfilled**: the default is Fluent. The owner's decision
 on the legal risk was made on 2026-11-27 and **confirmed again by the owner** on the same date (see «Risco legal» (Legal risk), below). The command block that
 follows describes only the historical build flow and no longer applies.

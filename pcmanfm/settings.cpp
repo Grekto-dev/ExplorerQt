@@ -683,6 +683,7 @@ bool Settings::loadFile(QString filePath) {
     // Appearance/IconTheme: "windows" only when written exactly so; anything else (absent, unknown, the old Appearance/IconSet key
     // of the removed "clean" theme) is Fluent. Reading never triggers a download: the app verifies the cache before it applies it.
     windowsIconTheme_ = settings.value(QStringLiteral("IconTheme")).toString().trimmed().compare(QStringLiteral("windows"), Qt::CaseInsensitive) == 0;
+    preferDownloadedIcons_ = settings.value(QStringLiteral("PreferDownloadedIcons"), false).toBool();
     themePreference_ = ExplorerTheme::fromString(settings.value(QStringLiteral("Theme")).toString());
     settings.endGroup();
 
@@ -928,6 +929,7 @@ void Settings::writeValues(Writer& settings) {
     settings.beginGroup(QStringLiteral("Appearance"));
     settings.remove(QStringLiteral("IconSet"));   // the old "clean" theme key
     settings.setValue(QStringLiteral("IconTheme"), windowsIconTheme_ ? QStringLiteral("windows") : QStringLiteral("fluent"));
+    settings.setValue(QStringLiteral("PreferDownloadedIcons"), preferDownloadedIcons_);
     settings.setValue(QStringLiteral("Theme"), ExplorerTheme::toString(themePreference_));
     settings.endGroup();
 

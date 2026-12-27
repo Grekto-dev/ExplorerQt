@@ -148,8 +148,10 @@ private Q_SLOTS:
         WindowsIcons::setCacheRootForTest(cache_);
         buildFixture();
         ExplorerIcons::setWindowsSetPreferred(false);
+        ExplorerIcons::setDownloadedIconsPreferred(true);   // these tests are about the downloaded layer; the default order: tst_windowstheme
     }
     void cleanup() {
+        ExplorerIcons::setDownloadedIconsPreferred(false);
         ExplorerIcons::setWindowsSetPreferred(false);
         WindowsIcons::removeCache();
         for(const QString& n : QDir(root_.path()).entryList(QDir::AllEntries | QDir::NoDotAndDotDot)) { QDir d(root_.filePath(n)); if(d.exists()) d.removeRecursively(); else QFile::remove(root_.filePath(n)); }
@@ -583,7 +585,7 @@ private Q_SLOTS:
         QCOMPARE(QIcon::fallbackThemeName(), QStringLiteral("win11-redrawn-dark"));   // w16: Windows -> redrawn (dark twin) -> Fluent (dark)
         QFile index(QStringLiteral(":/icons/win11-redrawn-dark/index.theme"));
         QVERIFY(index.open(QIODevice::ReadOnly));
-        QVERIFY(index.readAll().contains("Inherits=win11-fluent-dark"));
+        QVERIFY(index.readAll().contains("Inherits=win11-windows,win11-fluent-dark"));
         QVERIFY(near(centre(ExplorerIcons::icon(QStringLiteral("folder")).pixmap(32, 32).toImage()), red_));   // colour art: the same in both schemes
     }
     void theEnvironmentCanPinFluentButNeverStartsADownload() {

@@ -926,6 +926,15 @@ public:
         windowsIconTheme_ = windows;
     }
 
+    // Appearance/PreferDownloadedIcons (default off): in the Windows theme the downloaded icons go before the project's own drawings.
+    bool preferDownloadedIcons() const {
+        return preferDownloadedIcons_;
+    }
+
+    void setPreferDownloadedIcons(bool preferred) {
+        preferDownloadedIcons_ = preferred;
+    }
+
     // Appearance/Theme: system (default; follows the desktop live), light or dark (Preferences > View > Tema).
     ThemePreference themePreference() const {
         return themePreference_;
@@ -1212,6 +1221,7 @@ private:
     bool centeredStatusInfo_ = false;
     bool newTabOpensHome_ = true;
     bool windowsIconTheme_ = false;
+    bool preferDownloadedIcons_ = false;
     ThemePreference themePreference_ = ThemePreference::System;
     QString language_ = QStringLiteral("en");
     int maxSearchHistory_;

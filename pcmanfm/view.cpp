@@ -56,6 +56,7 @@
 #include <QTreeView>
 #include <QListView>
 #include <QPaintEvent>
+#include "explorerbadges.h"
 #include "explorercolumnfilter.h"
 #include "explorercontent.h"
 #include "explorerhoverselect.h"
@@ -134,6 +135,7 @@ void View::applyRubberBandStyle() {
         localStyle->setParent(child);
         child->setStyle(localStyle);
     }
+    explorerPlaceLinkBadge(child);   // libfm made a new delegate with the mode
     child->viewport()->installEventFilter(this);
     child->installEventFilter(this);
     ExplorerScroll::Area::watch(child, {{}, [this] { hoverSelect_->park(); }, false, true, [child] { showKeyboardFocus(child); }});   // before this filter and libfm's

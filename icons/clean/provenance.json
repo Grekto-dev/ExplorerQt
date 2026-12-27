@@ -1261,14 +1261,14 @@
   {
    "id": "drive-network",
    "family": "F3",
-   "ref_sha256": "3e18726a2c9f27c8b20651ab3389403a6b1cecc64b570ce3669658e8aba397bb",
-   "refs": [
-    "shell/thispc/data-(-host.lan)-(z-)@256"
-   ],
+   "ref_sha256": "a517bdf7bf0e2fbca2cccdf984cf33b33d89d70520cead3883235dfaef93f802",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"measured_colours\": {\"body\": \"as drive-network-disconnected\", \"led\": \"#00FF00/#00B300 (from C: LED)\"}, \"notes\": \"CONNECTED network drive was NOT captured (only Z: disconnected). Derived from the measured Z: body without the X and with the fixed-disk green LED; state colours are unmeasured.\", \"unmeasured\": true}"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; our disk on a horizontal pipe with a green sleeve and short grey ends"
   },
   {
    "id": "drive-network-disconnected",
@@ -1298,14 +1298,26 @@
   {
    "id": "drive-network@16",
    "family": "F3",
-   "ref_sha256": "6395ff3a781f26f841b0d62cb0e86dfaee4dcf33a3ca801b3c762f43a28020a7",
-   "refs": [
-    "shell/thispc/data-(-host.lan)-(z-)@16"
-   ],
+   "ref_sha256": "67e44ac8e5dfe78603645b169bf759a0734a4da78069d6a96561c3a8baf81413",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"notes\": \"derived from drive-network-disconnected@16 without the X; green LED pixel #45F645 from the C: @16 art\", \"unmeasured\": true}"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; our disk on a horizontal pipe with a green sleeve and short grey ends; hand-made 16 px variant"
+  },
+  {
+   "id": "drive-network@32",
+   "family": "F3",
+   "ref_sha256": "170dbdc2248b15306e9025f6b1c4849dc775623744b54056993d57b9c32d51d1",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; our disk on a horizontal pipe with a green sleeve and short grey ends; hand-made 32 px variant"
   },
   {
    "id": "drive-system",
@@ -2022,107 +2034,110 @@
   {
    "id": "file-lnk-overlay",
    "family": "F2",
-   "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
-   "refs": [
-    "shell/file/lnk-file@256"
-   ],
+   "ref_sha256": "9e297572c6d0a18bb3f560eedfe15b1da9baa988d3d2e6825589176c2636c20a",
+   "refs": [],
    "reference_fallback": false,
-   "references": [
-    {
-     "id": "shell/file/lnk-file@256",
-     "sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
-     "file": "F2-arquivos/files-dark-100-xl/shell_file_lnk-file_at_256.png",
-     "size": 256,
-     "theme": "dark",
-     "view": "tile-of-lnk",
-     "fit_only": true,
-     "crop_box": [
-      0,
-      199,
-      46,
-      247
-     ]
-    }
-   ],
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d2",
-   "date": "2026-11-21",
-   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile; detail: shortcut arrow badge drawn alone from the tile region of the .lnk captures (fit-only comparison)"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; white rounded square with a straight blue arrow up and to the right, in the lower left corner of the box the badge is painted in (half of the icon)"
   },
   {
    "id": "file-lnk-overlay@16",
    "family": "F2",
-   "ref_sha256": "24e82d54125910b1de4e7f45d1b865b990f84f1f7497cfbf9a432d930ac5864b",
-   "refs": [
-    "list16/details/atalho-doc"
-   ],
+   "ref_sha256": "a7783c29f95d2b06217b4ea91fa2412135307f1d96646589eef4794d519a2286",
+   "refs": [],
    "reference_fallback": false,
-   "references": [
-    {
-     "id": "list16/details/atalho-doc",
-     "sha256": "24e82d54125910b1de4e7f45d1b865b990f84f1f7497cfbf9a432d930ac5864b",
-     "file": "P2-crops/F1/F2/list16__details__atalho-doc__normal__d100__S1-d1-base.png",
-     "size": 16,
-     "theme": "dark",
-     "view": "tile-of-list16",
-     "fit_only": true,
-     "crop_box": [
-      2,
-      10,
-      13,
-      22
-     ]
-    },
-    {
-     "id": "list16/details/atalho-doc",
-     "sha256": "a28e855c987a56a75983034f139a5ff9ff1b0f1062a5ef433900136f5dda67f8",
-     "file": "P2-crops/F1/F2/list16__details__atalho-doc__normal__l100__S1-l1-base.png",
-     "size": 16,
-     "theme": "light",
-     "view": "tile-of-list16",
-     "fit_only": true,
-     "crop_box": [
-      2,
-      10,
-      13,
-      22
-     ]
-    }
-   ],
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d2",
-   "date": "2026-11-21",
-   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile; detail: shortcut arrow badge drawn alone from the tile region of the .lnk captures (fit-only comparison)"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; white rounded square with a straight blue arrow up and to the right, in the lower left corner of the box the badge is painted in (half of the icon); hand-made 16 px variant"
   },
   {
    "id": "file-lnk-overlay@32",
    "family": "F2",
-   "ref_sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
-   "refs": [
-    "shell/file/lnk-file@256"
-   ],
-   "reference_fallback": true,
-   "references": [
-    {
-     "id": "shell/file/lnk-file@256",
-     "sha256": "c17e224d0e902a0ee9a957ab8687b8a1edf0c5c169243a45c5aa01381ca8d983",
-     "file": "F2-arquivos/files-dark-100-xl/shell_file_lnk-file_at_256.png",
-     "size": 256,
-     "theme": "dark",
-     "view": "tile-of-lnk",
-     "fit_only": true,
-     "crop_box": [
-      0,
-      199,
-      46,
-      247
-     ]
-    }
-   ],
+   "ref_sha256": "0b86a813a3137d435ca04e84d7410c3d8d9c894f012d5622710ab370c56a3693",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d2",
-   "date": "2026-11-21",
-   "notes": "measured_colours: page outline #797774, page fill #FAFAFA, text lines #ADADAD (dark 256 px crop, same in light); geometry: 256 px sheet 167x222 px (3 px outline, fold 49 px), 32 px sheet 23x30 (1 px outline, fold 6), 16 px sheet 12x16 (1 px outline, fold 3); emblem_colours: arrow #0178D4 on white tile; detail: shortcut arrow badge drawn alone from the tile region of the .lnk captures (fit-only comparison)"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; white rounded square with a straight blue arrow up and to the right, in the lower left corner of the box the badge is painted in (half of the icon); hand-made 32 px variant"
+  },
+  {
+   "id": "file-lnk-overlay@12",
+   "family": "F2",
+   "ref_sha256": "7a5c606166c5f4725f3ef851f3b0def7654835fd177deb13171bedfb2242ad30",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; white rounded square with a straight blue arrow up and to the right, in the lower left corner of the box the badge is painted in (half of the icon); hand-made 12 px variant"
+  },
+  {
+   "id": "file-lnk-overlay@24",
+   "family": "F2",
+   "ref_sha256": "cf8e95b685542694a5a9e7fdda5ec42375baad6399e0563d16ea9ea5811f8ac0",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; white rounded square with a straight blue arrow up and to the right, in the lower left corner of the box the badge is painted in (half of the icon); hand-made 24 px variant"
+  },
+  {
+   "id": "file-lnk-overlay@36",
+   "family": "F2",
+   "ref_sha256": "d707f8331b68513f5a662ece0771e336cf0267ca3ba1946dcb8e71bf0c2bdc12",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; white rounded square with a straight blue arrow up and to the right, in the lower left corner of the box the badge is painted in (half of the icon); hand-made 36 px variant"
+  },
+  {
+   "id": "file-lnk-overlay@48",
+   "family": "F2",
+   "ref_sha256": "ae08b6cd020fffc20227453200e0407c2a113a9a701f25fefdedf074663907e7",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; white rounded square with a straight blue arrow up and to the right, in the lower left corner of the box the badge is painted in (half of the icon); hand-made 48 px variant"
+  },
+  {
+   "id": "file-lnk-overlay@53",
+   "family": "F2",
+   "ref_sha256": "7296a55fe8d8b57daaef453e5a9562f8b760e492bdf630f3073f5a2b405ba047",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; white rounded square with a straight blue arrow up and to the right, in the lower left corner of the box the badge is painted in (half of the icon); hand-made 53 px variant"
+  },
+  {
+   "id": "file-lnk-overlay@8",
+   "family": "F2",
+   "ref_sha256": "55af01d1a5341d3db3dc3d80368ef323a903688e2f10e61e4b9177de60f7d882",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; white rounded square with a straight blue arrow up and to the right, in the lower left corner of the box the badge is painted in (half of the icon); hand-made 8 px variant"
   },
   {
    "id": "file-msi",
@@ -3466,6 +3481,66 @@
    "notes": "{\"geometry\": \"see tools/icons/drivers/d1_draw.py\", \"main_ref\": \"navpane/inicio/icone dark/100\", \"text\": \"House measured against the P2 nav-pane icon at 16 px, dark and light at 100 % (normal-recolhido). Orange roof #EE8308->#D44700, grey body and 4 px doorway; the roof tips meet the viewBox sides without being clipped.\"}"
   },
   {
+   "id": "user-home",
+   "family": "F1",
+   "ref_sha256": "fe2ff3be9e7cadcf78b57e9ed0ff7e93676330c0ecf53a01727435749b1c00dc",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; our folder with a head-and-bust figure on the front (no figure in the pixel variants: they are the plain folder of this set)"
+  },
+  {
+   "id": "user-home@16",
+   "family": "F1",
+   "ref_sha256": "28bf7cc2ecbdb0a46bf05a157bfb36d20da450821e351aa08755806bd0e4a0ea",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; the plain folder of this set at 16 px, without the figure (16 px wide)"
+  },
+  {
+   "id": "user-home@24",
+   "family": "F1",
+   "ref_sha256": "dc05f1e7aee839d9f640b3b7bc13a33c3de6a4f0ba17bd9a3e352305e19db403",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; the plain folder of this set at 24 px, without the figure"
+  },
+  {
+   "id": "user-home@32",
+   "family": "F1",
+   "ref_sha256": "c45932c57c5bbb32c3af8a289a6691a4082c796113adea60e22949dd8973ed2a",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; the plain folder of this set at 32 px, without the figure"
+  },
+  {
+   "id": "user-home@48",
+   "family": "F1",
+   "ref_sha256": "0c296b30d97317d14de0013ad7e5c91e295a250e2beec2296982cae40b576d1b",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; the plain folder of this set at 48 px, without the figure"
+  },
+  {
    "id": "image",
    "family": "F2",
    "ref_sha256": "61e1a92834007e44a1f0d6b5d639fdcc063f0608b5de1f85d636f001dfba1033",
@@ -4383,52 +4458,74 @@
   {
    "id": "recycle-bin-empty",
    "family": "F3",
-   "ref_sha256": "e78aeb201d9d0f212f3de575c9d3bb30b8c4b7710df6eecedb6a22d1493b335d",
-   "refs": [
-    "shell/special/recycle-bin-empty@desktop"
-   ],
+   "ref_sha256": "27deb45a5be8ead3ba7c1fd7c81938191c8aa764c73b016267881f8a6f2a4b09",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"reference\": \"36x42 px empty bin ink at 100% on the dark Desktop; comparison uses the selection background #83ACC8. The capture shows the composite, not the source alpha\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; translucent bin with straight sides, open mouth, white front rim, floor seen in perspective, three separate folded arrows of our own construction"
   },
   {
    "id": "recycle-bin-empty@16",
    "family": "F3",
-   "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
-   "refs": [
-    "full/recycle-dark-100-v1-p0.png",
-    "full/p2-S9-d1-bin-none.png"
-   ],
+   "ref_sha256": "426c42697cd209f72bd15c8d9ce2a25b5fb99422755e959ef8c8040b25633296",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"reference\": \"empty Recycle Bin tab icon at 100%, crop [24,15,40,33] in both full captures; first capture is primary (#1A2126), pass 2 is the second comparison (#261D1A)\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"glass\": \"#FFFFFF -> #C0C8CD; fill-opacity 0.82 (about 0.8) is a visual adjustment, not a measurement: the two composites are incompatible with a common source colour and alpha\", \"base\": \"#ADB2B6\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; translucent bin with straight sides, open mouth, white front rim, floor seen in perspective, three separate folded arrows of our own construction; hand-made 16 px variant"
+  },
+  {
+   "id": "recycle-bin-empty@32",
+   "family": "F3",
+   "ref_sha256": "c9bd8cf6fe63647805e66e3fd972ead3c896da81e0810bc3b8e46c7f2e2a81c5",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; translucent bin with straight sides, open mouth, white front rim, floor seen in perspective, three separate folded arrows of our own construction; hand-made 32 px variant"
   },
   {
    "id": "recycle-bin-full",
    "family": "F3",
-   "ref_sha256": "4470965f6aa062bae967f9dd7180624044bfc6317bc524901baf8af96aa20258",
-   "refs": [
-    "shell/special/recycle-bin-full@desktop"
-   ],
+   "ref_sha256": "f2baa75427a903fcd3cb9a3d72ed3fb0f422f01966edec936ad9a4f754b62ee3",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"reference\": \"36x44 px full bin ink at 100% on the dark Desktop; comparison uses the selection background #83ACC8. The capture shows the composite, not the source alpha\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\", \"paper\": \"hand-drawn approximation with gradient #FAFBFB -> #E4EAED\"}}"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; the same translucent bin filled with crumpled paper typed facet by facet, three folded arrows of our own construction; written compactly (relative path data, same geometry) to fit the 16 KB limit"
   },
   {
    "id": "recycle-bin-full@16",
    "family": "F3",
-   "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
-   "refs": [
-    "full/recycle-dark-100-v1-p0.png",
-    "full/p2-S9-d1-bin-none.png"
-   ],
+   "ref_sha256": "71e7eece8373ce99b0cb12f75a15c26bb05aef3517570c7454fec57abe3cd937",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"reference\": \"references inherited from recycle-bin-empty@16 (empty tab only); no full-bin 16 px art was captured or measured (UNMEASURED)\", \"derived_from\": \"recycle-bin-empty@16\", \"notes\": \"empty-bin group moved down 1 px with an approximate paper pile (#F3F6F7); glass fill-opacity 0.82 inherits the visual adjustment, not a measurement\", \"unmeasured\": true}"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; the same translucent bin filled with crumpled paper typed facet by facet, three folded arrows of our own construction; hand-made 16 px variant"
+  },
+  {
+   "id": "recycle-bin-full@32",
+   "family": "F3",
+   "ref_sha256": "93fcf06ae0fdab0a222451ac3fec0563d95b384d2680b172ed5933ecf7d8d676",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; the same translucent bin filled with crumpled paper typed facet by facet, three folded arrows of our own construction; hand-made 32 px variant"
   },
   {
    "id": "recycle-empty",
@@ -5456,27 +5553,38 @@
   {
    "id": "trash",
    "family": "F3",
-   "ref_sha256": "e78aeb201d9d0f212f3de575c9d3bb30b8c4b7710df6eecedb6a22d1493b335d",
-   "refs": [
-    "shell/special/recycle-bin-empty@desktop"
-   ],
+   "ref_sha256": "27deb45a5be8ead3ba7c1fd7c81938191c8aa764c73b016267881f8a6f2a4b09",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"reference\": \"same dark Desktop crop and identical SVG as recycle-bin-empty; comparison background #83ACC8\", \"light_theme\": \"UNMEASURED\", \"svg_colours\": {\"base\": \"#B3BAC0 -> #A5ABB0 -> #9CA1A6\", \"glass\": \"#FEFDFC -> #BBCBD5; fill-opacity 0.85 is a drawing choice, not a measurement\", \"rim\": \"#EEF2F5 highlight band\", \"symbol\": \"hand-drawn folded arrows #0091E6 / #0068BA\"}}"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; same drawing as recycle-bin-empty"
   },
   {
    "id": "trash@16",
    "family": "F3",
-   "ref_sha256": "81aacc0c05cea8309b270c817ab5d8b979faae8c45cf085e1a68aeae44650125",
-   "refs": [
-    "full/recycle-dark-100-v1-p0.png",
-    "full/p2-S9-d1-bin-none.png"
-   ],
+   "ref_sha256": "426c42697cd209f72bd15c8d9ce2a25b5fb99422755e959ef8c8040b25633296",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
    "method": "hand-drawn",
-   "author": "p7-d3",
-   "date": "2026-11-21",
-   "notes": "{\"reference\": \"same empty Recycle Bin tab crops and identical SVG as recycle-bin-empty@16\", \"light_theme\": \"UNMEASURED\", \"notes\": \"glass fill-opacity 0.82 is a visual adjustment, not a measurement\"}"
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; same drawing as recycle-bin-empty; hand-made 16 px variant"
+  },
+  {
+   "id": "trash@32",
+   "family": "F3",
+   "ref_sha256": "c9bd8cf6fe63647805e66e3fd972ead3c896da81e0810bc3b8e46c7f2e2a81c5",
+   "refs": [],
+   "reference_fallback": false,
+   "references": [],
+   "method": "hand-drawn",
+   "author": "p21-icons5",
+   "date": "2026-12-26",
+   "notes": "drawn by hand from typed coordinates after a written description only, with no visual reference (no capture, no vendor file, the previous drawing not opened); the description carried sizes, layout and colour values measured on screen captures; ref_sha256 is the SHA-256 of this drawing itself; approved by the project owner; same drawing as recycle-bin-empty; hand-made 32 px variant"
   },
   {
    "id": "tree-expand",

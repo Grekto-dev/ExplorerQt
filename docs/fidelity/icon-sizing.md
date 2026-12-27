@@ -2,7 +2,7 @@
 
 User request: in "Ícones grandes" (Large icons) the file types showed very different visual sizes (small `.mp4`, large and wide `.pdf`, large and dark `.ps1`,
 `.txt` with a narrow sheet). This document measures the problem, measures the Windows rule and describes the normalization done **once**, at
-render time, downstream of the three layers of the Windows theme (downloaded Hayden → own redraw → Fluent) and of Fluent.
+render time, downstream of the three layers of the Windows theme (own redraw → downloaded Hayden → Fluent) and of Fluent.
 
 ## Measured causes
 
