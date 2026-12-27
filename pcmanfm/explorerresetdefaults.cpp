@@ -373,7 +373,8 @@ Result run(const Choice& choice) {
     settings.save();
 
     QStringList backups = backupsIn(profile);
-    while(backups.size() > kBackupsKept) QDir(profile + QLatin1Char('/') + backups.takeFirst()).removeRecursively();
+    backups.removeAll(QFileInfo(result.backup).fileName());   // never the one just made, also when the clock was set back
+    while(backups.size() > kBackupsKept - 1) QDir(profile + QLatin1Char('/') + backups.takeFirst()).removeRecursively();
     return result;
 }
 

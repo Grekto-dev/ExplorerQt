@@ -589,6 +589,15 @@ private Q_SLOTS:
         QVERIFY(backups().first().startsWith(u"backup-2022"_s));
     }
 
+    // A clock that was set back (a second system on the same machine) names the older copies after the new one: the one just made is not the one removed
+    void theCopyJustMadeSurvivesAClockSetBack() {
+        for(const char* name : {"backup-29990101-000000", "backup-29990101-000001", "backup-29990101-000002"}) put(inProfile(QLatin1String(name)) + u"/f"_s, "x");
+        const auto result = ExplorerResetDefaults::run({});
+        QVERIFY(result.done);
+        QVERIFY2(QFileInfo::exists(result.backup + u"/settings.conf"_s), qPrintable(result.backup));
+        QCOMPARE(backups().size(), 3);
+    }
+
     // ---- the screen ------------------------------------------------------------------------------------------------------------------------
     void theOpenWindowFollowsAtOnce() {
         loadProfile(changedText(fresh_));
