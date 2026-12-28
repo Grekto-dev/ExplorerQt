@@ -15,6 +15,7 @@
 #include "explorerfileicon.h"
 #include "explorericons.h"
 #include "explorerlibraries.h"
+#include "explorerlibraryrename.h"
 #include "explorersafetext.h"
 #include "explorerstyle_nav.h"
 
@@ -208,6 +209,31 @@ void ExplorerHomePage::setListCollapsed(bool c) {
     relayout();
     notifyStatus();
     viewport()->update();
+}
+
+int ExplorerHomePage::libraryOfTile(const QString& key) const {
+    if(!keyIsTile(key) || !ExplorerLibraries::keepsChoices()) return -1;
+    const auto of = [this, &key](int i) { return i >= 0 && i < tiles_.size() && tiles_.at(i).known && tileKey(tiles_.at(i).uri) == key ? ExplorerLibraries::idOfKey(tiles_.at(i).iconRole) : -1; };
+    if(const int pointed = of(pointedTile_); pointed >= 0) return pointed;
+    for(int i = 0; i < tiles_.size(); ++i)
+        if(const int library = of(i); library >= 0) return library;
+    return -1;
+}
+
+void ExplorerHomePage::renameLibraryTile(const QString& key) {
+    const int library = libraryOfTile(key);
+    if(library < 0) return;
+    const QPointer<ExplorerHomePage> self(this);
+    ExplorerLibraryRename::start(this, ExplorerLibraries::Id(library), [self, library] {
+        if(!self) return QRect();
+        for(int i = 0; i < self->tiles_.size(); ++i) {
+            const auto& tile = self->tiles_.at(i);
+            if(!tile.known || ExplorerLibraries::idOfKey(tile.iconRole) != library) continue;
+            const QRect box = self->tileHitRect(i);
+            return QRect(box.x() + kTileTextX - 5, box.y() + kTileNameY - 3, box.width() - kTileTextX - 3, kTileLineH + 6);
+        }
+        return QRect();
+    });
 }
 
 QStringList ExplorerHomePage::tileUris() const { QStringList l; for(const auto& t : tiles_) l << t.uri; return l; }
@@ -497,6 +523,8 @@ void ExplorerHomePage::moveCurrent(int dx, int dy, Qt::KeyboardModifiers mods) {
 // The window's Copy acts on the file list, which is empty behind this page: the key belongs to the page.
 bool ExplorerHomePage::event(QEvent* e) {
     if(e->type() == QEvent::ShortcutOverride && static_cast<QKeyEvent*>(e)->matches(QKeySequence::Copy)) { e->accept(); return true; }
+    if(e->type() == QEvent::ShortcutOverride && static_cast<QKeyEvent*>(e)->key() == Qt::Key_F2 && static_cast<QKeyEvent*>(e)->modifiers() == Qt::NoModifier
+       && libraryOfTile(current_) >= 0) { e->accept(); return true; }
     return QAbstractScrollArea::event(e);
 }
 
@@ -555,6 +583,9 @@ void ExplorerHomePage::keyPressEvent(QKeyEvent* e) {
     case Qt::Key_A:
         if(mods & Qt::ControlModifier) { selectAll(); return; }
         break;
+    case Qt::Key_F2:
+        if(mods == Qt::NoModifier && libraryOfTile(current_) >= 0) { renameLibraryTile(current_); return; }
+        break;
     case Qt::Key_Menu:
         if(!current_.isEmpty()) {
             const QRect r = rectOfKey(current_);
@@ -593,6 +624,7 @@ void ExplorerHomePage::mousePressEvent(QMouseEvent* e) {
     int idx = -1;
     const HitKind kind = hit(e->position().toPoint(), &idx);
     pressedKey_.clear();
+    if(kind == HitKind::Tile) pointedTile_ = idx;
     if(e->button() == Qt::MiddleButton) {
         if(kind == HitKind::Tile) { select(tileKey(tiles_.at(idx).uri), Qt::NoModifier); activateKey(current_, OpenTarget::NewTab); }
         return;
@@ -704,7 +736,7 @@ void ExplorerHomePage::contextMenuEvent(QContextMenuEvent* e) {
     int idx = -1;
     const HitKind kind = hit(viewport()->mapFromGlobal(e->globalPos()), &idx);
     QString key;
-    if(kind == HitKind::Tile) key = tileKey(tiles_.at(idx).uri);
+    if(kind == HitKind::Tile) { key = tileKey(tiles_.at(idx).uri); pointedTile_ = idx; }
     else if(kind == HitKind::Row || kind == HitKind::RowLocationButton || kind == HitKind::RowMoreButton) key = rowKey(rows_.at(idx).uri);
     if(e->reason() == QContextMenuEvent::Keyboard && key.isEmpty()) key = current_;
     if(!key.isEmpty() && !selection_.contains(key)) select(key, Qt::NoModifier);
@@ -857,6 +889,11 @@ QMenu* ExplorerHomePage::buildContextMenu(const QString& key, bool classic, bool
     menu->propertiesAction()->setVisible(local && bool(showProperties));
     menu->copyAction()->setObjectName(QStringLiteral("explorerHomeCopy"));
     for(QAction* a : {menu->cutAction(), menu->deleteAction(), menu->renameAction(), menu->pasteAction(), menu->createAction()}) if(a) a->setEnabled(false);
+    // the one exception: the tile of a library offers its shown name (arrange() takes libfm's handler, which renames the folder, off the row)
+    if(QAction* rename = menu->renameAction(); rename && tiles && one && libraryOfTile(key) >= 0) {
+        takeOver(rename, "explorerHomeRename", [this, key] { QTimer::singleShot(0, this, [this, key] { renameLibraryTile(key); }); });   // after the menu
+        rename->setEnabled(true);
+    }
 
     ExplorerContextMenu::FileMenuParts parts;
     parts.place = ExplorerMenuRules::Place::Home;

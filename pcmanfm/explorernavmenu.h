@@ -69,6 +69,7 @@ struct Context {
     bool volumeLabel = false;      // a disk volume with a block device: "Renomear" is in the menu ...
     bool canRename = false;        // ... enabled when the label can be changed (ExplorerVolume::canRename)
     bool canFormat = false;        // the system's disk tool can be opened on it (ExplorerVolume::canFormat)
+    bool library = false;          // the row of a library: "Renomear" changes the name ExplorerQt shows, never the folder (explorerlibraryrename.h)
     bool expandAllChecked = false;       // background menu marks
     bool expandToCurrentChecked = true;
 };

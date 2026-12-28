@@ -46,8 +46,6 @@ private:
     void onItemChanged(QTreeWidgetItem* item, int column);
     void onDragged();
     void move(int delta);
-    QString nameIn(const State& state, Id id) const;
-    QString nameProblem(Id id, const QString& text) const;   // empty = the name may be used
     void onNameEdited(const QString& text);
     void showNameProblem(const QString& problem);
     void commitName();

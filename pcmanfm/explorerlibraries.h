@@ -53,6 +53,11 @@ public:
     static QString usualName(Id id);               // "Documentos", in the language in use
     static QString customName(Id id);              // the user's own name; empty = none
     static bool isValidName(const QString& name);  // no '/', line break or other control character, not longer than kMaxNameLength
+    // The rules of a typed name, one place for every editor of names (empty = the usual one). Why `typed` may not be the name of `id` among
+    // the names of `state` (empty = it may), and `state` with it taken: the usual name is not stored, so it goes on following the language.
+    static QString nameIn(const State& state, Id id);
+    static QString nameProblem(const State& state, Id id, const QString& typed);
+    static void setName(State& state, Id id, const QString& typed);
     // What to call the folder `dir` where the interface titles a place: the name of the library that IS this folder, when that library has a
     // name of its own or was moved. Empty otherwise: the folder keeps its name (text only, nothing is looked at).
     static QString titleForFolder(const QString& dir);

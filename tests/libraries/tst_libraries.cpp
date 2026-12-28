@@ -23,6 +23,9 @@
 #include "view.h"
 #include "textfit.h"
 #include "explorerlibraries.h"
+#include "explorernavmenu.h"
+#include "explorerquickaccess.h"
+#include "explorerstyle_nav.h"
 
 #include <libfm-qt6/core/bookmarks.h>
 #include <libfm-qt6/core/folderconfig.h>
@@ -35,6 +38,7 @@
 #include <QDragEnterEvent>
 #include <QElapsedTimer>
 #include <QDropEvent>
+#include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
@@ -42,8 +46,10 @@
 #include <QPointer>
 #include <QProcess>
 #include <QPushButton>
+#include <QSignalSpy>
 #include <QStyle>
 #include <QTabBar>
+#include <QTextEdit>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QToolButton>
@@ -383,6 +389,102 @@ class LibrariesTest : public QObject {
         auto* page = w->currentPage()->homePage();
         for(int i = 0; page && i < page->tileCount(); ++i) out << page->tileName(i);
         return out;
+    }
+
+    // ---- "Renomear" where an item is shown as a library ----
+    static QLineEdit* renameEditor(QWidget* top) {
+        for(QLineEdit* e : top->findChildren<QLineEdit*>(u"libraryRenameEditor"_s)) if(e->isVisible()) return e;
+        return nullptr;
+    }
+    static QString renameWarning(QWidget* top) {
+        for(QLabel* l : top->findChildren<QLabel*>(u"libraryRenameWarning"_s)) if(l->isVisible()) return l->text();
+        return {};
+    }
+    // the folders of the personal folder as the disk has them
+    QStringList foldersOnDisk() const { return QDir(home_).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name); }
+    // libfm's own "rename the file" box, which renames on disk: it must never come up from a library (closed if it does)
+    struct NoFileBox {
+        QTimer timer;
+        int seen = 0;
+        NoFileBox() {
+            QObject::connect(&timer, &QTimer::timeout, &timer, [this] {
+                if(auto* box = qobject_cast<QInputDialog*>(QApplication::activeModalWidget())) { ++seen; box->reject(); }
+            });
+            timer.start(20);
+        }
+    };
+    static QTreeView* paneOf(QWidget* w) { return w->findChild<QTreeView*>(u"explorerNavTree"_s); }
+    static QModelIndex paneRow(QWidget* w, const QString& text) {
+        QAbstractItemModel* m = paneOf(w)->model();
+        for(int r = 0; r < m->rowCount(); ++r)
+            if(m->index(r, 0).data().toString() == text) return m->index(r, 0);
+        return {};
+    }
+    static QRect paneContent(QWidget* w, const QModelIndex& i) {
+        QRect r = paneOf(w)->visualRect(i);
+        r.setTop(r.bottom() + 1 - 32);
+        return r;
+    }
+    static QMenu* contextMenuAt(QWidget* viewport, const QPoint& pos) {
+        QContextMenuEvent ev(QContextMenuEvent::Mouse, pos, viewport->mapToGlobal(pos));
+        QApplication::sendEvent(viewport, &ev);
+        QTest::qWait(150);
+        return qobject_cast<QMenu*>(QApplication::activePopupWidget());
+    }
+    static QMenu* paneMenu(QWidget* w, const QString& row) {
+        const QModelIndex i = paneRow(w, row);
+        return i.isValid() ? contextMenuAt(paneOf(w)->viewport(), paneContent(w, i).center()) : nullptr;
+    }
+    // the "Renomear" of a menu: a row of the classic list or the button of the icon row of the Windows 11 one; null = the menu has none
+    static QAction* renameRow(QMenu* menu) {
+        for(QAction* a : menu->actions()) {
+            const bool pane = a->property("explorerNavCmd").isValid() && a->property("explorerNavCmd").toInt() == int(ExplorerNavMenu::Cmd::Rename);
+            if(a->isVisible() && a->isEnabled() && (pane || a->objectName() == u"explorerHomeRename"_s)) return a;
+        }
+        return nullptr;
+    }
+    static QWidget* renameButton(QMenu* menu) {
+        QWidget* b = menu->findChild<QWidget*>(u"menuRename"_s);
+        return b && b->isVisible() && b->isEnabled() ? b : nullptr;
+    }
+    static bool offersRename(QMenu* menu) { return menu && (renameRow(menu) || renameButton(menu)); }
+    static bool clickRename(QMenu* menu) {
+        if(!offersRename(menu)) { if(menu) menu->close(); return false; }
+        if(QAction* a = renameRow(menu)) QTest::mouseClick(menu, Qt::LeftButton, {}, menu->actionGeometry(a).center());
+        else QTest::mouseClick(renameButton(menu), Qt::LeftButton);
+        QTest::qWait(120);
+        return true;
+    }
+    static void key(Qt::Key k) {
+        QVERIFY(QApplication::focusWidget());
+        QTest::keyClick(QApplication::focusWidget(), k);
+        QTest::qWait(30);
+    }
+    static void type(const QString& text) {
+        auto* e = qobject_cast<QLineEdit*>(QApplication::focusWidget());
+        QVERIFY2(e && e->objectName() == u"libraryRenameEditor"_s, "the rename editor does not have the keyboard");
+        QTest::keyClicks(e, text);
+    }
+    // F2 with the keyboard on the row of the pane
+    static void f2OnPane(QWidget* w, const QString& row) {
+        QTRY_VERIFY2(paneRow(w, row).isValid(), qPrintable(row));   // the pane follows a new name in the next turn
+        const QModelIndex i = paneRow(w, row);
+        paneOf(w)->setFocus(Qt::TabFocusReason);
+        paneOf(w)->setCurrentIndex(i);
+        key(Qt::Key_F2);
+    }
+    static void selectInView(MainWindow* w, const QString& name) {
+        QAbstractItemView* view = w->currentPage()->folderView()->childView();
+        const auto found = [&] { return view->model()->match(view->model()->index(0, 0), Qt::DisplayRole, name, 1, Qt::MatchExactly); };
+        QTRY_VERIFY(!found().isEmpty());
+        view->setFocus();
+        view->selectionModel()->setCurrentIndex(found().first(), QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+        QTest::qWait(400);
+    }
+    static int tileOf(MainWindow* w, const QString& name) {
+        auto* page = w->currentPage()->homePage();
+        for(int i = 0; page && i < page->tileCount(); ++i) if(page->tileName(i) == name) return i;
+        return -1;
     }
 
 private Q_SLOTS:
@@ -1439,6 +1541,255 @@ private Q_SLOTS:
         QTRY_VERIFY_WITH_TIMEOUT(navRow(w, u"De Fora"_s).isValid(), 8000);
         QTRY_COMPARE(tabText(w), u"De Fora"_s);
         QCOMPARE(ExplorerLibraries::name(ExplorerLibraries::Pictures), u"Fotos"_s);
+    }
+
+    void renameOnAPaneRowChangesOnlyTheShownName_data() {
+        QTest::addColumn<bool>("classic");
+        QTest::newRow("classic menu") << true;
+        QTest::newRow("Windows 11 menu") << false;
+    }
+    void renameOnAPaneRowChangesOnlyTheShownName() {
+        QFETCH(bool, classic);
+        const bool before = app()->settings().classicContextMenu();
+        const auto restore = qScopeGuard([&] { app()->settings().setClassicContextMenu(before); app()->settings().save(); });
+        app()->settings().setClassicContextMenu(classic);
+        app()->settings().save();
+        put(xdg("Documents/carta.txt"), "x");
+        auto* w = openWindow(xdg("fx"));
+        auto* other = openWindow(xdg("fx"));
+        QVERIFY(w && other);
+        w->activateWindow();
+        QTest::qWait(150);
+        const QStringList disk = foldersOnDisk();
+        NoFileBox guard;
+        QVERIFY2(clickRename(paneMenu(w, u"Documentos"_s)), "the menu of a library row has no Rename");
+        QLineEdit* editor = renameEditor(w);
+        QVERIFY2(editor && editor->hasFocus(), "Rename opens no editor");
+        QCOMPARE(editor->text(), u"Documentos"_s);
+        QCOMPARE(editor->selectedText(), u"Documentos"_s);
+        // over the label of its row
+        const QRect row = paneContent(w, paneRow(w, u"Documentos"_s));
+        const QRect box(editor->mapTo(w, QPoint()), editor->size());
+        const QRect wanted(paneOf(w)->viewport()->mapTo(w, row.topLeft()), row.size());
+        QVERIFY2(qAbs(box.center().y() - wanted.center().y()) <= 2 && box.left() >= wanted.left() + 24 && box.right() <= wanted.right() + 1,
+                 qPrintable(u"editor %1,%2 %3x%4 row %5,%6 %7x%8"_s.arg(box.x()).arg(box.y()).arg(box.width()).arg(box.height()).arg(wanted.x()).arg(wanted.y()).arg(wanted.width()).arg(wanted.height())));
+        type(u"Trabalho"_s);
+        shot(w, classic ? u"rename-pane-classic"_s : u"rename-pane-modern"_s);
+        key(Qt::Key_Return);
+        QTRY_VERIFY(!renameEditor(w));
+        QTRY_VERIFY(paneRow(w, u"Trabalho"_s).isValid());
+        QTRY_VERIFY(paneRow(other, u"Trabalho"_s).isValid());
+        QCOMPARE(storedNames(), QStringList{u"documents=Trabalho"_s});
+        QCOMPARE(foldersOnDisk(), disk);   // nothing renamed on the disk
+        QVERIFY(QFile::exists(xdg("Documents/carta.txt")));
+        QCOMPARE(guard.seen, 0);
+        // emptied: the usual name again
+        QVERIFY(clickRename(paneMenu(w, u"Trabalho"_s)));
+        key(Qt::Key_Delete);
+        key(Qt::Key_Return);
+        QTRY_VERIFY(paneRow(w, u"Documentos"_s).isValid());
+        QCOMPARE(storedNames(), QStringList());
+        QCOMPARE(foldersOnDisk(), disk);
+        // a row that is no library has what it had: no Rename
+        for(const QString& plain : {u"Início"_s, u"Este Computador"_s}) {
+            QMenu* menu = paneMenu(w, plain);
+            QVERIFY2(menu, qPrintable(plain));
+            QVERIFY2(!offersRename(menu), qPrintable(plain));
+            menu->close();
+        }
+    }
+
+    void f2OnAPaneRowRenamesTheLibraryNotTheSelectedFile() {
+        put(xdg("fx/Outra/alvo.txt"), "x");
+        auto* w = openWindow(xdg("fx/Outra"));
+        QVERIFY(w);
+        w->activateWindow();
+        const QStringList disk = foldersOnDisk();
+        NoFileBox guard;
+        selectInView(w, u"alvo.txt"_s);
+        f2OnPane(w, u"Documentos"_s);
+        QVERIFY2(renameEditor(w) && renameEditor(w)->hasFocus(), "F2 on a library row of the pane does not rename it");
+        type(u"Arquivos"_s);
+        key(Qt::Key_Return);
+        QTRY_VERIFY(paneRow(w, u"Arquivos"_s).isValid());
+        QCOMPARE(storedNames(), QStringList{u"documents=Arquivos"_s});
+        QCOMPARE(foldersOnDisk(), disk);
+        QVERIFY(QFile::exists(xdg("fx/Outra/alvo.txt")));
+        QCOMPARE(guard.seen, 0);
+        // the command of the menu run on its own (no box of libfm, no file operation)
+        explorerNavRunCommand(paneOf(w), int(ExplorerNavMenu::Cmd::Rename), paneRow(w, u"Arquivos"_s));
+        QTRY_VERIFY(renameEditor(w));
+        QCOMPARE(guard.seen, 0);
+        key(Qt::Key_Escape);
+        QCOMPARE(foldersOnDisk(), disk);
+    }
+
+    void theRenameEditorFollowsTheRulesOfTheNameField() {
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        w->activateWindow();
+        QTest::qWait(150);
+        const QStringList disk = foldersOnDisk();
+        QWidget* view = w->currentPage()->folderView()->childView();
+        // refused while typing: said, and Enter keeps the editor
+        f2OnPane(w, u"Documentos"_s);
+        QVERIFY(renameEditor(w));
+        type(u"a/b"_s);
+        QVERIFY2(renameWarning(w).contains(u"/"_s), "no warning for a slash");
+        key(Qt::Key_Return);
+        QVERIFY2(renameEditor(w), "Enter left the editor with a refused name");
+        QCOMPARE(storedNames(), QStringList());
+        renameEditor(w)->selectAll();
+        type(u"downloads"_s);
+        QVERIFY2(renameWarning(w).contains(u"Downloads"_s), "the name of another library was taken");
+        shot(w, u"rename-pane-refused"_s);
+        // leaving it with a refused name drops it
+        view->setFocus(Qt::MouseFocusReason);
+        QTRY_VERIFY(!renameEditor(w));
+        QCOMPARE(renameWarning(w), QString());
+        QCOMPARE(storedNames(), QStringList());
+        // Esc drops what was typed
+        f2OnPane(w, u"Documentos"_s);
+        type(u"Outro"_s);
+        key(Qt::Key_Escape);
+        QTRY_VERIFY(!renameEditor(w));
+        QCOMPARE(storedNames(), QStringList());
+        QVERIFY(paneRow(w, u"Documentos"_s).isValid());
+        // leaving with a good name keeps it
+        f2OnPane(w, u"Documentos"_s);
+        type(u"Cofre"_s);
+        view->setFocus(Qt::MouseFocusReason);
+        QTRY_VERIFY(!renameEditor(w));
+        QCOMPARE(storedNames(), QStringList{u"documents=Cofre"_s});
+        // an editor nothing was typed in does not put an old name back over a newer one
+        f2OnPane(w, u"Cofre"_s);
+        QVERIFY(renameEditor(w));
+        ExplorerLibraries::State other = ExplorerLibraries::instance()->state();
+        other.libraries[ExplorerLibraries::Documents].name = u"De Fora"_s;
+        ExplorerLibraries::instance()->apply(other);
+        view->setFocus(Qt::MouseFocusReason);
+        QTRY_VERIFY(!renameEditor(w));
+        QCOMPARE(ExplorerLibraries::name(ExplorerLibraries::Documents), u"De Fora"_s);
+        // typing the usual name stores nothing
+        f2OnPane(w, u"De Fora"_s);
+        type(u"Documentos"_s);
+        key(Qt::Key_Return);
+        QCOMPARE(storedNames(), QStringList());
+        QCOMPARE(foldersOnDisk(), disk);
+    }
+
+    void thePaneOfTheSaveDialogRenamesTheSameWay() {
+        ExplorerFileDialog d(nullptr, u"Salvar como"_s, xdg("fx"));
+        d.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&d));
+        d.activateWindow();
+        QTest::qWait(400);
+        const QStringList disk = foldersOnDisk();
+        NoFileBox guard;
+        QSignalSpy done(&d, &QDialog::finished);
+        QVERIFY2(clickRename(paneMenu(&d, u"Documentos"_s)), "the menu of a library row of the dialog has no Rename");
+        QVERIFY(renameEditor(&d) && renameEditor(&d)->hasFocus());
+        type(u"Trabalho"_s);
+        key(Qt::Key_Return);
+        QTest::qWait(150);
+        QVERIFY2(d.isVisible() && done.isEmpty(), "Enter in the name answered the dialog");
+        QTRY_VERIFY(paneRow(&d, u"Trabalho"_s).isValid());
+        f2OnPane(&d, u"Trabalho"_s);
+        QVERIFY2(renameEditor(&d), "F2 on the library row of the dialog");
+        type(u"Nada"_s);
+        key(Qt::Key_Escape);
+        QTest::qWait(100);
+        QVERIFY2(d.isVisible() && done.isEmpty(), "Esc in the name closed the dialog");
+        QCOMPARE(storedNames(), QStringList{u"documents=Trabalho"_s});
+        // Enter ends the renaming and nothing else: the row is not opened, the dialog stays where it was
+        f2OnPane(&d, u"Trabalho"_s);
+        type(u"Obras"_s);
+        key(Qt::Key_Return);
+        QTest::qWait(250);
+        QCOMPARE(d.directoryPath(), xdg("fx"));
+        QVERIFY(d.isVisible() && done.isEmpty());
+        QCOMPARE(storedNames(), QStringList{u"documents=Obras"_s});
+        QCOMPARE(foldersOnDisk(), disk);
+        QCOMPARE(guard.seen, 0);
+        if(QMenu* menu = paneMenu(&d, u"Este Computador"_s)) { QVERIFY(!offersRename(menu)); menu->close(); }
+    }
+
+    void renameOnAHomeTileChangesOnlyTheShownName_data() { renameOnAPaneRowChangesOnlyTheShownName_data(); }
+    void renameOnAHomeTileChangesOnlyTheShownName() {
+        QFETCH(bool, classic);
+        const bool before = app()->settings().classicContextMenu();
+        const Fm::FilePath outra = Fm::FilePath::fromLocalPath(QFile::encodeName(xdg("fx/Outra")).constData());
+        const auto restore = qScopeGuard([&] {
+            app()->settings().setClassicContextMenu(before); app()->settings().save();
+            ExplorerQuickAccess::unpin(outra);
+        });
+        app()->settings().setClassicContextMenu(classic);
+        app()->settings().save();
+        ExplorerQuickAccess::pin(outra);
+        put(xdg("Documents/carta.txt"), "x");
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        w->activateWindow();
+        const QStringList disk = foldersOnDisk();
+        NoFileBox guard;
+        w->chdir(Fm::FilePath::fromUri("home:///"));
+        QTRY_VERIFY(w->currentPage()->isHomePage());
+        ExplorerHomePage* page = w->currentPage()->homePage();
+        QTRY_VERIFY2(tileOf(w, u"Documentos"_s) >= 0 && tileOf(w, u"Outra"_s) >= 0, qPrintable(homeTileNames(w).join(u'|')));
+        QTest::qWait(300);
+        const auto at = [&](const QString& name) { return page->tileHitRect(tileOf(w, name)).center(); };
+        QVERIFY2(clickRename(contextMenuAt(page->viewport(), at(u"Documentos"_s))), "the menu of a library tile has no Rename");
+        QVERIFY(renameEditor(w) && renameEditor(w)->hasFocus());
+        QCOMPARE(renameEditor(w)->text(), u"Documentos"_s);
+        const QRect tile = page->tileHitRect(tileOf(w, u"Documentos"_s));
+        const QRect box(renameEditor(w)->mapTo(page->viewport(), QPoint()), renameEditor(w)->size());
+        QVERIFY2(tile.contains(box) && box.left() >= tile.left() + 40 && box.bottom() <= tile.center().y() + 4, "the editor is not over the name of the tile");
+        type(u"Trabalho"_s);
+        shot(w, classic ? u"rename-home-classic"_s : u"rename-home-modern"_s);
+        key(Qt::Key_Return);
+        QTRY_VERIFY(tileOf(w, u"Trabalho"_s) >= 0);
+        QCOMPARE(storedNames(), QStringList{u"documents=Trabalho"_s});
+        QCOMPARE(foldersOnDisk(), disk);
+        // F2 on the selected tile
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, {}, at(u"Trabalho"_s));
+        QTest::qWait(500);
+        QVERIFY(page->hasFocus());
+        key(Qt::Key_F2);
+        QVERIFY2(renameEditor(w), "F2 on a library tile does not rename it");
+        type(u"Pastinha"_s);
+        key(Qt::Key_Return);
+        QTRY_VERIFY(tileOf(w, u"Pastinha"_s) >= 0);
+        QCOMPARE(foldersOnDisk(), disk);
+        QVERIFY(QFile::exists(xdg("Documents/carta.txt")));
+        QCOMPARE(guard.seen, 0);
+        // a pinned folder that is no library: as before
+        QMenu* menu = contextMenuAt(page->viewport(), at(u"Outra"_s));
+        QVERIFY(menu);
+        QVERIFY(!offersRename(menu));
+        menu->close();
+        QTest::mouseClick(page->viewport(), Qt::LeftButton, {}, at(u"Outra"_s));
+        QTest::qWait(150);
+        key(Qt::Key_F2);
+        QVERIFY(!renameEditor(w));
+        QCOMPARE(foldersOnDisk(), disk);
+    }
+
+    // the folder seen in its parent's listing is a folder: Rename renames it on the disk, as before
+    void renameInAFileListingStillRenamesTheFolder() {
+        rename("documents", u"Trabalho"_s);
+        auto* w = openWindow(home_);
+        QVERIFY(w);
+        w->activateWindow();
+        const auto back = qScopeGuard([&] { if(!QDir(xdg("Documents")).exists()) QDir().rename(xdg("Docs2"), xdg("Documents")); });
+        selectInView(w, u"Documents"_s);
+        key(Qt::Key_F2);
+        QTRY_VERIFY(qobject_cast<QLineEdit*>(QApplication::focusWidget()) || qobject_cast<QTextEdit*>(QApplication::focusWidget()));
+        QWidget* editor = QApplication::focusWidget();
+        QVERIFY(editor->objectName() != u"libraryRenameEditor"_s);
+        QTest::keyClicks(editor, u"Docs2"_s);
+        QTest::keyClick(editor, Qt::Key_Return);
+        QTRY_VERIFY(QDir(xdg("Docs2")).exists() && !QDir(xdg("Documents")).exists());
+        QCOMPARE(storedNames(), QStringList{u"documents=Trabalho"_s});
     }
 
     void capturesAndTextFit() {

@@ -16,6 +16,7 @@
 #include "explorerdetailspane.h"
 #include "explorericons.h"
 #include "explorerlibraries.h"
+#include "explorerlibraryrename.h"
 #include "explorerquickaccess.h"
 #include "explorerbounded.h"
 #include "exploreranimation.h"
@@ -532,7 +533,18 @@ protected:
     // Enter: a node WITH children (This PC, Network) expands/collapses and does not navigate - the same rule as the
     // libfm PlacesView, where Enter on a group root toggles it and Enter on a child opens it. A leaf node opens its place.
     // Clicking the label of a parent still navigates (computer:///, network:///), only the keyboard follows the PlacesView.
+    // F2 on a library row renames what the pane calls it; the window's own F2 (the files selected in the list) must not fire then.
+    bool event(QEvent* e) override {
+        if(e->type() == QEvent::ShortcutOverride) {
+            const auto* key = static_cast<QKeyEvent*>(e);
+            if(key->key() == Qt::Key_F2 && key->modifiers() == Qt::NoModifier && libraryOf(currentIndex()) >= 0) { e->accept(); return true; }
+        }
+        return QTreeView::event(e);
+    }
     void keyPressEvent(QKeyEvent* e) override {
+        if(e->key() == Qt::Key_F2 && e->modifiers() == Qt::NoModifier) {
+            if(const int library = libraryOf(currentIndex()); library >= 0) { renameLibrary(library); return; }
+        }
         if((e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter) && !(e->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier))) {
             const QModelIndex idx = currentIndex();
             if(idx.isValid()) {
@@ -573,7 +585,7 @@ protected:
         // An Open / Save dialog has the classic list whatever the option says: the icon row of the other one (Cut, Rename, Delete ...) joins the menu when
         // it is shown, after keepChooserRows() looked at it.
         QMenu* menu = chooser_ ? ExplorerNavMenu::buildMenu(ctx, hooks, this, true) : ExplorerNavMenu::buildMenu(ctx, hooks, this);
-        if(chooser_ && !keepChooserRows(menu)) { delete menu; e->accept(); return; }
+        if(chooser_ && !keepChooserRows(menu, ctx.library)) { delete menu; e->accept(); return; }
         menu->setAttribute(Qt::WA_DeleteOnClose);
         if(node.isValid()) {
             setProperty("explorerNavCtx", QVariant::fromValue(target));
@@ -589,7 +601,7 @@ protected:
         using ExplorerNavMenu::Cmd;
         return cmd == Cmd::Expand || cmd == Cmd::Pin || cmd == Cmd::PinCurrent || cmd == Cmd::CopyPath || cmd == Cmd::ExpandAll || cmd == Cmd::ExpandToCurrent;
     }
-    static bool keepChooserRows(QMenu* menu) {
+    static bool keepChooserRows(QMenu* menu, bool library) {
         const auto actions = menu->actions();
         QAction* separator = nullptr;    // kept only between two rows
         bool any = false, usable = false;
@@ -598,7 +610,8 @@ protected:
                 if(any && !separator) separator = a;
                 else delete a;
             }
-            else if(const QVariant cmd = a->property("explorerNavCmd"); cmd.isValid() && chooserOffers(ExplorerNavMenu::Cmd(cmd.toInt()))) {
+            else if(const QVariant cmd = a->property("explorerNavCmd"); cmd.isValid() && (chooserOffers(ExplorerNavMenu::Cmd(cmd.toInt()))
+                    || (library && cmd.toInt() == int(ExplorerNavMenu::Cmd::Rename)))) {   // the shown name of a library: the pane's own
                 any = true;
                 separator = nullptr;
                 usable = usable || a->isEnabled();
@@ -764,6 +777,7 @@ private:
         else if(node.data(kUserKey).toBool()) c.kind = Kind::UserFolder;      // marked at the rebuild by the identity of the home item
         else if(node.data(kPinnedKey).toBool() || (item && item->type() == Fm::PlacesModelItem::Bookmark)) c.kind = Kind::PinnedFolder;
         else c.kind = Kind::TreeFolder;
+        c.library = c.kind == Kind::PinnedFolder && libraryOf(node) >= 0 && ExplorerLibraries::keepsChoices();
         // Quick access: local folders only (virtual places and unmounted volumes do not pin)
         c.pinnable = c.native && c.kind != Kind::Trash && c.kind != Kind::Network && c.kind != Kind::Computer;
         c.pinned = c.pinnable && (node.data(kPinnedKey).toBool() || ExplorerQuickAccess::isPinned(path) || ExplorerLibraries::isMovedHere(local));
@@ -830,7 +844,28 @@ private:
     Target targetOf(const QModelIndex& node) const {
         Fm::PlacesModelItem* item = itemOf(node);
         const bool generated = item && item->type() != Fm::PlacesModelItem::Bookmark;
-        return {node, pathOf(node), generated, generated ? ExplorerLibraries::idOfKey(item->data(kLibraryKey).toString()) : -1};
+        return {node, pathOf(node), generated, libraryOf(node)};
+    }
+    // The library a row is (the row ExplorerQt makes for it, not a pinned folder that happens to be the same one); -1 = none.
+    int libraryOf(const QModelIndex& node) const {
+        Fm::PlacesModelItem* item = itemOf(node);
+        return item && item->type() != Fm::PlacesModelItem::Bookmark ? ExplorerLibraries::idOfKey(item->data(kLibraryKey).toString()) : -1;
+    }
+    // Where the label of a library's row is now (found by the library: the rows may be built anew under the editor).
+    QRect libraryLabel(int library) const {
+        for(int r = 0; r < model_->rowCount(); ++r) {
+            const QModelIndex node = model_->index(r, 0);
+            if(libraryOf(node) != library) continue;
+            const QRect row = contentRect(node);
+            const int height = qMin(row.height() - 4, QFontMetrics(font()).height() + 8);
+            return QRect(kTextLeft - 5, row.top() + (row.height() - height) / 2, viewport()->width() - kTextLeft + 3, height);
+        }
+        return {};
+    }
+    // The displayed name of the library, edited over its row; the folder on disk keeps its own.
+    void renameLibrary(int library) {
+        const QPointer<NavTree> self(this);
+        ExplorerLibraryRename::start(this, ExplorerLibraries::Id(library), [self, library] { return self ? self->libraryLabel(library) : QRect(); });
     }
     // Executes a command of the menu on the node it was opened for.
     void execute(ExplorerNavMenu::Cmd cmd, const Target& target, const ExplorerNavMenu::Context& ctx, const ExplorerVolume::Facts& volume) {
@@ -858,6 +893,10 @@ private:
         case Cmd::Delete: if(path) QTimer::singleShot(0, this, [path, w = QPointer<QWidget>(window())] { ExplorerFilePrompts::trashFiles(Fm::FilePathList{path}, true, w); }); break;
         case Cmd::Format: ExplorerVolume::openFormatTool(volume); break;
         case Cmd::Rename: if(ctx.kind == ExplorerNavMenu::Kind::LocalDrive) { renameVolume(volume); break; }
+            if(target.library >= 0) {   // never the folder: after the menu has given the keyboard back
+                QTimer::singleShot(0, this, [this, library = target.library] { renameLibrary(library); });
+                break;
+            }
             if(const auto info = fileInfoOf(path)) QTimer::singleShot(0, this, [info, w = QPointer<QWidget>(window())] { Fm::renameFile(info, w); }); break;
         case Cmd::Mount: if(item && item->type() == Fm::PlacesModelItem::Volume) mountOp([v = static_cast<Fm::PlacesModelVolumeItem*>(item)->volume()](Fm::MountOperation* op) { op->mount(v); }, ExplorerNetErrors::Operation::Mount); break;
         case Cmd::Eject:

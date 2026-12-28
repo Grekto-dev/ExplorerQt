@@ -19,7 +19,7 @@ struct Rule { Place place; Kind kind; const char* modern; const char* classic; }
 // right after Open. In the modern list both sit in the same place.
 #define CLASSIC_TAIL " | copyPath | extras | sendTo | cut copy | shortcut delete rename | location | properties"
 #define CLASSIC_FOLDER_TAIL " | copyPath | extras | sendTo create* | cut copy paste | shortcut delete rename | location | properties"
-#define CLASSIC_HOME_TAIL " | copyPath | extras | sendTo | copy | shortcut | location | properties"
+#define CLASSIC_HOME_TAIL " | copyPath | extras | sendTo | copy | shortcut rename | location | properties"   // rename: a library tile only (its shown name)
 #define MODERN_LOCATION " targetLocation location"
 #define MODERN_TAIL " compress copyPath properties | editor terminal | more"
 

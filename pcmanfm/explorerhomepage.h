@@ -216,6 +216,9 @@ private:
     bool keyIsTile(const QString& key) const { return key.startsWith(QLatin1String("q:")); }
     void paintHeader(QPainter& p, const QRect& box, const QString& title, bool collapsed, bool hovered, const Tokens& t);
     void paintTile(QPainter& p, int i, const Tokens& t);
+    // "Renomear" on the tile of a library: the name ExplorerQt shows, edited over the tile's own (explorerlibraryrename.h).
+    int libraryOfTile(const QString& key) const;   // -1 = that tile is no library (or nothing could remember a name)
+    void renameLibraryTile(const QString& key);
     void paintRow(QPainter& p, int i, const Tokens& t);
     void paintPill(QPainter& p, int pill, const Tokens& t);
     void paintEmpty(QPainter& p, const Tokens& t);
@@ -228,6 +231,7 @@ private:
     QList<ExplorerHomeFolder> tiles_;      // after the filter
     QList<ExplorerHomeFile> rows_;         // current pill, after the filter
     QSet<QString> selection_;
+    int pointedTile_ = -1;   // the tile last pressed or right-clicked: two libraries on one folder share their key
     QString current_, anchor_, hoverKey_;
     int hoverButton_ = 0;                  // 1 = location, 2 = more (on hoverKey_)
     int hoverHeader_ = 0;                  // 1 quick, 2 list, 3-5 pills

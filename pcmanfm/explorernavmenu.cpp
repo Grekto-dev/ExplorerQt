@@ -124,6 +124,11 @@ QList<Cmd> windowsRows(const Context& ctx) {
         const int at = int(rows.indexOf(C::Format));
         if(at >= 0) rows.insert(at + 1, C::Eject);
     }
+    // Not a Windows row (its Quick access renames nothing): a library's shown name is the user's to change. In the place of the tree folders'.
+    if(ctx.library) {
+        const int at = int(rows.indexOf(C::Copy));
+        if(at >= 0) rows.insert(at + 1, C::Rename);
+    }
     return rows;
 }
 
@@ -212,7 +217,7 @@ const char* omissionReason(Cmd cmd, const Context& c) {
     case C::Cut: return c.native && c.kind == Kind::TreeFolder ? nullptr : "moving the personal/system folder from the sidebar is not offered";
     case C::Delete: return c.native && c.kind == Kind::TreeFolder ? nullptr
                           : (c.kind == Kind::UserFolder ? "the personal folder is protected" : "system object (This PC, Network, drive, library): not deleted from here");
-    case C::Rename: return (c.native && c.kind == Kind::TreeFolder) || (c.kind == Kind::LocalDrive && c.volumeLabel) ? nullptr
+    case C::Rename: return c.library || (c.native && c.kind == Kind::TreeFolder) || (c.kind == Kind::LocalDrive && c.volumeLabel) ? nullptr
                           : (isSystemNode(c.kind) ? "name of a system object (computer, drive, Recycle Bin, Network): not renamed from here" : "a pinned folder is not renamed from the sidebar");
     case C::New: return c.native ? nullptr : "New > Folder only applies to local folders";
     case C::Properties: return c.native && c.kind != Kind::UserFolder ? nullptr
