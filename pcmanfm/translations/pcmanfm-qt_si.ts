@@ -3128,6 +3128,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>&amp;ප්‍රියතමයෙන් ඉවත් කරන්න</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (කෙටිමඟ සාදන්න)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9936,10 +9940,6 @@ Deseja substituí-lo?</source>
         <translation>&amp;මෙම පුස්තකාලය යළි ස්ථාපනය කරන්න</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>සියලු පුස්තකාලවල ස්ථානය, දෘශ්‍යතාව, අනුපිළිවෙළ සහ අයිකන යළි ස්ථාපනය කරන්නද?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>පෙරනිමි යළි ස්ථාපනය කරන්න</translation>
     </message>
@@ -9963,6 +9963,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>අයිකන (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>නම:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>නමක &quot;/&quot; තිබිය නොහැක.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>නමක පේළි බිඳුමක් හෝ පාලන අකුරක් තිබිය නොහැක.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>වෙනත් පුස්තකාලයක් දැනටමත් &quot;%1&quot; ලෙස නම් කර ඇත.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>සියලු පුස්තකාලවල නම, ස්ථානය, දෘශ්‍යතාව, අනුපිළිවෙළ සහ අයිකන යළි ස්ථාපනය කරන්නද?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9981,6 +10001,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>මෙම ගොනු පද්ධතියට නම දිග වැඩිය.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>&quot;%1&quot; ෆෝල්ඩරය ලබා ගත නොහැක.</translation>
     </message>
 </context>
 <context>

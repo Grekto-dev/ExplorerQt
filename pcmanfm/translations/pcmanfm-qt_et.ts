@@ -3143,6 +3143,10 @@ Terminalis: %1   Oota lõpuni: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Eemalda &amp;lemmikutest</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (loo otsetee)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9951,10 +9955,6 @@ Teistes rakendustes „Kuva kaustas“ avab ExplorerQt valitud failiga, kui pär
         <translation>Taasta &amp;see teek</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Kas taastada kõigi teekide asukoht, nähtavus, järjestus ja ikoonid?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Taasta vaikimisi</translation>
     </message>
@@ -9978,6 +9978,26 @@ Teistes rakendustes „Kuva kaustas“ avab ExplorerQt valitud failiga, kui pär
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikoonid (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nimi:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Nimi ei tohi sisaldada märki „/“.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Nimi ei tohi sisaldada reavahetust ega juhtmärki.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Teise teegi nimi on juba „%1“.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Kas taastada kõigi teekide nimi, asukoht, nähtavus, järjestus ja ikoonid?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9996,6 +10016,10 @@ Teistes rakendustes „Kuva kaustas“ avab ExplorerQt valitud failiga, kui pär
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Nimi on selle failisüsteemi jaoks liiga pikk.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Kaust „%1“ pole saadaval.</translation>
     </message>
 </context>
 <context>

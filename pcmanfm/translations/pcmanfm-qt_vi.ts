@@ -3140,6 +3140,10 @@ Trong terminal: %1   Đợi kết thúc: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Xóa khỏi Mục &amp;yêu thích</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (tạo lối tắt)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9948,10 +9952,6 @@ Bạn có muốn thay thế nó không?</translation>
         <translation>Khôi phục th&amp;ư viện này</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Khôi phục vị trí, trạng thái hiển thị, thứ tự và biểu tượng của tất cả thư viện?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Khôi phục mặc định</translation>
     </message>
@@ -9975,6 +9975,26 @@ Bạn có muốn thay thế nó không?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Biểu tượng (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Tên không được chứa &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Tên không được chứa ngắt dòng hoặc ký tự điều khiển.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Một thư viện khác đã có tên &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Khôi phục tên, vị trí, trạng thái hiển thị, thứ tự và biểu tượng của tất cả thư viện?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9993,6 +10013,10 @@ Bạn có muốn thay thế nó không?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Tên quá dài đối với hệ thống tệp này.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Thư mục &quot;%1&quot; không khả dụng.</translation>
     </message>
 </context>
 <context>

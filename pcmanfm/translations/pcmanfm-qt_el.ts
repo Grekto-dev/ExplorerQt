@@ -3145,6 +3145,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Κατάργηση από τα &amp;Αγαπημένα</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (δημιουργία συντόμευσης)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9953,10 +9957,6 @@ Deseja substituí-lo?</source>
         <translation>Επαναφορά αυ&amp;τής της βιβλιοθήκης</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Να γίνει επαναφορά της θέσης, της ορατότητας, της σειράς και των εικονιδίων όλων των βιβλιοθηκών;</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Επαναφορά προεπιλογών</translation>
     </message>
@@ -9980,6 +9980,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Εικονίδια (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Όνομα:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Το όνομα δεν μπορεί να περιέχει «/».</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Το όνομα δεν μπορεί να περιέχει αλλαγή γραμμής ή χαρακτήρα ελέγχου.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Μια άλλη βιβλιοθήκη ονομάζεται ήδη «%1».</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Να γίνει επαναφορά του ονόματος, της θέσης, της ορατότητας, της σειράς και των εικονιδίων όλων των βιβλιοθηκών;</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9998,6 +10018,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Το όνομα είναι πολύ μεγάλο για αυτό το σύστημα αρχείων.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Ο φάκελος «%1» δεν είναι διαθέσιμος.</translation>
     </message>
 </context>
 <context>

@@ -3138,6 +3138,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>즐겨찾기에서 제거(&amp;F)</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1(바로 가기 만들기)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9946,10 +9950,6 @@ Deseja substituí-lo?</source>
         <translation>이 라이브러리 복원(&amp;T)</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>모든 라이브러리의 위치, 표시 여부, 순서 및 아이콘을 복원하시겠습니까?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>기본값 복원</translation>
     </message>
@@ -9973,6 +9973,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>아이콘 (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>이름에는 &quot;/&quot;를 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>이름에는 줄 바꿈이나 제어 문자를 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>다른 라이브러리의 이름이 이미 &quot;%1&quot;입니다.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>모든 라이브러리의 이름, 위치, 표시 여부, 순서 및 아이콘을 복원하시겠습니까?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9991,6 +10011,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>이 파일 시스템에서 사용하기에는 이름이 너무 깁니다.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>&quot;%1&quot; 폴더를 사용할 수 없습니다.</translation>
     </message>
 </context>
 <context>

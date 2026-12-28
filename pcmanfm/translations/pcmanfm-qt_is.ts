@@ -3116,6 +3116,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Fjarlægja úr &amp;eftirlæti</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (búa til flýtivísun)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9924,10 +9928,6 @@ Viltu skipta því út?</translation>
         <translation>Endurheimta &amp;þetta safn</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Endurheimta staðsetningu, sýnileika, röð og tákn allra safna?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Endurheimta sjálfgefið</translation>
     </message>
@@ -9951,6 +9951,26 @@ Viltu skipta því út?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Tákn (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nafn:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Nafn má ekki innihalda „/“.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Nafn má ekki innihalda línuskil eða stýritákn.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Annað safn heitir nú þegar „%1“.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Endurheimta nafn, staðsetningu, sýnileika, röð og tákn allra safna?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9969,6 +9989,10 @@ Viltu skipta því út?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Heitið er of langt fyrir þetta skráakerfi.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Mappan „%1“ er ekki tiltæk.</translation>
     </message>
 </context>
 <context>

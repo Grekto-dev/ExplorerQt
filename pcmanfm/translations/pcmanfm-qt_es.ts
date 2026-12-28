@@ -3142,6 +3142,10 @@ En terminal: %1   Esperar al final: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Quitar de &amp;Favoritos</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (crear acceso directo)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9950,10 +9954,6 @@ Deseja substituí-lo?</source>
         <translation>Res&amp;taurar esta biblioteca</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>¿Restaurar la ubicación, la visibilidad, el orden y los iconos de todas las bibliotecas?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Restaurar valores predeterminados</translation>
     </message>
@@ -9977,6 +9977,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Iconos (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nombre:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>El nombre no puede contener «/».</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>El nombre no puede contener un salto de línea ni un carácter de control.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Otra biblioteca ya se llama «%1».</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>¿Restaurar el nombre, la ubicación, la visibilidad, el orden y los iconos de todas las bibliotecas?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9995,6 +10015,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>El nombre es demasiado largo para este sistema de archivos.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>La carpeta «%1» no está disponible.</translation>
     </message>
 </context>
 <context>

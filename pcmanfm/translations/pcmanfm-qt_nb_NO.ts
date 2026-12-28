@@ -3139,6 +3139,10 @@ I terminal: %1   Vent til slutt: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Fjern fra &amp;favoritter</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (opprett snarvei)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9947,10 +9951,6 @@ Vil du erstatte den?</translation>
         <translation>Gjenopprett de&amp;tte biblioteket</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Vil du gjenopprette plassering, synlighet, rekkefølge og ikoner for alle biblioteker?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Gjenopprett standardverdier</translation>
     </message>
@@ -9974,6 +9974,26 @@ Vil du erstatte den?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikoner (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Navn:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Et navn kan ikke inneholde «/».</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Et navn kan ikke inneholde linjeskift eller kontrolltegn.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Et annet bibliotek heter allerede «%1».</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Vil du gjenopprette navn, plassering, synlighet, rekkefølge og ikoner for alle biblioteker?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9992,6 +10012,10 @@ Vil du erstatte den?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Navnet er for langt for dette filsystemet.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Mappen «%1» er ikke tilgjengelig.</translation>
     </message>
 </context>
 <context>

@@ -3149,6 +3149,10 @@ Terminale: %1   Laukti pabaigos: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Pašalinti iš &amp;mėgstamiausių</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (sukurti nuorodą)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9957,10 +9961,6 @@ Ar norite jį pakeisti?</translation>
         <translation>A&amp;tkurti šią biblioteką</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Atkurti visų bibliotekų vietą, matomumą, tvarką ir piktogramas?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Atkurti numatytuosius</translation>
     </message>
@@ -9984,6 +9984,26 @@ Ar norite jį pakeisti?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Piktogramos (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Pavadinimas:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Pavadinime negali būti „/“.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Pavadinime negali būti eilutės lūžio ar valdymo simbolio.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Kita biblioteka jau vadinasi „%1“.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Atkurti visų bibliotekų pavadinimus, vietą, matomumą, tvarką ir piktogramas?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10002,6 +10022,10 @@ Ar norite jį pakeisti?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Pavadinimas per ilgas šiai failų sistemai.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Aplankas „%1“ nepasiekiamas.</translation>
     </message>
 </context>
 <context>

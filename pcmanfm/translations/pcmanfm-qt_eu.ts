@@ -3115,6 +3115,10 @@ Terminalean: %1   Itxaron amaitu arte: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Kendu &amp;gogokoetatik</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (sortu lasterbidea)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9923,10 +9927,6 @@ Beste aplikazioetako «Erakutsi karpetan» aukerak ExplorerQt irekitzen du fitxa
         <translation>Leheneratu liburutegi hau (&amp;T)</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Liburutegi guztien kokalekua, ikusgaitasuna, ordena eta ikonoak leheneratu nahi dituzu?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Leheneratu balio lehenetsiak</translation>
     </message>
@@ -9950,6 +9950,26 @@ Beste aplikazioetako «Erakutsi karpetan» aukerak ExplorerQt irekitzen du fitxa
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikonoak (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Izena:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Izenak ezin du «/» izan.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Izenak ezin du lerro-jauzirik edo kontrol-karaktererik izan.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Beste liburutegi batek badu «%1» izena.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Liburutegi guztien izena, kokalekua, ikusgaitasuna, ordena eta ikonoak leheneratu nahi dituzu?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9968,6 +9988,10 @@ Beste aplikazioetako «Erakutsi karpetan» aukerak ExplorerQt irekitzen du fitxa
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Izena luzeegia da fitxategi-sistema honetarako.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>«%1» karpeta ez dago erabilgarri.</translation>
     </message>
 </context>
 <context>

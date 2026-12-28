@@ -3148,6 +3148,10 @@ V terminálu: %1   Počkat na dokončení: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Odebrat z &amp;oblíbených</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (vytvořit zástupce)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9956,10 +9960,6 @@ Chcete jej nahradit?</translation>
         <translation>Obnovi&amp;t tuto knihovnu</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Obnovit umístění, viditelnost, pořadí a ikony všech knihoven?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Obnovit výchozí</translation>
     </message>
@@ -9983,6 +9983,26 @@ Chcete jej nahradit?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikony (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Název:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Název nesmí obsahovat „/“.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Název nesmí obsahovat zalomení řádku ani řídicí znak.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Jiná knihovna se už jmenuje „%1“.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Obnovit názvy, umístění, viditelnost, pořadí a ikony všech knihoven?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10001,6 +10021,10 @@ Chcete jej nahradit?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Název je pro tento systém souborů příliš dlouhý.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Složka „%1“ není k dispozici.</translation>
     </message>
 </context>
 <context>

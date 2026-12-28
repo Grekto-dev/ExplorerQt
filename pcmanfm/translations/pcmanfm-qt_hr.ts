@@ -3148,6 +3148,10 @@ U terminalu: %1   Čekaj završetak: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Ukloni iz &amp;favorita</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (izradi prečac)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9956,10 +9960,6 @@ Deseja substituí-lo?</source>
         <translation>Vra&amp;ti ovu biblioteku</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Vratiti lokaciju, vidljivost, redoslijed i ikone svih biblioteka?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Vrati zadano</translation>
     </message>
@@ -9983,6 +9983,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikone (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Naziv:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Naziv ne može sadržavati „/“.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Naziv ne može sadržavati prijelom retka ni kontrolni znak.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Druga biblioteka već se zove „%1“.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Vratiti naziv, lokaciju, vidljivost, redoslijed i ikone svih biblioteka?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10001,6 +10021,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Naziv je predug za ovaj datotečni sustav.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Mapa „%1“ nije dostupna.</translation>
     </message>
 </context>
 <context>

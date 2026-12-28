@@ -3141,6 +3141,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Премахване от &amp;любими</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (създаване на пряк път)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9949,10 +9953,6 @@ Deseja substituí-lo?</source>
         <translation>Възстановяване на &amp;тази библиотека</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Да се възстановят ли местоположението, видимостта, редът и иконите на всички библиотеки?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Възстановяване по подразбиране</translation>
     </message>
@@ -9976,6 +9976,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Икони (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Име:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Името не може да съдържа „/“.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Името не може да съдържа нов ред или управляващ знак.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Друга библиотека вече се казва „%1“.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Да се възстановят ли името, местоположението, видимостта, редът и иконите на всички библиотеки?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9994,6 +10014,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Името е твърде дълго за тази файлова система.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Папката „%1“ не е налична.</translation>
     </message>
 </context>
 <context>

@@ -3139,6 +3139,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>&amp;पसंदीदा से निकालें</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (शॉर्टकट बनाएँ)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9947,10 +9951,6 @@ Deseja substituí-lo?</source>
         <translation>यह लाइब्रेरी &amp;पुनर्स्थापित करें</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>सभी लाइब्रेरी का स्थान, दृश्यता, क्रम और आइकन पुनर्स्थापित करें?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>डिफ़ॉल्ट पुनर्स्थापित करें</translation>
     </message>
@@ -9974,6 +9974,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>आइकन (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>नाम:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>नाम में &quot;/&quot; नहीं हो सकता।</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>नाम में पंक्ति विराम या नियंत्रण वर्ण नहीं हो सकता।</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>किसी अन्य लाइब्रेरी का नाम पहले से &quot;%1&quot; है।</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>सभी लाइब्रेरी का नाम, स्थान, दृश्यता, क्रम और आइकन पुनर्स्थापित करें?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9992,6 +10012,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>इस फ़ाइल सिस्टम के लिए नाम बहुत लंबा है।</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>फ़ोल्डर &quot;%1&quot; उपलब्ध नहीं है।</translation>
     </message>
 </context>
 <context>

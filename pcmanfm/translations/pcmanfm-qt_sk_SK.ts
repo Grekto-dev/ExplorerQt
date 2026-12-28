@@ -3148,6 +3148,10 @@ V termináli: %1   Čakať na dokončenie: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Odstrániť z &amp;obľúbených</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (vytvoriť odkaz)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9956,10 +9960,6 @@ Chcete ho nahradiť?</translation>
         <translation>Obnoviť &amp;túto knižnicu</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Chcete obnoviť umiestnenie, viditeľnosť, poradie a ikony všetkých knižníc?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Obnoviť predvolené</translation>
     </message>
@@ -9983,6 +9983,26 @@ Chcete ho nahradiť?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikony (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Názov:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Názov nesmie obsahovať „/“.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Názov nesmie obsahovať zalomenie riadka ani riadiaci znak.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Iná knižnica sa už volá „%1“.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Chcete obnoviť názvy, umiestnenie, viditeľnosť, poradie a ikony všetkých knižníc?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10001,6 +10021,10 @@ Chcete ho nahradiť?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Názov je pre tento systém súborov príliš dlhý.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Priečinok „%1“ nie je k dispozícii.</translation>
     </message>
 </context>
 <context>

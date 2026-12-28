@@ -3122,6 +3122,10 @@ Terminálban: %1   Várakozás a befejezésre: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Eltávolítás a &amp;Kedvencekből</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (parancsikon létrehozása)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9930,10 +9934,6 @@ A „Megjelenítés a mappában” más alkalmazásokban kijelölt fájllal nyit
         <translation>E könyv&amp;tár visszaállítása</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Visszaállítja az összes könyvtár helyét, láthatóságát, sorrendjét és ikonját?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Alapértelmezett visszaállítása</translation>
     </message>
@@ -9957,6 +9957,26 @@ A „Megjelenítés a mappában” más alkalmazásokban kijelölt fájllal nyit
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikonok (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Név:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>A név nem tartalmazhat „/” jelet.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>A név nem tartalmazhat sortörést vagy vezérlőkaraktert.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Egy másik könyvtár neve már „%1”.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Visszaállítja az összes könyvtár nevét, helyét, láthatóságát, sorrendjét és ikonját?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9975,6 +9995,10 @@ A „Megjelenítés a mappában” más alkalmazásokban kijelölt fájllal nyit
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>A név túl hosszú ehhez a fájlrendszerhez.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>A(z) „%1” mappa nem érhető el.</translation>
     </message>
 </context>
 <context>
