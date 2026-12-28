@@ -18,6 +18,7 @@
 */
 
 
+#include "explorera11yguard.h"
 #include "explorerpopupmotion.h"
 #include "explorerpopupwindow.h"
 #include "application.h"
@@ -194,6 +195,7 @@ Application::Application(int& argc, char** argv):
     ExplorerLegacyMigration::logReport(ExplorerLegacyMigration::migrate(ExplorerLegacyMigration::currentRoots()));
     setWindowIcon(ExplorerAppIcon::icon());   // the app's own icon, compiled in (same file as the installed one)
 
+    explorerInstallAccessibilityGuard(this);   // first: a screen reader must not crash the program, see explorera11yguard.h
     Launcher::installAppChooserGuard(this); // D-02: Properties -> Open with -> Customize
     // Every QMessageBox of the app (ours, libfm's, Qt's static helpers) is shown with the Windows 11 frame and content; opt-in switch:
     // ExplorerMessageBoxFilter::kEnabledByDefault / setEnabled() / EXPLORER_MSGBOX_SKIN=0|1.

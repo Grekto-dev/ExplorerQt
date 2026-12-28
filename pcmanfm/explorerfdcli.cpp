@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
+#include "explorera11yguard.h"
 #include "explorerscroll.h"
 #include "explorerfdcli.h"
 #include "explorerdragrelease.h"
@@ -987,6 +988,7 @@ int runFileDialogCli(int& argc, char** argv) {
     }
 #endif
     QApplication app(argc, argv);
+    explorerInstallAccessibilityGuard(&app);   // see explorera11yguard.h
     // The icon of the application on the window the other program gets (_NET_WM_ICON) and, through it, on the title glyph: the main app sets it in
     // Application's constructor, this bare QApplication would leave the window manager's generic picture.
     QGuiApplication::setWindowIcon(PCManFM::ExplorerAppIcon::icon());
