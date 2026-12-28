@@ -25,24 +25,24 @@ The numbers are stored in a file and are **never computed while the program runs
 
 ## Numbers (generated)
 
-Measured at commit `36b340e30f`, the last code commit before the commit that records this document (field `measured_at` of `docs/origin-stats.json`). The commit is stored so that `--check` reproduces the same result at any time; the table **does not update itself** when the code changes, only when somebody runs `--write` (see "How to update").
+Measured at commit `b35d81ec09`, the last code commit before the commit that records this document (field `measured_at` of `docs/origin-stats.json`). The commit is stored so that `--check` reproduces the same result at any time; the table **does not update itself** when the code changes, only when somebody runs `--write` (see "How to update").
 
 <!-- origin-stats:begin -->
 | Measure | Value |
 |---|---|
 | Base (last upstream commit) | `39f315d3d3` (tag 2.4.1), 1,757 upstream commits |
-| Measured at commit | `36b340e30f` (1,543 project commits after the base) |
+| Measured at commit | `b35d81ec09` (1,565 project commits after the base) |
 | Application source at the base (`pcmanfm/*.{cpp,h,ui}`) | 43 files, 17,542 lines |
-| Application source now | 252 files, 91,670 lines |
-| Lines still original (blame -w -M -C) | 11,973 (13.1 % of the current code) |
-| New lines | 79,697 (86.9 % of the current code) |
-| New non-blank lines | 87.5 % |
+| Application source now | 254 files, 92,329 lines |
+| Lines still original (blame -w -M -C) | 11,974 (13.0 % of the current code) |
+| New lines | 80,355 (87.0 % of the current code) |
+| New non-blank lines | 87.6 % |
 | Of the base code, still present | 68.3 % of the 17,542 lines |
-| Compiled code only (listed in `pcmanfm/CMakeLists.txt`) | 190 files, 82,648 lines, 88.1 % new |
-| New / removed files | 219 / 10 |
+| Compiled code only (listed in `pcmanfm/CMakeLists.txt`) | 191 files, 83,221 lines, 88.2 % new |
+| New / removed files | 221 / 10 |
 | Upstream files: identical / modified / rewritten (< 50 % original) | 6 / 27 / 10 |
-| `git diff --shortstat` base..current in `pcmanfm/` | +529,719 −55,449 lines |
-| Tests | 222 files, 119,150 lines, ~3,241 test functions, 445 CTest entries (upstream had no tests) |
+| `git diff --shortstat` base..current in `pcmanfm/` | +532,284 −55,882 lines |
+| Tests | 223 files, 120,550 lines, ~3,278 test functions, 445 CTest entries (upstream had no tests) |
 | Local libfm-qt patches | 12 (+1,144 −101 lines) |
 <!-- origin-stats:end -->
 
@@ -57,7 +57,7 @@ Measured at commit `36b340e30f`, the last code commit before the commit that rec
 | `pcmanfm/desktopwindow.h` | 216 | 0 | 0.0 | removed |
 | `pcmanfm/about.ui` | 193 | 0 | 0.0 | removed |
 | `pcmanfm/autorundialog.cpp` | 144 | 0 | 0.0 | removed |
-| `pcmanfm/mainwindow.cpp` | 2,428 | 2,297 | 94.6 | present |
+| `pcmanfm/mainwindow.cpp` | 2,428 | 2,298 | 94.6 | present |
 | `pcmanfm/tabpage.cpp` | 1,157 | 1,040 | 89.9 | present |
 | `pcmanfm/preferencesdialog.cpp` | 554 | 454 | 81.9 | present |
 | `pcmanfm/autorun.ui` | 96 | 0 | 0.0 | removed |
@@ -77,18 +77,18 @@ Measured at commit `36b340e30f`, the last code commit before the commit that rec
 | `pcmanfm/tabbar.cpp` | 186 | 185 | 99.5 | present |
 | (other 17 upstream files) | 1,853 | 1,853 | 100.0 | present, no loss |
 | (copies of base lines in new files, followed by `-C`) | | 9 | | new |
-| **Total** | **17,542** | **11,973** | **68.3** | |
+| **Total** | **17,542** | **11,974** | **68.3** | |
 <!-- origin-files:end -->
 
 
 ## Why the number fell (94.6 % → 68.3 %)
 
-An earlier version of this document and of `README.md` said **75.5 % new code and 94.6 % of the base code still present**, measured at commit `663c075f1f`. Today's numbers are **86.9 % and 68.3 %**. Both pairs were right for the commit they were measured at; what changed is the code. Between that commit and the one measured now the project removed dead code and PCManFM-Qt's desktop-manager mode, and rewrote parts of upstream files.
+An earlier version of this document and of `README.md` said **75.5 % new code and 94.6 % of the base code still present**, measured at commit `663c075f1f`. Today's numbers are **87.0 % and 68.3 %**. Both pairs were right for the commit they were measured at; what changed is the code. Between that commit and the one measured now the project removed dead code and PCManFM-Qt's desktop-manager mode, and rewrote parts of upstream files.
 
 Of the 17,542 lines that PCManFM-Qt 2.4.1 had in `pcmanfm/`, **31.7 % are no longer in the code**, as follows:
 
 - **25.2 % (4,422 lines) were in 10 upstream files that the project removed whole**: 9 files of PCManFM-Qt's desktop-manager mode (`desktopwindow.*`, `desktoppreferencesdialog.*`, `autorundialog.*`, `desktop-preferences.ui`, `desktop-folder.ui` and `autorun.ui`; 4,229 lines) and the `about.ui` of the old About page (193 lines), replaced by new code. Upstream compiles the desktop-manager mode; ExplorerQt never did (the file list of `CMakeLists.txt` stopped including it in the project's first commit) and the files were deleted before 0.2.0. Two `.desktop.in` templates of the same mode left too, but they are outside the scope of the measurement (only `*.cpp`, `*.h`, `*.ui`).
-- **6.6 % (1,156 lines) were removed or rewritten inside files that remain.** The largest losses are in `application.cpp` (it lost 34.8 % of its original lines), `settings.h`, `mainwindow.cpp`, `tabpage.cpp` and `preferencesdialog.cpp`; the per-file table above lists them all. This is real rewriting, and it is part of the drop.
+- **6.6 % (1,155 lines) were removed or rewritten inside files that remain.** The largest losses are in `application.cpp` (it lost 34.8 % of its original lines), `settings.h`, `mainwindow.cpp`, `tabpage.cpp` and `preferencesdialog.cpp`; the per-file table above lists them all. This is real rewriting, and it is part of the drop.
 
 The two parts above do not add up exactly to the total, because 9 original lines are credited by `git blame -C` to files that did not come from PCManFM-Qt: they are in the share of lines that are still present but not in the per-file table.
 
@@ -128,16 +128,18 @@ The rest, 68.3 %, is still in today's files: the per-file table shows `mainwindo
 
 **Measured again for 0.7.0.** The base code moved by nine lines: 11,973 original lines against 11,982 at 0.6.0. There are seven fewer in `preferences.ui`, two fewer in `preferencesdialog.cpp` and in `settings.cpp`, one fewer in `view.cpp` and three more in `tabpage.cpp`. The current code grew by 3,333 lines (91,670 against 88,337): the column filter, the mouse wheel rules, Reset everything and the mark of symbolic links among them.
 
+**Measured again for 0.8.0.** 11,974 original lines, one more than at 0.7.0 (11,973), in `mainwindow.cpp`: `git blame -C` attributes it to the base. The current code grew by 659 lines (92,329 against 91,670): the names of the libraries with their editor and the **Smooth scrolling** box, among them.
+
 Two remarks to read the numbers correctly:
 
-- "Of the base code, still present" (68.3 %) and "lines still original" of the current code (13.1 %) answer different questions (the first has as its denominator what upstream had, the second what the project has today, which grew). Neither of them reduces the attribution: what remains is PCManFM-Qt code.
+- "Of the base code, still present" (68.3 %) and "lines still original" of the current code (13.0 %) answer different questions (the first has as its denominator what upstream had, the second what the project has today, which grew). Neither of them reduces the attribution: what remains is PCManFM-Qt code.
 - "Rewritten" in the table of numbers means that fewer than half of the file's **current** lines are original; this also happens when a file only grew (`view.cpp` keeps 236 of its 250 original lines and has 1,135 today). That is why the count (10 files) is not a count of files rewritten from scratch.
 
 **Attribution has not changed.** ExplorerQt is still a derivative of PCManFM-Qt 2.4.1 (GPL-2.0-or-later; authors Hong Jen Yee (PCMan), the LXQt team, tsujan and many others, 175 distinct author names in the history; see `AUTHORS`). The files that came from upstream keep their headers and copyright notices, the complete upstream history is in this repository (the base `39f315d3d3`, tag 2.4.1, contains every removed file), and `LICENSE`, `AUTHORS` and `README.upstream.md` stay as they are.
 
 ## Verdict
 
-- **86.9 % of the current code** (79,697 of 91,670 lines of `pcmanfm/`) was written after the fork; only 13.1 % of today's lines still come from PCManFM-Qt. The test suite (119,150 lines, which upstream did not have) is larger than the application itself.
+- **87.0 % of the current code** (80,355 of 92,329 lines of `pcmanfm/`) was written after the fork; only 13.0 % of today's lines still come from PCManFM-Qt. The test suite (120,550 lines, which upstream did not have) is larger than the application itself.
 - **68.3 % of the 17,542 lines** of PCManFM-Qt 2.4.1 are still in the code; 31.7 % are gone, most of it (25.2 %) with 10 files removed whole and the rest (6.6 %) removed or rewritten inside files that remain.
 - So ExplorerQt is a **derivative of PCManFM-Qt**: about two thirds of the original code is still in today's files, and the project also removed and rewrote part of it. Saying the original was “barely rewritten” would be an exaggeration, and saying it was “rewritten almost entirely” would be false. What these numbers support: most of today's code was written after the fork, on top of PCManFM-Qt, and about two thirds of the original code is still there. The About page shows the same numbers.
 

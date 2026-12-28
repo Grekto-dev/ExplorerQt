@@ -34,7 +34,7 @@ Minor release: a library can be given a name of your own, one check box brings b
   Libraries is open. Found in 0.7.0.
 - For those who run the test suite: two tests empty the Recycle Bin for real, and it also listed the bins of the machine's other volumes
   (`$topdir/.Trash-$uid`), so they could permanently delete files there. They now skip in that case. The application itself was not affected.
-- **Tests and origin statistics:** 445 CTest entries (364 in a Release configuration); PCT_SURVIVING % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+- **Tests and origin statistics:** 445 CTest entries (364 in a Release configuration); 68.3 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
 
 ### Known limitations
 
