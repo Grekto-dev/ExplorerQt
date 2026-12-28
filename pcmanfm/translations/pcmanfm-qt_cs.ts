@@ -2001,6 +2001,10 @@ Mohly by se ještě hodit v případě znovuvytvoření těchto složek.</transl
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Ve výchozím nastavení nemá filtrovaný sloupec v tmavém motivu žádnou značku. Zaškrtnutím zobrazíte zatržítko (✓) i v něm.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animovat posouvání</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

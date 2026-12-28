@@ -2001,6 +2001,10 @@ Kui need kaustad hiljem uuesti tekivad, siis võib-olla pole mõtet seda teha.</
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Vaikimisi ei märgita filtreeritud veergu tumedas teemas. Märkige, et linnuke (✓) kuvataks ka seal.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animeeri kerimist</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

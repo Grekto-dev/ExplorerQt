@@ -2001,6 +2001,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>डिफ़ॉल्ट रूप से गहरी थीम में फ़िल्टर किए गए कॉलम पर कोई निशान नहीं होता। उसमें भी सही का निशान (✓) दिखाने के लिए टिक करें।</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>स्क्रॉल करना ऐनिमेट करें</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

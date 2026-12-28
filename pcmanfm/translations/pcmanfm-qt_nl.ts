@@ -2000,6 +2000,10 @@ Ze kunnen van pas komen als u ze opnieuw aanmaakt.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Standaard heeft een gefilterde kolom geen markering in het donkere thema. Schakel in om ook daar het vinkje (✓) te tonen.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Schuiven animeren</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

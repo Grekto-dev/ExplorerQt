@@ -1981,6 +1981,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Lehenespenez, iragazitako zutabeak ez du markarik gai ilunean. Markatu hautamarka (✓) bertan ere erakusteko.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animatu korritzea</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

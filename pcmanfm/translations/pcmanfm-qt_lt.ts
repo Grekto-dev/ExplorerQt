@@ -2001,6 +2001,10 @@ Jie gali praversti tuo atveju, jeigu aplankai bus sukurti iš naujo.</translatio
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Pagal numatytuosius nustatymus tamsioje temoje filtruotas stulpelis nežymimas. Pažymėkite, kad varnelė (✓) būtų rodoma ir joje.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animuoti slinkimą</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

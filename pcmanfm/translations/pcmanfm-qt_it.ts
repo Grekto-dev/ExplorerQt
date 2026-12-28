@@ -2002,6 +2002,10 @@ Potrebbero essere utili se le cartelle vengono ricreate.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Per impostazione predefinita, nel tema scuro una colonna filtrata non ha alcun contrassegno. Seleziona per mostrare il segno di spunta (✓) anche lì.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Anima lo scorrimento</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

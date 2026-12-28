@@ -1999,6 +1999,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>افتراضياً، لا توضع علامة على العمود المصفّى في السمة الداكنة. حدّد لإظهار علامة الاختيار (✓) فيها أيضاً.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>تحريك التمرير</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

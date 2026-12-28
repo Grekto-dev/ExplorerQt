@@ -2003,6 +2003,10 @@ Sie könnten nützlich sein, wenn diese Ordner erneut erstellt werden.</translat
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Standardmäßig wird eine gefilterte Spalte im dunklen Design nicht markiert. Aktivieren, um das Häkchen (✓) auch dort anzuzeigen.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Scrollen animieren</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

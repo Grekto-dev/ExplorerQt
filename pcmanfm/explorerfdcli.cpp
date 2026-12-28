@@ -580,11 +580,18 @@ void applyFdDarkFilterMark(const QStringList& profileArgs) {
     PCManFM::explorerSetDarkFilterMark(QFileInfo(file).isFile() && PCManFM::Settings::readDarkFilterMark(QSettings(file, QSettings::IniFormat)));
 }
 
+// The wheel, as in the app (the built-in rule when there is no file).
+void applyFdWheelScroll(const QStringList& profileArgs) {
+    const QString file = PCManFM::Settings::profileDir(PCManFM::ExplorerLanguage::profileFromArguments(profileArgs), true) + QStringLiteral("/settings.conf");
+    if(QFileInfo(file).isFile()) PCManFM::ExplorerScroll::setChoice(PCManFM::Settings::readWheelScroll(QSettings(file, QSettings::IniFormat)));
+}
+
 void followLook(const QStringList& profileArgs) {
     using namespace PCManFM;
     QObject::connect(ExplorerQuickAccess::instance(), &ExplorerQuickAccess::settingsFileChanged, qApp,
                      [profileArgs, theme = ExplorerTheme::savedForDialog(profileArgs), windows = ExplorerIconTheme::savedWindowsChoice(profileArgs)]() mutable {
         applyFdDarkFilterMark(profileArgs);
+        applyFdWheelScroll(profileArgs);
         if(const ThemePreference now = ExplorerTheme::savedForDialog(profileArgs); now != theme) {
             theme = now;
             ExplorerTheme::apply(theme);
@@ -1077,7 +1084,7 @@ int runFileDialogCli(int& argc, char** argv) {
     const QString profile = PCManFM::ExplorerLanguage::profileFromArguments(profileArgs);
     const QString conf = PCManFM::Settings::profileDir(profile, true) + QStringLiteral("/settings.conf");
     const bool rememberViews = !QFileInfo(conf).isFile() || QSettings(conf, QSettings::IniFormat).value(QStringLiteral("FolderView/RememberViews"), true).toBool();
-    if(QFileInfo(conf).isFile()) PCManFM::ExplorerScroll::setChoice(PCManFM::Settings::readWheelScroll(QSettings(conf, QSettings::IniFormat)));   // the wheel, as in the app
+    applyFdWheelScroll(profileArgs);
     installFdEnvironment(p.request.rememberKey.isEmpty() ? QString() : PCManFM::Settings::profileDir(profile, false), rememberViews);
     // The parts of the dialog (Fm::FolderView / PathBar / places) need libfm-qt initialised in THIS process (the main window gets it from
     // PCManFM::Application): its icon theme, MIME data, translator and the GIO glue. Created only when a real window will be shown.

@@ -2002,6 +2002,10 @@ Pot ser útil si es tornen a crear aquestes carpetes.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Per defecte, una columna filtrada no té cap marca al tema fosc. Marqueu-ho per mostrar-hi també la marca de selecció (✓).</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Anima el desplaçament</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

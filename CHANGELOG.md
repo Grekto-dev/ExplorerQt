@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- **Preferences > Display > Mouse wheel scrolling > "Smooth scrolling"**, off by default: the wheel, PageDown, PageUp and the track of the scroll bar
+  behave as before the Windows 11 rule (the wheel slides, the pages jump), in every area and in the Open / Save dialog. The other choices of the group wait,
+  with their values ([how it works](docs/fidelity/wheel-scroll.md)).
+
+### Changed
+- The pages of Preferences are listed in a new order: User Interface, Display, Thumbnail, Language, Behavior, Folders, Libraries, Volume, Other apps,
+  Advanced.
+- The box of the custom wheel scrolling that was called "Smooth scrolling" is now "Animate scrolling"; the same setting.
+
 ## [0.7.0] - 2026-12-27
 
 Minor release: the Details view filters by column, the mouse wheel scrolls as on Windows 11, and one button puts every option back to default. The [release notes](docs/RELEASE_NOTES_0.7.0.md) say what to expect after updating and what is known not to work.

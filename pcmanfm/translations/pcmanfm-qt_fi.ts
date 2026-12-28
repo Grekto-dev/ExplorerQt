@@ -2001,6 +2001,10 @@ Niistä voi olla hyötyä, jos kyseiset kansiot tulevat takaisin.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Oletusarvoisesti suodatettua saraketta ei merkitä tummassa teemassa. Valitse, jos haluat valintamerkin (✓) näkyviin myös siinä.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animoi vieritys</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

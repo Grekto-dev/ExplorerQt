@@ -2001,6 +2001,10 @@ Mogle bi biti korisne, ako se te mape ponovo kreiraju.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Prema zadanome filtrirani stupac nema oznaku u tamnoj temi. Označite da se kvačica (✓) prikaže i u njoj.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animiraj pomicanje</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

@@ -77,6 +77,7 @@ private:
     bool applyFoldersPage(Settings& settings);   // true when the default changed
     void initLibrariesPage();   // Bibliotecas: the six user folders of the navigation pane (docs/fidelity/libraries.md)
     void initIconThemes(Settings& settings);
+    void orderPages();   // the list on the left, and the pages with it
     void initWheelGroup(const Settings& settings);   // Display: "Rolagem com a roda do mouse" (docs/fidelity/wheel-scroll.md)
     void showWheelChoice(const ExplorerScroll::Choice& choice);
     ExplorerScroll::Choice chosenWheel() const;
@@ -118,6 +119,7 @@ private:
     bool shownClassicMenu_ = false;
     QCheckBox* darkFilterMark_ = nullptr;
     bool shownDarkFilterMark_ = false;
+    QCheckBox* wheelClassic_ = nullptr;
     QRadioButton* wheelWindows_ = nullptr;
     QRadioButton* wheelCustom_ = nullptr;
     QComboBox* wheelUnit_ = nullptr;

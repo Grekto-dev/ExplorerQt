@@ -8245,6 +8245,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>By default a filtered column has no mark in the dark theme. Check to show the check mark (✓) there too.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animate scrolling</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::StatusBar</name>

@@ -1984,6 +1984,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Sjálfgefið er síaður dálkur ómerktur í dökku þema. Hakaðu við til að sýna gátmerkið (✓) þar líka.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Hreyfa skrunun</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

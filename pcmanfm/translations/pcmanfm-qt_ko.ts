@@ -1999,6 +1999,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>기본적으로 어두운 테마에서는 필터링한 열에 표시가 없습니다. 선택하면 어두운 테마에서도 확인 표시(✓)를 보여 줍니다.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>스크롤 애니메이션 효과</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

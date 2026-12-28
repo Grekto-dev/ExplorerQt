@@ -2001,6 +2001,10 @@ Mogą się one przydać, jeśli te katalogi zostaną stworzone ponownie.</transl
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Domyślnie w ciemnym motywie filtrowana kolumna nie ma oznaczenia. Zaznacz, aby pokazywać znacznik (✓) także w nim.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animuj przewijanie</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

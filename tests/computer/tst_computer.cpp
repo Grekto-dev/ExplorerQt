@@ -3,6 +3,7 @@
 // "Este Computador" page: layout, texts, colours and behaviour against the Windows 11 reference measured in the VM
 // (.state/p8/ref/REPORT.md item 4; frames full/pc-page-*.png), with simulated volumes (no host hardware involved).
 // Measures are physical px at 100 % = logical px; every pixel assertion states the frame it comes from.
+#include "explorerscroll.h"
 #include "appcatalogue.h"
 #include "application.h"
 #include "mainwindow.h"
@@ -1191,6 +1192,20 @@ private Q_SLOTS:
         QCOMPARE(bar->value(), 0);
         for(int i = 0; i < 40; ++i) notch(-120);
         QCOMPARE(bar->value(), bar->maximum());
+    }
+    // "Rolagem suave" (as up to 0.6.0): three steps of the bar, at once, no whole-row rule
+    void theWheelWithSmoothScrolling() {
+        ExplorerScroll::Choice classic;
+        classic.classic = true;
+        ExplorerScroll::setChoice(classic);
+        const auto restore = qScopeGuard([] { ExplorerScroll::setChoice({}); });
+        for(int i = 0; i < 40; ++i) source->list << make(QStringLiteral("v%1").arg(i), QStringLiteral("Volume %1").arg(i, 2, 10, QLatin1Char('0')), ExplorerDriveEntry::Removable, 10, 0.3);
+        Q_EMIT source->changed();
+        show(true, QSize(400, 330));
+        page->setModeId("tiles");
+        QScrollBar* bar = page->verticalScrollBar();
+        QTest::wheelEvent(page->windowHandle(), QPoint(200, 200), QPoint(0, -120));
+        QCOMPARE(bar->value(), qMin(3 * bar->singleStep(), bar->pageStep()));
     }
     void theWheelGoesByColumnsInList() {
         for(int i = 0; i < 40; ++i) source->list << make(QStringLiteral("v%1").arg(i), QStringLiteral("Volume %1").arg(i, 2, 10, QLatin1Char('0')), ExplorerDriveEntry::Removable, 10, 0.3);

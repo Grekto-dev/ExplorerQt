@@ -2002,6 +2002,10 @@ Mereka mungkin berguna jika folder itu dibuat lagi.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Secara bawaan, kolom yang difilter tidak diberi tanda pada tema gelap. Centang agar tanda centang (✓) juga tampil di sana.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animasikan pengguliran</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

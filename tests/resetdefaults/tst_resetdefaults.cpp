@@ -155,7 +155,7 @@ QByteArray changedText(const QByteArray& fresh) {
             group = QString::fromUtf8(line.mid(1, line.size() - 2));
             out += line + '\n';
             if(group == u"FolderView"_s) out += "DefaultView=l\nDefaultIconSize=112\nDefaultSortColumn=size\nDefaultSortOrder=descending\n"
-                                             "WheelScroll=custom\nWheelLines=7\nWheelPage=true\nWheelSmooth=false\nWheelSpeed=2\nDarkFilterMark=true\n";   // (in the file only while not the factory ones)
+                                             "WheelScroll=custom\nWheelLines=7\nWheelPage=true\nWheelSmooth=false\nWheelSpeed=2\nDarkFilterMark=true\nSmoothScrolling=true\n";   // (in the file only while not the factory ones)
             if(group == u"Desktop"_s) out += "HideItems-DP-1=true\n";
             continue;
         }

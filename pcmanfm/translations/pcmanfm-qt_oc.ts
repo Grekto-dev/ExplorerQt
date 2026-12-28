@@ -1976,6 +1976,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Per defaut, una colomna filtrada a pas cap de marca dins lo tèma escur. Marcatz per i afichar tanben la crotz de verificacion (✓).</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animar lo desfilament</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

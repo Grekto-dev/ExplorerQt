@@ -15,6 +15,10 @@ struct Choice {
     bool page = false;     // a screen per turn instead
     bool smooth = true;
     int speed = kNormal;   // of the smooth scrolling
+    // Preferences > "Rolagem suave": everything scrolls as up to 0.6.0 (libfm's smooth scrolling and Qt's own wheel, pages that jump). It goes over
+    // all of the above, which is kept for when it is turned off.
+    bool classic = false;
+    bool own() const { return custom && !classic; }   // the user's own numbers are the ones in force
     bool operator==(const Choice& other) const = default;
 };
 

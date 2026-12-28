@@ -78,6 +78,7 @@ PreferencesDialog::PreferencesDialog(const QString& activePage, QWidget* parent)
     initPortalPage();
     initLibrariesPage();
     initFoldersPage();
+    orderPages();
 
     // resize the list widget according to the width of its content.
     ui.listWidget->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
@@ -122,6 +123,29 @@ PreferencesDialog::PreferencesDialog(const QString& activePage, QWidget* parent)
 }
 
 PreferencesDialog::~PreferencesDialog() = default;
+
+// The order of the list on the left, which the pages share (one index for both): how it looks, how it behaves, the system around it. The pages are
+// made above and in the .ui, each wherever it lands; this is the one place that says where they are listed. A window opened for no page shows the first.
+void PreferencesDialog::orderPages() {
+    const char* const order[] = {"uiPage", "displayPage", "thumbnailPage", "languagePage",
+                                 "behaviorPage", "foldersPage", "librariesPage",
+                                 "volumePage", "portalPage", "advancedPage"};
+    int to = 0;
+    for(const char* name : order) {
+        QWidget* page = ui.stackedWidget->findChild<QWidget*>(QString::fromLatin1(name), Qt::FindDirectChildrenOnly);
+        const int from = ui.stackedWidget->indexOf(page);
+        if(from < 0) continue;
+        if(from != to) {
+            const QSignalBlocker quiet(ui.listWidget);   // the pages follow the list: both are put right below
+            ui.listWidget->insertItem(to, ui.listWidget->takeItem(from));
+            ui.stackedWidget->removeWidget(page);
+            ui.stackedWidget->insertWidget(to, page);
+        }
+        ++to;
+    }
+    ui.listWidget->setCurrentRow(0);
+    ui.stackedWidget->setCurrentIndex(0);
+}
 
 // Preferências > Idioma. The page is in the language IN USE like every other page (its entry in the list, the group title, the label and "follow the
 // system" are plain tr()); what keeps it findable by someone who landed in a language they cannot read are the language NAMES in the list, which are
@@ -491,6 +515,10 @@ void PreferencesDialog::initWheelGroup(const Settings& settings) {
     auto* group = new QGroupBox(tr("Rolagem com a roda do mouse"), ui.displayPage);
     group->setObjectName(QStringLiteral("wheelGroup"));
     auto* form = new QFormLayout(group);
+    // over everything below, which keeps what was chosen: the wheel, the page keys and the track as up to 0.6.0
+    wheelClassic_ = new QCheckBox(tr("Rolagem suave"), group);
+    wheelClassic_->setObjectName(QStringLiteral("wheelClassic"));
+    form->addRow(wheelClassic_);
     wheelWindows_ = new QRadioButton(tr("Como no Windows (padrão)"), group);
     wheelWindows_->setObjectName(QStringLiteral("wheelWindows"));
     wheelCustom_ = new QRadioButton(tr("Personalizada"), group);
@@ -514,7 +542,7 @@ void PreferencesDialog::initWheelGroup(const Settings& settings) {
     amount->addStretch(1);
     form->addRow(unitLabel, amount);
 
-    wheelSmooth_ = new QCheckBox(tr("Rolagem suave"), group);
+    wheelSmooth_ = new QCheckBox(tr("Animar o deslocamento"), group);
     wheelSmooth_->setObjectName(QStringLiteral("wheelSmooth"));
     form->addRow(wheelSmooth_);
     auto* speedLabel = new QLabel(tr("Velocidade:"), group);
@@ -530,7 +558,10 @@ void PreferencesDialog::initWheelGroup(const Settings& settings) {
     form->addRow(speedLabel, speed);
 
     const auto enable = [this, unitLabel, speedLabel] {
-        const bool own = wheelCustom_->isChecked();
+        const bool classic = wheelClassic_->isChecked();
+        wheelWindows_->setEnabled(!classic);
+        wheelCustom_->setEnabled(!classic);
+        const bool own = !classic && wheelCustom_->isChecked();
         unitLabel->setEnabled(own);
         wheelUnit_->setEnabled(own);
         wheelLines_->setEnabled(own && !wheelUnit_->currentData().toBool());
@@ -538,6 +569,7 @@ void PreferencesDialog::initWheelGroup(const Settings& settings) {
         speedLabel->setEnabled(own && wheelSmooth_->isChecked());
         wheelSpeed_->setEnabled(own && wheelSmooth_->isChecked());
     };
+    connect(wheelClassic_, &QCheckBox::toggled, group, enable);
     connect(wheelCustom_, &QRadioButton::toggled, group, enable);
     connect(wheelUnit_, &QComboBox::currentIndexChanged, group, enable);
     connect(wheelSmooth_, &QCheckBox::toggled, group, enable);
@@ -548,6 +580,7 @@ void PreferencesDialog::initWheelGroup(const Settings& settings) {
 
 void PreferencesDialog::showWheelChoice(const ExplorerScroll::Choice& choice) {
     shownWheel_ = choice;
+    wheelClassic_->setChecked(choice.classic);
     (choice.custom ? wheelCustom_ : wheelWindows_)->setChecked(true);
     wheelUnit_->setCurrentIndex(wheelUnit_->findData(choice.page));
     wheelLines_->setValue(choice.lines);
@@ -557,6 +590,7 @@ void PreferencesDialog::showWheelChoice(const ExplorerScroll::Choice& choice) {
 
 ExplorerScroll::Choice PreferencesDialog::chosenWheel() const {
     ExplorerScroll::Choice c;
+    c.classic = wheelClassic_->isChecked();
     c.custom = wheelCustom_->isChecked();
     c.page = wheelUnit_->currentData().toBool();
     c.lines = wheelLines_->value();

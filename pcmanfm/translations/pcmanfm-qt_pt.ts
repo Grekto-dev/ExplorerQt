@@ -2015,6 +2015,10 @@ Elas podem ser úteis se essas pastas forem criadas novamente.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Por predefinição, uma coluna filtrada não tem marca no tema escuro. Selecione para mostrar o visto (✓) também nele.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animar o deslocamento</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

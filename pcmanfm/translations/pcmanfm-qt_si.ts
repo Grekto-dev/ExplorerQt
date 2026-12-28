@@ -1995,6 +1995,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>පෙරනිමියෙන්, අඳුරු තේමාවේ පෙරූ තීරුවකට සලකුණක් නැත. එහිද හරි ලකුණ (✓) පෙන්වීමට සලකුණු කරන්න.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>අනුචලනය සජීවිකරණය කරන්න</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

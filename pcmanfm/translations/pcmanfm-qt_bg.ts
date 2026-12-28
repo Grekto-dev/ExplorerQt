@@ -1999,6 +1999,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>По подразбиране филтрираната колона няма знак в тъмната тема. Отметнете, за да се показва отметката (✓) и в нея.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Анимиране на превъртането</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

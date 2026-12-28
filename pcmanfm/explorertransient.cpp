@@ -215,8 +215,7 @@ public:
         popup_->setMouseTracking(true);
         popup_->setTextElideMode(Qt::ElideMiddle);
         popup_->installEventFilter(this);
-        popup_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
-        ExplorerScroll::Area::watch(popup_, {{}, {}, true});
+        ExplorerScroll::Area::watch(popup_, {{}, {}, true, false, {}, true});
         restyle();
     }
     void place() {

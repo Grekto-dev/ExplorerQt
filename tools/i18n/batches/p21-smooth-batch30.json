@@ -1,0 +1,177 @@
+{
+ "batch": 30,
+ "what": "\"Animate scrolling\": the box of the custom wheel scrolling, renamed so that \"Smooth scrolling\" is one box only",
+ "todo": [
+  {
+   "id": 2406,
+   "context": "PCManFM::PreferencesDialog",
+   "source": "Animar o deslocamento",
+   "en": "Animate scrolling",
+   "numerus": false,
+   "comment": null,
+   "hint": "Check box in Preferences > Display > Mouse wheel scrolling > Custom: whether a turn of the wheel slides instead of jumping."
+  }
+ ],
+ "out": {
+  "ar": {
+   "2406": "تحريك التمرير"
+  },
+  "arn": {
+   "2406": "Animate scrolling"
+  },
+  "ast": {
+   "2406": "Animar el desplazamientu"
+  },
+  "bg": {
+   "2406": "Анимиране на превъртането"
+  },
+  "ca": {
+   "2406": "Anima el desplaçament"
+  },
+  "cs": {
+   "2406": "Animovat posouvání"
+  },
+  "cy": {
+   "2406": "Animeiddio'r sgrolio"
+  },
+  "da": {
+   "2406": "Animér rulningen"
+  },
+  "de": {
+   "2406": "Scrollen animieren"
+  },
+  "el": {
+   "2406": "Κίνηση κατά την κύλιση"
+  },
+  "eo": {
+   "2406": "Animi la rulumadon"
+  },
+  "es": {
+   "2406": "Animar el desplazamiento"
+  },
+  "es_VE": {
+   "2406": "Animar el desplazamiento"
+  },
+  "et": {
+   "2406": "Animeeri kerimist"
+  },
+  "eu": {
+   "2406": "Animatu korritzea"
+  },
+  "fi": {
+   "2406": "Animoi vieritys"
+  },
+  "fil": {
+   "2406": "I-animate ang pag-scroll"
+  },
+  "fr": {
+   "2406": "Animer le défilement"
+  },
+  "ga": {
+   "2406": "Beoigh an scrollú"
+  },
+  "gl": {
+   "2406": "Animar o desprazamento"
+  },
+  "he": {
+   "2406": "הנפשת הגלילה"
+  },
+  "hi": {
+   "2406": "स्क्रॉल करना ऐनिमेट करें"
+  },
+  "hr": {
+   "2406": "Animiraj pomicanje"
+  },
+  "hu": {
+   "2406": "Görgetés animálása"
+  },
+  "id": {
+   "2406": "Animasikan pengguliran"
+  },
+  "ie": {
+   "2406": "Animar li rulament"
+  },
+  "is": {
+   "2406": "Hreyfa skrunun"
+  },
+  "it": {
+   "2406": "Anima lo scorrimento"
+  },
+  "ja": {
+   "2406": "スクロールをアニメーション表示する"
+  },
+  "ka": {
+   "2406": "გადახვევის ანიმაცია"
+  },
+  "kab": {
+   "2406": "Smussu n udrurem"
+  },
+  "kk": {
+   "2406": "Айналдыруды анимациялау"
+  },
+  "ko": {
+   "2406": "스크롤 애니메이션 효과"
+  },
+  "lg": {
+   "2406": "Animate scrolling"
+  },
+  "lt": {
+   "2406": "Animuoti slinkimą"
+  },
+  "lv": {
+   "2406": "Animēt ritināšanu"
+  },
+  "nb_NO": {
+   "2406": "Animer rullingen"
+  },
+  "nl": {
+   "2406": "Schuiven animeren"
+  },
+  "oc": {
+   "2406": "Animar lo desfilament"
+  },
+  "pl": {
+   "2406": "Animuj przewijanie"
+  },
+  "pt": {
+   "2406": "Animar o deslocamento"
+  },
+  "ro": {
+   "2406": "Animează derularea"
+  },
+  "ru": {
+   "2406": "Анимировать прокрутку"
+  },
+  "si": {
+   "2406": "අනුචලනය සජීවිකරණය කරන්න"
+  },
+  "sk_SK": {
+   "2406": "Animovať posúvanie"
+  },
+  "sl": {
+   "2406": "Animiraj drsenje"
+  },
+  "sv": {
+   "2406": "Animera rullningen"
+  },
+  "tr": {
+   "2406": "Kaydırmayı canlandır"
+  },
+  "ug": {
+   "2406": "دومىلىتىشنى جانلاندۇرۇش"
+  },
+  "uk": {
+   "2406": "Анімувати гортання"
+  },
+  "vi": {
+   "2406": "Tạo hiệu ứng khi cuộn"
+  },
+  "zh_CN": {
+   "2406": "动画显示滚动"
+  },
+  "zh_TW": {
+   "2406": "以動畫顯示捲動"
+  }
+ },
+ "meta": {}
+}
