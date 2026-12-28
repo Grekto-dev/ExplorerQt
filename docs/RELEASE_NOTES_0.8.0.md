@@ -43,6 +43,9 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 - The list of Preferences > Libraries has taller rows: its check boxes no longer touch each other.
 
 ### Fixed
+- **A screen reader or another accessibility tool no longer crashes ExplorerQt.** With one attached (AT-SPI, on by default on many desktops),
+  moving or switching off a library in Preferences > Libraries and pressing Apply could end the program: a fault of Qt 6.8 with trees that
+  changed. Found in 0.7.0.
 - **F2 with the keyboard on a row of the navigation pane no longer renames the file selected in the list.** Found in 0.7.0; older releases did the same.
 - ExplorerQt no longer crashes when "Reset everything" in another of its processes arrives while the folder or icon chooser of Preferences >
   Libraries is open. Found in 0.7.0.
@@ -51,13 +54,14 @@ The package installs under `/opt/explorerqt` (its own Qt 6.8 and the patched lib
 
 ### Tests and origin
 
-- **445 CTest entries** (364 in a Release configuration, which does not compile the test hooks).
+- **446 CTest entries** (364 in a Release configuration, which does not compile the test hooks).
 - **Origin of the code:** 68.3 % of the original PCManFM-Qt lines are still present and 87.0 % of today's application code (80,355 of 92,329 lines) was written after the fork. [ORIGIN.md](ORIGIN.md).
 
 ## What to check
 
 - In **Preferences > Libraries**, give Downloads another name and press Apply: the navigation pane and the tab show it, and the folder on disk keeps its name.
 - On Home, choose "Rename" on a library's Quick access tile: only the displayed name changes.
+- If you use a screen reader: move a library up or down in **Preferences > Libraries** and press Apply; the program stays open.
 - Tick **Smooth scrolling** and turn the wheel over a folder with many files: the list slides. Untick it: the list moves by whole rows again.
 
 ## Known limitations
@@ -67,6 +71,7 @@ Please read these before filing a bug. The limitations of [0.7.0](RELEASE_NOTES_
 - **In a window, F2 right after a click on a library's row of the navigation pane does not rename it**: the click hands the keyboard to the file list, so F2 acts on the list. Use "Rename" in the row's menu, or reach the pane with the keyboard.
 - **A library's own name is a displayed name only**: the address bar's path, file listings, history and file paths go on showing the real folder name.
 - **The Open / Save dialog was not tried from another application through the file chooser portal** with a renamed library.
+- **The accessibility crash was checked with a script that asks as a screen reader does** (AT-SPI), not with Orca or another screen reader.
 - **Smooth scrolling was compared with 0.6.0 in a nested X server with simulated wheel events**, not with real hardware; This PC had too few drives there to scroll.
 
 Still true from 0.7.0, among others:

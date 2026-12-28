@@ -29,12 +29,15 @@ Minor release: a library can be given a name of your own, one check box brings b
 - The list of Preferences > Libraries has taller rows: its check boxes no longer touch each other.
 
 ### Fixed
+- **A screen reader or another accessibility tool no longer crashes ExplorerQt.** With one attached (AT-SPI, on by default on many desktops),
+  moving or switching off a library in Preferences > Libraries and pressing Apply could end the program: a fault of Qt 6.8 with trees that
+  changed. Found in 0.7.0.
 - **F2 with the keyboard on a row of the navigation pane no longer renames the file selected in the list.** Found in 0.7.0; older releases did the same.
 - ExplorerQt no longer crashes when "Reset everything" in another of its processes arrives while the folder or icon chooser of Preferences >
   Libraries is open. Found in 0.7.0.
 - For those who run the test suite: two tests empty the Recycle Bin for real, and it also listed the bins of the machine's other volumes
   (`$topdir/.Trash-$uid`), so they could permanently delete files there. They now skip in that case. The application itself was not affected.
-- **Tests and origin statistics:** 445 CTest entries (364 in a Release configuration); 68.3 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+- **Tests and origin statistics:** 446 CTest entries (364 in a Release configuration); 68.3 % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
 
 ### Known limitations
 
