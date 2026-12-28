@@ -371,7 +371,8 @@ QString ExplorerLibraries::titleForFolder(const QString& dir) {
 
 QString ExplorerLibraries::folderForTypedName(const QString& typed) {
     const QString text = typed.trimmed();
-    if(text.isEmpty()) return {};
+    // ".", ".." and "~..." are paths, whatever a library was called
+    if(text.isEmpty() || text == QLatin1String(".") || text == QLatin1String("..") || text.startsWith(u'~')) return {};
     for(const bool own : {true, false})
         for(int i = 0; i < kCount; ++i)
             if(text.compare(own ? customName(Id(i)) : usualName(Id(i)), Qt::CaseInsensitive) == 0) return path(Id(i));

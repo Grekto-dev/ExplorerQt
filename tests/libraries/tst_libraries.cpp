@@ -1275,6 +1275,33 @@ private Q_SLOTS:
         QTRY_VERIFY2(dialogTexts().contains(u"|Obras|"_s) && dialogTexts().contains(u"Pesquisar em Obras"_s), qPrintable(dialogTexts()));
     }
 
+    // ".", ".." and "~" typed in the address bar are paths: a library that was given such a name does not take them over
+    void aNameNeverTakesOverPathSyntax() {
+        QDir().mkpath(xdg("fx/Outra/dentro"));
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        for(const QString& name : {u".."_s, u"."_s, u"~"_s}) {
+            ExplorerLibraries::State state = ExplorerLibraries::instance()->state();
+            state.libraries[ExplorerLibraries::Documents].name = name;
+            ExplorerLibraries::instance()->apply(state);
+            QCOMPARE(ExplorerLibraries::folderForTypedName(name), QString());
+        }
+        // real typing: ".." still goes to the parent
+        ExplorerLibraries::State state = ExplorerLibraries::instance()->state();
+        state.libraries[ExplorerLibraries::Documents].name = u".."_s;
+        ExplorerLibraries::instance()->apply(state);
+        go(w, xdg("fx/Outra/dentro"));
+        QTest::keyClick(w, Qt::Key_L, Qt::ControlModifier);
+        QTest::qWait(200);
+        auto* edit = qobject_cast<QLineEdit*>(QApplication::focusWidget());
+        QVERIFY2(edit, "no address editor");
+        edit->selectAll();
+        QTest::keyClicks(edit, u".."_s);
+        QTest::keyClick(edit, Qt::Key_Return);
+        QTest::qWait(400);
+        QVERIFY2(pathOf(w) != xdg("Documents"), "\"..\" opened the library of that name instead of the parent folder");
+    }
+
     // A reset from another process of the profile reloads the open Preferences, and it can arrive while the page's own chooser is up: the chooser
     // is a child of the page, on the stack of the call that opened it
     void aReloadWhileAChooserIsOpenDoesNotCrash_data() {
