@@ -1599,6 +1599,36 @@ private Q_SLOTS:
         }
     }
 
+    void everyLibraryRowOfThePaneOffersRename() {
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        w->activateWindow();
+        QTest::qWait(150);
+        ExplorerLibraries::State all = ExplorerLibraries::instance()->state();
+        const ExplorerLibraries::State before = all;
+        const bool noMusic = !QDir(xdg("Music")).exists();   // a row needs its folder
+        if(noMusic) QVERIFY(QDir().mkpath(xdg("Music")));
+        const auto restore = qScopeGuard([&] {
+            ExplorerLibraries::instance()->apply(before);
+            if(noMusic) QDir().rmdir(xdg("Music"));
+        });
+        for(auto& library : all.libraries) library.shown = true;
+        ExplorerLibraries::instance()->apply(all);
+        QTRY_VERIFY(paneRow(w, u"Músicas"_s).isValid());
+        int rows = 0;
+        for(int i = 0; i < ExplorerLibraries::kCount; ++i) {
+            const QString name = ExplorerLibraries::name(ExplorerLibraries::Id(i));
+            if(!paneRow(w, name).isValid()) continue;
+            ++rows;
+            QMenu* menu = paneMenu(w, name);
+            QVERIFY2(menu, qPrintable(name));
+            const bool offered = offersRename(menu);
+            menu->close();
+            QVERIFY2(offered, qPrintable(name));
+        }
+        QCOMPARE(rows, int(ExplorerLibraries::kCount));
+    }
+
     void f2OnAPaneRowRenamesTheLibraryNotTheSelectedFile() {
         put(xdg("fx/Outra/alvo.txt"), "x");
         auto* w = openWindow(xdg("fx/Outra"));
