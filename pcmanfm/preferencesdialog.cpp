@@ -78,6 +78,7 @@ PreferencesDialog::PreferencesDialog(const QString& activePage, QWidget* parent)
     initPortalPage();
     initLibrariesPage();
     initFoldersPage();
+    orderPages();
 
     // resize the list widget according to the width of its content.
     ui.listWidget->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
@@ -122,6 +123,29 @@ PreferencesDialog::PreferencesDialog(const QString& activePage, QWidget* parent)
 }
 
 PreferencesDialog::~PreferencesDialog() = default;
+
+// The order of the list on the left, which the pages share (one index for both): how it looks, how it behaves, the system around it. The pages are
+// made above and in the .ui, each wherever it lands; this is the one place that says where they are listed. A window opened for no page shows the first.
+void PreferencesDialog::orderPages() {
+    const char* const order[] = {"uiPage", "displayPage", "thumbnailPage", "languagePage",
+                                 "behaviorPage", "foldersPage", "librariesPage",
+                                 "volumePage", "portalPage", "advancedPage"};
+    int to = 0;
+    for(const char* name : order) {
+        QWidget* page = ui.stackedWidget->findChild<QWidget*>(QString::fromLatin1(name), Qt::FindDirectChildrenOnly);
+        const int from = ui.stackedWidget->indexOf(page);
+        if(from < 0) continue;
+        if(from != to) {
+            const QSignalBlocker quiet(ui.listWidget);   // the pages follow the list: both are put right below
+            ui.listWidget->insertItem(to, ui.listWidget->takeItem(from));
+            ui.stackedWidget->removeWidget(page);
+            ui.stackedWidget->insertWidget(to, page);
+        }
+        ++to;
+    }
+    ui.listWidget->setCurrentRow(0);
+    ui.stackedWidget->setCurrentIndex(0);
+}
 
 // Preferências > Idioma. The page is in the language IN USE like every other page (its entry in the list, the group title, the label and "follow the
 // system" are plain tr()); what keeps it findable by someone who landed in a language they cannot read are the language NAMES in the list, which are

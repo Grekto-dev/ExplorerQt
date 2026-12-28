@@ -484,23 +484,47 @@ private Q_SLOTS:
         QGuiApplication::clipboard()->clear();
     }
 
-    // ---- the page exists, after Idioma, and selectPage("portal") finds it
-    void thePageIsListedAfterLanguageAndSelectable() {
+    // ---- the list on the left: how it looks, how it behaves, the system around it; every row opens its own page
+    void theListIsInItsOrderAndEveryRowOpensItsPage() {
         Sandbox sb;
         auto* d = open(sb.environment(), false);
         QVERIFY(d);
-        auto* list = d->findChild<QListWidget*>();
-        QVERIFY(list);
-        QStringList items;
-        for(int i = 0; i < list->count(); ++i) items << list->item(i)->text();
-        const int lang = items.indexOf(u"Idioma"_s);
-        QVERIFY2(lang >= 0 && lang + 1 < items.size(), qPrintable(items.join(u'|')));
-        QCOMPARE(items.at(lang + 1), u"Outros aplicativos"_s);
-        d->selectPage(u"portal"_s);
-        QCOMPARE(list->currentRow(), lang + 1);
-        auto* stack = d->findChild<QStackedWidget*>();
-        QVERIFY(stack && stack->currentWidget() == d->findChild<QWidget*>(u"portalPage"_s));
-        QVERIFY(find<QGroupBox>(u"portalGroup"_s) && find<QGroupBox>(u"portalGroup"_s)->title() == u"Usar este diálogo em outros aplicativos"_s);
+        auto* list = d->findChild<QListWidget*>(u"listWidget"_s);
+        auto* stack = d->findChild<QStackedWidget*>(u"stackedWidget"_s);
+        QVERIFY(list && stack);
+        const QList<QPair<QString, QString>> pages{
+            {u"ui"_s, u"Interface do usuário"_s}, {u"display"_s, u"Exibição"_s}, {u"thumbnail"_s, u"Miniaturas"_s}, {u"language"_s, u"Idioma"_s},
+            {u"behavior"_s, u"Comportamento"_s}, {u"folders"_s, u"Pastas"_s}, {u"libraries"_s, u"Bibliotecas"_s},
+            {u"volume"_s, u"Volume"_s}, {u"portal"_s, u"Outros aplicativos"_s}, {u"advanced"_s, u"Avançado"_s}};
+        QCOMPARE(list->count(), int(pages.size()));
+        QCOMPARE(stack->count(), int(pages.size()));
+        QCOMPARE(list->currentRow(), 0);   // asked for no page: the first
+        QCOMPARE(stack->currentWidget()->objectName(), u"uiPage"_s);
+        const auto check = [&](int row) {
+            QCOMPARE(list->currentRow(), row);
+            QWidget* page = d->findChild<QWidget*>(pages.at(row).first + u"Page"_s);
+            QVERIFY(page);
+            QCOMPARE(stack->currentWidget(), page);
+            QVERIFY2(page->isVisible(), qPrintable(pages.at(row).first));
+        };
+        // real clicks, each row from another one
+        for(const int row : {1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 0}) {
+            const QString shown = list->item(row)->text();
+            // (the names of the .ui are English in the source: this program has no catalogue loaded for them)
+            if(row == 3 || row == 5 || row == 6 || row == 8) QCOMPARE(shown, pages.at(row).second);
+            QTest::mouseClick(list->viewport(), Qt::LeftButton, Qt::NoModifier, list->visualItemRect(list->item(row)).center());
+            check(row);
+        }
+        // by name, in this window and in a new one (--show-pref, the "no terminal" warning that asks for "advanced")
+        for(int row = int(pages.size()) - 1; row >= 0; --row) {
+            d->selectPage(pages.at(row).first);
+            check(row);
+        }
+        for(int row = 0; row < pages.size(); ++row) {
+            PreferencesDialog fresh(pages.at(row).first);
+            QCOMPARE(fresh.findChild<QListWidget*>(u"listWidget"_s)->currentRow(), row);
+            QCOMPARE(fresh.findChild<QStackedWidget*>(u"stackedWidget"_s)->currentWidget()->objectName(), pages.at(row).first + u"Page"_s);
+        }
     }
 
     // ---- (a) the plain explanation: optional, reversible, only for apps that use the portal; no promise
