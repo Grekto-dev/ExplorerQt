@@ -24,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Fixed
 - ExplorerQt no longer crashes when "Reset everything" in another of its processes arrives while the folder or icon chooser of Preferences >
   Libraries is open.
+- F2 with the keyboard on the navigation pane no longer renames the file selected in the list.
 
 ## [0.7.0] - 2026-12-27
 

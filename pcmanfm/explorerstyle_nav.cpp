@@ -532,17 +532,19 @@ protected:
     // Enter: a node WITH children (This PC, Network) expands/collapses and does not navigate - the same rule as the
     // libfm PlacesView, where Enter on a group root toggles it and Enter on a child opens it. A leaf node opens its place.
     // Clicking the label of a parent still navigates (computer:///, network:///), only the keyboard follows the PlacesView.
-    // F2 on a library row renames what the pane calls it; the window's own F2 (the files selected in the list) must not fire then.
+    // F2 with the keyboard on the pane is the pane's: a library row renames what the pane calls it, any other row does nothing. The window's own F2
+    // (the files selected in the list) must not fire: the focus is not there.
     bool event(QEvent* e) override {
         if(e->type() == QEvent::ShortcutOverride) {
             const auto* key = static_cast<QKeyEvent*>(e);
-            if(key->key() == Qt::Key_F2 && key->modifiers() == Qt::NoModifier && libraryOf(currentIndex()) >= 0) { e->accept(); return true; }
+            if(key->key() == Qt::Key_F2 && key->modifiers() == Qt::NoModifier) { e->accept(); return true; }
         }
         return QTreeView::event(e);
     }
     void keyPressEvent(QKeyEvent* e) override {
         if(e->key() == Qt::Key_F2 && e->modifiers() == Qt::NoModifier) {
-            if(const int library = libraryOf(currentIndex()); library >= 0) { renameLibrary(library); return; }
+            if(const int library = libraryOf(currentIndex()); library >= 0) renameLibrary(library);
+            return;
         }
         if((e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter) && !(e->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier))) {
             const QModelIndex idx = currentIndex();

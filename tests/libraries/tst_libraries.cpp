@@ -1714,6 +1714,31 @@ private Q_SLOTS:
         QCOMPARE(foldersOnDisk(), disk);
     }
 
+    // the pane has the keyboard on a row that is no library: F2 must not reach the file selected in the list behind it
+    void f2OnAPaneRowThatIsNoLibraryLeavesTheListAlone() {
+        put(xdg("fx/Outra/alvo.txt"), "x");
+        auto* w = openWindow(xdg("fx/Outra"));
+        QVERIFY(w);
+        w->activateWindow();
+        NoFileBox guard;
+        for(const QString& row : {u"Este Computador"_s, u"Início"_s}) {
+            selectInView(w, u"alvo.txt"_s);
+            f2OnPane(w, row);
+            QTest::qWait(150);
+            QVERIFY2(QApplication::focusWidget() == paneOf(w), qPrintable(u"F2 on the pane row \""_s + row + u"\" acted on another widget: "_s
+                                                                          + (QApplication::focusWidget() ? QString::fromLatin1(QApplication::focusWidget()->metaObject()->className()) : u"none"_s)));
+            QVERIFY(!renameEditor(w));
+        }
+        // Home: the list behind the page keeps nothing F2 could rename
+        selectInView(w, u"alvo.txt"_s);
+        w->chdir(Fm::FilePath::fromUri("home:///"));
+        QTRY_VERIFY(w->currentPage()->isHomePage());
+        QTest::qWait(200);
+        QVERIFY(w->currentPage()->selectedFiles().empty());
+        QCOMPARE(guard.seen, 0);
+        QVERIFY(QFile::exists(xdg("fx/Outra/alvo.txt")));
+    }
+
     void theRenameEditorFollowsTheRulesOfTheNameField() {
         auto* w = openWindow(xdg("fx"));
         QVERIFY(w);
