@@ -7,6 +7,7 @@
 // Windows): both states are driven through the real settings, read again at every box (message-boxes.md §11.4).
 // DPR comes from QT_SCALE_FACTOR, the font scale from TEXTFIT_FONT_SCALE (CTest matrix); captures go to $FILEPROMPTS_SHOTS when it is set.
 #include "application.h"
+#include "../common/ownbin.h"
 #include "explorerfileprompts.h"
 #include "explorermessagebox.h"
 #include "mainwindow.h"
@@ -688,6 +689,7 @@ private Q_SLOTS:
     void theItemOfTheRealBinShowsItsOriginalLocation() {
         // the GVfs trash backend is needed for trash:/// ; skipped where the session has none, or is not a private one (the real bin is never touched)
         if(!g_privateSession) QSKIP("not an isolated session (private HOME / XDG_DATA_HOME / dbus): the real Recycle Bin is not touched");
+        if(!foreignBinItems().isEmpty()) QSKIP("trash:/// lists items of this machine's volumes: emptying it would delete them");
         // the bin of this session is shared with the other tests of the shard (nav, delpaths): start from an empty one, as the count below needs
         const Fm::FilePath bin0 = Fm::FilePath::fromUri("trash:///");
         if(Prompts::trashItemCount(bin0, nullptr) > 0) {

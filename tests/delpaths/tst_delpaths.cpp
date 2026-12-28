@@ -10,6 +10,7 @@
 //   * no source file outside the prompts module calls libfm's trashFiles / deleteFiles (the guard that keeps a new entry point from being born);
 //   * the name and the original location in the box are sanitised against bidi / control characters.
 #include "application.h"
+#include "../common/ownbin.h"
 #include "explorerfileprompts.h"
 #include "explorermessagebox.h"
 #include "mainwindow.h"
@@ -488,6 +489,7 @@ private Q_SLOTS:
     // ---- the Recycle Bin itself: the menu of an item and "Empty Trash" -------------------------------------------------------------------------
     void insideTheLixeiraTheMenusAskWithTheAppBox() {
         if(!g_privateSession) QSKIP("not an isolated session (private HOME / XDG_DATA_HOME / dbus): the real Recycle Bin is not touched");
+        if(!foreignBinItems().isEmpty()) QSKIP("trash:/// lists items of this machine's volumes: emptying it would delete them");
         const QString dir = makeFixture(QStringLiteral("to-trash"), {QStringLiteral("na-lixeira.txt")});
         GError* err = nullptr;
         GFile* g = g_file_new_for_path((dir + QStringLiteral("/na-lixeira.txt")).toUtf8().constData());
@@ -544,6 +546,7 @@ private Q_SLOTS:
     // action is \"Select All\" and must keep selecting (it used to be rewired to emptyTrash).
     void theSelectAllEntryOfTheLixeiraMenuIsNeverRewiredToEmptyTrash() {
         if(!g_privateSession) QSKIP("not an isolated session (private HOME / XDG_DATA_HOME / dbus): the real Recycle Bin is not touched");
+        if(!foreignBinItems().isEmpty()) QSKIP("trash:/// lists items of this machine's volumes: emptying it would delete them");
         const Fm::FilePath bin = Fm::FilePath::fromUri("trash:///");
         auto emptyForReal = [&] {
             Prompts::setOperationHook({});
