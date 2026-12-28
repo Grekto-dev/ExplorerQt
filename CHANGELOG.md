@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- **A library can be given a name of your own** (Preferences > Libraries > Name, or F2 on the list): the navigation pane, tabs, window titles, Home,
+  menus and the Open / Save dialog show it. Only the displayed name changes; the folder on disk is not renamed or moved. An empty name, "Restore this
+  library", "Restore defaults" and "Reset everything" bring the usual names back. Typing a library's name in the address bar opens its folder.
+
+### Changed
+- The list of Preferences > Libraries has taller rows: its check boxes no longer touch each other.
+
 ## [0.7.0] - 2026-12-27
 
 Minor release: the Details view filters by column, the mouse wheel scrolls as on Windows 11, and one button puts every option back to default. The [release notes](docs/RELEASE_NOTES_0.7.0.md) say what to expect after updating and what is known not to work.

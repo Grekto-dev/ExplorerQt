@@ -9,6 +9,7 @@
 #include "explorerasyncsave.h"
 #include "explorerbounded.h"
 #include "explorercontextmenu.h"
+#include "explorerdetailspane.h"
 #include "explorerproperties.h"
 #include "explorercomputerpage.h"
 #include "explorerfiledialog.h"
@@ -1204,6 +1205,12 @@ private Q_SLOTS:
         QTRY_COMPARE(tabText(w), u"Trabalho"_s);
         QTRY_COMPARE(nav(w)->currentIndex().data().toString(), u"Trabalho"_s);
         QVERIFY(QDir(xdg("Documents")).exists() && !QDir(xdg("Trabalho")).exists());
+        // the details pane titles the folder with the name, and the location column of Home says it
+        auto* details = w->findChild<ExplorerDetailsPane*>();
+        QVERIFY(details);
+        details->setPaneVisible(true);
+        QTRY_VERIFY2(details->paintedTexts().join(u' ').contains(u"Trabalho"_s), qPrintable(details->paintedTexts().join(u'|')));
+        QCOMPARE(explorerHomeLocationText(xdg("Documents")), u"Trabalho"_s);
         // the properties of the folder
         {
             auto info = w->currentPage()->folder()->info();
@@ -1337,6 +1344,18 @@ private Q_SLOTS:
         QVERIFY2(!nameWarning().isEmpty(), "two libraries called Documentos");
         QCOMPARE(item("documents")->text(0), u"Trabalho"_s);
         dialog_->close();
+    }
+
+    // the name typed here is given to another library (by another process) before OK: never two libraries of one name
+    void aNameTakenMeanwhileIsNotDuplicated() {
+        openPrefs();
+        typeName("documents", u"Cofre"_s);
+        ExplorerLibraries::State other = ExplorerLibraries::instance()->state();
+        other.libraries[ExplorerLibraries::Music].name = u"Cofre"_s;
+        ExplorerLibraries::instance()->apply(other);
+        press(QDialogButtonBox::Ok);
+        QCOMPARE(ExplorerLibraries::name(ExplorerLibraries::Music), u"Cofre"_s);
+        QCOMPARE(ExplorerLibraries::name(ExplorerLibraries::Documents), u"Documentos"_s);
     }
 
     void f2RenamesAndEnterAndEscStayInTheWindow() {

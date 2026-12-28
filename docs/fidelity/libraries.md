@@ -1,6 +1,6 @@
 # Libraries (Preferences > Libraries)
 
-The six user folders of the navigation pane (Desktop, Downloads, Documents, Pictures, Music, Videos) can be moved, switched off,
+The six user folders of the navigation pane (Desktop, Downloads, Documents, Pictures, Music, Videos) can be renamed, moved, switched off,
 reordered and given an own icon. This is a feature of ExplorerQt, not a copy of a measured Windows surface: Windows changes a folder's
 location in the folder's own Properties and moves the files; here nothing outside the program changes.
 
@@ -14,11 +14,28 @@ location in the folder's own Properties and moves the files; here nothing outsid
 | Icon | yes | Home tile; tab and address bar while that folder is open; the folder's own item in file views |
 
 - The system is never written: `user-dirs.dirs` and the XDG folders stay as they are, no file is moved, bookmarks are not touched.
-- The entry keeps the library's name whatever the folder is called. The tab and window title of a moved library use the name too; the
-  address bar shows the real path.
-- The page follows OK / Apply / Cancel. "Restore defaults" (with a confirmation) restores location, visibility, order and icons of all
+- The entry keeps the library's name whatever the folder is called. The tab and window title of a moved or renamed library use the name
+  too; the address bar shows the real path.
+- The page follows OK / Apply / Cancel. "Restore defaults" (with a confirmation) restores name, location, visibility, order and icons of all
   six, and also brings back entries that had been unpinned from the pane; "Restore this library" does the same for one (not its order).
 - The default order is the one the pane always had: Downloads, Documents, Pictures, Music, Videos, Desktop.
+
+## Names
+
+The **Name** field of the selected library (F2 on the list starts renaming) sets what ExplorerQt calls it. It is a displayed name only:
+the folder on disk keeps its name and nothing is moved. File listings, the address bar's path, history and file paths go on showing the
+real folder name.
+
+- The name is used by the navigation pane (main window and Open / Save dialog), the tab and window title and "Search in ..." while that
+  folder is open, the details pane's title of the folder, Home (Quick access tile and the location of recent files), the places list of
+  the address bar, "Send to", the folder's Properties title, "Back to" / "Up to" of the Open / Save dialog, and, for the Desktop, the
+  "Up to" tip of a window and Go > Desktop. Every window and every process of the profile follows at once.
+- Typing a library's name in the address bar, the new one or the usual one, goes to its folder.
+- An empty field (or the usual name) goes back to the usual name, which is not stored and keeps following the language.
+- A name with `/`, a line break or another control character, or one another library already has (in any letter case), is refused with a
+  warning under the field; OK and Apply wait until it is mended. "Restore this library" keeps the name (with the same warning) when
+  another library has been given its usual name.
+- "Restore this library" and "Restore defaults" bring the usual names back, like "Reset everything".
 
 ## Missing and odd folders
 
@@ -45,7 +62,8 @@ flag test per painted file item and nothing else.
 ## Storage
 
 `libraries.json` in the folder of the profile, plus `library-icons/`, written atomically (`QSaveFile`, on the settings writer thread).
-A missing, oversized or damaged file means the standard libraries; unknown keys, relative paths and unsafe icon names are ignored. With
+A missing, oversized or damaged file means the standard libraries; unknown keys, relative paths, unsafe icon names and refused library
+names are ignored. With
 everything standard the file is removed. Before writing, the file is read again under a lock and only what this process changed is put over
 it, so two processes of one profile keep each other's choices. The file dialog that other programs use reads the same file, follows it
 while it is open, and writes it only when a library is unpinned there (`file-dialog-parts.md`, 4.1).
@@ -53,7 +71,7 @@ while it is open, and writes it only when a library is unpinned there (`file-dia
 ```json
 { "version": 1,
   "order": ["videos", "downloads", "documents", "pictures", "music", "desktop"],
-  "libraries": { "downloads": { "path": "/mnt/data/Downloads", "visible": true, "icon": "icon-0123456789ab.svg" } } }
+  "libraries": { "downloads": { "name": "Incoming", "path": "/mnt/data/Downloads", "visible": true, "icon": "icon-0123456789ab.svg" } } }
 ```
 
 ## Limits
