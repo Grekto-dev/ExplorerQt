@@ -2002,6 +2002,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>預設情況下，深色佈景主題中已篩選的欄沒有標示。勾選後在深色佈景主題中也顯示勾號 (✓)。</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>以動畫顯示捲動</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

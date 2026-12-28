@@ -2002,6 +2002,10 @@ Bu klasörler yeniden oluşturulursa faydalı olabilirler.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Varsayılan olarak süzülen sütun koyu temada işaretlenmez. Onay işaretini (✓) orada da göstermek için seçin.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Kaydırmayı canlandır</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

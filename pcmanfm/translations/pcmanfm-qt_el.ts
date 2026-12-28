@@ -2003,6 +2003,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Από προεπιλογή, μια φιλτραρισμένη στήλη δεν έχει σήμανση στο σκούρο θέμα. Επιλέξτε το για να εμφανίζεται και εκεί το σημάδι ελέγχου (✓).</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Κίνηση κατά την κύλιση</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

@@ -2003,6 +2003,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>По умолчанию в тёмной теме столбец с фильтром не отмечается. Установите флажок, чтобы показывать значок (✓) и в ней.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Анимировать прокрутку</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

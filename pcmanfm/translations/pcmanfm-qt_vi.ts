@@ -2001,6 +2001,10 @@ Chúng có thể hữu ích nếu những thư mục đó được tạo lại.<
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Mặc định, cột đang lọc không có dấu trong giao diện tối. Chọn để hiện cả dấu kiểm (✓) ở đó.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Tạo hiệu ứng khi cuộn</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

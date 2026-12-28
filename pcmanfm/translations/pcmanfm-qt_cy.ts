@@ -1974,6 +1974,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Yn ddiofyn, nid oes marc ar golofn a hidlwyd yn y thema dywyll. Ticiwch i ddangos y tic (✓) yno hefyd.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animeiddio'r sgrolio</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

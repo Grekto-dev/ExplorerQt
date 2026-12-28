@@ -2003,6 +2003,10 @@ Ils peuvent être utiles si ces dossiers sont à nouveau créés.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Par défaut, une colonne filtrée n’a pas de marque dans le thème sombre. Cochez pour y afficher aussi la coche (✓).</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animer le défilement</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

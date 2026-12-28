@@ -1974,6 +1974,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>De mou predetermináu, una columna peñerada nun tien marca nel tema escuro. Márcalo p'amosar el visto (✓) tamién nel.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animar el desplazamientu</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

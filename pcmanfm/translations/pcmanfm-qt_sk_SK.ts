@@ -2002,6 +2002,10 @@ Ak ich odstránite, nebudú sa dať použiť pri znovuvytvorení priečinkov.</t
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Predvolene nemá filtrovaný stĺpec v tmavej téme žiadnu značku. Začiarknutím zobrazíte znak začiarknutia (✓) aj v nej.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animovať posúvanie</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

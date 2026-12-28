@@ -1997,6 +1997,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>默认情况下，深色主题中已筛选的列没有标记。选中后在深色主题中也显示对勾(✓)。</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>动画显示滚动</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

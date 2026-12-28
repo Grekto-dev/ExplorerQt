@@ -2001,6 +2001,10 @@ Det kan vara bra att behålla dom om mapparna återskapas.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Som standard har en filtrerad kolumn ingen markering i mörkt tema. Markera för att visa bocken (✓) även där.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animera rullningen</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

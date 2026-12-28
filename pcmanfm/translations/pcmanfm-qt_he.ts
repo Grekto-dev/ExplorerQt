@@ -2001,6 +2001,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>כברירת מחדל, עמודה מסוננת אינה מסומנת בערכת הנושא הכהה. סמן כדי להציג את סימן הביקורת (✓) גם בה.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>הנפשת הגלילה</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

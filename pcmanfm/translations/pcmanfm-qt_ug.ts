@@ -1974,6 +1974,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>كۆڭۈلدىكى ھالەتتە، قاراڭغۇ ئۇسلۇبتا سۈزۈلگەن ستوندا بەلگە بولمايدۇ. ئۇنىڭدىمۇ تاللاش بەلگىسى (✓) كۆرسىتىش ئۈچۈن تاللاڭ.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>دومىلىتىشنى جانلاندۇرۇش</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

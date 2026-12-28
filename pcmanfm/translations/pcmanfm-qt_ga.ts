@@ -1984,6 +1984,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>De réir réamhshocraithe, ní bhíonn marc ar cholún scagtha sa téama dorcha. Cuir tic leis chun an marc (✓) a thaispeáint ann freisin.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Beoigh an scrollú</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

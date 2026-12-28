@@ -2001,6 +2001,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>За промовчанням фільтрований стовпець не має позначки в темній темі. Установіть прапорець, щоб показувати галочку (✓) і в ній.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Анімувати гортання</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

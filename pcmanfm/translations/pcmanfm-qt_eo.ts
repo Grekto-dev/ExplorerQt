@@ -1976,6 +1976,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Implicite filtrita kolumno ne havas markon en la malhela etoso. Marku por montri la kontrolmarkon (✓) ankaŭ tie.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animi la rulumadon</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

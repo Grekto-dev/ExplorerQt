@@ -2001,6 +2001,10 @@ De kan være nyttige hvis mapperne bliver oprettet igen.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Som standard har en filtreret kolonne ingen markering i mørkt tema. Slå til for også at vise fluebenet (✓) dér.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animér rulningen</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

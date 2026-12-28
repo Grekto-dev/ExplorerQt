@@ -1715,6 +1715,10 @@ Yezmer lḥal ad inefɛen ma ttwasnulfan-d ikaramen-agi tikkelt-nniḍen.</trans
         <source>Redefinir tudo…</source>
         <translation>Wennez akk…</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Smussu n udrurem</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

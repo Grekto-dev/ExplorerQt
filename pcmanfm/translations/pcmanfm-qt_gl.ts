@@ -1997,6 +1997,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>De xeito predeterminado, unha columna filtrada non ten marca no tema escuro. Márcao para amosar o visto (✓) tamén nel.</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animar o desprazamento</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

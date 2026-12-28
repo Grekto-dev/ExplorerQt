@@ -2001,6 +2001,10 @@ Ar putea fi utile dacă acele foldere sunt create din nou.</translation>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>În mod implicit, o coloană filtrată nu are marcaj în tema întunecată. Bifați pentru a afișa și acolo bifa (✓).</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>Animează derularea</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>

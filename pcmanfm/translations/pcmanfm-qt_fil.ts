@@ -1992,6 +1992,10 @@ They might be useful if those folders are created again.</source>
         <source>Por padrão a coluna filtrada não tem marca no tema escuro. Marque para mostrar o visto (✓) também nele.</source>
         <translation>Bilang default, walang marka ang na-filter na column sa madilim na tema. I-tsek para ipakita rin doon ang tsek (✓).</translation>
     </message>
+    <message>
+        <source>Animar o deslocamento</source>
+        <translation>I-animate ang pag-scroll</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::TabPage</name>
