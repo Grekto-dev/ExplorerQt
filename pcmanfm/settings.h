@@ -806,13 +806,14 @@ public:
         scrollPerPixel_ = perPixel;
     }
 
-    // What a turn of the mouse wheel does: as on Windows, or the user's own numbers. [FolderView] WheelScroll / WheelLines / WheelPage / WheelSmooth /
-    // WheelSpeed, in the file only while they are not the factory ones. The option it replaces, ScrollPerPixel (0.6.0 and older), is still written, and a
+    // What a turn of the mouse wheel does: as on Windows, the user's own numbers, or as up to 0.6.0. [FolderView] WheelScroll / WheelLines /
+    // WheelPage / WheelSmooth / WheelSpeed / SmoothScrolling, in the file only while they are not the factory ones. The option it replaces, ScrollPerPixel (0.6.0 and older), is still written, and a
     // profile where it was turned off by hand and that has none of the new keys keeps what it chose: its own numbers, 3 lines, not smooth.
     const ExplorerScroll::Choice& wheelScroll() const {
         return wheelScroll_;
     }
     void setWheelScroll(const ExplorerScroll::Choice& choice);
+    const ExplorerScroll::Choice& refreshWheelScroll();   // what the file says now, also when another process saved it
     // the same for a process that only reads the file (Open / Save): `settings` is at the root of the file
     static ExplorerScroll::Choice readWheelScroll(const QSettings& settings);
 

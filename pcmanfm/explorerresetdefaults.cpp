@@ -17,6 +17,7 @@
 #include "explorermenustore.h"
 #include "explorermessagebox.h"
 #include "explorerquickaccess.h"
+#include "explorerscroll.h"
 #include "explorersearchmodel.h"
 #include "explorertheme.h"
 #include "explorertransferdialog.h"
@@ -434,6 +435,7 @@ void follow(const Settings* settings) {
     QMetaObject::invokeMethod(app, [app] {
         ExplorerQuickAccess::instance()->follow();
         QObject::connect(ExplorerQuickAccess::instance(), &ExplorerQuickAccess::settingsFileChanged, app, [app] {
+            ExplorerScroll::setChoice(app->settings().refreshWheelScroll());   // how the wheel scrolls counts at once here too
             bool foldersForgotten = false;
             if(!app->settings().adoptReset(&foldersForgotten)) return;
             resetFolderViews(app->settings().profileDir(app->settings().profileName()), foldersForgotten);

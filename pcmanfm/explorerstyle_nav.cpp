@@ -389,8 +389,7 @@ public:
         setFrameShape(QFrame::NoFrame);
         setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         setItemDelegate(new NavDelegate(this, true));
-        setVerticalScrollMode(ScrollPerPixel);
-        ExplorerScroll::Area::watch(this, {[this](Qt::Orientation o) { return o == Qt::Vertical ? scrollUnits() : std::nullopt; }});
+        ExplorerScroll::Area::watch(this, {[this](Qt::Orientation o) { return o == Qt::Vertical ? scrollUnits() : std::nullopt; }, {}, false, false, {}, true});
         timer_->setSingleShot(true); timer_->setInterval(0);
         connect(timer_, &QTimer::timeout, this, [this] { rebuild(); });
         connect(this, &QTreeView::clicked, this, [this](const QModelIndex& i) { activate(i, 0); });

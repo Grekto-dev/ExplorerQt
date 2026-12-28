@@ -51,7 +51,7 @@ Back to default:
 [Desktop] ScreenNames WallpaperMode Wallpaper WallpaperDialogSize WallpaperDialogSplitterPos LastSlide WallpaperDirectory SlideShowInterval WallpaperRandomize TransformWallpaper PerScreenWallpaper BgColor FgColor ShadowColor Font DesktopIconSize DesktopShortcuts ShowHidden HideItems HideItems-%1 SortOrder SortColumn SortFolderFirst SortHiddenLast NoItemTooltip DesktopCellMargins WorkAreaMargins OpenWithDefaultFileManager AllSticky
 [Volume] MountOnStartup MountRemovable AutoRun CloseOnUnmount
 [Thumbnail] ShowThumbnails MaxThumbnailFileSize MaxExternalThumbnailFileSize ThumbnailLocalFilesOnly CacheEnabled
-[FolderView] DefaultView DefaultIconSize DefaultSortColumn DefaultSortOrder RememberViews ShowHidden SortFolderFirst SortHiddenLast SortCaseSensitive ShowFilter BackupAsHidden ShowFullNames ShadowHidden NoItemTooltip ScrollPerPixel WheelScroll WheelLines WheelPage WheelSmooth WheelSpeed DarkFilterMark BigIconSize SmallIconSize SidePaneIconSize ThumbnailIconSize FolderViewCellMargins CustomColumnWidths ExplorerDefaultsVersion HiddenColumns
+[FolderView] DefaultView DefaultIconSize DefaultSortColumn DefaultSortOrder RememberViews ShowHidden SortFolderFirst SortHiddenLast SortCaseSensitive ShowFilter BackupAsHidden ShowFullNames ShadowHidden NoItemTooltip ScrollPerPixel WheelScroll WheelLines WheelPage WheelSmooth WheelSpeed SmoothScrolling DarkFilterMark BigIconSize SmallIconSize SidePaneIconSize ThumbnailIconSize FolderViewCellMargins CustomColumnWidths ExplorerDefaultsVersion HiddenColumns
 [Window] FixedWidth FixedHeight RememberWindowSize AlwaysShowTabs ShowTabClose SwitchToNewTab ReopenLastTabs SplitterPos NavPaneWidth DetailsPaneVisible DetailsPaneWidth RoundedWindowCorners SidePaneVisible SidePaneMode ShowMenuBar SplitView PathBarButtons
 [Search] searchNameCaseInsensitive searchContentCaseInsensitive searchNameRegexp searchContentRegexp searchRecursive TextCache TextCacheMaxMB IdleRefresh searchhHidden MaxSearchHistory
 ```
@@ -70,6 +70,6 @@ Stays:
 
 Close the program, copy the files of the `backup-…` folder over those of the profile (`~/.config/explorerqt/default`), and start it again. `transfer-dialog.conf` goes one folder up, to `~/.config/explorerqt`. The folder has only the files that existed.
 
-The mouse wheel (`WheelScroll`, `WheelLines`, `WheelPage`, `WheelSmooth`, `WheelSpeed`, in the file only while they are not the factory values, and the older `ScrollPerPixel`) goes back to the Windows rule, in every open window.
+The mouse wheel (`WheelScroll`, `WheelLines`, `WheelPage`, `WheelSmooth`, `WheelSpeed`, `SmoothScrolling`, in the file only while they are not the factory values, and the older `ScrollPerPixel`) goes back to the Windows rule, in every open window (the *Smooth scrolling* box is unticked).
 
 Tests: `tests/resetdefaults`.

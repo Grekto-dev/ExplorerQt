@@ -4,6 +4,7 @@
 // turn goes and how it gets there; it hears the wheel before the list and libfm (which has a smooth scrolling of its own).
 // The lists of Windows jump: three rows a notch, in one frame, a whole row at the edge the list moves towards. Its newer pages (Home, the details pane, the
 // suggestions of the address bar) glide by a part of their height. The user's own choice in Preferences goes over both.
+// With Choice::classic ("Rolagem suave") the filter lets everything through, so the wheel, the page keys and the track do what they did up to 0.6.0.
 #ifndef EXPLORERSCROLL_H
 #define EXPLORERSCROLL_H
 
@@ -79,10 +80,13 @@ public:
         bool page;                                                    // one of the newer pages: parts of a notch count, and it glides
         bool paging;                                                  // a list of files: PageDown, PageUp and the track of the scroll bar glide, too
         std::function<void()> keyed;                                  // one of those keys was used: no other filter sees it
+        bool byItem;                                                  // an item view that scrolled by whole rows before the wheel was ours
     };
     // Again for the same area after installing other event filters: the last one is asked first.
     static Area* watch(QAbstractScrollArea* area, Hooks hooks = {});
     static Area* of(const QAbstractScrollArea* area);
+    ~Area() override;
+    void follow();   // the choice in force changed
     bool gliding() const { return frames_.isActive(); }
     void settle();   // be there now
     void stop();     // stay where it is
@@ -102,7 +106,7 @@ private:
     void letGo();
     int headedFor(const QScrollBar* bar) const;        // the end of the glide, or where it is
     int extentOf(const QScrollBar* bar) const;
-    void follow(QScrollBar* bar, double px);
+    void drag(QScrollBar* bar, double px);
     void hoverAgain();
     void moveTo(QScrollBar* bar, int value);
     void moved(QScrollBar* bar, int value);

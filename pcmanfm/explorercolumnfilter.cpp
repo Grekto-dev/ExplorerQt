@@ -368,7 +368,7 @@ void ExplorerColumnFilterPopup::wheelEvent(QWheelEvent* e) {
     wheelRest_ -= steps * 120;
     if(steps != 0) {
         const ExplorerScroll::Choice& own = ExplorerScroll::choice();   // the numbers of Preferences go over the system's here too
-        const int lines = !own.custom ? QApplication::wheelScrollLines() : own.page ? visibleRows() : own.lines;
+        const int lines = !own.own() ? QApplication::wheelScrollLines() : own.page ? visibleRows() : own.lines;
         bar_->setValue(bar_->value() - steps * qMax(1, lines));
         setCurrent(rowAt(e->position().toPoint()));
     }

@@ -515,6 +515,10 @@ void PreferencesDialog::initWheelGroup(const Settings& settings) {
     auto* group = new QGroupBox(tr("Rolagem com a roda do mouse"), ui.displayPage);
     group->setObjectName(QStringLiteral("wheelGroup"));
     auto* form = new QFormLayout(group);
+    // over everything below, which keeps what was chosen: the wheel, the page keys and the track as up to 0.6.0
+    wheelClassic_ = new QCheckBox(tr("Rolagem suave"), group);
+    wheelClassic_->setObjectName(QStringLiteral("wheelClassic"));
+    form->addRow(wheelClassic_);
     wheelWindows_ = new QRadioButton(tr("Como no Windows (padrão)"), group);
     wheelWindows_->setObjectName(QStringLiteral("wheelWindows"));
     wheelCustom_ = new QRadioButton(tr("Personalizada"), group);
@@ -538,7 +542,7 @@ void PreferencesDialog::initWheelGroup(const Settings& settings) {
     amount->addStretch(1);
     form->addRow(unitLabel, amount);
 
-    wheelSmooth_ = new QCheckBox(tr("Rolagem suave"), group);
+    wheelSmooth_ = new QCheckBox(tr("Animar o deslocamento"), group);
     wheelSmooth_->setObjectName(QStringLiteral("wheelSmooth"));
     form->addRow(wheelSmooth_);
     auto* speedLabel = new QLabel(tr("Velocidade:"), group);
@@ -554,7 +558,10 @@ void PreferencesDialog::initWheelGroup(const Settings& settings) {
     form->addRow(speedLabel, speed);
 
     const auto enable = [this, unitLabel, speedLabel] {
-        const bool own = wheelCustom_->isChecked();
+        const bool classic = wheelClassic_->isChecked();
+        wheelWindows_->setEnabled(!classic);
+        wheelCustom_->setEnabled(!classic);
+        const bool own = !classic && wheelCustom_->isChecked();
         unitLabel->setEnabled(own);
         wheelUnit_->setEnabled(own);
         wheelLines_->setEnabled(own && !wheelUnit_->currentData().toBool());
@@ -562,6 +569,7 @@ void PreferencesDialog::initWheelGroup(const Settings& settings) {
         speedLabel->setEnabled(own && wheelSmooth_->isChecked());
         wheelSpeed_->setEnabled(own && wheelSmooth_->isChecked());
     };
+    connect(wheelClassic_, &QCheckBox::toggled, group, enable);
     connect(wheelCustom_, &QRadioButton::toggled, group, enable);
     connect(wheelUnit_, &QComboBox::currentIndexChanged, group, enable);
     connect(wheelSmooth_, &QCheckBox::toggled, group, enable);
@@ -572,6 +580,7 @@ void PreferencesDialog::initWheelGroup(const Settings& settings) {
 
 void PreferencesDialog::showWheelChoice(const ExplorerScroll::Choice& choice) {
     shownWheel_ = choice;
+    wheelClassic_->setChecked(choice.classic);
     (choice.custom ? wheelCustom_ : wheelWindows_)->setChecked(true);
     wheelUnit_->setCurrentIndex(wheelUnit_->findData(choice.page));
     wheelLines_->setValue(choice.lines);
@@ -581,6 +590,7 @@ void PreferencesDialog::showWheelChoice(const ExplorerScroll::Choice& choice) {
 
 ExplorerScroll::Choice PreferencesDialog::chosenWheel() const {
     ExplorerScroll::Choice c;
+    c.classic = wheelClassic_->isChecked();
     c.custom = wheelCustom_->isChecked();
     c.page = wheelUnit_->currentData().toBool();
     c.lines = wheelLines_->value();

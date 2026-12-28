@@ -422,7 +422,8 @@ std::optional<QHash<QString, QString>> valuesOnDisk(const QString& filePath, con
 
 QString wheelMode(const ExplorerScroll::Choice& choice) { return choice.custom ? QStringLiteral("custom") : QStringLiteral("windows"); }
 const QStringList kWheelKeys{QStringLiteral("FolderView/WheelScroll"), QStringLiteral("FolderView/WheelLines"), QStringLiteral("FolderView/WheelPage"),
-                             QStringLiteral("FolderView/WheelSmooth"), QStringLiteral("FolderView/WheelSpeed"), QStringLiteral("FolderView/ScrollPerPixel")};
+                             QStringLiteral("FolderView/WheelSmooth"), QStringLiteral("FolderView/WheelSpeed"), QStringLiteral("FolderView/SmoothScrolling"),
+                             QStringLiteral("FolderView/ScrollPerPixel")};
 ExplorerScroll::Choice wheelFrom(const std::function<QVariant(const QString& key)>& value) {
     ExplorerScroll::Choice c;
     const auto flag = [&](int key, bool missing) { const QVariant v = value(kWheelKeys.at(key)); return v.isValid() ? v.toBool() : missing; };
@@ -432,12 +433,13 @@ ExplorerScroll::Choice wheelFrom(const std::function<QVariant(const QString& key
         return fine ? std::clamp(n, low, high) : missing;
     };
     const QVariant mode = value(kWheelKeys.at(0));
-    const bool old = !mode.isValid() && !flag(5, true);   // the check box of 0.6.0 and older
+    const bool old = !mode.isValid() && !flag(6, true);   // the check box of 0.6.0 and older
     c.custom = old || mode.toString() == QLatin1String("custom");
     c.lines = number(1, c.lines, 1, ExplorerScroll::Choice::kMaxLines);
     c.page = flag(2, c.page);
     c.smooth = flag(3, !old);
     c.speed = number(4, c.speed, ExplorerScroll::Choice::kSlow, ExplorerScroll::Choice::kFast);
+    c.classic = flag(5, c.classic);
     return c;
 }
 
@@ -514,8 +516,13 @@ ExplorerScroll::Choice Settings::readWheelScroll(const QSettings& settings) {
 void Settings::setWheelScroll(const ExplorerScroll::Choice& choice) {
     if(choice == wheelScroll_) return;
     wheelScroll_ = choice;
-    scrollPerPixel_ = !choice.custom || choice.smooth;
+    scrollPerPixel_ = !choice.own() || choice.smooth;
     for(const QString& key : kWheelKeys) persisted_.remove(key);
+}
+
+const ExplorerScroll::Choice& Settings::refreshWheelScroll() {
+    refreshSharedChoices();
+    return wheelScroll_;
 }
 
 bool Settings::readDarkFilterMark(const QSettings& settings) {
@@ -1039,6 +1046,7 @@ void Settings::writeValues(Writer& settings) {
     settings.setChoice(QStringLiteral("WheelPage"), wheelScroll_.page, wheel.page);
     settings.setChoice(QStringLiteral("WheelSmooth"), wheelScroll_.smooth, wheel.smooth);
     settings.setChoice(QStringLiteral("WheelSpeed"), wheelScroll_.speed, wheel.speed);
+    settings.setChoice(QStringLiteral("SmoothScrolling"), wheelScroll_.classic, wheel.classic);
     settings.setChoice(QStringLiteral("DarkFilterMark"), darkFilterMark_, false);
 
     // override config in libfm's FmConfig

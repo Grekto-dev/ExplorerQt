@@ -2271,6 +2271,7 @@ add('PCManFM::PreferencesDialog', [
     ('Uma tela', 'One screen'),
     ('Linhas por giro', 'Lines per notch'),
     ('Rolagem suave', 'Smooth scrolling'),
+    ('Animar o deslocamento', 'Animate scrolling'),
     ('Velocidade:', 'Speed:'),
     ('Lenta', 'Slow'),
     ('Normal', 'Normal'),

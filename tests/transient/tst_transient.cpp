@@ -4,6 +4,7 @@
 // at the device pixel ratio / font scale the ctest entry sets. Measurements: .state/p8/w8-ref/M-F/RESUMO.md, .state/p8/w11-ref/2-tooltips.
 // The windows carry the app's REAL style sheet (a bare QWidget{color} rule overrides palettes: the L1 lesson), so every contrast below is
 // read from pixels of the real thing, never from a palette. Captures: TRANSIENT_SHOTS=<dir>.
+#include "explorerscroll.h"
 #include "application.h"
 #include "appcatalogue.h"
 #include "exploreranimation.h"
@@ -805,6 +806,27 @@ private Q_SLOTS:
         QVERIFY(pop->isVisible());
         QTest::wheelEvent(pop->windowHandle(), pop->rect().center(), QPoint(0, 120));
         QTRY_COMPARE(bar->value(), 0);
+        pop->hide();
+    }
+    // "Rolagem suave" (as up to 0.6.0): the list goes by whole rows, at once; back with the box off
+    void theWheelOverTheSuggestionsWithSmoothScrolling() {
+        ExplorerScroll::Choice classic;
+        classic.classic = true;
+        const auto restore = qScopeGuard([] { ExplorerScroll::setChoice({}); });
+        MainWindow* w = open(false);
+        ExplorerScroll::setChoice(classic);
+        QWidget* anchor = nullptr;
+        Fm::PathEdit* edit = addressEditor(w, &anchor);
+        QVERIFY(edit);
+        QListView* pop = suggest(edit, 60);
+        QVERIFY(pop && pop->isVisible());
+        QCOMPARE(pop->verticalScrollMode(), QAbstractItemView::ScrollPerItem);
+        auto* bar = pop->verticalScrollBar();
+        bar->setValue(0);
+        QTest::wheelEvent(pop->windowHandle(), pop->rect().center(), QPoint(0, -120));
+        QCOMPARE(bar->value(), 3);   // rows
+        ExplorerScroll::setChoice({});
+        QCOMPARE(pop->verticalScrollMode(), QAbstractItemView::ScrollPerPixel);
         pop->hide();
     }
     void suggestPopupDoesNotTakeTheFocusFromTheField() {

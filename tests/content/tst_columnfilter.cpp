@@ -648,6 +648,11 @@ private Q_SLOTS:
         wheel(popup, popup->rowRect(2).center());
         QCOMPARE(bar->value(), 7);
         QCOMPARE(tree->verticalScrollBar()->value(), 0);
+        own.classic = true;   // "Rolagem suave" goes over the user's numbers here too
+        ExplorerScroll::setChoice(own);
+        bar->setValue(0);
+        wheel(popup, popup->rowRect(2).center());
+        QCOMPARE(bar->value(), qMax(1, QApplication::wheelScrollLines()));
         ExplorerScroll::setChoice({});
         closeList(tree);
 

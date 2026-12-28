@@ -31,12 +31,17 @@ namespace ExplorerScroll {
 
 namespace {
 Choice g_choice;
+QList<Area*>& areas() { static QList<Area*> list; return list; }   // every one of the process
 
-int linesOf(const Choice& c) { return qMax(1, c.custom ? c.lines : QApplication::wheelScrollLines()); }   // (Windows: 0 lines is one row, not "off")
-bool pageOf(const Choice& c) { return c.custom && c.page; }
+int linesOf(const Choice& c) { return qMax(1, c.own() ? c.lines : QApplication::wheelScrollLines()); }   // (Windows: 0 lines is one row, not "off")
+bool pageOf(const Choice& c) { return c.own() && c.page; }
 }   // namespace
 
-void setChoice(const Choice& choice) { g_choice = choice; }
+void setChoice(const Choice& choice) {
+    if(choice == g_choice) return;
+    g_choice = choice;
+    for(Area* area : std::as_const(areas())) area->follow();
+}
 const Choice& choice() { return g_choice; }
 
 namespace {
@@ -149,14 +154,14 @@ bool fromTouchpad(const QWheelEvent& event) {
 
 // Measured: 167 ms for a screen of a list (the one thing the wheel glides there), about 260 for a notch on a page. Slow and fast are twice and half that.
 int glideMs(const Choice& c, bool page) {
-    if(c.custom ? !c.smooth : !page) return 0;
+    if(c.own() ? !c.smooth : !page) return 0;
     const int normal = page ? 260 : kListPageMs;
-    return !c.custom || c.speed == Choice::kNormal ? normal : c.speed == Choice::kSlow ? 2 * normal : normal / 2;
+    return !c.own() || c.speed == Choice::kNormal ? normal : c.speed == Choice::kSlow ? 2 * normal : normal / 2;
 }
 
 namespace {
 // a screen of a list, by a key or the track of the scroll bar: Windows glides there, also with its animations off
-int pageMs(const Choice& c) { return c.custom ? glideMs(c) : kListPageMs; }
+int pageMs(const Choice& c) { return c.own() ? glideMs(c) : kListPageMs; }
 
 constexpr int kDetailsInset = 2;   // the plate of a row of Details is 24 px of the 28 (explorerstyle_content.cpp): it is what comes to the edge
 
@@ -187,6 +192,17 @@ std::optional<Units> unitsOfList(const QListView* list, Qt::Orientation orientat
 
 Area::Area(QAbstractScrollArea* area, Hooks hooks) : QObject(area), area_(area), hooks_(std::move(hooks)) {
     setObjectName(QStringLiteral("explorerScrollArea"));
+    areas() << this;
+    follow();
+}
+
+Area::~Area() { areas().removeOne(this); }
+
+// A glide of ours ends here. The views that went by whole rows before the wheel was ours do so again while it is not.
+void Area::follow() {
+    settle();
+    if(auto* view = hooks_.byItem ? qobject_cast<QAbstractItemView*>(area_) : nullptr)
+        view->setVerticalScrollMode(g_choice.classic ? QAbstractItemView::ScrollPerItem : QAbstractItemView::ScrollPerPixel);
 }
 
 Area* Area::of(const QAbstractScrollArea* area) {
@@ -299,6 +315,7 @@ void Area::letGo() {
 
 // The track of the scroll bar: all the whole rows, the next one at the edge. Qt repeats it while the button is held.
 void Area::track(QScrollBar* bar, int action) {
+    if(choice().classic) return;   // Qt jumps by a page
     if(action != QAbstractSlider::SliderPageStepAdd && action != QAbstractSlider::SliderPageStepSub) return;
     const auto units = unitsFor(bar->orientation());
     if(!units) return;
@@ -318,7 +335,7 @@ void Area::track(QScrollBar* bar, int action) {
 void Area::push(QScrollBar* bar, int delta) {
     const int extent = area_->viewport()->height();
     const Choice& c = choice();
-    const double notch = !c.custom ? kPagePart * extent : c.page ? extent : c.lines * bar->singleStep();
+    const double notch = !c.own() ? kPagePart * extent : c.page ? extent : c.lines * bar->singleStep();
     const double by = -notch * delta / Notches::kNotch;
     const bool going = gliding() && bar_ == bar && (by > 0) == (goal_ > valueOf(bar));
     go(bar, by + (going || (!gliding() && qRound(goal_) == valueOf(bar)) ? goal_ : valueOf(bar)), glideMs(c, true));
@@ -404,7 +421,7 @@ void Area::moved(QScrollBar* bar, int) {
     stop();
 }
 
-void Area::follow(QScrollBar* bar, double px) {
+void Area::drag(QScrollBar* bar, double px) {
     stop();
     finger_ += px;
     const int whole = int(finger_);
@@ -431,11 +448,11 @@ bool Area::wheel(QWheelEvent* event) {
         const QPoint pixels = turned ? event->pixelDelta().transposed() : event->pixelDelta();
         // (X11 has no unit for it: "driver specific and unreliable". There 120 of the angle are a notch.)
         const bool exact = !pixels.isNull() && QGuiApplication::platformName() != QLatin1String("xcb");
-        const auto drag = [&](QScrollBar* bar, int px, int part) { if(bar && moves(bar)) follow(bar, exact ? px : part * notchPx(bar) / Notches::kNotch); };
-        if(main == across && qAbs(angle.x()) > qAbs(angle.y())) drag(main, pixels.x(), angle.x());
+        const auto finger = [&](QScrollBar* bar, int px, int part) { if(bar && moves(bar)) drag(bar, exact ? px : part * notchPx(bar) / Notches::kNotch); };
+        if(main == across && qAbs(angle.x()) > qAbs(angle.y())) finger(main, pixels.x(), angle.x());
         else {
-            if(angle.y() != 0 || pixels.y() != 0) drag(main, pixels.y(), angle.y());
-            if(main != across && qAbs(angle.x()) > qAbs(angle.y())) drag(across, pixels.x(), angle.x());
+            if(angle.y() != 0 || pixels.y() != 0) finger(main, pixels.y(), angle.y());
+            if(main != across && qAbs(angle.x()) > qAbs(angle.y())) finger(across, pixels.x(), angle.x());
         }
         return true;
     }
@@ -472,11 +489,11 @@ void Area::watchAnchor() {
 bool Area::eventFilter(QObject* watched, QEvent* event) {
     if(hooks_.paging) watchAnchor();
     switch(event->type()) {
-    case QEvent::Wheel: return watched != area_ && wheel(static_cast<QWheelEvent*>(event));
+    case QEvent::Wheel: return watched != area_ && !choice().classic && wheel(static_cast<QWheelEvent*>(event));
     case QEvent::Hide: if(watched == area_) settle(); break;
     case QEvent::KeyPress: {
         auto* key = static_cast<QKeyEvent*>(event);
-        if(watched != area_) break;
+        if(watched != area_ || choice().classic) break;
         if(hooks_.paging && (key->key() == Qt::Key_PageDown || key->key() == Qt::Key_PageUp) && pageKey(key)) {
             key->accept();
             return true;

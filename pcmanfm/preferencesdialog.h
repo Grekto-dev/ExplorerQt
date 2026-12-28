@@ -119,6 +119,7 @@ private:
     bool shownClassicMenu_ = false;
     QCheckBox* darkFilterMark_ = nullptr;
     bool shownDarkFilterMark_ = false;
+    QCheckBox* wheelClassic_ = nullptr;
     QRadioButton* wheelWindows_ = nullptr;
     QRadioButton* wheelCustom_ = nullptr;
     QComboBox* wheelUnit_ = nullptr;
