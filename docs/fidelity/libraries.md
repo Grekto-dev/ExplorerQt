@@ -37,6 +37,20 @@ real folder name.
   another library has been given its usual name.
 - "Restore this library" and "Restore defaults" bring the usual names back, like "Reset everything".
 
+## Rename where the item is a library
+
+"Rename" on a library, where it is shown as one, changes the same displayed name. **The folder on disk is never renamed there.**
+
+- Navigation pane (window and Open / Save dialog): "Rename" in the menu of the library's row (classic list and the icon row of the Windows 11
+  menu), and F2 while the pane has the keyboard on the row. In a window a click on a row hands the keyboard to the file list, so F2 right
+  after a click does not reach the pane; in the dialog it does.
+- Home: "Rename" in the menu of the library's Quick access tile, and F2 on the selected tile.
+- The name is edited in place. Enter or leaving the box keeps it, Esc drops it; the rules and warnings are those of the Name field (a
+  refused name keeps the box open on Enter and is dropped when the box is left).
+- Windows offers no Rename on these rows; it is an addition of ExplorerQt.
+- Not changed: in a file listing (the library's folder seen in its parent) Rename renames the folder, and the Name field of its Properties
+  window is the folder's name on disk. The pane's menu of a library has no Cut, Delete or Move.
+
 ## Missing and odd folders
 
 - A standard XDG folder that does not exist has no entry, as before.

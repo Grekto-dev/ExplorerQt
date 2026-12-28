@@ -375,7 +375,10 @@ private Q_SLOTS:
     void theMenuOfTheDialogOnlyOffersWhatAChooserCanDo() {
         Dialog dialog(at("Documents"));
         const auto menu = [&](const QString& row) { return dialog.ask({{u"do"_s, u"menu"_s}, {u"row"_s, row}}).value(u"menu"_s).toVariant().toStringList(); };
-        QCOMPARE(menu(u"Downloads"_s), (QStringList{u"Expandir"_s, u"-"_s, u"Desafixar do Acesso rápido"_s, u"-"_s, u"Copiar como caminho"_s}));
+        // a library row also has "Renomear": it changes the name ExplorerQt shows, nothing on the disk (tests/libraries)
+        QCOMPARE(menu(u"Downloads"_s), (QStringList{u"Expandir"_s, u"-"_s, u"Desafixar do Acesso rápido"_s, u"-"_s, u"Copiar como caminho"_s, u"-"_s, u"Renomear"_s}));
+        QStringList libraryNames;
+        for(int i = 0; i < ExplorerLibraries::kCount; ++i) libraryNames << ExplorerLibraries::name(ExplorerLibraries::Id(i));
         QCOMPARE(menu(u"Projetos"_s), (QStringList{u"Expandir"_s, u"-"_s, u"Desafixar do Acesso rápido"_s, u"-"_s, u"Copiar como caminho"_s}));
         QVERIFY(menu(u"Início"_s).contains(u"Fixar pasta atual em Acesso rápido"_s));
         QCOMPARE(menu(QString()), (QStringList{u"Expandir todas as pastas"_s, u"Expandir para pasta atual"_s}));
@@ -383,7 +386,7 @@ private Q_SLOTS:
             for(const QString& item : menu(row)) {
                 QVERIFY2(!item.isEmpty(), qPrintable(row + u" has a row of icons"_s));
                 for(const char* never : {"Mostrar mais", "nova guia", "nova janela", "Terminal", "Excluir", "Renomear", "Recortar", "Novo", "Ejetar", "Montar", "Formatar", "Desconectar", "Esvaziar", "Enviar", "Adicionar um local"})
-                    QVERIFY2(!item.contains(QString::fromUtf8(never), Qt::CaseInsensitive), qPrintable(row + u" > "_s + item));
+                    QVERIFY2((QLatin1String(never) == QLatin1String("Renomear") && libraryNames.contains(row)) || !item.contains(QString::fromUtf8(never), Qt::CaseInsensitive), qPrintable(row + u" > "_s + item));
             }
     }
     void pinningAndUnpinningInTheDialogReachesTheAppThatIsOpen() {

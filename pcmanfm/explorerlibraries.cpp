@@ -347,6 +347,26 @@ bool ExplorerLibraries::isValidName(const QString& name) {
     return true;
 }
 
+QString ExplorerLibraries::nameIn(const State& state, Id id) {
+    return state.libraries[id].name.isEmpty() ? usualName(id) : state.libraries[id].name;
+}
+
+// Two libraries with one name could not be told apart, so a name another one has (in any letter case) is refused.
+QString ExplorerLibraries::nameProblem(const State& state, Id id, const QString& typed) {
+    const QString wanted = typed.trimmed().isEmpty() ? usualName(id) : typed.trimmed();
+    if(wanted.contains(u'/')) return QCoreApplication::translate("PCManFM::ExplorerLibrariesPage", "O nome não pode ter \"/\".");
+    if(!isValidName(wanted)) return QCoreApplication::translate("PCManFM::ExplorerLibrariesPage", "O nome não pode ter quebra de linha nem caractere de controle.");
+    for(int i = 0; i < kCount; ++i)
+        if(i != id && wanted.compare(nameIn(state, Id(i)), Qt::CaseInsensitive) == 0)
+            return QCoreApplication::translate("PCManFM::ExplorerLibrariesPage", "Outra biblioteca já se chama \"%1\".").arg(nameIn(state, Id(i)));
+    return {};
+}
+
+void ExplorerLibraries::setName(State& state, Id id, const QString& typed) {
+    const QString name = typed.trimmed();
+    state.libraries[id].name = name == usualName(id) ? QString() : name;
+}
+
 QString ExplorerLibraries::titleForFolder(const QString& dir) {
     if(dir.isEmpty()) return {};
     const QString clean = QDir::cleanPath(dir);

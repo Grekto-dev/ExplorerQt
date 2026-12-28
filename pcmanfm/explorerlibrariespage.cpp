@@ -264,21 +264,6 @@ void ExplorerLibrariesPage::fitList() {
     list_->setMinimumHeight(list_->header()->sizeHint().height() + ExplorerLibraries::kCount * qMax(list_->sizeHintForRow(0), 20) + 2 * list_->frameWidth() + 2);
 }
 
-QString ExplorerLibrariesPage::nameIn(const State& state, Id id) const {
-    const QString own = state.libraries[id].name;
-    return own.isEmpty() ? ExplorerLibraries::usualName(id) : own;
-}
-
-// Two libraries with one name could not be told apart, so a name another one has (in any letter case) is refused.
-QString ExplorerLibrariesPage::nameProblem(Id id, const QString& text) const {
-    const QString wanted = text.trimmed().isEmpty() ? ExplorerLibraries::usualName(id) : text.trimmed();
-    if(wanted.contains(u'/')) return tr("O nome não pode ter \"/\".");
-    if(!ExplorerLibraries::isValidName(wanted)) return tr("O nome não pode ter quebra de linha nem caractere de controle.");
-    for(int i = 0; i < ExplorerLibraries::kCount; ++i)
-        if(i != id && wanted.compare(nameIn(pending_, Id(i)), Qt::CaseInsensitive) == 0) return tr("Outra biblioteca já se chama \"%1\".").arg(nameIn(pending_, Id(i)));
-    return {};
-}
-
 void ExplorerLibrariesPage::showNameProblem(const QString& problem) {
     nameWarning_->setText(problem);
     nameWarning_->setVisible(!problem.isEmpty());
@@ -289,13 +274,12 @@ void ExplorerLibrariesPage::onNameEdited(const QString& text) {
     QTreeWidgetItem* item = list_->currentItem();
     if(!item) return;
     const Id id = currentId();
-    const QString problem = nameProblem(id, text);
-    const QString typed = text.trimmed();
-    // the usual name is not stored: it goes on following the language; a refused one leaves the name as it was
-    pending_.libraries[id].name = !problem.isEmpty() ? nameBefore_ : typed == ExplorerLibraries::usualName(id) ? QString() : typed;
+    const QString problem = ExplorerLibraries::nameProblem(pending_, id, text);
+    if(problem.isEmpty()) ExplorerLibraries::setName(pending_, id, text);
+    else pending_.libraries[id].name = nameBefore_;   // a refused name leaves the name as it was
     showNameProblem(problem);
     filling_ = true;
-    item->setText(0, nameIn(pending_, id));
+    item->setText(0, ExplorerLibraries::nameIn(pending_, id));
     filling_ = false;
     restoreItem_->setEnabled(pending_.libraries[id] != ExplorerLibraries::Library() || !shownIn(pending_, id));
 }
@@ -304,7 +288,7 @@ void ExplorerLibrariesPage::onNameEdited(const QString& text) {
 void ExplorerLibrariesPage::commitName() {
     if(!nameWarning_->isHidden()) return;
     nameBefore_ = pending_.libraries[currentId()].name;
-    name_->setText(nameIn(pending_, currentId()));
+    name_->setText(ExplorerLibraries::nameIn(pending_, currentId()));
 }
 
 void ExplorerLibrariesPage::startRenaming() {
@@ -323,7 +307,7 @@ bool ExplorerLibrariesPage::eventFilter(QObject* watched, QEvent* event) {
     if(watched == name_ && (event->type() == QEvent::KeyPress || event->type() == QEvent::ShortcutOverride)) {
         auto* key = static_cast<QKeyEvent*>(event);
         const bool enter = key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter;
-        const bool escape = key->key() == Qt::Key_Escape && (name_->text() != nameIn(pending_, currentId()) || pending_.libraries[currentId()].name != nameBefore_ || !nameWarning_->isHidden());
+        const bool escape = key->key() == Qt::Key_Escape && (name_->text() != ExplorerLibraries::nameIn(pending_, currentId()) || pending_.libraries[currentId()].name != nameBefore_ || !nameWarning_->isHidden());
         if(enter || escape) {
             if(event->type() == QEvent::ShortcutOverride) { event->accept(); return true; }
             if(escape) {
@@ -383,7 +367,7 @@ void ExplorerLibrariesPage::rebuild() {
         auto* item = new QTreeWidgetItem(list_);
         item->setData(0, Qt::UserRole, QLatin1String(ExplorerLibraries::key(id)));
         item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable | Qt::ItemIsDragEnabled | Qt::ItemNeverHasChildren);
-        item->setText(0, nameIn(pending_, id));
+        item->setText(0, ExplorerLibraries::nameIn(pending_, id));
         const QIcon custom = ExplorerLibraries::iconOf(pending_.libraries[id]);
         item->setIcon(0, custom.isNull() ? ExplorerIcons::icon(QLatin1String(ExplorerLibraries::key(id))) : custom);
         item->setCheckState(0, shownIn(pending_, id) ? Qt::Checked : Qt::Unchecked);
@@ -404,7 +388,7 @@ void ExplorerLibrariesPage::syncDetails() {
     const int row = int(pending_.order.indexOf(id));
     nameBefore_ = library.name;
     name_->setPlaceholderText(ExplorerLibraries::usualName(id));
-    name_->setText(nameIn(pending_, id));
+    name_->setText(ExplorerLibraries::nameIn(pending_, id));
     showNameProblem(QString());
     up_->setEnabled(row > 0);
     down_->setEnabled(row >= 0 && row < pending_.order.size() - 1);
@@ -457,7 +441,7 @@ void ExplorerLibrariesPage::chooseFolder() {
     QString start = pathIn(pending_, id);
     auto there = std::make_shared<std::atomic<bool>>(false);
     if(!explorerRunBounded([there, start] { there->store(QFileInfo(start).isDir()); }, 250) || !there->load()) start = QDir::homePath();
-    const QString chosen = ExplorerFileDialog::getExistingDirectory(this, tr("Escolher o local de %1").arg(nameIn(pending_, id)), start);
+    const QString chosen = ExplorerFileDialog::getExistingDirectory(this, tr("Escolher o local de %1").arg(ExplorerLibraries::nameIn(pending_, id)), start);
     if(chosen.isEmpty() || !QDir::isAbsolutePath(chosen)) return;
     const QString clean = QDir::cleanPath(chosen);
     pending_.libraries[id].path = clean == ExplorerLibraries::defaultPath(id) ? QString() : clean;
@@ -491,7 +475,7 @@ void ExplorerLibrariesPage::defaultIcon() {
 void ExplorerLibrariesPage::restoreItem() {
     const Id id = currentId();
     // another library may have been given this one's usual name: then the name stays, and the warning says why
-    const QString problem = nameProblem(id, QString());
+    const QString problem = ExplorerLibraries::nameProblem(pending_, id, QString());
     const QString kept = problem.isEmpty() ? QString() : pending_.libraries[id].name;
     pending_.libraries[id] = ExplorerLibraries::Library();
     pending_.libraries[id].name = kept;
@@ -539,7 +523,7 @@ void ExplorerLibrariesPage::apply() {
         // another process gave some library the name typed here meanwhile: that name stays as it is in use
         if(next.libraries[i].name != current.libraries[i].name)
             for(int other = 0; other < ExplorerLibraries::kCount; ++other)
-                if(other != i && nameIn(next, id).compare(nameIn(next, Id(other)), Qt::CaseInsensitive) == 0) { next.libraries[i].name = current.libraries[i].name; break; }
+                if(other != i && ExplorerLibraries::nameIn(next, id).compare(ExplorerLibraries::nameIn(next, Id(other)), Qt::CaseInsensitive) == 0) { next.libraries[i].name = current.libraries[i].name; break; }
         if(next.libraries[i].shown || next.libraries[i].path == current.libraries[i].path) continue;
         const QString newPlace = ExplorerLibraries::placeOf(pathIn(next, id));
         const bool wasHidden = isHiddenPlace(ExplorerLibraries::placeOf(pathIn(current, id)));

@@ -11,7 +11,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   behave as before the Windows 11 rule (the wheel slides, the pages jump), in every area and in the Open / Save dialog. The other choices of the group wait,
   with their values ([how it works](docs/fidelity/wheel-scroll.md)).
 - **A library can be given a name of your own** (Preferences > Libraries > Name, or F2 on the list): the navigation pane, tabs, window titles, Home,
-  menus and the Open / Save dialog show it. Only the displayed name changes; the folder on disk is not renamed or moved. An empty name, "Restore this
+  menus and the Open / Save dialog show it. Only the displayed name changes; the folder on disk is not renamed or moved. "Rename" (menu or F2) on
+  a library's row of the navigation pane or on its Home tile edits that same name in place. An empty name, "Restore this
   library", "Restore defaults" and "Reset everything" bring the usual names back. Typing a library's name in the address bar opens its folder.
 
 ### Changed

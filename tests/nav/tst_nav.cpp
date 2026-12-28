@@ -2284,10 +2284,11 @@ private Q_SLOTS:
         QVERIFY(isDisabled(m, QStringLiteral("Expandir"))); QVERIFY(!isBold(m, QStringLiteral("Expandir")));
         m->close();
         // pinned folder: Unpin, openers, Terminal | Copy as path | Send to | Copy | New | Properties
+        // (these rows are libraries: ExplorerQt adds "Renomear", which changes the shown name only; Windows has no such row there)
         for(const char* name : {"Downloads", "Documentos", "Imagens", "Músicas", "Vídeos", "Área de Trabalho"}) {
             m = rightClick(tree, findRow(tree, QString::fromUtf8(name))); QVERIFY2(m, name);
             QCOMPARE(menuLines(m), lines({"Expandir", "-", "Desafixar do Acesso rápido", "Abrir em nova guia", "Abrir em nova janela", "Abrir no Terminal", "-",
-                                          "Copiar como caminho", "-", "Enviar para", "-", "Copiar", "-", "Novo", "-", "Propriedades"}));
+                                          "Copiar como caminho", "-", "Enviar para", "-", "Copiar", "Renomear", "-", "Novo", "-", "Propriedades"}));
             QVERIFY(isDisabled(m, QStringLiteral("Expandir")));
             QVERIFY(subMenuOf(m, QStringLiteral("Enviar para")));     // ▸
             QVERIFY(subMenuOf(m, QStringLiteral("Novo")));
@@ -2333,7 +2334,7 @@ private Q_SLOTS:
         // Downloads with Shift (REPORT: Terminal moves above, Desafixar after it): the order differs from the plain menu
         QMenu* m = rightClick(tree, findRow(tree, QStringLiteral("Downloads")), Qt::ShiftModifier); QVERIFY(m);
         QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "Abrir no Terminal", "-", "Desafixar do Acesso rápido", "Copiar como caminho",
-                                      "-", "Enviar para", "-", "Copiar", "-", "Novo", "-", "Propriedades"}));
+                                      "-", "Enviar para", "-", "Copiar", "Renomear", "-", "Novo", "-", "Propriedades"}));
         m->close();
         m = rightClick(tree, findRow(tree, QStringLiteral("Início")), Qt::ShiftModifier); QVERIFY(m);
         QCOMPARE(menuLines(m), lines({"Expandir", "-", "Abrir em nova guia", "Abrir em nova janela", "Fixar pasta atual em Acesso rápido"}));   // Open in new process omitted
