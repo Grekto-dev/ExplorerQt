@@ -267,6 +267,8 @@ class MenuMatrixTest : public QObject {
                 QStringList icons, ours;
                 for(const QJsonValue& i : c[u"icon_row"_s].toArray()) if(!omit.contains(i.toString())) icons << i.toString();
                 for(const QJsonValue& i : got[u"icon_row"_s].toArray()) ours << i.toString();
+                // this application's own: a library row of the pane (Downloads is the measured one) renames the shown name, where Windows offers nothing
+                if(place == u"pane"_s && kind == u"Downloads"_s && !ours.removeOne(u"Renomear"_s)) differences_ << u"pane / Downloads: a library row without Rename"_s;
                 if(icons != ours) differences_ << u"%1 / %2 icon row\n   Windows: %3\n   here:    %4"_s.arg(place, kind, icons.join(u" ; "_s), ours.join(u" ; "_s));
             }
             if(got[u"look"_s].toString() != (modern ? u"modern"_s : u"classic"_s)) differences_ << u"%1 / %2 / %3: the look is %4"_s.arg(place, kind, menu, got[u"look"_s].toString());

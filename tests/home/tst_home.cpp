@@ -436,8 +436,9 @@ private Q_SLOTS:
         for(const char* gone : {"Recortar", "Excluir", "Renomear"}) QVERIFY2(!t.contains(QString::fromUtf8(gone)), gone);   // measured: a tile is a reference
         QScopedPointer<QMenu> m(page->buildContextMenu(key));
         m->popup(QPoint(20, 20)); QCoreApplication::processEvents();           // the icon row joins the menu when it is shown
-        QVERIFY(m->findChild<QToolButton*>(QStringLiteral("menuCopy")));       // Windows 11 look: Copy is in the icon row, alone for a folder
-        QCOMPARE(m->findChildren<QToolButton*>(QRegularExpression(QStringLiteral("^menu"))).size(), 1);
+        QVERIFY(m->findChild<QToolButton*>(QStringLiteral("menuCopy")));       // Windows 11 look: Copy is in the icon row ...
+        QVERIFY(m->findChild<QToolButton*>(QStringLiteral("menuRename")));     // ... and, for a library, ExplorerQt's Rename of the shown name
+        QCOMPARE(m->findChildren<QToolButton*>(QRegularExpression(QStringLiteral("^menu"))).size(), 2);
         QScopedPointer<QMenu> classic(page->buildContextMenu(key, true, false));
         QVERIFY(classic->actions().first()->font().bold());                    // the default action is bold in the classic menu only
         QVERIFY(!m->actions().first()->font().bold());
