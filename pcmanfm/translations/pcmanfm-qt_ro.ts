@@ -3142,6 +3142,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Eliminare din &amp;Preferate</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (creare comandă rapidă)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9950,10 +9954,6 @@ Doriți să-l înlocuiți?</translation>
         <translation>Res&amp;tabilire această bibliotecă</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Restabiliți locația, vizibilitatea, ordinea și pictogramele tuturor bibliotecilor?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Restabilire valori implicite</translation>
     </message>
@@ -9977,6 +9977,26 @@ Doriți să-l înlocuiți?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Pictograme (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nume:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Un nume nu poate conține „/”.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Un nume nu poate conține întreruperi de linie sau caractere de control.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Altă bibliotecă se numește deja „%1”.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Restabiliți numele, locația, vizibilitatea, ordinea și pictogramele tuturor bibliotecilor?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9995,6 +10015,10 @@ Doriți să-l înlocuiți?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Numele este prea lung pentru acest sistem de fișiere.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Folderul „%1” nu este disponibil.</translation>
     </message>
 </context>
 <context>

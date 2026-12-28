@@ -3122,6 +3122,10 @@ Yn y derfynell: %1   Aros am y diwedd: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Tynnu o'r &amp;Ffefrynnau</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (creu llwybr byr)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9930,10 +9934,6 @@ Mae “Dangos yn y ffolder” mewn cymwysiadau eraill yn agor ExplorerQt gyda'r 
         <translation>Ad&amp;fer y llyfrgell hon</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Adfer lleoliad, gwelededd, trefn ac eiconau pob llyfrgell?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Adfer y rhagosodiadau</translation>
     </message>
@@ -9957,6 +9957,26 @@ Mae “Dangos yn y ffolder” mewn cymwysiadau eraill yn agor ExplorerQt gyda'r 
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Eiconau (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Enw:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Ni all enw gynnwys &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Ni all enw gynnwys toriad llinell na nod rheoli.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Mae llyfrgell arall eisoes yn dwyn yr enw &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Adfer enw, lleoliad, gwelededd, trefn ac eiconau pob llyfrgell?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9975,6 +9995,10 @@ Mae “Dangos yn y ffolder” mewn cymwysiadau eraill yn agor ExplorerQt gyda'r 
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Mae'r enw'n rhy hir i'r system ffeiliau hon.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Nid yw'r ffolder &quot;%1&quot; ar gael.</translation>
     </message>
 </context>
 <context>

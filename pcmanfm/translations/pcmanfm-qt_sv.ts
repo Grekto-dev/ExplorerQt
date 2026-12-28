@@ -3148,6 +3148,10 @@ I terminal: %1   Vänta på slutet: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Ta bort från &amp;favoriter</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (skapa genväg)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9956,10 +9960,6 @@ Vill du ersätta den?</translation>
         <translation>Återställ de&amp;tta bibliotek</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Vill du återställa plats, synlighet, ordning och ikoner för alla bibliotek?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Återställ standardvärden</translation>
     </message>
@@ -9983,6 +9983,26 @@ Vill du ersätta den?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikoner (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Namn:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Ett namn får inte innehålla ”/”.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Ett namn får inte innehålla radbrytning eller styrtecken.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Ett annat bibliotek heter redan ”%1”.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Vill du återställa namn, plats, synlighet, ordning och ikoner för alla bibliotek?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10001,6 +10021,10 @@ Vill du ersätta den?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Namnet är för långt för det här filsystemet.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Mappen ”%1” är inte tillgänglig.</translation>
     </message>
 </context>
 <context>

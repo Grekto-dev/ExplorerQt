@@ -491,6 +491,13 @@ void TabPage::onFilesAdded(Fm::FileInfoList files) {
 }
 
 void TabPage::localizeTitle(const Fm::FilePath& path) {
+    // a library that was renamed or moved is titled with its name (the folder on disk keeps its own)
+    if(path.isNative()) {
+        if(const QString library = ExplorerLibraries::titleForFolder(QString::fromUtf8(path.toString().get())); !library.isEmpty()) {
+            title_ = library;
+            return;
+        }
+    }
     // force localization on some locations (FIXME: localize them in libfm-qt?)
     if(!path.isNative()) {
         if(path.hasUriScheme("search")) {
@@ -513,16 +520,6 @@ void TabPage::localizeTitle(const Fm::FilePath& path) {
     }
     else if(QString::fromUtf8(path.toString().get()) == ExplorerLibraries::path(ExplorerLibraries::Desktop)) {
         title_ = tr("Desktop");
-    }
-    else {
-        // a library moved to a folder of another name keeps its own name
-        const QString local = QString::fromUtf8(path.toString().get());
-        for(const ExplorerLibraries::Id id : ExplorerLibraries::instance()->state().order) {
-            if(ExplorerLibraries::isCustomPath(id) && local == ExplorerLibraries::path(id)) {
-                title_ = ExplorerLibraries::name(id);
-                break;
-            }
-        }
     }
 }
 

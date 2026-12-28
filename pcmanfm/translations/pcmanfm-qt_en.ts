@@ -9561,6 +9561,10 @@ In terminal: %1   Wait for the end: %2
         <source>&amp;Instalar</source>
         <translation>&amp;Install</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (create shortcut)</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerDnd</name>
@@ -10903,6 +10907,10 @@ Do you want to replace it?</translation>
         <source>A Área de Trabalho não está disponível.</source>
         <translation>The Desktop is not available.</translation>
     </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>The folder &quot;%1&quot; is not available.</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerLibraries</name>
@@ -11002,10 +11010,6 @@ Do you want to replace it?</translation>
         <translation>Restore defaults</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Restore the location, visibility, order and icons of all libraries?</translation>
-    </message>
-    <message>
         <source>A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.</source>
         <translation>The change takes effect with OK or Apply. No file is moved or deleted.</translation>
     </message>
@@ -11016,6 +11020,26 @@ Do you want to replace it?</translation>
     <message>
         <source>Cancelar</source>
         <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>A name cannot contain &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>A name cannot contain a line break or a control character.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Another library is already called &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Restore the name, location, visibility, order and icons of all libraries?</translation>
     </message>
 </context>
 <context>

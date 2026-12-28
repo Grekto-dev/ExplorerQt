@@ -6,6 +6,7 @@
 #include "explorerlanguage.h"
 #include "explorerappicons.h"
 #include "explorerdetailspane.h"
+#include "explorerlibraries.h"
 #include "explorercontent.h"
 #include "explorerdatetime.h"
 
@@ -170,6 +171,9 @@ Content describe(const Fm::FileInfoList& selection, const Fm::FilePath& folder, 
         c.kind = Content::Kind::Location;
         QString name = folder ? QString::fromUtf8(folder.baseName().get()) : QString();
         if(name.isEmpty() || name == QLatin1String("/")) name = folder ? localPathOf(folder) : QString();
+        if(folder && folder.isNative()) {   // a renamed or moved library: the place is titled with its name
+            if(const QString library = ExplorerLibraries::titleForFolder(localPathOf(folder)); !library.isEmpty()) name = library;
+        }
         const QString uri = folder ? QString::fromUtf8(folder.uri().get()) : QString();
         const QString scheme = uri.section(QLatin1Char(':'), 0, 0);
         QString iconName = QStringLiteral("folder");
@@ -662,6 +666,8 @@ ExplorerDetailsPane::ExplorerDetailsPane(QWidget* parent) : QWidget(parent) {
     setFixedWidth(paneWidth_);
     hide();
     if(parent) parent->installEventFilter(this);   // the window's width bounds the pane
+    // the title of a folder that is a library carries the library's name
+    connect(ExplorerLibraries::instance(), &ExplorerLibraries::changed, this, [this] { scheduleRefresh(); });
 }
 
 ExplorerDetailsPane::~ExplorerDetailsPane() { cancelPreview(); }

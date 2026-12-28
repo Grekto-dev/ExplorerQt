@@ -1353,7 +1353,13 @@ void applyLibraries(Fm::PlacesModel* model) {
         same = present[i]->row() == i + 1 && present[i]->data(kLibraryKey).toString() == QLatin1String(ExplorerLibraries::key(wanted[i].id))
                && pathOfItem(present[i]) == wanted[i].dir && present[i]->data(kRoleKey).toString() == roleOf(wanted[i]);
     }
-    if(same) return;
+    if(same) {   // the rows stay; a library renamed in Preferences (or by another process) gets its new text
+        for(QStandardItem* it : std::as_const(present)) {
+            const int id = ExplorerLibraries::idOfKey(it->data(kLibraryKey).toString());
+            if(id >= 0 && it->text() != ExplorerLibraries::name(ExplorerLibraries::Id(id))) it->setText(ExplorerLibraries::name(ExplorerLibraries::Id(id)));
+        }
+        return;
+    }
     QList<QStandardItem*> desktopRow;
     for(int i = root->rowCount() - 1; i >= 0; --i) {
         QStandardItem* it = root->child(i, 0);
@@ -1365,6 +1371,7 @@ void applyLibraries(Fm::PlacesModel* model) {
     for(const Want& w : std::as_const(wanted)) {
         const Fm::FilePath path = Fm::FilePath::fromLocalPath(QFile::encodeName(w.dir).constData());
         if(w.id == ExplorerLibraries::Desktop) {
+            desktop->setText(ExplorerLibraries::name(ExplorerLibraries::Desktop));
             desktop->setPath(path);
             desktop->setData(roleOf(w), kRoleKey);
             root->insertRow(at++, desktopRow);

@@ -3144,6 +3144,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>お気に入りから削除(&amp;F)</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (ショートカットを作成)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9952,10 +9956,6 @@ Deseja substituí-lo?</source>
         <translation>このライブラリを元に戻す(&amp;T)</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>すべてのライブラリの場所、表示設定、順序、アイコンを元に戻しますか?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>既定値に戻す</translation>
     </message>
@@ -9979,6 +9979,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>アイコン (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>名前:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>名前に &quot;/&quot; は使用できません。</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>名前に改行や制御文字は使用できません。</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>別のライブラリが既に &quot;%1&quot; という名前です。</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>すべてのライブラリの名前、場所、表示設定、順序、アイコンを元に戻しますか?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9997,6 +10017,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>このファイル システムには名前が長すぎます。</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>フォルダー &quot;%1&quot; は使用できません。</translation>
     </message>
 </context>
 <context>

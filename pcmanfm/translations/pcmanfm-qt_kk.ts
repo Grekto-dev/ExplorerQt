@@ -3148,6 +3148,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>&amp;Таңдаулылардан жою</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (таңбаша жасау)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9956,10 +9960,6 @@ Deseja substituí-lo?</source>
         <translation>Осы кітапхананы қалпына к&amp;елтіру</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Барлық кітапхананың орнын, көрінуін, ретін және таңбашаларын қалпына келтіру керек пе?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Әдепкілерді қалпына келтіру</translation>
     </message>
@@ -9983,6 +9983,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Таңбашалар (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Аты:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Атауда «/» болмауы керек.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Атауда жол үзілімі немесе басқару таңбасы болмауы керек.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Басқа кітапхана «%1» деп аталып қойған.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Барлық кітапхананың атын, орнын, көрінуін, ретін және таңбашаларын қалпына келтіру керек пе?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10001,6 +10021,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Атау бұл файл жүйесі үшін тым ұзын.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>«%1» қалтасы қолжетімді емес.</translation>
     </message>
 </context>
 <context>

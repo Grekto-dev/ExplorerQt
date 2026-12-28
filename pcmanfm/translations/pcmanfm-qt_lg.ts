@@ -4075,6 +4075,10 @@ eyategekebwa okubikkula ez&apos;ekika kya yo</translation>
         <source>Ícone:</source>
         <translation>Kafaananyi:</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Erinnya:</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerFileActions</name>

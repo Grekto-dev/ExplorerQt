@@ -474,11 +474,13 @@ MainWindow::MainWindow(Fm::FilePath path):
                 setTabIcon(page);
             }
         }
+        syncLibraryNames();
     });
     ExplorerUndo::installShortcuts(this, [this] { TabPage* p = currentPage(); return p ? p->path() : Fm::FilePath(); });   // Ctrl+Z / Ctrl+Y
     setupNavPanePersistence();
     setupExplorerViewMenu();
     createPathBar(settings.pathBarButtons());
+    syncLibraryNames();
 
     if(settings.pathBarButtons()) {
         ui.actionPathButtons->setChecked(true);
@@ -2088,12 +2090,7 @@ void MainWindow::updateUIForCurrentPage(bool setFocus) {
 
         // update back/forward/up toolbar buttons
         ui.actionGoUp->setEnabled(tabPage->canUp());
-        // Home / This PC / Recycle Bin / Network: Up goes to the Desktop and says so (Windows: `Até "Área de Trabalho" (Alt + Seta para Cima)`)
-        {
-            const QString tip = ExplorerAddressIcon::upToolTip(tabPage->path());
-            if(ui.actionGoUp->toolTip() != tip) ui.actionGoUp->setToolTip(tip);
-            if(auto* upButton = findChild<QToolButton*>(QStringLiteral("explorerUp")); upButton && upButton->accessibleName() != tip) upButton->setAccessibleName(tip);
-        }
+        syncLibraryNames();
         ui.actionGoBack->setEnabled(tabPage->canBackward());
         ui.actionGoForward->setEnabled(tabPage->canForward());
 
@@ -2121,6 +2118,26 @@ void MainWindow::updateUIForCurrentPage(bool setFocus) {
     ui.actionNewBlankFile->setEnabled(isWritable);
     ui.actionCreateLauncher->setEnabled(isWritable && isNative);
     syncExplorerCommandBar();   // New follows the menu's enabled state set just above
+}
+
+// The texts of the window itself that name a library: the "Up" button (it goes to the Desktop) and Go > Desktop.
+void MainWindow::syncLibraryNames() {
+    // Home / This PC / Recycle Bin / Network: Up goes to the Desktop and says so (Windows: `Até "Área de Trabalho" (Alt + Seta para Cima)`)
+    if(TabPage* page = currentPage()) {
+        const QString tip = ExplorerAddressIcon::upToolTip(page->path());
+        if(ui.actionGoUp->toolTip() != tip) ui.actionGoUp->setToolTip(tip);
+        if(auto* upButton = findChild<QToolButton*>(QStringLiteral("explorerUp")); upButton && upButton->accessibleName() != tip) upButton->setAccessibleName(tip);
+    }
+    const QString own = ExplorerLibraries::customName(ExplorerLibraries::Desktop);
+    const char* const stored = "explorerUsualText";
+    if(!own.isEmpty()) {
+        if(!ui.actionDesktop->property(stored).isValid()) ui.actionDesktop->setProperty(stored, ui.actionDesktop->text());
+        ui.actionDesktop->setText(QString(own).replace(QLatin1Char('&'), QStringLiteral("&&")));
+    }
+    else if(const QVariant usual = ui.actionDesktop->property(stored); usual.isValid()) {
+        ui.actionDesktop->setText(usual.toString());
+        ui.actionDesktop->setProperty(stored, QVariant());
+    }
 }
 
 void MainWindow::onStackedWidgetWidgetRemoved(int index) {

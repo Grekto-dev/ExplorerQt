@@ -2208,7 +2208,11 @@ add('PCManFM::ExplorerLibrariesPage', [
     ('Todos os arquivos (*)', 'All files (*)'),
     ('Ícone recusado', 'Icon refused'),
     ('Restaurar padrão', 'Restore defaults'),
-    ('Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?', 'Restore the location, visibility, order and icons of all libraries?'),
+    ('Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?', 'Restore the name, location, visibility, order and icons of all libraries?'),
+    ('Nome:', 'Name:'),
+    ('O nome não pode ter "/".', 'A name cannot contain "/".'),
+    ('O nome não pode ter quebra de linha nem caractere de controle.', 'A name cannot contain a line break or a control character.'),
+    ('Outra biblioteca já se chama "%1".', 'Another library is already called "%1".'),
     ('A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado.', 'The change takes effect with OK or Apply. No file is moved or deleted.'),
     ('Restaurar', 'Restore'),
     ('Cancelar', 'Cancel'),
@@ -2323,6 +2327,12 @@ add('PCManFM::ExplorerColumnFilter', [
     ('Amanhã', 'Tomorrow'),
     ('Próxima semana', 'Next week'),
     ('Alguma data futura', 'Sometime in the future'),
+])
+add('QObject', [
+    ('%1 (criar atalho)', '%1 (create shortcut)'),
+])
+add('PCManFM::ExplorerVolume', [
+    ('A pasta "%1" não está disponível.', 'The folder "%1" is not available.'),
 ])
 add('PCManFM::ExplorerColumnFilter', [
     ('0 - 16 GB', '0 - 16 GB'),

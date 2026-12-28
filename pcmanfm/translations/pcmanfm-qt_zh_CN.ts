@@ -3139,6 +3139,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>从收藏夹中删除(&amp;F)</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1（创建快捷方式）</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9947,10 +9951,6 @@ Deseja substituí-lo?</source>
         <translation>还原此库(&amp;T)</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>是否还原所有库的位置、可见性、顺序和图标？</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>还原默认值</translation>
     </message>
@@ -9974,6 +9974,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>图标 (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>名称不能包含“/”。</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>名称不能包含换行符或控制字符。</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>另一个库已经叫“%1”。</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>是否还原所有库的名称、位置、可见性、顺序和图标？</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9992,6 +10012,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>对于此文件系统，该名称过长。</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>文件夹“%1”不可用。</translation>
     </message>
 </context>
 <context>

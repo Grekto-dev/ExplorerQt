@@ -3145,6 +3145,10 @@ Terminalde: %1   Bitmesini bekle: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>&amp;Sık Kullanılanlardan kaldır</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (kısayol oluştur)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9953,10 +9957,6 @@ Diğer uygulamalardaki “Klasörde göster”, istek varsayılan dosya yönetic
         <translation>Bu ki&amp;taplığı geri yükle</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Tüm kitaplıkların konumu, görünürlüğü, sırası ve simgeleri geri yüklensin mi?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Varsayılanları geri yükle</translation>
     </message>
@@ -9980,6 +9980,26 @@ Diğer uygulamalardaki “Klasörde göster”, istek varsayılan dosya yönetic
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Simgeler (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Ad &quot;/&quot; içeremez.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Ad, satır sonu veya denetim karakteri içeremez.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Başka bir kitaplığın adı zaten &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Tüm kitaplıkların adı, konumu, görünürlüğü, sırası ve simgeleri geri yüklensin mi?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9998,6 +10018,10 @@ Diğer uygulamalardaki “Klasörde göster”, istek varsayılan dosya yönetic
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Ad bu dosya sistemi için çok uzun.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>&quot;%1&quot; klasörü kullanılamıyor.</translation>
     </message>
 </context>
 <context>

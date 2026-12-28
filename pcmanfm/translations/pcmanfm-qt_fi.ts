@@ -3148,6 +3148,10 @@ Päätteessä: %1   Odota valmistumista: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Poista &amp;suosikeista</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (luo pikakuvake)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9956,10 +9960,6 @@ Haluatko korvata sen?</translation>
         <translation>Palauta &amp;tämä kirjasto</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Palautetaanko kaikkien kirjastojen sijainti, näkyvyys, järjestys ja kuvakkeet?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Palauta oletukset</translation>
     </message>
@@ -9983,6 +9983,26 @@ Haluatko korvata sen?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Kuvakkeet (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nimi:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Nimessä ei voi olla merkkiä ”/”.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Nimessä ei voi olla rivinvaihtoa eikä ohjausmerkkiä.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Toisen kirjaston nimi on jo ”%1”.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Palautetaanko kaikkien kirjastojen nimi, sijainti, näkyvyys, järjestys ja kuvakkeet?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10001,6 +10021,10 @@ Haluatko korvata sen?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Nimi on liian pitkä tälle tiedostojärjestelmälle.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Kansio ”%1” ei ole käytettävissä.</translation>
     </message>
 </context>
 <context>

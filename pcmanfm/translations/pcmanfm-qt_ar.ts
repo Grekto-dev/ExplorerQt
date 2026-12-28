@@ -3160,6 +3160,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>إزالة من ال&amp;مفضلة</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (إنشاء اختصار)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9968,10 +9972,6 @@ Deseja substituí-lo?</source>
         <translation>استعادة ه&amp;ذه المكتبة</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>هل تريد استعادة موقع كل المكتبات وظهورها وترتيبها وأيقوناتها؟</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>استعادة الإعدادات الافتراضية</translation>
     </message>
@@ -9995,6 +9995,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>الأيقونات (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>لا يمكن أن يحتوي الاسم على &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>لا يمكن أن يحتوي الاسم على فاصل أسطر أو حرف تحكم.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>توجد مكتبة أخرى بالاسم &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>هل تريد استعادة اسم كل المكتبات وموقعها وظهورها وترتيبها وأيقوناتها؟</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10013,6 +10033,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>الاسم طويل جدًا بالنسبة إلى نظام الملفات هذا.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>المجلد &quot;%1&quot; غير متاح.</translation>
     </message>
 </context>
 <context>

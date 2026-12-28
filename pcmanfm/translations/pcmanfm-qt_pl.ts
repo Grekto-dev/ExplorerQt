@@ -3152,6 +3152,10 @@ W terminalu: %1   Czekaj na zakończenie: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Usuń z &amp;ulubionych</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (utwórz skrót)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9960,10 +9964,6 @@ Czy chcesz go zamienić?</translation>
         <translation>Przywróć &amp;tę bibliotekę</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Przywrócić lokalizację, widoczność, kolejność i ikony wszystkich bibliotek?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Przywróć domyślne</translation>
     </message>
@@ -9987,6 +9987,26 @@ Czy chcesz go zamienić?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikony (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nazwa:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Nazwa nie może zawierać znaku „/”.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Nazwa nie może zawierać podziału wiersza ani znaku sterującego.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Inna biblioteka ma już nazwę „%1”.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Przywrócić nazwy, lokalizację, widoczność, kolejność i ikony wszystkich bibliotek?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10005,6 +10025,10 @@ Czy chcesz go zamienić?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Nazwa jest za długa dla tego systemu plików.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Folder „%1” jest niedostępny.</translation>
     </message>
 </context>
 <context>

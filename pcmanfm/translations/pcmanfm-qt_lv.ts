@@ -3133,6 +3133,10 @@ Terminālī: %1   Gaidīt beigas: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Noņemt no &amp;izlases</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (izveidot saīsni)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9941,10 +9945,6 @@ Vai vēlaties to aizstāt?</translation>
         <translation>Atjaunot šo &amp;bibliotēku</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Vai atjaunot visu bibliotēku atrašanās vietu, redzamību, secību un ikonas?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Atjaunot noklusējumus</translation>
     </message>
@@ -9968,6 +9968,26 @@ Vai vēlaties to aizstāt?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikonas (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nosaukums:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Nosaukumā nedrīkst būt “/”.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Nosaukumā nedrīkst būt rindas pārtraukums vai vadības rakstzīme.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Citu bibliotēku jau sauc “%1”.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Vai atjaunot visu bibliotēku nosaukumu, atrašanās vietu, redzamību, secību un ikonas?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9986,6 +10006,10 @@ Vai vēlaties to aizstāt?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Nosaukums šai failu sistēmai ir pārāk garš.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Mape “%1” nav pieejama.</translation>
     </message>
 </context>
 <context>

@@ -3129,6 +3129,10 @@ Sa terminal: %1   Hintaying matapos: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Alisin sa &amp;Mga Paborito</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (gumawa ng shortcut)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9937,10 +9941,6 @@ Ang “Ipakita sa folder” sa ibang app ay nagbubukas ng ExplorerQt na nakapili
         <translation>Ibalik ang library na i&amp;to</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Ibalik ang lokasyon, visibility, pagkakasunod-sunod at mga icon ng lahat ng library?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Ibalik ang mga default</translation>
     </message>
@@ -9964,6 +9964,26 @@ Ang “Ipakita sa folder” sa ibang app ay nagbubukas ng ExplorerQt na nakapili
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Mga icon (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Pangalan:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Hindi maaaring magkaroon ng &quot;/&quot; ang pangalan.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Hindi maaaring magkaroon ng line break o control character ang pangalan.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>May ibang library nang may pangalang &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Ibalik ang pangalan, lokasyon, visibility, pagkakasunod-sunod at mga icon ng lahat ng library?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9982,6 +10002,10 @@ Ang “Ipakita sa folder” sa ibang app ay nagbubukas ng ExplorerQt na nakapili
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Masyadong mahaba ang pangalan para sa file system na ito.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Hindi available ang folder na &quot;%1&quot;.</translation>
     </message>
 </context>
 <context>

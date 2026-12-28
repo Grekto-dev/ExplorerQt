@@ -10,11 +10,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Preferences > Display > Mouse wheel scrolling > "Smooth scrolling"**, off by default: the wheel, PageDown, PageUp and the track of the scroll bar
   behave as before the Windows 11 rule (the wheel slides, the pages jump), in every area and in the Open / Save dialog. The other choices of the group wait,
   with their values ([how it works](docs/fidelity/wheel-scroll.md)).
+- **A library can be given a name of your own** (Preferences > Libraries > Name, or F2 on the list): the navigation pane, tabs, window titles, Home,
+  menus and the Open / Save dialog show it. Only the displayed name changes; the folder on disk is not renamed or moved. An empty name, "Restore this
+  library", "Restore defaults" and "Reset everything" bring the usual names back. Typing a library's name in the address bar opens its folder.
 
 ### Changed
 - The pages of Preferences are listed in a new order: User Interface, Display, Thumbnail, Language, Behavior, Folders, Libraries, Volume, Other apps,
   Advanced.
 - The box of the custom wheel scrolling that was called "Smooth scrolling" is now "Animate scrolling"; the same setting.
+- The list of Preferences > Libraries has taller rows: its check boxes no longer touch each other.
 
 ## [0.7.0] - 2026-12-27
 

@@ -232,7 +232,8 @@ Fm::FilePath desktopUpTarget(const Fm::FilePath& current) {
 QString desktopUpName(const Fm::FilePath& current) {
     const Fm::FilePath target = desktopUpTarget(current);
     if(!target.isValid()) return QString();
-    if(ExplorerLibraries::isCustomPath(ExplorerLibraries::Desktop)) return ExplorerLibraries::name(ExplorerLibraries::Desktop);
+    if(ExplorerLibraries::isCustomPath(ExplorerLibraries::Desktop) || !ExplorerLibraries::customName(ExplorerLibraries::Desktop).isEmpty())
+        return ExplorerLibraries::name(ExplorerLibraries::Desktop);
     return QFileInfo(QString::fromUtf8(target.localPath().get())).fileName();
 }
 
@@ -247,7 +248,7 @@ QString uriForTypedName(const QString& typed) {
     const QString text = typed.trimmed();
     if(text.isEmpty()) return {};
     for(const VirtualPlace& place : kPlaces) if(text.compare(nameOf(place), Qt::CaseInsensitive) == 0) return QString::fromLatin1(place.uri);
-    return {};
+    return ExplorerLibraries::folderForTypedName(text);   // a library by its name (the user's own or the usual one): its folder
 }
 
 QImage render(Kind kind, const QSize& logical, qreal dpr, const QColor& ink) {

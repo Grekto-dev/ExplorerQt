@@ -146,5 +146,9 @@
  [
   "PCManFM::ExplorerProperties",
   "Último acesso"
+ ],
+ [
+  "PCManFM::ExplorerLibrariesPage",
+  "Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?"
  ]
 ]

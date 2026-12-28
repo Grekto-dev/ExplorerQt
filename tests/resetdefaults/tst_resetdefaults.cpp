@@ -261,6 +261,7 @@ class ResetDefaultsTest : public QObject {
         ExplorerLibraries::State state = ExplorerLibraries::instance()->state();
         state.libraries[ExplorerLibraries::Documents].path = work_;
         state.libraries[ExplorerLibraries::Pictures].shown = false;
+        state.libraries[ExplorerLibraries::Videos].name = u"Filmes"_s;   // a name goes back like the location and the visibility
         std::swap(state.order[0], state.order[2]);
         put(work_ + u"/i.svg"_s, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\"><rect width=\"32\" height=\"32\" fill=\"red\"/></svg>");
         QString error;
@@ -422,6 +423,7 @@ private Q_SLOTS:
 
         // libraries, "More details", privacy
         QVERIFY(ExplorerLibraries::instance()->state() == ExplorerLibraries::State());
+        QVERIFY(ExplorerLibraries::customName(ExplorerLibraries::Videos).isEmpty());
         QVERIFY(!after.contains(inProfile(u"libraries.json"_s)));
         QVERIFY(!QFileInfo::exists(inProfile(u"library-icons"_s)));
         QVERIFY(!after.contains(configDir() + u"/explorerqt/transfer-dialog.conf"_s));

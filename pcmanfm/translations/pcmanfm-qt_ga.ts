@@ -3124,6 +3124,10 @@ Sa teirminéal: %1   Fan go gcríochnaíonn sé: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Bain de &amp;Cheanáin</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (cruthaigh aicearra)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9932,10 +9936,6 @@ Osclaíonn “Taispeáin san fhillteán” in aipeanna eile ExplorerQt agus an c
         <translation>A&amp;thchuir an leabharlann seo</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>An bhfuil fonn ort suíomh, infheictheacht, ord agus íocóin na leabharlann go léir a athchur?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Athchuir an réamhshocrú</translation>
     </message>
@@ -9959,6 +9959,26 @@ Osclaíonn “Taispeáin san fhillteán” in aipeanna eile ExplorerQt agus an c
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Íocóin (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Ainm:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Ní féidir &quot;/&quot; a bheith in ainm.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Ní féidir briseadh líne ná carachtar rialaithe a bheith in ainm.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Tá &quot;%1&quot; ar leabharlann eile cheana.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>An bhfuil fonn ort ainm, suíomh, infheictheacht, ord agus íocóin na leabharlann go léir a athchur?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9977,6 +9997,10 @@ Osclaíonn “Taispeáin san fhillteán” in aipeanna eile ExplorerQt agus an c
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Tá an t-ainm rófhada don chóras comhad seo.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Níl an fillteán &quot;%1&quot; ar fáil.</translation>
     </message>
 </context>
 <context>

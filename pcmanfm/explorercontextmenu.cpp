@@ -257,8 +257,10 @@ void fillSendToMenu(QMenu* sub, const std::function<QWidget*()>& dialogParent, c
         seen.insert(clean);
         targets << Target{label, clean, shortcut};
     };
-    add(QObject::tr("Área de Trabalho (criar atalho)"), ExplorerLibraries::path(ExplorerLibraries::Desktop), true, ExplorerLibraries::isCustomPath(ExplorerLibraries::Desktop));
-    add(QObject::tr("Documentos"), ExplorerLibraries::path(ExplorerLibraries::Documents), false, ExplorerLibraries::isCustomPath(ExplorerLibraries::Documents));
+    const QString desktopName = ExplorerLibraries::customName(ExplorerLibraries::Desktop), documentsName = ExplorerLibraries::customName(ExplorerLibraries::Documents);
+    add(desktopName.isEmpty() ? QObject::tr("Área de Trabalho (criar atalho)") : QObject::tr("%1 (criar atalho)").arg(desktopName),
+        ExplorerLibraries::path(ExplorerLibraries::Desktop), true, ExplorerLibraries::isCustomPath(ExplorerLibraries::Desktop));
+    add(documentsName.isEmpty() ? QObject::tr("Documentos") : documentsName, ExplorerLibraries::path(ExplorerLibraries::Documents), false, ExplorerLibraries::isCustomPath(ExplorerLibraries::Documents));
     Fm::FilePathList sources;
     for(const auto& f : files) sources.push_back(f->path());
     const auto addTarget = [&](const Target& t) {

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Grekto
 // The libraries: the six user folders of the navigation pane (Desktop, Downloads, Documents, Pictures, Music, Videos). One source of truth
-// for where each one is, whether the pane shows it, in which order and with which icon (docs/fidelity/libraries.md). The choices belong to
+// for where each one is, what the interface calls it, whether the pane shows it, in which order and with which icon (docs/fidelity/libraries.md). The choices belong to
 // THIS program only: user-dirs.dirs and the rest of the system are never written and no file is moved. They are kept in libraries.json in
 // the folder of the profile, written atomically; a missing or damaged file means the standard libraries. changed() lets every window follow.
 //
-// path() and isCustomPath() may be called from worker threads (the Home page builds its list off the GUI thread); everything else is for
-// the GUI thread. Nothing here ever touches a library folder: a chosen folder on a dead mount costs nothing.
+// path(), isCustomPath(), name(), customName() and titleForFolder() may be called from worker threads (the Home page builds its list off the
+// GUI thread); everything else is for the GUI thread. Nothing here ever touches a library folder: a chosen folder on a dead mount costs nothing.
 #ifndef PCMANFM_EXPLORERLIBRARIES_H
 #define PCMANFM_EXPLORERLIBRARIES_H
 
@@ -27,13 +27,15 @@ public:
     static constexpr int kCount = 6;
     static constexpr qint64 kMaxIconBytes = 1024 * 1024;
     static constexpr int kMaxIconEdge = 2048;   // pixels of a PNG / ICO
+    static constexpr int kMaxNameLength = 255;
 
     struct Library {
         QString path;                // empty = the XDG folder of the system
         std::optional<bool> shown;   // unset = as before: shown, unless it was unpinned (hidden place) on the pane
         QString icon;                // file name under library-icons/, empty = the standard icon
         QByteArray iconData;         // a chosen icon not written yet (Preferences, before OK / Apply)
-        bool operator==(const Library& o) const { return path == o.path && shown == o.shown && icon == o.icon; }
+        QString name;                // what the interface calls it; empty = the usual name, which follows the language
+        bool operator==(const Library& o) const { return path == o.path && shown == o.shown && icon == o.icon && name == o.name; }
         bool operator!=(const Library& o) const { return !(*this == o); }
     };
     struct State {
@@ -47,7 +49,15 @@ public:
 
     static const char* key(Id id);                 // "desktop", "downloads", ... (also the icon role of the pane)
     static int idOfKey(const QString& key);        // -1 = not a library
-    static QString name(Id id);                    // the name in the interface, whatever the folder is called
+    static QString name(Id id);                    // the name in the interface, whatever the folder is called: the user's own or the usual one
+    static QString usualName(Id id);               // "Documentos", in the language in use
+    static QString customName(Id id);              // the user's own name; empty = none
+    static bool isValidName(const QString& name);  // no '/', line break or other control character, not longer than kMaxNameLength
+    // What to call the folder `dir` where the interface titles a place: the name of the library that IS this folder, when that library has a
+    // name of its own or was moved. Empty otherwise: the folder keeps its name (text only, nothing is looked at).
+    static QString titleForFolder(const QString& dir);
+    // The folder of the library called `typed` (a name of the user's own first, then a usual one; any letter case). Empty = none.
+    static QString folderForTypedName(const QString& typed);
     static QList<Id> defaultOrder();               // the order the pane always had
     static QString defaultPath(Id id);             // the XDG folder
     static QString path(Id id);                    // the folder in effect (thread safe)

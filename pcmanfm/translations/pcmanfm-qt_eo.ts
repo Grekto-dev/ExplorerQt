@@ -3112,6 +3112,10 @@ En terminalo: %1   Atendi finon: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Forigi el &amp;plej ŝatataj</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (krei ŝparvojon)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9920,10 +9924,6 @@ Deseja substituí-lo?</source>
         <translation>Restaŭri ĉi &amp;tiun bibliotekon</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Ĉu restarigi la lokon, videblecon, ordon kaj piktogramojn de ĉiuj bibliotekoj?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Restarigi implicitojn</translation>
     </message>
@@ -9947,6 +9947,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Piktogramoj (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nomo:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Nomo ne povas enhavi „/“.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Nomo ne povas enhavi linirompon aŭ regsignon.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Alia biblioteko jam nomiĝas „%1“.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Ĉu restarigi la nomon, lokon, videblecon, ordon kaj piktogramojn de ĉiuj bibliotekoj?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9965,6 +9985,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>La nomo estas tro longa por ĉi tiu dosiersistemo.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>La dosierujo „%1“ ne disponeblas.</translation>
     </message>
 </context>
 <context>

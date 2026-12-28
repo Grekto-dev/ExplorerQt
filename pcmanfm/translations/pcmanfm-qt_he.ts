@@ -3150,6 +3150,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>הסר מה&amp;מועדפים</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (צור קיצור דרך)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9958,10 +9962,6 @@ Deseja substituí-lo?</source>
         <translation>שחזר ספרייה &amp;זו</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>לשחזר את המיקום, הנראות, הסדר והסמלים של כל הספריות?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>שחזר ברירות מחדל</translation>
     </message>
@@ -9985,6 +9985,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>סמלים (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>שם:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>שם אינו יכול להכיל &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>שם אינו יכול להכיל מעבר שורה או תו בקרה.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>ספרייה אחרת כבר נקראת &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>לשחזר את השם, המיקום, הנראות, הסדר והסמלים של כל הספריות?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10003,6 +10023,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>השם ארוך מדי עבור מערכת קבצים זו.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>התיקייה &quot;%1&quot; אינה זמינה.</translation>
     </message>
 </context>
 <context>

@@ -2932,6 +2932,10 @@ In terminal: %1   Atender li fine: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Remover de &amp;Favorites</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (crear ligament)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -7785,10 +7789,6 @@ Contenta vu remplazzar it?</translation>
         <translation>Restituer &amp;ti biblioteca</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Restituer li loc, visibilitá, órdine e icones de omni bibliotecas?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Restituer standards</translation>
     </message>
@@ -7812,6 +7812,26 @@ Contenta vu remplazzar it?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Icones (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nómine:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Un nómine ne posse contener «/».</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Un nómine ne posse contener un saute de linea ni un signe de control.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Un altri biblioteca ja nomina se «%1».</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Restituer li nómine, loc, visibilitá, órdine e icones de omni bibliotecas?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -7830,6 +7850,10 @@ Contenta vu remplazzar it?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Li nómine es tro long por ti sistema de files.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Li fólder «%1» ne es disponibil.</translation>
     </message>
 </context>
 <context>

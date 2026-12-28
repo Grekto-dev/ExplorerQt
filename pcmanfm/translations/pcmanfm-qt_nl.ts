@@ -3147,6 +3147,10 @@ In terminal: %1   Wachten tot het klaar is: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Verwijderen uit &amp;Favorieten</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (snelkoppeling maken)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9955,10 +9959,6 @@ Wilt u het vervangen?</translation>
         <translation>Deze bibliotheek hers&amp;tellen</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>De locatie, zichtbaarheid, volgorde en pictogrammen van alle bibliotheken herstellen?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Standaardwaarden herstellen</translation>
     </message>
@@ -9982,6 +9982,26 @@ Wilt u het vervangen?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Pictogrammen (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Naam:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Een naam mag geen ‘/’ bevatten.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Een naam mag geen regeleinde of besturingsteken bevatten.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Een andere bibliotheek heet al ‘%1’.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>De naam, locatie, zichtbaarheid, volgorde en pictogrammen van alle bibliotheken herstellen?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10000,6 +10020,10 @@ Wilt u het vervangen?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>De naam is te lang voor dit bestandssysteem.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>De map ‘%1’ is niet beschikbaar.</translation>
     </message>
 </context>
 <context>

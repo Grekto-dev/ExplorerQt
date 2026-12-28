@@ -3145,6 +3145,10 @@ Di terminal: %1   Tunggu hingga selesai: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Hapus dari &amp;Favorit</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (buat pintasan)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9953,10 +9957,6 @@ Apakah Anda ingin menggantinya?</translation>
         <translation>Pulihkan pus&amp;taka ini</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Pulihkan lokasi, visibilitas, urutan, dan ikon semua pustaka?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Pulihkan default</translation>
     </message>
@@ -9980,6 +9980,26 @@ Apakah Anda ingin menggantinya?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikon (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Nama:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Nama tidak boleh berisi &quot;/&quot;.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Nama tidak boleh berisi ganti baris atau karakter kontrol.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Pustaka lain sudah bernama &quot;%1&quot;.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Pulihkan nama, lokasi, visibilitas, urutan, dan ikon semua pustaka?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9998,6 +10018,10 @@ Apakah Anda ingin menggantinya?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Nama terlalu panjang untuk sistem file ini.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Folder &quot;%1&quot; tidak tersedia.</translation>
     </message>
 </context>
 <context>

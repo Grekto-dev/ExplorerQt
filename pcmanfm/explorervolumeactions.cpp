@@ -249,7 +249,8 @@ QString createDesktopShortcut(const QString& name, const QString& uri, const QSt
     // the user chose that is not there is reported, not invented.
     const QString dir = ExplorerLibraries::path(ExplorerLibraries::Desktop);
     if(dir.isEmpty() || !(ExplorerLibraries::isCustomPath(ExplorerLibraries::Desktop) ? QFileInfo(dir).isDir() : QDir().mkpath(dir)))
-        return fail(tr("A Área de Trabalho não está disponível."));
+        return fail(ExplorerLibraries::customName(ExplorerLibraries::Desktop).isEmpty() ? tr("A Área de Trabalho não está disponível.")
+                    : tr("A pasta \"%1\" não está disponível.").arg(ExplorerLibraries::name(ExplorerLibraries::Desktop)));
     QString base = name;
     base.replace(QLatin1Char('/'), QLatin1Char('_'));
     base.replace(QLatin1Char('\n'), QLatin1Char(' '));

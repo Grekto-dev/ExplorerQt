@@ -2694,6 +2694,10 @@ lxsudo dbus-run-session -- %s</translation>
         <source>Remover dos &amp;Favoritos</source>
         <translation>Kkes seg &amp;inurifen</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (snulfu anegzum)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -5565,6 +5569,10 @@ lxsudo dbus-run-session -- %s</translation>
     <message>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Tignitin (*.svg *.png *.ico)</translation>
+    </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Isem:</translation>
     </message>
 </context>
 <context>

@@ -3148,6 +3148,10 @@ Em terminal: %1   Esperar o fim: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>&amp;რჩეულებიდან ამოშლა</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (მალსახმობის შექმნა)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9956,10 +9960,6 @@ Deseja substituí-lo?</source>
         <translation>ა&amp;მ ბიბლიოთეკის აღდგენა</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>აღდგეს ყველა ბიბლიოთეკის მდებარეობა, ხილვადობა, მიმდევრობა და ხატულები?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>ნაგულისხმევის აღდგენა</translation>
     </message>
@@ -9983,6 +9983,26 @@ Deseja substituí-lo?</source>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>ხატულები (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>სახელი:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>სახელი არ შეიძლება შეიცავდეს „/“-ს.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>სახელი არ შეიძლება შეიცავდეს ხაზის გადატანას ან საკონტროლო სიმბოლოს.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>სხვა ბიბლიოთეკას უკვე ჰქვია „%1“.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>აღდგეს ყველა ბიბლიოთეკის სახელი, მდებარეობა, ხილვადობა, მიმდევრობა და ხატულები?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -10001,6 +10021,10 @@ Deseja substituí-lo?</source>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>სახელი ძალიან გრძელია ამ ფაილური სისტემისთვის.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>საქაღალდე „%1“ მიუწვდომელია.</translation>
     </message>
 </context>
 <context>

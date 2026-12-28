@@ -20,7 +20,7 @@
 | `settings.conf` `[Window]` last size, tabs | where the user was | stays | state, not an option |
 | `settings.conf` `[Search]` patterns | recent searches | stays | history |
 | `settings.conf` `[Places] HiddenPlaces` | what was unpinned from the navigation pane | stays, except the six libraries | unpinning is a choice about places, like pinning |
-| `libraries.json`, `library-icons/` | location, visibility, order and icons of the libraries | back to default | options of a Preferences page. No file is moved and `user-dirs.dirs` is never written |
+| `libraries.json`, `library-icons/` | name, location, visibility, order and icons of the libraries | back to default | options of a Preferences page. No file is moved and `user-dirs.dirs` is never written |
 | `home.conf` `[Privacy]` | show recent files, show frequent folders | back to default | options of Folder Options |
 | `home.conf`, the rest | favorites, unpinned Quick access tiles, frequent folders, opened files | stays | favorites and history |
 | `recent-files.conf` | files opened with the program | stays | history. (The option that says how many to list goes back) |

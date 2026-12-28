@@ -3128,6 +3128,10 @@ V terminalu: %1   Počakaj na konec: %2
         <source>Remover dos &amp;Favoritos</source>
         <translation>Odstrani iz &amp;priljubljenih</translation>
     </message>
+    <message>
+        <source>%1 (criar atalho)</source>
+        <translation>%1 (ustvari bližnjico)</translation>
+    </message>
 </context>
 <context>
     <name>ExplorerAboutDialog</name>
@@ -9936,10 +9940,6 @@ Ali ga želite zamenjati?</translation>
         <translation>Obnovi &amp;to knjižnico</translation>
     </message>
     <message>
-        <source>Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
-        <translation>Ali želite obnoviti lokacijo, vidnost, vrstni red in ikone vseh knjižnic?</translation>
-    </message>
-    <message>
         <source>Restaurar padrão</source>
         <translation>Obnovi privzeto</translation>
     </message>
@@ -9963,6 +9963,26 @@ Ali ga želite zamenjati?</translation>
         <source>Ícones (*.svg *.png *.ico)</source>
         <translation>Ikone (*.svg *.png *.ico)</translation>
     </message>
+    <message>
+        <source>Nome:</source>
+        <translation>Ime:</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter &quot;/&quot;.</source>
+        <translation>Ime ne sme vsebovati »/«.</translation>
+    </message>
+    <message>
+        <source>O nome não pode ter quebra de linha nem caractere de controle.</source>
+        <translation>Ime ne sme vsebovati preloma vrstice ali nadzornega znaka.</translation>
+    </message>
+    <message>
+        <source>Outra biblioteca já se chama &quot;%1&quot;.</source>
+        <translation>Druga knjižnica se že imenuje »%1«.</translation>
+    </message>
+    <message>
+        <source>Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?</source>
+        <translation>Ali želite obnoviti ime, lokacijo, vidnost, vrstni red in ikone vseh knjižnic?</translation>
+    </message>
 </context>
 <context>
     <name>PCManFM::ExplorerVolume</name>
@@ -9981,6 +10001,10 @@ Ali ga želite zamenjati?</translation>
     <message>
         <source>O nome é longo demais para este sistema de arquivos.</source>
         <translation>Ime je predolgo za ta datotečni sistem.</translation>
+    </message>
+    <message>
+        <source>A pasta &quot;%1&quot; não está disponível.</source>
+        <translation>Mapa »%1« ni na voljo.</translation>
     </message>
 </context>
 <context>
