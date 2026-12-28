@@ -6,14 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-28
+
+Minor release: a library can be given a name of your own, one check box brings back the smooth scrolling of 0.6.0, and Preferences lists its pages in a new order. The [release notes](docs/RELEASE_NOTES_0.8.0.md) say what to expect after updating and what is known not to work.
+
 ### Added
-- **Preferences > Display > Mouse wheel scrolling > "Smooth scrolling"**, off by default: the wheel, PageDown, PageUp and the track of the scroll bar
-  behave as before the Windows 11 rule (the wheel slides, the pages jump), in every area and in the Open / Save dialog. The other choices of the group wait,
-  with their values ([how it works](docs/fidelity/wheel-scroll.md)).
 - **A library can be given a name of your own** (Preferences > Libraries > Name, or F2 on the list): the navigation pane, tabs, window titles, Home,
   menus and the Open / Save dialog show it. Only the displayed name changes; the folder on disk is not renamed or moved. "Rename" (menu or F2) on
-  a library's row of the navigation pane or on its Home tile edits that same name in place. An empty name, "Restore this
-  library", "Restore defaults" and "Reset everything" bring the usual names back. Typing a library's name in the address bar opens its folder.
+  a library's row of the navigation pane or on its Home tile edits that same name in place. An empty name, "Restore this library", "Restore
+  defaults" and "Reset everything" bring the usual names back. Typing a library's name in the address bar opens its folder. Details:
+  [libraries.md](docs/fidelity/libraries.md).
+- **Preferences > Display > Mouse wheel scrolling > "Smooth scrolling"**, off by default: the wheel, PageDown, PageUp and the track of the scroll bar
+  behave as before the Windows 11 rule (the wheel slides, the pages jump), in every area and in the Open / Save dialog. The other choices of the group
+  wait, with their values. Details: [wheel-scroll.md](docs/fidelity/wheel-scroll.md).
+- The 8 new messages are translated into the other languages by machine, unreviewed; the partial ones (Interlingue, Kabyle, Luganda) can still show
+  English for some of them.
 
 ### Changed
 - The pages of Preferences are listed in a new order: User Interface, Display, Thumbnail, Language, Behavior, Folders, Libraries, Volume, Other apps,
@@ -22,9 +29,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The list of Preferences > Libraries has taller rows: its check boxes no longer touch each other.
 
 ### Fixed
+- **F2 with the keyboard on a row of the navigation pane no longer renames the file selected in the list.** Found in 0.7.0; older releases did the same.
 - ExplorerQt no longer crashes when "Reset everything" in another of its processes arrives while the folder or icon chooser of Preferences >
-  Libraries is open.
-- F2 with the keyboard on the navigation pane no longer renames the file selected in the list.
+  Libraries is open. Found in 0.7.0.
+- For those who run the test suite: two tests empty the Recycle Bin for real, and it also listed the bins of the machine's other volumes
+  (`$topdir/.Trash-$uid`), so they could permanently delete files there. They now skip in that case. The application itself was not affected.
+- **Tests and origin statistics:** 445 CTest entries (364 in a Release configuration); PCT_SURVIVING % of the original PCManFM-Qt lines are still present ([ORIGIN.md](docs/ORIGIN.md)).
+
+### Known limitations
+
+See [docs/RELEASE_NOTES_0.8.0.md](docs/RELEASE_NOTES_0.8.0.md#known-limitations).
 
 ## [0.7.0] - 2026-12-27
 
