@@ -1275,6 +1275,39 @@ private Q_SLOTS:
         QTRY_VERIFY2(dialogTexts().contains(u"|Obras|"_s) && dialogTexts().contains(u"Pesquisar em Obras"_s), qPrintable(dialogTexts()));
     }
 
+    // A reset from another process of the profile reloads the open Preferences, and it can arrive while the page's own chooser is up: the chooser
+    // is a child of the page, on the stack of the call that opened it
+    void aReloadWhileAChooserIsOpenDoesNotCrash_data() {
+        QTest::addColumn<QByteArray>("opener");
+        QTest::newRow("folder") << QByteArray("libraryBrowse");
+        QTest::newRow("icon") << QByteArray("libraryIcon");
+    }
+    void aReloadWhileAChooserIsOpenDoesNotCrash() {
+        QFETCH(QByteArray, opener);
+        put(xdg("fx/novo.svg"), svgOf("#ff0000"));
+        openPrefs();
+        select("downloads");
+        int asked = 0;
+        ExplorerFileDialog::setScriptForTesting([&](ExplorerFileDialog& d) {
+            ++asked;
+            dialog_->reloadControls();   // what ExplorerResetDefaults does to an open Preferences window
+            if(opener == "libraryIcon") { d.setDirectory(xdg("fx")); d.selectFile(u"novo.svg"_s); }
+            else d.setDirectory(xdg("fx/Baixados"));
+            d.accept();
+        });
+        click(opener.constData());
+        ExplorerFileDialog::setScriptForTesting({});
+        QCOMPARE(asked, 1);
+        QTest::qWait(150);
+        // one page is left, the new one: what the old chooser answered went with the old page
+        QCOMPARE(dialog_->findChildren<QTreeWidget*>(u"librariesList"_s).size(), 1);
+        QCOMPARE(dialog_->findChildren<QLineEdit*>(u"libraryName"_s).size(), 1);
+        select("downloads");
+        QCOMPARE(shownPath(), xdg("Downloads"));
+        press(QDialogButtonBox::Ok);
+        QVERIFY(!QFile::exists(jsonPath()));
+    }
+
     void theDesktopNameShowsInUpMenuAndPlaces() {
         put(xdg("Desktop/nota.txt"), "x");
         auto* w = openWindow(xdg("Desktop"));

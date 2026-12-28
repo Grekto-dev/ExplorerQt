@@ -20,6 +20,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The box of the custom wheel scrolling that was called "Smooth scrolling" is now "Animate scrolling"; the same setting.
 - The list of Preferences > Libraries has taller rows: its check boxes no longer touch each other.
 
+### Fixed
+- ExplorerQt no longer crashes when "Reset everything" in another of its processes arrives while the folder or icon chooser of Preferences >
+  Libraries is open.
+
 ## [0.7.0] - 2026-12-27
 
 Minor release: the Details view filters by column, the mouse wheel scrolls as on Windows 11, and one button puts every option back to default. The [release notes](docs/RELEASE_NOTES_0.7.0.md) say what to expect after updating and what is known not to work.

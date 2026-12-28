@@ -1034,7 +1034,10 @@ void PreferencesDialog::reloadControls() {
     ui.stackedWidget->insertWidget(at, libraries_);
     ui.stackedWidget->removeWidget(old);
     ui.stackedWidget->setCurrentIndex(current);
-    delete old;
+    // not "delete": a reset from another process can arrive while the old page's folder or icon chooser is up. The chooser is a child of the
+    // page, on the stack of the page's own call: the page goes once that call has returned
+    old->setObjectName(QString());
+    old->deleteLater();
 }
 
 void PreferencesDialog::accept() {
