@@ -3,6 +3,7 @@
 #include "explorerfileicon.h"
 #include "explorerlanguage.h"
 #include "explorerproperties.h"
+#include "explorerlibraries.h"
 #include "explorerdatetime.h"
 #include "explorericons.h"
 #include "explorercleanicon.h"
@@ -979,6 +980,7 @@ public:
         // w19: the window follows the application's light / dark scheme (it was the Win32 light look in a dark app too): the palette and the sheet are
         // pinned on this widget tree only and refreshed when the application's palette changes.
         applyLook();
+        QObject::connect(ExplorerLibraries::instance(), &ExplorerLibraries::changed, this, [this] { updateTitle(); });
 
         for(const auto& f : files_) {
             paths_ << (f->isNative() ? QString::fromUtf8(f->path().localPath().get()) : QString());
@@ -1190,7 +1192,16 @@ private:
         QString name;
         if(single_) name = files_.front()->displayName();
         else name = tr("%1 itens").arg(files_.size());
-        const QString text = explorerSafeText(tr("Propriedades de %1").arg(single_ && !currentName_.isEmpty() ? currentName_ : name));
+        if(single_ && !currentName_.isEmpty()) name = currentName_;
+        // a folder that is a library with a name of the user's own is titled with it; the Name field keeps the name on disk
+        if(single_ && local_ && files_.front()->isDir()) {
+            for(int i = 0; i < ExplorerLibraries::kCount; ++i) {
+                const auto id = ExplorerLibraries::Id(i);
+                const QString own = ExplorerLibraries::customName(id);
+                if(!own.isEmpty() && ExplorerLibraries::path(id) == paths_.front()) { name = own; break; }
+            }
+        }
+        const QString text = explorerSafeText(tr("Propriedades de %1").arg(name));
         setWindowTitle(text);
         static_cast<ElidedLabel*>(titleText_)->setValue(text);
     }

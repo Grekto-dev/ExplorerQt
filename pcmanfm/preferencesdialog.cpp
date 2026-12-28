@@ -912,6 +912,11 @@ bool PreferencesDialog::saveSettings() {
 }
 
 bool PreferencesDialog::applySettings() {
+    if(libraries_ && !libraries_->namesAccepted()) {   // a refused library name: shown, nothing applied yet
+        selectPage(QStringLiteral("libraries"));
+        libraries_->namesAccepted();
+        return false;
+    }
     Settings& settings = static_cast<Application*>(qApp)->settings();
     applyDisplayPage(settings);
     applyUiPage(settings);

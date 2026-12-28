@@ -6,7 +6,10 @@
 // the icons, the file a drop creates. Private HOME/XDG.
 //   LIBRARIES_SHOTS=<dir>  writes the page (light/dark, pt and en), the confirmation box and a window with a custom icon.
 #include "application.h"
+#include "explorerasyncsave.h"
 #include "explorerbounded.h"
+#include "explorercontextmenu.h"
+#include "explorerproperties.h"
 #include "explorercomputerpage.h"
 #include "explorerfiledialog.h"
 #include "explorerhomesource.h"
@@ -24,6 +27,9 @@
 #include <libfm-qt6/core/folderconfig.h>
 #include <libfm-qt6/sidepane.h>
 
+#include <QAccessible>
+#include <QAction>
+#include <QClipboard>
 #include <QDialogButtonBox>
 #include <QDragEnterEvent>
 #include <QElapsedTimer>
@@ -33,6 +39,7 @@
 #include <QMenu>
 #include <QMimeData>
 #include <QPointer>
+#include <QProcess>
 #include <QPushButton>
 #include <QStyle>
 #include <QTabBar>
@@ -296,6 +303,86 @@ class LibrariesTest : public QObject {
     }
 
     const QStringList kDefaultRows{u"Downloads"_s, u"Documentos"_s, u"Imagens"_s, u"Vídeos"_s, u"Área de Trabalho"_s};
+
+    // ---- the names of the libraries ----
+    QLineEdit* nameField() { return dialog_ ? dialog_->findChild<QLineEdit*>(u"libraryName"_s) : nullptr; }
+    QString nameWarning() {
+        auto* l = dialog_ ? dialog_->findChild<QLabel*>(u"libraryNameWarning"_s) : nullptr;
+        return l && l->isVisible() ? l->text() : QString();
+    }
+    // selects the row and types the name over what the field has, with real keys
+    void typeName(const char* key, const QString& text) {
+        select(key);
+        QVERIFY2(nameField(), "the group of the selected library has no Name field (libraryName): a library cannot be renamed");
+        QTest::mouseClick(nameField(), Qt::LeftButton);
+        nameField()->selectAll();
+        if(text.isEmpty()) QTest::keyClick(nameField(), Qt::Key_Delete);
+        else QTest::keyClicks(nameField(), text);
+    }
+    void rename(const char* key, const QString& text, QDialogButtonBox::StandardButton then = QDialogButtonBox::Apply) {
+        openPrefs();
+        typeName(key, text);
+        press(then);
+        if(then != QDialogButtonBox::Ok && dialog_) dialog_->close();
+        QTest::qWait(50);
+    }
+    QStringList storedNames() {
+        QStringList out;
+        const QJsonObject libraries = QJsonDocument::fromJson(read(jsonPath())).object().value(u"libraries"_s).toObject();
+        for(auto it = libraries.begin(); it != libraries.end(); ++it)
+            if(it.value().toObject().contains(u"name"_s)) out << it.key() + u'=' + it.value().toObject().value(u"name"_s).toString();
+        return out;
+    }
+    static void go(MainWindow* w, const QString& dir) {
+        w->chdir(Fm::FilePath::fromLocalPath(QFile::encodeName(dir).constData()));
+        QTRY_COMPARE(pathOf(w), dir);
+    }
+    static QString searchHint(MainWindow* w) {
+        for(QLineEdit* e : w->findChildren<QLineEdit*>())
+            if(e->placeholderText().startsWith(QCoreApplication::translate("PCManFM::MainWindow", "Pesquisar em %1").section(u'%', 0, 0))) return e->placeholderText();
+        return {};
+    }
+    // the rows of the list under the leading chevron of the address bar, read as a screen reader reads them
+    QStringList placesList(MainWindow* w) {
+        QStringList out;
+        w->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTest::qWait(250);
+        QToolButton* seg = leadCrumb(w);
+        if(!seg) return out;
+        QTest::mouseClick(seg, Qt::LeftButton, {}, QPoint(51, seg->height() / 2));
+        QTest::qWait(250);
+        for(QWidget* top : QApplication::topLevelWidgets()) {
+            if(top->objectName() != u"explorerCrumbFlyout"_s || !top->isVisible()) continue;
+            QAccessibleInterface* a = QAccessible::queryAccessibleInterface(top);
+            for(int i = 0; a && i < a->childCount(); ++i) out << a->child(i)->text(QAccessible::Name);
+            top->close();
+        }
+        QTest::qWait(100);
+        return out;
+    }
+    QStringList sendToRows(MainWindow* w, const QString& file) {
+        QStringList out;
+        GFileInfo* gi = g_file_query_info(Fm::FilePath::fromLocalPath(QFile::encodeName(file).constData()).gfile().get(), "standard::*,unix::*,time::*,access::*", G_FILE_QUERY_INFO_NONE, nullptr, nullptr);
+        if(!gi) return out;
+        Fm::FileInfoList files;
+        files.push_back(std::make_shared<Fm::FileInfo>(Fm::GFileInfoPtr{gi, false}, Fm::FilePath::fromLocalPath(QFile::encodeName(file).constData())));
+        QMenu parent(w);
+        QMenu* sub = ExplorerContextMenu::buildSendToMenu(&parent, files);
+        if(sub) for(QAction* a : sub->actions()) out << a->text();
+        return out;
+    }
+    static QString upTip(MainWindow* w) {
+        w->chdir(Fm::FilePath::fromUri("computer:///"));
+        QTest::qWait(250);
+        auto* up = w->findChild<QToolButton*>(u"explorerUp"_s);
+        return up ? up->accessibleName() : QString();
+    }
+    static QStringList homeTileNames(MainWindow* w) {
+        QStringList out;
+        auto* page = w->currentPage()->homePage();
+        for(int i = 0; page && i < page->tileCount(); ++i) out << page->tileName(i);
+        return out;
+    }
 
 private Q_SLOTS:
     void initTestCase() {
@@ -1014,6 +1101,327 @@ private Q_SLOTS:
         QTRY_COMPARE_WITH_TIMEOUT(pathOf(w), xdg("fx/Outra"), 4000);
     }
 
+    // ---- the rows of the list: room between the check boxes (geometry and pixels) ----
+    void theCheckBoxesOfTheListDoNotTouch_data() {
+        QTest::addColumn<double>("scale");
+        QTest::addColumn<bool>("dark");
+        QTest::newRow("100-light") << 1.0 << false;
+        QTest::newRow("100-dark") << 1.0 << true;
+        QTest::newRow("150-light") << 1.5 << false;
+    }
+    void theCheckBoxesOfTheListDoNotTouch() {
+        QFETCH(double, scale);
+        QFETCH(bool, dark);
+        const QPalette original = QApplication::palette();
+        const QFont font = QApplication::font();
+        const auto restore = qScopeGuard([&] { QApplication::setPalette(original); QApplication::setFont(font); });
+        if(dark) {
+            QPalette p = original;
+            for(const auto role : {QPalette::Window, QPalette::Base, QPalette::Button, QPalette::AlternateBase}) p.setColor(role, QColor(0x20, 0x20, 0x20));
+            for(const auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText}) p.setColor(role, QColor(0xf5, 0xf5, 0xf5));
+            QApplication::setPalette(p);
+        }
+        QFont bigger = font;
+        bigger.setPointSizeF(font.pointSizeF() * scale);
+        QApplication::setFont(bigger);
+        openPrefs();
+        toggle("music");   // one empty box among the full ones
+        list()->setCurrentItem(nullptr);
+        list()->clearSelection();
+        QTest::qWait(80);
+        const QImage image = list()->viewport()->grab().toImage();
+        QCOMPARE(image.devicePixelRatio(), 1.0);
+        // the lines of `area` that have ink (pixels away from the background of the row, sampled at the right end)
+        const auto inkRows = [&](const QRect& area, const QRect& row) {
+            int top = -1, bottom = -1;
+            for(int y = row.top(); y <= row.bottom(); ++y) {
+                const int bg = qGray(image.pixel(image.width() - 2, y));
+                for(int x = area.left(); x <= area.right(); ++x)
+                    if(qAbs(qGray(image.pixel(x, y)) - bg) > 24) { if(top < 0) top = y; bottom = y; break; }
+            }
+            return std::pair<int, int>(top, bottom);
+        };
+        const int textHeight = list()->fontMetrics().height();
+        int lastBottom = -1;
+        QStringList problems;
+        for(int r = 0; r < list()->topLevelItemCount(); ++r) {
+            QTreeWidgetItem* it = list()->topLevelItem(r);
+            const QByteArray key = it->data(0, Qt::UserRole).toString().toLatin1();
+            const QRect row = list()->visualItemRect(it);
+            const QRect box = checkBoxOf(key.constData());
+            const auto ink = inkRows(box, row);
+            QVERIFY2(ink.first >= 0, "no check box drawn");
+            const double middle = (row.top() + row.bottom()) / 2.0;
+            if(row.height() < qMax(30, textHeight + 12)) problems << u"row %1 is %2 px high (text %3 px)"_s.arg(r).arg(row.height()).arg(textHeight);
+            if(row.height() > textHeight * 2 + 16) problems << u"row %1 is %2 px high: too much"_s.arg(r).arg(row.height());
+            if(lastBottom >= 0 && ink.first - lastBottom - 1 < 8) problems << u"only %1 px between the boxes of rows %2 and %3"_s.arg(ink.first - lastBottom - 1).arg(r - 1).arg(r);
+            if(qAbs((ink.first + ink.second) / 2.0 - middle) > 1.5) problems << u"box of row %1 is off centre by %2"_s.arg(r).arg((ink.first + ink.second) / 2.0 - middle);
+            const QRect icon(box.right() + 4, row.top(), list()->iconSize().width() + 4, row.height());
+            const auto picture = inkRows(icon, row);
+            if(qAbs((picture.first + picture.second) / 2.0 - middle) > 2) problems << u"icon of row %1 is off centre by %2"_s.arg(r).arg((picture.first + picture.second) / 2.0 - middle);
+            const auto words = inkRows(QRect(icon.right() + 4, row.top(), 40, row.height()), row);
+            if(qAbs((words.first + words.second) / 2.0 - middle) > 3.5) problems << u"text of row %1 is off centre by %2"_s.arg(r).arg((words.first + words.second) / 2.0 - middle);
+            lastBottom = ink.second;
+        }
+        shot(dialog_, u"rows-%1-%2"_s.arg(int(scale * 100)).arg(dark ? u"dark"_s : u"light"_s));
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join(u"; "_s)));
+        // six rows, no scroll bar
+        QVERIFY(list()->visualItemRect(list()->topLevelItem(5)).bottom() < list()->viewport()->height());
+        dialog_->close();
+    }
+
+    // ---- a name of the user's own for a library (what is shown; the folder on disk keeps its name) ----
+    void aNewNameCountsOnlyAfterApplyAndShowsOnEverySurface() {
+        put(xdg("Documents/carta.txt"), "x");
+        auto* w = openWindow(xdg("fx"));
+        auto* other = openWindow(xdg("fx"));
+        QVERIFY(w && other);
+        openPrefs();
+        typeName("documents", u"Trabalho"_s);
+        QCOMPARE(item("documents")->text(0), u"Trabalho"_s);
+        QTest::qWait(100);
+        QCOMPARE(libraryRows(w), kDefaultRows);   // not yet
+        press(QDialogButtonBox::Cancel);
+        QCOMPARE(libraryRows(w), kDefaultRows);
+        QVERIFY(!QFile::exists(jsonPath()));
+        go(other, xdg("Documents"));   // a tab already in the folder follows
+        openPrefs();
+        typeName("documents", u"Trabalho"_s);
+        press(QDialogButtonBox::Apply);
+        dialog_->close();
+        QCOMPARE(storedNames(), QStringList{u"documents=Trabalho"_s});
+        const QStringList rows{u"Downloads"_s, u"Trabalho"_s, u"Imagens"_s, u"Vídeos"_s, u"Área de Trabalho"_s};
+        QTRY_COMPARE(libraryRows(w), rows);
+        QTRY_COMPARE(libraryRows(other), rows);
+        QTRY_COMPARE(tabText(other), u"Trabalho"_s);
+        QTRY_COMPARE(other->windowTitle(), u"Trabalho"_s);
+        QCOMPARE(tabBar(other)->tabText(tabBar(other)->currentIndex()), u"Trabalho"_s);
+        QTRY_VERIFY2(searchHint(other).contains(u"Trabalho"_s), qPrintable(searchHint(other)));
+        auto* later = openWindow(xdg("fx"));
+        QCOMPARE(libraryRows(later), rows);
+        clickNav(w, u"Trabalho"_s);
+        QTRY_COMPARE(pathOf(w), xdg("Documents"));   // the same folder, which keeps its name on disk
+        QTRY_COMPARE(tabText(w), u"Trabalho"_s);
+        QTRY_COMPARE(nav(w)->currentIndex().data().toString(), u"Trabalho"_s);
+        QVERIFY(QDir(xdg("Documents")).exists() && !QDir(xdg("Trabalho")).exists());
+        // the properties of the folder
+        {
+            auto info = w->currentPage()->folder()->info();
+            QVERIFY(info);
+            QPointer<QDialog> properties = showExplorerProperties(info, w);
+            QTRY_VERIFY2(properties->windowTitle().contains(u"Trabalho"_s), qPrintable(properties->windowTitle()));
+            delete properties.data();
+        }
+        // the places list of the address bar and "Send to"
+        const QStringList places = placesList(w);
+        QVERIFY2(places.contains(u"Trabalho"_s) && !places.contains(u"Documentos"_s), qPrintable(places.join(u'|')));
+        const QStringList send = sendToRows(w, xdg("Documents/carta.txt"));
+        QVERIFY2(send.contains(u"Trabalho"_s) && !send.contains(u"Documentos"_s), qPrintable(send.join(u'|')));
+        // Home: the tile of the library, and the listing of the personal folder shows the folder by its real name
+        w->chdir(Fm::FilePath::fromUri("home:///"));
+        QTRY_VERIFY(w->currentPage()->isHomePage());
+        QTRY_VERIFY2(homeTileNames(w).contains(u"Trabalho"_s), qPrintable(homeTileNames(w).join(u'|')));
+        QVERIFY(!homeTileNames(w).contains(u"Documentos"_s));
+        go(w, home_);
+        QAbstractItemModel* files = w->currentPage()->folderView()->childView()->model();
+        const auto listed = [&] {
+            QStringList out;
+            for(int r = 0; r < files->rowCount(); ++r) out << files->index(r, 0).data().toString();
+            return out;
+        };
+        QTRY_VERIFY(listed().contains(u"Documents"_s));
+        QVERIFY(!listed().contains(u"Trabalho"_s));
+    }
+
+    void aNewNameReachesTheAddressAndTheSaveDialog() {
+        rename("documents", u"Trabalho"_s);
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        // typing the name in the address bar goes to the folder of the library: the new one and the usual one
+        for(const QString& typed : {u"Trabalho"_s, u"trabalho"_s, u"Documentos"_s}) {
+            go(w, xdg("fx"));
+            QTest::keyClick(w, Qt::Key_L, Qt::ControlModifier);
+            QTest::qWait(200);
+            auto* edit = qobject_cast<QLineEdit*>(QApplication::focusWidget());
+            QVERIFY2(edit, "no address editor");
+            edit->selectAll();
+            QTest::keyClicks(edit, typed);
+            QTest::keyClick(edit, Qt::Key_Return);
+            QTRY_COMPARE(pathOf(w), xdg("Documents"));
+        }
+        // the dialog of "Open / Save": its pane and "Search in ..."
+        ExplorerFileDialog d(nullptr, u"Salvar como"_s, xdg("Documents"));
+        d.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&d));
+        QTest::qWait(300);
+        const auto dialogTexts = [&] {
+            QStringList out;
+            auto* tree = d.findChild<QTreeView*>(u"explorerNavTree"_s);
+            for(int r = 0; tree && r < tree->model()->rowCount(); ++r) out << tree->model()->index(r, 0).data().toString();
+            for(QLineEdit* e : d.findChildren<QLineEdit*>()) if(!e->placeholderText().isEmpty()) out << e->placeholderText();
+            return out.join(u'|');
+        };
+        QVERIFY2(dialogTexts().contains(u"|Trabalho|"_s) && dialogTexts().contains(u"Pesquisar em Trabalho"_s), qPrintable(dialogTexts()));
+        // renamed while the dialog is open
+        ExplorerLibraries::State next = ExplorerLibraries::instance()->state();
+        rename("documents", u"Obras"_s);
+        QTRY_VERIFY2(dialogTexts().contains(u"|Obras|"_s) && dialogTexts().contains(u"Pesquisar em Obras"_s), qPrintable(dialogTexts()));
+    }
+
+    void theDesktopNameShowsInUpMenuAndPlaces() {
+        put(xdg("Desktop/nota.txt"), "x");
+        auto* w = openWindow(xdg("Desktop"));
+        QVERIFY(w);
+        rename("desktop", u"Mesa & Cia"_s);
+        QTRY_COMPARE(tabText(w), u"Mesa & Cia"_s);
+        QCOMPARE(tabBar(w)->tabText(tabBar(w)->currentIndex()), u"Mesa && Cia"_s);
+        const QString tip = upTip(w);
+        QVERIFY2(tip.contains(u"\"Mesa & Cia\""_s), qPrintable(tip));
+        auto* desktop = w->findChild<QAction*>(u"actionDesktop"_s);
+        QVERIFY(desktop);
+        QCOMPARE(desktop->text(), u"Mesa && Cia"_s);
+        const QStringList send = sendToRows(w, xdg("Desktop/nota.txt"));
+        QVERIFY2(send.filter(u"Mesa && Cia ("_s).size() == 1, qPrintable(send.join(u'|')));
+        QVERIFY(placesList(w).contains(u"Mesa & Cia"_s));
+        // back to the usual name, live
+        rename("desktop", QString());
+        QCOMPARE(desktop->text(), u"&Desktop"_s);
+        QVERIFY2(upTip(w).contains(u"\"Desktop\""_s), qPrintable(upTip(w)));
+    }
+
+    void emptyUsualAndRefusedNames() {
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        rename("documents", u"Trabalho"_s);
+        // emptied: the usual name, and nothing about names in the file
+        rename("documents", QString());
+        QTRY_COMPARE(libraryRows(w), kDefaultRows);
+        QCOMPARE(storedNames(), QStringList());
+        // typing the usual name stores nothing: it keeps following the language
+        rename("documents", u"  Documentos "_s);
+        QCOMPARE(storedNames(), QStringList());
+        QVERIFY(!QFile::exists(jsonPath()));
+        // refused, with a warning: a slash, a line break, the name of another library (also in other letters' case)
+        openPrefs();
+        typeName("documents", u"Meus/Docs"_s);
+        QVERIFY2(nameWarning().contains(u"/"_s), "no warning for a name with a slash");
+        QCOMPARE(item("documents")->text(0), u"Documentos"_s);
+        press(QDialogButtonBox::Ok);
+        QVERIFY2(dialog_ && dialog_->isVisible(), "OK closed the window over a refused name");
+        QCOMPARE(libraryRows(w), kDefaultRows);
+        for(const QString& bad : {u"Downloads"_s, u"downloads"_s, u"imagens"_s}) {
+            typeName("documents", bad);
+            QVERIFY2(!nameWarning().isEmpty(), qPrintable(bad));
+            QCOMPARE(item("documents")->text(0), u"Documentos"_s);
+        }
+        press(QDialogButtonBox::Apply);
+        QCOMPARE(storedNames(), QStringList());
+        typeName("documents", u"Um"_s);
+        QCOMPARE(nameWarning(), QString());
+        QApplication::clipboard()->setText(u"Duas\nLinhas"_s);
+        nameField()->selectAll();
+        nameField()->paste();
+        if(nameField()->text().contains(u'\n')) QVERIFY2(!nameWarning().isEmpty(), "a line break was taken into a name");
+        nameField()->selectAll();
+        nameField()->insert(u"A"_s + QChar(0x2028) + u"B"_s);
+        QVERIFY2(!nameWarning().isEmpty(), "a line separator was taken into a name");
+        // a name that another one has because it was just renamed: also refused; the freed usual name is free
+        typeName("documents", u"Trabalho"_s);
+        typeName("music", u"Trabalho"_s);
+        QVERIFY(!nameWarning().isEmpty());
+        typeName("music", u"Documentos"_s);
+        QCOMPARE(nameWarning(), QString());
+        // ... and then "restore this library" must not make two of them
+        select("documents");
+        click("libraryRestoreItem");
+        QVERIFY2(!nameWarning().isEmpty(), "two libraries called Documentos");
+        QCOMPARE(item("documents")->text(0), u"Trabalho"_s);
+        dialog_->close();
+    }
+
+    void f2RenamesAndEnterAndEscStayInTheWindow() {
+        openPrefs();
+        select("pictures");
+        QTest::keyClick(list(), Qt::Key_F2);
+        QVERIFY2(nameField() && nameField()->hasFocus() && nameField()->selectedText() == u"Imagens"_s, "F2 on the list does not start renaming");
+        QTest::keyClicks(nameField(), u"Fotos"_s);
+        QTest::keyClick(nameField(), Qt::Key_Return);
+        QVERIFY2(dialog_ && dialog_->isVisible(), "Enter in the name closed Preferences");
+        QVERIFY(list()->hasFocus());
+        QCOMPARE(item("pictures")->text(0), u"Fotos"_s);
+        QTest::keyClick(list(), Qt::Key_F2);
+        QTest::keyClicks(nameField(), u"Outra coisa"_s);
+        QTest::keyClick(nameField(), Qt::Key_Escape);
+        QVERIFY2(dialog_ && dialog_->isVisible(), "Esc in the name closed Preferences");
+        QCOMPARE(item("pictures")->text(0), u"Fotos"_s);
+        QCOMPARE(nameField()->text(), u"Fotos"_s);
+        press(QDialogButtonBox::Ok);
+        QCOMPARE(storedNames(), QStringList{u"pictures=Fotos"_s});
+    }
+
+    void restoreBringsTheUsualNamesBack() {
+        auto* w = openWindow(xdg("fx"));
+        rename("documents", u"Trabalho"_s);
+        rename("pictures", u"Fotos"_s);
+        openPrefs();
+        select("documents");
+        click("libraryRestoreItem");
+        QCOMPARE(item("documents")->text(0), u"Documentos"_s);
+        QCOMPARE(item("pictures")->text(0), u"Fotos"_s);
+        press(QDialogButtonBox::Apply);
+        QCOMPARE(storedNames(), QStringList{u"pictures=Fotos"_s});
+        click("libraryRestoreAll");
+        QTest::qWait(150);
+        QCOMPARE(boxes().size(), 1);
+        QVERIFY2(boxes().first()->spec().text.contains(u"nome"_s), qPrintable(boxes().first()->spec().text));
+        answer(u"Restaurar"_s);
+        QCOMPARE(item("pictures")->text(0), u"Imagens"_s);
+        press(QDialogButtonBox::Ok);
+        QTRY_COMPARE(libraryRows(w), kDefaultRows);
+        QVERIFY(!QFile::exists(jsonPath()));
+    }
+
+    void aNameStaysAndTheUsualOnesFollowTheLanguage() {
+        rename("documents", u"Trabalho"_s);
+        QTranslator english;
+        QVERIFY(english.load(u"pcmanfm-qt_en"_s, QStringLiteral(APP_QM_DIR)));
+        QCoreApplication::installTranslator(&english);
+        const auto remove = qScopeGuard([&] { QCoreApplication::removeTranslator(&english); });
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(navRow(w, u"Trabalho"_s).isValid());
+        QVERIFY(navRow(w, u"Pictures"_s).isValid());
+    }
+
+    void theNameIsReadBackAndABadOneInTheFileIsDropped() {
+        const QString dir = xdg("fx/names-profile");
+        QDir(dir).removeRecursively();
+        const auto restore = qScopeGuard([&] { ExplorerLibraries::setDirectoryForTests(QString()); });
+        put(dir + u"/libraries.json"_s, "{\"version\":1,\"libraries\":{\"documents\":{\"name\":\"Trabalho\"},\"music\":{\"name\":\"a/b\"},"
+                                        "\"videos\":{\"name\":\"x\\ny\"},\"pictures\":{\"name\":\"   \"},\"downloads\":{\"name\":7}}}");
+        ExplorerLibraries::setDirectoryForTests(dir);
+        QCOMPARE(ExplorerLibraries::name(ExplorerLibraries::Documents), u"Trabalho"_s);
+        QCOMPARE(ExplorerLibraries::name(ExplorerLibraries::Music), u"Músicas"_s);
+        QCOMPARE(ExplorerLibraries::name(ExplorerLibraries::Videos), u"Vídeos"_s);
+        QCOMPARE(ExplorerLibraries::name(ExplorerLibraries::Pictures), u"Imagens"_s);
+        QCOMPARE(ExplorerLibraries::name(ExplorerLibraries::Downloads), u"Downloads"_s);
+    }
+
+    // a second program of the same profile renames: the windows of this one follow by themselves
+    void anotherProcessOfTheProfileIsFollowed() {
+        rename("pictures", u"Fotos"_s);   // the folder of the profile exists and is watched from here on
+        auto* w = openWindow(xdg("fx"));
+        QVERIFY(w);
+        go(w, xdg("Documents"));
+        QProcess other;
+        other.setProcessChannelMode(QProcess::ForwardedChannels);
+        other.start(QCoreApplication::applicationFilePath(), {u"--rename-as-another-program"_s, u"documents"_s, u"De Fora"_s});
+        QVERIFY(other.waitForFinished(30000));
+        QCOMPARE(other.exitCode(), 0);
+        QTRY_VERIFY_WITH_TIMEOUT(navRow(w, u"De Fora"_s).isValid(), 8000);
+        QTRY_COMPARE(tabText(w), u"De Fora"_s);
+        QCOMPARE(ExplorerLibraries::name(ExplorerLibraries::Pictures), u"Fotos"_s);
+    }
+
     void capturesAndTextFit() {
         put(xdg("fx/red.svg"), svgOf("#c62828"));
         openPrefs();
@@ -1066,6 +1474,18 @@ private Q_SLOTS:
 };
 
 int main(int argc, char** argv) {
+    // the second program of anotherProcessOfTheProfileIsFollowed(): the parent's private HOME, a new name, gone
+    if(argc == 4 && QByteArray(argv[1]) == "--rename-as-another-program") {
+        const QString key = QString::fromLocal8Bit(argv[2]), name = QString::fromLocal8Bit(argv[3]);
+        int one = 1;
+        PCManFM::Application app(one, argv);
+        app.settings().load(QStringLiteral("libraries-test"));
+        auto state = ExplorerLibraries::instance()->state();
+        state.libraries[ExplorerLibraries::idOfKey(key)].name = name;
+        ExplorerLibraries::instance()->apply(state);
+        ExplorerAsyncSave::waitIdle();
+        return 0;
+    }
     QTemporaryDir home{QDir::tempPath() + u"/lib-XXXXXX"_s};
     if(!home.isValid()) return 2;
     qputenv("HOME", home.path().toUtf8());

@@ -13,6 +13,7 @@
 #include "explorerfdthumbs.h"
 #include "explorerfolderviews.h"
 #include "explorerhoverselect.h"
+#include "explorerlibraries.h"
 #include "explorerfileprompts.h"
 #include "explorericons.h"
 #include "explorericontheme.h"
@@ -107,6 +108,7 @@ bool isRemote(const QString& path) {
 }
 
 QString folderLabel(const QString& path) {
+    if(const QString library = PCManFM::ExplorerLibraries::titleForFolder(path); !library.isEmpty()) return library;
     const QString name = QFileInfo(path).fileName();
     return name.isEmpty() ? path : name;
 }
@@ -786,6 +788,7 @@ public:
     bool navigate(const QString& raw, bool record);
     void leaveFolder();
     void syncChrome();
+    void syncNames();
     void updateEmpty();
     QLabel* ensureEmptyLabel();
     void applyTabOrder();
@@ -1303,6 +1306,7 @@ ExplorerFdParts::ExplorerFdParts(QWidget* parent): QWidget(parent), d(new Privat
     d->buildAddressRow();
     d->buildCommandBar();
     d->buildNavPane();
+    connect(PCManFM::ExplorerLibraries::instance(), &PCManFM::ExplorerLibraries::changed, this, [this] { d->syncNames(); });
     d->grip = new NavGrip(this, [this] { return d->nav->width(); }, [this](int w) { d->setUserNav(w); }, [this](int w) { Q_EMIT navWidthDragged(w); });
 
     d->relayout = [this] {
@@ -1543,10 +1547,15 @@ void ExplorerFdParts::Private::syncChrome() {
     syncFilterCrumb();   // another folder has no filter
     applyTabOrder();   // the crumbs were just rebuilt: they are new widgets at the end of the focus chain
     side->setCurrentPath(fp);
-    search->setPlaceholderText(QCoreApplication::translate("ExplorerFileDialog", "Pesquisar em %1").arg(safe(folderLabel(current))));
     back->setEnabled(!backList.isEmpty());
     forward->setEnabled(!forwardList.isEmpty());
     up->setEnabled(q->canGoUp());
+    syncNames();
+}
+
+// The texts that call a folder by its name (a library can be renamed while the dialog is open).
+void ExplorerFdParts::Private::syncNames() {
+    search->setPlaceholderText(QCoreApplication::translate("ExplorerFileDialog", "Pesquisar em %1").arg(safe(folderLabel(current))));
     back->setToolTip(backList.isEmpty() ? QCoreApplication::translate("ExplorerFileDialog", "Voltar (Alt + Seta para a Esquerda)")
                                         : QCoreApplication::translate("ExplorerFileDialog", "Voltar para %1 (Alt + Seta para a Esquerda)").arg(safe(folderLabel(backList.last()))));
     const int slash = current.lastIndexOf(QLatin1Char('/'));

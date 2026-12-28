@@ -18,15 +18,18 @@
 #include <QDropEvent>
 #include <QFile>
 #include <QFileInfo>
+#include <QFontMetrics>
 #include <QGridLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QHeaderView>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMimeData>
 #include <QPushButton>
 #include <QStyle>
+#include <QStyledItemDelegate>
 #include <QStyleOptionFrame>
 #include <QTextDocument>
 #include <QTreeWidget>
@@ -44,11 +47,29 @@ namespace {
 // its own format, so nothing dragged from elsewhere moves a row.
 constexpr auto kRowMime = "application/x-explorerqt-library-row";
 
+// Rows with room between the check boxes: about twice the text high and never less than the box plus 12 px.
+class RoomyRows final : public QStyledItemDelegate {
+public:
+    using QStyledItemDelegate::QStyledItemDelegate;
+    QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex& index) const override {
+        QSize size = QStyledItemDelegate::sizeHint(option, index);
+        const QStyle* style = option.widget ? option.widget->style() : nullptr;
+        const int box = style ? style->pixelMetric(QStyle::PM_IndicatorHeight, &option, option.widget) : 16;
+        size.setHeight(qMax(size.height(), qMax(QFontMetrics(option.font).height() + 14, box + 12)));
+        return size;
+    }
+};
+
 class ReorderList final : public QTreeWidget {
 public:
     using QTreeWidget::QTreeWidget;
     std::function<void()> moved;
+    std::function<void()> rename;
 protected:
+    void keyPressEvent(QKeyEvent* event) override {
+        if(event->key() == Qt::Key_F2 && event->modifiers() == Qt::NoModifier && currentItem() && rename) { rename(); return; }
+        QTreeWidget::keyPressEvent(event);
+    }
     void startDrag(Qt::DropActions) override {
         QTreeWidgetItem* item = currentItem();
         QMimeData* data = item ? model()->mimeData(selectedIndexes()) : nullptr;
@@ -132,6 +153,9 @@ ExplorerLibrariesPage::ExplorerLibrariesPage(QWidget* parent) : QWidget(parent) 
     auto* list = new ReorderList(this);
     list_ = list;
     list->moved = [this] { onDragged(); };
+    list->rename = [this] { startRenaming(); };
+    list_->setItemDelegate(new RoomyRows(list_));
+    list_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     list_->setObjectName(QStringLiteral("librariesList"));
     list_->setAccessibleName(tr("Bibliotecas"));
     list_->setColumnCount(2);
@@ -160,6 +184,20 @@ ExplorerLibrariesPage::ExplorerLibrariesPage(QWidget* parent) : QWidget(parent) 
 
     auto* group = new QGroupBox(tr("Biblioteca selecionada"), this);
     auto* grid = new QGridLayout(group);
+    auto* nameLabel = new QLabel(tr("Nome:"), group);
+    name_ = new QLineEdit(group);
+    name_->setObjectName(QStringLiteral("libraryName"));
+    name_->setMaxLength(ExplorerLibraries::kMaxNameLength);
+    name_->installEventFilter(this);
+    nameLabel->setBuddy(name_);
+    nameWarning_ = new QLabel(group);
+    nameWarning_->setObjectName(QStringLiteral("libraryNameWarning"));
+    nameWarning_->setTextFormat(Qt::PlainText);
+    nameWarning_->setWordWrap(true);
+    nameWarning_->hide();
+    grid->addWidget(nameLabel, 0, 0);
+    grid->addWidget(name_, 0, 1);
+    grid->addWidget(nameWarning_, 1, 1, 1, 3);
     auto* pathLabel = new QLabel(tr("Local:"), group);
     path_ = new PathField(group);
     path_->setObjectName(QStringLiteral("libraryPath"));
@@ -167,9 +205,9 @@ ExplorerLibrariesPage::ExplorerLibrariesPage(QWidget* parent) : QWidget(parent) 
     pathLabel->setBuddy(path_);
     auto* browse = new QPushButton(tr("&Local..."), group);
     browse->setObjectName(QStringLiteral("libraryBrowse"));
-    grid->addWidget(pathLabel, 0, 0);
-    grid->addWidget(path_, 0, 1);
-    grid->addWidget(browse, 0, 2, 1, 2);
+    grid->addWidget(pathLabel, 2, 0);
+    grid->addWidget(path_, 2, 1);
+    grid->addWidget(browse, 2, 2, 1, 2);
     auto* iconLabel = new QLabel(tr("Ícone:"), group);
     preview_ = new QLabel(group);
     preview_->setObjectName(QStringLiteral("libraryIconPreview"));
@@ -178,13 +216,13 @@ ExplorerLibrariesPage::ExplorerLibrariesPage(QWidget* parent) : QWidget(parent) 
     pick->setObjectName(QStringLiteral("libraryIcon"));
     iconDefault_ = new QPushButton(tr("Ícone &padrão"), group);
     iconDefault_->setObjectName(QStringLiteral("libraryIconDefault"));
-    grid->addWidget(iconLabel, 1, 0);
-    grid->addWidget(preview_, 1, 1);
-    grid->addWidget(pick, 1, 2);
-    grid->addWidget(iconDefault_, 1, 3);
+    grid->addWidget(iconLabel, 3, 0);
+    grid->addWidget(preview_, 3, 1);
+    grid->addWidget(pick, 3, 2);
+    grid->addWidget(iconDefault_, 3, 3);
     restoreItem_ = new QPushButton(tr("Restaurar es&ta biblioteca"), group);
     restoreItem_->setObjectName(QStringLiteral("libraryRestoreItem"));
-    grid->addWidget(restoreItem_, 2, 1, Qt::AlignLeft);
+    grid->addWidget(restoreItem_, 4, 1, Qt::AlignLeft);
     grid->setColumnStretch(1, 1);
     layout->addWidget(group);
 
@@ -198,6 +236,9 @@ ExplorerLibrariesPage::ExplorerLibrariesPage(QWidget* parent) : QWidget(parent) 
     for(QPushButton* b : findChildren<QPushButton*>()) b->setAutoDefault(false);   // Enter in the window stays with OK
 
     connect(list_, &QTreeWidget::currentItemChanged, this, [this] { if(!filling_) syncDetails(); });
+    connect(name_, &QLineEdit::textEdited, this, &ExplorerLibrariesPage::onNameEdited);
+    // an emptied field shows the usual name again once it is left; a refused name stays, with its warning
+    connect(name_, &QLineEdit::editingFinished, this, &ExplorerLibrariesPage::commitName);
     connect(list_, &QTreeWidget::itemChanged, this, &ExplorerLibrariesPage::onItemChanged);
     connect(up_, &QPushButton::clicked, this, [this] { move(-1); });
     connect(down_, &QPushButton::clicked, this, [this] { move(1); });
@@ -215,8 +256,87 @@ ExplorerLibrariesPage::ExplorerLibrariesPage(QWidget* parent) : QWidget(parent) 
     connect(ExplorerQuickAccess::instance(), &ExplorerQuickAccess::hiddenChanged, this, &ExplorerLibrariesPage::rebuild);
 
     rebuild();
-    // six rows and the header, without a scroll bar
+    fitList();
+}
+
+// six rows and the header, without a scroll bar
+void ExplorerLibrariesPage::fitList() {
     list_->setMinimumHeight(list_->header()->sizeHint().height() + ExplorerLibraries::kCount * qMax(list_->sizeHintForRow(0), 20) + 2 * list_->frameWidth() + 2);
+}
+
+QString ExplorerLibrariesPage::nameIn(const State& state, Id id) const {
+    const QString own = state.libraries[id].name;
+    return own.isEmpty() ? ExplorerLibraries::usualName(id) : own;
+}
+
+// Two libraries with one name could not be told apart, so a name another one has (in any letter case) is refused.
+QString ExplorerLibrariesPage::nameProblem(Id id, const QString& text) const {
+    const QString wanted = text.trimmed().isEmpty() ? ExplorerLibraries::usualName(id) : text.trimmed();
+    if(wanted.contains(u'/')) return tr("O nome não pode ter \"/\".");
+    if(!ExplorerLibraries::isValidName(wanted)) return tr("O nome não pode ter quebra de linha nem caractere de controle.");
+    for(int i = 0; i < ExplorerLibraries::kCount; ++i)
+        if(i != id && wanted.compare(nameIn(pending_, Id(i)), Qt::CaseInsensitive) == 0) return tr("Outra biblioteca já se chama \"%1\".").arg(nameIn(pending_, Id(i)));
+    return {};
+}
+
+void ExplorerLibrariesPage::showNameProblem(const QString& problem) {
+    nameWarning_->setText(problem);
+    nameWarning_->setVisible(!problem.isEmpty());
+    name_->setAccessibleDescription(problem);
+}
+
+void ExplorerLibrariesPage::onNameEdited(const QString& text) {
+    QTreeWidgetItem* item = list_->currentItem();
+    if(!item) return;
+    const Id id = currentId();
+    const QString problem = nameProblem(id, text);
+    const QString typed = text.trimmed();
+    // the usual name is not stored: it goes on following the language; a refused one leaves the name as it was
+    pending_.libraries[id].name = !problem.isEmpty() ? nameBefore_ : typed == ExplorerLibraries::usualName(id) ? QString() : typed;
+    showNameProblem(problem);
+    filling_ = true;
+    item->setText(0, nameIn(pending_, id));
+    filling_ = false;
+    restoreItem_->setEnabled(pending_.libraries[id] != ExplorerLibraries::Library() || !shownIn(pending_, id));
+}
+
+// The renaming is over: what was typed is the name Esc now returns to.
+void ExplorerLibrariesPage::commitName() {
+    if(!nameWarning_->isHidden()) return;
+    nameBefore_ = pending_.libraries[currentId()].name;
+    name_->setText(nameIn(pending_, currentId()));
+}
+
+void ExplorerLibrariesPage::startRenaming() {
+    name_->setFocus(Qt::ShortcutFocusReason);
+    name_->selectAll();
+}
+
+bool ExplorerLibrariesPage::namesAccepted() {
+    if(nameWarning_->isHidden()) return true;
+    startRenaming();
+    return false;
+}
+
+// Enter and Esc in the name end the renaming and go back to the list; they do not press OK or close the window.
+bool ExplorerLibrariesPage::eventFilter(QObject* watched, QEvent* event) {
+    if(watched == name_ && (event->type() == QEvent::KeyPress || event->type() == QEvent::ShortcutOverride)) {
+        auto* key = static_cast<QKeyEvent*>(event);
+        const bool enter = key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter;
+        const bool escape = key->key() == Qt::Key_Escape && (name_->text() != nameIn(pending_, currentId()) || pending_.libraries[currentId()].name != nameBefore_ || !nameWarning_->isHidden());
+        if(enter || escape) {
+            if(event->type() == QEvent::ShortcutOverride) { event->accept(); return true; }
+            if(escape) {
+                pending_.libraries[currentId()].name = nameBefore_;
+                rebuild();
+            }
+            else if(nameWarning_->isHidden()) commitName();
+            else return true;   // refused: stays here, the warning says why
+            list_->setFocus(Qt::OtherFocusReason);
+            return true;
+        }
+    }
+    return QWidget::eventFilter(watched, event);
 }
 
 QString ExplorerLibrariesPage::pathIn(const State& state, Id id) const {
@@ -247,6 +367,7 @@ ExplorerLibrariesPage::State ExplorerLibrariesPage::merged(const State& base, co
         const auto& was = base.libraries[i];
         const auto& mine = edited.libraries[i];
         if(mine.path != was.path) out.libraries[i].path = mine.path;
+        if(mine.name != was.name) out.libraries[i].name = mine.name;
         if(mine.shown != was.shown) out.libraries[i].shown = mine.shown;
         if(mine.icon != was.icon) { out.libraries[i].icon = mine.icon; out.libraries[i].iconData = mine.iconData; }
     }
@@ -262,7 +383,7 @@ void ExplorerLibrariesPage::rebuild() {
         auto* item = new QTreeWidgetItem(list_);
         item->setData(0, Qt::UserRole, QLatin1String(ExplorerLibraries::key(id)));
         item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable | Qt::ItemIsDragEnabled | Qt::ItemNeverHasChildren);
-        item->setText(0, ExplorerLibraries::name(id));
+        item->setText(0, nameIn(pending_, id));
         const QIcon custom = ExplorerLibraries::iconOf(pending_.libraries[id]);
         item->setIcon(0, custom.isNull() ? ExplorerIcons::icon(QLatin1String(ExplorerLibraries::key(id))) : custom);
         item->setCheckState(0, shownIn(pending_, id) ? Qt::Checked : Qt::Unchecked);
@@ -281,6 +402,10 @@ void ExplorerLibrariesPage::syncDetails() {
     const Id id = currentId();
     const auto& library = pending_.libraries[id];
     const int row = int(pending_.order.indexOf(id));
+    nameBefore_ = library.name;
+    name_->setPlaceholderText(ExplorerLibraries::usualName(id));
+    name_->setText(nameIn(pending_, id));
+    showNameProblem(QString());
     up_->setEnabled(row > 0);
     down_->setEnabled(row >= 0 && row < pending_.order.size() - 1);
     static_cast<PathField*>(path_)->setPath(pathIn(pending_, id));
@@ -332,7 +457,7 @@ void ExplorerLibrariesPage::chooseFolder() {
     QString start = pathIn(pending_, id);
     auto there = std::make_shared<std::atomic<bool>>(false);
     if(!explorerRunBounded([there, start] { there->store(QFileInfo(start).isDir()); }, 250) || !there->load()) start = QDir::homePath();
-    const QString chosen = ExplorerFileDialog::getExistingDirectory(this, tr("Escolher o local de %1").arg(ExplorerLibraries::name(id)), start);
+    const QString chosen = ExplorerFileDialog::getExistingDirectory(this, tr("Escolher o local de %1").arg(nameIn(pending_, id)), start);
     if(chosen.isEmpty() || !QDir::isAbsolutePath(chosen)) return;
     const QString clean = QDir::cleanPath(chosen);
     pending_.libraries[id].path = clean == ExplorerLibraries::defaultPath(id) ? QString() : clean;
@@ -365,10 +490,15 @@ void ExplorerLibrariesPage::defaultIcon() {
 
 void ExplorerLibrariesPage::restoreItem() {
     const Id id = currentId();
+    // another library may have been given this one's usual name: then the name stays, and the warning says why
+    const QString problem = nameProblem(id, QString());
+    const QString kept = problem.isEmpty() ? QString() : pending_.libraries[id].name;
     pending_.libraries[id] = ExplorerLibraries::Library();
+    pending_.libraries[id].name = kept;
     const QString place = ExplorerLibraries::placeOf(ExplorerLibraries::defaultPath(id));
     if(isHiddenPlace(place) && !unhide_.contains(place)) unhide_ << place;
     rebuild();
+    showNameProblem(problem);
 }
 
 void ExplorerLibrariesPage::askRestoreAll() {
@@ -378,7 +508,7 @@ void ExplorerLibrariesPage::askRestoreAll() {
     box->setSeverity(ExplorerMessageBox::Severity::Warning);
     box->setTitle(tr("Restaurar padrão"));
     box->setTextFormat(Qt::PlainText);
-    box->setText(tr("Restaurar o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?"));
+    box->setText(tr("Restaurar o nome, o local, a visibilidade, a ordem e os ícones de todas as bibliotecas?"));
     box->setInformativeText(tr("A mudança vale ao clicar em OK ou Aplicar. Nenhum arquivo é movido ou apagado."));
     const int yes = box->addButton(tr("Restaurar"), ExplorerMessageBox::Role::Accept);
     const int no = box->addButton(tr("Cancelar"), ExplorerMessageBox::Role::Reject);
@@ -406,6 +536,10 @@ void ExplorerLibrariesPage::apply() {
     // a moved library keeps what the list showed, even where the old or the new place had been unpinned on the pane
     for(int i = 0; i < ExplorerLibraries::kCount; ++i) {
         const Id id = Id(i);
+        // another process gave some library the name typed here meanwhile: that name stays as it is in use
+        if(next.libraries[i].name != current.libraries[i].name)
+            for(int other = 0; other < ExplorerLibraries::kCount; ++other)
+                if(other != i && nameIn(next, id).compare(nameIn(next, Id(other)), Qt::CaseInsensitive) == 0) { next.libraries[i].name = current.libraries[i].name; break; }
         if(next.libraries[i].shown || next.libraries[i].path == current.libraries[i].path) continue;
         const QString newPlace = ExplorerLibraries::placeOf(pathIn(next, id));
         const bool wasHidden = isHiddenPlace(ExplorerLibraries::placeOf(pathIn(current, id)));
@@ -420,8 +554,9 @@ void ExplorerLibrariesPage::apply() {
 
 void ExplorerLibrariesPage::changeEvent(QEvent* event) {
     QWidget::changeEvent(event);
-    // the standard icons follow the colour scheme
+    // the standard icons follow the colour scheme, the height of the list the font
     if(list_ && !filling_ && event->type() == QEvent::PaletteChange) syncDetails();
+    if(list_ && (event->type() == QEvent::FontChange || event->type() == QEvent::StyleChange)) fitList();
 }
 
 }  // namespace PCManFM

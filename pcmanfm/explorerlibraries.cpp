@@ -51,6 +51,8 @@ QString sDirectoryOverride;
 // what other threads may read
 QMutex sPathMutex;
 std::array<QString, ExplorerLibraries::kCount> sCustomPaths;
+std::array<QString, ExplorerLibraries::kCount> sNames;
+QList<ExplorerLibraries::Id> sOrder;
 std::atomic<bool> sLoaded{false};
 std::atomic<bool> sHasIcons{false};
 // GUI thread
@@ -277,6 +279,7 @@ QByteArray toJson(const ExplorerLibraries::State& state) {
         if(!library.path.isEmpty()) o.insert(QStringLiteral("path"), library.path);
         if(library.shown) o.insert(QStringLiteral("visible"), *library.shown);
         if(!library.icon.isEmpty()) o.insert(QStringLiteral("icon"), library.icon);
+        if(!library.name.isEmpty()) o.insert(QStringLiteral("name"), library.name);
         if(!o.isEmpty()) libraries.insert(QLatin1String(ExplorerLibraries::key(ExplorerLibraries::Id(i))), o);
     }
     QJsonObject root;
@@ -319,11 +322,60 @@ int ExplorerLibraries::idOfKey(const QString& text) {
 }
 
 QString ExplorerLibraries::name(Id id) {
+    const QString own = customName(id);
+    return own.isEmpty() ? usualName(id) : own;
+}
+
+QString ExplorerLibraries::usualName(Id id) {
     static const char* const names[kCount] = {
         QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Área de Trabalho"), QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Downloads"),
         QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Documentos"), QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Imagens"),
         QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Músicas"), QT_TRANSLATE_NOOP("PCManFM::ExplorerNav", "Vídeos")};
     return QCoreApplication::translate("PCManFM::ExplorerNav", names[id]);
+}
+
+QString ExplorerLibraries::customName(Id id) {
+    if(!sLoaded.load() && QCoreApplication::instance() && QThread::currentThread() == QCoreApplication::instance()->thread()) instance();
+    QMutexLocker lock(&sPathMutex);
+    return sNames[id];
+}
+
+bool ExplorerLibraries::isValidName(const QString& name) {
+    if(name.size() > kMaxNameLength) return false;
+    for(const QChar c : name)
+        if(c == u'/' || c.category() == QChar::Other_Control || c.category() == QChar::Separator_Line || c.category() == QChar::Separator_Paragraph) return false;
+    return true;
+}
+
+QString ExplorerLibraries::titleForFolder(const QString& dir) {
+    if(dir.isEmpty()) return {};
+    const QString clean = QDir::cleanPath(dir);
+    QList<Id> order;
+    {
+        if(!sLoaded.load() && QCoreApplication::instance() && QThread::currentThread() == QCoreApplication::instance()->thread()) instance();
+        QMutexLocker lock(&sPathMutex);
+        order = sOrder;
+    }
+    QString moved;
+    for(const Id id : std::as_const(order)) {
+        const bool chosen = isCustomPath(id);
+        const QString own = customName(id);
+        if((own.isEmpty() && !chosen) || path(id) != clean) continue;
+        // an XDG folder that is the personal folder itself (the system has none of that kind) is not that library
+        if(!chosen && clean == QDir::cleanPath(QDir::homePath())) continue;
+        if(!own.isEmpty()) return own;
+        if(moved.isEmpty()) moved = usualName(id);
+    }
+    return moved;
+}
+
+QString ExplorerLibraries::folderForTypedName(const QString& typed) {
+    const QString text = typed.trimmed();
+    if(text.isEmpty()) return {};
+    for(const bool own : {true, false})
+        for(int i = 0; i < kCount; ++i)
+            if(text.compare(own ? customName(Id(i)) : usualName(Id(i)), Qt::CaseInsensitive) == 0) return path(Id(i));
+    return {};
 }
 
 QList<ExplorerLibraries::Id> ExplorerLibraries::defaultOrder() { return {Downloads, Documents, Pictures, Music, Videos, Desktop}; }
@@ -465,6 +517,8 @@ ExplorerLibraries::State ExplorerLibraries::normalized(State state) {
             if(library.path == defaultPath(Id(i))) library.path.clear();
         }
         if(library.icon.isEmpty()) library.iconData.clear();
+        library.name = library.name.trimmed();
+        if(!isValidName(library.name)) library.name.clear();
     }
     QList<Id> order;
     for(const Id id : std::as_const(state.order)) if(int(id) >= 0 && int(id) < kCount && !order.contains(id)) order << id;
@@ -517,6 +571,7 @@ ExplorerLibraries::State ExplorerLibraries::stored(const QString& folder) {
         if(o.value(QStringLiteral("visible")).isBool()) library.shown = o.value(QStringLiteral("visible")).toBool();
         const QString icon = o.value(QStringLiteral("icon")).toString();
         if(safeIconName(icon)) library.icon = icon;
+        library.name = o.value(QStringLiteral("name")).toString();
     }
     return normalized(state);
 }
@@ -529,6 +584,7 @@ ExplorerLibraries::State ExplorerLibraries::merged(State disk, const State& befo
         if(is.path != was.path) disk.libraries[i].path = is.path;
         if(is.shown != was.shown) disk.libraries[i].shown = is.shown;
         if(is.icon != was.icon) disk.libraries[i].icon = is.icon;
+        if(is.name != was.name) disk.libraries[i].name = is.name;
     }
     if(after.order != before.order) disk.order = after.order;
     return disk;
@@ -538,7 +594,11 @@ ExplorerLibraries::State ExplorerLibraries::merged(State disk, const State& befo
 void ExplorerLibraries::publish() {
     {
         QMutexLocker lock(&sPathMutex);
-        for(int i = 0; i < kCount; ++i) sCustomPaths[i] = state_.libraries[i].path;
+        for(int i = 0; i < kCount; ++i) {
+            sCustomPaths[i] = state_.libraries[i].path;
+            sNames[i] = state_.libraries[i].name;
+        }
+        sOrder = state_.order;
     }
     bool any = false;
     for(int i = 0; i < kCount; ++i) {

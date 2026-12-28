@@ -1813,7 +1813,9 @@ void BreadcrumbBehavior::lateArrived(const QByteArray& dir, bool probeOnly, cons
 QList<QPair<QString, QByteArray>> BreadcrumbBehavior::leadPlaces() {
     QList<QPair<QString, QByteArray>> out;
     out.append({tr("Início"), QByteArray("home:///")});
-    const auto folder = [&out](const QString& name, ExplorerLibraries::Id id) {
+    const auto folder = [&out](const QString& usual, ExplorerLibraries::Id id) {
+        const QString own = ExplorerLibraries::customName(id);
+        const QString name = own.isEmpty() ? usual : own;
         const QString dir = ExplorerLibraries::path(id);
         // a folder the user chose is listed without being looked at (it may sit on a mount that does not answer)
         if(!dir.isEmpty() && (ExplorerLibraries::isCustomPath(id) || (QFileInfo(dir).isDir() && dir != QDir::homePath())))

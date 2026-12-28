@@ -296,6 +296,7 @@ private:
     int addTabWithPage(TabPage* page, ViewFrame* viewFrame, Fm::FilePath path = Fm::FilePath());
     void dropTab(QObject* source);
     void setTabIcon(TabPage* tabPage);
+    void syncLibraryNames();   // "Up" and Go > Desktop follow the Desktop library's name
 
 private:
     QToolBar* explorerCommands_ = nullptr;
