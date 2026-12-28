@@ -38,7 +38,20 @@ The newer pages of Windows go by **15 % of their height** a notch, whatever the 
 
 ## Preferences > Display > Mouse wheel scrolling
 
-*Same as Windows (default)* is the above. *Custom* has the lines per notch (1 to 20) or one screen, smooth scrolling and its speed. It counts for every area and window at once, and for the Open/Save dialog that opens next.
+### Smooth scrolling (off by default)
+
+The box at the top of the group brings back the scrolling of 0.6.0 and older (*Before*, below), for who liked it better. Ticked:
+
+- The wheel, PageDown, PageUp and the track of the scroll bar do what they did then, in every area and in the Open/Save dialog: nothing of `explorerscroll.cpp` takes them. The navigation pane and the suggestions of the address bar go by whole rows again.
+- The other choices of the group wait, disabled, with their values; they are in force again when the box is unticked.
+- It counts with OK / Apply in every window, in another running process of the profile and in an Open/Save dialog that is already open.
+- The setting is `SmoothScrolling` of `[FolderView]`, in the file only while on. Nobody starts with it on, whatever was chosen in 0.6.0.
+
+Compared with the installed 0.6.0 by the same harness (private X server, real wheel, keys and clicks, the pixels of the window): the same distances, the same number of frames and the same times within a few ms in Details, the four icon sizes, List, the pane, Home, the details pane, the suggestions, the Open/Save dialog, PageDown/PageUp and the track. This PC had too few drives there to scroll; `tests/computer` checks it.
+
+### Same as Windows and Custom
+
+*Same as Windows (default)* is the above. *Custom* has the lines per notch (1 to 20) or one screen, whether the movement is animated (*Animate scrolling*) and its speed. It counts for every area and window at once, and for the Open/Save dialog that opens next.
 
 - The lines follow the same rule, with its limit and its edges. List stays at one column a notch. On the newer pages a line is a row of Home, 20 px in the details pane, a suggestion.
 - One screen: all the whole rows, the next one at the top. Windows glides there, in a straight line in 167 ms; so do the lists here with smooth scrolling at normal speed. Slow takes twice the time, fast half.
@@ -53,18 +66,18 @@ A finger on a touchpad moves the content with it, pixel by pixel, without steps 
 
 ## Before
 
-0.6.0 used the smooth scrolling of libfm: 15 frames of 20 ms in a straight line, 300 ms, later when the machine was busy.
+0.6.0 used the smooth scrolling of libfm: 15 frames of 20 ms in a straight line, 300 ms (400 with extra large icons, 20 frames), later when the machine was busy. *Smooth scrolling* in Preferences brings it back.
 
 | a notch, window of 1120 x 650 | Windows | 0.6.0 | now |
 |---|---|---|---|
 | Details | 3 rows (84 px), at once | 81 px in 310 ms | 84 px, at once |
-| Extra large icons | 1 row | 157 px, half a row, in 440 ms | 1 row, at once |
-| Large icons | 1 to 3 rows, as fit | 164 px in 440 ms | 1 row at this height, 164 px, at once |
-| Medium icons | 3 rows | 318 px in 400 ms | 3 rows, 318 px, at once |
-| List | 1 column | 3 columns (441 px), at once | 1 column (about 155 px), at once |
+| Extra large icons | 1 row | 157 px, half a row, in 400 ms | 1 row, at once |
+| Large icons | 1 to 3 rows, as fit | 164 px in 290 ms | 1 row at this height, 164 px, at once |
+| Medium icons | 3 rows | 318 px in 310 ms | 3 rows, 318 px, at once |
+| List | 1 column | 1 column (146 px) in 290 ms; over the scroll bar, 3 columns at once | 1 column (about 155 px), at once |
 | PageDown, PageUp, the track | a page in 167 ms | a page, at once | a page in 167 ms |
 
-(Times of 0.6.0 on a busy machine; the timer alone makes 300 ms.)
+(0.6.0 measured again on an idle machine. An earlier version of this table said that a notch in List jumped three columns: the pointer of that run rested on the scroll bar.)
 
 ## Different from Windows
 

@@ -657,7 +657,7 @@ class PublicDocs(unittest.TestCase):
 
     def test_the_0_3_6_changelog_entry_is_dated_organised_by_category_and_says_since_when(self):
         changelog = text('CHANGELOG.md')
-        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n## \[0\.7\.0\]')   # everything that was waiting is in the release: Unreleased is empty
+        self.assertRegex(changelog, r'(?m)^## \[Unreleased\]\n\n(?:(?!## ).*\n)*## \[0\.7\.0\]')   # what is waiting for the next release sits in Unreleased
         entry = changelog[changelog.index('## [0.3.6]'):changelog.index('## [0.3.5]')]
         self.assertTrue(entry.startswith('## [0.3.6] - 2026-12-14\n\nPatch release: '))
         for heading in ('### Changed', '### Fixed', '### Known limitations'):

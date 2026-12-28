@@ -21,7 +21,7 @@
 - Details, list, tiles and icon views with persistent column widths, inline rename, a details pane and a status bar.
 - Ctrl + mouse wheel changes the size of the icons, in the steps of Windows 11, and each folder remembers its own ([how it works](docs/fidelity/ctrl-wheel-zoom.md)).
 - Column titles that light up under the pointer and filter the Details view by groups, as on Windows 11 ([how it works](docs/fidelity/column-filter.md)).
-- The mouse wheel scrolls in the rows of Windows 11, or with your own numbers from Preferences ([how it works](docs/fidelity/wheel-scroll.md)).
+- The mouse wheel scrolls in the rows of Windows 11, with your own numbers from Preferences, or smoothly as before with one check box ([how it works](docs/fidelity/wheel-scroll.md)).
 - **Reset everything…** in Preferences puts every option back to its default, after asking and after saving a copy of the settings ([details](docs/fidelity/reset-defaults.md)).
 - Home page (Quick access, Recent, Favorites, Shared) and a This PC page with drives.
 - Folders update by themselves when another program creates, renames or deletes files (inotify through GIO; no polling on local folders).
